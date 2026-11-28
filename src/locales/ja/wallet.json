@@ -137,7 +137,9 @@
       "first": "初めての動画、ショート、ストーリー、ポッドキャスト、配信",
       "storystreak": "7 日連続のストーリー",
       "challenge": "ショートチャレンジのエントリーが承認",
+      "challengewin": "週間ショートチャレンジで優勝：ユニーク視聴時間が最も長い承認済みエントリー",
       "premheld": "予約した配信を時間どおりに開始",
+      "members": "3SP であなたのチャンネルに参加したり、動画や再生リストを購入したりするメンバー",
       "tag": "動画へのタグ付け",
       "pollvote": "配信の投票に参加",
       "reply": "クリエイターがあなたのコメントに返信",
@@ -169,7 +171,8 @@
       "perMinuteUpTo": "1 分ごとに {{n}}、1 日最大 {{max}}",
       "streak": "7 日目に {{a}}、30 日目に {{b}}",
       "tip": "{{n}} + 1 HBD ごとに {{per}}",
-      "tipMax": "{{n}} + 1 HBD ごとに {{per}}、最大 {{max}}"
+      "tipMax": "{{n}} + 1 HBD ごとに {{per}}、最大 {{max}}",
+      "yourPrice": "あなたが決める価格"
     },
     "historyTitle": "ポイント履歴",
     "history": {
@@ -210,6 +213,7 @@
       "reach": "あなたの動画が多くの人に届きました",
       "storystreak": "7 日連続でストーリー",
       "challenge": "ショートチャレンジのエントリーが承認",
+      "challengewin": "週間ショートチャレンジで優勝",
       "collab": "@{{user}} さんとコラボ配信",
       "premheld": "予約した配信を時間どおりに開始",
       "clip": "@{{user}} さんの配信をクリップ",
@@ -232,7 +236,11 @@
       "sent": "@{{user}} さんに送信",
       "received": "@{{user}} さんから",
       "tipSent": "@{{user}} さんにポイント投げ銭",
-      "payout": "あなたへの支払い"
+      "payout": "あなたへの支払い",
+      "memberJoined": "@{{user}} のメンバーになりました",
+      "postUnlocked": "@{{user}} さんの動画のロックを解除",
+      "playlistBought": "再生リストを購入",
+      "membersCollected": "メンバーの更新分の支払い"
     },
     "empty": "ポイントの動きはまだありません。",
     "more": "もっと見る",

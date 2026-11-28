@@ -434,6 +434,23 @@ describe('delegated signers', () => {
     expect((await post('/api/supports/hide-signature', { trx_id: 'xyz', hidden: true }, as('alice'))).status).toBe(400)
   })
 
+  it('memberships: signs the canonical JSON of the body for the session user', async () => {
+    const body = { shopDiscountPct: 10, enabled: true, perks: { wall: true, chatOnly: false }, color: '#ff0055' }
+    const canon = '{"color":"#ff0055","enabled":true,"perks":{"chatOnly":false,"wall":true},"shopDiscountPct":10}'
+    const hash = crypto.createHash('sha256').update(canon).digest('hex')
+    for (const kind of ['settings', 'playlist', 'post']) {
+      const r = await post('/api/memberships/sign', { username: 'alice', kind, body }, as('alice'))
+      expect(r.body).toMatchObject({ success: true, username: 'alice', hash })
+      expect(signerOf(r.body.signature, `3speak-memberships|${kind}|alice|${hash}|${r.body.timestamp}`)).toBe(servicePublic)
+    }
+    for (const json of [{ kind: 'wall', body }, { kind: 'settings' }, { kind: 'settings', body: [1] }, { kind: 'post', body: { big: 'x'.repeat(16001) } }]) {
+      expect((await post('/api/memberships/sign', json, as('alice'))).status).toBe(400)
+    }
+    const other = await post('/api/memberships/sign', { username: 'bob', kind: 'settings', body }, as('alice'))
+    expect(other.status).toBe(401)
+    expect(other.body).toEqual({ error: 'Unauthorized', reason: 'not_signed_in_as' })
+  })
+
   it('social verification: validates action, platform and name', async () => {
     const ok = await post('/api/verify/sign', { action: 'check', platform: 'youtube', platform_username: ' Chan ' }, as('alice'))
     expect(ok.body.hive_username).toBe('alice')
@@ -495,9 +512,40 @@ describe('gated-video guest list', () => {
       ],
     })
     const get = await api.request('/api/gated/my-video/allowlist', as('alice'))
-    expect(get.body).toEqual({ allowlist: ['bob'], registered: true })
+    expect(get.body).toEqual({ allowlist: ['bob'], publicAt: null, registered: true })
     const patch = await api.request('/api/gated/my-video/allowlist', { method: 'PATCH', json: { allowlist: ['@Bob', 'carol', 'bob'] }, ...as('alice') })
     expect(patch.body).toEqual({ success: true, allowlist: ['bob', 'carol'] })
+  })
+
+  it('early access: reads the date with the list, changes it through the gate, 409 while encoding', async () => {
+    api.setFixtures({
+      ...FIXTURES,
+      fetch: [
+        embed('my-video', { owner: 'alice', gated: true, gate_video_id: 'g1' }),
+        gate('g1', { allowlist: [], publicAt: '2026-12-24T18:00:00.000Z' }),
+        gate('g1/public-at', { ok: true, videoId: 'g1', publicAt: '2026-12-31T10:00:00.000Z' }, 'PATCH'),
+      ],
+    })
+    const get = await api.request('/api/gated/my-video/allowlist', as('alice'))
+    expect(get.body).toEqual({ allowlist: [], publicAt: '2026-12-24T18:00:00.000Z', registered: true })
+    const when = new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString()
+    const patch = await api.request('/api/gated/my-video/public-at', { method: 'PATCH', json: { publicAt: when }, ...as('alice') })
+    expect(patch.body).toEqual({ success: true, publicAt: '2026-12-31T10:00:00.000Z' })
+    for (const [json, error] of [
+      [{ publicAt: 'soon' }, 'publicAt is not a valid date'],
+      [{ publicAt: true }, 'publicAt must be a date or null'],
+      [{ publicAt: new Date(Date.now() + 400 * 24 * 3600 * 1000).toISOString() }, 'publicAt may be at most a year ahead'],
+    ]) {
+      const r = await api.request('/api/gated/my-video/public-at', { method: 'PATCH', json, ...as('alice') })
+      expect(r.status).toBe(422)
+      expect(r.body).toEqual({ error })
+    }
+    api.setFixtures({ ...FIXTURES, fetch: [embed('new-video', { owner: 'alice', gated: true }), { url: 'https://gate.test.invalid/internal/videos/new-video/public-at', method: 'PATCH', status: 404, json: {} }] })
+    const early = await api.request('/api/gated/new-video/public-at', { method: 'PATCH', json: { publicAt: null }, ...as('alice') })
+    expect(early.status).toBe(409)
+    api.setFixtures({ ...FIXTURES, fetch: [embed('bobs-video', { owner: 'bob', gated: true })] })
+    const other = await api.request('/api/gated/bobs-video/public-at', { method: 'PATCH', json: { publicAt: null }, ...as('alice') })
+    expect(other.status).toBe(403)
   })
 
   it('validates the list before contacting the gate', async () => {

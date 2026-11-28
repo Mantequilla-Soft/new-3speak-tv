@@ -15,7 +15,7 @@ const { default: PointsHistory } = await import('../../../src/components/Wallet/
 const { POINTS_KIND, pointsRefLink } = await import('../../../src/components/Wallet/channelPoints.js')
 
 const NEW_KINDS = ['streak', 'week5', 'anniv', 'first5', 'vodtime', 'finish', 'listen', 'premiere', 'playlist', 'first',
-  'reach', 'storystreak', 'challenge', 'collab', 'premheld', 'clip', 'tag', 'pollvote', 'reply', 'community', 'tip',
+  'reach', 'storystreak', 'challenge', 'challengewin', 'collab', 'premheld', 'clip', 'tag', 'pollvote', 'reply', 'community', 'tip',
   'remixed', 'raided', 'followers', 'peak10', 'referral', 'invited', 'pwa', 'party', 'quest']
 
 const { SUBSET_NAMES_FILE } = await import('../../../scripts/icons/scan.mjs')
@@ -91,6 +91,25 @@ describe('points history: the earn kinds', () => {
     expect(within(rowOf('From @bob')).getByText('+300')).toBeInTheDocument()
     expect(within(rowOf('Points tip to @carol')).getByRole('link', { name: 'Open video' }).getAttribute('href')).toBe('/watch?v=carol/lake-day')
     expect(icons.has(POINTS_KIND.transfer.icon) && icons.has(POINTS_KIND.transfer.iconIn)).toBe(true)
+  })
+
+  it('channel memberships paid with points read as joining, unlocking, buying and renewals', async () => {
+    items = [
+      row('1', 'transfer', 'member:alice', -500),
+      row('2', 'transfer', 'post:alice/lake-day', -50),
+      row('3', 'transfer', 'playlist:pl_7', -200),
+      row('4', 'transfer', 'collect:12', 900),
+      row('5', 'transfer', 'bob', 500),
+      row('6', 'challengewin', 'badadib/my-short', 100),
+    ]
+    renderWithProviders(<PointsHistory user="badadib" ttlDays={90} />)
+    expect(await screen.findByText('Joined @alice')).toBeInTheDocument()
+    expect(within(rowOf('Joined @alice')).getByRole('link', { name: 'Open profile' }).getAttribute('href')).toBe('/@alice')
+    expect(within(rowOf('Unlocked a video by @alice')).getByRole('link', { name: 'Open video' }).getAttribute('href')).toBe('/watch?v=alice/lake-day')
+    expect(within(rowOf('Bought a playlist')).getByRole('link', { name: 'Open playlist' }).getAttribute('href')).toBe('/playlist/pl_7')
+    expect(within(rowOf("Members' renewals paid out")).queryByRole('link')).toBeNull()
+    expect(screen.getByText('From @bob')).toBeInTheDocument()
+    expect(screen.getByText('Won the weekly Shorts challenge')).toBeInTheDocument()
   })
 
   it('pointsRefLink only links refs that look like what the kind names', () => {

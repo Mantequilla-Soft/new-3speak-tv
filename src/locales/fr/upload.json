@@ -237,7 +237,6 @@
       "invalidNames": "Noms Hive non valides : {{names}}",
       "missingAccounts": "Compte Hive inexistant : {{names}}",
       "title": "Liste d'invités",
-      "note": "Ces comptes Hive peuvent regarder sans 3Speak Pro. La liste est conservée en privé sur nos serveurs et n'est jamais publiée dans votre publication : personne ne peut voir avec qui vous l'avez partagée.",
       "placeholder": "utilisateur, autre.utilisateur",
       "checking": "Vérification…",
       "remove": "Retirer {{name}}"
@@ -315,12 +314,7 @@
       "hintOff": "Seulement des bannières et des bandeaux sur cette vidéo."
     },
     "gated": {
-      "label": "Réservé aux membres",
-      "info": "Chiffre cette vidéo pour que seuls les abonnés 3Speak Pro puissent la lire. Un <b>aperçu non chiffré de 10 secondes</b> est publié avec, pour que la publication affiche quand même une bande-annonce partout sur Hive. Votre titre, votre description et vos tags sont du contenu Hive ordinaire et ne sont <b>pas chiffrés</b>: seule la vidéo l'est. <b>Ce choix ne peut pas être modifié après la mise en ligne.</b>",
-      "withGuests_one": "Abonnés Pro + {{count}} invité.",
-      "withGuests_many": "Abonnés Pro + {{count}} invités.",
-      "withGuests_other": "Abonnés Pro + {{count}} invités.",
-      "hint": "Chiffrée pour les abonnés Pro. Impossible à modifier après la mise en ligne."
+      "label": "Réservé aux membres"
     },
     "trailer": {
       "label": "Bande-annonce de la chaîne",

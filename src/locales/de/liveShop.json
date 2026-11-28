@@ -92,5 +92,6 @@
   "readAloudLocalOnly": "Nur auf diesem Gerät gespeichert: Dieser Server speichert die Einstellung noch nicht, Zuschauer können also weiter Vorlese-Nachrichten kaufen.",
   "buyMinutes": "+{minutes} Min. für {points} Punkte",
   "buyMinutesBusy": "Zeit wird hinzugefügt…",
-  "minutesAdded": "{minutes} Minuten mehr für heute."
+  "minutesAdded": "{minutes} Minuten mehr für heute.",
+  "memberDiscount": "Mitglieder bekommen {pct}% Rabatt"
 }

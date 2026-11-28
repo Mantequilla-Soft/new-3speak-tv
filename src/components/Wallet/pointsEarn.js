@@ -104,12 +104,17 @@ export function buildEarnGroups(t, earn = {}, cfg = null) {
   add('creating', 'first', each('first'));
   add('creating', 'storystreak', each('storystreak'));
   add('creating', 'challenge', each('challenge'));
+  add('creating', 'challengewin', amountOf('challengewin') > 0 ? t('wallet.points.rate.perWeek', { n: n(amountOf('challengewin')) }) : null);
   {
     const a = amountOf('remix');
     const day = c('remix').perDay ?? (isNum(cfg?.remixPerDay) ? cfg.remixPerDay : e.remixPerDay);
     add('creating', 'remix', a > 0 ? t('wallet.points.rate.eachUpTo', { n: n(a), max: n(day ?? 0) }) : null);
   }
   add('creating', 'premheld', each('premheld'));
+  // Channel memberships: members who join, or buy a post or a playlist, with
+  // 3SP pay the creator what they cost. Listed once the server says memberships
+  // take points (awards config `memberships`).
+  add('creating', 'members', cfg?.memberships ? t('wallet.points.rate.yourPrice') : null);
 
   // Engaging
   add('engaging', 'tag', each('tag'));

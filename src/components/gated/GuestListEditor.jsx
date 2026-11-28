@@ -13,7 +13,7 @@ const toast = toastIn('Gated video');
 const HIVE_USER_RE = /^[a-z][a-z0-9.-]{2,15}$/;
 
 /**
- * 🔐 Manage who may watch a supporters-only video without 3Speak Pro.
+ * 🔐 Manage who may watch a members-only video without being a member.
  *
  * Rendered only for the creator of a gated video. Everything here is a
  * convenience wrapper around one authenticated endpoint: the API re-checks
@@ -93,7 +93,7 @@ export default function GuestListEditor({ permlink }) {
         <span className="guest-list-editor__icon" aria-hidden="true"><Icon name="group" size={20} /></span>
         <div>
           <b className="guest-list-editor__title">{t('engagement.guestList.title')}</b>
-          <span className="guest-list-editor__hint">{t('engagement.guestList.hint')}</span>
+          <span className="guest-list-editor__hint">{t('memberships.guests.hint')}</span>
         </div>
       </div>
 
@@ -122,7 +122,7 @@ export default function GuestListEditor({ permlink }) {
       {loading ? (
         <p className="guest-list-editor__empty">{t('common.status.loading')}</p>
       ) : guests.length === 0 ? (
-        <p className="guest-list-editor__empty">{t('engagement.guestList.empty')}</p>
+        <p className="guest-list-editor__empty">{t('memberships.guests.empty')}</p>
       ) : (
         <div className="guest-list-editor__chips">
           {guests.map((name) => (

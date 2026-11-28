@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { Button, EmptyState, Icon } from '../v2/ui';
 import { cx } from '../v2/helpers';
 import { formatDate, formatNumber, formatTimeAgoCompact } from '../../i18n';
-import { POINTS_KIND, fetchPointsHistory, pointsPromoteRef, pointsRefLink, pointsRefUser } from './channelPoints';
+import { POINTS_KIND, fetchPointsHistory, membershipRef, pointsPromoteRef, pointsRefLink, pointsRefUser } from './channelPoints';
 import { questTitle } from './pointsEarn';
 import { SHOP_ICON, shopRefOf } from '../../lib/shopItems';
 import Skeleton from './Skeleton';
@@ -25,6 +25,12 @@ function kindLabel(t, i18n, it, k, ttlDays) {
     // Sent (a points tip when the ref is the post) or received.
     case 'transfer': {
       const user = pointsRefUser(it);
+      // Channel memberships paid with points, and members' renewals collected.
+      const mem = membershipRef(it);
+      if (mem?.type === 'member') return t('wallet.points.history.memberJoined', { user });
+      if (mem?.type === 'post') return t('wallet.points.history.postUnlocked', { user });
+      if (mem?.type === 'playlist') return t('wallet.points.history.playlistBought');
+      if (mem?.type === 'collect') return t('wallet.points.history.membersCollected');
       if (it.delta > 0) return t('wallet.points.history.received', { user });
       return t(ref.includes('/') ? 'wallet.points.history.tipSent' : 'wallet.points.history.sent', { user });
     }

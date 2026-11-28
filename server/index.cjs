@@ -1438,11 +1438,16 @@ app.get('/api/gated/:permlink/allowlist', baseLimiter, async (req, res) => {
     )
     // A gated video that finished encoding is registered with the gate; one that
     // has not got there yet simply has no list to show.
-    if (r.status === 404) return res.json({ allowlist: [], registered: false })
+    if (r.status === 404) return res.json({ allowlist: [], publicAt: null, registered: false })
     if (!r.ok) return res.status(502).json({ error: 'Could not read the guest list' })
 
     const body = await r.json()
-    return res.json({ allowlist: body.allowlist ?? [], registered: true })
+    return res.json({
+      allowlist: body.allowlist ?? [],
+      // Early access (members first, everyone from then on), for the same card.
+      publicAt: body.publicAt ? new Date(body.publicAt).toISOString() : null,
+      registered: true,
+    })
   } catch (err) {
     console.error('GET /api/gated/:permlink/allowlist error:', err.message)
     return res.status(500).json({ error: 'Internal server error' })
@@ -1485,6 +1490,54 @@ app.patch('/api/gated/:permlink/allowlist', baseLimiter, async (req, res) => {
     return res.json({ success: true, allowlist: body.allowlist ?? names })
   } catch (err) {
     console.error('PATCH /api/gated/:permlink/allowlist error:', err.message)
+    return res.status(500).json({ error: 'Internal server error' })
+  }
+})
+
+// Early access: members first, everyone from publicAt on. null makes the video
+// members-only for good again; a past date opens it now. Same owner check as the
+// guest list. The upload-time date travels through embedvideos (`public_at`),
+// so this only changes it later, and a video the gate has no row for yet (still
+// encoding) answers 409.
+app.patch('/api/gated/:permlink/public-at', baseLimiter, async (req, res) => {
+  try {
+    const ctx = await resolveGatedVideoOwner(req, res)
+    if (!ctx) return undefined
+    const raw = req.body?.publicAt
+    let publicAt = null
+    if (raw !== null) {
+      if (typeof raw !== 'string' && typeof raw !== 'number') {
+        return res.status(422).json({ error: 'publicAt must be a date or null' })
+      }
+      const d = new Date(raw)
+      if (Number.isNaN(d.getTime())) return res.status(422).json({ error: 'publicAt is not a valid date' })
+      if (d.getTime() > Date.now() + 366 * 24 * 60 * 60 * 1000) {
+        return res.status(422).json({ error: 'publicAt may be at most a year ahead' })
+      }
+      publicAt = d.toISOString()
+    }
+    const gateRes = await fetch(
+      `${GATE_URL.replace(/\/+$/, '')}/internal/videos/${encodeURIComponent(ctx.video.gate_video_id || ctx.permlink)}/public-at`,
+      {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', 'X-API-Key': GATE_INTERNAL_API_KEY },
+        body: JSON.stringify({ publicAt }),
+        signal: AbortSignal.timeout(8000),
+      }
+    )
+    if (gateRes.status === 404) {
+      return res.status(409).json({ error: 'The video is still processing. Try again once it is ready.' })
+    }
+    if (!gateRes.ok) {
+      const text = await gateRes.text().catch(() => '')
+      console.error(`[gated] gate rejected public-at update for ${ctx.permlink}: ${gateRes.status} ${text}`)
+      return res.status(502).json({ error: 'Could not update the early access date' })
+    }
+    const body = await gateRes.json().catch(() => ({}))
+    console.log(`[gated] @${ctx.user} set early access on ${ctx.permlink} to ${publicAt || 'off'}`)
+    return res.json({ success: true, publicAt: body.publicAt ?? publicAt })
+  } catch (err) {
+    console.error('PATCH /api/gated/:permlink/public-at error:', err.message)
     return res.status(500).json({ error: 'Internal server error' })
   }
 })
@@ -2124,6 +2177,56 @@ app.post('/api/supports/hide-signature', signChallengeLimiter, async (req, res) 
     return res.json({ success: true, signature, timestamp, username: hiveUsername })
   } catch (err) {
     console.error('Support hide signature error:', err.message)
+    res.status(500).json({ error: 'Signing failed' })
+  }
+})
+
+// POST /api/memberships/sign — sign a creator's channel membership settings, or
+// one of their paid playlists, or the one-time price of one of their posts, for
+// the checker's signed PUTs (3speakchecks routes/memberships.js).
+// Body { kind: 'settings'|'playlist'|'post', body: {...} }.
+//
+// Same delegated shape and the same 🔒 as the comment pin above: the channel in
+// the message is the SESSION user, never a value from the body, so this can only
+// ever sign "these are MY membership settings". The hash covers the canonical
+// JSON of exactly the object the browser then PUTs, so a signature cannot be
+// reused for different settings.
+// Keep in lockstep with canonicalJson()/signedMessage() in 3speakchecks/utils/memberships.js.
+function membershipCanonicalJson(v) {
+  if (Array.isArray(v)) return `[${v.map(membershipCanonicalJson).join(',')}]`
+  if (v && typeof v === 'object') {
+    return `{${Object.keys(v).sort().filter((k) => v[k] !== undefined)
+      .map((k) => `${JSON.stringify(k)}:${membershipCanonicalJson(v[k])}`).join(',')}}`
+  }
+  return JSON.stringify(v === undefined ? null : v)
+}
+
+app.post('/api/memberships/sign', signChallengeLimiter, async (req, res) => {
+  try {
+    if (!POSTING_WIF) return res.status(500).json({ error: 'Server is not configured' })
+    delete req.headers['x-api-key'] // see 🔒 on /api/captions/edit-signature
+    const hiveUsername = await resolveRequestedSignUser(req, res)
+    if (!hiveUsername) return res.status(401).json({ error: 'Unauthorized', reason: 'not_signed_in_as' })
+
+    const kind = ['settings', 'playlist', 'post'].includes(req.body?.kind) ? req.body.kind : ''
+    const body = req.body?.body
+    if (!kind || !body || typeof body !== 'object' || Array.isArray(body)) return res.status(400).json({ error: 'Invalid request' })
+    const json = membershipCanonicalJson(body)
+    if (json.length > 16000) return res.status(400).json({ error: 'Invalid request' })
+
+    if (!(await hasThreespeakPostingGrant(hiveUsername))) {
+      return res.status(403).json({
+        error: `Saving memberships from here needs @${HIVE_ACCOUNT} posting authority on your account. Log in with Keychain, HiveAuth, PeakVault or Ledger to sign it directly instead.`,
+      })
+    }
+
+    const hash = cryptoUtils.sha256(Buffer.from(json, 'utf8')).toString('hex')
+    const timestamp = Date.now()
+    const message = ['3speak-memberships', kind, hiveUsername, hash, String(timestamp)].join('|')
+    const signature = PrivateKey.fromString(POSTING_WIF).sign(cryptoUtils.sha256(Buffer.from(message, 'utf8'))).toString()
+    return res.json({ success: true, signature, timestamp, username: hiveUsername, hash })
+  } catch (err) {
+    console.error('Memberships signature error:', err.message)
     res.status(500).json({ error: 'Signing failed' })
   }
 })

@@ -139,7 +139,9 @@
       "first": "İlk videon, Short'un, hikâyen, podcast'in ve yayının",
       "storystreak": "7 gün üst üste hikâye",
       "challenge": "Onaylanan bir Shorts meydan okuması katılımı",
+      "challengewin": "Haftalık Shorts yarışmasını kazanmak: en çok tekil izlenme süresine sahip onaylı katılım",
       "premheld": "Planlanmış bir yayını zamanında başlatmak",
+      "members": "Kanalına katılan ya da videolarını ve oynatma listelerini 3SP ile satın alan üyeler",
       "tag": "Bir videoyu etiketlemek",
       "pollvote": "Bir yayın anketinde oy vermek",
       "reply": "Bir içerik üreticinin yorumunu yanıtlaması",
@@ -171,7 +173,8 @@
       "perMinuteUpTo": "Dakikada {{n}}, günde en fazla {{max}}",
       "streak": "7. günde {{a}}, 30. günde {{b}}",
       "tip": "{{n}} artı HBD başına {{per}}",
-      "tipMax": "{{n}} artı HBD başına {{per}}, en fazla {{max}}"
+      "tipMax": "{{n}} artı HBD başına {{per}}, en fazla {{max}}",
+      "yourPrice": "Belirlediğin fiyat"
     },
     "historyTitle": "Puan geçmişi",
     "history": {
@@ -212,6 +215,7 @@
       "reach": "Videon çok sayıda izleyiciye ulaştı",
       "storystreak": "7 gün üst üste hikâye",
       "challenge": "Shorts meydan okuması katılımı onaylandı",
+      "challengewin": "Haftalık Shorts yarışmasını kazandın",
       "collab": "@{{user}} ile ortak yayın",
       "premheld": "Planlanmış yayın zamanında başlatıldı",
       "clip": "@{{user}} kullanıcısının yayınından klip alındı",
@@ -234,7 +238,11 @@
       "sent": "@{{user}} hesabına gönderildi",
       "received": "@{{user}} hesabından",
       "tipSent": "@{{user}} için puan bahşişi",
-      "payout": "Sana ödendi"
+      "payout": "Sana ödendi",
+      "memberJoined": "@{{user}} kanalına katıldın",
+      "postUnlocked": "@{{user}} videosunun kilidi açıldı",
+      "playlistBought": "Oynatma listesi satın alındı",
+      "membersCollected": "Üye yenilemeleri ödendi"
     },
     "empty": "Henüz puan hareketi yok.",
     "more": "Daha fazla göster",

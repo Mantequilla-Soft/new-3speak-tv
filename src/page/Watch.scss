@@ -109,6 +109,9 @@
 }
 
 .gated-lock-cta.v2-btn { font-weight: 900; }
+// "Join to watch" and, when the creator allows it, "Unlock this video".
+.gated-paywall__actions { display: flex; flex-wrap: wrap; gap: 8px; .gated-paywall__cta { margin-top: 6px; } }
+.gated-lock-actions { display: flex; flex-direction: column; gap: 8px; }
 
 /* The reaction player's way back once hidden: a secondary button with the counts. */
 .show-reactions-btn.v2-btn {

@@ -92,5 +92,6 @@
   "readAloudLocalOnly": "บันทึกไว้ในอุปกรณ์นี้เท่านั้น: เซิร์ฟเวอร์นี้ยังไม่เก็บการตั้งค่านี้ ผู้ชมจึงยังซื้อข้อความอ่านออกเสียงได้",
   "buyMinutes": "+{minutes} นาที ด้วย {points} แต้ม",
   "buyMinutesBusy": "กำลังเพิ่มเวลา…",
-  "minutesAdded": "เพิ่มอีก {minutes} นาทีสำหรับวันนี้"
+  "minutesAdded": "เพิ่มอีก {minutes} นาทีสำหรับวันนี้",
+  "memberDiscount": "สมาชิกลด {pct}%"
 }

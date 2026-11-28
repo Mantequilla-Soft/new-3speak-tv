@@ -31,7 +31,15 @@
     "bountyDoneLine": "@{name} đã hoàn thành: {title} ({points} điểm)",
     "pinnedTag": "Đã ghim",
     "supporterMark": "Người ủng hộ kênh",
-    "stickersRow": "Nhãn dán"
+    "stickersRow": "Nhãn dán",
+    "memberBadgeDefault": "Thành viên",
+    "memberMonths": "{months} tháng",
+    "memberTitle": "{badge}: thành viên {months} tháng",
+    "memberLine": "@{name} vừa trở thành thành viên!",
+    "membersOnlyChat": "🔒 Hiện chỉ thành viên của kênh này mới có thể trò chuyện.",
+    "membersOnlyChatOn": "Trò chuyện chỉ dành cho thành viên",
+    "membersOnlyPoll": "Chỉ dành cho thành viên",
+    "membersOnlyVote": "Chỉ thành viên của kênh này mới có thể tham gia."
   },
   "replay": {
     "tab": "Phát lại trò chuyện trực tiếp",

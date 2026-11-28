@@ -31,7 +31,15 @@
     "bountyDoneLine": "@{name}: виконано «{title}» ({points} балів)",
     "pinnedTag": "Закріплено",
     "supporterMark": "Підтримує канал",
-    "stickersRow": "Стікери"
+    "stickersRow": "Стікери",
+    "memberBadgeDefault": "Учасник",
+    "memberMonths": "{months} міс.",
+    "memberTitle": "{badge}: учасник уже {months} міс.",
+    "memberLine": "@{name} тепер учасник!",
+    "membersOnlyChat": "🔒 Зараз писати в чаті можуть лише учасники цього каналу.",
+    "membersOnlyChatOn": "Чат лише для учасників",
+    "membersOnlyPoll": "Лише для учасників",
+    "membersOnlyVote": "Голосувати можуть лише учасники цього каналу."
   },
   "replay": {
     "tab": "Повтор чату трансляції",

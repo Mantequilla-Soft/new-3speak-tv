@@ -139,7 +139,9 @@
       "first": "Your first video, Short, story, podcast and stream",
       "storystreak": "A story 7 days in a row",
       "challenge": "An approved Shorts challenge entry",
+      "challengewin": "Winning the weekly Shorts challenge: the approved entry with the most unique watch time",
       "premheld": "Starting a scheduled stream on time",
+      "members": "Members joining your channel or buying your videos and playlists with 3SP",
       "tag": "Tagging a video",
       "pollvote": "Voting in a stream poll",
       "reply": "A creator replying to your comment",
@@ -171,7 +173,8 @@
       "perMinuteUpTo": "{{n}} a minute, up to {{max}} a day",
       "streak": "{{a}} at day 7, {{b}} at day 30",
       "tip": "{{n}} plus {{per}} per HBD",
-      "tipMax": "{{n}} plus {{per}} per HBD, up to {{max}}"
+      "tipMax": "{{n}} plus {{per}} per HBD, up to {{max}}",
+      "yourPrice": "The price you set"
     },
     "historyTitle": "Points history",
     "history": {
@@ -212,6 +215,7 @@
       "reach": "Your video reached many viewers",
       "storystreak": "Stories 7 days in a row",
       "challenge": "Shorts challenge entry approved",
+      "challengewin": "Won the weekly Shorts challenge",
       "collab": "Collab stream with @{{user}}",
       "premheld": "Started a scheduled stream on time",
       "clip": "Clipped a stream by @{{user}}",
@@ -234,7 +238,11 @@
       "sent": "Sent to @{{user}}",
       "received": "From @{{user}}",
       "tipSent": "Points tip to @{{user}}",
-      "payout": "Paid out to you"
+      "payout": "Paid out to you",
+      "memberJoined": "Joined @{{user}}",
+      "postUnlocked": "Unlocked a video by @{{user}}",
+      "playlistBought": "Bought a playlist",
+      "membersCollected": "Members' renewals paid out"
     },
     "empty": "No points movements yet.",
     "more": "Show more",

@@ -125,10 +125,8 @@
     "saveFailed": "Impossible d'enregistrer la liste d'invités",
     "invalidAccounts": "Comptes Hive non valides : {{names}}",
     "title": "🔒 Liste d'invités",
-    "hint": "Ces comptes peuvent regarder sans 3Speak Pro. Conservée en privé sur nos serveurs, jamais publiée dans votre publication.",
     "notRegistered": "Le traitement de cette vidéo n'est pas encore terminé. Vous pourrez modifier la liste une fois qu'il le sera.",
     "placeholder": "utilisateur, autre.utilisateur",
-    "empty": "Personne pour l'instant. Seuls les abonnés Pro peuvent regarder.",
     "removeAria": "Retirer {{name}}"
   },
   "voters": {

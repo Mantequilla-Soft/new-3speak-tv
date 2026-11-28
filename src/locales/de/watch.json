@@ -31,10 +31,7 @@
   "gated": {
     "title": "Nur für Mitglieder",
     "checkFailed": "Wir konnten dein Abo gerade nicht bestätigen. Versuch es gleich nochmal.",
-    "preview": "Du siehst eine kostenlose Vorschau",
-    "previewSub": "3Speak Pro schaltet das ganze Video frei.",
-    "subscribersOnly": "Dieses Video ist für 3Speak-Pro-Abonnenten verfügbar.",
-    "cta": "3Speak Pro holen"
+    "preview": "Du siehst eine kostenlose Vorschau"
   },
   "reactions": {
     "show": "Reaktionen anzeigen",

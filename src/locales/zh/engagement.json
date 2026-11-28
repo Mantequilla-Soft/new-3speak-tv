@@ -123,10 +123,8 @@
     "saveFailed": "无法保存嘉宾名单",
     "invalidAccounts": "无效的 Hive 账号：{{names}}",
     "title": "🔒 嘉宾名单",
-    "hint": "这些账号无需 3Speak Pro 即可观看。名单私密保存在我们的服务器上，绝不会发布到你的帖子中。",
     "notRegistered": "此视频尚未处理完成。处理完成后你仍可编辑名单。",
     "placeholder": "username, another.user",
-    "empty": "暂时没有人。只有 Pro 订阅者可以观看。",
     "removeAria": "移除 {{name}}"
   },
   "voters": {

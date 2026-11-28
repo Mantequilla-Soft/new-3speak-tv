@@ -237,7 +237,6 @@
       "invalidNames": "Not valid Hive names: {{names}}",
       "missingAccounts": "No such Hive account: {{names}}",
       "title": "Guest list",
-      "note": "These Hive accounts can watch without 3Speak Pro. The list is kept private on our servers and is never published to your post, so nobody can see who you shared it with.",
       "placeholder": "username, another.user",
       "checking": "Checking…",
       "remove": "Remove {{name}}"
@@ -314,11 +313,7 @@
       "hintOff": "Only banners and tickers on this video."
     },
     "gated": {
-      "label": "Members only",
-      "info": "Encrypts this video so only 3Speak Pro subscribers can play it. A <b>10 second unencrypted preview</b> is published alongside it, so the post still shows a trailer everywhere on Hive. Your title, description and tags are ordinary Hive post content and are <b>not encrypted</b>: only the video is. <b>This cannot be changed after upload.</b>",
-      "withGuests_one": "Pro subscribers + {{count}} guest.",
-      "withGuests_other": "Pro subscribers + {{count}} guests.",
-      "hint": "Encrypted for Pro subscribers. Can’t change after upload."
+      "label": "Members only"
     },
     "trailer": {
       "label": "Channel trailer",

@@ -92,5 +92,6 @@
   "readAloudLocalOnly": "Salvato solo su questo dispositivo: questo server non memorizza ancora l'impostazione, quindi gli spettatori possono ancora comprare messaggi letti ad alta voce.",
   "buyMinutes": "+{minutes} min per {points} punti",
   "buyMinutesBusy": "Aggiunta del tempo…",
-  "minutesAdded": "{minutes} minuti in più per oggi."
+  "minutesAdded": "{minutes} minuti in più per oggi.",
+  "memberDiscount": "I membri hanno il {pct}% di sconto"
 }

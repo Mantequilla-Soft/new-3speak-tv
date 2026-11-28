@@ -92,5 +92,6 @@
   "readAloudLocalOnly": "Hanya tersimpan di perangkat ini: server ini belum menyimpan pengaturannya, jadi penonton masih bisa membeli pesan yang dibacakan.",
   "buyMinutes": "+{minutes} menit seharga {points} poin",
   "buyMinutesBusy": "Menambah waktu…",
-  "minutesAdded": "Tambahan {minutes} menit untuk hari ini."
+  "minutesAdded": "Tambahan {minutes} menit untuk hari ini.",
+  "memberDiscount": "Anggota dapat diskon {pct}%"
 }

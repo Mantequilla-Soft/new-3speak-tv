@@ -137,7 +137,9 @@
       "first": "첫 동영상, 쇼츠, 스토리, 팟캐스트, 방송",
       "storystreak": "7일 연속 스토리",
       "challenge": "승인된 쇼츠 챌린지 참가작",
+      "challengewin": "주간 쇼츠 챌린지 우승: 고유 시청 시간이 가장 긴 승인된 참가작",
       "premheld": "예약한 방송을 제시간에 시작",
+      "members": "내 채널에 가입하거나 내 동영상과 재생목록을 3SP로 구매하는 멤버",
       "tag": "동영상에 태그 달기",
       "pollvote": "방송 투표 참여",
       "reply": "크리에이터가 내 댓글에 답글",
@@ -169,7 +171,8 @@
       "perMinuteUpTo": "분당 {{n}}, 하루 최대 {{max}}",
       "streak": "7일째 {{a}}, 30일째 {{b}}",
       "tip": "{{n}} + HBD당 {{per}}",
-      "tipMax": "{{n}} + HBD당 {{per}}, 최대 {{max}}"
+      "tipMax": "{{n}} + HBD당 {{per}}, 최대 {{max}}",
+      "yourPrice": "직접 정한 가격"
     },
     "historyTitle": "포인트 내역",
     "history": {
@@ -210,6 +213,7 @@
       "reach": "내 동영상이 많은 시청자에게 닿음",
       "storystreak": "7일 연속 스토리",
       "challenge": "쇼츠 챌린지 참가작 승인됨",
+      "challengewin": "주간 쇼츠 챌린지 우승",
       "collab": "@{{user}}님과 콜라보 방송",
       "premheld": "예약한 방송을 제시간에 시작함",
       "clip": "@{{user}}님의 방송을 클립함",
@@ -232,7 +236,11 @@
       "sent": "@{{user}}님에게 보냄",
       "received": "@{{user}}님에게서",
       "tipSent": "@{{user}}님에게 포인트 팁",
-      "payout": "나에게 지급됨"
+      "payout": "나에게 지급됨",
+      "memberJoined": "@{{user}} 채널 가입",
+      "postUnlocked": "@{{user}}님의 동영상 잠금 해제",
+      "playlistBought": "재생목록 구매",
+      "membersCollected": "멤버 갱신 금액 지급"
     },
     "empty": "아직 포인트 내역이 없어요.",
     "more": "더보기",

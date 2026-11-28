@@ -124,10 +124,8 @@
     "saveFailed": "Imeshindwa kuhifadhi orodha ya wageni",
     "invalidAccounts": "Si akaunti halali za Hive: {{names}}",
     "title": "🔒 Orodha ya wageni",
-    "hint": "Akaunti hizi zinaweza kutazama bila 3Speak Pro. Huhifadhiwa kwa siri kwenye seva zetu, hazichapishwi kamwe kwenye chapisho lako.",
     "notRegistered": "Video hii bado haijamaliza kuchakatwa. Bado utaweza kuhariri orodha ikishamaliza.",
     "placeholder": "jina, mtumiaji.mwingine",
-    "empty": "Bado hakuna mtu. Wanachama wa Pro pekee ndio wanaweza kutazama hii.",
     "removeAria": "Ondoa {{name}}"
   },
   "voters": {

@@ -237,7 +237,6 @@
       "invalidNames": "Geçerli Hive adı değil: {{names}}",
       "missingAccounts": "Böyle bir Hive hesabı yok: {{names}}",
       "title": "Misafir listesi",
-      "note": "Bu Hive hesapları 3Speak Pro olmadan izleyebilir. Liste sunucularımızda gizli tutulur ve gönderinde asla yayınlanmaz, böylece kimse kiminle paylaştığını göremez.",
       "placeholder": "kullaniciadi, baska.kullanici",
       "checking": "Kontrol ediliyor…",
       "remove": "{{name}} kaldır"
@@ -314,11 +313,7 @@
       "hintOff": "Bu videoda yalnızca bannerlar ve kayan yazılar."
     },
     "gated": {
-      "label": "Yalnızca üyelere",
-      "info": "Bu videoyu şifreler, böylece yalnızca 3Speak Pro aboneleri oynatabilir. Yanında <b>10 saniyelik şifresiz bir önizleme</b> yayınlanır, böylece gönderi Hive'ın her yerinde yine bir fragman gösterir. Başlığın, açıklaman ve etiketlerin sıradan Hive gönderi içeriğidir ve <b>şifrelenmez</b>; yalnızca video şifrelenir. <b>Bu, yüklemeden sonra değiştirilemez.</b>",
-      "withGuests_one": "Pro aboneleri + {{count}} misafir.",
-      "withGuests_other": "Pro aboneleri + {{count}} misafir.",
-      "hint": "Pro aboneleri için şifrelenir. Yüklemeden sonra değiştirilemez."
+      "label": "Yalnızca üyelere"
     },
     "trailer": {
       "label": "Kanal fragmanı",

@@ -17,7 +17,9 @@ export const LIVE_LABEL_KEYS = (
   + 'showResult hideResult '
   // The points shop's chat lines (highlight, reward, bounty), the pinned bar,
   // the supporter mark and the sticker row of the emoji tray.
-  + 'highlightTag rewardLine bountyLine bountyDoneLine pinnedTag supporterMark stickersRow'
+  + 'highlightTag rewardLine bountyLine bountyDoneLine pinnedTag supporterMark stickersRow '
+  // Channel memberships (SDK 0.29): the member badge and line, members-only chat and polls.
+  + 'memberBadgeDefault memberMonths memberTitle memberLine membersOnlyChat membersOnlyChatOn membersOnlyPoll membersOnlyVote'
 ).split(' ');
 
 /** The labels object for `t`, keys whose text is missing left out. */

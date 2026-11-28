@@ -122,6 +122,17 @@ describe('earn explainer', () => {
     expect(groups[0].rows[0]).toMatchObject({ key: 'tag', label: 'Tagging a video', rate: '1 each, up to 20 a day' })
   })
 
+  it('the weekly Shorts challenge win sits next to the entry award; memberships once the server says so', () => {
+    const t = i18n.t.bind(i18n)
+    const rows = (cfg) => buildEarnGroups(t, {}, cfg).find((g) => g.id === 'creating')?.rows || []
+    const cfg = { kinds: { challenge: 200, challengewin: 100 } }
+    expect(rows(cfg).map((r) => [r.key, r.rate])).toEqual([['challenge', '200 each'], ['challengewin', '100 a week']])
+    expect(rows(cfg)[1].label).toBe('Winning the weekly Shorts challenge: the approved entry with the most unique watch time')
+    expect(rows(cfg).some((r) => r.key === 'members')).toBe(false)
+    const withMembers = rows({ ...cfg, memberships: true })
+    expect(withMembers.find((r) => r.key === 'members')).toMatchObject({ rate: 'The price you set' })
+  })
+
   it('quest titles: the named key, the id, else generic', () => {
     const t = i18n.t.bind(i18n)
     expect(questTitle(t, i18n, { id: 'x', titleKey: 'wallet.points.quests.tag5' })).toBe('Tag 5 videos')

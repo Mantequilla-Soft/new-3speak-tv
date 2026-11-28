@@ -237,7 +237,6 @@
       "invalidNames": "Geen geldige Hive-namen: {{names}}",
       "missingAccounts": "Hive-account bestaat niet: {{names}}",
       "title": "Gastenlijst",
-      "note": "Deze Hive-accounts kunnen kijken zonder 3Speak Pro. De lijst wordt privé bewaard op onze servers en nooit in je post gepubliceerd, dus niemand kan zien met wie je hem hebt gedeeld.",
       "placeholder": "gebruikersnaam, nog.een.gebruiker",
       "checking": "Controleren…",
       "remove": "{{name}} verwijderen"
@@ -314,11 +313,7 @@
       "hintOff": "Alleen banners en tickers op deze video."
     },
     "gated": {
-      "label": "Alleen voor leden",
-      "info": "Versleutelt deze video zodat alleen 3Speak Pro-abonnees hem kunnen afspelen. Er wordt een <b>onversleuteld voorproefje van 10 seconden</b> naast gepubliceerd, zodat de post overal op Hive nog een trailer toont. Je titel, beschrijving en tags zijn gewone inhoud van een Hive-post en worden <b>niet versleuteld</b>: alleen de video. <b>Dit kan na het uploaden niet meer worden gewijzigd.</b>",
-      "withGuests_one": "Pro-abonnees + {{count}} gast.",
-      "withGuests_other": "Pro-abonnees + {{count}} gasten.",
-      "hint": "Versleuteld voor Pro-abonnees. Niet meer te wijzigen na het uploaden."
+      "label": "Alleen voor leden"
     },
     "trailer": {
       "label": "Kanaaltrailer",

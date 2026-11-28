@@ -141,7 +141,9 @@
       "first": "Tu primer video, Short, historia, podcast y directo",
       "storystreak": "Una historia 7 días seguidos",
       "challenge": "Una participación aprobada en un reto de Shorts",
+      "challengewin": "Ganar el reto semanal de Shorts: la entrada aprobada con más tiempo de visualización único",
       "premheld": "Empezar a tiempo un directo programado",
+      "members": "Miembros que se unen a tu canal o compran tus videos y listas con 3SP",
       "tag": "Etiquetar un video",
       "pollvote": "Votar en una encuesta de un directo",
       "reply": "Que un creador responda a tu comentario",
@@ -173,7 +175,8 @@
       "perMinuteUpTo": "{{n}} por minuto, hasta {{max}} al día",
       "streak": "{{a}} el día 7, {{b}} el día 30",
       "tip": "{{n}} más {{per}} por HBD",
-      "tipMax": "{{n}} más {{per}} por HBD, hasta {{max}}"
+      "tipMax": "{{n}} más {{per}} por HBD, hasta {{max}}",
+      "yourPrice": "El precio que tú fijas"
     },
     "historyTitle": "Historial de puntos",
     "history": {
@@ -214,6 +217,7 @@
       "reach": "Tu video llegó a muchos espectadores",
       "storystreak": "Historias 7 días seguidos",
       "challenge": "Participación en reto de Shorts aprobada",
+      "challengewin": "Ganaste el reto semanal de Shorts",
       "collab": "Directo en colaboración con @{{user}}",
       "premheld": "Directo programado empezado a tiempo",
       "clip": "Clip de un directo de @{{user}}",
@@ -236,7 +240,11 @@
       "sent": "Enviado a @{{user}}",
       "received": "De @{{user}}",
       "tipSent": "Propina en puntos a @{{user}}",
-      "payout": "Pagado a ti"
+      "payout": "Pagado a ti",
+      "memberJoined": "Te uniste a @{{user}}",
+      "postUnlocked": "Desbloqueaste un video de @{{user}}",
+      "playlistBought": "Compraste una lista",
+      "membersCollected": "Renovaciones de miembros pagadas"
     },
     "empty": "Todavía no hay movimientos de puntos.",
     "more": "Ver más",

@@ -31,7 +31,15 @@
     "bountyDoneLine": "Natapos ni @{name}: {title} ({points} points)",
     "pinnedTag": "Naka-pin",
     "supporterMark": "Supporter ng channel",
-    "stickersRow": "Stickers"
+    "stickersRow": "Stickers",
+    "memberBadgeDefault": "Miyembro",
+    "memberMonths": "{months} buwan",
+    "memberTitle": "{badge}: miyembro nang {months} buwan",
+    "memberLine": "Miyembro na si @{name}!",
+    "membersOnlyChat": "🔒 Mga miyembro lang ng channel na ito ang puwedeng mag-chat ngayon.",
+    "membersOnlyChatOn": "Chat para lang sa mga miyembro",
+    "membersOnlyPoll": "Para lang sa mga miyembro",
+    "membersOnlyVote": "Mga miyembro lang ng channel na ito ang puwedeng sumali."
   },
   "replay": {
     "tab": "Replay ng live chat",

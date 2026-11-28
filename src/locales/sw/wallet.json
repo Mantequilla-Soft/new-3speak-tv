@@ -139,7 +139,9 @@
       "first": "Video, Short, hadithi, podikasti na mtiririko wako wa kwanza",
       "storystreak": "Hadithi kwa siku 7 mfululizo",
       "challenge": "Ushiriki ulioidhinishwa kwenye changamoto ya Shorts",
+      "challengewin": "Kushinda shindano la Shorts la wiki: ingizo lililoidhinishwa lenye muda mwingi zaidi wa kutazamwa wa kipekee",
       "premheld": "Kuanza mtiririko uliopangwa kwa wakati",
+      "members": "Wanachama wanaojiunga na chaneli yako au kununua video na orodha zako za kucheza kwa 3SP",
       "tag": "Kuweka lebo kwenye video",
       "pollvote": "Kupiga kura kwenye kura ya maoni ya mtiririko",
       "reply": "Mtayarishi anapojibu maoni yako",
@@ -171,7 +173,8 @@
       "perMinuteUpTo": "{{n}} kwa dakika, hadi {{max}} kwa siku",
       "streak": "{{a}} siku ya 7, {{b}} siku ya 30",
       "tip": "{{n}} pamoja na {{per}} kwa kila HBD",
-      "tipMax": "{{n}} pamoja na {{per}} kwa kila HBD, hadi {{max}}"
+      "tipMax": "{{n}} pamoja na {{per}} kwa kila HBD, hadi {{max}}",
+      "yourPrice": "Bei unayoweka"
     },
     "historyTitle": "Historia ya pointi",
     "history": {
@@ -212,6 +215,7 @@
       "reach": "Video yako iliwafikia watazamaji wengi",
       "storystreak": "Hadithi kwa siku 7 mfululizo",
       "challenge": "Ushiriki wa changamoto ya Shorts umeidhinishwa",
+      "challengewin": "Umeshinda shindano la Shorts la wiki",
       "collab": "Mtiririko wa ushirikiano na @{{user}}",
       "premheld": "Ulianza mtiririko uliopangwa kwa wakati",
       "clip": "Ulikata klipu ya mtiririko wa @{{user}}",
@@ -234,7 +238,11 @@
       "sent": "Zimetumwa kwa @{{user}}",
       "received": "Kutoka kwa @{{user}}",
       "tipSent": "Bakshishi ya pointi kwa @{{user}}",
-      "payout": "Umelipwa wewe"
+      "payout": "Umelipwa wewe",
+      "memberJoined": "Umejiunga na @{{user}}",
+      "postUnlocked": "Umefungua video ya @{{user}}",
+      "playlistBought": "Umenunua orodha ya kucheza",
+      "membersCollected": "Malipo ya kusasisha uanachama yamelipwa"
     },
     "empty": "Bado hakuna miamala ya pointi.",
     "more": "Onyesha zaidi",

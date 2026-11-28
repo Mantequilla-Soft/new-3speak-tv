@@ -92,5 +92,6 @@
   "readAloudLocalOnly": "Alleen op dit apparaat bewaard: deze server slaat de instelling nog niet op, dus kijkers kunnen nog steeds voorleesberichten kopen.",
   "buyMinutes": "+{minutes} min voor {points} punten",
   "buyMinutesBusy": "Tijd toevoegen…",
-  "minutesAdded": "{minutes} minuten extra voor vandaag."
+  "minutesAdded": "{minutes} minuten extra voor vandaag.",
+  "memberDiscount": "Leden krijgen {pct}% korting"
 }

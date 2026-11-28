@@ -31,7 +31,15 @@
     "bountyDoneLine": "@{name} পূরণ করেছেন: {title} ({points} পয়েন্ট)",
     "pinnedTag": "পিন করা",
     "supporterMark": "চ্যানেল সমর্থক",
-    "stickersRow": "স্টিকার"
+    "stickersRow": "স্টিকার",
+    "memberBadgeDefault": "সদস্য",
+    "memberMonths": "{months} মাস",
+    "memberTitle": "{badge}: {months} মাস ধরে সদস্য",
+    "memberLine": "@{name} এইমাত্র সদস্য হয়েছেন!",
+    "membersOnlyChat": "🔒 এখন শুধু এই চ্যানেলের সদস্যরা চ্যাট করতে পারেন।",
+    "membersOnlyChatOn": "শুধু সদস্যদের চ্যাট",
+    "membersOnlyPoll": "শুধু সদস্যদের জন্য",
+    "membersOnlyVote": "শুধু এই চ্যানেলের সদস্যরা অংশ নিতে পারেন।"
   },
   "replay": {
     "tab": "লাইভ চ্যাট রিপ্লে",

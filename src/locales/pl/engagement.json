@@ -126,10 +126,8 @@
     "saveFailed": "Nie udało się zapisać listy gości",
     "invalidAccounts": "Nieprawidłowe konta Hive: {{names}}",
     "title": "🔒 Lista gości",
-    "hint": "Te konta mogą oglądać bez 3Speak Pro. Lista jest przechowywana prywatnie na naszych serwerach i nigdy nie jest publikowana w twoim poście.",
     "notRegistered": "Ten film nie został jeszcze przetworzony. Listę możesz edytować, gdy to nastąpi.",
     "placeholder": "nazwa_użytkownika, inny.użytkownik",
-    "empty": "Nikogo jeszcze nie ma. Tylko subskrybenci Pro mogą to obejrzeć.",
     "removeAria": "Usuń {{name}}"
   },
   "voters": {

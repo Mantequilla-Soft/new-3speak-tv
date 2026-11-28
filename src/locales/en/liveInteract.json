@@ -31,7 +31,15 @@
     "bountyDoneLine": "@{name} completed: {title} ({points} points)",
     "pinnedTag": "Pinned",
     "supporterMark": "Channel supporter",
-    "stickersRow": "Stickers"
+    "stickersRow": "Stickers",
+    "memberBadgeDefault": "Member",
+    "memberMonths": "{months} mo",
+    "memberTitle": "{badge}: member for {months} months",
+    "memberLine": "@{name} just became a member!",
+    "membersOnlyChat": "🔒 Only members of this channel can chat right now.",
+    "membersOnlyChatOn": "Members-only chat",
+    "membersOnlyPoll": "Members only",
+    "membersOnlyVote": "Only members of this channel can take part."
   },
   "replay": {
     "tab": "Live chat replay",

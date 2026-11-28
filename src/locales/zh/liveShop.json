@@ -92,5 +92,6 @@
   "readAloudLocalOnly": "只保存在此设备上：这个服务器暂时不保存该设置，所以观众仍然可以购买朗读消息。",
   "buyMinutes": "+{minutes} 分钟，{points} 积分",
   "buyMinutesBusy": "正在增加时间…",
-  "minutesAdded": "今天多了 {minutes} 分钟。"
+  "minutesAdded": "今天多了 {minutes} 分钟。",
+  "memberDiscount": "会员享 {pct}% 优惠"
 }

@@ -55,6 +55,8 @@ import { Icon } from "../components/v2/Icon";
 import { ProfileTile, ProfileMoreMenu, ProfileTabs, ProfileSearch, ProfileSearchResults } from "../components/Userprofilepage/ProfileActions";
 import { requestLayoutEdit } from "../lib/profileLayout";
 import { useTranslation } from "react-i18next";
+import MembersWall from "../components/memberships/MembersWall";
+import { useMembershipSettings } from "../hooks/useMemberships";
 const CommentInbox = React.lazy(() => import("../components/CommentInbox/CommentInbox"));
 const CurationView = React.lazy(() => import("./Curation").then((m) => ({ default: m.CurationView })));
 
@@ -83,6 +85,7 @@ function ProfilePage() {
     if (tab === 'playlists') return 'playlists';
     if (tab === 'shorts') return 'shorts';
     if (tab === 'members') return 'members';
+    if (tab === 'wall') return 'wall';
     // `supporters` was the members-only shelf's old id; it now means tippers.
     if (tab === 'supports' || tab === 'supporters') return 'supports';
     if (tab === 'audio') return 'audio';
@@ -102,6 +105,7 @@ function ProfilePage() {
     if (tab === 'playlists') setShow('playlists');
     else if (tab === 'shorts') setShow('shorts');
     else if (tab === 'members') setShow('members');
+    else if (tab === 'wall') setShow('wall');
     else if (tab === 'supports' || tab === 'supporters') setShow('supports');
     else if (tab === 'audio') setShow('audio');
     else if (tab === 'community') setShow('community');
@@ -399,6 +403,9 @@ function ProfilePage() {
   });
   const gatedVideos = gatedData?.videos || [];
   const hasGated = gatedVideos.length > 0;
+  // Your members wall, when you show one (Memberships studio, perk `wall`).
+  const { data: membershipSettings } = useMembershipSettings(user);
+  const hasWall = !!membershipSettings?.perks?.wall;
 
   // Tips on your videos: always a tab here (this page is only ever your own
   // profile, so it's where you find out the feature exists).
@@ -558,6 +565,7 @@ function ProfilePage() {
     streamCount > 0 && { value: 'streams', label: t('profile.tabs.streams') },
     { value: 'supports', label: t('profile.tabs.supporters') },
     hasGated && { value: 'members', label: t('profile.tabs.members') },
+    hasWall && { value: 'wall', label: t('memberships.wall.tab') },
     { value: 'curation', label: t('curation.page.title') },
     { value: 'links', label: t('profile.tabs.links') },
     { value: 'stats', label: t('profile.tabs.analytics') },
@@ -760,6 +768,8 @@ function ProfilePage() {
           ) : (
             <Card3 windowed videos={shortsVideos} loading={isFetchingNextShortsPage} linkPrefix="/shorts" linkQuery={`&user=${user}`} getViewCount={getViewCount} shortsGrid />
           )
+        ) : show === "wall" ? (
+          <MembersWall channel={user} />
         ) : show === "members" ? (
           isGatedLoading ? (
             <BarLoader />

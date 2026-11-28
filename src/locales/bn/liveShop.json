@@ -92,5 +92,6 @@
   "readAloudLocalOnly": "শুধু এই ডিভাইসে সেভ করা: এই সার্ভার এখনও সেটিংটি রাখে না, তাই দর্শকেরা এখনও জোরে পড়া মেসেজ কিনতে পারেন।",
   "buyMinutes": "{points} পয়েন্টে +{minutes} মিনিট",
   "buyMinutesBusy": "সময় যোগ হচ্ছে…",
-  "minutesAdded": "আজকের জন্য আরও {minutes} মিনিট।"
+  "minutesAdded": "আজকের জন্য আরও {minutes} মিনিট।",
+  "memberDiscount": "সদস্যরা {pct}% ছাড় পান"
 }

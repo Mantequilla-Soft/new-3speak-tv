@@ -237,7 +237,6 @@
       "invalidNames": "Hindi valid na Hive name: {{names}}",
       "missingAccounts": "Walang ganitong Hive account: {{names}}",
       "title": "Guest list",
-      "note": "Puwedeng manood ang mga Hive account na ito kahit walang 3Speak Pro. Pribadong nakatago ang listahan sa mga server namin at hindi kailanman ipa-publish sa post mo, kaya walang makakaalam kung kanino mo ito ibinahagi.",
       "placeholder": "username, another.user",
       "checking": "Tinitingnan…",
       "remove": "Alisin si {{name}}"
@@ -314,11 +313,7 @@
       "hintOff": "Banner at ticker lang sa video na ito."
     },
     "gated": {
-      "label": "Para lang sa mga miyembro",
-      "info": "Ine-encrypt ang video na ito para mga 3Speak Pro subscriber lang ang makapanood. May kasamang <b>10 segundong hindi naka-encrypt na preview</b> na ipa-publish, kaya may trailer pa rin ang post kahit saan sa Hive. Ang pamagat, description at tags mo ay ordinaryong content ng Hive post at <b>hindi naka-encrypt</b>: ang video lang. <b>Hindi na ito mababago pagkatapos ng upload.</b>",
-      "withGuests_one": "Pro subscribers + {{count}} guest.",
-      "withGuests_other": "Pro subscribers + {{count}} guests.",
-      "hint": "Naka-encrypt para sa mga Pro subscriber. Hindi na mababago pagkatapos mag-upload."
+      "label": "Para lang sa mga miyembro"
     },
     "trailer": {
       "label": "Channel trailer",

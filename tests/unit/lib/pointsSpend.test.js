@@ -48,6 +48,22 @@ describe('spendPoints', () => {
     expect(out).toEqual({ ok: true, body: { promotedUntil: 'x' } })
   })
 
+  it('two 428s (approve, then pay) put each txid in the field the server names', async () => {
+    const approve = ['custom_json', { id: 'vsc.call', json: '{"action":"approve"}' }]
+    const pay = ['custom_json', { id: 'vsc.call', json: '{"action":"pay_offer"}' }]
+    const f = fetchQueue(
+      answer(428, { code: 'sign', op: approve, txField: 'approveTx', step: 'approve' }),
+      answer(428, { code: 'sign', op: pay, txField: 'payTx', step: 'pay' }),
+      answer(201, { payment: { kind: 'join' }, balance: 5 }),
+    )
+    const sign = vi.fn().mockResolvedValueOnce('txA').mockResolvedValueOnce('txB')
+    const out = await spend({ sign })
+    expect(sign.mock.calls).toEqual([[[approve]], [[pay]]])
+    expect(JSON.parse(f.mock.calls[1][1].body)).toEqual({ author: 'badadib', permlink: 'abc', days: 2, approveTx: 'txA' })
+    expect(JSON.parse(f.mock.calls[2][1].body)).toEqual({ author: 'badadib', permlink: 'abc', days: 2, approveTx: 'txA', payTx: 'txB' })
+    expect(out).toEqual({ ok: true, body: { payment: { kind: 'join' }, balance: 5 } })
+  })
+
   it('a 428 without a signer, or a wallet that refuses, is a sign error', async () => {
     fetchQueue(answer(428, { code: 'sign', op: ['custom_json', {}], message: 'Sign it.' }))
     expect(await spend()).toEqual({ ok: false, code: 'sign', message: 'Sign it.' })

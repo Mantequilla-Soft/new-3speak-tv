@@ -38,6 +38,8 @@ export const POINTS_KIND = {
   reach: { icon: 'trending_up', key: 'reach', ref: 'post' },
   storystreak: { icon: 'auto_stories', key: 'storystreak' },
   challenge: { icon: 'trophy', key: 'challenge', ref: 'post' },
+  // The week's Shorts challenge winner (the approved entry with the most unique watch time).
+  challengewin: { icon: 'emoji_events', key: 'challengewin', ref: 'post' },
   collab: { icon: 'diversity_3', key: 'collab', ref: 'user' },
   premheld: { icon: 'schedule', key: 'premheld' },
   clip: { icon: 'content_cut', key: 'clip', ref: 'user' },
@@ -56,7 +58,11 @@ export const POINTS_KIND = {
   party: { icon: 'celebration', key: 'party' },
   quest: { icon: 'checklist', key: 'quest' },
   // Points sent to or from another account (hangouts POST /points/transfer):
-  // the ref is the other account, or the post a points tip was for.
+  // the ref is the other account, or the post a points tip was for. Channel
+  // memberships move points this way too (hangouts lib/membershipPay.ts): the
+  // payer's row has 'member:<channel>', 'post:<author>/<permlink>' or
+  // 'playlist:<id>', the creator's row the payer's name, and a collect of
+  // members' renewals 'collect:<offerId>' (see membershipRef).
   transfer: { icon: 'send', iconIn: 'south_west', key: 'transfer', ref: 'transfer' },
   // Points a held shop order paid out (a stream challenge to its host, a
   // requested video to its creator); the ref is the shop's 'shop:<item>:...'.
@@ -67,7 +73,26 @@ const ACCOUNT_RE = /^[a-z][a-z0-9.-]{2,15}$/;
 const POST_RE = /^([a-z][a-z0-9.-]{2,15})\/([^\s/]+)$/;
 
 /** Who a movement names: a remix's ref is the source post (author/permlink). */
+/**
+ * A membership movement's ref: { type: 'member', channel } | { type: 'post',
+ * author, permlink } | { type: 'playlist', id } | { type: 'collect' }, or null.
+ */
+export function membershipRef(item) {
+  if (item?.kind !== 'transfer') return null;
+  const ref = String(item?.ref || '');
+  let m = /^member:([a-z][a-z0-9.-]{2,15})$/.exec(ref);
+  if (m) return { type: 'member', channel: m[1] };
+  m = /^post:([a-z][a-z0-9.-]{2,15})\/([^\s/]+)$/.exec(ref);
+  if (m) return { type: 'post', author: m[1], permlink: m[2] };
+  m = /^playlist:([\w-]{1,64})$/.exec(ref);
+  if (m) return { type: 'playlist', id: m[1] };
+  if (/^collect:\d+$/.test(ref)) return { type: 'collect' };
+  return null;
+}
+
 export function pointsRefUser(item) {
+  const mem = membershipRef(item);
+  if (mem) return mem.channel || mem.author || '';
   const ref = item?.ref || '';
   const kind = POINTS_KIND[item?.kind]?.ref;
   return kind === 'post' || kind === 'transfer' ? ref.split('/')[0] : ref;
@@ -88,6 +113,11 @@ export function pointsRefLink(item) {
     }
     case 'user': return ACCOUNT_RE.test(ref) ? { type: 'user', user: ref } : null;
     case 'transfer': {
+      const mem = membershipRef(item);
+      if (mem?.type === 'member') return { type: 'user', user: mem.channel };
+      if (mem?.type === 'post') return { type: 'post', author: mem.author, permlink: mem.permlink };
+      if (mem?.type === 'playlist') return { type: 'playlist', id: mem.id };
+      if (mem) return null;
       const m = POST_RE.exec(ref);
       if (m) return { type: 'post', author: m[1], permlink: m[2] };
       return ACCOUNT_RE.test(ref) ? { type: 'user', user: ref } : null;

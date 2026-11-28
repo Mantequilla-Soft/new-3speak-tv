@@ -31,7 +31,15 @@
     "bountyDoneLine": "@{name} menyelesaikan: {title} ({points} poin)",
     "pinnedTag": "Disematkan",
     "supporterMark": "Pendukung channel",
-    "stickersRow": "Stiker"
+    "stickersRow": "Stiker",
+    "memberBadgeDefault": "Anggota",
+    "memberMonths": "{months} bln",
+    "memberTitle": "{badge}: anggota selama {months} bulan",
+    "memberLine": "@{name} baru saja menjadi anggota!",
+    "membersOnlyChat": "🔒 Saat ini hanya anggota channel ini yang bisa mengobrol.",
+    "membersOnlyChatOn": "Obrolan khusus anggota",
+    "membersOnlyPoll": "Khusus anggota",
+    "membersOnlyVote": "Hanya anggota channel ini yang bisa ikut."
   },
   "replay": {
     "tab": "Tayangan ulang obrolan live",

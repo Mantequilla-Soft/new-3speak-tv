@@ -91,6 +91,7 @@ import { isTypingTarget, volumeAfter, percentSeekTarget, captionToggleTarget, ar
 import MadeFromThis from "../MadeFromThis/MadeFromThis";
 import StreamChapters from "../openpods/StreamChapters";
 import { audioVersionUpload, makeAudioVersion } from "../../lib/audioVersion";
+import JoinMembershipButton from '../memberships/JoinMembershipButton';
 const QuoteCardModal = lazy(() => import("../QuoteCard/QuoteCardModal"));
 
 // Every toast from this module is headed "Video"; the message becomes the
@@ -1647,6 +1648,10 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
       {t('watch.actions.support', { name: videoDetails?.author?.id || author })}
     </UiButton>
   ) : null;
+  // "Join" the channel (memberships), under Support; nothing while it takes no members.
+  const joinButton = !isOwner && !postIsOffChain ? (
+    <JoinMembershipButton channel={videoDetails?.author?.id || author} variant="secondary" size={44} block className="wv2-join-btn" />
+  ) : null;
   const boostCount = boostWall.data?.count || undefined;
   const openBoost = () => { videoControls?.onPause?.(); setIsBoostOpen(true); };
   const boostsPane = hasBoosts ? (
@@ -1741,6 +1746,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
         <>
           <SupportersPane author={author} avatars />
           {supportButton}
+          {joinButton}
         </>
       ),
     },
@@ -2514,6 +2520,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
                 {creditTab === 'supporters' ? <SupportersPane author={author} avatars /> : creditTab === 'boosts' && boostsPane ? boostsPane : votersPane}
               </div>
               {creditTab !== 'boosts' && supportButton}
+              {creditTab !== 'boosts' && joinButton}
             </div>
           </aside>
         )}

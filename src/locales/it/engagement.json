@@ -125,10 +125,8 @@
     "saveFailed": "Impossibile salvare l'elenco ospiti",
     "invalidAccounts": "Account Hive non validi: {{names}}",
     "title": "🔒 Elenco ospiti",
-    "hint": "Questi account possono guardare senza 3Speak Pro. L'elenco resta privato sui nostri server e non viene mai pubblicato nel tuo post.",
     "notRegistered": "Questo video non ha ancora finito l'elaborazione. Potrai modificare l'elenco quando sarà pronto.",
     "placeholder": "nomeutente, altro.utente",
-    "empty": "Ancora nessuno. Solo gli abbonati Pro possono guardarlo.",
     "removeAria": "Rimuovi {{name}}"
   },
   "voters": {

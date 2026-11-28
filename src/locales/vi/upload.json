@@ -237,7 +237,6 @@
       "invalidNames": "Không phải tên Hive hợp lệ: {{names}}",
       "missingAccounts": "Không có tài khoản Hive nào như vậy: {{names}}",
       "title": "Danh sách khách",
-      "note": "Các tài khoản Hive này có thể xem mà không cần 3Speak Pro. Danh sách được giữ riêng tư trên máy chủ của chúng tôi và không bao giờ được công bố trong bài đăng của bạn, nên không ai biết bạn đã chia sẻ với ai.",
       "placeholder": "username, another.user",
       "checking": "Đang kiểm tra…",
       "remove": "Gỡ {{name}}"
@@ -313,10 +312,7 @@
       "hintOff": "Video này chỉ có banner và ticker."
     },
     "gated": {
-      "label": "Chỉ dành cho thành viên",
-      "info": "Mã hóa video này để chỉ người đăng ký 3Speak Pro mới phát được. Một <b>bản xem trước 10 giây không mã hóa</b> được xuất bản kèm theo, nên bài đăng vẫn hiển thị đoạn giới thiệu ở mọi nơi trên Hive. Tiêu đề, mô tả và thẻ của bạn là nội dung bài đăng Hive thông thường và <b>không được mã hóa</b>: chỉ có video được mã hóa. <b>Không thể thay đổi sau khi tải lên.</b>",
-      "withGuests_other": "Người đăng ký Pro + {{count}} khách.",
-      "hint": "Được mã hóa cho người đăng ký Pro. Không thể thay đổi sau khi tải lên."
+      "label": "Chỉ dành cho thành viên"
     },
     "trailer": {
       "label": "Video giới thiệu kênh",

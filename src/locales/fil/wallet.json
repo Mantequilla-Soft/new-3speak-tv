@@ -139,7 +139,9 @@
       "first": "Ang una mong video, Short, story, podcast at stream",
       "storystreak": "Story nang 7 araw nang sunod-sunod",
       "challenge": "Naaprubahang entry sa Shorts challenge",
+      "challengewin": "Pagkapanalo sa lingguhang Shorts challenge: ang aprubadong entry na may pinakamaraming unique na watch time",
       "premheld": "Pagsisimula ng naka-schedule na stream sa oras",
+      "members": "Mga miyembrong sumasali sa channel mo o bumibili ng mga video at playlist mo gamit ang 3SP",
       "tag": "Pag-tag ng video",
       "pollvote": "Pagboto sa poll ng stream",
       "reply": "Pagsagot ng creator sa comment mo",
@@ -171,7 +173,8 @@
       "perMinuteUpTo": "{{n}} kada minuto, hanggang {{max}} kada araw",
       "streak": "{{a}} sa ika-7 araw, {{b}} sa ika-30 araw",
       "tip": "{{n}} dagdag ang {{per}} kada HBD",
-      "tipMax": "{{n}} dagdag ang {{per}} kada HBD, hanggang {{max}}"
+      "tipMax": "{{n}} dagdag ang {{per}} kada HBD, hanggang {{max}}",
+      "yourPrice": "Ang presyong itinakda mo"
     },
     "historyTitle": "History ng points",
     "history": {
@@ -212,6 +215,7 @@
       "reach": "Naabot ng video mo ang maraming manonood",
       "storystreak": "Mga story nang 7 araw nang sunod-sunod",
       "challenge": "Naaprubahan ang entry sa Shorts challenge",
+      "challengewin": "Nanalo sa lingguhang Shorts challenge",
       "collab": "Collab stream kasama si @{{user}}",
       "premheld": "Sinimulan sa oras ang naka-schedule na stream",
       "clip": "Nag-clip ng stream ni @{{user}}",
@@ -234,7 +238,11 @@
       "sent": "Ipinadala kay @{{user}}",
       "received": "Mula kay @{{user}}",
       "tipSent": "Points tip kay @{{user}}",
-      "payout": "Ibinayad sa iyo"
+      "payout": "Ibinayad sa iyo",
+      "memberJoined": "Sumali sa @{{user}}",
+      "postUnlocked": "Na-unlock ang video ni @{{user}}",
+      "playlistBought": "Bumili ng playlist",
+      "membersCollected": "Naibayad ang mga renewal ng miyembro"
     },
     "empty": "Wala pang galaw ng points.",
     "more": "Ipakita pa",

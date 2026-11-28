@@ -137,7 +137,9 @@
       "first": "你的第一个视频、短视频、快拍、播客和直播",
       "storystreak": "连续 7 天发布快拍",
       "challenge": "短视频挑战作品获得通过",
+      "challengewin": "赢得每周短视频挑战：独立观看时长最多的已通过作品",
       "premheld": "准时开始预定的直播",
+      "members": "用 3SP 加入你的频道或购买你的视频和播放列表的会员",
       "tag": "给视频添加标签",
       "pollvote": "参与直播投票",
       "reply": "创作者回复你的评论",
@@ -169,7 +171,8 @@
       "perMinuteUpTo": "每分钟 {{n}}，每天最多 {{max}}",
       "streak": "第 7 天 {{a}}，第 30 天 {{b}}",
       "tip": "{{n}}，每 HBD 另加 {{per}}",
-      "tipMax": "{{n}}，每 HBD 另加 {{per}}，最多 {{max}}"
+      "tipMax": "{{n}}，每 HBD 另加 {{per}}，最多 {{max}}",
+      "yourPrice": "你设定的价格"
     },
     "historyTitle": "积分记录",
     "history": {
@@ -210,6 +213,7 @@
       "reach": "你的视频获得了很多观看",
       "storystreak": "连续 7 天发布快拍",
       "challenge": "短视频挑战作品已通过",
+      "challengewin": "赢得每周短视频挑战",
       "collab": "与 @{{user}} 合作直播",
       "premheld": "准时开始了预定的直播",
       "clip": "剪辑了 @{{user}} 的直播",
@@ -232,7 +236,11 @@
       "sent": "发送给 @{{user}}",
       "received": "来自 @{{user}}",
       "tipSent": "积分打赏 @{{user}}",
-      "payout": "已付给你"
+      "payout": "已付给你",
+      "memberJoined": "加入了 @{{user}}",
+      "postUnlocked": "解锁了 @{{user}} 的视频",
+      "playlistBought": "购买了播放列表",
+      "membersCollected": "会员续费已支付"
     },
     "empty": "暂无积分变动。",
     "more": "显示更多",

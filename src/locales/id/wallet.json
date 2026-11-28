@@ -137,7 +137,9 @@
       "first": "Video, Short, story, podcast, dan siaran pertamamu",
       "storystreak": "Story 7 hari berturut-turut",
       "challenge": "Entri tantangan Shorts yang disetujui",
+      "challengewin": "Memenangkan tantangan Shorts mingguan: entri disetujui dengan waktu tonton unik terbanyak",
       "premheld": "Memulai siaran terjadwal tepat waktu",
+      "members": "Anggota yang bergabung ke kanalmu atau membeli video dan playlist-mu dengan 3SP",
       "tag": "Memberi tag pada video",
       "pollvote": "Memberi suara di polling siaran",
       "reply": "Kreator membalas komentarmu",
@@ -169,7 +171,8 @@
       "perMinuteUpTo": "{{n}} per menit, hingga {{max}} per hari",
       "streak": "{{a}} di hari ke-7, {{b}} di hari ke-30",
       "tip": "{{n}} plus {{per}} per HBD",
-      "tipMax": "{{n}} plus {{per}} per HBD, hingga {{max}}"
+      "tipMax": "{{n}} plus {{per}} per HBD, hingga {{max}}",
+      "yourPrice": "Harga yang kamu tentukan"
     },
     "historyTitle": "Riwayat poin",
     "history": {
@@ -210,6 +213,7 @@
       "reach": "Videomu menjangkau banyak penonton",
       "storystreak": "Story 7 hari berturut-turut",
       "challenge": "Entri tantangan Shorts disetujui",
+      "challengewin": "Memenangkan tantangan Shorts mingguan",
       "collab": "Siaran kolaborasi dengan @{{user}}",
       "premheld": "Memulai siaran terjadwal tepat waktu",
       "clip": "Membuat klip siaran @{{user}}",
@@ -232,7 +236,11 @@
       "sent": "Dikirim ke @{{user}}",
       "received": "Dari @{{user}}",
       "tipSent": "Tip poin ke @{{user}}",
-      "payout": "Dibayarkan kepadamu"
+      "payout": "Dibayarkan kepadamu",
+      "memberJoined": "Bergabung dengan @{{user}}",
+      "postUnlocked": "Membuka video dari @{{user}}",
+      "playlistBought": "Membeli playlist",
+      "membersCollected": "Perpanjangan anggota dibayarkan"
     },
     "empty": "Belum ada pergerakan poin.",
     "more": "Tampilkan lebih banyak",

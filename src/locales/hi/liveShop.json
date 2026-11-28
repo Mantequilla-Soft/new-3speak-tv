@@ -92,5 +92,6 @@
   "readAloudLocalOnly": "सिर्फ़ इस डिवाइस पर सेव है: यह सर्वर अभी यह सेटिंग सेव नहीं करता, इसलिए दर्शक अब भी पढ़कर सुनाए जाने वाले मैसेज खरीद सकते हैं।",
   "buyMinutes": "{points} पॉइंट में +{minutes} मिनट",
   "buyMinutesBusy": "समय जोड़ा जा रहा है…",
-  "minutesAdded": "आज के लिए {minutes} मिनट और।"
+  "minutesAdded": "आज के लिए {minutes} मिनट और।",
+  "memberDiscount": "सदस्यों को {pct}% छूट"
 }

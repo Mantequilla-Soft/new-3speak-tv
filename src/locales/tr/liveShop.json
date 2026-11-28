@@ -92,5 +92,6 @@
   "readAloudLocalOnly": "Yalnızca bu cihazda tutuluyor: bu sunucu ayarı henüz saklamıyor, bu yüzden izleyiciler hâlâ sesli okunan mesaj satın alabilir.",
   "buyMinutes": "{points} puana +{minutes} dk",
   "buyMinutesBusy": "Süre ekleniyor…",
-  "minutesAdded": "Bugün için {minutes} dakika daha."
+  "minutesAdded": "Bugün için {minutes} dakika daha.",
+  "memberDiscount": "Üyelere %{pct} indirim"
 }

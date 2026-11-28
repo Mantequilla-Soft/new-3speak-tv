@@ -124,10 +124,8 @@
     "saveFailed": "Misafir listesi kaydedilemedi",
     "invalidAccounts": "Geçerli Hive hesabı değil: {{names}}",
     "title": "🔒 Misafir listesi",
-    "hint": "Bu hesaplar 3Speak Pro olmadan izleyebilir. Sunucularımızda gizli tutulur, gönderinde asla yayınlanmaz.",
     "notRegistered": "Bu videonun işlenmesi henüz bitmedi. Bittiğinde listeyi yine düzenleyebilirsin.",
     "placeholder": "kullaniciadi, baska.kullanici",
-    "empty": "Henüz kimse yok. Bunu yalnızca Pro aboneleri izleyebilir.",
     "removeAria": "{{name}} kaldır"
   },
   "voters": {

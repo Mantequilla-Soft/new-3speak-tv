@@ -92,5 +92,6 @@
   "readAloudLocalOnly": "Kept on this device only: this server does not store the setting yet, so viewers can still buy read-aloud messages.",
   "buyMinutes": "+{minutes} min for {points} points",
   "buyMinutesBusy": "Adding time…",
-  "minutesAdded": "{minutes} more minutes for today."
+  "minutesAdded": "{minutes} more minutes for today.",
+  "memberDiscount": "Members get {pct}% off"
 }

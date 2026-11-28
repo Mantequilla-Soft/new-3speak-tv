@@ -31,10 +31,7 @@
   "gated": {
     "title": "Alleen voor leden",
     "checkFailed": "We konden je abonnement nu niet bevestigen. Probeer het zo opnieuw.",
-    "preview": "Je bekijkt een gratis voorproefje",
-    "previewSub": "3Speak Pro ontgrendelt de volledige video.",
-    "subscribersOnly": "Deze video is beschikbaar voor 3Speak Pro-abonnees.",
-    "cta": "3Speak Pro nemen"
+    "preview": "Je bekijkt een gratis voorproefje"
   },
   "reactions": {
     "show": "Reacties tonen",

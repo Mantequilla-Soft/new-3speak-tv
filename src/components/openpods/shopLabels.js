@@ -21,7 +21,7 @@ export const SHOP_LABEL_KEYS = (
   + 'rewardPrompt rewardEnabled rewardRemove rewardAdd rewardsMax rewardsSave rewardsSaved saving '
   + 'errRewardName errRewardCost bountiesIntro bountiesEmpty bountyBy bountyDone bountyDecline loading '
   + 'readAloudTitle readAloudAlert readAloudSpeech readAloudToggle readAloudHint readAloudLocalOnly '
-  + 'buyMinutes buyMinutesBusy minutesAdded'
+  + 'buyMinutes buyMinutesBusy minutesAdded memberDiscount'
 ).split(' ');
 
 /** The ShopLabels object for `t`, keys whose text is missing left out. */

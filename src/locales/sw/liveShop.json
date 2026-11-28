@@ -92,5 +92,6 @@
   "readAloudLocalOnly": "Imehifadhiwa kwenye kifaa hiki tu: seva hii bado haihifadhi mpangilio huu, kwa hiyo watazamaji bado wanaweza kununua jumbe za kusomwa kwa sauti.",
   "buyMinutes": "+dakika {minutes} kwa pointi {points}",
   "buyMinutesBusy": "Inaongeza muda…",
-  "minutesAdded": "Dakika {minutes} zaidi kwa leo."
+  "minutesAdded": "Dakika {minutes} zaidi kwa leo.",
+  "memberDiscount": "Wanachama wanapata punguzo la {pct}%"
 }

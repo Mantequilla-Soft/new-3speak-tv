@@ -237,7 +237,6 @@
       "invalidNames": "Keine gültigen Hive-Namen: {{names}}",
       "missingAccounts": "Kein solches Hive-Konto: {{names}}",
       "title": "Gästeliste",
-      "note": "Diese Hive-Konten können ohne 3Speak Pro zuschauen. Die Liste bleibt privat auf unseren Servern und wird nie in deinem Post veröffentlicht, sodass niemand sehen kann, mit wem du das Video geteilt hast.",
       "placeholder": "benutzername, anderer.nutzer",
       "checking": "Wird geprüft…",
       "remove": "{{name}} entfernen"
@@ -314,11 +313,7 @@
       "hintOff": "Auf diesem Video nur Banner und Ticker."
     },
     "gated": {
-      "label": "Nur für Mitglieder",
-      "info": "Verschlüsselt dieses Video, sodass nur 3Speak-Pro-Abonnenten es abspielen können. Zusätzlich wird eine <b>unverschlüsselte Vorschau von 10 Sekunden</b> veröffentlicht, damit der Post überall auf Hive trotzdem einen Trailer zeigt. Titel, Beschreibung und Tags sind normale Hive-Post-Inhalte und <b>nicht verschlüsselt</b>: Nur das Video ist es. <b>Das kann nach dem Upload nicht mehr geändert werden.</b>",
-      "withGuests_one": "Pro-Abonnenten + {{count}} Gast.",
-      "withGuests_other": "Pro-Abonnenten + {{count}} Gäste.",
-      "hint": "Für Pro-Abonnenten verschlüsselt. Nach dem Hochladen nicht mehr änderbar."
+      "label": "Nur für Mitglieder"
     },
     "trailer": {
       "label": "Kanaltrailer",

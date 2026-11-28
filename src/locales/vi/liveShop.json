@@ -92,5 +92,6 @@
   "readAloudLocalOnly": "Chỉ lưu trên thiết bị này: máy chủ này chưa lưu cài đặt, nên người xem vẫn có thể mua tin nhắn đọc to.",
   "buyMinutes": "+{minutes} phút với {points} điểm",
   "buyMinutesBusy": "Đang thêm thời gian…",
-  "minutesAdded": "Thêm {minutes} phút cho hôm nay."
+  "minutesAdded": "Thêm {minutes} phút cho hôm nay.",
+  "memberDiscount": "Thành viên được giảm {pct}%"
 }

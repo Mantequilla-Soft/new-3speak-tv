@@ -31,7 +31,15 @@
     "bountyDoneLine": "@{name} 完成了：{title}（{points} 积分）",
     "pinnedTag": "已置顶",
     "supporterMark": "频道支持者",
-    "stickersRow": "贴纸"
+    "stickersRow": "贴纸",
+    "memberBadgeDefault": "会员",
+    "memberMonths": "{months} 个月",
+    "memberTitle": "{badge}：已成为会员 {months} 个月",
+    "memberLine": "@{name} 刚刚成为会员！",
+    "membersOnlyChat": "🔒 目前只有此频道的会员可以聊天。",
+    "membersOnlyChatOn": "仅限会员聊天",
+    "membersOnlyPoll": "仅限会员",
+    "membersOnlyVote": "只有此频道的会员可以参与。"
   },
   "replay": {
     "tab": "直播聊天回放",

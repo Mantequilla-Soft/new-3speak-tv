@@ -137,7 +137,9 @@
       "first": "Video, Short, tin, podcast và buổi phát đầu tiên của bạn",
       "storystreak": "Đăng tin 7 ngày liên tiếp",
       "challenge": "Bài dự thi thử thách Shorts được duyệt",
+      "challengewin": "Thắng thử thách Shorts hằng tuần: bài dự thi được duyệt có nhiều thời gian xem riêng biệt nhất",
       "premheld": "Bắt đầu buổi phát đã lên lịch đúng giờ",
+      "members": "Thành viên tham gia kênh của bạn hoặc mua video và danh sách phát của bạn bằng 3SP",
       "tag": "Gắn thẻ video",
       "pollvote": "Bình chọn trong cuộc thăm dò của buổi phát",
       "reply": "Nhà sáng tạo trả lời bình luận của bạn",
@@ -169,7 +171,8 @@
       "perMinuteUpTo": "{{n}} mỗi phút, tối đa {{max}} mỗi ngày",
       "streak": "{{a}} vào ngày 7, {{b}} vào ngày 30",
       "tip": "{{n}} cộng {{per}} cho mỗi HBD",
-      "tipMax": "{{n}} cộng {{per}} cho mỗi HBD, tối đa {{max}}"
+      "tipMax": "{{n}} cộng {{per}} cho mỗi HBD, tối đa {{max}}",
+      "yourPrice": "Giá do bạn đặt"
     },
     "historyTitle": "Lịch sử điểm",
     "history": {
@@ -210,6 +213,7 @@
       "reach": "Video của bạn đã tiếp cận nhiều người xem",
       "storystreak": "Đăng tin 7 ngày liên tiếp",
       "challenge": "Bài dự thi thử thách Shorts đã được duyệt",
+      "challengewin": "Đã thắng thử thách Shorts hằng tuần",
       "collab": "Phát cộng tác với @{{user}}",
       "premheld": "Đã bắt đầu buổi phát đã lên lịch đúng giờ",
       "clip": "Đã cắt clip buổi phát của @{{user}}",
@@ -232,7 +236,11 @@
       "sent": "Đã gửi cho @{{user}}",
       "received": "Từ @{{user}}",
       "tipSent": "Tip điểm cho @{{user}}",
-      "payout": "Đã trả cho bạn"
+      "payout": "Đã trả cho bạn",
+      "memberJoined": "Đã tham gia @{{user}}",
+      "postUnlocked": "Đã mở khóa video của @{{user}}",
+      "playlistBought": "Đã mua một danh sách phát",
+      "membersCollected": "Đã trả phí gia hạn của thành viên"
     },
     "empty": "Chưa có biến động điểm nào.",
     "more": "Hiện thêm",

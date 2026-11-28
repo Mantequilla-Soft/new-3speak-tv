@@ -31,10 +31,7 @@
   "gated": {
     "title": "Tylko dla członków",
     "checkFailed": "Nie udało się teraz potwierdzić twojej subskrypcji. Spróbuj za chwilę.",
-    "preview": "Oglądasz darmowy podgląd",
-    "previewSub": "3Speak Pro odblokowuje cały film.",
-    "subscribersOnly": "Ten film jest dostępny dla subskrybentów 3Speak Pro.",
-    "cta": "Kup 3Speak Pro"
+    "preview": "Oglądasz darmowy podgląd"
   },
   "reactions": {
     "show": "Pokaż reakcje",

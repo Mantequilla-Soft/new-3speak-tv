@@ -31,7 +31,15 @@
     "bountyDoneLine": "@{name} amekamilisha: {title} (pointi {points})",
     "pinnedTag": "Imebandikwa",
     "supporterMark": "Mfuasi wa chaneli",
-    "stickersRow": "Stika"
+    "stickersRow": "Stika",
+    "memberBadgeDefault": "Mwanachama",
+    "memberMonths": "miezi {months}",
+    "memberTitle": "{badge}: mwanachama kwa miezi {months}",
+    "memberLine": "@{name} amekuwa mwanachama!",
+    "membersOnlyChat": "🔒 Wanachama wa chaneli hii pekee ndio wanaweza kupiga gumzo sasa.",
+    "membersOnlyChatOn": "Gumzo la wanachama pekee",
+    "membersOnlyPoll": "Kwa wanachama pekee",
+    "membersOnlyVote": "Wanachama wa chaneli hii pekee ndio wanaweza kushiriki."
   },
   "replay": {
     "tab": "Marudio ya gumzo la moja kwa moja",

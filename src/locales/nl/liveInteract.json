@@ -31,7 +31,15 @@
     "bountyDoneLine": "@{name} heeft voltooid: {title} ({points} punten)",
     "pinnedTag": "Vastgezet",
     "supporterMark": "Kanaalsupporter",
-    "stickersRow": "Stickers"
+    "stickersRow": "Stickers",
+    "memberBadgeDefault": "Lid",
+    "memberMonths": "{months} mnd",
+    "memberTitle": "{badge}: al {months} maanden lid",
+    "memberLine": "@{name} is net lid geworden!",
+    "membersOnlyChat": "🔒 Alleen leden van dit kanaal kunnen nu chatten.",
+    "membersOnlyChatOn": "Chat alleen voor leden",
+    "membersOnlyPoll": "Alleen voor leden",
+    "membersOnlyVote": "Alleen leden van dit kanaal kunnen meedoen."
   },
   "replay": {
     "tab": "Herhaling van de livechat",

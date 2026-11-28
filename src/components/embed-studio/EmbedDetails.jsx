@@ -23,6 +23,7 @@ import { fetchCreatorAdPrefs } from '../../lib/advertiseData';
 import '../legacy-studio/StudioPage.scss';
 import SettingInfo, { SettingSheet } from './SettingInfo';
 import './EmbedDetails.scss';
+import '../memberships/memberships.scss';
 import { useTranslation, Trans } from 'react-i18next';
 import { SHORT_TITLE_MAX } from '../../utils/shortTitle';
 import { chaptersFromText } from '../../utils/videoTimeline';
@@ -34,6 +35,9 @@ import { CONTENT_LANGUAGES, NO_SPEECH, languageNamer } from '../../utils/content
 import { challengeText, takeJoin, useCurrentChallenge, withChallengeTag } from '../../lib/shortsChallenge';
 import usePublishQuota from '../../hooks/usePublishQuota';
 import PublishLimitNote from '../PublishLimit/PublishLimitNote';
+import { MEMBER_ASSETS, assetLabel, contractPrice, offersMemberships, toLocalInput, validPublicAt } from '../../lib/memberships';
+import { useMembershipSettings } from '../../hooks/useMemberships';
+import { formatDate } from '../../i18n';
 
 // Every toast from this module is headed "Upload"; the message becomes the
 // line under it. See utils/toast.js.
@@ -83,6 +87,8 @@ const tileSwitch = (checked, onChange, label, disabled = false) => (
   </span>
 );
 const chevron = <Icon name="chevron_right" size={20} className="opt-tile__chev" />;
+const NOOP = () => {};
+const NO_ONE_TIME = { on: false, asset: 'hbd', price: '' };
 
 const REWARD_LABELS = {
   default: 'upload.details.rewards.default',
@@ -132,6 +138,10 @@ function EmbedDetails() {
     videoRollsEnabled, setVideoRollsEnabled,
     gated, setGated,
     gatedAllowlist, setGatedAllowlist,
+    // Defaults for callers that hand in a partial context (tests, older drafts).
+    gatedPublicAt = '', setGatedPublicAt = NOOP,
+    storyMembersOnly = false, setStoryMembersOnly = NOOP,
+    postOneTime = NO_ONE_TIME, setPostOneTime = NOOP,
     user,
     isChannelTrailer, setIsChannelTrailer,
     collaborator, setCollaborator,
@@ -158,10 +168,24 @@ function EmbedDetails() {
   }, [gated, isPro, fromStories, user, setGated]);
 
   // Turning the paywall off drops the guest list with it, so a list cannot be
-  // silently attached to an ungated upload.
+  // silently attached to an ungated upload. The early-access date and the
+  // one-time price go with it too.
   useEffect(() => {
     if (!gated && gatedAllowlist.length) setGatedAllowlist([]);
   }, [gated, gatedAllowlist, setGatedAllowlist]);
+  useEffect(() => {
+    if (!gated && gatedPublicAt) setGatedPublicAt('');
+    if (!gated && postOneTime.on) setPostOneTime({ ...postOneTime, on: false });
+  }, [gated, gatedPublicAt, setGatedPublicAt, postOneTime, setPostOneTime]);
+
+  // Channel memberships: members-only Stories need the creator's Stories perk on.
+  const { data: membershipSettings } = useMembershipSettings(user);
+  const storiesForMembers = offersMemberships(membershipSettings) && !!membershipSettings?.perks?.stories;
+  useEffect(() => {
+    if (storyMembersOnly && (!storiesForMembers || !isStory || !fromStories)) setStoryMembersOnly(false);
+  }, [storyMembersOnly, storiesForMembers, isStory, fromStories, setStoryMembersOnly]);
+  const publicAtValid = validPublicAt(gatedPublicAt);
+  const oneTimeValid = !!contractPrice(postOneTime.asset, postOneTime.price);
 
   // Per-video ad opt-out is only offered to a creator whose account carries ads.
   // Read from the checker, the same row the ad server decides on. Hidden until a
@@ -559,11 +583,91 @@ function EmbedDetails() {
           on={!!gated}
           onClick={() => setGated(!gated)}
           label={t('upload.details.gated.label')}
-          info={<Trans i18nKey="upload.details.gated.info" components={{ b: <strong /> }} />}
+          info={<Trans i18nKey="memberships.upload.info" components={{ b: <strong /> }} />}
           hint={gated && gatedAllowlist.length
-            ? t('upload.details.gated.withGuests', { count: gatedAllowlist.length })
-            : t('upload.details.gated.hint')}
+            ? t('memberships.upload.withGuests', { count: gatedAllowlist.length })
+            : t('memberships.upload.hint')}
           control={tileSwitch(gated, setGated, t('upload.details.gated.label'))}
+        />
+      )}
+      {/* 🔐 Early access: members first, everyone from the date picked
+          (sent as public_at with the upload, kept by the gate). */}
+      {!fromStories && gated && isPro && isTestUser(user) && (
+        <OptTile
+          icon="schedule"
+          tone="cyan"
+          on={!!gatedPublicAt}
+          label={t('memberships.earlyAccess.label')}
+          info={t('memberships.earlyAccess.info')}
+          hint={gatedPublicAt && publicAtValid
+            ? t('memberships.earlyAccess.hintOn', { date: formatDate(gatedPublicAt, { dateStyle: 'medium', timeStyle: 'short' }) })
+            : t('memberships.earlyAccess.hintOff')}
+          control={tileSwitch(!!gatedPublicAt, (on) => setGatedPublicAt(on ? new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString() : ''), t('memberships.earlyAccess.label'))}
+          extra={gatedPublicAt ? (
+            <div className="opt-tile__extra" onClick={(e) => e.stopPropagation()}>
+              <input
+                type="datetime-local"
+                className="v2-input"
+                value={toLocalInput(gatedPublicAt)}
+                aria-label={t('memberships.earlyAccess.date')}
+                onChange={(e) => setGatedPublicAt(e.target.value ? new Date(e.target.value).toISOString() : '')}
+              />
+              {!publicAtValid && <span className="v2-field__err" role="alert">{t('memberships.earlyAccess.invalid')}</span>}
+            </div>
+          ) : null}
+        />
+      )}
+      {/* 🔐 One-time unlock: anyone may pay once for this one video. The
+          offer is signed right after publishing. */}
+      {!fromStories && gated && isPro && isTestUser(user) && (
+        <OptTile
+          icon="lock_open"
+          tone="cyan"
+          on={!!postOneTime.on}
+          label={t('memberships.unlock.allow')}
+          info={t('memberships.unlock.allowInfo')}
+          hint={postOneTime.on && oneTimeValid
+            ? t('memberships.studio.playlistPrice', { price: postOneTime.price, asset: assetLabel(postOneTime.asset) })
+            : t('memberships.unlock.allowHint')}
+          control={tileSwitch(!!postOneTime.on, (on) => setPostOneTime({ ...postOneTime, on }), t('memberships.unlock.allow'))}
+          extra={postOneTime.on ? (
+            <div className="opt-tile__extra opt-tile__price" onClick={(e) => e.stopPropagation()}>
+              <select
+                className="v2-input is-select"
+                value={postOneTime.asset}
+                aria-label={t('memberships.join.payWith')}
+                onChange={(e) => setPostOneTime({ ...postOneTime, asset: e.target.value })}
+              >
+                {MEMBER_ASSETS.map((a) => <option key={a} value={a}>{assetLabel(a)}</option>)}
+              </select>
+              <input
+                type="number"
+                className="v2-input"
+                inputMode="decimal"
+                min={postOneTime.asset === '3sp' ? 1 : 0.001}
+                step={postOneTime.asset === '3sp' ? 1 : 0.001}
+                value={postOneTime.price}
+                placeholder={t('memberships.studio.pricePlaceholder')}
+                aria-label={t('memberships.playlist.price')}
+                onChange={(e) => setPostOneTime({ ...postOneTime, price: e.target.value })}
+              />
+              {postOneTime.price && !oneTimeValid && <span className="v2-field__err" role="alert">{t('memberships.errors.price')}</span>}
+            </div>
+          ) : null}
+        />
+      )}
+      {/* Members-only Story: only the channel's members see it in the row
+          (the post's 3speak.membersOnly flag, the checker lists it). */}
+      {fromStories && isStory && storiesForMembers && (
+        <OptTile
+          icon="stars"
+          tone="cyan"
+          on={!!storyMembersOnly}
+          onClick={() => setStoryMembersOnly(!storyMembersOnly)}
+          label={t('memberships.stories.label')}
+          info={t('memberships.stories.info')}
+          hint={storyMembersOnly ? t('memberships.stories.hintOn') : t('memberships.stories.hintOff')}
+          control={tileSwitch(storyMembersOnly, setStoryMembersOnly, t('memberships.stories.label'))}
         />
       )}
       {/* 🔐 Guest list. Named accounts watch without needing Pro, which
@@ -588,7 +692,7 @@ function EmbedDetails() {
               {gatedAllowlist.map((name) => <span className="gated-guests__chip" key={name}>@{name}</span>)}
             </div>
           )}
-          <span className="guest-tile__note">{t('upload.details.guests.note')}</span>
+          <span className="guest-tile__note">{t('memberships.guests.note')}</span>
         </div>
       )}
       {/* Not offered for shorts: the Overview trailer frame is 16:9. */}
@@ -910,7 +1014,7 @@ function EmbedDetails() {
 
           <SettingSheet title={t('upload.details.guests.title')} open={guestsOpen} onClose={() => setGuestsOpen(false)}>
             <p className="schedule-sheet__note" style={{ marginTop: 0 }}>
-              {t('upload.details.guests.note')}
+              {t('memberships.guests.note')}
             </p>
             <div className="gated-guests__editor">
               <div className="gated-guests__input-row">

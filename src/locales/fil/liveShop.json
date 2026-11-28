@@ -92,5 +92,6 @@
   "readAloudLocalOnly": "Sa device na ito lang naka-save: hindi pa sine-save ng server na ito ang setting, kaya puwede pa ring bumili ang mga manonood ng message na babasahin nang malakas.",
   "buyMinutes": "+{minutes} min sa {points} points",
   "buyMinutesBusy": "Nagdadagdag ng oras…",
-  "minutesAdded": "{minutes} minuto pa para ngayong araw."
+  "minutesAdded": "{minutes} minuto pa para ngayong araw.",
+  "memberDiscount": "{pct}% off para sa mga miyembro"
 }

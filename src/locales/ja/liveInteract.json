@@ -31,7 +31,15 @@
     "bountyDoneLine": "@{name} さんが達成: {title} ({points} ポイント)",
     "pinnedTag": "固定",
     "supporterMark": "チャンネルサポーター",
-    "stickersRow": "ステッカー"
+    "stickersRow": "ステッカー",
+    "memberBadgeDefault": "メンバー",
+    "memberMonths": "{months} か月",
+    "memberTitle": "{badge}: メンバー歴 {months} か月",
+    "memberLine": "@{name} さんがメンバーになりました！",
+    "membersOnlyChat": "🔒 現在、このチャンネルのメンバーだけがチャットできます。",
+    "membersOnlyChatOn": "メンバー限定チャット",
+    "membersOnlyPoll": "メンバー限定",
+    "membersOnlyVote": "このチャンネルのメンバーだけが参加できます。"
   },
   "replay": {
     "tab": "ライブチャットのリプレイ",

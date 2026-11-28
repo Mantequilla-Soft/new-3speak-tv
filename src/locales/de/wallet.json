@@ -139,7 +139,9 @@
       "first": "Dein erstes Video, Short, Podcast, Stream und deine erste Story",
       "storystreak": "7 Tage in Folge eine Story",
       "challenge": "Ein angenommener Beitrag zur Shorts-Challenge",
+      "challengewin": "Die wöchentliche Shorts-Challenge gewinnen: der angenommene Beitrag mit der meisten eindeutigen Wiedergabezeit",
       "premheld": "Einen geplanten Stream pünktlich starten",
+      "members": "Mitglieder, die deinem Kanal beitreten oder deine Videos und Playlists mit 3SP kaufen",
       "tag": "Ein Video taggen",
       "pollvote": "Bei einer Stream-Umfrage abstimmen",
       "reply": "Ein Creator antwortet auf deinen Kommentar",
@@ -171,7 +173,8 @@
       "perMinuteUpTo": "{{n}} pro Minute, bis zu {{max}} am Tag",
       "streak": "{{a}} an Tag 7, {{b}} an Tag 30",
       "tip": "{{n}} plus {{per}} pro HBD",
-      "tipMax": "{{n}} plus {{per}} pro HBD, bis zu {{max}}"
+      "tipMax": "{{n}} plus {{per}} pro HBD, bis zu {{max}}",
+      "yourPrice": "Der Preis, den du festlegst"
     },
     "historyTitle": "Punkteverlauf",
     "history": {
@@ -212,6 +215,7 @@
       "reach": "Dein Video hat viele Zuschauer erreicht",
       "storystreak": "Storys 7 Tage in Folge",
       "challenge": "Beitrag zur Shorts-Challenge angenommen",
+      "challengewin": "Wöchentliche Shorts-Challenge gewonnen",
       "collab": "Collab-Stream mit @{{user}}",
       "premheld": "Geplanten Stream pünktlich gestartet",
       "clip": "Clip aus einem Stream von @{{user}} gemacht",
@@ -234,7 +238,11 @@
       "sent": "An @{{user}} gesendet",
       "received": "Von @{{user}}",
       "tipSent": "Punkte-Trinkgeld an @{{user}}",
-      "payout": "An dich ausgezahlt"
+      "payout": "An dich ausgezahlt",
+      "memberJoined": "@{{user}} beigetreten",
+      "postUnlocked": "Video von @{{user}} freigeschaltet",
+      "playlistBought": "Playlist gekauft",
+      "membersCollected": "Verlängerungen von Mitgliedern ausgezahlt"
     },
     "empty": "Noch keine Punktebewegungen.",
     "more": "Mehr anzeigen",

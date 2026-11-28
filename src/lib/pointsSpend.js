@@ -6,10 +6,11 @@
  * With 3Speak Points on Magi the server burns the points first and only then
  * does the thing, so besides "done" or an error it can answer:
  *
- *   428 { code: 'sign', op }   the server may not sign for this account: the
- *                              user's wallet signs `op` (a posting key
- *                              custom_json) and the same request goes again
- *                              with `burnTx`.
+ *   428 { code: 'sign', op, txField? }  the server may not sign for this
+ *                              account: the user's wallet signs `op` (a posting
+ *                              key custom_json) and the same request goes again
+ *                              with the txid in `txField` (default `burnTx`);
+ *                              up to three rounds (approve, then pay).
  *   202 { pending, spendId }   the burn is not confirmed yet: poll
  *                              GET /points/spends/:id until it is.
  *
@@ -62,19 +63,26 @@ export async function spendPoints(opts) {
   const read = (res) => res.json().catch(() => ({}));
   const text = (v, fallback) => (typeof v === 'string' && v ? v : fallback);
 
-  let res = await post(opts.body);
+  let body = opts.body;
+  let res = await post(body);
   let json = await read(res);
 
-  if (res.status === 428 && json?.code === 'sign' && Array.isArray(json.op)) {
+  // A spend is one signature (`burnTx`). Paying a membership, a playlist or a
+  // post with points is two (the token approve, then the pay): each 428 names
+  // the field its txid goes in (`txField`), and the request goes again with
+  // every txid so far. Same as the SDK's spendPoints (0.29).
+  for (let round = 0; round < 3 && res.status === 428 && json?.code === 'sign' && Array.isArray(json.op); round += 1) {
     if (!opts.sign) return { ok: false, code: 'sign', message: text(json.message, 'Sign in with a wallet to spend points.') };
-    let burnTx;
+    let txid;
     try {
-      burnTx = await opts.sign([json.op]);
+      txid = await opts.sign([json.op]);
     } catch (err) {
       return { ok: false, code: 'sign', message: text(err?.message, 'The wallet did not sign.') };
     }
+    const field = typeof json.txField === 'string' && /^[a-zA-Z]{2,20}$/.test(json.txField) ? json.txField : 'burnTx';
+    body = { ...body, [field]: txid };
     try {
-      res = await post({ ...opts.body, burnTx });
+      res = await post(body);
     } catch (err) {
       return { ok: false, code: 'network', message: text(err?.message, 'Could not reach the server.') };
     }

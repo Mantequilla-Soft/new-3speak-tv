@@ -237,7 +237,6 @@
       "invalidNames": "无效的 Hive 用户名：{{names}}",
       "missingAccounts": "不存在的 Hive 账号：{{names}}",
       "title": "嘉宾名单",
-      "note": "这些 Hive 账号无需 3Speak Pro 即可观看。名单私密保存在我们的服务器上，绝不会发布到你的帖子中，所以没有人能看到你分享给了谁。",
       "placeholder": "username, another.user",
       "checking": "检查中…",
       "remove": "移除 {{name}}"
@@ -313,10 +312,7 @@
       "hintOff": "此视频只显示横幅和滚动字幕。"
     },
     "gated": {
-      "label": "仅限会员",
-      "info": "加密此视频，只有 3Speak Pro 订阅者可以播放。同时会发布一段 <b>10 秒的未加密预览</b>，因此帖子在 Hive 上的任何地方仍会显示预告。你的标题、简介和标签是普通的 Hive 帖子内容，<b>不会被加密</b>，只有视频会被加密。<b>上传后无法更改。</b>",
-      "withGuests_other": "Pro 订阅者 + {{count}} 位嘉宾。",
-      "hint": "为 Pro 订阅者加密。上传后无法更改。"
+      "label": "仅限会员"
     },
     "trailer": {
       "label": "频道预告片",

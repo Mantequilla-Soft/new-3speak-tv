@@ -92,5 +92,6 @@
   "readAloudLocalOnly": "この端末だけに保存されます。サーバーはまだこの設定を保存しないため、視聴者は引き続き読み上げメッセージを購入できます。",
   "buyMinutes": "{points} ポイントで +{minutes} 分",
   "buyMinutesBusy": "時間を追加中…",
-  "minutesAdded": "今日はあと {minutes} 分延長されました。"
+  "minutesAdded": "今日はあと {minutes} 分延長されました。",
+  "memberDiscount": "メンバーは {pct}% オフ"
 }

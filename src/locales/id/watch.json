@@ -31,10 +31,7 @@
   "gated": {
     "title": "Khusus anggota",
     "checkFailed": "Kami belum bisa mengonfirmasi langgananmu. Coba lagi sebentar lagi.",
-    "preview": "Kamu sedang menonton pratinjau gratis",
-    "previewSub": "3Speak Pro membuka video lengkapnya.",
-    "subscribersOnly": "Video ini tersedia untuk pelanggan 3Speak Pro.",
-    "cta": "Dapatkan 3Speak Pro"
+    "preview": "Kamu sedang menonton pratinjau gratis"
   },
   "reactions": {
     "show": "Tampilkan Reaksi",

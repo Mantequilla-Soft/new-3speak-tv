@@ -143,7 +143,9 @@
       "first": "Twój pierwszy film, Short, relacja, podcast i stream",
       "storystreak": "Relacja przez 7 dni z rzędu",
       "challenge": "Zaakceptowane zgłoszenie do wyzwania Shorts",
+      "challengewin": "Wygrana w cotygodniowym wyzwaniu Shorts: zatwierdzone zgłoszenie z największym unikalnym czasem oglądania",
       "premheld": "Rozpoczęcie zaplanowanego streamu na czas",
+      "members": "Członkowie, którzy dołączają do Twojego kanału lub kupują Twoje filmy i playlisty za 3SP",
       "tag": "Otagowanie filmu",
       "pollvote": "Głos w ankiecie na streamie",
       "reply": "Odpowiedź twórcy na twój komentarz",
@@ -175,7 +177,8 @@
       "perMinuteUpTo": "{{n}} na minutę, do {{max}} dziennie",
       "streak": "{{a}} 7. dnia, {{b}} 30. dnia",
       "tip": "{{n}} plus {{per}} za 1 HBD",
-      "tipMax": "{{n}} plus {{per}} za 1 HBD, do {{max}}"
+      "tipMax": "{{n}} plus {{per}} za 1 HBD, do {{max}}",
+      "yourPrice": "Cena, którą ustalasz"
     },
     "historyTitle": "Historia punktów",
     "history": {
@@ -216,6 +219,7 @@
       "reach": "Twój film dotarł do wielu widzów",
       "storystreak": "Relacje przez 7 dni z rzędu",
       "challenge": "Zgłoszenie do wyzwania Shorts zaakceptowane",
+      "challengewin": "Wygrana w cotygodniowym wyzwaniu Shorts",
       "collab": "Wspólny stream z @{{user}}",
       "premheld": "Zaplanowany stream rozpoczęty na czas",
       "clip": "Klip ze streamu @{{user}}",
@@ -238,7 +242,11 @@
       "sent": "Wysłano do @{{user}}",
       "received": "Od @{{user}}",
       "tipSent": "Napiwek w punktach dla @{{user}}",
-      "payout": "Wypłacone dla ciebie"
+      "payout": "Wypłacone dla ciebie",
+      "memberJoined": "Dołączono do @{{user}}",
+      "postUnlocked": "Odblokowano film od @{{user}}",
+      "playlistBought": "Kupiono playlistę",
+      "membersCollected": "Wypłacone odnowienia członków"
     },
     "empty": "Na razie brak ruchów punktów.",
     "more": "Pokaż więcej",

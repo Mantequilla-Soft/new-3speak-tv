@@ -237,7 +237,6 @@
       "invalidNames": "Nieprawidłowe nazwy Hive: {{names}}",
       "missingAccounts": "Nie ma takiego konta Hive: {{names}}",
       "title": "Lista gości",
-      "note": "Te konta Hive mogą oglądać bez 3Speak Pro. Lista jest przechowywana prywatnie na naszych serwerach i nigdy nie jest publikowana w twoim poście, więc nikt nie zobaczy, komu ją udostępniono.",
       "placeholder": "nazwa_użytkownika, inny.użytkownik",
       "checking": "Sprawdzanie…",
       "remove": "Usuń {{name}}"
@@ -316,13 +315,7 @@
       "hintOff": "W tym filmie tylko banery i paski."
     },
     "gated": {
-      "label": "Tylko dla członków",
-      "info": "Szyfruje ten film, aby mogli go odtwarzać tylko subskrybenci 3Speak Pro. Razem z nim publikowany jest <b>10-sekundowy niezaszyfrowany podgląd</b>, więc post nadal pokazuje zwiastun wszędzie na Hive. Tytuł, opis i tagi to zwykła treść posta Hive i <b>nie są szyfrowane</b>: szyfrowany jest tylko film. <b>Nie można tego zmienić po przesłaniu.</b>",
-      "withGuests_one": "Subskrybenci Pro + {{count}} gość.",
-      "withGuests_few": "Subskrybenci Pro + {{count}} gości.",
-      "withGuests_many": "Subskrybenci Pro + {{count}} gości.",
-      "withGuests_other": "Subskrybenci Pro + {{count}} gościa.",
-      "hint": "Zaszyfrowane dla subskrybentów Pro. Nie można zmienić po przesłaniu."
+      "label": "Tylko dla członków"
     },
     "trailer": {
       "label": "Zwiastun kanału",

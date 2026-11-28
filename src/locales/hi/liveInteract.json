@@ -31,7 +31,15 @@
     "bountyDoneLine": "@{name} ने पूरा किया: {title} ({points} पॉइंट)",
     "pinnedTag": "पिन किया गया",
     "supporterMark": "चैनल सपोर्टर",
-    "stickersRow": "स्टिकर"
+    "stickersRow": "स्टिकर",
+    "memberBadgeDefault": "सदस्य",
+    "memberMonths": "{months} महीने",
+    "memberTitle": "{badge}: {months} महीने से सदस्य",
+    "memberLine": "@{name} अभी-अभी सदस्य बने!",
+    "membersOnlyChat": "🔒 अभी सिर्फ़ इस चैनल के सदस्य चैट कर सकते हैं।",
+    "membersOnlyChatOn": "सिर्फ़ सदस्यों वाली चैट",
+    "membersOnlyPoll": "सिर्फ़ सदस्यों के लिए",
+    "membersOnlyVote": "सिर्फ़ इस चैनल के सदस्य हिस्सा ले सकते हैं।"
   },
   "replay": {
     "tab": "लाइव चैट रीप्ले",

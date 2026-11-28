@@ -92,5 +92,6 @@
   "readAloudLocalOnly": "Сохранено только на этом устройстве: сервер пока не хранит эту настройку, поэтому зрители всё ещё могут покупать сообщения вслух.",
   "buyMinutes": "+{minutes} мин за {points} очков",
   "buyMinutesBusy": "Добавляем время…",
-  "minutesAdded": "Ещё {minutes} мин на сегодня."
+  "minutesAdded": "Ещё {minutes} мин на сегодня.",
+  "memberDiscount": "Участникам скидка {pct}%"
 }

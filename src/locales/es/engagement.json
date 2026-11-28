@@ -125,10 +125,8 @@
     "saveFailed": "No se pudo guardar la lista de invitados",
     "invalidAccounts": "No son cuentas de Hive válidas: {{names}}",
     "title": "🔒 Lista de invitados",
-    "hint": "Estas cuentas pueden ver sin 3Speak Pro. Se guarda en privado en nuestros servidores y nunca se publica en tu post.",
     "notRegistered": "Este video aún no termina de procesarse. Podrás editar la lista cuando termine.",
     "placeholder": "usuario, otro.usuario",
-    "empty": "Nadie todavía. Solo los suscriptores Pro pueden ver esto.",
     "removeAria": "Quitar a {{name}}"
   },
   "voters": {

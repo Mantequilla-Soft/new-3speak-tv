@@ -31,7 +31,15 @@
     "bountyDoneLine": "@{name}님이 완료했어요: {title} ({points} 포인트)",
     "pinnedTag": "고정됨",
     "supporterMark": "채널 서포터",
-    "stickersRow": "스티커"
+    "stickersRow": "스티커",
+    "memberBadgeDefault": "멤버",
+    "memberMonths": "{months}개월",
+    "memberTitle": "{badge}: {months}개월째 멤버",
+    "memberLine": "@{name}님이 방금 멤버가 됐어요!",
+    "membersOnlyChat": "🔒 지금은 이 채널 멤버만 채팅할 수 있어요.",
+    "membersOnlyChatOn": "멤버 전용 채팅",
+    "membersOnlyPoll": "멤버 전용",
+    "membersOnlyVote": "이 채널 멤버만 참여할 수 있어요."
   },
   "replay": {
     "tab": "라이브 채팅 다시 보기",

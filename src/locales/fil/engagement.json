@@ -124,10 +124,8 @@
     "saveFailed": "Hindi ma-save ang guest list",
     "invalidAccounts": "Hindi valid na Hive account: {{names}}",
     "title": "🔒 Guest list",
-    "hint": "Puwedeng manood ang mga account na ito kahit walang 3Speak Pro. Pribado itong nakatago sa mga server namin, at hindi kailanman ipa-publish sa post mo.",
     "notRegistered": "Hindi pa tapos ang pagproseso ng video na ito. Puwede mo pa ring i-edit ang listahan kapag tapos na.",
     "placeholder": "username, another.user",
-    "empty": "Wala pa. Mga Pro subscriber lang ang puwedeng manood nito.",
     "removeAria": "Alisin si {{name}}"
   },
   "voters": {

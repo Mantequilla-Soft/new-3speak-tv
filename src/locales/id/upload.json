@@ -237,7 +237,6 @@
       "invalidNames": "Bukan nama Hive yang valid: {{names}}",
       "missingAccounts": "Akun Hive tidak ada: {{names}}",
       "title": "Daftar tamu",
-      "note": "Akun-akun Hive ini bisa menonton tanpa 3Speak Pro. Daftar ini disimpan secara privat di server kami dan tidak pernah diterbitkan di postinganmu, jadi tidak ada yang bisa melihat dengan siapa kamu membagikannya.",
       "placeholder": "username, user.lain",
       "checking": "Memeriksa…",
       "remove": "Hapus {{name}}"
@@ -313,10 +312,7 @@
       "hintOff": "Hanya banner dan ticker di video ini."
     },
     "gated": {
-      "label": "Khusus anggota",
-      "info": "Mengenkripsi video ini agar hanya pelanggan 3Speak Pro yang bisa memutarnya. <b>Pratinjau 10 detik tanpa enkripsi</b> diterbitkan bersamanya, jadi postingan tetap menampilkan cuplikan di mana pun di Hive. Judul, deskripsi, dan tag-mu adalah konten postingan Hive biasa dan <b>tidak dienkripsi</b>: hanya videonya. <b>Ini tidak bisa diubah setelah diunggah.</b>",
-      "withGuests_other": "Pelanggan Pro + {{count}} tamu.",
-      "hint": "Dienkripsi untuk pelanggan Pro. Tidak bisa diubah setelah diunggah."
+      "label": "Khusus anggota"
     },
     "trailer": {
       "label": "Trailer channel",

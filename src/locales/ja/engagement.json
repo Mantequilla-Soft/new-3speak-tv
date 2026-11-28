@@ -123,10 +123,8 @@
     "saveFailed": "ゲストリストを保存できませんでした",
     "invalidAccounts": "有効な Hive アカウントではありません: {{names}}",
     "title": "🔒 ゲストリスト",
-    "hint": "これらのアカウントは 3Speak Pro なしで視聴できます。リストは私たちのサーバーで非公開に保管され、投稿に公開されることはありません。",
     "notRegistered": "この動画はまだ処理が終わっていません。処理が終わればリストを編集できます。",
     "placeholder": "username, another.user",
-    "empty": "まだ誰もいません。Pro 登録者のみ視聴できます。",
     "removeAria": "{{name}} を削除"
   },
   "voters": {

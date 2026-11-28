@@ -141,7 +141,9 @@
       "first": "Votre première vidéo et story, votre premier Short, podcast et live",
       "storystreak": "Une story 7 jours d'affilée",
       "challenge": "Une participation validée à un défi Shorts",
+      "challengewin": "Gagner le défi Shorts de la semaine : la participation approuvée avec le plus de temps de visionnage unique",
       "premheld": "Lancer un live programmé à l'heure",
+      "members": "Des membres qui rejoignent votre chaîne ou achètent vos vidéos et playlists en 3SP",
       "tag": "Ajouter des tags à une vidéo",
       "pollvote": "Voter à un sondage de live",
       "reply": "Un créateur qui répond à votre commentaire",
@@ -173,7 +175,8 @@
       "perMinuteUpTo": "{{n}} par minute, jusqu'à {{max}} par jour",
       "streak": "{{a}} au jour 7, {{b}} au jour 30",
       "tip": "{{n}} plus {{per}} par HBD",
-      "tipMax": "{{n}} plus {{per}} par HBD, jusqu'à {{max}}"
+      "tipMax": "{{n}} plus {{per}} par HBD, jusqu'à {{max}}",
+      "yourPrice": "Le prix que vous fixez"
     },
     "historyTitle": "Historique des points",
     "history": {
@@ -214,6 +217,7 @@
       "reach": "Votre vidéo a touché beaucoup de spectateurs",
       "storystreak": "Stories 7 jours d'affilée",
       "challenge": "Participation au défi Shorts validée",
+      "challengewin": "Défi Shorts de la semaine gagné",
       "collab": "Live en collab avec @{{user}}",
       "premheld": "Live programmé lancé à l'heure",
       "clip": "Clip d'un live de @{{user}}",
@@ -236,7 +240,11 @@
       "sent": "Envoyé à @{{user}}",
       "received": "De @{{user}}",
       "tipSent": "Pourboire en points à @{{user}}",
-      "payout": "Versé à vous"
+      "payout": "Versé à vous",
+      "memberJoined": "A rejoint @{{user}}",
+      "postUnlocked": "Vidéo de @{{user}} débloquée",
+      "playlistBought": "Playlist achetée",
+      "membersCollected": "Renouvellements des membres versés"
     },
     "empty": "Aucun mouvement de points pour l'instant.",
     "more": "Afficher plus",

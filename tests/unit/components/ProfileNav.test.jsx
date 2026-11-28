@@ -125,7 +125,8 @@ describe('the account menu', () => {
       // Settings is the sixth tile, in place of Badges (owner 2026-11-21); then
       // Creator tools, the folder open at first (owner 2026-11-22, design 6).
       'Switch', 'Channel', 'Studio', 'Wallet', 'Playlists', 'History', 'Settings',
-      'Analytics', 'Comment inbox',
+      // Memberships: the test accounts (badadib is one) while it is under test.
+      'Analytics', 'Comment inbox', 'Memberships',
     ])
   })
 

@@ -41,6 +41,7 @@ const STORY_FALLBACK_CAPTION = 'My 24-hour story on 3Speak.';
 import { withShortHeading, shortHeading } from '../utils/shortTitle';
 import { uploadLimitFromAxios, uploadLimitError, uploadLimitMessage, isUploadLimitError, refreshUploadQuota, proPlansPath } from '../lib/uploadQuota';
 import { publishLimitFromError, refreshPublishQuota } from '../lib/publishQuota';
+import { earlyAccessBody, createOneTimeSale, savePaidPost } from '../lib/memberships';
 
 // Every toast from this module is headed "Upload"; the message becomes the
 // line under it. See utils/toast.js.
@@ -291,6 +292,17 @@ export function EmbedUploadProvider({ children }) {
   // Hive post: post metadata is public and permanent, so an on-chain list would
   // publish who the video was sent to, forever.
   const [gatedAllowlist, setGatedAllowlist] = useState([]);
+  // 🔐 Early access: members watch first, everyone from this date (ISO, or ''
+  // for members-only for good). Sent as `public_at` with the upload token and
+  // the finalize call; embedvideos registers it with the gate.
+  const [gatedPublicAt, setGatedPublicAt] = useState('');
+  // A members-only Story: only the channel's members see it in the Stories row.
+  // The post's own `3speak.membersOnly` flag, which the checker reads back.
+  const [storyMembersOnly, setStoryMembersOnly] = useState(false);
+  // 🔐 "Allow one-time payment" on a members-only video: anyone may unlock this
+  // one post for a price. { on, asset: 'hbd'|'hive'|'3sp', price }. The creator
+  // signs the subs offer right after the post is out (lib/memberships.js).
+  const [postOneTime, setPostOneTime] = useState({ on: false, asset: 'hbd', price: '' });
 
   // Original video attribution (for remix/clip)
   const [originalAuthor, setOriginalAuthor] = useState(null);
@@ -540,6 +552,9 @@ export function EmbedUploadProvider({ children }) {
     setIsPremiere(false);
     setFromStories(false);
     setIsStory(false);
+    setStoryMembersOnly(false);
+    setGatedPublicAt('');
+    setPostOneTime({ on: false, asset: 'hbd', price: '' });
     setOriginalAuthor(null);
     setOriginalPermlink(null);
     setOriginalShortPermlink(null);
@@ -699,7 +714,7 @@ export function EmbedUploadProvider({ children }) {
           short: !!fromStories,
           gated: !!gated,
           defer_encode: true,
-          ...(gated && gatedAllowlist.length ? { allowlist: gatedAllowlist } : {}),
+          ...(gated && gatedAllowlist.length ? { allowlist: gatedAllowlist } : {}), ...earlyAccessBody(gated, gatedPublicAt),
         },
         { headers: { 'X-API-Key': EMBED_API_KEY, 'Content-Type': 'application/json' } },
       );
@@ -874,7 +889,7 @@ export function EmbedUploadProvider({ children }) {
     upload.start();
     await done;
     return { embedUrl: capturedEmbedUrl, deferral };
-  }, [videoFile, user, fromStories, videoDuration, gated, gatedAllowlist, captureDeferral, limitErrorFrom, t]);
+  }, [videoFile, user, fromStories, videoDuration, gated, gatedAllowlist, gatedPublicAt, captureDeferral, limitErrorFrom, t]);
 
   // Preflight-free multipart POST helper for the chunked protocol. No custom
   // request headers (FormData sets multipart/form-data itself) so the browser
@@ -1116,7 +1131,7 @@ export function EmbedUploadProvider({ children }) {
       try {
         tokenRes = await axios.post(
           `${base}/uploads/token`,
-          { owner: assetOwner, frontend_app: '3speak-tv', short: !!fromStories, gated: !!gated, defer_encode: true, ...(gated && gatedAllowlist.length ? { allowlist: gatedAllowlist } : {}) },
+          { owner: assetOwner, frontend_app: '3speak-tv', short: !!fromStories, gated: !!gated, defer_encode: true, ...(gated && gatedAllowlist.length ? { allowlist: gatedAllowlist } : {}), ...earlyAccessBody(gated, gatedPublicAt) },
           { headers: { 'X-API-Key': EMBED_API_KEY, 'Content-Type': 'application/json' } }
         );
       } catch (tokenErr) {
@@ -1380,7 +1395,7 @@ export function EmbedUploadProvider({ children }) {
       deferral = { finalizeToken: null, permlink: finPermlink, gated: deferral.gated, lost: true };
     }
     return { embedUrl: fin.embed_url || embedFromServer || '', deferral };
-  }, [user, fromStories, gated, gatedAllowlist, videoFile, videoDuration, postForm, limitErrorFrom, t]);
+  }, [user, fromStories, gated, gatedAllowlist, gatedPublicAt, videoFile, videoDuration, postForm, limitErrorFrom, t]);
 
   // TIER 3, last resort: ONE multipart POST carrying the whole file.
   //
@@ -1419,7 +1434,7 @@ export function EmbedUploadProvider({ children }) {
     try {
       tokenRes = await axios.post(
         `${base}/uploads/token`,
-        { owner: assetOwner, frontend_app: '3speak-tv', short: !!fromStories, gated: !!gated, defer_encode: true, ...(gated && gatedAllowlist.length ? { allowlist: gatedAllowlist } : {}) },
+        { owner: assetOwner, frontend_app: '3speak-tv', short: !!fromStories, gated: !!gated, defer_encode: true, ...(gated && gatedAllowlist.length ? { allowlist: gatedAllowlist } : {}), ...earlyAccessBody(gated, gatedPublicAt) },
         { headers: { 'X-API-Key': EMBED_API_KEY, 'Content-Type': 'application/json' } },
       );
     } catch (tokenErr) {
@@ -1464,7 +1479,7 @@ export function EmbedUploadProvider({ children }) {
 
     if (!res || !res.embed_url) throw new Error(t('upload.errors.singleNoEmbedUrl'));
     return { embedUrl: res.embed_url, deferral };
-  }, [user, fromStories, gated, gatedAllowlist, videoFile, videoDuration, postForm, limitErrorFrom, t]);
+  }, [user, fromStories, gated, gatedAllowlist, gatedPublicAt, videoFile, videoDuration, postForm, limitErrorFrom, t]);
 
   // Upload with automatic fallback. Primary path is TUS on the least-busy host;
   // if the user forced the reliable path (checkbox) or PATCH was already detected
@@ -1793,7 +1808,7 @@ export function EmbedUploadProvider({ children }) {
             // makes a repeat attempt after a lost response harmless.
             await axios.post(
               `${finalizeBase}/video/${deferral.permlink}/encode`,
-              { gated: !!gated, ...(gated && gatedAllowlist.length ? { allowlist: gatedAllowlist } : {}) },
+              { gated: !!gated, ...(gated && gatedAllowlist.length ? { allowlist: gatedAllowlist } : {}), ...earlyAccessBody(gated, gatedPublicAt) },
               {
                 headers: {
                   Authorization: `Bearer ${deferral.finalizeToken}`,
@@ -2046,7 +2061,9 @@ export function EmbedUploadProvider({ children }) {
         // The gate knows the asset by its EMBED permlink, which is not always
         // the Hive permlink (a remix reuses an existing asset), so it is stored
         // explicitly rather than re-derived by every reader.
-        ...(gated ? { gated: true, gatedVideoId: embedAssetPermlink } : {}),
+        // `publicAt`: the early-access date, a hint for cards and the watch page
+        // ("members first, everyone from …"); the gate keeps its own copy.
+        ...(gated ? { gated: true, gatedVideoId: embedAssetPermlink, ...(earlyAccessBody(gated, gatedPublicAt).public_at ? { publicAt: earlyAccessBody(gated, gatedPublicAt).public_at } : {}) } : {}),
         // Per-video ad opt-out, namespaced like the account-level `3speak.ads` in
         // posting_json_metadata: `ads: false` = no ads, `rolls: false` = banners
         // and tickers only. Written only when off: the post is the creator's
@@ -2060,7 +2077,7 @@ export function EmbedUploadProvider({ children }) {
         ...((!videoAdsEnabled || !videoRollsEnabled || (isStory && fromStories) || madeFrom) ? {
           '3speak': {
             ...(!videoAdsEnabled ? { ads: false } : (!videoRollsEnabled ? { rolls: false } : {})),
-            ...(isStory && fromStories ? { story: true } : {}),
+            ...(isStory && fromStories ? { story: true, ...(storyMembersOnly ? { membersOnly: true } : {}) } : {}),
             ...(madeFrom ? { source: madeFrom } : {}),
           },
         } : {}),
@@ -2483,6 +2500,27 @@ export function EmbedUploadProvider({ children }) {
         }
       }
 
+      // ─── Members-only video: the one-time unlock price ───
+      // After the post exists: a subs one_time offer (one more wallet signature),
+      // then the signed checker PUT. Non-fatal: the creator can set it again on
+      // the watch page.
+      if (gated && postOneTime.on && Number(postOneTime.price) > 0 && !result.incubation && user) {
+        try {
+          await createOneTimeSale({
+            name: `Unlock ${hivePermlink}`.slice(0, 100),
+            description: `One-time unlock of @${user}/${hivePermlink} on 3Speak`,
+            asset: postOneTime.asset,
+            price: Number(postOneTime.price),
+            save: (offerId) => savePaidPost(user, hivePermlink, { offerId, asset: postOneTime.asset, price: Number(postOneTime.price), videoId: embedAssetPermlink }),
+          });
+          addMessage(t('memberships.unlock.saved'), 'success');
+        } catch (saleErr) {
+          console.warn('Failed to set the one-time unlock price:', saleErr);
+          addMessage(t('memberships.unlock.uploadFailed'), 'warning');
+          toast.error(t('memberships.unlock.uploadFailed'));
+        }
+      }
+
       // ─── Made from another post: onto its "Made from this" rail ───
       // Best effort and not awaited: the post already says where it is from.
       if (madeFrom && !result.incubation) registerDerivedLater(user, hivePermlink);
@@ -2639,6 +2677,9 @@ export function EmbedUploadProvider({ children }) {
     isStory, setIsStory,
     gated, setGated,
     gatedAllowlist, setGatedAllowlist,
+    gatedPublicAt, setGatedPublicAt,
+    storyMembersOnly, setStoryMembersOnly,
+    postOneTime, setPostOneTime,
     // Original video attribution
     originalAuthor, setOriginalAuthor,
     originalPermlink, setOriginalPermlink,
