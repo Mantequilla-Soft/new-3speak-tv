@@ -67,6 +67,7 @@ describe('the points row', () => {
     expect(onSend).toHaveBeenCalledTimes(1)
     openList()
     const list = screen.getByRole('region', { name: 'What you can do with your points' })
+    fireEvent.click(within(list).getByRole('tab', { name: /^You and others/ }))
     expect(within(list).getByText('Send points to someone')).toBeTruthy()
     expect(within(list).getByText('Tip a creator with points')).toBeTruthy()
     expect(within(list).getByRole('link', { name: 'Find a video' }).getAttribute('href')).toBe('/')

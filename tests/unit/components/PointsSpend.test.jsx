@@ -34,22 +34,27 @@ describe('what you can do with your points', () => {
   it('a button for everything the balance covers', async () => {
     renderWithProviders(<PointsTile info={info(6000)} own />)
     const r = await region()
-    expect(await within(r).findByText('Put a video at the top of Discover')).toBeTruthy()
-    expect(within(r).getByText('5,000 a day')).toBeTruthy()
+    // Tiles, one tab per group: live streams first.
     expect(within(r).getByText('from 2,500')).toBeTruthy()
     expect(within(r).getByText('any amount')).toBeTruthy()
-    expect(within(r).getByRole('link', { name: 'Pick a video' }).getAttribute('href')).toBe('/profile')
     expect(within(r).getAllByRole('link', { name: 'Find a live stream' }).map((a) => a.getAttribute('href'))).toEqual(['/live', '/live'])
+    fireEvent.click(await within(r).findByRole('tab', { name: /^Your channel/ }))
+    expect(within(r).getByText('Put a video at the top of Discover')).toBeTruthy()
+    expect(within(r).getByText('5,000 a day')).toBeTruthy()
+    expect(within(r).getByRole('link', { name: 'Pick a video' }).getAttribute('href')).toBe('/profile')
   })
 
   it('what the balance does not cover says how many points are missing, with no button', async () => {
     renderWithProviders(<PointsTile info={info(2000)} own />)
     const r = await region()
-    expect(await within(r).findByText('3,000 more needed')).toBeTruthy()
     expect(within(r).getByText('500 more needed')).toBeTruthy()
-    expect(within(r).queryByRole('link', { name: 'Pick a video' })).toBeNull()
     // A prediction takes any amount: still a button.
     expect(within(r).getAllByRole('link', { name: 'Find a live stream' })).toHaveLength(1)
+    // How far the balance is, as a bar.
+    expect(within(r).getByRole('progressbar', { name: '500 more needed' }).getAttribute('aria-valuenow')).toBe('80')
+    fireEvent.click(await within(r).findByRole('tab', { name: /^Your channel/ }))
+    expect(within(r).getByText('3,000 more needed')).toBeTruthy()
+    expect(within(r).queryByRole('link', { name: 'Pick a video' })).toBeNull()
   })
 
   it('the row shows the balance and opens and closes on a tap', async () => {

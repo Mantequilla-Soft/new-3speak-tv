@@ -341,9 +341,12 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
                 <div className="pn-meter-track"><div className="pn-meter-fill" style={{ width: `${Math.min(100, Number(rc) || 0)}%` }} /></div>
               </div>
               {pointsInfo && (
-                <Link to="/wallet" className="pn-meter is-points" title={t('nav.profile.pointsTooltip')} onClick={onclose}>
-                  <span className="pn-meter-label">{t('nav.profile.points')}</span>
-                  <strong className="num">{formatNumber(pointsInfo.balance)}</strong>
+                <Link to="/wallet" className="pn-meter is-points" title={`${t('nav.profile.pointsTooltip')} (${formatNumber(pointsInfo.balance)})`} onClick={onclose}>
+                  {/* One row like the bars' heads, the balance short (1.8K). */}
+                  <div className="pn-meter-head">
+                    <span className="pn-meter-label">{t('nav.profile.points')}</span>
+                    <strong className="num">{formatNumber(pointsInfo.balance, { compact: true })}</strong>
+                  </div>
                 </Link>
               )}
             </div>

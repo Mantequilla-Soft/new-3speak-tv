@@ -76,11 +76,13 @@ describe('the account menu', () => {
     expect(m.votePower).toHaveBeenCalledWith('badadib')
   })
 
-  it('shows the 3Speak Points balance beside the meters, linking to the wallet', async () => {
+  it('shows the 3Speak Points balance beside the meters, short, linking to the wallet', async () => {
     m.points = 4209
     const { menu } = mount()
-    const link = within(menu()).getByRole('link', { name: /Points\s*4,209/ })
+    // Label and balance in one row, the balance short; the full number in the tooltip.
+    const link = within(menu()).getByRole('link', { name: /Points\s*4\.2K/ })
     expect(link).toHaveAttribute('href', '/wallet')
+    expect(link.getAttribute('title')).toContain('4,209')
     expect(link.closest('.pn-meters')).toHaveClass('has-points')
   })
 

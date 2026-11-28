@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.200',
+    category: 'tips',
+    date: '2026-11-28',
+    summary: "Your wallet's points list is now tiles in tabs, and the account menu shows your points as a short number.",
+  },
+  {
     version: '2.0.199',
     category: 'ads',
     date: '2026-11-28',
