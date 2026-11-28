@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.202',
+    category: 'upload',
+    date: '2026-11-28',
+    summary: 'Paste a chapter list like "0:00 Intro" into your description and it fills in your chapters, even after you go back and change it.',
+  },
+  {
     version: '2.0.201',
     category: 'settings',
     date: '2026-11-28',
