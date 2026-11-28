@@ -174,3 +174,40 @@ export function groupNotifications(notifications) {
 
   return result;
 }
+
+/**
+ * A notification time in ms. Hive's carry no zone (they are UTC); the points
+ * server's are ISO with one. 0 for none or garbage, so it sorts last.
+ */
+export function notifTimeMs(value) {
+  if (!value) return 0;
+  const s = String(value);
+  const ms = Date.parse(/(?:Z|[+-]\d\d:?\d\d)$/i.test(s) ? s : `${s}Z`);
+  return Number.isFinite(ms) ? ms : 0;
+}
+
+/**
+ * The notifications that are not on Hive, as time-line rows to put among the
+ * grouped Hive ones (mergeByTime): `{ id, type, date, item }` with `type`
+ * 'checker' (the checker's own: went live, collab invite; `at`), 'podcast' (a
+ * new episode of a followed podcast; `first_seen_at`, the time its row shows)
+ * or 'points' (points earned; `at`). Live 24h stories are not here: they stay
+ * on top as their strip of tiles.
+ */
+export function timelineRows({ checker = [], episodes = [], points = [] } = {}) {
+  return [
+    ...(checker || []).map((item) => ({ id: `checker:${item.id}`, type: 'checker', date: item.at, item })),
+    ...(episodes || []).map((item) => ({ id: `podcast:${item.id}`, type: 'podcast', date: item.first_seen_at, item })),
+    ...(points || []).map((item) => ({ id: `points:${item.id}`, type: 'points', date: item.at, item })),
+  ];
+}
+
+/**
+ * The grouped Hive rows with `rows` (timelineRows) put among them by time,
+ * newest first: one list for every source. At the same time a Hive row stays
+ * first (the sort is stable). No rows: `groups` as is.
+ */
+export function mergeByTime(groups, rows) {
+  if (!rows?.length) return groups;
+  return [...groups, ...rows].sort((a, b) => notifTimeMs(b.date) - notifTimeMs(a.date));
+}

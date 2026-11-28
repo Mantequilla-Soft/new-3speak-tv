@@ -1,6 +1,6 @@
 // Clustering Hive notifications for the bell menu (src/utils/notificationGrouping.js).
 import { describe, it, expect } from 'vitest'
-import { groupNotifications } from '../../../src/utils/notificationGrouping.js'
+import { groupNotifications, mergeByTime, notifTimeMs, timelineRows } from '../../../src/utils/notificationGrouping.js'
 
 const H = 3600 * 1000
 const BASE = Date.UTC(2026, 9, 20, 12)
@@ -97,5 +97,51 @@ describe('groupNotifications', () => {
     const out = groupNotifications(many)
     expect(out).toHaveLength(10)
     expect(out.reduce((s, g) => s + g.items.length, 0)).toBe(2000)
+  })
+})
+
+// What is not on Hive (the checker's rows, new podcast episodes, points
+// earned) among the Hive rows under All: one merge for every source.
+describe('mergeByTime', () => {
+  const hiveAt = (hours) => new Date(BASE + hours * H).toISOString().replace('Z', '')
+  const rows = groupNotifications([
+    { id: 1, type: 'reply', date: hiveAt(-1), msg: '@a replied' },
+    { id: 2, type: 'mention', date: hiveAt(-5), msg: '@b mentioned you' },
+  ])
+  const pts = (id, hours) => ({ id, kind: 'quest', points: 300, at: at(hours), seen: false })
+
+  it('puts each points item among the Hive rows by its time, newest first', () => {
+    const out = mergeByTime(rows, timelineRows({ points: [pts('q1', 0), pts('q2', -3), pts('q3', -9)] }))
+    expect(out.map((r) => r.id)).toEqual(['points:q1', 1, 'points:q2', 2, 'points:q3'])
+    expect(out[0]).toMatchObject({ type: 'points', date: at(0), item: { id: 'q1' } })
+  })
+
+  it('merges every source in one time line: checker rows by `at`, episodes by `first_seen_at`', () => {
+    const out = mergeByTime(rows, timelineRows({
+      checker: [{ id: 'live:1', type: 'live', at: at(-2) }],
+      episodes: [{ id: 'ep1', first_seen_at: at(-0.5) }, { id: 'ep2', first_seen_at: at(-7) }],
+      points: [pts('q1', -4)],
+    }))
+    expect(out.map((r) => r.id)).toEqual(['podcast:ep1', 1, 'checker:live:1', 'points:q1', 2, 'podcast:ep2'])
+    expect(out.map((r) => r.type)).toEqual(['podcast', 'single', 'checker', 'points', 'single', 'podcast'])
+  })
+
+  it('reads Hive times as UTC even next to zoned ones, and keeps the Hive row first on a tie', () => {
+    const out = mergeByTime(rows, timelineRows({ points: [pts('tie', -1)] }))
+    expect(out.map((r) => r.id)).toEqual([1, 'points:tie', 2])
+  })
+
+  it('leaves the Hive rows alone without anything to add', () => {
+    expect(mergeByTime(rows, timelineRows())).toBe(rows)
+    expect(mergeByTime(rows, timelineRows({ checker: null, episodes: undefined, points: [] }))).toBe(rows)
+    expect(mergeByTime(rows, undefined)).toBe(rows)
+  })
+
+  it('times: zoneless as UTC, an offset kept, nothing or garbage as 0', () => {
+    expect(notifTimeMs('2026-10-20T10:00:00')).toBe(Date.UTC(2026, 9, 20, 10))
+    expect(notifTimeMs('2026-10-20T12:00:00+02:00')).toBe(Date.UTC(2026, 9, 20, 10))
+    expect(notifTimeMs('2026-10-20T10:00:00.000Z')).toBe(Date.UTC(2026, 9, 20, 10))
+    expect(notifTimeMs(null)).toBe(0)
+    expect(notifTimeMs('soon')).toBe(0)
   })
 })

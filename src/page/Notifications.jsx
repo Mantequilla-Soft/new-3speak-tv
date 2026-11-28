@@ -21,15 +21,17 @@ import {
   resolveRootPost,
   ensure3SpeakStatus,
 } from '../utils/threeSpeakDetection';
-import { groupNotifications } from '../utils/notificationGrouping';
+import { groupNotifications, mergeByTime, notifTimeMs, timelineRows } from '../utils/notificationGrouping';
 import { useWhaleDetection } from '../utils/whaleDetection';
 import threeSpeakLogo from '../assets/image/3S_mark.svg';
 import HiveAvatar from '../components/HiveAvatar/HiveAvatar';
 import StoryNotifications from '../components/nav/StoryNotifications';
 import { useStoryNotifications, markStoriesSeen } from '../lib/stories';
-import PodcastNotifications from '../components/nav/PodcastNotifications';
 import { usePodcastNotifications, markPodcastNotificationsSeen } from '../lib/podcasts';
 import PointsNotifications from '../components/nav/PointsNotifications';
+import PointsRow from '../components/nav/PointsRow';
+import PodcastRow from '../components/nav/PodcastRow';
+import CheckerRow from '../components/nav/CheckerRow';
 import { usePointsNotifications } from '../lib/pointsNotifications';
 import { newestBySection, useMarkNotifySeen, useSeenWhileOpen } from '../lib/notifySeen';
 import './Notifications.scss';
@@ -44,7 +46,8 @@ const MAX_STACKED_AVATARS = 5;
 // ──────────────────────────────────────────────────
 function getTimeBucket(dateStr) {
   if (!dateStr) return 'older';
-  const date = new Date(dateStr + (dateStr.endsWith('Z') ? '' : 'Z'));
+  // Hive's times carry no zone; the points rows' are ISO with one.
+  const date = new Date(notifTimeMs(dateStr));
   const now = new Date();
   const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const yesterdayStart = new Date(todayStart);
@@ -91,7 +94,7 @@ function Notifications() {
   const [filter, setFilterState] = useState(() => {
     try {
       const saved = localStorage.getItem('3speak-notif-filter');
-      return saved && (saved === 'all' || saved === 'unread' || NOTIF_CATEGORIES[saved]) ? saved : 'all';
+      return saved && (saved === 'all' || saved === 'unread' || saved === 'points' || NOTIF_CATEGORIES[saved]) ? saved : 'all';
     } catch { return 'all'; }
   });
   const setFilter = (key) => {
@@ -192,6 +195,8 @@ function Notifications() {
     if (filter === 'unread') {
       return base.filter((n) => isUnread(n));
     }
+    // 3SP: only the points list below, no Hive notifications.
+    if (filter === 'points') return [];
     if (filter !== 'all') {
       const allowed = NOTIF_CATEGORIES[filter]?.types;
       if (allowed) base = base.filter((n) => allowed.includes(n.type));
@@ -199,8 +204,21 @@ function Notifications() {
     return base;
   }, [mergedNotifications, filter, isUnread]);
 
-  // Grouping + time bucketing
-  const grouped = useMemo(() => groupNotifications(filtered), [filtered]);
+  // Grouping + time bucketing. Under All (and Unread, the unseen ones) what is
+  // not on Hive (the checker's "went live" and invites, new podcast episodes,
+  // points earned) goes into the same time sections as the Hive rows, by its
+  // time; only the live story tiles stay on top. The 3SP chip lists the points
+  // on their own above; the category chips show only their Hive rows.
+  const grouped = useMemo(() => {
+    const hiveRows = groupNotifications(filtered);
+    if (filter !== 'all' && filter !== 'unread') return hiveRows;
+    const keep = filter === 'unread' ? (x) => !x.seen : () => true;
+    return mergeByTime(hiveRows, timelineRows({
+      checker: stories.filter((s) => s._checker && keep(s)),
+      episodes: podcastEpisodes.filter(keep),
+      points: pointItems.filter(keep),
+    }));
+  }, [filtered, filter, stories, podcastEpisodes, pointItems]);
   const bucketed = useMemo(() => bucketize(grouped), [grouped]);
 
   // ─── Summary stats helper ───────────────────
@@ -396,6 +414,15 @@ function Notifications() {
         <button
           type="button"
           role="tab"
+          aria-selected={filter === 'points'}
+          className={`v2-chip notifications-filter-btn${filter === 'points' ? ' is-on active' : ''}`}
+          onClick={() => setFilter('points')}
+        >
+          {t('nav.notifications.tabs.points')}
+        </button>
+        <button
+          type="button"
+          role="tab"
           aria-selected={filter === 'unread'}
           className={`v2-chip notifications-filter-btn notifications-filter-unread${filter === 'unread' ? ' is-on active' : ''}`}
           onClick={() => setFilter('unread')}
@@ -406,17 +433,17 @@ function Notifications() {
         </button>
       </div>
 
-      {/* ─── 24h stories from followed accounts (injected, not on chain) ─────── */}
-      <StoryNotifications stories={stories} variant="page" />
+      {/* ─── 24h stories from followed accounts (injected, not on chain): the
+          live tiles stay on top; the checker's rows and new podcast episodes
+          are rows of the time sections below ─────── */}
+      {filter !== 'points' && <StoryNotifications stories={stories} variant="page" withChecker={false} />}
 
-      {/* ─── New episodes of followed outside podcasts (injected, not on chain) ── */}
-      <PodcastNotifications episodes={podcastEpisodes} variant="page" />
-
-      {/* ─── Channel points earned (the points server, not on chain) ─────── */}
-      <PointsNotifications items={pointItems} variant="page" />
+      {/* ─── Channel points earned (the points server, not on chain), on their
+          own under the 3SP chip; under All they are rows of the list below ── */}
+      {filter === 'points' && <PointsNotifications items={pointItems} variant="page" />}
 
       {/* ─── Activity Summary (tabbed) ─────── */}
-      {authenticated && user && (
+      {authenticated && user && filter !== 'points' && (
         <div className="notif-summary-section">
           <div className="notif-summary-header">
             <h2 className="notif-summary-title"><Icon name="insights" size={18} /> {t('notifications.summary.title')}</h2>
@@ -478,7 +505,7 @@ function Notifications() {
         </div>
       )}
 
-      {!error && loading && filtered.length === 0 && (
+      {!error && loading && grouped.length === 0 && (
         <div className="notifications-loading" aria-busy="true">
           <span className="notifications-sr">{t('common.status.loading')}</span>
           {[0, 1, 2, 3].map((i) => (
@@ -493,7 +520,7 @@ function Notifications() {
         </div>
       )}
 
-      {!error && !loading && filtered.length === 0 && (
+      {!error && !loading && grouped.length === 0 && !(filter === 'points' && pointItems.length > 0) && (
         <div className="notifications-empty v2-empty">
           <Icon name="notifications_none" size={28} />
           <p>
@@ -516,6 +543,15 @@ function Notifications() {
                 <h2 className="notifications-section-title">{t(BUCKET_LABELS[bucket])}</h2>
                 <ul className="notifications-list">
                   {items.map((group) => {
+                    if (group.type === 'points') {
+                      return <PointsRow key={group.id} item={group.item} variant="page" />;
+                    }
+                    if (group.type === 'podcast') {
+                      return <PodcastRow key={group.id} episode={group.item} variant="page" />;
+                    }
+                    if (group.type === 'checker') {
+                      return <CheckerRow key={group.id} item={group.item} user={user} variant="page" />;
+                    }
                     if (group.type === 'group') {
                       return (
                         <GroupRow

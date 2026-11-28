@@ -41,7 +41,8 @@
     "votes": "아직 투표가 없어요.",
     "reblogs": "아직 리블로그가 없어요.",
     "follows": "아직 팔로우가 없어요.",
-    "transfers": "아직 송금 내역이 없어요."
+    "transfers": "아직 송금 내역이 없어요.",
+    "points": "최근 30일 동안 받은 포인트가 없습니다."
   },
   "threeSpeakVideo": "3Speak 동영상",
   "end": "모두 확인했어요.",

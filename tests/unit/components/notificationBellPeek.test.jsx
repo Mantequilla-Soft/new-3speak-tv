@@ -125,8 +125,10 @@ describe('notifications bell on hover', () => {
     expect(list().className).not.toContain('--leaving')
     // One POST for every section with something new: the episode and the points.
     expect(seenPosts()).toEqual([{ user: 'badadib', signature: 'SIG', timestamp: 7, sections: { podcasts: EP_AT, points: POINTS_AT } }])
-    // The new rows keep their highlight while the sheet is open.
-    expect(document.querySelectorAll('.podcast-notif--unseen').length).toBe(2)
+    // The new rows keep their highlight while the sheet is open: the episode
+    // and the points row, both among the Hive rows (under All).
+    expect(document.querySelectorAll('.notif-row-podcast.notif-row-unread').length).toBe(1)
+    expect(document.querySelectorAll('.notif-row-points.notif-row-unread').length).toBe(1)
     click()
     await advance(250)
     expect(list()).toBeNull()

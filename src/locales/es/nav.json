@@ -119,7 +119,8 @@
       "mentions": "Menciones",
       "follows": "Seguidores",
       "uploads": "Subidas",
-      "pods": "Pods"
+      "pods": "Pods",
+      "points": "3SP"
     },
     "points": {
       "heading": "Puntos que ganaste",

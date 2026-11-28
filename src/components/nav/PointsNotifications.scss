@@ -31,3 +31,10 @@
   background: var(--accent-wash);
   color: var(--accent);
 }
+
+// The same tile as a sibling of the Hive rows on /notifications, in their 40px
+// avatar slot (PointsRow.jsx `page`). In the bell it fills the 44px slot as is.
+.points-notif-icon--page {
+  width: 40px;
+  height: 40px;
+}

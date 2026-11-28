@@ -115,7 +115,8 @@
       "mentions": "Mentions",
       "follows": "Follows",
       "uploads": "Uploads",
-      "pods": "Pods"
+      "pods": "Pods",
+      "points": "3SP"
     },
     "points": {
       "heading": "Points you earned",

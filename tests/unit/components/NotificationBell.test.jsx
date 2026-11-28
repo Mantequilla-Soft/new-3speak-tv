@@ -205,20 +205,152 @@ describe('the notifications bell', () => {
     expect(n.markSectionsSeen).toHaveBeenCalledWith({ stories: Date.parse(n.stories[0].posted_at), checker: 0, podcasts: 0, points: 0 })
   })
 
-  it('counts unseen points in the badge and lists them under All only', async () => {
+  // Under All the points are rows of the one list, placed by their time among
+  // the Hive rows (owner 2026-11-28), not a block of their own.
+  const pointsAt = (min) => new Date(Date.now() - min * 60000).toISOString()
+  const listRows = (menu) => [...menu.querySelectorAll('.notif-list > li .notif-msg')].map((el) => el.textContent)
+
+  it('counts unseen points in the badge and puts them among the Hive rows by time under All', async () => {
     n.points = [
-      { id: 'quest:1', kind: 'quest', points: 300, count: 1, at: ago(2), seen: false },
-      { id: 'pwa:1', kind: 'pwa', points: 1, count: 1, at: ago(60), seen: true },
+      { id: 'quest:1', kind: 'quest', points: 300, count: 1, at: pointsAt(2), seen: false },
+      { id: 'pwa:1', kind: 'pwa', points: 1, count: 1, at: pointsAt(60), seen: true },
     ]
     const { user } = mount()
     expect(bell()).toHaveAccessibleName('Notifications (3 unread)')
     const menu = await openList(user)
-    const points = within(menu).getByRole('list', { name: 'Points you earned' })
-    expect(within(points).getAllByRole('listitem')).toHaveLength(2)
-    expect(within(points).getByText('+300 points')).toBeInTheDocument()
-    expect(within(menu).getByRole('link', { name: 'Points history' })).toHaveAttribute('href', '/wallet?points=open')
-    await user.click(within(menu).getByRole('tab', { name: 'Mentions' }))
+    expect(listRows(menu)).toEqual([
+      '+300 points: Weekly quest done: Weekly quest',
+      'badadib replied to your post',
+      '@fan-one and @fan-two voted on your post ($1.50)',
+      '+1 point: Installed the app',
+      'badadib followed you',
+    ])
+    // No section of their own, so no heading and no "Points history" link here.
     expect(within(menu).queryByRole('list', { name: 'Points you earned' })).not.toBeInTheDocument()
+    expect(within(menu).queryByRole('link', { name: 'Points history' })).not.toBeInTheDocument()
+    // A sibling row: the Hive row look, unread wash and dot while unseen.
+    const quest = within(menu).getByText(msg('+300 points: Weekly quest done: Weekly quest')).closest('li')
+    expect(quest).toHaveClass('notif-row', 'notif-row-unread')
+    expect(quest).toHaveAttribute('role', 'menuitem')
+    expect(quest.querySelector('.notif-unread-dot')).not.toBeNull()
+    expect(within(quest).getByText('2m')).toBeInTheDocument()
+    const pwa = within(menu).getByText(msg('+1 point: Installed the app')).closest('li')
+    expect(pwa).not.toHaveClass('notif-row-unread')
+    expect(pwa.querySelector('.notif-unread-dot')).toBeNull()
+  })
+
+  it('a points row under All opens the points history and closes', async () => {
+    n.points = [{ id: 'quest:1', kind: 'quest', points: 300, count: 1, at: pointsAt(2), seen: false }]
+    const { user } = mount()
+    const menu = await openList(user)
+    await user.click(within(menu).getByText(msg('+300 points: Weekly quest done: Weekly quest')))
+    expect(screen.getByTestId('location')).toHaveTextContent('/wallet?points=open')
+    await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument())
+  })
+
+  it('caps the merged All list at 20 rows, points and Hive together', async () => {
+    n.points = Array.from({ length: 25 }, (_, i) => ({ id: `q:${i}`, kind: 'quest', points: 10, count: 1, at: pointsAt(i * 10 + 1), seen: true }))
+    const { user } = mount()
+    const menu = await openList(user)
+    const rows = listRows(menu)
+    expect(rows).toHaveLength(20)
+    // The reply (5 min ago) sits between the first two points rows (1 and 11 min ago).
+    expect(rows[1]).toBe('badadib replied to your post')
+  })
+
+  it('shows no points under Mentions', async () => {
+    n.points = [{ id: 'quest:1', kind: 'quest', points: 300, count: 1, at: pointsAt(2), seen: false }]
+    const { user } = mount()
+    const menu = await openList(user)
+    await user.click(within(menu).getByRole('tab', { name: 'Mentions' }))
+    expect(listRows(menu)).toEqual(['badadib replied to your post'])
+    expect(within(menu).queryByText(/points/)).not.toBeInTheDocument()
+    expect(within(menu).queryByRole('list', { name: 'Points you earned' })).not.toBeInTheDocument()
+  })
+
+  // Podcast episodes and the checker's own rows ("is live", invites) too: by
+  // their time among the Hive rows under All (owner 2026-11-28); only the live
+  // story tiles stay on top.
+  const liveRow = { _checker: true, _viewer: 'listener', id: 'live:1', type: 'live', actor: 'badadib', title: 'Building in public', url: '/watch/room-1', at: pointsAt(20), live: true, seen: false }
+  const storyTile = { owner: 'badadib', permlink: 's1', expires_at: new Date(Date.now() + 3600e3).toISOString(), posted_at: ago(10), seen: false }
+  const episode = { id: 'ep1', title: 'Episode one', seen: false, first_seen_at: pointsAt(1), feed: { title: 'A show' } }
+
+  it('under All puts podcast episodes and the checker rows among the Hive rows by time, story tiles on top', async () => {
+    n.stories = [storyTile, liveRow]
+    n.episodes = [episode]
+    n.points = [{ id: 'quest:1', kind: 'quest', points: 300, count: 1, at: pointsAt(35), seen: true }]
+    const { user } = mount()
+    const menu = await openList(user)
+    expect(listRows(menu)).toEqual([
+      'New episode of A show: Episode one',
+      'badadib replied to your post',
+      '@badadib is live: Building in public',
+      '@fan-one and @fan-two voted on your post ($1.50)',
+      '+300 points: Weekly quest done: Weekly quest',
+      'badadib followed you',
+    ])
+    // The live story strip stays above the list; no blocks of their own.
+    const tiles = within(menu).getByRole('list', { name: 'Stories from people you follow' })
+    expect(tiles.compareDocumentPosition(menu.querySelector('.notif-list')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(within(menu).queryByRole('list', { name: 'New episodes of podcasts you follow' })).not.toBeInTheDocument()
+    expect(within(menu).queryByRole('list', { name: 'From 3Speak' })).not.toBeInTheDocument()
+    // Sibling rows: the Hive row look, unread while unseen, the LIVE tag kept.
+    const ep = within(menu).getByText(msg('New episode of A show: Episode one')).closest('li')
+    expect(ep).toHaveClass('notif-row', 'notif-row-podcast', 'notif-row-unread')
+    const live = within(menu).getByText(msg('@badadib is live: Building in public')).closest('li')
+    expect(live).toHaveClass('notif-row', 'notif-row-checker', 'notif-row-unread')
+    expect(within(live).getByText('LIVE')).toBeInTheDocument()
+    await user.click(live)
+    expect(screen.getByTestId('location')).toHaveTextContent('/watch/room-1')
+  })
+
+  it('the Pods tab lists only the episodes, as their section', async () => {
+    n.stories = [storyTile, liveRow]
+    n.episodes = [episode]
+    n.points = [{ id: 'quest:1', kind: 'quest', points: 300, count: 1, at: pointsAt(35), seen: false }]
+    const { user } = mount()
+    const menu = await openList(user)
+    await user.click(within(menu).getByRole('tab', { name: 'Pods' }))
+    const pods = within(menu).getByRole('list', { name: 'New episodes of podcasts you follow' })
+    expect(within(pods).getAllByRole('listitem')).toHaveLength(1)
+    expect(within(pods).getByText(/Episode one/)).toBeInTheDocument()
+    expect(listRows(menu)).toEqual([])
+    expect(within(menu).queryByRole('list', { name: 'Stories from people you follow' })).not.toBeInTheDocument()
+    expect(within(menu).queryByText(/is live/)).not.toBeInTheDocument()
+    expect(within(menu).queryByText(/points/)).not.toBeInTheDocument()
+  })
+
+  it('the Uploads tab keeps the story tiles with the checker rows as their section', async () => {
+    n.stories = [storyTile, liveRow]
+    n.episodes = [episode]
+    const { user } = mount()
+    const menu = await openList(user)
+    await user.click(within(menu).getByRole('tab', { name: 'Uploads' }))
+    expect(within(menu).getByRole('list', { name: 'Stories from people you follow' })).toBeInTheDocument()
+    expect(within(within(menu).getByRole('list', { name: 'From 3Speak' })).getByText('@badadib is live')).toBeInTheDocument()
+    expect(within(menu).queryByText(/Episode one/)).not.toBeInTheDocument()
+    expect(listRows(menu)).toEqual([])
+  })
+
+  it('the 3SP tab lists only the points, as a section with the history link', async () => {
+    n.points = [{ id: 'anniv:1', kind: 'anniv', points: 100, count: 1, at: ago(2), seen: false }]
+    const { user } = mount()
+    const menu = await openList(user)
+    await user.click(within(menu).getByRole('tab', { name: '3SP' }))
+    expect(within(menu).getByRole('tab', { name: '3SP' })).toHaveAttribute('aria-selected', 'true')
+    const points = within(menu).getByRole('list', { name: 'Points you earned' })
+    expect(within(points).getByText('+100 points')).toBeInTheDocument()
+    expect(within(menu).getByRole('link', { name: 'Points history' })).toHaveAttribute('href', '/wallet?points=open')
+    expect(listRows(menu)).toEqual([])
+    expect(within(menu).queryByRole('list', { name: /stories/i })).not.toBeInTheDocument()
+    expect(within(menu).queryByText(/voted on your post/)).not.toBeInTheDocument()
+  })
+
+  it('the 3SP tab says so when there are no points', async () => {
+    const { user } = mount()
+    const menu = await openList(user)
+    await user.click(within(menu).getByRole('tab', { name: '3SP' }))
+    expect(within(menu).getByText('You have no notifications yet.')).toBeInTheDocument()
   })
 
   it('opening it with a click marks the sections seen with their newest times; a signed-in peek does not', async () => {
