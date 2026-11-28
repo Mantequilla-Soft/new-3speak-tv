@@ -37,7 +37,8 @@
     "scan": "Quét mã QR",
     "scanHint": "Hướng camera vào mã QR của người kia.",
     "scanNoAccount": "Mã QR này không chứa tài khoản Hive nào. Hãy thử mã khác.",
-    "scanNoCamera": "Không mở được camera. Hãy kiểm tra xem 3Speak có được phép dùng camera không."
+    "scanNoCamera": "Không mở được camera. Hãy kiểm tra xem 3Speak có được phép dùng camera không.",
+    "pointsNote": "Gửi qua 3Speak, không cần active key."
   },
   "history": {
     "loadFailed": "Không tải được giao dịch",
@@ -103,7 +104,9 @@
     "memoLabel": "Ghi chú (không bắt buộc)",
     "memoPlaceholder": "Dùng cho việc gì, ví dụ số hóa đơn",
     "subRequest": "Quét mã này sẽ yêu cầu {{amount}} {{coin}}. 3Speak và các ví Hive đọc được mã thanh toán sẽ tự điền.",
-    "subMemo": "Quét mã này sẽ điền tên tài khoản của bạn và ghi chú trong 3Speak và trong các ví Hive đọc được mã thanh toán."
+    "subMemo": "Quét mã này sẽ điền tên tài khoản của bạn và ghi chú trong 3Speak và trong các ví Hive đọc được mã thanh toán.",
+    "subPoints": "Bất kỳ ai trên 3Speak đều có thể quét mã này để gửi điểm cho bạn.",
+    "subPointsRequest": "Quét mã này trên 3Speak sẽ yêu cầu {{n}} điểm."
   },
   "points": {
     "title": "Điểm kênh",
@@ -228,7 +231,8 @@
       "transfer": "Điểm đã gửi hoặc nhận",
       "sent": "Đã gửi cho @{{user}}",
       "received": "Từ @{{user}}",
-      "tipSent": "Tip điểm cho @{{user}}"
+      "tipSent": "Tip điểm cho @{{user}}",
+      "payout": "Đã trả cho bạn"
     },
     "empty": "Chưa có biến động điểm nào.",
     "more": "Hiện thêm",
@@ -290,9 +294,6 @@
     },
     "send": {
       "title": "Gửi điểm",
-      "sub": "Bạn có {{n}} điểm.",
-      "toLabel": "Đến (tài khoản Hive)",
-      "amountLabel": "Bao nhiêu điểm",
       "button": "Gửi {{n}} điểm",
       "badName": "Nhập tên tài khoản Hive.",
       "notYourself": "Bạn không thể gửi điểm cho chính mình.",

@@ -7,6 +7,9 @@
 //   https://3speak.tv/@badadib              a profile or wallet link on 3Speak
 //   https://3speak.tv/wallet/badadib        or any Hive front end (peakd,
 //   https://peakd.com/@badadib/wallet       hive.blog, ecency, ...)
+//   https://3speak.tv/wallet?send=points    3Speak's Receive code for points:
+//     &to=badadib&amount=500                the recipient and, when it asks
+//                                           for one, the amount (coin POINTS)
 //   hive://sign/op/<base64url>              a Hive transfer request (Keychain,
 //   hive://sign/tx/<base64url>              HiveSigner, HiveAuth): the
 //                                           recipient, and the amount, coin and
@@ -60,6 +63,12 @@ function fromLink(text) {
   try { url = new URL(text); } catch { return null; }
   if (!/^https?:$/.test(url.protocol)) return null;
   const parts = url.pathname.split('/').filter(Boolean);
+  if (parts[0] === 'wallet' && url.searchParams.get('send') === 'points') {
+    const to = account(url.searchParams.get('to') || parts[1]);
+    if (!to) return null;
+    const n = Math.floor(Number(url.searchParams.get('amount')));
+    return n > 0 ? { to, coin: 'POINTS', amount: String(n) } : { to, coin: 'POINTS' };
+  }
   const at = parts.find((p) => p.startsWith('@'));
   if (at) return account(at) ? { to: account(at) } : null;
   if ((parts[0] === 'wallet' || parts[0] === 'user') && parts[1]) return account(parts[1]) ? { to: account(parts[1]) } : null;
@@ -98,4 +107,17 @@ export function receiveCode(to, amount, coin = 'HIVE', memo = '') {
   if ((!(n > 0) && !note) || !['HIVE', 'HBD'].includes(coin)) return to || '';
   const op = ['transfer', { from: '__signer', to, amount: `${(n > 0 ? n : 0).toFixed(3)} ${coin}`, memo: note }];
   return `hive://sign/op/${encodeBase64Url(JSON.stringify(op))}`;
+}
+
+/**
+ * The text of a Receive QR code asking for 3Speak Points: a link to the
+ * wallet at `origin` that opens the Send window on Points, to `to`, with the
+ * amount when one is asked for (whole points). A phone camera opens it on
+ * 3Speak; 3Speak's own Scan reads it back (parseScannedRecipient above).
+ */
+export function pointsReceiveCode(to, amount, origin = 'https://3speak.tv') {
+  const n = Math.floor(Number(amount));
+  const q = new URLSearchParams({ send: 'points', to: to || '' });
+  if (n > 0) q.set('amount', String(n));
+  return `${origin.replace(/\/+$/, '')}/wallet?${q}`;
 }

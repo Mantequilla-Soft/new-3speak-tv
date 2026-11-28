@@ -37,7 +37,8 @@
     "scan": "Scansiona un codice QR",
     "scanHint": "Inquadra il codice QR dell'altra persona con la fotocamera.",
     "scanNoAccount": "Questo codice QR non contiene un account Hive. Provane un altro.",
-    "scanNoCamera": "Impossibile aprire la fotocamera. Controlla che 3Speak abbia il permesso di usarla."
+    "scanNoCamera": "Impossibile aprire la fotocamera. Controlla che 3Speak abbia il permesso di usarla.",
+    "pointsNote": "Inviato tramite 3Speak, senza chiave attiva."
   },
   "history": {
     "loadFailed": "Impossibile caricare le transazioni",
@@ -105,7 +106,9 @@
     "memoLabel": "Memo (facoltativo)",
     "memoPlaceholder": "A cosa serve, ad esempio un numero di fattura",
     "subRequest": "Scansionando questo codice si chiedono {{amount}} {{coin}}. 3Speak e i wallet Hive che leggono i codici di pagamento lo compilano.",
-    "subMemo": "Scansionando questo codice si compilano il tuo nome account e il memo in 3Speak e nei wallet Hive che leggono i codici di pagamento."
+    "subMemo": "Scansionando questo codice si compilano il tuo nome account e il memo in 3Speak e nei wallet Hive che leggono i codici di pagamento.",
+    "subPoints": "Chiunque su 3Speak può scansionare questo codice per inviarti punti.",
+    "subPointsRequest": "Scansionando questo codice su 3Speak si chiedono {{n}} punti."
   },
   "points": {
     "title": "Punti canale",
@@ -232,7 +235,8 @@
       "transfer": "Punti inviati o ricevuti",
       "sent": "Inviati a @{{user}}",
       "received": "Da @{{user}}",
-      "tipSent": "Mancia in punti a @{{user}}"
+      "tipSent": "Mancia in punti a @{{user}}",
+      "payout": "Pagato a te"
     },
     "empty": "Ancora nessun movimento di punti.",
     "more": "Mostra di più",
@@ -294,9 +298,6 @@
     },
     "send": {
       "title": "Invia punti",
-      "sub": "Hai {{n}} punti.",
-      "toLabel": "A (account Hive)",
-      "amountLabel": "Quanti punti",
       "button": "Invia {{n}} punti",
       "badName": "Inserisci il nome di un account Hive.",
       "notYourself": "Non puoi inviare punti a te stesso.",

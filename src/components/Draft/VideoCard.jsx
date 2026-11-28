@@ -10,6 +10,7 @@ import { DockTile, Menu, MenuRow } from '../v2/ui';
 import { useEscapeLayer } from '../../hooks/useDialog';
 import { fmtCount } from '../../lib/creatorStats';
 import { toastIn } from '../../utils/toast';
+import BuyWithPoints from '../Shop/BuyWithPoints';
 dayjs.extend(utc);
 
 const toast = toastIn('Video');
@@ -111,6 +112,11 @@ const VideoCard = ({ video, onEdit, onStats, views = null }) => {
           {when && length && ' · '}
           {length}
         </div>
+        {/* Still waiting for an encoder: it can go first, paid with 3Speak Points. */}
+        {(video.status === 'processing' || video.status === 'uploaded') && video.owner && video.permlink && (
+          <BuyWithPoints item="encode" fields={{ author: video.owner, permlink: video.permlink }} label={t('shop.encode.label')}
+            doneText={t('shop.encode.done')} size={36} className="studio-row__points" />
+        )}
         {video.status === 'scheduled' && video.publish_data && (
           <div className="studio-row__when">
             {t('upload.drafts.publishesAt', { date: dayjs(typeof video.publish_data === 'number' ? video.publish_data * 1000 : video.publish_data).format('MMM D, YYYY [at] h:mm A') })}

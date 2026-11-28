@@ -24,7 +24,14 @@
     "cancelled": "Annulée, chacun garde ses points",
     "close": "Fermer",
     "showResult": "Voir le résultat",
-    "hideResult": "Masquer le résultat"
+    "hideResult": "Masquer le résultat",
+    "highlightTag": "Mis en avant",
+    "rewardLine": "@{name} a échangé {title}",
+    "bountyLine": "@{name} a lancé un défi : {title} ({points} points)",
+    "bountyDoneLine": "@{name} a réussi : {title} ({points} points)",
+    "pinnedTag": "Épinglé",
+    "supporterMark": "Soutien de la chaîne",
+    "stickersRow": "Stickers"
   },
   "replay": {
     "tab": "Rediffusion du chat en direct",

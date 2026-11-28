@@ -24,7 +24,14 @@
     "cancelled": "İptal edildi, herkes puanını korur",
     "close": "Kapat",
     "showResult": "Sonucu göster",
-    "hideResult": "Sonucu gizle"
+    "hideResult": "Sonucu gizle",
+    "highlightTag": "Öne çıkan",
+    "rewardLine": "@{name} ödül kullandı: {title}",
+    "bountyLine": "@{name} meydan okuma başlattı: {title} ({points} puan)",
+    "bountyDoneLine": "@{name} tamamladı: {title} ({points} puan)",
+    "pinnedTag": "Sabitlendi",
+    "supporterMark": "Kanal destekçisi",
+    "stickersRow": "Çıkartmalar"
   },
   "replay": {
     "tab": "Canlı sohbet tekrarı",

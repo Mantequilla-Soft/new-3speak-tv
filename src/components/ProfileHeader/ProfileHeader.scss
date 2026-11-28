@@ -293,3 +293,17 @@
 
 // The big follow button (.ph-follow) and the 64px tiles (.ph-tile) live in
 // Userprofilepage/ProfileActions.scss, next to the component that draws them.
+
+// Points shop cosmetics (lib/cosmetics.js): a profile theme tints the cover flat.
+.profile-card.profile-theme .profile-header {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--theme-tint);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+}
+.profile-cosmetic-badge { font-size: 22px; line-height: 1; margin-left: 8px; }

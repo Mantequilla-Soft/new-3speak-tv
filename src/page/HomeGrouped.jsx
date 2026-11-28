@@ -294,6 +294,19 @@ const fetchFeedShorts = async (mode, sectionKey, page = 1) => {
   return shorts;
 };
 
+// The week's home spotlight, won with a 3Speak Points bid (checker
+// GET /feeds/spotlight): the hero's first slide, labelled. Null without one.
+const fetchPaidSpotlight = async () => {
+  const st = useAppStore.getState();
+  try {
+    const res = await axios.get(appendNsfw(`${CHECKER_URL}/feeds/spotlight`, st.showNsfw));
+    const v = res.data?.spotlight;
+    return v && v.author && v.permlink ? { ...v, paidSpotlight: true } : null;
+  } catch {
+    return null;
+  }
+};
+
 // Promoted leads every feed, so the checker drops dismissed and (with the
 // preference on) already-watched promos up front. Filtering only client-side
 // flashed a watched promo for a split second until watch history loaded.
@@ -765,10 +778,20 @@ const HomeGrouped = () => {
   // Minus anything the viewer dismissed during this visit (issue #565): the pool
   // is cached, so a "Not interested" here would otherwise come back as a slide.
   const dismissalsVersion = useDismissals(user);
+  const { data: paidSpotlight } = useQuery({
+    queryKey: ["paid-spotlight", showNsfw],
+    queryFn: fetchPaidSpotlight,
+    staleTime: 5 * 60 * 1000,
+  });
   const spotlight = useMemo(
-    () => orderFeatured((featuredPool || []).filter((v) => !isDismissed(v)), feedSeed),
+    () => {
+      const ordered = orderFeatured((featuredPool || []).filter((v) => !isDismissed(v)), feedSeed);
+      if (!paidSpotlight || isDismissed(paidSpotlight)) return ordered;
+      const key = featuredKeyOf(paidSpotlight).toLowerCase();
+      return [paidSpotlight, ...ordered.filter((v) => featuredKeyOf(v).toLowerCase() !== key)];
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps -- dismissalsVersion: the shared list changed
-    [featuredPool, feedSeed, dismissalsVersion],
+    [featuredPool, paidSpotlight, feedSeed, dismissalsVersion],
   );
   // The hero's videos are not repeated in the grid below it.
   const spotlightKeys = useMemo(() => new Set(spotlight.map((v) => featuredKeyOf(v).toLowerCase())), [spotlight]);

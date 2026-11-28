@@ -37,7 +37,8 @@
     "scan": "QR 코드 스캔",
     "scanHint": "상대방의 QR 코드에 카메라를 맞춰 주세요.",
     "scanNoAccount": "이 QR 코드에는 Hive 계정이 없어요. 다른 코드를 시도해 보세요.",
-    "scanNoCamera": "카메라를 열 수 없어요. 3Speak가 카메라를 사용할 수 있는지 확인해 주세요."
+    "scanNoCamera": "카메라를 열 수 없어요. 3Speak가 카메라를 사용할 수 있는지 확인해 주세요.",
+    "pointsNote": "3Speak를 통해 보내며 액티브 키가 필요 없습니다."
   },
   "history": {
     "loadFailed": "거래 내역을 불러오지 못했어요",
@@ -103,7 +104,9 @@
     "memoLabel": "메모 (선택)",
     "memoPlaceholder": "용도, 예: 청구서 번호",
     "subRequest": "이 코드를 스캔하면 {{amount}} {{coin}}을(를) 요청해요. 3Speak와 결제 코드를 읽는 Hive 지갑이 자동으로 채워요.",
-    "subMemo": "이 코드를 스캔하면 3Speak와 결제 코드를 읽는 Hive 지갑에서 계정 이름과 메모가 채워져요."
+    "subMemo": "이 코드를 스캔하면 3Speak와 결제 코드를 읽는 Hive 지갑에서 계정 이름과 메모가 채워져요.",
+    "subPoints": "3Speak의 누구나 이 코드를 스캔해 포인트를 보낼 수 있습니다.",
+    "subPointsRequest": "3Speak에서 이 코드를 스캔하면 {{n}} 포인트를 요청합니다."
   },
   "points": {
     "title": "채널 포인트",
@@ -228,7 +231,8 @@
       "transfer": "보내거나 받은 포인트",
       "sent": "@{{user}}님에게 보냄",
       "received": "@{{user}}님에게서",
-      "tipSent": "@{{user}}님에게 포인트 팁"
+      "tipSent": "@{{user}}님에게 포인트 팁",
+      "payout": "나에게 지급됨"
     },
     "empty": "아직 포인트 내역이 없어요.",
     "more": "더보기",
@@ -290,9 +294,6 @@
     },
     "send": {
       "title": "포인트 보내기",
-      "sub": "{{n}} 포인트가 있습니다.",
-      "toLabel": "받는 사람 (Hive 계정)",
-      "amountLabel": "포인트 수",
       "button": "{{n}} 포인트 보내기",
       "badName": "Hive 계정 이름을 입력하세요.",
       "notYourself": "자신에게는 포인트를 보낼 수 없습니다.",

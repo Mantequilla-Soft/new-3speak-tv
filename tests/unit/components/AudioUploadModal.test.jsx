@@ -1098,4 +1098,13 @@ describe('audioQuotaCheck', () => {
     expect(audioQuotaCheck(tracks, q, (tr) => tr.id !== 'c')).toMatchObject({ tooLong: [], over: 0, blocked: false })
     expect(audioQuotaCheck(tracks, { remaining: 5, maxSeconds: null })).toMatchObject({ tooLong: [], blocked: false })
   })
+
+  it('a longer upload bought with points covers one track up to the cap plus its extra', async () => {
+    const { audioQuotaCheck } = await import('../../../src/components/AudioUploadModal/AudioUploadModal.jsx')
+    const tracks = [{ id: 'a', durationSec: 1500 }, { id: 'b', durationSec: 1700 }, { id: 'c', durationSec: 3000 }]
+    const q = { remaining: 5, maxSeconds: 1200, extraSeconds: 1200 }
+    expect(audioQuotaCheck(tracks.slice(0, 1), q)).toMatchObject({ tooLong: [], blocked: false })
+    expect(audioQuotaCheck(tracks.slice(0, 2), q).tooLong).toEqual([tracks[1]])
+    expect(audioQuotaCheck([tracks[2]], q).tooLong).toEqual([tracks[2]])
+  })
 })

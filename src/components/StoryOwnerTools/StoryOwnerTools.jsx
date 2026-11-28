@@ -7,6 +7,7 @@ import { Dialog, EmptyState } from '../v2/ui';
 import { useStorySeenBy, keepStoryAsShort, useInvalidateStories } from '../../lib/stories';
 import { formatTimeAgo } from '../../i18n';
 import { toastIn } from '../../utils/toast';
+import BuyWithPoints from '../Shop/BuyWithPoints';
 import './StoryOwnerTools.scss';
 
 const toast = toastIn('Shorts');
@@ -50,6 +51,12 @@ function StoryOwnerTools({ author, hivePermlink, onKept, onShare, variant }) {
       setConfirming(false);
     }
   };
+
+  // 48 hours instead of 24, paid with 3Speak Points (the checker extends it).
+  const keep48 = (
+    <BuyWithPoints item="story48" fields={{ author, permlink: hivePermlink }} label={t('shop.story48.label')}
+      doneText={t('shop.story48.done')} onDone={() => invalidateStories()} size={36} className="storyOwnerTools__points" />
+  );
 
   const seenDialog = (
     <Dialog
@@ -127,6 +134,7 @@ function StoryOwnerTools({ author, hivePermlink, onKept, onShare, variant }) {
             )}
           </div>
         )}
+        {!confirming && keep48}
 
         {seenDialog}
       </div>
@@ -157,6 +165,7 @@ function StoryOwnerTools({ author, hivePermlink, onKept, onShare, variant }) {
           {t('shorts.storyTools.keep')}
         </button>
       )}
+      {!confirming && keep48}
 
       {seenDialog}
     </div>

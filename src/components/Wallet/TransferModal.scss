@@ -91,6 +91,7 @@
   &__key {
     > span { display: inline-flex; align-items: center; gap: 8px; }
     .material-symbols-rounded { color: var(--accent); }
+    &.is-points .material-symbols-rounded { color: var(--cyan); }
   }
   // The memo is the only bordered field (17f): a well with an outline.
   .v2-input { border-color: var(--border); border-width: 1px; height: 48px; border-radius: var(--r-lg); &:focus { border-color: var(--accent); } }

@@ -9,6 +9,9 @@ import { fetchBalances } from '../../hive-api/api';
 import { useAppStore } from '../../lib/store';
 import { Dialog, Button, IconButton, Segmented, Field, StepBar, Icon } from '../v2/ui';
 import { cx } from '../v2/helpers';
+import { formatNumber } from '../../i18n';
+import { usePointsInfo, usePointsShop } from '../Wallet/channelPoints';
+import { shopFailText, useShopBuyer } from '../../lib/pointsShop';
 import './AdWizardModal.scss';
 
 // Every toast from this module is headed "Ads"; the message becomes the line under
@@ -45,6 +48,20 @@ export default function AdWizardModal({ open, onClose, author, permlink }) {
   const [currency, setCurrency] = useState('HBD');
   const [balances, setBalances] = useState(null);
   const [busy, setBusy] = useState(false);
+  // Pay with 3Speak Points (the points shop's `adcredit`): the checker says
+  // how much of it this account may still use this month.
+  const pointsInfo = usePointsInfo(open && me ? me : null);
+  const shop = usePointsShop(!!pointsInfo);
+  const buyer = useShopBuyer();
+  const [pointsQuote, setPointsQuote] = useState(null);
+  useEffect(() => {
+    if (!open || !me || !shop?.items?.adcredit?.enabled) return undefined;
+    let gone = false;
+    axios.get(`${CHECKER_URL}/advertise/selfpromo/points-quote`, { params: { user: me } })
+      .then((r) => { if (!gone) setPointsQuote(r.data?.enabled ? r.data : null); })
+      .catch(() => { if (!gone) setPointsQuote(null); });
+    return () => { gone = true; };
+  }, [open, me, shop]);
   const [booked, setBooked] = useState(null);       // what the server agreed to
 
   useEffect(() => {
@@ -90,9 +107,14 @@ export default function AdWizardModal({ open, onClose, author, permlink }) {
   }, [fmt, days, seconds]);
 
   const hbdPerHive = options?.hbdPerHive || null;
-  const amount = currency === 'HBD' || !hbdPerHive ? totalHbd : totalHbd / hbdPerHive;
-  const walletBalance = balances ? (currency === 'HBD' ? balances.hbd : balances.hive) : null;
-  const insufficient = walletBalance != null && amount > 0 && amount > walletBalance;
+  const perHbdPoints = shop?.items?.adcredit?.perHbd || 0;
+  const pointsLeftHbd = pointsQuote ? Math.max(0, pointsQuote.maxHbdMonth - pointsQuote.usedHbdMonth) : 0;
+  const isPoints = currency === 'POINTS';
+  const pointsPrice = Math.ceil(totalHbd * perHbdPoints);
+  const amount = isPoints ? pointsPrice : currency === 'HBD' || !hbdPerHive ? totalHbd : totalHbd / hbdPerHive;
+  const walletBalance = isPoints ? (pointsInfo?.balance ?? null) : balances ? (currency === 'HBD' ? balances.hbd : balances.hive) : null;
+  const overMonthly = isPoints && totalHbd > pointsLeftHbd;
+  const insufficient = (walletBalance != null && amount > 0 && amount > walletBalance) || overMonthly;
 
   if (!open) return null;
 
@@ -122,6 +144,18 @@ export default function AdWizardModal({ open, onClose, author, permlink }) {
       const b = res.data;
       if (!b?.success) throw new Error(b?.error || t('ads.wizard.bookingFailed'));
 
+      if (isPoints) {
+        // Points: the points server takes them and the checker marks the booking paid.
+        const out = await buyer.buy('adcredit', { campaignId: b.campaignId, hbd: b.totalHbd });
+        if (!out.ok) {
+          const why = shopFailText(t, out);
+          if (why) toast.error(why);
+          return;
+        }
+        setBooked({ ...b, credited: true });
+        setStep(4);
+        return;
+      }
       const payAmount = currency === 'HBD' || !hbdPerHive ? b.totalHbd : b.totalHbd / hbdPerHive;
       await transferWithAioha(b.payTo, Number(payAmount.toFixed(3)), currency, b.memo);
       toast.message(t('ads.wizard.verifying'));
@@ -268,14 +302,27 @@ export default function AdWizardModal({ open, onClose, author, permlink }) {
               value={currency}
               onChange={(c) => { if (busy || (c === 'HIVE' && !hbdPerHive)) return; setCurrency(c); }}
               label={t('ads.promote.payWith')}
-              options={[{ value: 'HBD', label: 'HBD' }, { value: 'HIVE', label: 'HIVE', disabled: busy || !hbdPerHive }]}
+              options={[
+                { value: 'HBD', label: 'HBD' },
+                { value: 'HIVE', label: 'HIVE', disabled: busy || !hbdPerHive },
+                ...(pointsQuote && perHbdPoints && buyer.ready ? [{ value: 'POINTS', label: t('engagement.tip.methodPoints'), disabled: busy }] : []),
+              ]}
             />
             <span className={cx('adw-balance', insufficient && 'is-low')}>
-              {t('ads.promote.yourBalance')}: <span className="num">{walletBalance != null ? `${walletBalance.toFixed(3)} ${currency}` : '…'}</span>
+              {t('ads.promote.yourBalance')}: <span className="num">{walletBalance == null ? '…' : isPoints ? formatNumber(walletBalance) : `${walletBalance.toFixed(3)} ${currency}`}</span>
             </span>
+            {isPoints && (
+              <span className="v2-meta-sm">
+                {overMonthly
+                  ? t('shop.adcredit.overMonthly', { hbd: pointsLeftHbd.toFixed(3) })
+                  : t('shop.adcredit.note', { n: formatNumber(perHbdPoints), hbd: pointsLeftHbd.toFixed(3) })}
+              </span>
+            )}
           </div>
           <Button variant="primary" size={48} block className="is-next" trailing="payments" onClick={pay} disabled={busy || insufficient} loading={busy}>
-            {busy ? t('ads.wizard.working') : insufficient ? t('ads.promote.notEnough', { currency }) : t('ads.wizard.pay', { amount: amount ? amount.toFixed(3) : '', currency })}
+            {busy ? t('ads.wizard.working')
+              : isPoints ? (overMonthly ? t('shop.adcredit.tooMuch') : insufficient ? t('wallet.points.spend.needMore', { n: formatNumber(amount - (walletBalance || 0)) }) : t('shop.adcredit.pay', { n: formatNumber(amount) }))
+                : insufficient ? t('ads.promote.notEnough', { currency }) : t('ads.wizard.pay', { amount: amount ? amount.toFixed(3) : '', currency })}
           </Button>
           <p className="v2-meta-sm">
             {t('ads.wizard.signNote', { account: options.payTo })}

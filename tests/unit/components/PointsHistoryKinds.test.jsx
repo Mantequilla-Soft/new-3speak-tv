@@ -101,4 +101,22 @@ describe('points history: the earn kinds', () => {
     expect(pointsRefLink({ kind: 'week5', ref: 'badadib:2026-W48' })).toBeNull()
     expect(pointsRefLink({ kind: 'community', ref: 'hive-abc' })).toBeNull()
   })
+
+  it('points shop spends, refunds and payouts read the item, with its icon in the font', async () => {
+    const { SHOP_ICON } = await import('../../../src/lib/shopItems.js')
+    for (const [item, icon] of Object.entries(SHOP_ICON)) {
+      expect(icons.has(icon), `${item}: ${icon}`).toBe(true)
+      expect(i18n.exists(`shop.history.items.${item}`), item).toBe(true)
+    }
+    expect(icons.has(POINTS_KIND.payout.icon)).toBe(true)
+    items = [
+      row('a', 'spend', 'shop:highlight:alice', -500),
+      row('b', 'refund', 'shop:suggestpoll:alice', 2000),
+      row('c', 'payout', 'shop:bounty:alice', 1200),
+    ]
+    renderWithProviders(<PointsHistory user="badadib" ttlDays={90} />)
+    expect(await screen.findByText('Highlighted chat message')).toBeTruthy()
+    expect(screen.getByText('Suggested poll: points back')).toBeTruthy()
+    expect(screen.getByText('Stream challenge: paid to you')).toBeTruthy()
+  })
 })

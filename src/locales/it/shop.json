@@ -1,0 +1,258 @@
+{
+  "title": "Negozio punti",
+  "balance": "Hai {{n}} punti.",
+  "nothing": "Al momento non c'è niente da comprare qui.",
+  "failed": "Non è andato a buon fine. Riprova.",
+  "loading": "Caricamento…",
+  "open": "Apri",
+  "bid": "Offri",
+  "buyFor": "Compra per {{n}} punti",
+  "buyNamed": "Compra {{name}} per {{n}} punti",
+  "tabs": {
+    "pro": "Pro",
+    "style": "Stile",
+    "creator": "Creator",
+    "streak": "Serie",
+    "spotlight": "In vetrina",
+    "request": "Richieste"
+  },
+  "groups": {
+    "live": "Nelle dirette",
+    "channel": "Il tuo canale",
+    "you": "Tu e gli altri"
+  },
+  "items": {
+    "highlight": {
+      "row": "Metti in evidenza il tuo messaggio in chat"
+    },
+    "readaloud": {
+      "row": "Fai leggere ad alta voce il tuo messaggio nella diretta"
+    },
+    "suggestpoll": {
+      "row": "Suggerisci un sondaggio allo streamer"
+    },
+    "reward": {
+      "row": "Riscatta una ricompensa del canale di uno streamer",
+      "rate": "decisa dallo streamer"
+    },
+    "bounty": {
+      "row": "Metti punti su una sfida della diretta"
+    },
+    "stickers": {
+      "row": "Sblocca gli sticker della chat di un canale"
+    },
+    "spotlight": {
+      "row": "Fai un'offerta per la vetrina della home della prossima settimana"
+    },
+    "publishslot": {
+      "row": "Pubblica oggi un altro video o Short"
+    },
+    "minutes": {
+      "row": "Vai in diretta 30 minuti in più oggi"
+    },
+    "audiolong": {
+      "row": "Carica un audio più lungo"
+    },
+    "story48": {
+      "row": "Tieni una storia online per 48 ore",
+      "where": "Dal menu della tua storia"
+    },
+    "encode": {
+      "row": "Codifica prima un video",
+      "where": "Dal tuo video mentre è in attesa"
+    },
+    "adcredit": {
+      "row": "Paga un annuncio di autopromozione con i punti",
+      "rate": "{{n}} per HBD",
+      "where": "Nella finestra Promuovi"
+    },
+    "proday": {
+      "row": "Un giorno di 3Speak Pro, per te o come regalo"
+    },
+    "cosmetic": {
+      "row": "Colori del nome, badge, cornici e temi"
+    },
+    "streakfreeze": {
+      "row": "Congela un giorno di accesso saltato"
+    },
+    "storyfreeze": {
+      "row": "Congela un giorno di storie saltato"
+    },
+    "premierefront": {
+      "row": "Siediti in prima fila a una prima visione",
+      "where": "Nel conto alla rovescia di una prima visione"
+    },
+    "request": {
+      "row": "Chiedi un video a un creator"
+    }
+  },
+  "gift": {
+    "label": "Per chi è?",
+    "me": "Per me",
+    "someone": "Per qualcun altro",
+    "to": "Account Hive"
+  },
+  "pro": {
+    "title": "{{hours}} ore di 3Speak Pro",
+    "sub": "Tutto ciò che offre Pro, dalle dirette più lunghe ai caricamenti più grandi. Un giorno comprato mentre un pass è attivo si aggiunge a quello.",
+    "done": "Hai Pro per il prossimo giorno.",
+    "gifted": "Hai regalato a @{{user}} un giorno di Pro."
+  },
+  "style": {
+    "bought": "{{name}} è tuo.",
+    "gifted": "Hai regalato {{name}} a @{{user}}.",
+    "wear": "Usa",
+    "wearNamed": "Usa {{name}}",
+    "kinds": {
+      "color": "Colore del nome",
+      "badge": "Badge",
+      "frame": "Cornice avatar",
+      "theme": "Tema del profilo"
+    },
+    "where": {
+      "color": "Il tuo nome nella chat dal vivo.",
+      "badge": "Accanto al tuo nome nella chat dal vivo e sul tuo profilo.",
+      "frame": "Intorno alla tua foto sul tuo profilo.",
+      "theme": "Il colore della pagina del tuo profilo."
+    }
+  },
+  "cosmetics": {
+    "color-gold": "Oro",
+    "color-cyan": "Ciano",
+    "color-pink": "Rosa",
+    "color-green": "Verde",
+    "color-violet": "Viola",
+    "badge-flame": "Fiamma",
+    "badge-star": "Stella",
+    "badge-diamond": "Diamante",
+    "badge-crown": "Corona",
+    "frame-gold": "Cornice d'oro",
+    "frame-neon": "Cornice neon",
+    "frame-rainbow": "Cornice arcobaleno",
+    "theme-midnight": "Mezzanotte",
+    "theme-sunset": "Tramonto",
+    "theme-forest": "Foresta"
+  },
+  "creator": {
+    "publishslot": "Una pubblicazione in più oggi",
+    "publishslotSub": "Oltre il tuo limite giornaliero, entro le prossime 24 ore.",
+    "publishslotDone": "Oggi puoi pubblicare ancora una volta.",
+    "video": "Video",
+    "short": "Short",
+    "audiolong": "Carica {{n}} minuti di audio in più",
+    "audiolongSub": "Per un caricamento audio oltre la durata gratuita, entro {{days}} giorni.",
+    "audiolongHave": "Caricamenti più lunghi pronti: {{n}}",
+    "audiolongDone": "Il tuo prossimo caricamento audio può essere più lungo.",
+    "minutes": "Vai in diretta {{n}} minuti in più oggi",
+    "minutesSub": "Oltre la durata gratuita delle dirette, per le dirette di oggi.",
+    "minutesHave": "Extra oggi: {{n}} minuti",
+    "minutesDone": "Le tue dirette di oggi possono durare di più."
+  },
+  "streak": {
+    "login": "Congela un giorno di accesso saltato",
+    "loginSub": "La tua serie: {{n}} giorni. Congelamenti rimasti questo mese: {{left}}.",
+    "loginNone": "Mantiene viva la tua serie di accessi.",
+    "noGaps": "Nessun giorno saltato nelle ultime due settimane.",
+    "story": "Congela un giorno di storie saltato",
+    "storySub": "Mantiene viva la tua serie di storie. Due al mese.",
+    "done": "{{day}} è coperto."
+  },
+  "spotlight": {
+    "title": "Vetrina della home della prossima settimana",
+    "sub": "L'offerta più alta all'inizio della settimana ottiene la vetrina nella home. Le offerte si chiudono il {{date}}. Un'offerta superata ti torna indietro subito.",
+    "top": "Offerta più alta: {{n}} punti",
+    "topMine": "La tua offerta è in testa: {{n}} punti",
+    "noBids": "Ancora nessuna offerta. Parti da {{n}} punti.",
+    "video": "Il tuo video",
+    "videoHint": "Incolla il link di uno dei tuoi video su 3Speak.",
+    "bid": "La tua offerta",
+    "bidHint": "Almeno {{n}} punti.",
+    "bidN": "Offri {{n}} punti",
+    "badVideo": "Incolla il link di un video su 3Speak.",
+    "tooLow": "Offri almeno {{n}} punti.",
+    "done": "Hai offerto {{n}} punti.",
+    "chip": "Vetrina, offri con i punti"
+  },
+  "request": {
+    "sub": "Offri punti per un video che vorresti vedere. Il creator ha {{open}} giorni per realizzarlo. Una volta consegnato, i punti sono suoi quando approvi, o dopo {{review}} giorni. Se rifiuta o non consegna mai, i tuoi punti ti tornano indietro.",
+    "creator": "Creator",
+    "text": "Che video vorresti?",
+    "points": "Punti che offri",
+    "send": "Offri {{n}} punti",
+    "sent": "La tua richiesta è stata inviata a @{{user}}.",
+    "noText": "Scrivi che video vorresti.",
+    "tooFew": "Offri almeno {{n}} punti.",
+    "lists": "Le tue richieste",
+    "mine": "Fatte da te",
+    "forMe": "Fatte a te",
+    "none": "Ancora nessuna richiesta.",
+    "deliverLabel": "Link al tuo video",
+    "deliver": "Consegna",
+    "decline": "Rifiuta",
+    "cancel": "Ritira",
+    "approve": "Approva",
+    "autoPay": "Pagata in automatico dopo {{days}} giorni.",
+    "state": {
+      "open": "Aperta",
+      "delivered": "Consegnata",
+      "done": "Pagata",
+      "refunded": "Restituita"
+    },
+    "profileAction": "Richiedi un video con i punti"
+  },
+  "history": {
+    "spend": "{{thing}}",
+    "refund": "{{thing}}: punti restituiti",
+    "payout": "{{thing}}: pagato a te",
+    "items": {
+      "highlight": "Messaggio in chat in evidenza",
+      "readaloud": "Messaggio letto ad alta voce",
+      "suggestpoll": "Sondaggio suggerito",
+      "reward": "Ricompensa del canale",
+      "bounty": "Sfida della diretta",
+      "stickers": "Sticker della chat",
+      "minutes": "Tempo di diretta extra",
+      "cosmetic": "Oggetto estetico",
+      "proday": "Giorno di Pro",
+      "audiolong": "Caricamento audio più lungo",
+      "streakfreeze": "Congelamento serie di accessi",
+      "storyfreeze": "Congelamento serie di storie",
+      "request": "Richiesta di video",
+      "spotlight": "Offerta per la vetrina della home",
+      "publishslot": "Pubblicazione extra",
+      "story48": "Storia tenuta 48 ore",
+      "premierefront": "Prima fila alla prima visione",
+      "encode": "Codifica più veloce",
+      "adcredit": "Annuncio di autopromozione"
+    }
+  },
+  "supporters": {
+    "title": "Migliori sostenitori in punti questo mese",
+    "badge": "Sostenitore: ha speso molti punti su questo canale",
+    "badgeShort": "Sostenitore",
+    "board": "Migliori sostenitori del mese",
+    "boardSub": "Chi ha speso più Punti 3Speak sui canali degli altri.",
+    "channels": "{{n}} canali"
+  },
+  "withPoints": "{{label}} per {{n}} punti",
+  "story48": {
+    "label": "Tienila 48 ore",
+    "done": "La tua storia resta online per 48 ore."
+  },
+  "encode": {
+    "label": "Codificalo prima",
+    "done": "Il tuo video è il prossimo da codificare."
+  },
+  "premierefront": {
+    "label": "Siediti in prima fila",
+    "done": "Hai un posto in prima fila.",
+    "title": "Prima fila",
+    "more": "e altri {{n}}"
+  },
+  "adcredit": {
+    "note": "{{n}} punti per HBD. Questo mese puoi ancora pagare {{hbd}} HBD di annunci con i punti.",
+    "overMonthly": "Con i punti puoi pagare ancora fino a {{hbd}} HBD di annunci questo mese.",
+    "tooMuch": "Troppo per i punti questo mese",
+    "pay": "Paga {{n}} punti"
+  }
+}

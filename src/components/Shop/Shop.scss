@@ -1,0 +1,92 @@
+// The points shop window (ShopDialog.jsx and its tabs).
+@use "../../styles/v2" as v2;
+@use "./cosmetics";
+
+.shop-dlg {
+  // A tall tab (Style) must not squeeze the tab track in the dialog's flex column.
+  .v2-seg { flex: none; }
+  &__body { margin-top: 16px; }
+}
+
+.shop-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.shop-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  > .material-symbols-rounded { color: var(--cyan); flex: none; }
+  > div { display: flex; flex-direction: column; gap: 2px; }
+  span { font-size: 13px; color: var(--muted); }
+}
+
+.shop-gift { display: flex; flex-direction: column; gap: 10px; }
+
+.shop-group { display: flex; flex-direction: column; gap: 6px; .v2-meta { margin: 0; } }
+
+.shop-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  li { display: flex; align-items: center; gap: 12px; min-height: 40px; }
+  &__name { flex: 1; min-width: 0; font-size: 14px; }
+}
+
+.shop-swatch {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface-2, rgba(127, 127, 127, 0.2));
+  &.is-badge { background: none; font-size: 20px; line-height: 24px; text-align: center; }
+  &.profile-theme { border-radius: 6px; background: var(--theme-tint); }
+}
+
+.shop-wear { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+
+.shop-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  &:first-child { border-top: 0; padding-top: 0; }
+  > .material-symbols-rounded { color: var(--cyan); flex: none; margin-top: 2px; }
+  &__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    > span { font-size: 13px; color: var(--muted); }
+  }
+}
+
+.shop-ok { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+
+.shop-spot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  a { flex: none; }
+}
+
+.shop-reqs { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.shop-req {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  p { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+  &__head { display: flex; align-items: center; gap: 8px; .num { margin-left: auto; color: var(--cyan); font-weight: 700; } }
+  &__acts { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; > .v2-field { flex: 1 1 200px; } }
+}

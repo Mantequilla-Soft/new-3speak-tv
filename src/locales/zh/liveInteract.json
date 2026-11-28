@@ -24,7 +24,14 @@
     "cancelled": "已取消，大家的积分不变",
     "close": "关闭",
     "showResult": "显示结果",
-    "hideResult": "隐藏结果"
+    "hideResult": "隐藏结果",
+    "highlightTag": "已高亮",
+    "rewardLine": "@{name} 兑换了 {title}",
+    "bountyLine": "@{name} 发起了挑战：{title}（{points} 积分）",
+    "bountyDoneLine": "@{name} 完成了：{title}（{points} 积分）",
+    "pinnedTag": "已置顶",
+    "supporterMark": "频道支持者",
+    "stickersRow": "贴纸"
   },
   "replay": {
     "tab": "直播聊天回放",

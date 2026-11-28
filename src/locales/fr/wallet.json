@@ -37,7 +37,8 @@
     "scan": "Scanner un code QR",
     "scanHint": "Pointez la caméra vers le code QR de l'autre personne.",
     "scanNoAccount": "Ce code QR ne contient aucun compte Hive. Essayez-en un autre.",
-    "scanNoCamera": "Impossible d'ouvrir la caméra. Vérifiez que 3Speak a le droit de l'utiliser."
+    "scanNoCamera": "Impossible d'ouvrir la caméra. Vérifiez que 3Speak a le droit de l'utiliser.",
+    "pointsNote": "Envoyé via 3Speak, sans clé active."
   },
   "history": {
     "loadFailed": "Impossible de charger les transactions",
@@ -105,7 +106,9 @@
     "memoLabel": "Mémo (facultatif)",
     "memoPlaceholder": "À quoi il sert, par exemple un numéro de facture",
     "subRequest": "Scanner ce code demande {{amount}} {{coin}}. 3Speak et les portefeuilles Hive qui lisent les codes de paiement le remplissent.",
-    "subMemo": "Scanner ce code remplit votre nom de compte et le mémo dans 3Speak et dans les portefeuilles Hive qui lisent les codes de paiement."
+    "subMemo": "Scanner ce code remplit votre nom de compte et le mémo dans 3Speak et dans les portefeuilles Hive qui lisent les codes de paiement.",
+    "subPoints": "Tout le monde sur 3Speak peut scanner ce code pour vous envoyer des points.",
+    "subPointsRequest": "Scanner ce code sur 3Speak demande {{n}} points."
   },
   "points": {
     "title": "Points de chaîne",
@@ -232,7 +235,8 @@
       "transfer": "Points envoyés ou reçus",
       "sent": "Envoyé à @{{user}}",
       "received": "De @{{user}}",
-      "tipSent": "Pourboire en points à @{{user}}"
+      "tipSent": "Pourboire en points à @{{user}}",
+      "payout": "Versé à vous"
     },
     "empty": "Aucun mouvement de points pour l'instant.",
     "more": "Afficher plus",
@@ -294,9 +298,6 @@
     },
     "send": {
       "title": "Envoyer des points",
-      "sub": "Vous avez {{n}} points.",
-      "toLabel": "À (compte Hive)",
-      "amountLabel": "Combien de points",
       "button": "Envoyer {{n}} points",
       "badName": "Saisissez un nom de compte Hive.",
       "notYourself": "Vous ne pouvez pas vous envoyer des points.",

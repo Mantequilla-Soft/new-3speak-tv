@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { HangoutsProvider, HangoutsRoom, PHONE_SCREEN_LABEL_KEYS } from '@snapie/hangouts-react';
+import { useShopLabels } from '../openpods/shopLabels';
 import '@snapie/hangouts-react/src/styles/hangouts.css';
 import logoDark from '../../assets/image/3S_logodark.png';
 import { useAppStore } from '../../lib/store';
@@ -70,6 +71,8 @@ const PHONE_SOURCE_KEYS = PHONE_SCREEN_LABEL_KEYS.filter((k) => !['copy', 'copie
 export default function OpenPodModal({ isOpen, onClose, roomName, sessionToken, username, isAuthenticated }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  // The studio's points shop text (suggested polls, rewards, bounties, bought time).
+  const shopLabels = useShopLabels();
   const phoneSourceLabels = useMemo(() => ({
     ...Object.fromEntries(PHONE_SOURCE_KEYS.map((k) => [k, t(`live.phoneSource.${k}`)])),
     copy: t('common.actions.copy'),
@@ -297,6 +300,7 @@ export default function OpenPodModal({ isOpen, onClose, roomName, sessionToken, 
               }}
               canPublishVod={announceEnabled && !isUnlisted}
               phoneSourceLabels={phoneSourceLabels}
+              shopLabels={shopLabels}
               isUnlisted={isUnlisted}
               // H11 live captions: host opt-in, off by default (studio Settings tab).
               captions={studioCaptions}

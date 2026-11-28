@@ -37,7 +37,8 @@
     "scan": "QR-Code scannen",
     "scanHint": "Richte die Kamera auf den QR-Code der anderen Person.",
     "scanNoAccount": "Dieser QR-Code enthält kein Hive-Konto. Versuche einen anderen.",
-    "scanNoCamera": "Die Kamera ließ sich nicht öffnen. Prüfe, ob 3Speak sie verwenden darf."
+    "scanNoCamera": "Die Kamera ließ sich nicht öffnen. Prüfe, ob 3Speak sie verwenden darf.",
+    "pointsNote": "Wird über 3Speak gesendet, kein Active Key nötig."
   },
   "history": {
     "loadFailed": "Transaktionen konnten nicht geladen werden",
@@ -104,7 +105,9 @@
     "memoLabel": "Memo (optional)",
     "memoPlaceholder": "Wofür es ist, zum Beispiel eine Rechnungsnummer",
     "subRequest": "Wer diesen Code scannt, wird um {{amount}} {{coin}} gebeten. 3Speak und Hive-Wallets, die Zahlungscodes lesen, tragen das ein.",
-    "subMemo": "Wer diesen Code scannt, bekommt deinen Kontonamen und das Memo eingetragen, in 3Speak und in Hive-Wallets, die Zahlungscodes lesen."
+    "subMemo": "Wer diesen Code scannt, bekommt deinen Kontonamen und das Memo eingetragen, in 3Speak und in Hive-Wallets, die Zahlungscodes lesen.",
+    "subPoints": "Jeder auf 3Speak kann diesen Code scannen und dir Punkte senden.",
+    "subPointsRequest": "Wer diesen Code auf 3Speak scannt, wird um {{n}} Punkte gebeten."
   },
   "points": {
     "title": "Kanalpunkte",
@@ -230,7 +233,8 @@
       "transfer": "Punkte gesendet oder erhalten",
       "sent": "An @{{user}} gesendet",
       "received": "Von @{{user}}",
-      "tipSent": "Punkte-Trinkgeld an @{{user}}"
+      "tipSent": "Punkte-Trinkgeld an @{{user}}",
+      "payout": "An dich ausgezahlt"
     },
     "empty": "Noch keine Punktebewegungen.",
     "more": "Mehr anzeigen",
@@ -292,9 +296,6 @@
     },
     "send": {
       "title": "Punkte senden",
-      "sub": "Du hast {{n}} Punkte.",
-      "toLabel": "An (Hive-Konto)",
-      "amountLabel": "Wie viele Punkte",
       "button": "{{n}} Punkte senden",
       "badName": "Gib einen Hive-Kontonamen ein.",
       "notYourself": "Du kannst dir selbst keine Punkte senden.",

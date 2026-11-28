@@ -7,6 +7,7 @@ import AccountImg from '../HiveAvatar/AccountImg';
 import { profilePath } from '../../utils/urls';
 import { toastIn } from '../../utils/toast';
 import { usePremiereReminder } from './usePremiereReminders';
+import BuyWithPoints from '../Shop/BuyWithPoints';
 import './Premiere.scss';
 
 const toast = toastIn('Video');
@@ -32,6 +33,9 @@ export default function PremiereCountdown({ premiere, serverNow, starting = fals
     return () => clearInterval(id);
   }, [serverNow]);
   const { user, reminded, toggle, busy } = usePremiereReminder(premiere.owner, premiere.permlink);
+  // The front row: viewers who took a seat with 3Speak Points (checker `frontRow`).
+  const [frontRow, setFrontRow] = useState(() => (Array.isArray(premiere.frontRow) ? premiere.frontRow : []));
+  const seated = !!user && frontRow.includes(user);
 
   const start = Date.parse(premiere.startAt);
   const left = start - now;
@@ -80,6 +84,21 @@ export default function PremiereCountdown({ premiere, serverNow, starting = fals
             {premiere.reminders > 0 && <> · {t('premieres.waiting', { count: premiere.reminders })}</>}
           </p>
           <p className="premiere-info__note">{t('premieres.note')}</p>
+          {frontRow.length > 0 && (
+            <div className="premiere-front" aria-label={t('shop.premierefront.title')}>
+              <span className="v2-eyebrow">{t('shop.premierefront.title')}</span>
+              <span className="premiere-front__faces">
+                {frontRow.slice(0, 12).map((u) => (
+                  <Link key={u} to={profilePath(u)} title={`@${u}`}><AccountImg account={u} alt={`@${u}`} className="premiere-front__face" /></Link>
+                ))}
+                {frontRow.length > 12 && <span className="v2-meta">{t('shop.premierefront.more', { n: frontRow.length - 12 })}</span>}
+              </span>
+            </div>
+          )}
+          {!isStarting && user && user !== premiere.owner && !seated && (
+            <BuyWithPoints item="premierefront" fields={{ owner: premiere.owner, permlink: premiere.permlink }} label={t('shop.premierefront.label')}
+              doneText={t('shop.premierefront.done')} onDone={() => setFrontRow((r) => [...r, user])} size={36} className="premiere-front__buy" />
+          )}
         </div>
         {!isStarting && (
           <Button

@@ -74,3 +74,19 @@ describe('receiveCode (the wallet\'s Receive QR)', async () => {
     expect(receiveCode('badadib', '5', 'BTC')).toBe('badadib')
   })
 })
+
+describe('points Receive codes', async () => {
+  const { pointsReceiveCode } = await import('../../../src/lib/scannedRecipient.js')
+
+  it('a link to the wallet that asks for whole points', () => {
+    expect(pointsReceiveCode('badadib', '', 'https://3speak.tv')).toBe('https://3speak.tv/wallet?send=points&to=badadib')
+    expect(pointsReceiveCode('badadib', '12.7', 'https://3speak.tv/')).toBe('https://3speak.tv/wallet?send=points&to=badadib&amount=12')
+  })
+
+  it('reads back as a points request; a plain wallet link stays a recipient only', () => {
+    expect(parseScannedRecipient('https://3speak.tv/wallet?send=points&to=badadib&amount=500')).toEqual({ to: 'badadib', coin: 'POINTS', amount: '500' })
+    expect(parseScannedRecipient('https://3speak.tv/wallet?send=points&to=badadib')).toEqual({ to: 'badadib', coin: 'POINTS' })
+    expect(parseScannedRecipient('https://3speak.tv/wallet?send=points&to=Bad%20Name')).toBeNull()
+    expect(parseScannedRecipient('https://3speak.tv/wallet/badadib')).toEqual({ to: 'badadib' })
+  })
+})

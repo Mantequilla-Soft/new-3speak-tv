@@ -1,0 +1,16 @@
+// Cosmetics bought with 3Speak Points (lib/cosmetics.js): avatar frames and
+// profile themes, on the profile header and as swatches in the shop. Flat:
+// solid rings and tints, no gradients except the one the rainbow frame is.
+
+.avatar-frame {
+  border-radius: 50%;
+  &.is-gold { box-shadow: 0 0 0 3px #f5b400; }
+  &.is-neon { box-shadow: 0 0 0 3px #13c4d6, 0 0 0 6px rgba(19, 196, 214, 0.25); }
+  &.is-rainbow { box-shadow: 0 0 0 2px #ff5fa2, 0 0 0 4px #f5b400, 0 0 0 6px #13c4d6; }
+}
+
+.profile-theme {
+  &.is-midnight { --theme-tint: #1d2a5b; }
+  &.is-sunset { --theme-tint: #c2491f; }
+  &.is-forest { --theme-tint: #1f6b3a; }
+}

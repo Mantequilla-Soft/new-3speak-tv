@@ -37,7 +37,8 @@
     "scan": "Escanear um código QR",
     "scanHint": "Aponte a câmera para o código QR da outra pessoa.",
     "scanNoAccount": "Este código QR não contém nenhuma conta Hive. Tente outro.",
-    "scanNoCamera": "Não foi possível abrir a câmera. Verifique se o 3Speak tem permissão para usá-la."
+    "scanNoCamera": "Não foi possível abrir a câmera. Verifique se o 3Speak tem permissão para usá-la.",
+    "pointsNote": "Enviado pelo 3Speak, sem chave ativa."
   },
   "history": {
     "loadFailed": "Não foi possível carregar as transações",
@@ -105,7 +106,9 @@
     "memoLabel": "Memo (opcional)",
     "memoPlaceholder": "Para que é, por exemplo um número de fatura",
     "subRequest": "Ao escanear este código, são pedidos {{amount}} {{coin}}. O 3Speak e as carteiras Hive que leem códigos de pagamento preenchem isso.",
-    "subMemo": "Ao escanear este código, seu nome de conta e o memo são preenchidos no 3Speak e nas carteiras Hive que leem códigos de pagamento."
+    "subMemo": "Ao escanear este código, seu nome de conta e o memo são preenchidos no 3Speak e nas carteiras Hive que leem códigos de pagamento.",
+    "subPoints": "Qualquer pessoa no 3Speak pode escanear este código para te enviar pontos.",
+    "subPointsRequest": "Escanear este código no 3Speak pede {{n}} pontos."
   },
   "points": {
     "title": "Pontos do canal",
@@ -232,7 +235,8 @@
       "transfer": "Pontos enviados ou recebidos",
       "sent": "Enviado para @{{user}}",
       "received": "De @{{user}}",
-      "tipSent": "Gorjeta em pontos para @{{user}}"
+      "tipSent": "Gorjeta em pontos para @{{user}}",
+      "payout": "Pago a você"
     },
     "empty": "Nenhuma movimentação de pontos ainda.",
     "more": "Mostrar mais",
@@ -294,9 +298,6 @@
     },
     "send": {
       "title": "Enviar pontos",
-      "sub": "Você tem {{n}} pontos.",
-      "toLabel": "Para (conta Hive)",
-      "amountLabel": "Quantos pontos",
       "button": "Enviar {{n}} pontos",
       "badName": "Digite o nome de uma conta Hive.",
       "notYourself": "Você não pode enviar pontos para si mesmo.",

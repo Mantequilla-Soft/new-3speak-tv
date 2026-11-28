@@ -24,7 +24,14 @@
     "cancelled": "Geannuleerd, iedereen houdt zijn punten",
     "close": "Sluiten",
     "showResult": "Uitslag tonen",
-    "hideResult": "Uitslag verbergen"
+    "hideResult": "Uitslag verbergen",
+    "highlightTag": "Uitgelicht",
+    "rewardLine": "@{name} heeft {title} ingewisseld",
+    "bountyLine": "@{name} zette een challenge uit: {title} ({points} punten)",
+    "bountyDoneLine": "@{name} heeft voltooid: {title} ({points} punten)",
+    "pinnedTag": "Vastgezet",
+    "supporterMark": "Kanaalsupporter",
+    "stickersRow": "Stickers"
   },
   "replay": {
     "tab": "Herhaling van de livechat",

@@ -24,7 +24,14 @@
     "cancelled": "Imeghairiwa, kila mtu anabaki na pointi zake",
     "close": "Funga",
     "showResult": "Onyesha matokeo",
-    "hideResult": "Ficha matokeo"
+    "hideResult": "Ficha matokeo",
+    "highlightTag": "Imeangaziwa",
+    "rewardLine": "@{name} amepata {title}",
+    "bountyLine": "@{name} ameweka changamoto: {title} (pointi {points})",
+    "bountyDoneLine": "@{name} amekamilisha: {title} (pointi {points})",
+    "pinnedTag": "Imebandikwa",
+    "supporterMark": "Mfuasi wa chaneli",
+    "stickersRow": "Stika"
   },
   "replay": {
     "tab": "Marudio ya gumzo la moja kwa moja",

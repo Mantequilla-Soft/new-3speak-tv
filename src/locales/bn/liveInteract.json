@@ -24,7 +24,14 @@
     "cancelled": "বাতিল, সবার পয়েন্ট আগের মতোই থাকবে",
     "close": "বন্ধ করুন",
     "showResult": "ফলাফল দেখুন",
-    "hideResult": "ফলাফল লুকান"
+    "hideResult": "ফলাফল লুকান",
+    "highlightTag": "হাইলাইট করা",
+    "rewardLine": "@{name} {title} নিয়েছেন",
+    "bountyLine": "@{name} একটি চ্যালেঞ্জ দিয়েছেন: {title} ({points} পয়েন্ট)",
+    "bountyDoneLine": "@{name} পূরণ করেছেন: {title} ({points} পয়েন্ট)",
+    "pinnedTag": "পিন করা",
+    "supporterMark": "চ্যানেল সমর্থক",
+    "stickersRow": "স্টিকার"
   },
   "replay": {
     "tab": "লাইভ চ্যাট রিপ্লে",

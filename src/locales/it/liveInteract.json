@@ -24,7 +24,14 @@
     "cancelled": "Annullata, nessuno perde i suoi punti",
     "close": "Chiudi",
     "showResult": "Mostra il risultato",
-    "hideResult": "Nascondi il risultato"
+    "hideResult": "Nascondi il risultato",
+    "highlightTag": "In evidenza",
+    "rewardLine": "@{name} ha riscattato {title}",
+    "bountyLine": "@{name} ha lanciato una sfida: {title} ({points} punti)",
+    "bountyDoneLine": "@{name} ha completato: {title} ({points} punti)",
+    "pinnedTag": "Fissato",
+    "supporterMark": "Sostenitore del canale",
+    "stickersRow": "Sticker"
   },
   "replay": {
     "tab": "Replica della chat dal vivo",

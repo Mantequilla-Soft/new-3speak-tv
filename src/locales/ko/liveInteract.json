@@ -24,7 +24,14 @@
     "cancelled": "취소됨, 모두 포인트를 그대로 유지합니다",
     "close": "닫기",
     "showResult": "결과 보기",
-    "hideResult": "결과 숨기기"
+    "hideResult": "결과 숨기기",
+    "highlightTag": "강조됨",
+    "rewardLine": "@{name}님이 {title} 보상을 받았어요",
+    "bountyLine": "@{name}님이 챌린지를 걸었어요: {title} ({points} 포인트)",
+    "bountyDoneLine": "@{name}님이 완료했어요: {title} ({points} 포인트)",
+    "pinnedTag": "고정됨",
+    "supporterMark": "채널 서포터",
+    "stickersRow": "스티커"
   },
   "replay": {
     "tab": "라이브 채팅 다시 보기",

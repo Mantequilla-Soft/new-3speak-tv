@@ -37,7 +37,8 @@
     "scan": "扫描二维码",
     "scanHint": "将相机对准对方的二维码。",
     "scanNoAccount": "这个二维码里没有 Hive 账户。请换一个试试。",
-    "scanNoCamera": "无法打开相机。请检查 3Speak 是否有权使用相机。"
+    "scanNoCamera": "无法打开相机。请检查 3Speak 是否有权使用相机。",
+    "pointsNote": "通过 3Speak 发送，无需活动密钥。"
   },
   "history": {
     "loadFailed": "交易记录加载失败",
@@ -103,7 +104,9 @@
     "memoLabel": "备注（可选）",
     "memoPlaceholder": "用途，例如发票编号",
     "subRequest": "扫描此码会请求 {{amount}} {{coin}}。3Speak 和能读取付款码的 Hive 钱包会自动填写。",
-    "subMemo": "扫描此码会在 3Speak 和能读取付款码的 Hive 钱包中填入你的账户名和备注。"
+    "subMemo": "扫描此码会在 3Speak 和能读取付款码的 Hive 钱包中填入你的账户名和备注。",
+    "subPoints": "3Speak 上的任何人都可以扫描此码给你发送积分。",
+    "subPointsRequest": "在 3Speak 上扫描此码会请求 {{n}} 积分。"
   },
   "points": {
     "title": "频道积分",
@@ -228,7 +231,8 @@
       "transfer": "发送或收到的积分",
       "sent": "发送给 @{{user}}",
       "received": "来自 @{{user}}",
-      "tipSent": "积分打赏 @{{user}}"
+      "tipSent": "积分打赏 @{{user}}",
+      "payout": "已付给你"
     },
     "empty": "暂无积分变动。",
     "more": "显示更多",
@@ -290,9 +294,6 @@
     },
     "send": {
       "title": "发送积分",
-      "sub": "你有 {{n}} 积分。",
-      "toLabel": "发送给(Hive 账户)",
-      "amountLabel": "积分数量",
       "button": "发送 {{n}} 积分",
       "badName": "请输入 Hive 账户名。",
       "notYourself": "不能给自己发送积分。",

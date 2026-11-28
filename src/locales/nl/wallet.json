@@ -37,7 +37,8 @@
     "scan": "QR-code scannen",
     "scanHint": "Richt de camera op de QR-code van de andere persoon.",
     "scanNoAccount": "Deze QR-code bevat geen Hive-account. Probeer een andere.",
-    "scanNoCamera": "De camera kon niet worden geopend. Controleer of 3Speak hem mag gebruiken."
+    "scanNoCamera": "De camera kon niet worden geopend. Controleer of 3Speak hem mag gebruiken.",
+    "pointsNote": "Verstuurd via 3Speak, geen active key nodig."
   },
   "history": {
     "loadFailed": "Transacties laden mislukt",
@@ -104,7 +105,9 @@
     "memoLabel": "Memo (optioneel)",
     "memoPlaceholder": "Waarvoor het is, bijvoorbeeld een factuurnummer",
     "subRequest": "Wie deze code scant, krijgt een verzoek om {{amount}} {{coin}}. 3Speak en Hive-wallets die betaalcodes lezen vullen het in.",
-    "subMemo": "Wie deze code scant, krijgt je accountnaam en het memo ingevuld, in 3Speak en in Hive-wallets die betaalcodes lezen."
+    "subMemo": "Wie deze code scant, krijgt je accountnaam en het memo ingevuld, in 3Speak en in Hive-wallets die betaalcodes lezen.",
+    "subPoints": "Iedereen op 3Speak kan deze code scannen om je punten te sturen.",
+    "subPointsRequest": "Wie deze code op 3Speak scant, wordt om {{n}} punten gevraagd."
   },
   "points": {
     "title": "Kanaalpunten",
@@ -230,7 +233,8 @@
       "transfer": "Punten verstuurd of ontvangen",
       "sent": "Gestuurd naar @{{user}}",
       "received": "Van @{{user}}",
-      "tipSent": "Fooi in punten aan @{{user}}"
+      "tipSent": "Fooi in punten aan @{{user}}",
+      "payout": "Aan jou uitbetaald"
     },
     "empty": "Nog geen puntenbewegingen.",
     "more": "Meer tonen",
@@ -292,9 +296,6 @@
     },
     "send": {
       "title": "Punten sturen",
-      "sub": "Je hebt {{n}} punten.",
-      "toLabel": "Aan (Hive-account)",
-      "amountLabel": "Hoeveel punten",
       "button": "{{n}} punten sturen",
       "badName": "Vul een Hive-accountnaam in.",
       "notYourself": "Je kunt geen punten naar jezelf sturen.",

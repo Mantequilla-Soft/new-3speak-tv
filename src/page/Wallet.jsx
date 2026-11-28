@@ -5,7 +5,7 @@ import { useAppStore } from '../lib/store';
 import { Client } from '@hiveio/dhive';
 import TransferModal from '../components/Wallet/TransferModal';
 import ProPlansPanel from '../components/Wallet/ProPlansPanel';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import ReceiveDialog from '../components/Wallet/ReceiveDialog';
 import WalletOpModal from '../components/Wallet/WalletOpModal';
 import WalletPending, { pendingCount } from '../components/Wallet/WalletPending';
@@ -13,7 +13,7 @@ import PointsCard from '../components/Wallet/PointsCard';
 import PointsTile from '../components/Wallet/PointsTile';
 import PointsQuests from '../components/Wallet/PointsQuests';
 import PointsDoubleBanner from '../components/Wallet/PointsDouble';
-import { usePointsInfo } from '../components/Wallet/channelPoints';
+import { usePointsAwardsConfig, usePointsInfo } from '../components/Wallet/channelPoints';
 import { loadWalletState } from '../lib/walletOps';
 import { toastIn } from '../utils/toast';
 import { ENABLE_SUBS } from '../utils/config';
@@ -51,6 +51,9 @@ function Wallet() {
   const [showTransferModal, setShowTransferModal] = useState(false);
   const [showReceive, setShowReceive] = useState(false);
   const [selectedCoin, setSelectedCoin] = useState(null);
+  // A points request opened from a Receive code ({ to, amount }), else null.
+  const [transferInitial, setTransferInitial] = useState(null);
+  const [searchParams, setSearchParams] = useSearchParams();
   const [claiming, setClaiming] = useState(false);
   const [txns, setTxns] = useState(null);
   const [rc, setRc] = useState(null);
@@ -206,9 +209,10 @@ function Wallet() {
   // with one of those wallets (ActiveAuthModal). It used to stop everyone
   // without the Keychain browser extension here, phones included (owner
   // 2026-11-12: "that is just not true").
-  const handleTransfer = (coinType) => {
-    const coin = coins.find(c => c.name === coinType);
+  const handleTransfer = (coinType, initial = null) => {
+    const coin = coins.find(c => c.name === coinType) || { name: coinType };
     setSelectedCoin(coin);
+    setTransferInitial(initial);
     setShowTransferModal(true);
   };
 
@@ -238,6 +242,22 @@ function Wallet() {
   const pointsInfo = usePointsInfo(user);
   const [activityFilter, setActivityFilter] = useState('all');
   const showPointsHistory = () => { setActivityFilter('points'); scrollTo('wallet-activity'); };
+  // Points in Send and Receive once the points server sends points between
+  // accounts (its awards config says `transfer`).
+  const awardsConfig = usePointsAwardsConfig(own && !!pointsInfo);
+  const pointsSend = own && pointsInfo && awardsConfig?.transfer ? { balance: pointsInfo.balance } : null;
+
+  // A points Receive code (lib/scannedRecipient pointsReceiveCode) opens here
+  // as /wallet?send=points&to=…&amount=…: the Send window on Points, filled in.
+  const askedPoints = searchParams.get('send') === 'points';
+  useEffect(() => {
+    if (!askedPoints || !pointsSend) return;
+    const to = (searchParams.get('to') || '').toLowerCase();
+    const n = Math.floor(Number(searchParams.get('amount')));
+    handleTransfer('POINTS', { to: to === user ? '' : to, amount: n > 0 ? n : '' });
+    setSearchParams((p) => { ['send', 'to', 'amount'].forEach((k) => p.delete(k)); return p; }, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [askedPoints, !!pointsSend]);
 
   // Earnings, 30 days: rewards claimed and HIVE/HBD received, from the
   // activity the list below already loaded.
@@ -352,7 +372,7 @@ function Wallet() {
                 <div className="wallet-v2__coin-amt is-wide num">{isLoading ? '' : c.amount}</div>
               </div>
             ))}
-            <PointsTile info={pointsInfo} own={own} user={user} />
+            <PointsTile info={pointsInfo} own={own} onSend={pointsSend ? () => handleTransfer('POINTS') : null} />
           </section>
 
           <section className="wallet-v2__ops" aria-label={t('walletOps.actions.aria')}>
@@ -416,6 +436,9 @@ function Wallet() {
           balances={balances}
           recent={(txns?.list || []).filter((tx) => tx.type === 'send').map((tx) => tx.address)}
           prices={{ HIVE: usdPrices.HP, HBD: usdPrices.HBD }}
+          points={pointsSend}
+          user={user}
+          initial={transferInitial}
           fetchBalances={fetchBalances} />
       )}
 
@@ -423,7 +446,7 @@ function Wallet() {
         <WalletOpModal mode={opMode} user={user} state={ops} onClose={() => setOpMode(null)} onDone={refreshAll} />
       )}
 
-      <ReceiveDialog open={showReceive} onClose={() => setShowReceive(false)} user={user} />
+      <ReceiveDialog open={showReceive} onClose={() => setShowReceive(false)} user={user} points={!!pointsSend} />
     </div>
   );
 }

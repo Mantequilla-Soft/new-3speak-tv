@@ -24,7 +24,14 @@
     "cancelled": "Отменено, все сохраняют свои очки",
     "close": "Закрыть",
     "showResult": "Показать итог",
-    "hideResult": "Скрыть итог"
+    "hideResult": "Скрыть итог",
+    "highlightTag": "Выделено",
+    "rewardLine": "@{name} получает награду: {title}",
+    "bountyLine": "@{name} объявляет челлендж: {title} ({points} очков)",
+    "bountyDoneLine": "@{name}: выполнено «{title}» ({points} очков)",
+    "pinnedTag": "Закреплено",
+    "supporterMark": "Поддерживает канал",
+    "stickersRow": "Стикеры"
   },
   "replay": {
     "tab": "Повтор чата трансляции",

@@ -37,7 +37,8 @@
     "scan": "Escanear un código QR",
     "scanHint": "Apunta la cámara al código QR de la otra persona.",
     "scanNoAccount": "Este código QR no contiene ninguna cuenta de Hive. Prueba con otro.",
-    "scanNoCamera": "No se pudo abrir la cámara. Comprueba que 3Speak tenga permiso para usarla."
+    "scanNoCamera": "No se pudo abrir la cámara. Comprueba que 3Speak tenga permiso para usarla.",
+    "pointsNote": "Se envía a través de 3Speak, sin clave activa."
   },
   "history": {
     "loadFailed": "No se pudieron cargar las transacciones",
@@ -105,7 +106,9 @@
     "memoLabel": "Memo (opcional)",
     "memoPlaceholder": "Para qué es, por ejemplo un número de factura",
     "subRequest": "Al escanear este código se piden {{amount}} {{coin}}. 3Speak y las billeteras de Hive que leen códigos de pago lo completan.",
-    "subMemo": "Al escanear este código se completan tu nombre de cuenta y el memo en 3Speak y en las billeteras de Hive que leen códigos de pago."
+    "subMemo": "Al escanear este código se completan tu nombre de cuenta y el memo en 3Speak y en las billeteras de Hive que leen códigos de pago.",
+    "subPoints": "Cualquiera en 3Speak puede escanear este código para enviarte puntos.",
+    "subPointsRequest": "Al escanear este código en 3Speak se piden {{n}} puntos."
   },
   "points": {
     "title": "Puntos del canal",
@@ -232,7 +235,8 @@
       "transfer": "Puntos enviados o recibidos",
       "sent": "Enviado a @{{user}}",
       "received": "De @{{user}}",
-      "tipSent": "Propina en puntos a @{{user}}"
+      "tipSent": "Propina en puntos a @{{user}}",
+      "payout": "Pagado a ti"
     },
     "empty": "Todavía no hay movimientos de puntos.",
     "more": "Ver más",
@@ -294,9 +298,6 @@
     },
     "send": {
       "title": "Enviar puntos",
-      "sub": "Tienes {{n}} puntos.",
-      "toLabel": "Para (cuenta de Hive)",
-      "amountLabel": "Cuántos puntos",
       "button": "Enviar {{n}} puntos",
       "badName": "Escribe un nombre de cuenta de Hive.",
       "notYourself": "No puedes enviarte puntos a ti mismo.",

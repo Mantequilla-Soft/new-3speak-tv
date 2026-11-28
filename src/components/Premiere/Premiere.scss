@@ -185,3 +185,14 @@
   left: 8px;
   bottom: 8px;
 }
+
+// The front row (seats bought with 3Speak Points).
+.premiere-front {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  &__faces { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  &__face { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; display: block; }
+}
+.premiere-front__buy { display: inline-flex; flex-direction: column; gap: 4px; margin-top: 8px; }

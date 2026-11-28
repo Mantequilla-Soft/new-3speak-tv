@@ -37,7 +37,8 @@
     "scan": "Changanua msimbo wa QR",
     "scanHint": "Elekeza kamera kwenye msimbo wa QR wa mtu mwingine.",
     "scanNoAccount": "Msimbo huu wa QR hauna akaunti ya Hive. Jaribu mwingine.",
-    "scanNoCamera": "Kamera haikuweza kufunguliwa. Hakikisha 3Speak inaruhusiwa kuitumia."
+    "scanNoCamera": "Kamera haikuweza kufunguliwa. Hakikisha 3Speak inaruhusiwa kuitumia.",
+    "pointsNote": "Hutumwa kupitia 3Speak, hakuna active key inayohitajika."
   },
   "history": {
     "loadFailed": "Imeshindwa kupakia miamala",
@@ -104,7 +105,9 @@
     "memoLabel": "Memo (si lazima)",
     "memoPlaceholder": "Ni kwa ajili ya nini, kama namba ya ankara",
     "subRequest": "Kuchanganua msimbo huu kunaomba {{amount}} {{coin}}. 3Speak na pochi za Hive zinazosoma misimbo ya malipo hujaza hili.",
-    "subMemo": "Kuchanganua msimbo huu kunajaza jina la akaunti yako na memo kwenye 3Speak na kwenye pochi za Hive zinazosoma misimbo ya malipo."
+    "subMemo": "Kuchanganua msimbo huu kunajaza jina la akaunti yako na memo kwenye 3Speak na kwenye pochi za Hive zinazosoma misimbo ya malipo.",
+    "subPoints": "Yeyote kwenye 3Speak anaweza kuchanganua msimbo huu kukutumia pointi.",
+    "subPointsRequest": "Kuchanganua msimbo huu kwenye 3Speak kunaomba pointi {{n}}."
   },
   "points": {
     "title": "Pointi za chaneli",
@@ -230,7 +233,8 @@
       "transfer": "Pointi zilizotumwa au kupokelewa",
       "sent": "Zimetumwa kwa @{{user}}",
       "received": "Kutoka kwa @{{user}}",
-      "tipSent": "Bakshishi ya pointi kwa @{{user}}"
+      "tipSent": "Bakshishi ya pointi kwa @{{user}}",
+      "payout": "Umelipwa wewe"
     },
     "empty": "Bado hakuna miamala ya pointi.",
     "more": "Onyesha zaidi",
@@ -292,9 +296,6 @@
     },
     "send": {
       "title": "Tuma pointi",
-      "sub": "Una pointi {{n}}.",
-      "toLabel": "Kwa (akaunti ya Hive)",
-      "amountLabel": "Pointi ngapi",
       "button": "Tuma pointi {{n}}",
       "badName": "Andika jina la akaunti ya Hive.",
       "notYourself": "Huwezi kujitumia pointi mwenyewe.",

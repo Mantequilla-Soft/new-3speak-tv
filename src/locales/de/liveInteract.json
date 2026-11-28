@@ -24,7 +24,14 @@
     "cancelled": "Abgebrochen, alle behalten ihre Punkte",
     "close": "Schließen",
     "showResult": "Ergebnis zeigen",
-    "hideResult": "Ergebnis ausblenden"
+    "hideResult": "Ergebnis ausblenden",
+    "highlightTag": "Hervorgehoben",
+    "rewardLine": "@{name} hat {title} eingelöst",
+    "bountyLine": "@{name} hat eine Challenge gestartet: {title} ({points} Punkte)",
+    "bountyDoneLine": "@{name} hat geschafft: {title} ({points} Punkte)",
+    "pinnedTag": "Angeheftet",
+    "supporterMark": "Kanal-Unterstützer",
+    "stickersRow": "Sticker"
   },
   "replay": {
     "tab": "Live-Chat-Wiederholung",

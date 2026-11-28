@@ -3,7 +3,7 @@
 // loadOps): a slow read for the wallet left behind never replaces the one on
 // screen. Hive and the side panels are stand-ins; nothing is broadcast.
 import { describe, it, expect, vi } from 'vitest'
-import { act, screen } from '@testing-library/react'
+import { act, screen, waitFor } from '@testing-library/react'
 import { useNavigate } from 'react-router-dom'
 import { renderWithProviders } from '../components/_render.jsx'
 
@@ -26,7 +26,16 @@ vi.mock('../../../src/lib/store', () => {
   return { useAppStore: (sel) => (sel ? sel(s) : s) }
 })
 vi.mock('../../../src/components/Wallet/TrxHistory', () => ({ default: ({ pending }) => <>{pending}</> }))
-vi.mock('../../../src/components/Wallet/TransferModal', () => ({ default: () => null }))
+const m = vi.hoisted(() => ({ transfer: null }))
+vi.mock('../../../src/components/Wallet/TransferModal', () => ({ default: (p) => { m.transfer = p; return null } }))
+vi.mock('../../../src/components/Wallet/channelPoints', async (orig) => ({
+  ...(await orig()),
+  usePointsInfo: (u) => (u === 'alice' ? { account: 'alice', balance: 900, earn: {} } : null),
+  usePointsAwardsConfig: (on) => (on ? { transfer: { min: 1, max: 10000000 } } : null),
+}))
+vi.mock('../../../src/components/Wallet/PointsCard', () => ({ default: () => null }))
+vi.mock('../../../src/components/Wallet/PointsQuests', () => ({ default: () => null }))
+vi.mock('../../../src/components/Wallet/PointsDouble', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/ProPlansPanel', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/ReceiveDialog', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/WalletPending', () => ({
@@ -59,5 +68,17 @@ describe('Wallet page: power, savings and delegation state', () => {
     expect(await screen.findByTestId('ops')).toHaveTextContent('bob:bob-state')
     await act(async () => { reads[0].resolve({ tag: 'alice-state' }) })
     expect(screen.getByTestId('ops')).toHaveTextContent('bob:bob-state')
+  })
+})
+
+describe('Wallet page: a points Receive link', () => {
+  it('/wallet/<you>?send=points opens the Send window on Points, filled in', async () => {
+    m.transfer = null
+    renderWithProviders(<Wallet />, { route: '/wallet/alice?send=points&to=badadib&amount=500', path: '/wallet/:user' })
+    await waitFor(() => expect(m.transfer).not.toBeNull())
+    expect(m.transfer.selectedCoin).toEqual({ name: 'POINTS' })
+    expect(m.transfer.initial).toEqual({ to: 'badadib', amount: 500 })
+    expect(m.transfer.points).toEqual({ balance: 900 })
+    expect(m.transfer.user).toBe('alice')
   })
 })

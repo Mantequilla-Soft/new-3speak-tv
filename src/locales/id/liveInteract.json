@@ -24,7 +24,14 @@
     "cancelled": "Dibatalkan, semua tetap memegang poinnya",
     "close": "Tutup",
     "showResult": "Lihat hasilnya",
-    "hideResult": "Sembunyikan hasilnya"
+    "hideResult": "Sembunyikan hasilnya",
+    "highlightTag": "Disorot",
+    "rewardLine": "@{name} menukar {title}",
+    "bountyLine": "@{name} membuat tantangan: {title} ({points} poin)",
+    "bountyDoneLine": "@{name} menyelesaikan: {title} ({points} poin)",
+    "pinnedTag": "Disematkan",
+    "supporterMark": "Pendukung channel",
+    "stickersRow": "Stiker"
   },
   "replay": {
     "tab": "Tayangan ulang obrolan live",

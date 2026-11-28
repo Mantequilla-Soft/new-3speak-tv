@@ -37,7 +37,8 @@
     "scan": "QR kodu tara",
     "scanHint": "Kamerayı karşı tarafın QR koduna doğrult.",
     "scanNoAccount": "Bu QR kodunda Hive hesabı yok. Başka birini dene.",
-    "scanNoCamera": "Kamera açılamadı. 3Speak'in kamerayı kullanma izni olup olmadığını kontrol et."
+    "scanNoCamera": "Kamera açılamadı. 3Speak'in kamerayı kullanma izni olup olmadığını kontrol et.",
+    "pointsNote": "3Speak üzerinden gönderilir, aktif anahtar gerekmez."
   },
   "history": {
     "loadFailed": "İşlemler yüklenemedi",
@@ -104,7 +105,9 @@
     "memoLabel": "Not (isteğe bağlı)",
     "memoPlaceholder": "Ne için olduğu, örneğin bir fatura numarası",
     "subRequest": "Bu kodu tarayan kişiden {{amount}} {{coin}} istenir. 3Speak ve ödeme kodlarını okuyan Hive cüzdanları bunu doldurur.",
-    "subMemo": "Bu kodu taramak, 3Speak'te ve ödeme kodlarını okuyan Hive cüzdanlarında hesap adını ve notu doldurur."
+    "subMemo": "Bu kodu taramak, 3Speak'te ve ödeme kodlarını okuyan Hive cüzdanlarında hesap adını ve notu doldurur.",
+    "subPoints": "3Speak'teki herkes bu kodu tarayarak sana puan gönderebilir.",
+    "subPointsRequest": "Bu kodu 3Speak'te taramak {{n}} puan ister."
   },
   "points": {
     "title": "Kanal puanları",
@@ -230,7 +233,8 @@
       "transfer": "Gönderilen veya alınan puanlar",
       "sent": "@{{user}} hesabına gönderildi",
       "received": "@{{user}} hesabından",
-      "tipSent": "@{{user}} için puan bahşişi"
+      "tipSent": "@{{user}} için puan bahşişi",
+      "payout": "Sana ödendi"
     },
     "empty": "Henüz puan hareketi yok.",
     "more": "Daha fazla göster",
@@ -292,9 +296,6 @@
     },
     "send": {
       "title": "Puan gönder",
-      "sub": "{{n}} puanın var.",
-      "toLabel": "Alıcı (Hive hesabı)",
-      "amountLabel": "Kaç puan",
       "button": "{{n}} puan gönder",
       "badName": "Bir Hive hesap adı gir.",
       "notYourself": "Kendine puan gönderemezsin.",

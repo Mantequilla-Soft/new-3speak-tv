@@ -8,6 +8,8 @@ import { useImageLuminance } from '../../utils/imageLuminance';
 import defaultCover from '../../assets/image/default-cover.svg';
 import { hiveProxyRefuses } from '../../utils/fixThumbnails';
 import { useTranslation } from 'react-i18next';
+import { useCosmeticLook } from '../../hooks/useCosmetics';
+import '../Shop/cosmetics.scss';
 import './ProfileHeader.scss';
 
 /**
@@ -57,6 +59,8 @@ export default function ProfileHeader({
   // Badge pages: the avatar is the badge's medal, so it spins like a coin on hover.
   avatarCoin = false,
 }) {
+  // Frame, theme and badge bought with 3Speak Points (lib/cosmetics.js).
+  const look = useCosmeticLook(username);
   const { t } = useTranslation();
   const [hiveBio, setHiveBio] = useState('');
   const [hiveName, setHiveName] = useState('');
@@ -155,7 +159,7 @@ export default function ProfileHeader({
 
   return (
     <div
-      className="profile-card"
+      className={`profile-card${look.theme ? ` profile-theme is-${look.theme}` : ''}`}
       style={{ '--panel-scrim': scrim }}
     >
       {/* 20b: the cover across the top, fading into the page at the bottom so
@@ -184,7 +188,7 @@ export default function ProfileHeader({
               },
             } : {})}
           >
-            <div className="avatar__inner">
+            <div className={`avatar__inner${look.frame ? ` avatar-frame is-${look.frame}` : ''}`}>
               <HiveAvatar
                 username={username}
                 size={null}
@@ -202,6 +206,7 @@ export default function ProfileHeader({
           <div className="user-meta">
             <div className="name-row">
               <h2>{heading}</h2>
+              {look.emoji ? <span className="profile-cosmetic-badge" aria-hidden="true">{look.emoji}</span> : null}
             </div>
             {displayName || locationText ? (
               <p className="profile-sub">

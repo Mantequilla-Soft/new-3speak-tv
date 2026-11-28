@@ -24,7 +24,14 @@
     "cancelled": "Cancelled, everyone keeps their points",
     "close": "Close",
     "showResult": "Show the result",
-    "hideResult": "Hide the result"
+    "hideResult": "Hide the result",
+    "highlightTag": "Highlighted",
+    "rewardLine": "@{name} redeemed {title}",
+    "bountyLine": "@{name} put up a bounty: {title} ({points} points)",
+    "bountyDoneLine": "@{name} completed: {title} ({points} points)",
+    "pinnedTag": "Pinned",
+    "supporterMark": "Channel supporter",
+    "stickersRow": "Stickers"
   },
   "replay": {
     "tab": "Live chat replay",

@@ -56,6 +56,9 @@
     margin-top: 12px;
     padding-top: 12px;
     border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
     ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
     li { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
   }
@@ -67,13 +70,6 @@
     > span:first-child { color: var(--text); }
     .num { font-size: 12px; color: var(--muted); font-weight: 700; }
   }
-  &__spend-missing { flex-shrink: 0; font-size: 12px; color: var(--muted); text-align: right; }
-}
-
-// Send points (SendPointsDialog)
-.points-send {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  &__presets { margin-bottom: 8px; }
+  &__spend-missing { flex-shrink: 0; max-width: 45%; font-size: 12px; color: var(--muted); text-align: right; }
+  &__group { display: flex; flex-direction: column; gap: 8px; }
 }

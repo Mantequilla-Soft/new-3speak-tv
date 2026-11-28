@@ -37,7 +37,8 @@
     "scan": "Pindai kode QR",
     "scanHint": "Arahkan kamera ke kode QR orang lain.",
     "scanNoAccount": "Kode QR ini tidak berisi akun Hive. Coba yang lain.",
-    "scanNoCamera": "Kamera tidak bisa dibuka. Periksa apakah 3Speak boleh menggunakannya."
+    "scanNoCamera": "Kamera tidak bisa dibuka. Periksa apakah 3Speak boleh menggunakannya.",
+    "pointsNote": "Dikirim lewat 3Speak, tanpa active key."
   },
   "history": {
     "loadFailed": "Gagal memuat transaksi",
@@ -103,7 +104,9 @@
     "memoLabel": "Memo (opsional)",
     "memoPlaceholder": "Untuk apa, misalnya nomor tagihan",
     "subRequest": "Memindai kode ini meminta {{amount}} {{coin}}. 3Speak dan dompet Hive yang bisa membaca kode pembayaran akan mengisinya.",
-    "subMemo": "Memindai kode ini mengisi nama akunmu dan memonya di 3Speak dan di dompet Hive yang bisa membaca kode pembayaran."
+    "subMemo": "Memindai kode ini mengisi nama akunmu dan memonya di 3Speak dan di dompet Hive yang bisa membaca kode pembayaran.",
+    "subPoints": "Siapa pun di 3Speak bisa memindai kode ini untuk mengirimimu poin.",
+    "subPointsRequest": "Memindai kode ini di 3Speak meminta {{n}} poin."
   },
   "points": {
     "title": "Poin channel",
@@ -228,7 +231,8 @@
       "transfer": "Poin dikirim atau diterima",
       "sent": "Dikirim ke @{{user}}",
       "received": "Dari @{{user}}",
-      "tipSent": "Tip poin ke @{{user}}"
+      "tipSent": "Tip poin ke @{{user}}",
+      "payout": "Dibayarkan kepadamu"
     },
     "empty": "Belum ada pergerakan poin.",
     "more": "Tampilkan lebih banyak",
@@ -290,9 +294,6 @@
     },
     "send": {
       "title": "Kirim poin",
-      "sub": "Kamu punya {{n}} poin.",
-      "toLabel": "Ke (akun Hive)",
-      "amountLabel": "Berapa poin",
       "button": "Kirim {{n}} poin",
       "badName": "Masukkan nama akun Hive.",
       "notYourself": "Kamu tidak bisa mengirim poin ke dirimu sendiri.",

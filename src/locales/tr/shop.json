@@ -1,0 +1,258 @@
+{
+  "title": "Puan mağazası",
+  "balance": "{{n}} puanın var.",
+  "nothing": "Şu an burada satın alınacak bir şey yok.",
+  "failed": "Bu işlem olmadı. Tekrar dene.",
+  "loading": "Yükleniyor…",
+  "open": "Aç",
+  "bid": "Teklif ver",
+  "buyFor": "{{n}} puana satın al",
+  "buyNamed": "{{name}} öğesini {{n}} puana satın al",
+  "tabs": {
+    "pro": "Pro",
+    "style": "Stil",
+    "creator": "İçerik üreticisi",
+    "streak": "Seriler",
+    "spotlight": "Spotlight",
+    "request": "İstekler"
+  },
+  "groups": {
+    "live": "Canlı yayınlarda",
+    "channel": "Kanalın",
+    "you": "Sen ve diğerleri"
+  },
+  "items": {
+    "highlight": {
+      "row": "Sohbet mesajını öne çıkar"
+    },
+    "readaloud": {
+      "row": "Mesajını yayında sesli okut"
+    },
+    "suggestpoll": {
+      "row": "Yayıncıya bir anket öner"
+    },
+    "reward": {
+      "row": "Bir yayıncının kanal ödülünü kullan",
+      "rate": "yayıncı belirler"
+    },
+    "bounty": {
+      "row": "Bir yayın meydan okumasına puan koy"
+    },
+    "stickers": {
+      "row": "Bir kanalın sohbet çıkartmalarını aç"
+    },
+    "spotlight": {
+      "row": "Gelecek haftanın ana sayfa Spotlight'ı için teklif ver"
+    },
+    "publishslot": {
+      "row": "Bugün bir video veya Short daha yayınla"
+    },
+    "minutes": {
+      "row": "Bugün 30 dakika daha yayın yap"
+    },
+    "audiolong": {
+      "row": "Daha uzun bir ses yükle"
+    },
+    "story48": {
+      "row": "Bir hikâyeyi 48 saat yayında tut",
+      "where": "Hikâyenin menüsünden"
+    },
+    "encode": {
+      "row": "Bir videoyu önce kodlat",
+      "where": "Videon beklerken videonun sayfasından"
+    },
+    "adcredit": {
+      "row": "Kendini tanıtma reklamını puanla öde",
+      "rate": "HBD başına {{n}}",
+      "where": "Öne çıkar penceresinde"
+    },
+    "proday": {
+      "row": "Kendin için ya da hediye olarak bir günlük 3Speak Pro"
+    },
+    "cosmetic": {
+      "row": "İsim renkleri, rozetler, çerçeveler ve temalar"
+    },
+    "streakfreeze": {
+      "row": "Kaçırılan bir giriş gününü dondur"
+    },
+    "storyfreeze": {
+      "row": "Kaçırılan bir hikâye gününü dondur"
+    },
+    "premierefront": {
+      "row": "Bir prömiyerde ön sırada otur",
+      "where": "Prömiyerin geri sayımında"
+    },
+    "request": {
+      "row": "Bir içerik üreticisinden video iste"
+    }
+  },
+  "gift": {
+    "label": "Kimin için?",
+    "me": "Kendim için",
+    "someone": "Başka biri için",
+    "to": "Hive hesabı"
+  },
+  "pro": {
+    "title": "{{hours}} saat 3Speak Pro",
+    "sub": "Daha uzun yayınlardan daha büyük yüklemelere kadar Pro'nun her şeyi. Bir geçiş devam ederken aldığın gün, ona eklenir.",
+    "done": "Önümüzdeki bir gün boyunca Pro'n var.",
+    "gifted": "@{{user}} kullanıcısına bir günlük Pro hediye ettin."
+  },
+  "style": {
+    "bought": "{{name}} artık senin.",
+    "gifted": "@{{user}} kullanıcısına {{name}} hediye ettin.",
+    "wear": "Kullan",
+    "wearNamed": "{{name}} kullan",
+    "kinds": {
+      "color": "İsim rengi",
+      "badge": "Rozet",
+      "frame": "Avatar çerçevesi",
+      "theme": "Profil teması"
+    },
+    "where": {
+      "color": "Canlı sohbette adın.",
+      "badge": "Canlı sohbette ve profilinde adının yanında.",
+      "frame": "Profilinde resminin çevresinde.",
+      "theme": "Profil sayfanın rengi."
+    }
+  },
+  "cosmetics": {
+    "color-gold": "Altın",
+    "color-cyan": "Camgöbeği",
+    "color-pink": "Pembe",
+    "color-green": "Yeşil",
+    "color-violet": "Mor",
+    "badge-flame": "Alev",
+    "badge-star": "Yıldız",
+    "badge-diamond": "Elmas",
+    "badge-crown": "Taç",
+    "frame-gold": "Altın çerçeve",
+    "frame-neon": "Neon çerçeve",
+    "frame-rainbow": "Gökkuşağı çerçeve",
+    "theme-midnight": "Gece yarısı",
+    "theme-sunset": "Gün batımı",
+    "theme-forest": "Orman"
+  },
+  "creator": {
+    "publishslot": "Bugün bir yayınlama daha",
+    "publishslotSub": "Günlük sınırının üstünde, önümüzdeki 24 saat içinde.",
+    "publishslotDone": "Bugün bir şey daha yayınlayabilirsin.",
+    "video": "Video",
+    "short": "Short",
+    "audiolong": "{{n}} dakika daha ses yükle",
+    "audiolongSub": "Ücretsiz sürenin üstündeki tek bir ses yüklemesi için, {{days}} gün içinde.",
+    "audiolongHave": "Kullanıma hazır uzun yüklemeler: {{n}}",
+    "audiolongDone": "Bir sonraki ses yüklemen daha uzun olabilir.",
+    "minutes": "Bugün {{n}} dakika daha yayın yap",
+    "minutesSub": "Ücretsiz yayın süresinin üstünde, bugünkü yayınların için.",
+    "minutesHave": "Bugün ek süre: {{n}} dakika",
+    "minutesDone": "Bugünkü yayınların daha uzun sürebilir."
+  },
+  "streak": {
+    "login": "Kaçırılan bir giriş gününü dondur",
+    "loginSub": "Serin: {{n}} gün. Bu ay kalan dondurma: {{left}}.",
+    "loginNone": "Giriş serini devam ettirir.",
+    "noGaps": "Son iki haftada kaçırılan gün yok.",
+    "story": "Kaçırılan bir hikâye gününü dondur",
+    "storySub": "Hikâye serini devam ettirir. Ayda iki kez.",
+    "done": "{{day}} kurtarıldı."
+  },
+  "spotlight": {
+    "title": "Gelecek haftanın ana sayfa Spotlight'ı",
+    "sub": "Hafta başladığında en yüksek teklif, ana sayfadaki Spotlight'ı alır. Teklifler {{date}} tarihinde kapanır. Geçilen bir teklif hemen geri gelir.",
+    "top": "En yüksek teklif: {{n}} puan",
+    "topMine": "Teklifin önde: {{n}} puan",
+    "noBids": "Henüz teklif yok. {{n}} puandan başla.",
+    "video": "Videon",
+    "videoHint": "3Speak videolarından birinin bağlantısını yapıştır.",
+    "bid": "Teklifin",
+    "bidHint": "En az {{n}} puan.",
+    "bidN": "{{n}} puan teklif et",
+    "badVideo": "Bir 3Speak video bağlantısı yapıştır.",
+    "tooLow": "En az {{n}} puan teklif et.",
+    "done": "{{n}} puan teklif ettin.",
+    "chip": "Spotlight, puanla teklif ver"
+  },
+  "request": {
+    "sub": "Görmek istediğin bir video için puan teklif et. İçerik üreticisinin videoyu yapmak için {{open}} günü var. Teslim ettiğinde puanlar, sen onaylayınca ya da {{review}} gün sonra onun olur. Reddederse ya da hiç teslim etmezse puanların geri gelir.",
+    "creator": "İçerik üreticisi",
+    "text": "Nasıl bir video istersin?",
+    "points": "Teklif ettiğin puan",
+    "send": "{{n}} puan teklif et",
+    "sent": "İsteğin @{{user}} kullanıcısına gitti.",
+    "noText": "Nasıl bir video istediğini yaz.",
+    "tooFew": "En az {{n}} puan teklif et.",
+    "lists": "İsteklerin",
+    "mine": "Senin isteklerin",
+    "forMe": "Senden istenenler",
+    "none": "Henüz istek yok.",
+    "deliverLabel": "Videonun bağlantısı",
+    "deliver": "Teslim et",
+    "decline": "Reddet",
+    "cancel": "Geri çek",
+    "approve": "Onayla",
+    "autoPay": "{{days}} gün sonra kendiliğinden ödenir.",
+    "state": {
+      "open": "Açık",
+      "delivered": "Teslim edildi",
+      "done": "Ödendi",
+      "refunded": "İade edildi"
+    },
+    "profileAction": "Puanla video iste"
+  },
+  "history": {
+    "spend": "{{thing}}",
+    "refund": "{{thing}}: puan iadesi",
+    "payout": "{{thing}}: sana ödendi",
+    "items": {
+      "highlight": "Öne çıkarılan sohbet mesajı",
+      "readaloud": "Sesli okunan mesaj",
+      "suggestpoll": "Önerilen anket",
+      "reward": "Kanal ödülü",
+      "bounty": "Yayın meydan okuması",
+      "stickers": "Sohbet çıkartmaları",
+      "minutes": "Ek yayın süresi",
+      "cosmetic": "Görünüm öğesi",
+      "proday": "Bir günlük Pro",
+      "audiolong": "Daha uzun ses yüklemesi",
+      "streakfreeze": "Giriş serisi dondurma",
+      "storyfreeze": "Hikâye serisi dondurma",
+      "request": "Video isteği",
+      "spotlight": "Ana sayfa Spotlight teklifi",
+      "publishslot": "Ek yayınlama",
+      "story48": "48 saat tutulan hikâye",
+      "premierefront": "Prömiyer ön sırası",
+      "encode": "Daha hızlı kodlama",
+      "adcredit": "Kendini tanıtma reklamı"
+    }
+  },
+  "supporters": {
+    "title": "Bu ayın puanla en çok destekleyenleri",
+    "badge": "Destekçi: bu kanala çok puan harcadı",
+    "badgeShort": "Destekçi",
+    "board": "Bu ayın en çok destekleyenleri",
+    "boardSub": "Başkalarının kanallarına en çok 3Speak puanı harcayanlar.",
+    "channels": "{{n}} kanal"
+  },
+  "withPoints": "{{n}} puana {{label}}",
+  "story48": {
+    "label": "48 saat tut",
+    "done": "Hikâyen 48 saat yayında kalacak."
+  },
+  "encode": {
+    "label": "Önce kodlat",
+    "done": "Videon kodlama sırasında sıradaki."
+  },
+  "premierefront": {
+    "label": "Ön sırada otur",
+    "done": "Ön sırada yerin var.",
+    "title": "Ön sıra",
+    "more": "ve {{n}} kişi daha"
+  },
+  "adcredit": {
+    "note": "HBD başına {{n}} puan. Bu ay puanla hâlâ {{hbd}} HBD reklam ödeyebilirsin.",
+    "overMonthly": "Bu ay puanla en fazla {{hbd}} HBD daha reklam ödeyebilirsin.",
+    "tooMuch": "Bu ay puan için fazla",
+    "pay": "{{n}} puan öde"
+  }
+}

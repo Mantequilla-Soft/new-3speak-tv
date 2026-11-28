@@ -24,7 +24,14 @@
     "cancelled": "Đã hủy, mọi người giữ nguyên điểm",
     "close": "Đóng",
     "showResult": "Xem kết quả",
-    "hideResult": "Ẩn kết quả"
+    "hideResult": "Ẩn kết quả",
+    "highlightTag": "Nổi bật",
+    "rewardLine": "@{name} đã đổi {title}",
+    "bountyLine": "@{name} đưa ra thử thách: {title} ({points} điểm)",
+    "bountyDoneLine": "@{name} đã hoàn thành: {title} ({points} điểm)",
+    "pinnedTag": "Đã ghim",
+    "supporterMark": "Người ủng hộ kênh",
+    "stickersRow": "Nhãn dán"
   },
   "replay": {
     "tab": "Phát lại trò chuyện trực tiếp",

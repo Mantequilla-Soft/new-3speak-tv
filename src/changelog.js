@@ -18,6 +18,72 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.199',
+    category: 'ads',
+    date: '2026-11-28',
+    summary: 'Small creators can pay a self-promotion ad with 3Speak Points.',
+  },
+  {
+    version: '2.0.198',
+    category: 'leaderboard',
+    date: '2026-11-28',
+    summary: 'See who supported channels most with points this month, on profiles and the leaderboard.',
+  },
+  {
+    version: '2.0.197',
+    category: 'profile',
+    date: '2026-11-28',
+    summary: 'Ask a creator for a video with points from their profile; they get the points once they deliver.',
+  },
+  {
+    version: '2.0.196',
+    category: 'watch',
+    date: '2026-11-28',
+    summary: 'Take a front-row seat at a premiere with points, and your name shows when it starts.',
+  },
+  {
+    version: '2.0.195',
+    category: 'home',
+    date: '2026-11-28',
+    summary: "Bid 3Speak Points for next week's spotlight at the top of the home page.",
+  },
+  {
+    version: '2.0.194',
+    category: 'stories',
+    date: '2026-11-28',
+    summary: 'Keep a Story up 48 hours, or freeze a missed day to save your streak, with 3Speak Points.',
+  },
+  {
+    version: '2.0.193',
+    category: 'upload',
+    date: '2026-11-28',
+    summary: 'Hit the daily limit or the audio length cap? Use points for one more publish or a longer upload, or to encode a video first.',
+  },
+  {
+    version: '2.0.192',
+    category: 'live',
+    date: '2026-11-28',
+    summary: 'Streamers can set their own channel rewards for points and buy 30 more minutes when the free stream time runs out.',
+  },
+  {
+    version: '2.0.191',
+    category: 'live',
+    date: '2026-11-28',
+    summary: 'In live streams, use points to highlight a message, have it read aloud, suggest a poll, back a challenge or unlock stickers.',
+  },
+  {
+    version: '2.0.190',
+    category: 'tips',
+    date: '2026-11-28',
+    summary: 'New points shop in your wallet: a day of Pro, name colours, badges, avatar frames and profile themes, for you or as a gift.',
+  },
+  {
+    version: '2.0.189',
+    category: 'tips',
+    date: '2026-11-28',
+    summary: 'Send and Receive in your wallet now handle 3Speak Points too, with a QR code others can scan to send you points.',
+  },
+  {
     version: '2.0.188',
     category: 'tips',
     date: '2026-11-28',

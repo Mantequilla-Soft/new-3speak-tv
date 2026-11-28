@@ -1,0 +1,258 @@
+{
+  "title": "Toko poin",
+  "balance": "Kamu punya {{n}} poin.",
+  "nothing": "Belum ada yang bisa dibeli di sini saat ini.",
+  "failed": "Gagal. Coba lagi.",
+  "loading": "Memuat…",
+  "open": "Buka",
+  "bid": "Tawar",
+  "buyFor": "Beli dengan {{n}} poin",
+  "buyNamed": "Beli {{name}} dengan {{n}} poin",
+  "tabs": {
+    "pro": "Pro",
+    "style": "Gaya",
+    "creator": "Kreator",
+    "streak": "Beruntun",
+    "spotlight": "Sorotan",
+    "request": "Permintaan"
+  },
+  "groups": {
+    "live": "Di siaran langsung",
+    "channel": "Channel-mu",
+    "you": "Kamu dan orang lain"
+  },
+  "items": {
+    "highlight": {
+      "row": "Sorot pesan chat-mu"
+    },
+    "readaloud": {
+      "row": "Minta siaran membacakan pesanmu"
+    },
+    "suggestpoll": {
+      "row": "Usulkan polling ke streamer"
+    },
+    "reward": {
+      "row": "Tukar hadiah channel dari streamer",
+      "rate": "ditentukan streamer"
+    },
+    "bounty": {
+      "row": "Pasang poin di tantangan siaran"
+    },
+    "stickers": {
+      "row": "Buka stiker chat sebuah channel"
+    },
+    "spotlight": {
+      "row": "Tawar untuk sorotan beranda minggu depan"
+    },
+    "publishslot": {
+      "row": "Publikasikan satu video atau Short lagi hari ini"
+    },
+    "minutes": {
+      "row": "Streaming 30 menit lebih lama hari ini"
+    },
+    "audiolong": {
+      "row": "Unggah audio yang lebih panjang"
+    },
+    "story48": {
+      "row": "Tampilkan Story selama 48 jam",
+      "where": "Dari menu Story-mu"
+    },
+    "encode": {
+      "row": "Encode video lebih dulu",
+      "where": "Dari videomu saat masih menunggu"
+    },
+    "adcredit": {
+      "row": "Bayar iklan promosi diri dengan poin",
+      "rate": "{{n}} per HBD",
+      "where": "Di jendela Promosikan"
+    },
+    "proday": {
+      "row": "Satu hari 3Speak Pro, untukmu atau sebagai hadiah"
+    },
+    "cosmetic": {
+      "row": "Warna nama, lencana, bingkai, dan tema"
+    },
+    "streakfreeze": {
+      "row": "Bekukan hari masuk yang terlewat"
+    },
+    "storyfreeze": {
+      "row": "Bekukan hari Story yang terlewat"
+    },
+    "premierefront": {
+      "row": "Duduk di barisan depan tayang perdana",
+      "where": "Di hitung mundur tayang perdana"
+    },
+    "request": {
+      "row": "Minta video ke kreator"
+    }
+  },
+  "gift": {
+    "label": "Untuk siapa?",
+    "me": "Untukku",
+    "someone": "Untuk orang lain",
+    "to": "Akun Hive"
+  },
+  "pro": {
+    "title": "{{hours}} jam 3Speak Pro",
+    "sub": "Semua fitur Pro, dari siaran lebih lama sampai unggahan lebih besar. Hari yang kamu beli saat pass masih berjalan akan ditambahkan ke pass itu.",
+    "done": "Kamu punya Pro untuk sehari ke depan.",
+    "gifted": "Kamu memberi @{{user}} satu hari Pro."
+  },
+  "style": {
+    "bought": "{{name}} sekarang milikmu.",
+    "gifted": "Kamu memberi @{{user}} {{name}}.",
+    "wear": "Pakai",
+    "wearNamed": "Pakai {{name}}",
+    "kinds": {
+      "color": "Warna nama",
+      "badge": "Lencana",
+      "frame": "Bingkai avatar",
+      "theme": "Tema profil"
+    },
+    "where": {
+      "color": "Namamu di chat siaran langsung.",
+      "badge": "Di samping namamu di chat siaran langsung dan di profilmu.",
+      "frame": "Di sekeliling fotomu di profilmu.",
+      "theme": "Warna halaman profilmu."
+    }
+  },
+  "cosmetics": {
+    "color-gold": "Emas",
+    "color-cyan": "Sian",
+    "color-pink": "Merah muda",
+    "color-green": "Hijau",
+    "color-violet": "Ungu",
+    "badge-flame": "Api",
+    "badge-star": "Bintang",
+    "badge-diamond": "Berlian",
+    "badge-crown": "Mahkota",
+    "frame-gold": "Bingkai emas",
+    "frame-neon": "Bingkai neon",
+    "frame-rainbow": "Bingkai pelangi",
+    "theme-midnight": "Tengah malam",
+    "theme-sunset": "Senja",
+    "theme-forest": "Hutan"
+  },
+  "creator": {
+    "publishslot": "Satu publikasi lagi hari ini",
+    "publishslotSub": "Melebihi batas harianmu, dalam 24 jam ke depan.",
+    "publishslotDone": "Kamu bisa memublikasikan satu lagi hari ini.",
+    "video": "Video",
+    "short": "Short",
+    "audiolong": "Unggah {{n}} menit audio lagi",
+    "audiolongSub": "Untuk satu unggahan audio melebihi durasi gratis, dalam {{days}} hari.",
+    "audiolongHave": "Unggahan lebih panjang yang siap dipakai: {{n}}",
+    "audiolongDone": "Unggahan audio berikutnya bisa lebih panjang.",
+    "minutes": "Streaming {{n}} menit lagi hari ini",
+    "minutesSub": "Melebihi durasi siaran gratis, untuk siaran hari ini.",
+    "minutesHave": "Tambahan hari ini: {{n}} menit",
+    "minutesDone": "Siaranmu hari ini bisa lebih lama."
+  },
+  "streak": {
+    "login": "Bekukan hari masuk yang terlewat",
+    "loginSub": "Masuk beruntunmu: {{n}} hari. Sisa pembekuan bulan ini: {{left}}.",
+    "loginNone": "Menjaga masuk beruntunmu tetap berjalan.",
+    "noGaps": "Tidak ada hari terlewat dalam dua minggu terakhir.",
+    "story": "Bekukan hari Story yang terlewat",
+    "storySub": "Menjaga Story beruntunmu tetap berjalan. Dua kali sebulan.",
+    "done": "{{day}} sudah tertutup."
+  },
+  "spotlight": {
+    "title": "Sorotan beranda minggu depan",
+    "sub": "Tawaran tertinggi saat minggu dimulai mendapat sorotan di beranda. Penawaran berakhir {{date}}. Tawaran yang terkalahkan langsung kembali.",
+    "top": "Tawaran tertinggi: {{n}} poin",
+    "topMine": "Tawaranmu memimpin: {{n}} poin",
+    "noBids": "Belum ada tawaran. Mulai dari {{n}} poin.",
+    "video": "Videomu",
+    "videoHint": "Tempel tautan salah satu video 3Speak-mu.",
+    "bid": "Tawaranmu",
+    "bidHint": "Minimal {{n}} poin.",
+    "bidN": "Tawar {{n}} poin",
+    "badVideo": "Tempel tautan video 3Speak.",
+    "tooLow": "Tawar minimal {{n}} poin.",
+    "done": "Kamu menawar {{n}} poin.",
+    "chip": "Sorotan, tawar dengan poin"
+  },
+  "request": {
+    "sub": "Tawarkan poin untuk video yang ingin kamu lihat. Kreator punya waktu {{open}} hari untuk membuatnya. Setelah video dikirim, poin jadi milik mereka saat kamu menyetujui, atau setelah {{review}} hari. Kalau mereka menolak atau tidak pernah mengirim, poinmu kembali.",
+    "creator": "Kreator",
+    "text": "Video apa yang kamu inginkan?",
+    "points": "Poin yang kamu tawarkan",
+    "send": "Tawarkan {{n}} poin",
+    "sent": "Permintaanmu sudah dikirim ke @{{user}}.",
+    "noText": "Tulis video apa yang kamu inginkan.",
+    "tooFew": "Tawarkan minimal {{n}} poin.",
+    "lists": "Permintaanmu",
+    "mine": "Dari kamu",
+    "forMe": "Untuk kamu",
+    "none": "Belum ada permintaan.",
+    "deliverLabel": "Tautan ke videomu",
+    "deliver": "Kirim",
+    "decline": "Tolak",
+    "cancel": "Tarik kembali",
+    "approve": "Setujui",
+    "autoPay": "Dibayar otomatis setelah {{days}} hari.",
+    "state": {
+      "open": "Terbuka",
+      "delivered": "Dikirim",
+      "done": "Dibayar",
+      "refunded": "Dikembalikan"
+    },
+    "profileAction": "Minta video dengan poin"
+  },
+  "history": {
+    "spend": "{{thing}}",
+    "refund": "{{thing}}: poin dikembalikan",
+    "payout": "{{thing}}: dibayarkan kepadamu",
+    "items": {
+      "highlight": "Pesan chat yang disorot",
+      "readaloud": "Pesan yang dibacakan",
+      "suggestpoll": "Polling yang diusulkan",
+      "reward": "Hadiah channel",
+      "bounty": "Tantangan siaran",
+      "stickers": "Stiker chat",
+      "minutes": "Waktu siaran tambahan",
+      "cosmetic": "Kosmetik",
+      "proday": "Satu hari Pro",
+      "audiolong": "Unggahan audio lebih panjang",
+      "streakfreeze": "Pembekuan masuk beruntun",
+      "storyfreeze": "Pembekuan Story beruntun",
+      "request": "Permintaan video",
+      "spotlight": "Tawaran sorotan beranda",
+      "publishslot": "Publikasi tambahan",
+      "story48": "Story tampil 48 jam",
+      "premierefront": "Barisan depan tayang perdana",
+      "encode": "Encoding lebih cepat",
+      "adcredit": "Iklan promosi diri"
+    }
+  },
+  "supporters": {
+    "title": "Pendukung teratas dalam poin bulan ini",
+    "badge": "Pendukung: menghabiskan banyak poin di channel ini",
+    "badgeShort": "Pendukung",
+    "board": "Pendukung teratas bulan ini",
+    "boardSub": "Siapa yang paling banyak menghabiskan Poin 3Speak di channel orang lain.",
+    "channels": "{{n}} channel"
+  },
+  "withPoints": "{{label}} dengan {{n}} poin",
+  "story48": {
+    "label": "Tampilkan 48 jam",
+    "done": "Story-mu tampil selama 48 jam."
+  },
+  "encode": {
+    "label": "Encode lebih dulu",
+    "done": "Videomu berikutnya dalam antrean encode."
+  },
+  "premierefront": {
+    "label": "Duduk di barisan depan",
+    "done": "Kamu dapat kursi di barisan depan.",
+    "title": "Barisan depan",
+    "more": "dan {{n}} lainnya"
+  },
+  "adcredit": {
+    "note": "{{n}} poin per HBD. Bulan ini kamu masih bisa membayar iklan senilai {{hbd}} HBD dengan poin.",
+    "overMonthly": "Dengan poin, kamu bisa membayar iklan hingga {{hbd}} HBD lagi bulan ini.",
+    "tooMuch": "Terlalu banyak untuk poin bulan ini",
+    "pay": "Bayar {{n}} poin"
+  }
+}

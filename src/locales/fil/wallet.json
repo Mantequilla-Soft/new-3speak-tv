@@ -37,7 +37,8 @@
     "scan": "I-scan ang QR code",
     "scanHint": "Itutok ang camera sa QR code ng ibang tao.",
     "scanNoAccount": "Walang Hive account sa QR code na ito. Subukan ang iba.",
-    "scanNoCamera": "Hindi mabuksan ang camera. Tingnan kung may pahintulot ang 3Speak na gamitin ito."
+    "scanNoCamera": "Hindi mabuksan ang camera. Tingnan kung may pahintulot ang 3Speak na gamitin ito.",
+    "pointsNote": "Ipinapadala sa 3Speak, hindi kailangan ang active key."
   },
   "history": {
     "loadFailed": "Hindi ma-load ang mga transaksyon",
@@ -104,7 +105,9 @@
     "memoLabel": "Memo (opsyonal)",
     "memoPlaceholder": "Para saan ito, gaya ng numero ng invoice",
     "subRequest": "Ang pag-scan sa code na ito ay humihingi ng {{amount}} {{coin}}. Pinupunan ito ng 3Speak at ng mga Hive wallet na nakakabasa ng payment code.",
-    "subMemo": "Ang pag-scan sa code na ito ay pumupuno ng pangalan ng account mo at ng memo sa 3Speak at sa mga Hive wallet na nakakabasa ng payment code."
+    "subMemo": "Ang pag-scan sa code na ito ay pumupuno ng pangalan ng account mo at ng memo sa 3Speak at sa mga Hive wallet na nakakabasa ng payment code.",
+    "subPoints": "Puwedeng i-scan ng kahit sino sa 3Speak ang code na ito para padalhan ka ng points.",
+    "subPointsRequest": "Kapag na-scan sa 3Speak, hihingi ang code na ito ng {{n}} points."
   },
   "points": {
     "title": "Channel points",
@@ -230,7 +233,8 @@
       "transfer": "Points na ipinadala o natanggap",
       "sent": "Ipinadala kay @{{user}}",
       "received": "Mula kay @{{user}}",
-      "tipSent": "Points tip kay @{{user}}"
+      "tipSent": "Points tip kay @{{user}}",
+      "payout": "Ibinayad sa iyo"
     },
     "empty": "Wala pang galaw ng points.",
     "more": "Ipakita pa",
@@ -292,9 +296,6 @@
     },
     "send": {
       "title": "Magpadala ng points",
-      "sub": "Mayroon kang {{n}} points.",
-      "toLabel": "Para kay (Hive account)",
-      "amountLabel": "Ilang points",
       "button": "Ipadala ang {{n}} points",
       "badName": "Maglagay ng pangalan ng Hive account.",
       "notYourself": "Hindi ka puwedeng magpadala ng points sa sarili mo.",

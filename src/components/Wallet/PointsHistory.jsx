@@ -6,6 +6,7 @@ import { cx } from '../v2/helpers';
 import { formatDate, formatNumber, formatTimeAgoCompact } from '../../i18n';
 import { POINTS_KIND, fetchPointsHistory, pointsPromoteRef, pointsRefLink, pointsRefUser } from './channelPoints';
 import { questTitle } from './pointsEarn';
+import { SHOP_ICON, shopRefOf } from '../../lib/shopItems';
 import Skeleton from './Skeleton';
 
 const FIRST_TYPES = ['video', 'short', 'story', 'podcast', 'stream'];
@@ -91,13 +92,20 @@ export default function PointsHistory({ user, ttlDays }) {
         const at = new Date(it.at);
         // Points spent on promoting a video (or given back when that failed).
         const promo = pointsPromoteRef(it);
+        // Points shop spends, their refunds and what a held order paid out.
+        const shop = promo ? null : shopRefOf(it.ref);
+        const thing = shop && t(`shop.history.items.${shop.item}`, { defaultValue: t('shop.title') });
         const label = promo
           ? t(it.kind === 'refund' ? 'wallet.points.history.promoteRefund' : 'wallet.points.history.promote', { user: promo.author })
-          : kindLabel(t, i18n, it, k, ttlDays);
-        const link = promo ? null : pointsRefLink(it);
+          : shop ? t(it.kind === 'refund' ? 'shop.history.refund' : it.kind === 'payout' ? 'shop.history.payout' : 'shop.history.spend', { thing })
+            : kindLabel(t, i18n, it, k, ttlDays);
+        const link = promo || shop ? null : pointsRefLink(it);
+        const icon = promo && it.kind !== 'refund' ? 'campaign'
+          : shop && it.kind === 'spend' ? (SHOP_ICON[shop.item] || 'shopping_bag')
+            : (up && k.iconIn) || k.icon;
         return (
           <div key={it.id} className="trx__row">
-            <span className={cx('trx__icon', up && 'is-in')}><Icon name={promo && it.kind !== 'refund' ? 'campaign' : (up && k.iconIn) || k.icon} size={24} /></span>
+            <span className={cx('trx__icon', up && 'is-in')}><Icon name={icon} size={24} /></span>
             <div className="trx__body">
               <b>{label}</b>
               <span>

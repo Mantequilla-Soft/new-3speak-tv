@@ -24,7 +24,14 @@
     "cancelled": "Anulowano, wszyscy zachowują punkty",
     "close": "Zamknij",
     "showResult": "Pokaż wynik",
-    "hideResult": "Ukryj wynik"
+    "hideResult": "Ukryj wynik",
+    "highlightTag": "Wyróżniona",
+    "rewardLine": "@{name} odbiera {title}",
+    "bountyLine": "@{name} ogłasza wyzwanie: {title} ({points} pkt)",
+    "bountyDoneLine": "@{name} zalicza: {title} ({points} pkt)",
+    "pinnedTag": "Przypięta",
+    "supporterMark": "Wspiera kanał",
+    "stickersRow": "Naklejki"
   },
   "replay": {
     "tab": "Powtórka czatu na żywo",

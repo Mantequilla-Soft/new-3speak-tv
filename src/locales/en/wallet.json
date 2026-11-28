@@ -37,7 +37,8 @@
     "scan": "Scan a QR code",
     "scanHint": "Point the camera at the other person's QR code.",
     "scanNoAccount": "This QR code holds no Hive account. Try another one.",
-    "scanNoCamera": "The camera could not be opened. Check that 3Speak may use it."
+    "scanNoCamera": "The camera could not be opened. Check that 3Speak may use it.",
+    "pointsNote": "Sent through 3Speak, no active key needed."
   },
   "history": {
     "loadFailed": "Failed to load transactions",
@@ -104,7 +105,9 @@
     "memoLabel": "Memo (optional)",
     "memoPlaceholder": "What it is for, like an invoice number",
     "subRequest": "Scanning this code asks for {{amount}} {{coin}}. 3Speak and Hive wallets that read payment codes fill it in.",
-    "subMemo": "Scanning this code fills in your account name and the memo in 3Speak and in Hive wallets that read payment codes."
+    "subMemo": "Scanning this code fills in your account name and the memo in 3Speak and in Hive wallets that read payment codes.",
+    "subPoints": "Anyone on 3Speak can scan this code to send you points.",
+    "subPointsRequest": "Scanning this code on 3Speak asks for {{n}} points."
   },
   "points": {
     "title": "Channel points",
@@ -230,7 +233,8 @@
       "transfer": "Points sent or received",
       "sent": "Sent to @{{user}}",
       "received": "From @{{user}}",
-      "tipSent": "Points tip to @{{user}}"
+      "tipSent": "Points tip to @{{user}}",
+      "payout": "Paid out to you"
     },
     "empty": "No points movements yet.",
     "more": "Show more",
@@ -292,9 +296,6 @@
     },
     "send": {
       "title": "Send points",
-      "sub": "You have {{n}} points.",
-      "toLabel": "To (Hive account)",
-      "amountLabel": "How many points",
       "button": "Send {{n}} points",
       "badName": "Enter a Hive account name.",
       "notYourself": "You cannot send points to yourself.",

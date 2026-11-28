@@ -58,6 +58,9 @@ export const POINTS_KIND = {
   // Points sent to or from another account (hangouts POST /points/transfer):
   // the ref is the other account, or the post a points tip was for.
   transfer: { icon: 'send', iconIn: 'south_west', key: 'transfer', ref: 'transfer' },
+  // Points a held shop order paid out (a stream challenge to its host, a
+  // requested video to its creator); the ref is the shop's 'shop:<item>:...'.
+  payout: { icon: 'payments', key: 'payout' },
 };
 
 const ACCOUNT_RE = /^[a-z][a-z0-9.-]{2,15}$/;
@@ -189,6 +192,15 @@ function usePointsJson(path, select = asIs) {
  */
 export function usePointsAwardsConfig(enabled = true) {
   return usePointsJson(enabled ? '/points/awards/config' : null);
+}
+
+/**
+ * The points shop's catalog (hangouts GET /points/shop): `{ items: { <item>:
+ * { enabled, price?, min?, ... } }, stickers, cosmetics, supporterMin }`, or
+ * null without it (an older server). `enabled` false skips it.
+ */
+export function usePointsShop(enabled = true) {
+  return usePointsJson(enabled ? '/points/shop' : null);
 }
 
 /** `{ active, until }` from a /points/events body while double points run, else null. */

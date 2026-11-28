@@ -24,7 +24,14 @@
     "cancelled": "Cancelada, nadie pierde sus puntos",
     "close": "Cerrar",
     "showResult": "Ver el resultado",
-    "hideResult": "Ocultar el resultado"
+    "hideResult": "Ocultar el resultado",
+    "highlightTag": "Resaltado",
+    "rewardLine": "@{name} canjeó {title}",
+    "bountyLine": "@{name} propuso un reto: {title} ({points} puntos)",
+    "bountyDoneLine": "@{name} cumplió: {title} ({points} puntos)",
+    "pinnedTag": "Fijado",
+    "supporterMark": "Seguidor del canal",
+    "stickersRow": "Stickers"
   },
   "replay": {
     "tab": "Repetición del chat en directo",

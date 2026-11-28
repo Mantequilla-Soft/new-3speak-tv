@@ -24,7 +24,14 @@
     "cancelled": "रद्द, सबके पॉइंट वैसे ही रहेंगे",
     "close": "बंद करें",
     "showResult": "नतीजा दिखाएं",
-    "hideResult": "नतीजा छिपाएं"
+    "hideResult": "नतीजा छिपाएं",
+    "highlightTag": "हाइलाइट किया गया",
+    "rewardLine": "@{name} ने {title} लिया",
+    "bountyLine": "@{name} ने चैलेंज रखा: {title} ({points} पॉइंट)",
+    "bountyDoneLine": "@{name} ने पूरा किया: {title} ({points} पॉइंट)",
+    "pinnedTag": "पिन किया गया",
+    "supporterMark": "चैनल सपोर्टर",
+    "stickersRow": "स्टिकर"
   },
   "replay": {
     "tab": "लाइव चैट रीप्ले",
