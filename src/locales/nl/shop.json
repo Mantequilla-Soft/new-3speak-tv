@@ -61,11 +61,6 @@
       "row": "Laat een video als eerste coderen",
       "where": "Bij je video terwijl die wacht"
     },
-    "adcredit": {
-      "row": "Betaal een advertentie voor jezelf met punten",
-      "rate": "{{n}} per HBD",
-      "where": "In het venster Promoten"
-    },
     "proday": {
       "row": "Een dag 3Speak Pro, voor jezelf of als cadeau"
     },
@@ -222,8 +217,7 @@
       "publishslot": "Extra publicatie",
       "story48": "Story 48 uur online",
       "premierefront": "Eerste rij bij première",
-      "encode": "Sneller coderen",
-      "adcredit": "Advertentie voor jezelf"
+      "encode": "Sneller coderen"
     }
   },
   "supporters": {
@@ -249,14 +243,27 @@
     "title": "Eerste rij",
     "more": "en nog {{n}}"
   },
-  "adcredit": {
-    "note": "{{n}} punten per HBD. Je kunt deze maand nog {{hbd}} HBD aan advertenties met punten betalen.",
-    "overMonthly": "Met punten kun je deze maand nog tot {{hbd}} HBD aan advertenties betalen.",
-    "tooMuch": "Te veel voor punten deze maand",
-    "pay": "{{n}} punten betalen"
-  },
   "mode": {
     "spend": "Uitgeven",
     "earn": "Verdienen"
+  },
+  "intro": {
+    "title": "Maak kennis met 3Speak Points",
+    "lead": "Je verdient punten gewoon door 3Speak te gebruiken, en ze leveren echte extra's op de hele site.",
+    "balance": "Jouw punten:",
+    "open": "Mijn punten openen",
+    "later": "Later",
+    "earn": {
+      "title": "Verdienen",
+      "text": "Kijk, stream, chat, post en houd je inlogreeks vast."
+    },
+    "spend": {
+      "title": "Uitgeven",
+      "text": "Boost streamers, krijg een dag Pro, cosmetica, de spotlight op de startpagina en meer."
+    },
+    "send": {
+      "title": "Sturen",
+      "text": "Stuur punten naar vrienden of geef er creators een fooi mee."
+    }
   }
 }

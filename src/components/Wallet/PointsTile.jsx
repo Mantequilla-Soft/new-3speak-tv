@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Button, Icon, IconButton, Progress, Segmented } from '../v2/ui';
@@ -44,15 +44,22 @@ function TileTabs({ label, groups, value, onChange, children }) {
  *          (pointsEarn.js, the amounts from the live server's awards config).
  * Above the tabs: until when the points are kept, the 3SP line once points are
  * on Magi, and "Points history" (`onShowHistory`, the Activity list's Points
- * tab). Someone else's wallet opens to Earn only. `info` comes from
+ * tab). Someone else's wallet opens to Earn only. `defaultOpen` starts it
+ * open and in view (the wallet's `?points=open`). `info` comes from
  * usePointsInfo; nothing shows without it.
  */
-export default function PointsTile({ info, own, onSend, onShowHistory }) {
+export default function PointsTile({ info, own, onSend, onShowHistory, defaultOpen = false }) {
   const { t } = useTranslation();
   const promoteQuote = usePointsPromoteQuote(!!info && !!own);
   const shop = usePointsShop(!!info && !!own);
   const awardsConfig = usePointsAwardsConfig(!!info);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
+  // Opened from a link (the points intro's "Open my points"): bring it into view.
+  const boxRef = useRef(null);
+  useEffect(() => {
+    if (defaultOpen && info) boxRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [defaultOpen, !!info]);
   const [mode, setMode] = useState('spend');
   const [shopTab, setShopTab] = useState(null);
   const [spendGroup, setSpendGroup] = useState(SPEND_GROUPS[0]);
@@ -104,7 +111,7 @@ export default function PointsTile({ info, own, onSend, onShowHistory }) {
   const shownEarn = earn.find((g) => g.id === earnGroup) || earn[0];
 
   return (
-    <div className={cx('wallet-v2__coin points-tile', open && 'is-open')}>
+    <div ref={boxRef} className={cx('wallet-v2__coin points-tile', open && 'is-open')}>
       <div className="points-tile__head">
         {canOpen
           ? <button type="button" className="points-tile__row" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((o) => !o)}>{row}</button>

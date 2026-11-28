@@ -61,11 +61,6 @@
       "row": "Video yako isimbwe kwanza",
       "where": "Kwenye video yako inaposubiri"
     },
-    "adcredit": {
-      "row": "Lipia tangazo la kujitangaza kwa pointi",
-      "rate": "{{n}} kwa HBD",
-      "where": "Kwenye dirisha la Tangaza"
-    },
     "proday": {
       "row": "Siku moja ya 3Speak Pro, kwako au kama zawadi"
     },
@@ -222,8 +217,7 @@
       "publishslot": "Chapisho la ziada",
       "story48": "Hadithi iliyobaki saa 48",
       "premierefront": "Safu ya mbele ya onyesho la kwanza",
-      "encode": "Usimbaji wa haraka",
-      "adcredit": "Tangazo la kujitangaza"
+      "encode": "Usimbaji wa haraka"
     }
   },
   "supporters": {
@@ -249,14 +243,27 @@
     "title": "Safu ya mbele",
     "more": "na {{n}} zaidi"
   },
-  "adcredit": {
-    "note": "Pointi {{n}} kwa HBD. Bado unaweza kulipia matangazo ya HBD {{hbd}} kwa pointi mwezi huu.",
-    "overMonthly": "Kwa pointi unaweza kulipia matangazo ya hadi HBD {{hbd}} zaidi mwezi huu.",
-    "tooMuch": "Ni nyingi mno kwa pointi mwezi huu",
-    "pay": "Lipa pointi {{n}}"
-  },
   "mode": {
     "spend": "Tumia",
     "earn": "Pata"
+  },
+  "intro": {
+    "title": "Karibu kwenye 3Speak Points",
+    "lead": "Unapata pointi kwa kutumia tu 3Speak, na unazitumia kupata ziada halisi kote kwenye tovuti.",
+    "balance": "Pointi zako:",
+    "open": "Fungua pointi zangu",
+    "later": "Baadaye",
+    "earn": {
+      "title": "Pata",
+      "text": "Tazama, tiririsha, piga gumzo, chapisha na udumishe mfululizo wa kuingia."
+    },
+    "spend": {
+      "title": "Tumia",
+      "text": "Saidia watiririshaji, pata siku moja ya Pro, mapambo, uangalizi wa ukurasa wa nyumbani na zaidi."
+    },
+    "send": {
+      "title": "Tuma",
+      "text": "Tuma pointi kwa marafiki au wape watayarishi bakshishi."
+    }
   }
 }

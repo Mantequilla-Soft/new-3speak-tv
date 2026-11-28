@@ -61,11 +61,6 @@
       "row": "Zakoduj film jako pierwszy",
       "where": "Przy twoim filmie, gdy czeka"
     },
-    "adcredit": {
-      "row": "Zapłać punktami za reklamę własnych treści",
-      "rate": "{{n}} za HBD",
-      "where": "W oknie Promuj"
-    },
     "proday": {
       "row": "Dzień 3Speak Pro, dla siebie lub w prezencie"
     },
@@ -222,8 +217,7 @@
       "publishslot": "Dodatkowa publikacja",
       "story48": "Relacja na 48 godzin",
       "premierefront": "Pierwszy rząd premiery",
-      "encode": "Szybsze kodowanie",
-      "adcredit": "Reklama własnych treści"
+      "encode": "Szybsze kodowanie"
     }
   },
   "supporters": {
@@ -249,14 +243,27 @@
     "title": "Pierwszy rząd",
     "more": "i jeszcze {{n}}"
   },
-  "adcredit": {
-    "note": "{{n}} pkt za HBD. W tym miesiącu możesz jeszcze zapłacić punktami za reklamy warte {{hbd}} HBD.",
-    "overMonthly": "Punktami możesz w tym miesiącu zapłacić jeszcze za reklamy warte do {{hbd}} HBD.",
-    "tooMuch": "Za dużo na punkty w tym miesiącu",
-    "pay": "Zapłać {{n}} pkt"
-  },
   "mode": {
     "spend": "Wydawaj",
     "earn": "Zdobywaj"
+  },
+  "intro": {
+    "title": "Poznaj 3Speak Points",
+    "lead": "Zdobywasz punkty po prostu korzystając z 3Speak, a za nie dostajesz prawdziwe dodatki w całym serwisie.",
+    "balance": "Twoje punkty:",
+    "open": "Otwórz moje punkty",
+    "later": "Później",
+    "earn": {
+      "title": "Zdobywaj",
+      "text": "Oglądaj, streamuj, czatuj, publikuj i utrzymuj serię logowań."
+    },
+    "spend": {
+      "title": "Wydawaj",
+      "text": "Wspieraj streamerów, zdobądź dzień Pro, dodatki wyglądu, wyróżnienie na stronie głównej i więcej."
+    },
+    "send": {
+      "title": "Wysyłaj",
+      "text": "Wysyłaj punkty znajomym lub dawaj nimi napiwki twórcom."
+    }
   }
 }

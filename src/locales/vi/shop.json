@@ -61,11 +61,6 @@
       "row": "Mã hóa video trước",
       "where": "Từ video của bạn khi đang chờ"
     },
-    "adcredit": {
-      "row": "Trả quảng cáo tự quảng bá bằng điểm",
-      "rate": "{{n}} mỗi HBD",
-      "where": "Trong cửa sổ Quảng bá"
-    },
     "proday": {
       "row": "Một ngày 3Speak Pro, cho bạn hoặc làm quà"
     },
@@ -222,8 +217,7 @@
       "publishslot": "Thêm lượt đăng",
       "story48": "Tin giữ 48 giờ",
       "premierefront": "Hàng đầu buổi công chiếu",
-      "encode": "Mã hóa nhanh hơn",
-      "adcredit": "Quảng cáo tự quảng bá"
+      "encode": "Mã hóa nhanh hơn"
     }
   },
   "supporters": {
@@ -249,14 +243,27 @@
     "title": "Hàng đầu",
     "more": "và {{n}} người khác"
   },
-  "adcredit": {
-    "note": "{{n}} điểm mỗi HBD. Tháng này bạn vẫn có thể trả {{hbd}} HBD quảng cáo bằng điểm.",
-    "overMonthly": "Tháng này bạn chỉ có thể trả thêm tối đa {{hbd}} HBD quảng cáo bằng điểm.",
-    "tooMuch": "Vượt mức điểm tháng này",
-    "pay": "Trả {{n}} điểm"
-  },
   "mode": {
     "spend": "Tiêu",
     "earn": "Kiếm"
+  },
+  "intro": {
+    "title": "Làm quen với 3Speak Points",
+    "lead": "Bạn nhận điểm chỉ bằng cách dùng 3Speak, và đổi điểm lấy những tiện ích thật trên khắp trang.",
+    "balance": "Điểm của bạn:",
+    "open": "Mở điểm của tôi",
+    "later": "Để sau",
+    "earn": {
+      "title": "Kiếm",
+      "text": "Xem, phát trực tiếp, trò chuyện, đăng bài và giữ chuỗi đăng nhập."
+    },
+    "spend": {
+      "title": "Tiêu",
+      "text": "Ủng hộ streamer, nhận một ngày Pro, trang trí, vị trí nổi bật trên trang chủ và hơn nữa."
+    },
+    "send": {
+      "title": "Gửi",
+      "text": "Gửi điểm cho bạn bè hoặc tặng điểm cho nhà sáng tạo."
+    }
   }
 }

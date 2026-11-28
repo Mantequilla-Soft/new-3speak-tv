@@ -1,0 +1,72 @@
+// The one-time 3Speak Points introduction (PointsIntro.jsx). Flat: a cyan coin
+// badge, solid tints, no gradients (3Speak's look).
+@use "../../styles/v2" as v2;
+
+.points-intro {
+  &__hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 8px 4px 4px;
+    h2 { margin: 4px 0 0; font-size: 24px; font-weight: 800; }
+    p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; max-width: 36ch; }
+  }
+  &__coin {
+    width: 72px;
+    height: 72px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--cyan);
+    background: rgba(19, 196, 214, 0.12);
+    box-shadow: 0 0 0 6px rgba(19, 196, 214, 0.06);
+  }
+  &__balance {
+    margin-top: 4px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+    b { margin-left: 4px; color: var(--cyan); font-size: 15px; }
+  }
+  &__tiles {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    b { font-size: 15px; }
+    span:not(.points-intro__icon) { font-size: 13px; color: var(--muted); line-height: 1.45; }
+  }
+  &__icon {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    color: var(--cyan);
+    background: rgba(19, 196, 214, 0.12);
+  }
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    // The phone sheet gives footer buttons flex: 1, which in a column squashes them flat.
+    .v2-btn { flex: none; }
+  }
+}

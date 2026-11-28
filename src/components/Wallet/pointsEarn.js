@@ -146,9 +146,13 @@ export function buildEarnGroups(t, earn = {}, cfg = null) {
   add('growing', 'invited', amountOf('invited') > 0 ? n(amountOf('invited')) : null);
 
   // Live
-  add('live', 'watch', isNum(e.watchPerMin) ? t('wallet.points.rate.perMinute', { n: n(e.watchPerMin) }) : null);
+  // Watching and streaming stop paying for the day at a cap (the server says it).
+  const live = (per, day) => (isNum(day) && day > 0
+    ? t('wallet.points.rate.perMinuteUpTo', { n: n(per), max: n(day) })
+    : t('wallet.points.rate.perMinute', { n: n(per) }));
+  add('live', 'watch', isNum(e.watchPerMin) ? live(e.watchPerMin, e.watchPerDay) : null);
   add('live', 'chat', isNum(e.chatPerWord) ? t('wallet.points.rate.perWord', { n: n(e.chatPerWord) }) : null);
-  add('live', 'stream', isNum(e.streamPerMin) ? t('wallet.points.rate.perMinute', { n: n(e.streamPerMin) }) : null);
+  add('live', 'stream', isNum(e.streamPerMin) ? live(e.streamPerMin, e.streamPerDay) : null);
   add('live', 'raid', isNum(e.raid) ? n(e.raid) : null);
   add('live', 'boost', isNum(e.boostMax) ? t('wallet.points.rate.upTo', { n: n(e.boostMax) }) : null);
   add('live', 'collab', each('collab'));

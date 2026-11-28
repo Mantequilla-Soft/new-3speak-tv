@@ -61,11 +61,6 @@
       "row": "Unahin ang encode ng isang video",
       "where": "Mula sa video mo habang naghihintay ito"
     },
-    "adcredit": {
-      "row": "Bayaran ng points ang isang self-promotion ad",
-      "rate": "{{n}} kada HBD",
-      "where": "Sa window ng I-promote"
-    },
     "proday": {
       "row": "Isang araw ng 3Speak Pro, para sa iyo o bilang regalo"
     },
@@ -222,8 +217,7 @@
       "publishslot": "Dagdag na publish",
       "story48": "Story na pinanatili nang 48 oras",
       "premierefront": "Front row ng premiere",
-      "encode": "Mas mabilis na encoding",
-      "adcredit": "Self-promotion ad"
+      "encode": "Mas mabilis na encoding"
     }
   },
   "supporters": {
@@ -249,14 +243,27 @@
     "title": "Front row",
     "more": "at {{n}} pa"
   },
-  "adcredit": {
-    "note": "{{n}} points kada HBD. Puwede ka pang magbayad ng {{hbd}} HBD na ads gamit ang points ngayong buwan.",
-    "overMonthly": "Gamit ang points, puwede ka pang magbayad ng hanggang {{hbd}} HBD na ads ngayong buwan.",
-    "tooMuch": "Sobra na para sa points ngayong buwan",
-    "pay": "Magbayad ng {{n}} points"
-  },
   "mode": {
     "spend": "Gastusin",
     "earn": "Kitain"
+  },
+  "intro": {
+    "title": "Kilalanin ang 3Speak Points",
+    "lead": "Kumikita ka ng points basta ginagamit mo ang 3Speak, at pwede mo itong ipalit sa totoong extras sa buong site.",
+    "balance": "Ang points mo:",
+    "open": "Buksan ang points ko",
+    "later": "Mamaya",
+    "earn": {
+      "title": "Kitain",
+      "text": "Manood, mag-stream, mag-chat, mag-post at panatilihin ang sign-in streak mo."
+    },
+    "spend": {
+      "title": "Gastusin",
+      "text": "I-boost ang mga streamer, kumuha ng isang araw ng Pro, cosmetics, ang home spotlight at iba pa."
+    },
+    "send": {
+      "title": "Ipadala",
+      "text": "Magpadala ng points sa mga kaibigan o mag-tip sa mga creator gamit ito."
+    }
   }
 }

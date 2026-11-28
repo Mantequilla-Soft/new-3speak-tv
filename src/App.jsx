@@ -226,6 +226,7 @@ const EditorModal = lazy(() => import("./components/modal/EditorModal"));
 // 🔒 What a free account gets instead of the landscape video editor (SDK upsell, lazy)
 const LandscapeEditorUpsell = lazy(() => import("./components/ProUpsell/LandscapeEditorUpsell"));
 const ChangelogModal = lazy(() => import("./components/Changelog/ChangelogModal"));
+const PointsIntro = lazy(() => import("./components/PointsIntro/PointsIntro"));
 const GraduationPrompt = lazy(() => import("./components/Incubation/GraduationPrompt"));
 const BacklogPrompt = lazy(() => import("./components/Incubation/BacklogPrompt"));
 const IncubationWelcome = lazy(() => import("./components/Incubation/IncubationWelcome"));
@@ -820,6 +821,8 @@ function App() {
       />
       <LazyBoundary name="changelog"><ChangelogModal /></LazyBoundary>
       <AnnouncementModal />
+      {/* Once per account: what 3Speak Points are (waits for the popups above). */}
+      {authenticated && <LazyBoundary name="points-intro"><PointsIntro /></LazyBoundary>}
       <EmbedCodeHost />
       <SupportModal />
       <CookieConsent />

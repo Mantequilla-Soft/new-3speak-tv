@@ -37,7 +37,7 @@ const SHOP = {
     stickers: { enabled: true, price: 1000 },
     minutes: { enabled: true, price: 10000, minutes: 30 },
     cosmetic: { enabled: true, items: { 'color-gold': { kind: 'color', price: 2000 }, 'badge-star': { kind: 'badge', price: 3000 } } },
-    proday: { enabled: true, price: 50000, hours: 24 },
+    proday: { enabled: true, price: 20000, hours: 24 },
     audiolong: { enabled: true, price: 5000, minutes: 20, days: 30 },
     streakfreeze: { enabled: true, price: 1000 },
     storyfreeze: { enabled: true, price: 1000 },
@@ -47,7 +47,6 @@ const SHOP = {
     story48: { enabled: true, price: 2000 },
     premierefront: { enabled: true, price: 500 },
     encode: { enabled: true, price: 5000 },
-    adcredit: { enabled: true, price: 10000, perHbd: 10000 },
   },
   cosmetics: {},
 }
@@ -97,10 +96,11 @@ describe('the spend list with the shop', () => {
     expect(by['shop:spotlight']).toMatchObject({ shop: 'spotlight', cost: 20000 })
     expect(by['shop:publishslot']).toMatchObject({ shop: 'creator', cost: 25000 })
     expect(by['shop:story48'].hint).toBe("From your Story's menu")
-    expect(by['shop:adcredit'].rate).toBe('10,000 per HBD')
+    // Ads are not paid with points.
+    expect(by['shop:adcredit']).toBeUndefined()
     expect(by['shop:cosmetic']).toMatchObject({ shop: 'style', cost: 2000 })
     expect(by.send.send).toBe(true)
-    expect(buildSpendRows(t, { balance: 1000, shop: SHOP }).find((r) => r.key === 'shop:proday').missing).toBe(49000)
+    expect(buildSpendRows(t, { balance: 1000, shop: SHOP }).find((r) => r.key === 'shop:proday').missing).toBe(19000)
   })
 
   it('an item the server switched off is not listed; no shop, no shop rows', () => {
@@ -129,16 +129,16 @@ describe('the shop window', () => {
 
   it('Pro: a day for yourself, or a gift to a valid account', async () => {
     open('pro')
-    fireEvent.click(screen.getByRole('button', { name: 'Buy for 50,000 points' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Buy for 20,000 points' }))
     await waitFor(() => expect(buys).toHaveLength(1))
     expect(buys[0]).toEqual({ body: { item: 'proday' }, auth: 'Bearer tok' })
     await waitFor(() => expect(toastMessages(toast.success)).toContain('You have Pro for the next day.'))
     fireEvent.click(screen.getByRole('tab', { name: 'For someone else' }))
     fireEvent.change(screen.getByLabelText('Hive account'), { target: { value: 'Not Valid' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Buy for 50,000 points' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Buy for 20,000 points' }))
     expect(await screen.findByText('Enter a Hive account name.')).toBeTruthy()
     fireEvent.change(screen.getByLabelText('Hive account'), { target: { value: '@Alice' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Buy for 50,000 points' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Buy for 20,000 points' }))
     await waitFor(() => expect(buys).toHaveLength(2))
     expect(buys[1].body).toEqual({ item: 'proday', to: 'alice' })
   })

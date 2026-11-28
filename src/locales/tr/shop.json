@@ -61,11 +61,6 @@
       "row": "Bir videoyu önce kodlat",
       "where": "Videon beklerken videonun sayfasından"
     },
-    "adcredit": {
-      "row": "Kendini tanıtma reklamını puanla öde",
-      "rate": "HBD başına {{n}}",
-      "where": "Öne çıkar penceresinde"
-    },
     "proday": {
       "row": "Kendin için ya da hediye olarak bir günlük 3Speak Pro"
     },
@@ -222,8 +217,7 @@
       "publishslot": "Ek yayınlama",
       "story48": "48 saat tutulan hikâye",
       "premierefront": "Prömiyer ön sırası",
-      "encode": "Daha hızlı kodlama",
-      "adcredit": "Kendini tanıtma reklamı"
+      "encode": "Daha hızlı kodlama"
     }
   },
   "supporters": {
@@ -249,14 +243,27 @@
     "title": "Ön sıra",
     "more": "ve {{n}} kişi daha"
   },
-  "adcredit": {
-    "note": "HBD başına {{n}} puan. Bu ay puanla hâlâ {{hbd}} HBD reklam ödeyebilirsin.",
-    "overMonthly": "Bu ay puanla en fazla {{hbd}} HBD daha reklam ödeyebilirsin.",
-    "tooMuch": "Bu ay puan için fazla",
-    "pay": "{{n}} puan öde"
-  },
   "mode": {
     "spend": "Harca",
     "earn": "Kazan"
+  },
+  "intro": {
+    "title": "3Speak Points ile tanışın",
+    "lead": "3Speak'i kullandıkça puan kazanırsın ve bu puanlarla sitenin her yerinde gerçek ekstralar alırsın.",
+    "balance": "Puanların:",
+    "open": "Puanlarımı aç",
+    "later": "Sonra",
+    "earn": {
+      "title": "Kazan",
+      "text": "İzle, yayın yap, sohbet et, paylaş ve giriş serini koru."
+    },
+    "spend": {
+      "title": "Harca",
+      "text": "Yayıncılara destek ol, bir günlük Pro, görünüm ekstraları, ana sayfa vitrini ve daha fazlasını al."
+    },
+    "send": {
+      "title": "Gönder",
+      "text": "Arkadaşlarına puan gönder ya da içerik üreticilere bahşiş ver."
+    }
   }
 }

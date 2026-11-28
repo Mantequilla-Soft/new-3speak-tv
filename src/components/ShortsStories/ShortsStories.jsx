@@ -20,6 +20,8 @@ const fetchShortsStories = async (username) => {
     params.hidewatched = useAppStore.getState().hideWatched ? '1' : '0';
   }
   if (useAppStore.getState().showNsfw) params.nsfw = 'true';
+  // The row only lists creators, so the checker applies "Hide AI-generated".
+  if (useAppStore.getState().hideAi) params.hideai = '1';
   const res = await axios.get(SHORTS_STORIES_URL, { params });
   return res.data;
 };
@@ -30,10 +32,10 @@ const fetchShortsStories = async (username) => {
  * without rendering the stories bar.
  */
 export const useShortsStories = () => {
-  const { user, showNsfw } = useAppStore();
+  const { user, showNsfw, hideAi } = useAppStore();
 
   const { data, isLoading } = useQuery({
-    queryKey: ["shorts-stories", user, showNsfw],
+    queryKey: ["shorts-stories", user, showNsfw, !!hideAi],
     queryFn: () => fetchShortsStories(user),
     staleTime: 5 * 60 * 1000,
     gcTime: 10 * 60 * 1000,

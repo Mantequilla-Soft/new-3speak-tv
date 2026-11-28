@@ -61,11 +61,6 @@
       "row": "Encode a video first",
       "where": "From your video while it waits"
     },
-    "adcredit": {
-      "row": "Pay a self-promotion ad with points",
-      "rate": "{{n}} per HBD",
-      "where": "In the Promote window"
-    },
     "proday": {
       "row": "A day of 3Speak Pro, for you or as a gift"
     },
@@ -222,8 +217,7 @@
       "publishslot": "Extra publish",
       "story48": "Story kept 48 hours",
       "premierefront": "Premiere front row",
-      "encode": "Faster encoding",
-      "adcredit": "Self-promotion ad"
+      "encode": "Faster encoding"
     }
   },
   "supporters": {
@@ -249,14 +243,27 @@
     "title": "Front row",
     "more": "and {{n}} more"
   },
-  "adcredit": {
-    "note": "{{n}} points per HBD. You can still pay {{hbd}} HBD of ads with points this month.",
-    "overMonthly": "With points you can pay up to {{hbd}} HBD of ads more this month.",
-    "tooMuch": "Too much for points this month",
-    "pay": "Pay {{n}} points"
-  },
   "mode": {
     "spend": "Spend",
     "earn": "Earn"
+  },
+  "intro": {
+    "title": "Meet 3Speak Points",
+    "lead": "You earn points just by using 3Speak, and they buy you real extras across the site.",
+    "balance": "Your points:",
+    "open": "Open my points",
+    "later": "Later",
+    "earn": {
+      "title": "Earn",
+      "text": "Watch, stream, chat, post and keep your sign-in streak."
+    },
+    "spend": {
+      "title": "Spend",
+      "text": "Boost streamers, get a day of Pro, cosmetics, the home spotlight and more."
+    },
+    "send": {
+      "title": "Send",
+      "text": "Send points to friends or tip creators with them."
+    }
   }
 }

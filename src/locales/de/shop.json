@@ -61,11 +61,6 @@
       "row": "Ein Video zuerst encodieren lassen",
       "where": "In deinem Video, solange es wartet"
     },
-    "adcredit": {
-      "row": "Eigenwerbung mit Punkten bezahlen",
-      "rate": "{{n}} pro HBD",
-      "where": "Im Fenster Bewerben"
-    },
     "proday": {
       "row": "Ein Tag 3Speak Pro, für dich oder als Geschenk"
     },
@@ -222,8 +217,7 @@
       "publishslot": "Extra Veröffentlichung",
       "story48": "Story 48 Stunden behalten",
       "premierefront": "Erste Reihe bei einer Premiere",
-      "encode": "Schnelleres Encoding",
-      "adcredit": "Eigenwerbung"
+      "encode": "Schnelleres Encoding"
     }
   },
   "supporters": {
@@ -249,14 +243,27 @@
     "title": "Erste Reihe",
     "more": "und {{n}} weitere"
   },
-  "adcredit": {
-    "note": "{{n}} Punkte pro HBD. Diesen Monat kannst du noch Werbung für {{hbd}} HBD mit Punkten bezahlen.",
-    "overMonthly": "Mit Punkten kannst du diesen Monat noch Werbung für bis zu {{hbd}} HBD bezahlen.",
-    "tooMuch": "Zu viel für Punkte diesen Monat",
-    "pay": "{{n}} Punkte zahlen"
-  },
   "mode": {
     "spend": "Ausgeben",
     "earn": "Verdienen"
+  },
+  "intro": {
+    "title": "Das sind 3Speak Points",
+    "lead": "Du sammelst Punkte einfach, indem du 3Speak nutzt, und bekommst dafür echte Extras auf der ganzen Seite.",
+    "balance": "Deine Punkte:",
+    "open": "Meine Punkte öffnen",
+    "later": "Später",
+    "earn": {
+      "title": "Verdienen",
+      "text": "Schau, streame, chatte, poste und halte deine Anmelde-Serie."
+    },
+    "spend": {
+      "title": "Ausgeben",
+      "text": "Booste Streamer, hol dir einen Tag Pro, Stil-Extras, das Spotlight auf der Startseite und mehr."
+    },
+    "send": {
+      "title": "Senden",
+      "text": "Schick Punkte an Freunde oder gib Creators Trinkgeld damit."
+    }
   }
 }

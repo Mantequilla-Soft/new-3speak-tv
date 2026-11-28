@@ -22,7 +22,6 @@ export const SHOP_ICON = {
   story48: 'history_toggle_off',
   premierefront: 'event_seat',
   encode: 'bolt',
-  adcredit: 'ads_click',
 };
 
 /** 'shop:<item>:<what>', the ref of a shop spend or its refund: { item, what }, else null. */

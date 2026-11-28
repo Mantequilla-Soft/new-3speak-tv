@@ -9,7 +9,10 @@ import { renderWithProviders } from './_render.jsx'
 
 vi.mock('../../../src/utils/hangoutsEndpoints', () => ({ defaultEndpoint: () => ({ api: 'https://live.test' }) }))
 const history = vi.fn(async () => [])
-vi.mock('../../../src/utils/hiveNode', () => ({
+// The rest of the module stays real: the points tile's shop reaches the wallet
+// signer (hive-api/aioha), which reads the node helpers at load.
+vi.mock('../../../src/utils/hiveNode', async (orig) => ({
+  ...(await orig()),
   getHiveClient: () => ({ database: { getAccountHistory: history, getDynamicGlobalProperties: vi.fn() } }),
 }))
 const { default: PointsTile } = await import('../../../src/components/Wallet/PointsTile.jsx')

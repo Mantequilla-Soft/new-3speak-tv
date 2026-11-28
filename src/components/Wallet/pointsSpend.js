@@ -59,7 +59,6 @@ export function buildSpendRows(t, { balance = 0, boostMin, promote, transfers = 
   shopRow('channel', 'audiolong', { shop: 'creator', action: t('shop.open') });
   shopRow('channel', 'story48', { hint: t('shop.items.story48.where') });
   shopRow('channel', 'encode', { hint: t('shop.items.encode.where') });
-  if (on('adcredit')) add('channel', 'shop:adcredit', items.adcredit.perHbd, t('shop.items.adcredit.rate', { n: n(items.adcredit.perHbd) }), { hint: t('shop.items.adcredit.where') });
 
   // You and others.
   shopRow('you', 'proday', { shop: 'pro', action: t('shop.open') });

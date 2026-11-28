@@ -61,11 +61,6 @@
       "row": "Codifique um vídeo primeiro",
       "where": "No seu vídeo enquanto ele espera"
     },
-    "adcredit": {
-      "row": "Pague um anúncio de autopromoção com pontos",
-      "rate": "{{n}} por HBD",
-      "where": "Na janela Promover"
-    },
     "proday": {
       "row": "Um dia de 3Speak Pro, para você ou de presente"
     },
@@ -222,8 +217,7 @@
       "publishslot": "Publicação extra",
       "story48": "Story mantido por 48 horas",
       "premierefront": "Primeira fila da estreia",
-      "encode": "Codificação mais rápida",
-      "adcredit": "Anúncio de autopromoção"
+      "encode": "Codificação mais rápida"
     }
   },
   "supporters": {
@@ -249,14 +243,27 @@
     "title": "Primeira fila",
     "more": "e mais {{n}}"
   },
-  "adcredit": {
-    "note": "{{n}} pontos por HBD. Você ainda pode pagar {{hbd}} HBD de anúncios com pontos este mês.",
-    "overMonthly": "Com pontos, você pode pagar até mais {{hbd}} HBD de anúncios este mês.",
-    "tooMuch": "Demais para pontos este mês",
-    "pay": "Pagar {{n}} pontos"
-  },
   "mode": {
     "spend": "Gastar",
     "earn": "Ganhar"
+  },
+  "intro": {
+    "title": "Conheça os 3Speak Points",
+    "lead": "Você ganha pontos só de usar o 3Speak, e eles compram extras de verdade em todo o site.",
+    "balance": "Seus pontos:",
+    "open": "Abrir meus pontos",
+    "later": "Depois",
+    "earn": {
+      "title": "Ganhar",
+      "text": "Assista, transmita, converse, publique e mantenha sua sequência de entradas."
+    },
+    "spend": {
+      "title": "Gastar",
+      "text": "Impulsione streamers, ganhe um dia de Pro, cosméticos, o destaque da página inicial e mais."
+    },
+    "send": {
+      "title": "Enviar",
+      "text": "Envie pontos para amigos ou dê gorjetas a criadores com eles."
+    }
   }
 }

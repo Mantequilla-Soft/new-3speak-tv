@@ -61,11 +61,6 @@
       "row": "优先编码视频",
       "where": "在视频等待编码时的页面中"
     },
-    "adcredit": {
-      "row": "用积分支付自我推广广告",
-      "rate": "每 HBD {{n}}",
-      "where": "在推广窗口中"
-    },
     "proday": {
       "row": "一天 3Speak Pro，自己用或送人"
     },
@@ -222,8 +217,7 @@
       "publishslot": "额外发布",
       "story48": "快拍保留 48 小时",
       "premierefront": "首映前排",
-      "encode": "更快编码",
-      "adcredit": "自我推广广告"
+      "encode": "更快编码"
     }
   },
   "supporters": {
@@ -249,14 +243,27 @@
     "title": "前排",
     "more": "还有 {{n}} 人"
   },
-  "adcredit": {
-    "note": "每 HBD {{n}} 积分。本月你还可以用积分支付 {{hbd}} HBD 的广告。",
-    "overMonthly": "本月你最多还能用积分支付 {{hbd}} HBD 的广告。",
-    "tooMuch": "超出本月积分可付额度",
-    "pay": "支付 {{n}} 积分"
-  },
   "mode": {
     "spend": "使用",
     "earn": "赚取"
+  },
+  "intro": {
+    "title": "认识 3Speak 积分",
+    "lead": "只要使用 3Speak 就能赚取积分，并在全站兑换真正的福利。",
+    "balance": "你的积分：",
+    "open": "打开我的积分",
+    "later": "稍后",
+    "earn": {
+      "title": "赚取",
+      "text": "观看、直播、聊天、发布，并保持连续登录。"
+    },
+    "spend": {
+      "title": "使用",
+      "text": "助力主播、获得一天 Pro、装扮、首页聚光位等更多。"
+    },
+    "send": {
+      "title": "发送",
+      "text": "把积分送给朋友，或用积分打赏创作者。"
+    }
   }
 }

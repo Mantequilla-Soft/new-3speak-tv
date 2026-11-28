@@ -61,11 +61,6 @@
       "row": "Encode video lebih dulu",
       "where": "Dari videomu saat masih menunggu"
     },
-    "adcredit": {
-      "row": "Bayar iklan promosi diri dengan poin",
-      "rate": "{{n}} per HBD",
-      "where": "Di jendela Promosikan"
-    },
     "proday": {
       "row": "Satu hari 3Speak Pro, untukmu atau sebagai hadiah"
     },
@@ -222,8 +217,7 @@
       "publishslot": "Publikasi tambahan",
       "story48": "Story tampil 48 jam",
       "premierefront": "Barisan depan tayang perdana",
-      "encode": "Encoding lebih cepat",
-      "adcredit": "Iklan promosi diri"
+      "encode": "Encoding lebih cepat"
     }
   },
   "supporters": {
@@ -249,14 +243,27 @@
     "title": "Barisan depan",
     "more": "dan {{n}} lainnya"
   },
-  "adcredit": {
-    "note": "{{n}} poin per HBD. Bulan ini kamu masih bisa membayar iklan senilai {{hbd}} HBD dengan poin.",
-    "overMonthly": "Dengan poin, kamu bisa membayar iklan hingga {{hbd}} HBD lagi bulan ini.",
-    "tooMuch": "Terlalu banyak untuk poin bulan ini",
-    "pay": "Bayar {{n}} poin"
-  },
   "mode": {
     "spend": "Pakai",
     "earn": "Dapatkan"
+  },
+  "intro": {
+    "title": "Kenalan dengan 3Speak Points",
+    "lead": "Kamu dapat poin hanya dengan memakai 3Speak, dan poin itu bisa ditukar dengan ekstra nyata di seluruh situs.",
+    "balance": "Poinmu:",
+    "open": "Buka poinku",
+    "later": "Nanti",
+    "earn": {
+      "title": "Dapatkan",
+      "text": "Tonton, streaming, chat, posting, dan jaga runtunan masukmu."
+    },
+    "spend": {
+      "title": "Pakai",
+      "text": "Dukung streamer, dapatkan Pro sehari, kosmetik, sorotan di beranda, dan lainnya."
+    },
+    "send": {
+      "title": "Kirim",
+      "text": "Kirim poin ke teman atau beri tip kreator dengan poin."
+    }
   }
 }

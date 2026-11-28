@@ -96,13 +96,15 @@ function useSeenVersion() {
  * latest_at, followed, streak }]. `streak` is days in a row with a story.
  */
 export function useStoryCreators() {
-  const { user, showNsfw } = useAppStore();
+  const { user, showNsfw, hideAi } = useAppStore();
   const { data, isLoading } = useQuery({
-    queryKey: ['stories', user, showNsfw],
+    queryKey: ['stories', user, showNsfw, !!hideAi],
     queryFn: async () => {
       const params = {};
       if (user) params.currentuser = user;
       if (showNsfw) params.nsfw = 'true';
+      // The row only lists creators, so the checker applies "Hide AI-generated".
+      if (hideAi) params.hideai = '1';
       return (await axios.get(STORIES_URL, { params })).data;
     },
     staleTime: 60 * 1000,
@@ -125,13 +127,15 @@ export function useStoryCreators() {
  */
 export function useStoryNotifications(user) {
   const showNsfw = useAppStore((s) => s.showNsfw);
+  const hideAi = useAppStore((s) => s.hideAi);
   const seenVersion = useSeenVersion();
   const { data } = useQuery({
-    queryKey: ['story-notifications', user, showNsfw],
+    queryKey: ['story-notifications', user, showNsfw, !!hideAi],
     enabled: !!user,
     queryFn: async () => {
       const params = { currentuser: user };
       if (showNsfw) params.nsfw = 'true';
+      if (hideAi) params.hideai = '1';
       return (await axios.get(`${STORIES_URL}/following`, { params })).data;
     },
     staleTime: 30 * 1000,

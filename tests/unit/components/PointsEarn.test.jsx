@@ -14,7 +14,7 @@ const { buildEarnGroups, awardConfig, questTitle } = await import('../../../src/
 
 const info = {
   account: 'badadib', balance: 4250, expiresAt: '2027-02-16T00:00:00.000Z', start: 1000, ttlDays: 90,
-  earn: { watchPerMin: 10, chatPerWord: 1, streamPerMin: 100, raid: 500, battle: 500, boostMax: 2000 },
+  earn: { watchPerMin: 10, watchPerDay: 1200, chatPerWord: 1, streamPerMin: 100, streamPerDay: 6000, raid: 500, battle: 500, boostMax: 2000 },
 }
 
 const config = {
@@ -85,7 +85,9 @@ describe('earn explainer', () => {
     expect(rate('Reaching 10, 100 and 1,000 followers')).toBe('100 / 500 / 2,000')
     expect(rate('A friend you invited posting a video')).toBe('1,000')
     group('Live')
-    expect(screen.getByText('Watching a stream')).toBeTruthy()
+    // Watching and streaming live stop paying at a daily cap.
+    expect(rate('Watching a stream')).toBe('10 a minute, up to 1,200 a day')
+    expect(rate('Streaming')).toMatch(/^100 a minute, up to 6,000 a day$/)
     expect(screen.getByText('A collab stream of 10 minutes or more')).toBeTruthy()
     // Not in the config: not listed.
     expect(screen.queryByText('Getting raided')).toBeNull()

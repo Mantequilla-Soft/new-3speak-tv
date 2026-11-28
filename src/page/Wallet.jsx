@@ -371,7 +371,8 @@ function Wallet() {
                 <div className="wallet-v2__coin-amt is-wide num">{isLoading ? '' : c.amount}</div>
               </div>
             ))}
-            <PointsTile info={pointsInfo} own={own} onSend={pointsSend ? () => handleTransfer('POINTS') : null} onShowHistory={showPointsHistory} />
+            <PointsTile info={pointsInfo} own={own} onSend={pointsSend ? () => handleTransfer('POINTS') : null} onShowHistory={showPointsHistory}
+              defaultOpen={searchParams.get('points') === 'open'} />
           </section>
 
           <section className="wallet-v2__ops" aria-label={t('walletOps.actions.aria')}>
