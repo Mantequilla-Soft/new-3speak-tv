@@ -18,6 +18,30 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.206',
+    category: 'account',
+    date: '2026-11-28',
+    summary: 'Your points list now shows the weekly Shorts challenge win and labels membership payments in your points history.',
+  },
+  {
+    version: '2.0.205',
+    category: 'watch',
+    date: '2026-11-28',
+    summary: 'Members-only videos now open for members of that channel, with optional early access dates and a one-time unlock price.',
+  },
+  {
+    version: '2.0.204',
+    category: 'upload',
+    date: '2026-11-28',
+    summary: 'Creators set up memberships on the new Memberships page (/memberships): prices, member colour, badge, perks and paid playlists.',
+  },
+  {
+    version: '2.0.203',
+    category: 'profile',
+    date: '2026-11-28',
+    summary: 'Join a channel with the new Join button on profiles and videos to get member perks, a coloured name and a member badge.',
+  },
+  {
     version: '2.0.202',
     category: 'upload',
     date: '2026-11-28',
