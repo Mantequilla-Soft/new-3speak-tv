@@ -112,6 +112,12 @@
       "follows": "การติดตาม",
       "uploads": "การอัปโหลด",
       "pods": "Pods"
+    },
+    "points": {
+      "heading": "แต้มที่คุณได้รับ",
+      "history": "ประวัติแต้ม",
+      "activity": "การดู การฟัง และการแชท",
+      "amount_other": "+{{n}} แต้ม"
     }
   },
   "search": {

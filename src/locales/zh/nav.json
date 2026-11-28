@@ -112,6 +112,12 @@
       "follows": "关注",
       "uploads": "上传",
       "pods": "Pods"
+    },
+    "points": {
+      "heading": "你获得的积分",
+      "history": "积分记录",
+      "activity": "观看、收听和聊天",
+      "amount_other": "+{{n}} 积分"
     }
   },
   "search": {

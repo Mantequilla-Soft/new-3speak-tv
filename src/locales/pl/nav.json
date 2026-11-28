@@ -124,6 +124,15 @@
       "follows": "Obserwacje",
       "uploads": "Przesłane",
       "pods": "Pods"
+    },
+    "points": {
+      "heading": "Zdobyte punkty",
+      "history": "Historia punktów",
+      "activity": "Oglądanie, słuchanie i czat",
+      "amount_one": "+{{n}} punkt",
+      "amount_few": "+{{n}} punkty",
+      "amount_many": "+{{n}} punktów",
+      "amount_other": "+{{n}} punktu"
     }
   },
   "search": {

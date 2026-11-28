@@ -124,6 +124,15 @@
       "follows": "Підписки",
       "uploads": "Завантаження",
       "pods": "Подкасти"
+    },
+    "points": {
+      "heading": "Зароблені бали",
+      "history": "Історія балів",
+      "activity": "Перегляд, прослуховування і чат",
+      "amount_one": "+{{n}} бал",
+      "amount_few": "+{{n}} бали",
+      "amount_many": "+{{n}} балів",
+      "amount_other": "+{{n}} бала"
     }
   },
   "search": {

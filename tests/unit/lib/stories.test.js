@@ -35,6 +35,9 @@ vi.mock('../../../src/i18n', () => ({ t: (key) => key }))
 // Levels and the checker's own notifications (lib/notifyLevels.js) ride along in
 // useStoryNotifications; stand-ins here so the stories queries stay the only ones.
 const nl = vi.hoisted(() => ({ levels: {}, items: [], markSeen: vi.fn() }))
+// The checker's `stories` cursor (lib/notifySeen.js has its own tests).
+const seenCursor = vi.hoisted(() => ({ stories: 0 }))
+vi.mock('../../../src/lib/notifySeen', () => ({ useSeenCursor: (user, section) => seenCursor[section] || 0 }))
 vi.mock('../../../src/lib/notifyLevels', () => ({
   useNotifyLevels: () => nl.levels,
   levelOf: (levels, c) => levels[c] || 'all',
@@ -204,6 +207,22 @@ describe('useStoryNotifications', () => {
     expect(result.current.unseenCount).toBe(0)
     act(() => { window.dispatchEvent(new StorageEvent('storage', { key: SEEN_KEY })) })
     expect(result.current.unseenCount).toBe(1)
+  })
+
+  it('a story posted before the checker\'s cursor no longer lights the dot, but keeps its ring', () => {
+    seenCursor.stories = Date.parse('2026-11-28T10:00:00Z')
+    h.query = {
+      data: {
+        stories: [
+          { owner: 'bob', permlink: 'b', posted_at: '2026-11-28T09:00:00Z' },
+          { owner: 'dan', permlink: 'd', posted_at: '2026-11-28T11:00:00Z' },
+        ],
+      },
+    }
+    const { result } = renderHook(() => useStoryNotifications('me'))
+    expect(result.current.stories.map((s) => s.seen)).toEqual([false, false])
+    expect(result.current.unseenCount).toBe(1)
+    seenCursor.stories = 0
   })
 
   it('leaves out stories of creators at Highlights or Off', () => {

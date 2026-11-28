@@ -120,6 +120,14 @@
       "follows": "Follow",
       "uploads": "Caricamenti",
       "pods": "Pods"
+    },
+    "points": {
+      "heading": "Punti guadagnati",
+      "history": "Cronologia punti",
+      "activity": "Guardare, ascoltare e chattare",
+      "amount_one": "+{{n}} punto",
+      "amount_many": "+{{n}} punti",
+      "amount_other": "+{{n}} punti"
     }
   },
   "search": {

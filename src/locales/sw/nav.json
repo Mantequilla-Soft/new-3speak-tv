@@ -116,6 +116,13 @@
       "follows": "Ufuatiliaji",
       "uploads": "Upakiaji",
       "pods": "Pods"
+    },
+    "points": {
+      "heading": "Pointi ulizopata",
+      "history": "Historia ya pointi",
+      "activity": "Kutazama, kusikiliza na kuchati",
+      "amount_one": "+{{n}} pointi",
+      "amount_other": "+{{n}} pointi"
     }
   },
   "search": {

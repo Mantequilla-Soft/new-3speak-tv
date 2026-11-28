@@ -112,6 +112,12 @@
       "follows": "팔로우",
       "uploads": "업로드",
       "pods": "Pods"
+    },
+    "points": {
+      "heading": "획득한 포인트",
+      "history": "포인트 내역",
+      "activity": "시청, 듣기, 채팅",
+      "amount_other": "+{{n}} 포인트"
     }
   },
   "search": {

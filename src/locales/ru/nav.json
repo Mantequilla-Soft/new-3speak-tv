@@ -124,6 +124,15 @@
       "follows": "Подписки",
       "uploads": "Загрузки",
       "pods": "Подкасты"
+    },
+    "points": {
+      "heading": "Заработанные очки",
+      "history": "История очков",
+      "activity": "Просмотр, прослушивание и чат",
+      "amount_one": "+{{n}} очко",
+      "amount_few": "+{{n}} очка",
+      "amount_many": "+{{n}} очков",
+      "amount_other": "+{{n}} очка"
     }
   },
   "search": {

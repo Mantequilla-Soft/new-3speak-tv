@@ -24,6 +24,7 @@ import {
 import { CHECKER_URL } from '../utils/config';
 import { t } from '../i18n';
 import { sessionVouch, lastVouchUser } from './podcastProgress';
+import { useSeenCursor } from './notifySeen';
 
 const API = `${CHECKER_URL}/podcasts`;
 const THREESPEAK_API = import.meta.env.VITE_THREESPEAK_API || '/api';
@@ -399,7 +400,8 @@ export function useInvalidatePodcasts() {
 
 // ─── Bell ─────────────────────────────────────────────────────────────────────
 // No rows on the server: the checker lists episodes that arrived after you
-// followed each show, and what you have seen is remembered in this browser.
+// followed each show. What you have seen is the checker's `podcasts` cursor
+// (lib/notifySeen.js), with this browser's older "seen until" as a fallback.
 
 const seenKey = (user) => `podcast-notifs-seen:${user}`;
 const listeners = new Set();
@@ -415,7 +417,9 @@ export function markPodcastNotificationsSeen(user) {
 }
 
 export function usePodcastNotifications(user) {
-  const seenAt = useSyncExternalStore(subscribeSeen, () => (user ? readSeen(user) : 0), () => 0);
+  const localSeenAt = useSyncExternalStore(subscribeSeen, () => (user ? readSeen(user) : 0), () => 0);
+  // The checker's cursor (shared across devices) or this browser's, the later.
+  const seenAt = Math.max(localSeenAt, useSeenCursor(user, 'podcasts'));
   const { data } = useQuery({
     queryKey: ['podcasts', 'notifications', user],
     enabled: !!user,

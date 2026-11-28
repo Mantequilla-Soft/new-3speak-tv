@@ -112,6 +112,12 @@
       "follows": "フォロー",
       "uploads": "アップロード",
       "pods": "Pods"
+    },
+    "points": {
+      "heading": "獲得したポイント",
+      "history": "ポイント履歴",
+      "activity": "視聴、リスニング、チャット",
+      "amount_other": "+{{n}} ポイント"
     }
   },
   "search": {

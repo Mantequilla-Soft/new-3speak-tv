@@ -116,6 +116,13 @@
       "follows": "Volgers",
       "uploads": "Uploads",
       "pods": "Pods"
+    },
+    "points": {
+      "heading": "Verdiende punten",
+      "history": "Puntengeschiedenis",
+      "activity": "Kijken, luisteren en chatten",
+      "amount_one": "+{{n}} punt",
+      "amount_other": "+{{n}} punten"
     }
   },
   "search": {

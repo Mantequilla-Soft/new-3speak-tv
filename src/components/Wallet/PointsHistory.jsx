@@ -4,40 +4,9 @@ import { Link } from 'react-router-dom';
 import { Button, EmptyState, Icon } from '../v2/ui';
 import { cx } from '../v2/helpers';
 import { formatDate, formatNumber, formatTimeAgoCompact } from '../../i18n';
-import { POINTS_KIND, fetchPointsHistory, membershipRef, pointsPromoteRef, pointsRefLink, pointsRefUser } from './channelPoints';
-import { questTitle } from './pointsEarn';
+import { POINTS_KIND, fetchPointsHistory, pointsKindLabel, pointsPromoteRef, pointsRefLink } from './channelPoints';
 import { SHOP_ICON, shopRefOf } from '../../lib/shopItems';
 import Skeleton from './Skeleton';
-
-const FIRST_TYPES = ['video', 'short', 'story', 'podcast', 'stream'];
-const isCount = (v) => /^\d{1,7}$/.test(String(v ?? ''));
-
-/** The label key and values of a movement whose label needs its ref. */
-function kindLabel(t, i18n, it, k, ttlDays) {
-  const base = `wallet.points.history.${k.key}`;
-  const ref = String(it.ref ?? '');
-  switch (it.kind) {
-    case 'streak': return isCount(ref) ? t(base, { n: formatNumber(Number(ref)) }) : t('wallet.points.history.streakAny');
-    case 'anniv': return isCount(ref) ? t(base, { n: formatNumber(Number(ref)) }) : t('wallet.points.history.annivAny');
-    case 'followers': return isCount(ref) ? t(base, { n: formatNumber(Number(ref)) }) : t('wallet.points.history.followersAny');
-    case 'first': return t(FIRST_TYPES.includes(ref) ? `wallet.points.history.firstOf.${ref}` : 'wallet.points.history.firstOf.any');
-    case 'quest': return t(base, { title: questTitle(t, i18n, { id: ref }) });
-    // Sent (a points tip when the ref is the post) or received.
-    case 'transfer': {
-      const user = pointsRefUser(it);
-      // Channel memberships paid with points, and members' renewals collected.
-      const mem = membershipRef(it);
-      if (mem?.type === 'member') return t('wallet.points.history.memberJoined', { user });
-      if (mem?.type === 'post') return t('wallet.points.history.postUnlocked', { user });
-      if (mem?.type === 'playlist') return t('wallet.points.history.playlistBought');
-      if (mem?.type === 'collect') return t('wallet.points.history.membersCollected');
-      if (it.delta > 0) return t('wallet.points.history.received', { user });
-      return t(ref.includes('/') ? 'wallet.points.history.tipSent' : 'wallet.points.history.sent', { user });
-    }
-    default: break;
-  }
-  return t(base, { user: pointsRefUser(it), days: ttlDays });
-}
 
 /** The link under a movement whose ref is a post, an account, a playlist or a community. */
 function RefLink({ link }) {
@@ -104,7 +73,7 @@ export default function PointsHistory({ user, ttlDays }) {
         const label = promo
           ? t(it.kind === 'refund' ? 'wallet.points.history.promoteRefund' : 'wallet.points.history.promote', { user: promo.author })
           : shop ? t(it.kind === 'refund' ? 'shop.history.refund' : it.kind === 'payout' ? 'shop.history.payout' : 'shop.history.spend', { thing })
-            : kindLabel(t, i18n, it, k, ttlDays);
+            : pointsKindLabel(t, i18n, it, ttlDays);
         const link = promo || shop ? null : pointsRefLink(it);
         const icon = promo && it.kind !== 'refund' ? 'campaign'
           : shop && it.kind === 'spend' ? (SHOP_ICON[shop.item] || 'shopping_bag')

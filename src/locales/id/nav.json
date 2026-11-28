@@ -112,6 +112,12 @@
       "follows": "Pengikut",
       "uploads": "Unggahan",
       "pods": "Podcast"
+    },
+    "points": {
+      "heading": "Poin yang kamu dapat",
+      "history": "Riwayat poin",
+      "activity": "Menonton, mendengarkan, dan mengobrol",
+      "amount_other": "+{{n}} poin"
     }
   },
   "search": {

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { pointsApiBase, POINTS_CHANGED } from '../../utils/pointsApi';
+import { formatNumber } from '../../i18n';
+import { questTitle } from './pointsEarn';
 
 // Channel points from the live server's public routes (hangouts
 // routes/points): the balance card (PointsCard) and the movements in the
@@ -96,6 +98,42 @@ export function pointsRefUser(item) {
   const ref = item?.ref || '';
   const kind = POINTS_KIND[item?.kind]?.ref;
   return kind === 'post' || kind === 'transfer' ? ref.split('/')[0] : ref;
+}
+
+const FIRST_TYPES = ['video', 'short', 'story', 'podcast', 'stream'];
+const isCount = (v) => /^\d{1,7}$/.test(String(v ?? ''));
+
+/**
+ * The history label of a movement ({ kind, ref, delta }), for the kinds whose
+ * label needs the ref too (a streak's days, a quest's title, who sent points).
+ * The wallet's Activity list (PointsHistory) and the bell's points section
+ * (nav/PointsNotifications) both read it.
+ */
+export function pointsKindLabel(t, i18n, it, ttlDays) {
+  const k = POINTS_KIND[it.kind] || POINTS_KIND.watch;
+  const base = `wallet.points.history.${k.key}`;
+  const ref = String(it.ref ?? '');
+  switch (it.kind) {
+    case 'streak': return isCount(ref) ? t(base, { n: formatNumber(Number(ref)) }) : t('wallet.points.history.streakAny');
+    case 'anniv': return isCount(ref) ? t(base, { n: formatNumber(Number(ref)) }) : t('wallet.points.history.annivAny');
+    case 'followers': return isCount(ref) ? t(base, { n: formatNumber(Number(ref)) }) : t('wallet.points.history.followersAny');
+    case 'first': return t(FIRST_TYPES.includes(ref) ? `wallet.points.history.firstOf.${ref}` : 'wallet.points.history.firstOf.any');
+    case 'quest': return t(base, { title: questTitle(t, i18n, { id: ref }) });
+    // Sent (a points tip when the ref is the post) or received.
+    case 'transfer': {
+      const user = pointsRefUser(it);
+      // Channel memberships paid with points, and members' renewals collected.
+      const mem = membershipRef(it);
+      if (mem?.type === 'member') return t('wallet.points.history.memberJoined', { user });
+      if (mem?.type === 'post') return t('wallet.points.history.postUnlocked', { user });
+      if (mem?.type === 'playlist') return t('wallet.points.history.playlistBought');
+      if (mem?.type === 'collect') return t('wallet.points.history.membersCollected');
+      if (it.delta > 0) return t('wallet.points.history.received', { user });
+      return t(ref.includes('/') ? 'wallet.points.history.tipSent' : 'wallet.points.history.sent', { user });
+    }
+    default: break;
+  }
+  return t(base, { user: pointsRefUser(it), days: ttlDays });
 }
 
 /**

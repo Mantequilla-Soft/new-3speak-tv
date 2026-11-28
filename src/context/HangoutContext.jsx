@@ -406,6 +406,11 @@ export function HangoutContextProvider({ children, tokenStorage = 'none' }) {
       sessionLoading,
       retryLogin:     loginToHangouts,
       pointsLogin,
+      // For points reads that must never prompt (the bell's points section,
+      // lib/pointsNotifications.js): the server's base URL ('' when points are
+      // off here) and the silent session.
+      pointsApiUrl,
+      silentPointsToken: silentToken,
       hangoutsUser:   user,
     }}>
       {children}

@@ -116,6 +116,13 @@
       "follows": "Follows",
       "uploads": "Uploads",
       "pods": "Pods"
+    },
+    "points": {
+      "heading": "Deine verdienten Punkte",
+      "history": "Punkteverlauf",
+      "activity": "Schauen, Hören und Chatten",
+      "amount_one": "+{{n}} Punkt",
+      "amount_other": "+{{n}} Punkte"
     }
   },
   "search": {

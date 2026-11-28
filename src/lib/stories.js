@@ -19,6 +19,7 @@ import { t } from '../i18n';
 import {
   useNotifyLevels, levelOf, levelAllows, useCheckerNotifications, markCheckerNotificationsSeen,
 } from './notifyLevels';
+import { useSeenCursor } from './notifySeen';
 
 // ─── Seen, on this device ───────────────────────────────────────────────────
 // The checker answers "seen" from watch_history, which is only written while the
@@ -161,7 +162,12 @@ export function useStoryNotifications(user) {
   void seenVersion;
 
   const all = [...stories, ...checkerItems.map((n) => ({ ...n, _checker: true, _viewer: user }))];
-  return { stories: all, unseenCount: all.filter((s) => !s.seen).length };
+  // The bell's dot: a story not watched yet AND posted after the `stories`
+  // cursor (lib/notifySeen.js: opening the bell on any device moves it). The
+  // ring on each tile still follows `seen`, which never leaves this browser.
+  const storiesSeenAt = useSeenCursor(user, 'stories');
+  const isNew = (s) => !s.seen && (s._checker || !(Date.parse(s.posted_at) <= storiesSeenAt));
+  return { stories: all, unseenCount: all.filter(isNew).length };
 }
 
 // ─── The countdown ring ─────────────────────────────────────────────────────

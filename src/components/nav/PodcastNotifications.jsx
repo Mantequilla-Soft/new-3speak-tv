@@ -1,9 +1,8 @@
-import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../../lib/store';
 import { formatNotifTime } from '../../utils/notificationHelpers';
-import { episodeToTrack, markPodcastNotificationsSeen, episodePath, artUrl, onArtError, PODCAST_PLACEHOLDER } from '../../lib/podcasts';
+import { episodeToTrack, episodePath, artUrl, onArtError, PODCAST_PLACEHOLDER } from '../../lib/podcasts';
 import { Icon } from '../v2/Icon';
 import './StoryNotifications.scss';
 import './PodcastNotifications.scss';
@@ -11,27 +10,17 @@ import './PodcastNotifications.scss';
 /**
  * New episodes of outside podcasts the user follows ("External" on /audio), shown
  * above the Hive notifications like the stories. Injected by 3Speak, nothing on
- * chain: the checker lists what arrived after each follow, and what was seen is
- * remembered in this browser, marked when the list is closed (dropdown) or left
- * (page), so the unseen highlight stays while the person reads it.
+ * chain: the checker lists what arrived after each follow. What was seen is the
+ * checker's `podcasts` cursor, moved by the bell when it is opened with a click
+ * and by /notifications (lib/notifySeen.js useSeenWhileOpen), so the unseen
+ * highlight stays while the person reads it.
  *
- * Props: episodes + user (from usePodcastNotifications), onOpen, variant, markSeen
- * (default true: closing marks the unseen ones seen).
+ * Props: episodes (from usePodcastNotifications), onOpen, variant.
  */
-export default function PodcastNotifications({ episodes, user, onOpen, variant = 'dropdown', markSeen = true }) {
+export default function PodcastNotifications({ episodes, onOpen, variant = 'dropdown' }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const audioPlayQueued = useAppStore((s) => s.audioPlayQueued);
-  const hadUnseen = useRef(false);
-
-  useEffect(() => {
-    if (episodes?.some((e) => !e.seen)) hadUnseen.current = true;
-  }, [episodes]);
-  // `markSeen` false (the bell's hover peek): showing them is not seeing them,
-  // unless it was pinned open with a click at some point before closing.
-  const markRef = useRef(markSeen);
-  useEffect(() => { if (markSeen) markRef.current = true; }, [markSeen]);
-  useEffect(() => () => { if (hadUnseen.current && markRef.current) markPodcastNotificationsSeen(user); }, [user]);
 
   if (!episodes?.length) return null;
 

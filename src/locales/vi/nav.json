@@ -112,6 +112,12 @@
       "follows": "Lượt theo dõi",
       "uploads": "Tải lên",
       "pods": "Pods"
+    },
+    "points": {
+      "heading": "Điểm bạn đã nhận",
+      "history": "Lịch sử điểm",
+      "activity": "Xem, nghe và trò chuyện",
+      "amount_other": "+{{n}} điểm"
     }
   },
   "search": {

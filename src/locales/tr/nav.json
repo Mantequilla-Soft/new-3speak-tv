@@ -116,6 +116,13 @@
       "follows": "Takipler",
       "uploads": "Yüklemeler",
       "pods": "Podcast'ler"
+    },
+    "points": {
+      "heading": "Kazandığın puanlar",
+      "history": "Puan geçmişi",
+      "activity": "İzleme, dinleme ve sohbet",
+      "amount_one": "+{{n}} puan",
+      "amount_other": "+{{n}} puan"
     }
   },
   "search": {
