@@ -253,6 +253,8 @@
     "titleShort": "Titel (optioneel)",
     "description": "Beschrijving",
     "descriptionPlaceholderShort": "Beschrijf je short...",
+    "chaptersHint": "Hoofdstukken toevoegen? Plak ze hier, één per regel zoals \"0:00 Intro\" (minstens 3). Ze verschijnen in de volgende stap, waar je ze nog kunt aanpassen.",
+    "chaptersFound": "Hoofdstukken gevonden. Ze verschijnen in de volgende stap, waar je ze nog kunt aanpassen.",
     "descriptionPlaceholder": "Schrijf hier je videobeschrijving... Markdown wordt ondersteund!",
     "tag": "Tag",
     "tagCount": "{{n}}/10 tags",
@@ -554,6 +556,9 @@
   "timeline": {
     "title": "Hoofdstukken en links",
     "intro": "Verdeel je video in hoofdstukken en voeg links toe die tijdens het afspelen rechtsboven in de video verschijnen: andere 3Speak-video's, Hive-profielen of elke website. Beide zijn optioneel.",
+    "descChaptersChanged": "Je beschrijving heeft een nieuwe hoofdstuklijst. Die gebruiken in plaats van de hoofdstukken hieronder?",
+    "descChaptersUse": "Nieuwe lijst gebruiken",
+    "descChaptersKeep": "Deze houden",
     "previewUnavailable": "Deze video kan hier niet worden afgespeeld, maar je kunt de tijden nog steeds met de hand invullen.",
     "noPreview": "Geen voorbeeld van deze video hier. Je kunt de tijden nog steeds met de hand invullen.",
     "setNow": "Op de huidige tijd zetten",

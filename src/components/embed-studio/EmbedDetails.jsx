@@ -25,6 +25,7 @@ import SettingInfo, { SettingSheet } from './SettingInfo';
 import './EmbedDetails.scss';
 import { useTranslation, Trans } from 'react-i18next';
 import { SHORT_TITLE_MAX } from '../../utils/shortTitle';
+import { chaptersFromText } from '../../utils/videoTimeline';
 import { Button, Icon, IconButton, Toggle } from '../v2/ui';
 import PremiereSwitch from '../Premiere/PremiereSwitch';
 import ShortSeriesSelect from '../Episodes/ShortSeriesSelect';
@@ -426,6 +427,10 @@ function EmbedDetails() {
   };
 
   const descLen = description?.length || 0;
+  // Long-form only: a chapter list in the description fills the Timeline step
+  // (EmbedTimeline.jsx). The hint says so, and confirms once a list is read.
+  // (A plain value, not a hook: this is past the early return above.)
+  const descHasChapters = !fromStories && chaptersFromText(description).length > 0;
   const poster = editedThumbnail || selectedThumbnail;
   const pageTitle = fromStories ? t(isStory ? "upload.page.shareStory" : "upload.page.shareShort") : t("upload.page.shareVideo");
 
@@ -717,6 +722,12 @@ function EmbedDetails() {
                     placeholder={fromStories ? t("upload.details.descriptionPlaceholderShort") : t("upload.details.descriptionPlaceholder")}
                   />
                 </div>
+                {!fromStories && (
+                  <p className={`details-chapters-hint${descHasChapters ? ' is-found' : ''}`} aria-live="polite">
+                    <Icon name={descHasChapters ? 'check_circle' : 'info'} size={16} />
+                    <span>{t(descHasChapters ? 'upload.details.chaptersFound' : 'upload.details.chaptersHint')}</span>
+                  </p>
+                )}
                 {fromStories && (
                   <div className={`char-counter num${descLen >= 240 ? ' is-max' : descLen >= 200 ? ' is-near' : ''}`}>
                     {descLen} / 240

@@ -11,3 +11,18 @@
 }
 
 .embed-timeline__intro { max-width: 720px; }
+
+// "Your description has a new chapter list" (EmbedTimeline.jsx, descOffer):
+// the buttons drop under the text when the row gets narrow (phones).
+.embed-timeline__desc-offer {
+  max-width: 720px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  .v2-banner__body { min-width: 200px; }
+}
+.embed-timeline__desc-offer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}

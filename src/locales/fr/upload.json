@@ -253,6 +253,8 @@
     "titleShort": "Titre (facultatif)",
     "description": "Description",
     "descriptionPlaceholderShort": "Décrivez votre Short...",
+    "chaptersHint": "Pour ajouter des chapitres, colle-les ici, un par ligne comme \"0:00 Intro\" (au moins 3). Ils apparaîtront à l'étape suivante, où tu pourras encore les modifier.",
+    "chaptersFound": "Chapitres trouvés. Ils apparaîtront à l'étape suivante, où tu pourras encore les modifier.",
     "descriptionPlaceholder": "Écrivez la description de votre vidéo ici... Le format Markdown est pris en charge !",
     "tag": "Tag",
     "tagCount": "{{n}}/10 tags",
@@ -557,6 +559,9 @@
   "timeline": {
     "title": "Chapitres et liens",
     "intro": "Découpe ta vidéo en chapitres et ajoute des liens qui apparaissent en haut à droite de la vidéo pendant la lecture : d'autres vidéos 3Speak, des profils Hive ou n'importe quel site web. Les deux sont facultatifs.",
+    "descChaptersChanged": "Ta description contient une nouvelle liste de chapitres. L'utiliser à la place des chapitres ci-dessous ?",
+    "descChaptersUse": "Utiliser la nouvelle liste",
+    "descChaptersKeep": "Garder ceux-ci",
     "previewUnavailable": "Cette vidéo ne peut pas être lue ici, mais tu peux quand même saisir les temps à la main.",
     "noPreview": "Pas d'aperçu pour cette vidéo ici. Tu peux quand même saisir les temps à la main.",
     "setNow": "Utiliser l'instant actuel",

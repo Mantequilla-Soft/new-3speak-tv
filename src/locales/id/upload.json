@@ -253,6 +253,8 @@
     "titleShort": "Judul (opsional)",
     "description": "Deskripsi",
     "descriptionPlaceholderShort": "Jelaskan Shorts-mu...",
+    "chaptersHint": "Untuk menambah bab, tempel di sini, satu per baris seperti \"0:00 Pembuka\" (minimal 3). Bab akan muncul di langkah berikutnya, dan masih bisa kamu ubah.",
+    "chaptersFound": "Bab ditemukan. Bab akan muncul di langkah berikutnya, dan masih bisa kamu ubah.",
     "descriptionPlaceholder": "Tulis deskripsi videomu di sini... Mendukung format markdown!",
     "tag": "Tag",
     "tagCount": "{{n}}/10 tag",
@@ -551,6 +553,9 @@
   "timeline": {
     "title": "Bab dan tautan",
     "intro": "Bagi videomu menjadi bab dan tambahkan tautan yang muncul di kanan atas video saat diputar: video 3Speak lain, profil Hive, atau situs web apa pun. Keduanya opsional.",
+    "descChaptersChanged": "Deskripsimu punya daftar bab baru. Pakai daftar itu menggantikan bab di bawah?",
+    "descChaptersUse": "Pakai daftar baru",
+    "descChaptersKeep": "Simpan yang ini",
     "previewUnavailable": "Video ini tidak bisa diputar di sini, tetapi kamu tetap bisa mengetik waktunya secara manual.",
     "noPreview": "Tidak ada pratinjau untuk video ini di sini. Kamu tetap bisa mengetik waktunya secara manual.",
     "setNow": "Atur ke waktu saat ini",

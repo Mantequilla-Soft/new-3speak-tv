@@ -253,6 +253,8 @@
     "titleShort": "Tytuł (opcjonalnie)",
     "description": "Opis",
     "descriptionPlaceholderShort": "Opisz swojego shorta...",
+    "chaptersHint": "Aby dodać rozdziały, wklej je tutaj, po jednym w wierszu, np. \"0:00 Intro\" (co najmniej 3). Pojawią się w następnym kroku, gdzie nadal możesz je zmienić.",
+    "chaptersFound": "Znaleziono rozdziały. Pojawią się w następnym kroku, gdzie nadal możesz je zmienić.",
     "descriptionPlaceholder": "Napisz tu opis filmu... Obsługuje formatowanie markdown!",
     "tag": "Tag",
     "tagCount": "Tagi: {{n}}/10",
@@ -560,6 +562,9 @@
   "timeline": {
     "title": "Rozdziały i linki",
     "intro": "Podziel film na rozdziały i dodaj linki, które pojawiają się w prawym górnym rogu filmu podczas odtwarzania: inne filmy z 3Speak, profile Hive lub dowolne strony. Jedno i drugie jest opcjonalne.",
+    "descChaptersChanged": "Twój opis ma nową listę rozdziałów. Użyć jej zamiast rozdziałów poniżej?",
+    "descChaptersUse": "Użyj nowej listy",
+    "descChaptersKeep": "Zostaw te",
     "previewUnavailable": "Tego filmu nie da się tu odtworzyć, ale nadal możesz wpisać czasy ręcznie.",
     "noPreview": "Brak podglądu tego filmu. Nadal możesz wpisać czasy ręcznie.",
     "setNow": "Ustaw na bieżący czas",

@@ -253,6 +253,8 @@
     "titleShort": "Pamagat (opsyonal)",
     "description": "Description",
     "descriptionPlaceholderShort": "I-describe ang short mo...",
+    "chaptersHint": "Para magdagdag ng mga kabanata, i-paste dito, isa bawat linya gaya ng \"0:00 Intro\" (hindi bababa sa 3). Lalabas ang mga ito sa susunod na hakbang, kung saan puwede mo pa itong baguhin.",
+    "chaptersFound": "May nakitang mga kabanata. Lalabas ang mga ito sa susunod na hakbang, kung saan puwede mo pa itong baguhin.",
     "descriptionPlaceholder": "Isulat dito ang description ng video mo... Puwede ang markdown formatting!",
     "tag": "Tag",
     "tagCount": "{{n}}/10 tags",
@@ -554,6 +556,9 @@
   "timeline": {
     "title": "Mga kabanata at link",
     "intro": "Hatiin ang video mo sa mga kabanata at magdagdag ng mga link na lumalabas sa kanang itaas ng video habang nagpe-play: ibang 3Speak video, mga Hive profile o kahit anong website. Opsyonal ang dalawa.",
+    "descChaptersChanged": "May bagong listahan ng kabanata ang iyong description. Gamitin ito sa halip na ang mga kabanata sa ibaba?",
+    "descChaptersUse": "Gamitin ang bagong listahan",
+    "descChaptersKeep": "Panatilihin ang mga ito",
     "previewUnavailable": "Hindi mape-play dito ang video na ito, pero puwede mo pa ring i-type nang mano-mano ang mga oras.",
     "noPreview": "Walang preview ng video na ito dito. Puwede mo pa ring i-type nang mano-mano ang mga oras.",
     "setNow": "Itakda sa kasalukuyang oras",

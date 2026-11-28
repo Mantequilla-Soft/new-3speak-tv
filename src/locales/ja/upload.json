@@ -253,6 +253,8 @@
     "titleShort": "タイトル(任意)",
     "description": "説明",
     "descriptionPlaceholderShort": "ショートの説明を入力...",
+    "chaptersHint": "チャプターを追加するには、「0:00 イントロ」のように1行に1つずつここに貼り付けてください（3つ以上）。次のステップに表示され、そこで変更もできます。",
+    "chaptersFound": "チャプターが見つかりました。次のステップに表示され、そこで変更もできます。",
     "descriptionPlaceholder": "動画の説明を入力... Markdown 形式に対応しています！",
     "tag": "タグ",
     "tagCount": "タグ {{n}}/10",
@@ -551,6 +553,9 @@
   "timeline": {
     "title": "チャプターとリンク",
     "intro": "動画をチャプターに分け、再生中に動画の右上に表示されるリンクを追加できます。ほかの3Speak動画、Hiveプロフィール、または任意のウェブサイトを指定できます。どちらも任意です。",
+    "descChaptersChanged": "説明に新しいチャプターリストがあります。下のチャプターの代わりに使いますか？",
+    "descChaptersUse": "新しいリストを使う",
+    "descChaptersKeep": "このまま",
     "previewUnavailable": "この動画はここでは再生できませんが、時間は手入力できます。",
     "noPreview": "この動画のプレビューはここにはありません。時間は手入力できます。",
     "setNow": "現在の時間にする",

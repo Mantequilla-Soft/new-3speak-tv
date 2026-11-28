@@ -253,6 +253,8 @@
     "titleShort": "Başlık (isteğe bağlı)",
     "description": "Açıklama",
     "descriptionPlaceholderShort": "Shorts videonu anlat...",
+    "chaptersHint": "Bölüm eklemek için onları buraya yapıştır, her satıra bir tane, örneğin \"0:00 Giriş\" (en az 3). Bir sonraki adımda görünürler, orada hâlâ değiştirebilirsin.",
+    "chaptersFound": "Bölümler bulundu. Bir sonraki adımda görünürler, orada hâlâ değiştirebilirsin.",
     "descriptionPlaceholder": "Video açıklamanı buraya yaz... Markdown biçimlendirmesi desteklenir!",
     "tag": "Etiket",
     "tagCount": "{{n}}/10 etiket",
@@ -554,6 +556,9 @@
   "timeline": {
     "title": "Bölümler ve bağlantılar",
     "intro": "Videonu bölümlere ayır ve video oynarken sağ üst köşede beliren bağlantılar ekle: diğer 3Speak videoları, Hive profilleri veya herhangi bir web sitesi. İkisi de isteğe bağlı.",
+    "descChaptersChanged": "Açıklamanda yeni bir bölüm listesi var. Aşağıdaki bölümler yerine bu kullanılsın mı?",
+    "descChaptersUse": "Yeni listeyi kullan",
+    "descChaptersKeep": "Bunları koru",
     "previewUnavailable": "Bu video burada oynatılamıyor ama zamanları yine de elle yazabilirsin.",
     "noPreview": "Bu video için burada önizleme yok. Zamanları yine de elle yazabilirsin.",
     "setNow": "Şu anki zamana ayarla",

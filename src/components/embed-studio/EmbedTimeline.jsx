@@ -6,7 +6,8 @@ import EmbedUploadProgressBar from './EmbedUploadProgressBar';
 import StepActions from './StepActions';
 import TimelineEditor, { chapterIssues, withTimelineKeys } from '../timeline/TimelineEditor';
 import { useEmbedUpload } from '../../context/EmbedUploadContext';
-import { chaptersFromText } from '../../utils/videoTimeline';
+import { descriptionChapterSync } from '../../utils/videoTimeline';
+import { Banner, Button } from '../v2/ui';
 import { toastIn } from '../../utils/toast';
 import '../legacy-studio/StudioPage.scss';
 import './EmbedTimeline.scss';
@@ -47,15 +48,23 @@ export default function EmbedTimeline() {
   // here first (a reload, the back button). Idempotent.
   useEffect(() => { startEarlyUpload?.(); }, [startEarlyUpload]);
 
-  // First visit: chapters already typed into the description become the
-  // starting list. Once only, so emptying the list here is not undone.
+  // Every visit: a chapter list typed or pasted into the description becomes
+  // the chapters here. `timelineSeeded` holds the key of the description list
+  // last taken (or turned down), so the same list is applied once and clearing
+  // or editing it here sticks; a CHANGED list (back to Details, Next again)
+  // replaces chapters still as taken, and asks first over hand-edited ones.
+  const [entrySync] = useState(() => descriptionChapterSync(description, chapters, timelineSeeded));
+  const [descOffer, setDescOffer] = useState(entrySync.action === 'ask' ? entrySync : null);
   useEffect(() => {
-    if (timelineSeeded) return;
-    setTimelineSeeded(true);
-    if (chapters.length) return;
-    const found = chaptersFromText(description);
-    if (found.length) setChapters(withTimelineKeys(found));
+    if (entrySync.action !== 'apply') return;
+    setChapters(withTimelineKeys(entrySync.chapters));
+    setTimelineSeeded(entrySync.key);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const answerDescOffer = (use) => {
+    if (use) setChapters(withTimelineKeys(descOffer.chapters));
+    setTimelineSeeded(descOffer.key);
+    setDescOffer(null);
+  };
 
   const file = prevVideoFile || videoFile;
   const [src, setSrc] = useState(null);
@@ -113,6 +122,21 @@ export default function EmbedTimeline() {
             <h2 className="wizard-head__title">{t('upload.timeline.title')}</h2>
             <p className="wizard-head__sub">{t('upload.timeline.intro')}</p>
           </div>
+
+          {descOffer && (
+            <Banner
+              tone="info"
+              className="embed-timeline__desc-offer"
+              action={(
+                <div className="embed-timeline__desc-offer-actions">
+                  <Button size={32} onClick={() => answerDescOffer(false)}>{t('upload.timeline.descChaptersKeep')}</Button>
+                  <Button size={32} variant="primary" onClick={() => answerDescOffer(true)}>{t('upload.timeline.descChaptersUse')}</Button>
+                </div>
+              )}
+            >
+              {t('upload.timeline.descChaptersChanged')}
+            </Banner>
+          )}
 
           <TimelineEditor
             src={src}

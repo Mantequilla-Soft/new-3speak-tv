@@ -253,6 +253,8 @@
     "titleShort": "Tiêu đề (không bắt buộc)",
     "description": "Mô tả",
     "descriptionPlaceholderShort": "Mô tả Shorts của bạn...",
+    "chaptersHint": "Để thêm chương, hãy dán vào đây, mỗi dòng một chương như \"0:00 Mở đầu\" (ít nhất 3). Các chương sẽ hiện ở bước tiếp theo, nơi bạn vẫn có thể sửa.",
+    "chaptersFound": "Đã tìm thấy chương. Các chương sẽ hiện ở bước tiếp theo, nơi bạn vẫn có thể sửa.",
     "descriptionPlaceholder": "Viết mô tả video của bạn tại đây... Hỗ trợ định dạng markdown!",
     "tag": "Thẻ",
     "tagCount": "{{n}}/10 thẻ",
@@ -551,6 +553,9 @@
   "timeline": {
     "title": "Chương và liên kết",
     "intro": "Chia video thành các chương và thêm liên kết hiện ở góc trên bên phải video khi đang phát: video 3Speak khác, hồ sơ Hive hoặc bất kỳ trang web nào. Cả hai đều không bắt buộc.",
+    "descChaptersChanged": "Mô tả của bạn có danh sách chương mới. Dùng danh sách này thay cho các chương bên dưới?",
+    "descChaptersUse": "Dùng danh sách mới",
+    "descChaptersKeep": "Giữ các chương này",
     "previewUnavailable": "Không thể phát video này ở đây, nhưng bạn vẫn có thể nhập thời gian bằng tay.",
     "noPreview": "Không có bản xem trước cho video này ở đây. Bạn vẫn có thể nhập thời gian bằng tay.",
     "setNow": "Đặt theo thời điểm hiện tại",

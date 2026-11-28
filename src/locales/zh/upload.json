@@ -253,6 +253,8 @@
     "titleShort": "标题(可选)",
     "description": "简介",
     "descriptionPlaceholderShort": "描述一下你的短视频...",
+    "chaptersHint": "要添加章节，请把它们粘贴到这里，每行一个，例如“0:00 开场”（至少 3 个）。它们会出现在下一步，你还可以修改。",
+    "chaptersFound": "已找到章节。它们会出现在下一步，你还可以修改。",
     "descriptionPlaceholder": "在这里写视频简介……支持 Markdown 格式！",
     "tag": "标签",
     "tagCount": "{{n}}/10 个标签",
@@ -551,6 +553,9 @@
   "timeline": {
     "title": "章节和链接",
     "intro": "把视频分成章节，并添加在播放时出现在视频右上角的链接：其他 3Speak 视频、Hive 个人主页或任何网站。两者都是可选的。",
+    "descChaptersChanged": "你的简介里有新的章节列表。要用它替换下面的章节吗？",
+    "descChaptersUse": "使用新列表",
+    "descChaptersKeep": "保留这些",
     "previewUnavailable": "这个视频无法在这里播放，但你仍然可以手动输入时间。",
     "noPreview": "这里没有该视频的预览。你仍然可以手动输入时间。",
     "setNow": "设为当前时间",
