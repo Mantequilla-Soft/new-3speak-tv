@@ -123,7 +123,8 @@
       "mentions": "Wzmianki",
       "follows": "Obserwacje",
       "uploads": "Przesłane",
-      "pods": "Pods"
+      "pods": "Pods",
+      "points": "3SP"
     },
     "points": {
       "heading": "Zdobyte punkty",

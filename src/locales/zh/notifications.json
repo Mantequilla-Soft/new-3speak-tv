@@ -41,7 +41,8 @@
     "votes": "还没有点赞。",
     "reblogs": "还没有转发。",
     "follows": "还没有关注。",
-    "transfers": "还没有转账。"
+    "transfers": "还没有转账。",
+    "points": "过去 30 天内没有获得积分。"
   },
   "threeSpeakVideo": "3Speak 视频",
   "end": "已经到底了。",

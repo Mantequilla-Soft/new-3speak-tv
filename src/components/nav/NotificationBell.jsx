@@ -24,7 +24,7 @@ import {
   resolveRootPost,
   ensure3SpeakStatus,
 } from '../../utils/threeSpeakDetection';
-import { groupNotifications } from '../../utils/notificationGrouping';
+import { groupNotifications, mergeByTime, timelineRows } from '../../utils/notificationGrouping';
 import { useWhaleDetection } from '../../utils/whaleDetection';
 import threeSpeakLogo from '../../assets/image/3S_mark.svg';
 import { useStoryNotifications, markStoriesSeen } from '../../lib/stories';
@@ -32,6 +32,9 @@ import StoryNotifications from './StoryNotifications';
 import PodcastNotifications from './PodcastNotifications';
 import { usePodcastNotifications, markPodcastNotificationsSeen } from '../../lib/podcasts';
 import PointsNotifications from './PointsNotifications';
+import PointsRow from './PointsRow';
+import PodcastRow from './PodcastRow';
+import CheckerRow from './CheckerRow';
 import { usePointsNotifications } from '../../lib/pointsNotifications';
 import { newestBySection, useMarkNotifySeen, useSeenWhileOpen } from '../../lib/notifySeen';
 import './NotificationBell.scss';
@@ -48,7 +51,7 @@ const PEEK_EDGE = 8;
 
 // The sheet's tabs (26a). Hive has no "upload" notification: Uploads are the 24h
 // stories of people you follow, Pods the new episodes of podcasts you follow.
-const TABS = ['all', 'mentions', 'follows', 'uploads', 'pods'];
+const TABS = ['all', 'mentions', 'follows', 'uploads', 'pods', 'points'];
 const TAB_TYPES = {
   mentions: new Set(['reply', 'reply_comment', 'mention']),
   follows: new Set(['follow']),
@@ -176,14 +179,27 @@ function NotificationBell() {
 
   // Grouping
   const grouped = useMemo(() => groupNotifications(notifications), [notifications]);
+  // Under All everything that is not on Hive (the checker's "went live" and
+  // invites, new podcast episodes, points earned) sits among the Hive rows by
+  // its time: one list, newest first, PREVIEW_LIMIT rows in all. Only the live
+  // story tiles stay on top. Pods and 3SP list theirs as a section of their
+  // own, Uploads the stories with the checker's rows; Mentions and Follows
+  // only Hive rows.
   const preview = useMemo(() => {
-    if (tab === 'uploads' || tab === 'pods') return [];
+    if (tab === 'uploads' || tab === 'pods' || tab === 'points') return [];
     const types = TAB_TYPES[tab];
-    return (types ? grouped.filter((g) => types.has(g.notifType)) : grouped).slice(0, PREVIEW_LIMIT);
-  }, [grouped, tab]);
+    const rows = types
+      ? grouped.filter((g) => types.has(g.notifType))
+      : mergeByTime(grouped, timelineRows({
+        checker: stories.filter((s) => s._checker),
+        episodes: podcastEpisodes,
+        points: pointItems,
+      }));
+    return rows.slice(0, PREVIEW_LIMIT);
+  }, [grouped, tab, stories, podcastEpisodes, pointItems]);
   const showStories = tab === 'all' || tab === 'uploads';
-  const showPods = tab === 'all' || tab === 'pods';
-  const showPoints = tab === 'all';
+  const showPods = tab === 'pods';
+  const showPoints = tab === 'points';
 
   // 3Speak detection
   const postKeys = notifications.map(getNotificationPostKey).filter(Boolean);
@@ -377,7 +393,7 @@ function NotificationBell() {
             </div>
           )}
 
-          {showStories && <StoryNotifications stories={stories} onOpen={close} />}
+          {showStories && <StoryNotifications stories={stories} onOpen={close} withChecker={tab === 'uploads'} />}
           {/* A peek is not "seen": only a dropdown opened with a click marks them (useSeenWhileOpen above). */}
           {showPods && <PodcastNotifications episodes={podcastEpisodes} onOpen={close} />}
           {showPoints && <PointsNotifications items={pointItems} onOpen={close} />}
@@ -392,6 +408,15 @@ function NotificationBell() {
           {preview.length > 0 && (
             <ul className="notif-list" role="none">
               {preview.map((group) => {
+                if (group.type === 'points') {
+                  return <PointsRow key={group.id} item={group.item} variant="bell" onOpen={close} />;
+                }
+                if (group.type === 'podcast') {
+                  return <PodcastRow key={group.id} episode={group.item} variant="bell" onOpen={close} />;
+                }
+                if (group.type === 'checker') {
+                  return <CheckerRow key={group.id} item={group.item} user={user} variant="bell" onOpen={close} />;
+                }
                 if (group.type === 'group') {
                   return (
                     <GroupRow

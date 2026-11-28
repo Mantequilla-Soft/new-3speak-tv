@@ -111,7 +111,8 @@
       "mentions": "การกล่าวถึง",
       "follows": "การติดตาม",
       "uploads": "การอัปโหลด",
-      "pods": "Pods"
+      "pods": "Pods",
+      "points": "3SP"
     },
     "points": {
       "heading": "แต้มที่คุณได้รับ",

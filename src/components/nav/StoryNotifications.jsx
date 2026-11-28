@@ -12,9 +12,11 @@ import './StoryNotifications.scss';
  * on chain), so they keep their own seen state and leave once the story expires.
  *
  * Props: stories (from useStoryNotifications), onOpen (e.g. close the dropdown),
- * variant: 'dropdown' | 'page'.
+ * variant: 'dropdown' | 'page', withChecker: false leaves the checker's own
+ * notifications out (under All they are rows among the Hive ones, by time;
+ * the round story tiles stay on top as the "live now" strip).
  */
-export default function StoryNotifications({ stories: all, onOpen, variant = 'dropdown' }) {
+export default function StoryNotifications({ stories: all, onOpen, variant = 'dropdown', withChecker = true }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const now = useStoryClock();
@@ -22,7 +24,7 @@ export default function StoryNotifications({ stories: all, onOpen, variant = 'dr
   // same list (lib/stories.js useStoryNotifications) and get their own rows.
   const checker = (all || []).filter((s) => s._checker);
   const stories = (all || []).filter((s) => !s._checker);
-  const checkerSection = checker.length
+  const checkerSection = withChecker && checker.length
     ? <CheckerNotifications items={checker} user={checker[0]._viewer} onOpen={onOpen} variant={variant} />
     : null;
   if (!stories.length) return checkerSection;

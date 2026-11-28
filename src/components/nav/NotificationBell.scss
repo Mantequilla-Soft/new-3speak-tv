@@ -223,11 +223,16 @@
   border-radius: var(--r-lg);
   background: var(--bg);
   flex: none;
+  // Six tabs: in long languages they may not fit a phone sheet, so the row
+  // scrolls sideways instead of squeezing or clipping a label.
+  overflow-x: auto;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
 
   @include v2.mobile { margin: 12px 16px 0; }
 }
 .notif-tab {
-  flex: 1;
+  flex: 1 0 auto;
   height: 32px;
   padding: 0 4px;
   border: 0;
@@ -485,4 +490,16 @@
 }
 @keyframes notif-peek-in {
   from { opacity: 0; transform: translateY(-4px); }
+}
+
+// A row from off Hive among the Hive ones (TimelineRow.jsx `bell`): a
+// followed account's avatar (the checker's rows) fills the 44px slot like
+// NotifAvatar does, and like it shows no Pro badge (a dot there read as
+// "unread").
+.notif-avatar-wrap .hive-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  .hive-avatar__badge { display: none; }
 }

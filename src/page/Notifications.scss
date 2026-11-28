@@ -365,3 +365,7 @@
   .notifications-filters { flex-wrap: nowrap; @include v2.scroll-x; }
   .notifications-row-nested { margin-left: 24px; }
 }
+
+// A new podcast episode among the Hive rows (PodcastRow.jsx `page`): its cover
+// art stays square-ish where a Hive row has a round avatar.
+.notifications-avatar--cover { border-radius: var(--r-md); }

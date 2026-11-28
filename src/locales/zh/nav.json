@@ -111,7 +111,8 @@
       "mentions": "提及",
       "follows": "关注",
       "uploads": "上传",
-      "pods": "Pods"
+      "pods": "Pods",
+      "points": "3SP"
     },
     "points": {
       "heading": "你获得的积分",

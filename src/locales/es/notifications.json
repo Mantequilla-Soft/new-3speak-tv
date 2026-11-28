@@ -43,7 +43,8 @@
     "votes": "Aún no hay votos.",
     "reblogs": "Aún no hay reblogs.",
     "follows": "Aún no hay nuevos seguidores.",
-    "transfers": "Aún no hay transferencias."
+    "transfers": "Aún no hay transferencias.",
+    "points": "No ganaste puntos en los últimos 30 días."
   },
   "threeSpeakVideo": "Video de 3Speak",
   "end": "Llegaste al final.",

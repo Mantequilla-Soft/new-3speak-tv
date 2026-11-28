@@ -111,7 +111,8 @@
       "mentions": "멘션",
       "follows": "팔로우",
       "uploads": "업로드",
-      "pods": "Pods"
+      "pods": "Pods",
+      "points": "3SP"
     },
     "points": {
       "heading": "획득한 포인트",
