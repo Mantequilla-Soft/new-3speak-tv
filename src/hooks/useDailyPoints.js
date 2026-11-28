@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
+import { pointsAuthHeaders } from '../utils/pointsApi';
 
 /**
- * The day's channel point for signing in (hangouts POST /points/daily, once per
- * UTC day per account). Once per day and account from this browser: a silent
- * hangouts session (the @threespeak signature, never a wallet popup), then the
- * claim. Nothing happens without a session; the server pays at most once a day
- * anyway, so a second tab or device costs nothing.
+ * The day's channel point for signing in (checker POST /points/daily, once per
+ * UTC day per account). Once per day and account from this browser: the
+ * session vouch (utils/pointsApi.js, never a wallet popup), then the claim.
+ * Nothing happens without a vouch; the server pays at most once a day anyway,
+ * so a second tab or device costs nothing.
  */
 
 const KEY = 'points-daily:';
@@ -21,24 +22,24 @@ function markClaimed(user) {
   try { localStorage.setItem(KEY + user, today()); } catch { /* private mode: try again next load */ }
 }
 
-/** `getToken(user)` resolves a hangouts session token or null. */
-export default function useDailyPoints({ apiUrl, user, authenticated, getToken }) {
+/** `getHeaders(user)` resolves the points auth headers or null (pointsAuthHeaders). */
+export default function useDailyPoints({ apiUrl, user, authenticated, getHeaders = pointsAuthHeaders }) {
   useEffect(() => {
     if (!apiUrl || !authenticated || !user || claimedToday(user)) return undefined;
     let gone = false;
     // After the page settled: not on the first paint's critical path.
     const t = setTimeout(async () => {
       try {
-        const token = await getToken(user);
-        if (gone || !token) return;
+        const auth = await getHeaders(user);
+        if (gone || !auth) return;
         const res = await fetch(`${apiUrl.replace(/\/+$/, '')}/points/daily`, {
           method: 'POST',
-          headers: { Authorization: `Bearer ${token}` },
+          headers: auth,
         });
         // A server without the route (404) is done for today too.
         if (res.ok || res.status === 404) markClaimed(user);
       } catch { /* offline or no session: the next load tries again */ }
     }, DELAY_MS);
     return () => { gone = true; clearTimeout(t); };
-  }, [apiUrl, user, authenticated, getToken]);
+  }, [apiUrl, user, authenticated, getHeaders]);
 }

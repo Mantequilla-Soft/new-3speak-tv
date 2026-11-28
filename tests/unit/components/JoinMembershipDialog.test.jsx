@@ -7,7 +7,6 @@ import { renderWithProviders } from './_render.jsx'
 
 vi.mock('../../../src/hive-api/aioha', async () => (await import('./_render.jsx')).aiohaModule({ KeyTypes: { Posting: 'posting', Active: 'active' } }))
 vi.mock('sonner', async () => (await import('./_render.jsx')).sonnerModule())
-vi.mock('../../../src/context/HangoutContext', () => ({ useHangoutOptional: () => ({ pointsLogin: async () => 'TOKEN' }) }))
 vi.mock('../../../src/utils/vscContract', () => ({
   IS_VSC_TESTNET: false,
   callSubsContract: vi.fn(async () => ({ success: true, result: 'tx' })),
@@ -72,7 +71,9 @@ describe('JoinMembershipDialog', () => {
     const { user } = renderWithProviders(<JoinMembershipDialog open onClose={() => {}} channel="badadib" />)
     await user.click(await screen.findByRole('tab', { name: '3SP' }))
     await user.click(screen.getByRole('button', { name: 'Join for 500 3SP' }))
-    expect(lib.joinWithPoints).toHaveBeenCalledWith(expect.objectContaining({ channel: 'badadib', offerId: 6, interval: 'monthly' }))
+    expect(lib.joinWithPoints).toHaveBeenCalledWith(expect.objectContaining({ user: 'viewer1', channel: 'badadib', offerId: 6, interval: 'monthly' }))
+    // No points session is handed over: the lib asks for the session vouch itself.
+    expect(lib.joinWithPoints.mock.calls[0][0]).not.toHaveProperty('login')
     expect(await screen.findByText('Paying with 3Speak Points opens soon. Use HBD or HIVE for now.')).toBeInTheDocument()
   })
 

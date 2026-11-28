@@ -10,7 +10,6 @@ import { parseScannedRecipient } from '../../lib/scannedRecipient';
 import QrScanSheet from './QrScanSheet';
 import { cx } from '../v2/helpers';
 import DialogShell from '../modal/DialogShell';
-import { useHangoutOptional } from '../../context/HangoutContext';
 import { POINTS_ACCOUNT_RE, sendPoints } from '../../lib/pointsTransfer';
 
 // Every toast from this module is headed "Wallet"; the message becomes the
@@ -31,8 +30,6 @@ const COINS = ['HBD', 'HIVE'];
  */
 function TransferModal({showModal, selectedCoin, balances, recent = [], prices, points = null, user, initial}) {
     const { t } = useTranslation();
-    const hangout = useHangoutOptional();
-    const pointsLogin = hangout?.pointsLogin || hangout?.retryLogin;
     const coins = points ? [...COINS, 'POINTS'] : COINS;
     const [amount, setAmount] = useState(initial?.amount ? String(initial.amount) : '');
     const [recipient, setRecipient] = useState(initial?.to || '');
@@ -66,7 +63,7 @@ function TransferModal({showModal, selectedCoin, balances, recent = [], prices, 
     const balance = isPoints ? (points?.balance || 0) : coin === "HIVE" ? balances.hive : balances.hbd;
     const usdPrice = isPoints ? null : prices?.[coin] ?? (coin === selectedCoin?.name ? selectedCoin?.usdPrice : (coin === 'HBD' ? 1 : null));
 
-    // Points go through 3Speak with the points session, never more than the
+    // Points go through 3Speak with the session vouch, never more than the
     // balance; the wallet is asked to sign only when 3Speak may not.
     const handleSendPoints = async () => {
         const name = recipient.trim().toLowerCase().replace(/^@/, '');
@@ -76,12 +73,12 @@ function TransferModal({showModal, selectedCoin, balances, recent = [], prices, 
         if (name === user) { setError(t('wallet.points.send.notYourself')); return; }
         if (!(n >= 1)) { setBalErr(t('wallet.points.send.badAmount')); return; }
         if (n > balance) { setBalErr(t('wallet.points.send.tooMany', { n: formatNumber(balance) })); return; }
-        if (!pointsLogin || !user) { toast.error(t('wallet.transferModal.loginRequired')); return; }
+        if (!user) { toast.error(t('wallet.transferModal.loginRequired')); return; }
         setSending(true);
         try {
             if (!(await isAccountValid(name))) { setError(t('wallet.points.send.noAccount', { user: name })); return; }
             const outcome = await sendPoints({
-                login: pointsLogin, user, to: name, amount: n,
+                user, to: name, amount: n,
                 sign: (ops) => broadcastWithAioha(ops, 'posting'),
                 onPending: () => toast.message(t('wallet.points.send.pending')),
             });

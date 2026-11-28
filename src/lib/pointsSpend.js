@@ -1,7 +1,8 @@
 /**
- * A request that spends 3Speak Points on the live server (hangouts), for
- * example promoting a video. Mirrors spendPoints() of the hangouts React SDK
- * (packages/sdk-react/src/lib/pointsSpend.ts), which the SDK does not export.
+ * A request that spends 3Speak Points on the points server (the checker,
+ * utils/pointsApi.js), for example promoting a video. Mirrors spendPoints()
+ * of the hangouts React SDK (packages/sdk-react/src/lib/pointsSpend.ts),
+ * which the SDK does not export.
  *
  * With 3Speak Points on Magi the server burns the points first and only then
  * does the thing, so besides "done" or an error it can answer:
@@ -19,6 +20,8 @@
  * Resolves { ok: true, body } or { ok: false, message, code }. It never throws
  * for an HTTP answer; a network error on the first request does throw.
  */
+
+import { pointsApiBase, pointsAuthHeaders } from '../utils/pointsApi';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -44,10 +47,10 @@ export function walletSigner(broadcast) {
 
 /**
  * @param {object} opts
- * @param {string} opts.apiBaseUrl  the live server, for GET /points/spends/:id
+ * @param {string} opts.apiBaseUrl  the points server, for GET /points/spends/:id
  * @param {string} opts.url         the spend route (POST)
  * @param {object} opts.body        its JSON body
- * @param {() => object} opts.headers  e.g. the Bearer session token
+ * @param {() => object} opts.headers  e.g. the session vouch (pointsAuthHeaders)
  * @param {(ops: any[]) => Promise<string>} [opts.sign]  signs and broadcasts, resolves the txid
  * @param {() => void} [opts.onPending]  the burn waits for Magi
  * @param {number} [opts.timeoutMs]  how long to follow a pending spend (10 minutes)
@@ -112,4 +115,24 @@ export async function spendPoints(opts) {
     };
   }
   return { ok: true, body: json || {} };
+}
+
+/**
+ * spendPoints() on the points server's route `path` as `user`, with the
+ * session vouch (no wallet prompt to prove who it is; the wallet only signs a
+ * 428). Resolves spendPoints()'s outcome, or { ok: false, code: 'session' }
+ * when the session can't be proven.
+ */
+export async function spendPointsAs({ user, path, body, sign, onPending }) {
+  const auth = await pointsAuthHeaders(user);
+  if (!auth) return { ok: false, code: 'session' };
+  const api = pointsApiBase();
+  return spendPoints({
+    apiBaseUrl: api,
+    url: `${api}${path}`,
+    body,
+    headers: () => auth,
+    sign,
+    onPending,
+  });
 }

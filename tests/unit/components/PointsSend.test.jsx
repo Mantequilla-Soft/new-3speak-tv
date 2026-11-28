@@ -4,7 +4,7 @@
 // (TransferModal.jsx) gets a Points chip next to HBD and HIVE, and the points
 // row (PointsTile.jsx) a send button and "Send points to someone" / "Tip a
 // creator with points" rows that open it. On Points the window checks the name
-// and the amount, then posts to /points/transfer with the points session
+// and the amount, then posts to /points/transfer with the session vouch
 // (lib/pointsTransfer.js): whole points, no memo, no active key.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { screen, within, fireEvent, waitFor } from '@testing-library/react'
@@ -13,14 +13,14 @@ import { renderWithProviders, toastMessages } from './_render.jsx'
 
 const m = vi.hoisted(() => ({}))
 vi.mock('sonner', async () => (await import('./_render.jsx')).sonnerModule())
-vi.mock('../../../src/utils/hangoutsEndpoints', () => ({ defaultEndpoint: () => ({ api: 'https://live.test' }) }))
 vi.mock('../../../src/hive-api/api', () => ({ isAccountValid: (...a) => m.valid(...a) }))
 vi.mock('../../../src/hive-api/aioha', () => ({
   broadcastWithAioha: (...a) => m.broadcast(...a),
   transferWithAioha: (...a) => m.transfer(...a),
   isLoggedIn: () => true,
 }))
-vi.mock('../../../src/context/HangoutContext', () => ({ useHangoutOptional: () => m.hangout }))
+// Who asks the points server: the session vouch.
+vi.mock('../../../src/lib/podcastProgress', () => ({ sessionVouch: (...a) => m.vouch(...a) }))
 vi.mock('../../../src/components/Wallet/QrScanSheet', () => ({
   default: ({ onResult }) => (
     <div role="dialog" aria-label="camera">
@@ -42,7 +42,9 @@ beforeEach(() => {
   m.valid = vi.fn(async (name) => name !== 'nobody')
   m.broadcast = vi.fn()
   m.transfer = vi.fn()
-  m.hangout = { pointsLogin: vi.fn(async () => 'tok') }
+  m.vouch = vi.fn(async (user) => ({ user, signature: 'SIG', timestamp: 7 }))
+  // The points server (the checker in production).
+  vi.stubEnv('VITE_POINTS_API_URL', 'https://live.test')
   vi.stubGlobal('fetch', vi.fn(async (url, init) => {
     if (url.endsWith('/points/transfer')) {
       posts.push({ body: JSON.parse(init.body), headers: init.headers })
@@ -121,7 +123,7 @@ describe('the Send window on Points', () => {
     expect(m.transfer).not.toHaveBeenCalled()
   })
 
-  it('sends with the points session, then says so and tells the wallet to read the balance again', async () => {
+  it('sends with the session vouch, then says so and tells the wallet to read the balance again', async () => {
     const changed = vi.fn()
     window.addEventListener(POINTS_CHANGED, changed)
     const showModal = vi.fn()
@@ -131,8 +133,9 @@ describe('the Send window on Points', () => {
     fireEvent.click(screen.getByRole('button', { name: /Send 500 points to @Alice/i }))
     await waitFor(() => expect(posts).toHaveLength(1))
     expect(posts[0].body).toEqual({ to: 'alice', amount: 500 })
-    expect(posts[0].headers.Authorization).toBe('Bearer tok')
-    expect(m.hangout.pointsLogin).toHaveBeenCalledWith('badadib', { interactive: false })
+    expect(posts[0].headers).toMatchObject({ 'X-Points-User': 'badadib', 'X-Points-Signature': 'SIG', 'X-Points-Timestamp': '7' })
+    expect(posts[0].headers.Authorization).toBeUndefined()
+    expect(m.vouch).toHaveBeenCalledWith('badadib')
     await waitFor(() => expect(toastMessages(toast.success)).toContain('Sent 500 points to @alice.'))
     expect(showModal).toHaveBeenCalledWith(false)
     expect(changed).toHaveBeenCalled()

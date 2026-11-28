@@ -3,7 +3,7 @@
 // points" list (pointsSpend.js, PointsTile.jsx), the shop window and its tabs
 // (components/Shop), the one-tap buys where a limit shows (BuyWithPoints), the
 // history labels of shop spends, and the helpers (lib/pointsShop.js,
-// lib/cosmetics.js). Every buy is POST /points/shop/buy with the points session.
+// lib/cosmetics.js). Every buy is POST /points/shop/buy with the session vouch.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { screen, within, fireEvent, waitFor } from '@testing-library/react'
 import i18n from 'i18next'
@@ -11,9 +11,9 @@ import { renderWithProviders, toastMessages } from './_render.jsx'
 
 const m = vi.hoisted(() => ({ user: 'badadib' }))
 vi.mock('sonner', async () => (await import('./_render.jsx')).sonnerModule())
-vi.mock('../../../src/utils/hangoutsEndpoints', () => ({ defaultEndpoint: () => ({ api: 'https://live.test' }) }))
+// Who asks the points server: the session vouch.
+vi.mock('../../../src/lib/podcastProgress', () => ({ sessionVouch: async (user) => ({ user, signature: 'SIG', timestamp: 7 }) }))
 vi.mock('../../../src/hive-api/aioha', () => ({ broadcastWithAioha: vi.fn() }))
-vi.mock('../../../src/context/HangoutContext', () => ({ useHangoutOptional: () => m.hangout }))
 vi.mock('../../../src/lib/store', () => ({
   useAppStore: Object.assign((sel) => (sel ? sel({ user: m.user }) : { user: m.user }), { getState: () => ({ user: m.user }) }),
 }))
@@ -51,20 +51,23 @@ const SHOP = {
   cosmetics: {},
 }
 
-let buys, puts, calls, balance
+let buys, puts, calls, heads, balance
 const json = (body, ok = true, status = 200) => ({ ok, status, json: async () => body })
 beforeEach(() => {
   m.user = 'badadib'
   buys = []
   puts = []
   calls = []
+  heads = {}
   balance = 100000
-  m.hangout = { pointsLogin: vi.fn(async () => 'tok') }
+  // The points server (the checker in production).
+  vi.stubEnv('VITE_POINTS_API_URL', 'https://live.test')
   vi.stubGlobal('fetch', vi.fn(async (url, init = {}) => {
     calls.push(url)
+    heads[url.replace('https://live.test', '')] = init.headers || {}
     if (url.endsWith('/points/shop/buy')) {
       const body = JSON.parse(init.body)
-      buys.push({ body, auth: init.headers.Authorization })
+      buys.push({ body, auth: init.headers['X-Points-User'] && `${init.headers['X-Points-User']}:${init.headers['X-Points-Signature']}:${init.headers['X-Points-Timestamp']}` })
       if (body.item === 'spotlight' && body.bid < 20000) return json({ message: 'Bid at least 20,000 points.', code: 'too_low' }, false, 409)
       return json({ order: { id: 'so-1', item: body.item, status: 'done', price: 1 }, balance: balance - 1 }, true, 201)
     }
@@ -131,7 +134,7 @@ describe('the shop window', () => {
     open('pro')
     fireEvent.click(screen.getByRole('button', { name: 'Buy for 20,000 points' }))
     await waitFor(() => expect(buys).toHaveLength(1))
-    expect(buys[0]).toEqual({ body: { item: 'proday' }, auth: 'Bearer tok' })
+    expect(buys[0]).toEqual({ body: { item: 'proday' }, auth: 'badadib:SIG:7' })
     await waitFor(() => expect(toastMessages(toast.success)).toContain('You have Pro for the next day.'))
     fireEvent.click(screen.getByRole('tab', { name: 'For someone else' }))
     fireEvent.change(screen.getByLabelText('Hive account'), { target: { value: 'Not Valid' } })
@@ -164,11 +167,15 @@ describe('the shop window', () => {
     expect(await screen.findByText('Your streak: 3 days. Freezes left this month: 2.')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Buy Freeze a missed sign-in day for 1,000 points' }))
     await waitFor(() => expect(buys[0].body).toEqual({ item: 'streakfreeze', day: '2026-11-20' }))
+    // The streak read is signed in with the session vouch too.
+    expect(heads['/points/streak']).toMatchObject({ 'X-Points-User': 'badadib', 'X-Points-Signature': 'SIG', 'X-Points-Timestamp': '7' })
   })
 
   it('Spotlight: needs a 3Speak video link and a high enough bid', async () => {
     open('spotlight')
     expect(await screen.findByText('No bids yet. Start at 20,000 points.')).toBeTruthy()
+    // Signed in, the spotlight read says who asks (the top bid's `mine`).
+    expect(heads['/points/spotlight']).toMatchObject({ 'X-Points-User': 'badadib' })
     fireEvent.change(screen.getByLabelText('Your bid'), { target: { value: '25000' } })
     fireEvent.click(screen.getByRole('button', { name: 'Bid 25,000 points' }))
     expect(await screen.findByText('Paste the link of a 3Speak video.')).toBeTruthy()

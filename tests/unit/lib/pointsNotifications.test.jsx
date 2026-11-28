@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 // Channel points in the bell (src/lib/pointsNotifications.js): the list from the
-// points server with the silent session, seen against the checker's `points`
-// cursor; no server, no session or an old server (404) is no section, silently.
+// points server (the checker) with the session vouch headers, seen against the
+// checker's `points` cursor; no vouch or an old server (404) is no section, silently.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { createElement } from 'react'
 import { renderHook, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
-const h = vi.hoisted(() => ({ hangout: null, cursor: 0 }))
-vi.mock('../../../src/context/HangoutContext', () => ({ useHangoutOptional: () => h.hangout }))
+const h = vi.hoisted(() => ({ cursor: 0, vouch: null }))
+vi.mock('../../../src/lib/podcastProgress', () => ({ sessionVouch: (...a) => h.vouch(...a) }))
 vi.mock('../../../src/lib/notifySeen', () => ({ useSeenCursor: (user, section) => (section === 'points' ? h.cursor : 0) }))
 
 const lib = await import('../../../src/lib/pointsNotifications.js')
@@ -21,16 +21,16 @@ const ITEMS = [
 ]
 const reply = (status, body) => ({ ok: status < 300, status, json: async () => body })
 
+const AUTH = { 'X-Points-User': 'fan', 'X-Points-Signature': 'SIG', 'X-Points-Timestamp': '7' }
 let fetchMock
-let getToken
 beforeEach(() => {
   h.cursor = 0
-  getToken = vi.fn(async () => 'tok')
-  h.hangout = { pointsApiUrl: 'https://points.test/', silentPointsToken: getToken }
+  h.vouch = vi.fn(async (user) => ({ user, signature: 'SIG', timestamp: 7 }))
+  vi.stubEnv('VITE_POINTS_API_URL', 'https://points.test/')
   fetchMock = vi.fn(async () => reply(200, { items: ITEMS }))
   vi.stubGlobal('fetch', fetchMock)
 })
-afterEach(() => { vi.unstubAllGlobals() })
+afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs() })
 
 const wrapper = () => {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } })
@@ -39,13 +39,13 @@ const wrapper = () => {
 const run = (user = 'fan') => renderHook(() => lib.usePointsNotifications(user), { wrapper: wrapper() })
 
 describe('fetchPointsNotifications', () => {
-  it('asks with the session token, at most 30', async () => {
-    expect(await lib.fetchPointsNotifications('https://points.test/', 'tok')).toEqual(ITEMS)
-    expect(fetchMock).toHaveBeenCalledWith('https://points.test/points/notifications?limit=30', { headers: { Authorization: 'Bearer tok' } })
+  it('asks with the vouch headers, at most 30', async () => {
+    expect(await lib.fetchPointsNotifications('https://points.test/', AUTH)).toEqual(ITEMS)
+    expect(fetchMock).toHaveBeenCalledWith('https://points.test/points/notifications?limit=30', { headers: AUTH })
   })
 
-  it('no server or no token asks nothing', async () => {
-    expect(await lib.fetchPointsNotifications('', 'tok')).toBeNull()
+  it('no server or no vouch asks nothing', async () => {
+    expect(await lib.fetchPointsNotifications('', AUTH)).toBeNull()
     expect(await lib.fetchPointsNotifications('https://points.test', null)).toBeNull()
     expect(fetchMock).not.toHaveBeenCalled()
   })
@@ -53,24 +53,25 @@ describe('fetchPointsNotifications', () => {
   it('an old server, no session or a guest is no list; a server error throws', async () => {
     for (const status of [404, 401, 403, 400]) {
       fetchMock.mockResolvedValueOnce(reply(status, {}))
-      expect(await lib.fetchPointsNotifications('https://points.test', 'tok')).toBeNull()
+      expect(await lib.fetchPointsNotifications('https://points.test', AUTH)).toBeNull()
     }
     fetchMock.mockResolvedValueOnce(reply(503, {}))
-    await expect(lib.fetchPointsNotifications('https://points.test', 'tok')).rejects.toThrow()
+    await expect(lib.fetchPointsNotifications('https://points.test', AUTH)).rejects.toThrow()
   })
 
   it('keeps only positive amounts with a time', async () => {
     fetchMock.mockResolvedValueOnce(reply(200, { items: [...ITEMS, { id: 'x', kind: 'spend', points: -5, at: T1 }, { id: 'y', kind: 'quest', points: 5 }] }))
-    expect((await lib.fetchPointsNotifications('https://points.test', 'tok')).map((i) => i.id)).toEqual(ITEMS.map((i) => i.id))
+    expect((await lib.fetchPointsNotifications('https://points.test', AUTH)).map((i) => i.id)).toEqual(ITEMS.map((i) => i.id))
   })
 })
 
 describe('usePointsNotifications', () => {
-  it('uses the silent session and counts what is after the cursor', async () => {
+  it('asks the points server with the vouch and counts what is after the cursor', async () => {
     h.cursor = Date.parse(T1)
     const { result } = run()
     await waitFor(() => expect(result.current.items).toHaveLength(2))
-    expect(getToken).toHaveBeenCalledWith('fan')
+    expect(h.vouch).toHaveBeenCalledWith('fan')
+    expect(fetchMock).toHaveBeenCalledWith('https://points.test/points/notifications?limit=30', { headers: AUTH })
     expect(result.current.items.map((i) => i.seen)).toEqual([false, true])
     expect(result.current.unseenCount).toBe(1)
   })
@@ -83,12 +84,7 @@ describe('usePointsNotifications', () => {
     expect(result.current.unseenCount).toBe(0)
   })
 
-  it('outside the provider, without a points server or signed out: nothing, no request', async () => {
-    h.hangout = null
-    expect(run().result.current).toEqual({ items: [], unseenCount: 0 })
-    h.hangout = { pointsApiUrl: '', silentPointsToken: getToken }
-    expect(run().result.current).toEqual({ items: [], unseenCount: 0 })
-    h.hangout = { pointsApiUrl: 'https://points.test', silentPointsToken: getToken }
+  it('signed out: nothing, no request', async () => {
     expect(run(null).result.current).toEqual({ items: [], unseenCount: 0 })
     await new Promise((r) => setTimeout(r, 10))
     expect(fetchMock).not.toHaveBeenCalled()
@@ -102,10 +98,10 @@ describe('usePointsNotifications', () => {
     expect(result.current).toEqual({ items: [], unseenCount: 0 })
   })
 
-  it('no silent session asks the points server nothing', async () => {
-    getToken.mockResolvedValue(null)
+  it('no vouch asks the points server nothing', async () => {
+    h.vouch.mockResolvedValue(null)
     const { result } = run()
-    await waitFor(() => expect(getToken).toHaveBeenCalled())
+    await waitFor(() => expect(h.vouch).toHaveBeenCalled())
     await new Promise((r) => setTimeout(r, 10))
     expect(fetchMock).not.toHaveBeenCalled()
     expect(result.current.items).toEqual([])

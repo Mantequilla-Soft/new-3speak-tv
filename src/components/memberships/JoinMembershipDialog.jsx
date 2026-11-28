@@ -4,7 +4,6 @@ import DialogShell from '../modal/DialogShell';
 import { Banner, Button, ChoiceCard, Segmented } from '../v2/ui';
 import { Icon } from '../v2/Icon';
 import { useAppStore } from '../../lib/store';
-import { useHangoutOptional } from '../../context/HangoutContext';
 import { formatDate, formatNumber } from '../../i18n';
 import { toastIn } from '../../utils/toast';
 import { callSubsContract, pollTxStatus } from '../../utils/vscContract';
@@ -55,8 +54,6 @@ export function perkLines(t, settings) {
 export default function JoinMembershipDialog({ open, onClose, channel }) {
   const { t } = useTranslation();
   const user = useAppStore((s) => s.user);
-  const hangout = useHangoutOptional();
-  const login = hangout?.pointsLogin || hangout?.retryLogin;
   const refresh = useRefreshMemberships();
   const { data: settings, isLoading } = useMembershipSettings(open ? channel : null);
   const { data: membership } = useMembershipCheck(open ? channel : null, user);
@@ -88,7 +85,7 @@ export default function JoinMembershipDialog({ open, onClose, channel }) {
     try {
       if (shownAsset === '3sp') {
         const out = await joinWithPoints({
-          login, user, channel, offerId: offer.offerId, interval: plan.interval,
+          user, channel, offerId: offer.offerId, interval: plan.interval,
           onPending: () => setPhase('pending'),
         });
         if (!out.ok) {

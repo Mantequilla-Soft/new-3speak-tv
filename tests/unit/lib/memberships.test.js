@@ -17,6 +17,10 @@ vi.mock('../../../src/utils/vscContract', () => ({
   depositAndCallContract: vi.fn(async () => ({ success: true, result: 'tx2' })),
 }))
 
+// The session vouch the points server reads (utils/pointsApi.js pointsAuthHeaders).
+const vouch = vi.hoisted(() => ({ fn: null }))
+vi.mock('../../../src/lib/podcastProgress', () => ({ sessionVouch: (...a) => vouch.fn(...a) }))
+
 const M = await import('../../../src/lib/memberships.js')
 const vsc = await import('../../../src/utils/vscContract')
 
@@ -25,6 +29,7 @@ const json = (body, status = 200) => ({ ok: status >= 200 && status < 300, statu
 beforeEach(() => {
   M.forgetMemberships()
   vi.unstubAllGlobals()
+  vouch.fn = vi.fn(async (user) => ({ user, signature: 'SIG', timestamp: 7 }))
 })
 
 describe('assets and prices', () => {
@@ -211,8 +216,7 @@ describe('signed saves', () => {
 describe('points and early access', () => {
   it('a 409 token_required becomes the clear message', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => json({ code: 'token_required', message: 'token off' }, 409)))
-    const login = vi.fn(async () => 'TOKEN')
-    const out = await M.joinWithPoints({ login, user: 'badadib', channel: 'someone', offerId: 3, interval: 'monthly' })
+    const out = await M.joinWithPoints({ user: 'badadib', channel: 'someone', offerId: 3, interval: 'monthly' })
     expect(out).toMatchObject({ ok: false, code: 'token_required' })
     expect(M.payFailText(out)).toBe('Paying with 3Speak Points opens soon. Use HBD or HIVE for now.')
     expect(M.payFailText({ code: 'sign', message: 'User cancelled' })).toBeNull()
@@ -221,18 +225,24 @@ describe('points and early access', () => {
   it('posts the join and the post unlock to the points routes', async () => {
     const fetch = vi.fn(async () => json({ ok: true }))
     vi.stubGlobal('fetch', fetch)
-    const login = vi.fn(async () => 'TOKEN')
-    expect((await M.joinWithPoints({ login, user: 'badadib', channel: 'Creator', offerId: '3', interval: 'yearly' })).ok).toBe(true)
+    expect((await M.joinWithPoints({ user: 'badadib', channel: 'Creator', offerId: '3', interval: 'yearly' })).ok).toBe(true)
     expect(fetch.mock.calls[0][0]).toMatch(/\/points\/memberships\/join$/)
+    // As the signed-in account, with the session vouch (no points session).
+    expect(fetch.mock.calls[0][1].headers).toMatchObject({ 'X-Points-User': 'badadib', 'X-Points-Signature': 'SIG', 'X-Points-Timestamp': '7' })
+    expect(vouch.fn).toHaveBeenCalledWith('badadib')
     expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({ channel: 'creator', offerId: 3, interval: 'yearly' })
-    await M.buyPostWithPoints({ login, user: 'badadib', author: 'creator', permlink: 'v1' })
+    await M.buyPostWithPoints({ user: 'badadib', author: 'creator', permlink: 'v1' })
     expect(fetch.mock.calls[1][0]).toMatch(/\/points\/posts\/buy$/)
     expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({ author: 'creator', permlink: 'v1' })
   })
 
-  it('no points session is its own answer', async () => {
-    const out = await M.joinWithPoints({ login: vi.fn(async () => null), user: 'badadib', channel: 'c', offerId: 1, interval: 'monthly' })
+  it('no session vouch is its own answer, and asks the points server nothing', async () => {
+    vouch.fn = vi.fn(async () => null)
+    const fetch = vi.fn(async () => json({ ok: true }))
+    vi.stubGlobal('fetch', fetch)
+    const out = await M.joinWithPoints({ user: 'badadib', channel: 'c', offerId: 1, interval: 'monthly' })
     expect(out).toEqual({ ok: false, code: 'session' })
+    expect(fetch).not.toHaveBeenCalled()
   })
 
   it('sends public_at only on a members-only upload with a valid date', () => {

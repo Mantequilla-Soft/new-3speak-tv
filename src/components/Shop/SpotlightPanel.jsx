@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Button, Field, Icon } from '../v2/ui';
 import { formatDate, formatNumber } from '../../i18n';
-import { pointsApiBase } from '../../utils/pointsApi';
+import { pointsApiBase, pointsAuthHeaders } from '../../utils/pointsApi';
 import { parseVideoRef, useShopAction } from './useShopAction';
 
 /**
@@ -21,10 +21,13 @@ export default function SpotlightPanel({ balance }) {
 
   useEffect(() => {
     let gone = false;
-    fetch(`${pointsApiBase()}/points/spotlight`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    // Signed in, the vouch lets the server mark the top bid as `mine`.
+    (user ? pointsAuthHeaders(user) : Promise.resolve(null))
+      .then((auth) => fetch(`${pointsApiBase()}/points/spotlight`, auth ? { headers: auth } : undefined))
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null)
       .then((s) => { if (!gone) setState(s); });
     return () => { gone = true; };
-  }, [rev]);
+  }, [rev, user]);
 
   if (!state) return <div className="shop-panel"><p className="v2-meta">{t('shop.loading')}</p></div>;
   const need = state.top ? state.top.bid + state.step : state.min;

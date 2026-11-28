@@ -1,5 +1,5 @@
 /**
- * How the points shop's cosmetics look (hangouts GET /points/shop `cosmetics`
+ * How the points shop's cosmetics look (checker GET /points/shop `cosmetics`
  * says what exists and what each costs; GET /users/:account/cosmetics what an
  * account owns and wears). The live room's chat (the hangouts SDK) draws the
  * same colours and badges.
@@ -32,7 +32,7 @@ export function wornLook(view) {
   return out;
 }
 
-// ── what an account wears (hangouts GET /users/:account/cosmetics) ─────────
+// ── what an account wears (checker GET /users/:account/cosmetics) ─────────
 
 const cache = new Map();
 const TTL_MS = 60_000;

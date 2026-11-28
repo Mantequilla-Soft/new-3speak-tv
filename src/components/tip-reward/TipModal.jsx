@@ -23,7 +23,6 @@ import { recurrentTransferOp, stopRecurrentTransferOp, findMonthlySupport, forma
 import { LIGHTNING_PRESETS, requestLightningInvoice, isLightningInvoicePaid, hasWebln, payWithWebln, fetchLightningReceiver } from '../../lib/lightningTip';
 import { boostMemo, boostWallKey } from '../../lib/boosts';
 import { usePointsAwardsConfig, usePointsInfo } from '../Wallet/channelPoints';
-import { useHangoutOptional } from '../../context/HangoutContext';
 import { sendPoints } from '../../lib/pointsTransfer';
 
 const POINTS_PRESETS = [100, 500, 1000, 5000];
@@ -85,9 +84,7 @@ const TipModal = ({ recipient, permlink, memoLink, onClose, variant, boost = fal
   // 'points' = a points tip (3Speak Points straight to the creator's balance,
   // lib/pointsTransfer.js): signed in, not to yourself, not a Boost, and only
   // when the points server sends points between accounts.
-  const hangout = useHangoutOptional();
-  const pointsLogin = hangout?.pointsLogin || hangout?.retryLogin;
-  const canPoints = !isPage && !boost && !!activetUser && activetUser !== recipient && !!pointsLogin;
+  const canPoints = !isPage && !boost && !!activetUser && activetUser !== recipient;
   const pointsInfo = usePointsInfo(canPoints ? activetUser : null);
   const pointsConfig = usePointsAwardsConfig(!!pointsInfo);
   const pointsTips = canPoints && !!pointsInfo && !!pointsConfig?.transfer;
@@ -340,7 +337,6 @@ const TipModal = ({ recipient, permlink, memoLink, onClose, variant, boost = fal
     setSendingPoints(true);
     try {
       const outcome = await sendPoints({
-        login: pointsLogin,
         user: activetUser,
         to: recipient,
         amount: pointsNum,

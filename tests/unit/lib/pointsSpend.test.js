@@ -1,8 +1,13 @@
-// Spending 3Speak Points on the live server (src/lib/pointsSpend.js): done at
+// Spending 3Speak Points on the points server (src/lib/pointsSpend.js): done at
 // once, a 428 the wallet signs and the request goes again with burnTx, a 202
 // followed on GET /points/spends/:id, and errors as { ok: false, message, code }.
-import { describe, it, expect, vi } from 'vitest'
-import { spendPoints, walletSigner } from '../../../src/lib/pointsSpend.js'
+import { describe, it, expect, vi, afterEach } from 'vitest'
+
+// The session vouch (utils/pointsApi.js pointsAuthHeaders reads it).
+const vouch = vi.hoisted(() => ({ fn: async (user) => ({ user, signature: 'SIG', timestamp: 7 }) }))
+vi.mock('../../../src/lib/podcastProgress', () => ({ sessionVouch: (...a) => vouch.fn(...a) }))
+
+import { spendPoints, spendPointsAs, walletSigner } from '../../../src/lib/pointsSpend.js'
 
 const API = 'https://live.example'
 const answer = (status, body) => ({ ok: status >= 200 && status < 300, status, json: async () => body })
@@ -114,5 +119,29 @@ describe('walletSigner', () => {
     await expect(walletSigner(async () => ({ success: false, error: 'Rejected' }))([])).rejects.toThrow('Rejected')
     await expect(walletSigner(async () => ({ success: true }))([])).rejects.toThrow('The wallet did not sign.')
     expect(walletSigner(undefined)).toBeUndefined()
+  })
+})
+
+describe('spendPointsAs', () => {
+  const AUTH = { 'X-Points-User': 'badadib', 'X-Points-Signature': 'SIG', 'X-Points-Timestamp': '7' }
+  afterEach(() => { vi.unstubAllEnvs(); vouch.fn = async (user) => ({ user, signature: 'SIG', timestamp: 7 }) })
+
+  it('posts to the points server as the user, with the vouch headers on the spend and on its poll', async () => {
+    vi.stubEnv('VITE_POINTS_API_URL', 'https://points.test/')
+    const f = fetchQueue(answer(202, { pending: true, spendId: 's 1' }), answer(200, { status: 'ok', promotedUntil: 'x' }))
+    const out = await spendPointsAs({ user: 'badadib', path: '/points/promote', body: { days: 1 } })
+    expect(out).toEqual({ ok: true, body: { status: 'ok', promotedUntil: 'x' } })
+    expect(f.mock.calls[0][0]).toBe('https://points.test/points/promote')
+    expect(f.mock.calls[0][1].headers).toEqual({ 'Content-Type': 'application/json', ...AUTH })
+    expect(f.mock.calls[1][0]).toBe('https://points.test/points/spends/s%201')
+    expect(f.mock.calls[1][1].headers).toEqual(AUTH)
+  }, 10000)
+
+  it('without a vouch: code session, nothing sent', async () => {
+    vouch.fn = async () => null
+    const f = fetchQueue()
+    expect(await spendPointsAs({ user: 'badadib', path: '/points/transfer', body: {} })).toEqual({ ok: false, code: 'session' })
+    expect(await spendPointsAs({ user: '', path: '/points/transfer', body: {} })).toEqual({ ok: false, code: 'session' })
+    expect(f).not.toHaveBeenCalled()
   })
 })

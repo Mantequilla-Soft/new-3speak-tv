@@ -1,13 +1,14 @@
 import { useEffect } from 'react';
 import { isStandalone } from '../utils/pwaInstall';
+import { pointsAuthHeaders } from '../utils/pointsApi';
 
 /**
- * The once-ever points for using the installed app (hangouts POST /points/pwa).
+ * The once-ever points for using the installed app (checker POST /points/pwa).
  * This is the one award the app claims itself, so the server pays it once per
  * account at most. Only when the app runs installed (display-mode standalone,
- * or navigator.standalone on iOS) and someone is signed in: a silent hangouts
- * session (never a wallet popup), then the claim, once per account from this
- * browser. Without a session nothing happens; the next load tries again.
+ * or navigator.standalone on iOS) and someone is signed in: the session vouch
+ * (utils/pointsApi.js, never a wallet popup), then the claim, once per account
+ * from this browser. Without a vouch nothing happens; the next load tries again.
  */
 
 const KEY = 'points-pwa:';
@@ -28,19 +29,19 @@ function remember(user, value) {
   try { localStorage.setItem(KEY + user, value); } catch { /* private mode: the server pays once anyway */ }
 }
 
-/** `getToken(user)` resolves a hangouts session token or null. */
-export default function usePwaPoints({ apiUrl, user, authenticated, getToken, standalone = isStandalone }) {
+/** `getHeaders(user)` resolves the points auth headers or null (pointsAuthHeaders). */
+export default function usePwaPoints({ apiUrl, user, authenticated, getHeaders = pointsAuthHeaders, standalone = isStandalone }) {
   useEffect(() => {
     if (!apiUrl || !authenticated || !user || !standalone() || !shouldClaim(user, Date.now())) return undefined;
     let gone = false;
     // After the page settled, and after the day's sign-in claim.
     const t = setTimeout(async () => {
       try {
-        const token = await getToken(user);
-        if (gone || !token) return;
+        const auth = await getHeaders(user);
+        if (gone || !auth) return;
         const res = await fetch(`${apiUrl.replace(/\/+$/, '')}/points/pwa`, {
           method: 'POST',
-          headers: { Authorization: `Bearer ${token}` },
+          headers: auth,
         });
         // Paid now, or paid before (409): done for good.
         if (res.ok || res.status === 409) remember(user, 'done');
@@ -48,5 +49,5 @@ export default function usePwaPoints({ apiUrl, user, authenticated, getToken, st
       } catch { /* offline or no session: the next load tries again */ }
     }, DELAY_MS);
     return () => { gone = true; clearTimeout(t); };
-  }, [apiUrl, user, authenticated, getToken, standalone]);
+  }, [apiUrl, user, authenticated, getHeaders, standalone]);
 }

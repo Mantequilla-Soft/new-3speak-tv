@@ -27,6 +27,9 @@ vi.mock('../../../src/hive-api/aioha', () => ({
   isManteAuthLogin: () => wallet.mante,
 }))
 vi.mock('../../../src/utils/config', () => ({ EMBED_API_KEY: 'app-key' }))
+// 3Speak Points ask with the session vouch (utils/pointsApi.js), not a hangouts session.
+const vouch = vi.hoisted(() => ({ fn: async (user) => ({ user, signature: 'SIG', timestamp: 7 }) }))
+vi.mock('../../../src/lib/podcastProgress', () => ({ sessionVouch: (...a) => vouch.fn(...a) }))
 vi.mock('../../../src/lib/store', async () => {
   const { create } = await import('zustand')
   return { useAppStore: create(() => ({ user: null, authenticated: false })) }
@@ -433,6 +436,28 @@ describe('remembered tokens (tokenStorage)', () => {
     await act(async () => { await result.current.retryLogin() })
     expect(custom.read).toHaveBeenCalledWith('badadib')
     expect(custom.write).toHaveBeenCalledWith('badadib', 'tok-badadib')
+  })
+})
+
+describe('3Speak Points', () => {
+  it('are not on the hangouts session: the day\'s point goes to the points server with the vouch', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    try {
+      vi.stubEnv('VITE_POINTS_API_URL', 'https://points.test')
+      await load({ enabled: false })
+      store.setState({ user: 'badadib', authenticated: true })
+      const { result } = mount()
+      expect(result.current.pointsLogin).toBeUndefined()
+      await act(async () => { await vi.advanceTimersByTimeAsync(6000) })
+      expect(fetchMock).toHaveBeenCalledWith('https://points.test/points/daily', {
+        method: 'POST',
+        headers: { 'X-Points-User': 'badadib', 'X-Points-Signature': 'SIG', 'X-Points-Timestamp': '7' },
+      })
+      expect(sdk.loginWithSignFn).not.toHaveBeenCalled()
+      expect(signCalls()).toHaveLength(0)
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })
 

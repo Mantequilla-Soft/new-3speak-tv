@@ -4,7 +4,6 @@ import DialogShell from '../modal/DialogShell';
 import { Banner, Button } from '../v2/ui';
 import { Icon } from '../v2/Icon';
 import { useAppStore } from '../../lib/store';
-import { useHangoutOptional } from '../../context/HangoutContext';
 import { formatNumber } from '../../i18n';
 import { toastIn } from '../../utils/toast';
 import {
@@ -29,8 +28,6 @@ const toast = toastIn('Memberships');
 export default function UnlockDialog({ open, onClose, title, sub, sale, target, doneText, onDone }) {
   const { t } = useTranslation();
   const user = useAppStore((s) => s.user);
-  const hangout = useHangoutOptional();
-  const login = hangout?.pointsLogin || hangout?.retryLogin;
   const [phase, setPhase] = useState('idle'); // idle | approve | confirming | pending | done | error
   const [seconds, setSeconds] = useState(0);
   const [error, setError] = useState(null);
@@ -44,7 +41,7 @@ export default function UnlockDialog({ open, onClose, title, sub, sale, target, 
     setPhase('approve');
     try {
       if (asset === '3sp') {
-        const args = { login, user, onPending: () => setPhase('pending') };
+        const args = { user, onPending: () => setPhase('pending') };
         const out = target?.playlistId
           ? await buyPlaylistWithPoints({ ...args, channel: target.channel, playlistId: target.playlistId })
           : await buyPostWithPoints({ ...args, author: target.author, permlink: target.permlink });

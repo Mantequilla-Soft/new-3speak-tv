@@ -2,8 +2,8 @@
 // "Promote this video" (components/Promote/PromoteModal.jsx), issue #580: prices
 // and the balance must never sit at "…" for good. A failed or hung load says so
 // and offers Retry. Paying with 3Speak Points: the option shows only when the
-// live server sells it and someone is signed in, and the spend follows the
-// 428 sign / 202 pending protocol (lib/pointsSpend.js).
+// points server sells it and someone is signed in, the spend goes as the
+// session vouch and follows the 428 sign / 202 pending protocol (lib/pointsSpend.js).
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { screen, waitFor, within } from '@testing-library/react'
 import { renderWithProviders } from './_render.jsx'
@@ -15,7 +15,7 @@ vi.mock('axios', async (importOriginal) => {
 })
 vi.mock('../../../src/hive-api/api', () => ({ fetchBalances: (...a) => m.balances(...a) }))
 vi.mock('../../../src/hive-api/aioha', () => ({ transferWithAioha: vi.fn(), isLoggedIn: () => true, broadcastWithAioha: (...a) => m.broadcast(...a) }))
-vi.mock('../../../src/context/HangoutContext', () => ({ useHangoutOptional: () => m.hangout }))
+vi.mock('../../../src/lib/podcastProgress', () => ({ sessionVouch: (...a) => m.vouch(...a) }))
 vi.mock('../../../src/components/Wallet/channelPoints', () => ({ usePointsInfo: (user) => (user ? m.points : null) }))
 // The module makes its toast once, at import: each call goes to this test's m.toast.
 vi.mock('../../../src/utils/toast', () => ({ toastIn: () => new Proxy({}, { get: (_, k) => (...a) => m.toast[k](...a) }) }))
@@ -36,7 +36,7 @@ beforeEach(() => {
   useAppStore.setState({ user: 'badadib', authenticated: true })
   m.get = vi.fn(quoteOk)
   m.balances = vi.fn(async () => ({ hbd: 10, hive: 20 }))
-  m.hangout = null
+  m.vouch = vi.fn(async (user) => ({ user, signature: 'SIG', timestamp: 7 }))
   m.points = null
   m.broadcast = vi.fn()
   m.toast = { error: vi.fn(), success: vi.fn(), info: vi.fn(), message: vi.fn() }
@@ -114,26 +114,24 @@ describe('promoting with 3Speak Points', () => {
   )
 
   beforeEach(() => {
-    vi.stubEnv('VITE_HANGOUTS_API_URL', LIVE)
-    m.hangout = { retryLogin: vi.fn(async () => 'tok') }
+    vi.stubEnv('VITE_POINTS_API_URL', LIVE)
     m.points = { balance: 20000 }
     onPromoted = vi.fn()
     onClose = vi.fn()
   })
 
-  it('offers Points next to HBD and HIVE when the live server sells it', async () => {
+  it('offers Points next to HBD and HIVE when the points server sells it', async () => {
     liveServer()
     mountPoints()
     expect(await pointsTab()).toBeInTheDocument()
     expect(screen.getByRole('tab', { name: 'HBD' })).toBeInTheDocument()
   })
 
-  it('shows no Points option without a quote route, a disabled quote, a sign-in or a live session', async () => {
+  it('shows no Points option without a quote route, a disabled quote or a sign-in', async () => {
     const cases = [
       () => liveServer({ quoteStatus: 404 }),
       () => liveServer({ quote: { per24h: 5000, maxDays: 7, enabled: false } }),
       () => { liveServer(); useAppStore.setState({ user: null, authenticated: false }) },
-      () => { liveServer(); m.hangout = null },
     ]
     for (const setup of cases) {
       setup()
@@ -167,7 +165,7 @@ describe('promoting with 3Speak Points', () => {
     expect(screen.getByRole('button', { name: /Not enough points/ })).toBeDisabled()
   })
 
-  it('pays with the live session and hands back promotedUntil', async () => {
+  it('pays as the session vouch and hands back promotedUntil', async () => {
     const f = liveServer()
     const until = future()
     const { user } = mountPoints()
@@ -176,22 +174,24 @@ describe('promoting with 3Speak Points', () => {
     await user.click(screen.getByRole('button', { name: /Promote for 5,000 points/ }))
     await waitFor(() => expect(onPromoted).toHaveBeenCalledWith(until))
     expect(onClose).toHaveBeenCalled()
-    expect(m.hangout.retryLogin).toHaveBeenCalledWith('badadib', { interactive: false })
+    expect(m.vouch).toHaveBeenCalledWith('badadib')
     const [, init] = promoteCalls(f)[0]
-    expect(init.headers).toMatchObject({ Authorization: 'Bearer tok' })
+    expect(init.headers).toMatchObject({ 'X-Points-User': 'badadib', 'X-Points-Signature': 'SIG', 'X-Points-Timestamp': '7' })
+    expect(init.headers.Authorization).toBeUndefined()
     expect(JSON.parse(init.body)).toEqual({ author: 'badadib', permlink: 'abc', days: 1 })
     expect(m.toast.success).toHaveBeenCalled()
   })
 
-  it('asks the wallet for a session when the silent sign-in gives none', async () => {
-    liveServer()
-    m.hangout.retryLogin = vi.fn(async (_u, { interactive }) => (interactive ? 'tok2' : null))
+  it('without a session vouch says so, sends nothing and never asks the wallet', async () => {
+    const f = liveServer()
+    m.vouch = vi.fn(async () => null)
     const { user } = mountPoints()
     await user.click(await pointsTab())
-    posts.push(json(201, { promotedUntil: future() }))
     await user.click(screen.getByRole('button', { name: /Promote for/ }))
-    await waitFor(() => expect(onPromoted).toHaveBeenCalled())
-    expect(m.hangout.retryLogin).toHaveBeenLastCalledWith('badadib', { interactive: true })
+    await waitFor(() => expect(m.toast.error).toHaveBeenCalledWith('Could not sign in to 3Speak Points. Please try again.'))
+    expect(promoteCalls(f)).toHaveLength(0)
+    expect(m.broadcast).not.toHaveBeenCalled()
+    expect(onPromoted).not.toHaveBeenCalled()
   })
 
   it('has the wallet sign the burn on a 428 and sends it again with burnTx', async () => {

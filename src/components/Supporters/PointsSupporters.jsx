@@ -7,7 +7,7 @@ import { pointsApiBase } from '../../utils/pointsApi';
 import './Supporters.scss';
 
 /**
- * A channel's top supporters in 3Speak Points this month (hangouts GET
+ * A channel's top supporters in 3Speak Points this month (checker GET
  * /channels/:owner/supporters): points boosts, points tips and points sent,
  * and what viewers spent in its streams. Nothing shows without any.
  */
@@ -46,7 +46,7 @@ export default function PointsSupporters({ channel }) {
 
 /**
  * The monthly board of who spent the most 3Speak Points on other people's
- * channels (hangouts GET /points/supporters), for the leaderboard page.
+ * channels (checker GET /points/supporters), for the leaderboard page.
  */
 export function PointsSupportersBoard() {
   const { t } = useTranslation();

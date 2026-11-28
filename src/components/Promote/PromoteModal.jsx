@@ -6,10 +6,9 @@ import { CHECKER_URL, CHECKER_API_KEY, selfPromoEnabledFor } from '../../utils/c
 import { transferWithAioha, isLoggedIn, broadcastWithAioha } from '../../hive-api/aioha';
 import { fetchBalances } from '../../hive-api/api';
 import { useAppStore } from '../../lib/store';
-import { spendPoints, walletSigner } from '../../lib/pointsSpend';
+import { spendPointsAs, walletSigner } from '../../lib/pointsSpend';
 import { pointsApiBase, notifyPointsChanged } from '../../utils/pointsApi';
 import { usePointsInfo } from '../Wallet/channelPoints';
-import { useHangoutOptional } from '../../context/HangoutContext';
 import { formatNumber } from '../../i18n';
 import AdWizardModal from './AdWizardModal';
 import { Button, Segmented, Banner } from '../v2/ui';
@@ -32,8 +31,8 @@ const withTimeout = (promise, ms) => new Promise((resolve, reject) => {
   promise.then((v) => { clearTimeout(id); resolve(v); }, (e) => { clearTimeout(id); reject(e); });
 });
 
-// 3Speak Points are spent on the points server (utils/pointsApi.js), the
-// session token comes from HangoutContext (pointsLogin).
+// 3Speak Points are spent on the points server (utils/pointsApi.js, the
+// checker), as the signed-in account (the session vouch, no wallet prompt).
 const pointsApi = () => pointsApiBase();
 const POINTS = 'POINTS';
 
@@ -82,14 +81,10 @@ export default function PromoteModal({ open, onClose, author, permlink, promoted
   const [pointsSlow, setPointsSlow] = useState(false);
 
   const { user: me, authenticated } = useAppStore();
-  const hangout = useHangoutOptional();
   const post = usePostThumb(author, permlink, open);
 
-  // Points need a signed-in account and a way to get its live server session.
-  // The points server's session (HangoutContext pointsLogin; the hangouts one
-  // on a context without it).
-  const pointsLogin = hangout?.pointsLogin || hangout?.retryLogin;
-  const pointsAvailable = !!(pointsQuote && me && authenticated && pointsLogin);
+  // Points need a signed-in account (and the points server's price).
+  const pointsAvailable = !!(pointsQuote && me && authenticated);
   const pointsInfo = usePointsInfo(open && pointsAvailable ? me : null);
   const pointsBalance = typeof pointsInfo?.balance === 'number' ? pointsInfo.balance : null;
   // What is paid with: a Points pick falls back to HBD once points are gone.
@@ -219,23 +214,18 @@ export default function PromoteModal({ open, onClose, author, permlink, promoted
     }
   };
 
-  // Points: the live server burns them, then the checker extends promotedUntil.
-  // Sign in there silently first (the @threespeak signature), then with the
-  // wallet; a 428 asks the wallet to sign the burn, a 202 is followed until done.
+  // Points: the points server burns them and extends promotedUntil. It knows
+  // who asks from the session vouch (never a wallet prompt); a 428 asks the
+  // wallet to sign the burn, a 202 is followed until done.
   const handlePointsPromote = async () => {
-    if (!me || !pointsLogin) { toast.error(t('ads.promote.loginRequired')); return; }
+    if (!me) { toast.error(t('ads.promote.loginRequired')); return; }
     if (insufficient) { toast.error(t('ads.promote.notEnoughPoints')); return; }
     setBusy(true);
     try {
-      const token = (await pointsLogin(me, { interactive: false }))
-        || (await pointsLogin(me, { interactive: true }));
-      if (!token) { toast.error(t('ads.promote.pointsSignInFailed')); return; }
-      const api = pointsApi();
-      const outcome = await spendPoints({
-        apiBaseUrl: api,
-        url: `${api}/points/promote`,
+      const outcome = await spendPointsAs({
+        user: me,
+        path: '/points/promote',
         body: { author, permlink, days },
-        headers: () => ({ Authorization: `Bearer ${token}` }),
         sign: walletSigner((ops) => broadcastWithAioha(ops, 'posting')),
         onPending: () => toast.message(t('ads.promote.pointsPending')),
       });
@@ -246,6 +236,7 @@ export default function PromoteModal({ open, onClose, author, permlink, promoted
           ineligible: t('ads.promote.pointsIneligible'),
           timeout: t('ads.promote.pointsTimeout'),
         };
+        if (outcome.code === 'session') { toast.error(t('ads.promote.pointsSignInFailed')); return; }
         if (outcome.code === 'sign' && /cancel|reject|denied/i.test(outcome.message || '')) return;
         toast.error(byCode[outcome.code] || outcome.message || t('ads.promote.failed'));
         return;

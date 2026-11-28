@@ -6,7 +6,7 @@
  *   (colour, badge, months) drawn next to member names, paid playlists.
  * - The Okinoko subs contract holds the money: a creator's offer per asset
  *   (create_offer), a member's payment (pay_offer, the same flow as 3Speak Pro).
- * - Paying with 3Speak Points goes through the points server (hangouts
+ * - Paying with 3Speak Points goes through the points server (the checker's
  *   POST /points/memberships/join), which signs the token approve + pay_offer.
  *
  * Settings and paid playlists are saved with a signed PUT: the creator's posting
@@ -23,8 +23,8 @@ import {
   depositAndCallContract,
   IS_VSC_TESTNET,
 } from '../utils/vscContract';
-import { spendPoints, walletSigner } from './pointsSpend';
-import { pointsApiBase, notifyPointsChanged } from '../utils/pointsApi';
+import { spendPointsAs, walletSigner } from './pointsSpend';
+import { notifyPointsChanged } from '../utils/pointsApi';
 import {
   broadcastWithAioha,
   signMessageWithAioha,
@@ -490,15 +490,11 @@ export async function payOfferNative({ user, offerId, interval, price, asset, on
 
 // ─── Paying with 3Speak Points (points server) ──────────────────────────────
 
-async function pointsCall({ login, user, path, body, sign, onPending }) {
-  const token = (await login(user, { interactive: false })) || (await login(user, { interactive: true }));
-  if (!token) return { ok: false, code: 'session' };
-  const api = pointsApiBase();
-  const out = await spendPoints({
-    apiBaseUrl: api,
-    url: `${api}${path}`,
+async function pointsCall({ user, path, body, sign, onPending }) {
+  const out = await spendPointsAs({
+    user,
+    path,
     body,
-    headers: () => ({ Authorization: `Bearer ${token}` }),
     sign: walletSigner(sign || ((ops) => broadcastWithAioha(ops, 'posting'))),
     onPending,
   });
@@ -507,13 +503,13 @@ async function pointsCall({ login, user, path, body, sign, onPending }) {
 }
 
 /** Join a channel with 3SP. Resolves { ok, body } or { ok: false, code, message } (code 'token_required' = not live yet). */
-export function joinWithPoints({ login, user, channel, offerId, interval, sign, onPending }) {
-  return pointsCall({ login, user, path: '/points/memberships/join', body: { channel: cleanAccount(channel), offerId: Number(offerId), interval }, sign, onPending });
+export function joinWithPoints({ user, channel, offerId, interval, sign, onPending }) {
+  return pointsCall({ user, path: '/points/memberships/join', body: { channel: cleanAccount(channel), offerId: Number(offerId), interval }, sign, onPending });
 }
 
 /** Buy a paid playlist of `channel` with 3SP (members only). Same answers as joinWithPoints. */
-export function buyPlaylistWithPoints({ login, user, channel, playlistId, sign, onPending }) {
-  return pointsCall({ login, user, path: '/points/playlists/buy', body: { channel: cleanAccount(channel), playlistId: String(playlistId) }, sign, onPending });
+export function buyPlaylistWithPoints({ user, channel, playlistId, sign, onPending }) {
+  return pointsCall({ user, path: '/points/playlists/buy', body: { channel: cleanAccount(channel), playlistId: String(playlistId) }, sign, onPending });
 }
 
 /** The message for a failed join or buy, or null when the user just closed the wallet. */
@@ -610,8 +606,8 @@ export function savePaidPost(channel, permlink, post) {
 }
 
 /** Unlock a post with 3SP. Same answers as joinWithPoints. */
-export function buyPostWithPoints({ login, user, author, permlink, sign, onPending }) {
-  return pointsCall({ login, user, path: '/points/posts/buy', body: { author: cleanAccount(author), permlink: String(permlink) }, sign, onPending });
+export function buyPostWithPoints({ user, author, permlink, sign, onPending }) {
+  return pointsCall({ user, path: '/points/posts/buy', body: { author: cleanAccount(author), permlink: String(permlink) }, sign, onPending });
 }
 
 /**

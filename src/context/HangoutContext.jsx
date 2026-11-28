@@ -5,7 +5,7 @@ import { useAppStore } from '../lib/store';
 import aioha, { isManteAuthLogin } from '../hive-api/aioha';
 import useDailyPoints from '../hooks/useDailyPoints';
 import usePwaPoints from '../hooks/usePwaPoints';
-import { POINTS_API_SEPARATE, pointsApiBase } from '../utils/pointsApi';
+import { pointsApiBase } from '../utils/pointsApi';
 
 const HangoutContext = createContext(undefined);
 
@@ -123,24 +123,6 @@ async function verifySessionToken(token) {
   } catch {
     return true;
   }
-}
-
-// A points server of its own (VITE_POINTS_API_URL, preview): its own session,
-// signed the same way, kept for this page load per account.
-const pointsSessions = new Map();
-let pointsClient = null;
-async function loginToPointsServer(user, interactive) {
-  if (pointsSessions.has(user)) return pointsSessions.get(user);
-  pointsClient ??= new HangoutsApiClient({ baseUrl: pointsApiBase() });
-  let session;
-  try {
-    session = await loginWithSignFn(pointsClient, user, (challenge) => signOpenPodsChallengeViaThreespeak(challenge, user));
-  } catch (err) {
-    if (!(interactive && canSignClientSide())) throw err;
-    session = await loginWithAioha(pointsClient, aioha, user);
-  }
-  pointsSessions.set(user, session.token);
-  return session.token;
 }
 
 // No-op stub when the OpenPods API URL isn't configured, so the rest of the
@@ -377,25 +359,12 @@ export function HangoutContextProvider({ children, tokenStorage = 'none' }) {
     }
   }, [authenticated, user]);
 
-  // A session on the points server: the hangouts session, unless points have
-  // a server of their own (utils/pointsApi.js). Null when it cannot be had.
-  const pointsLogin = useCallback(async (requestedUser = user, { interactive = true } = {}) => {
-    if (!POINTS_API_SEPARATE) return loginToHangouts(requestedUser, { interactive });
-    if (!authenticated || !requestedUser) return null;
-    try {
-      return await loginToPointsServer(requestedUser, interactive);
-    } catch (err) {
-      console.error('[Points] Session auth failed:', err);
-      return null;
-    }
-  }, [authenticated, user, loginToHangouts]);
-  const pointsApiUrl = OPENPODS_ENABLED || POINTS_API_SEPARATE ? pointsApiBase() : '';
-
-  // The day's sign-in point (hangouts /points/daily), silently, once a day.
-  const silentToken = useCallback((u) => pointsLogin(u, { interactive: false }), [pointsLogin]);
-  useDailyPoints({ apiUrl: pointsApiUrl, user, authenticated, getToken: silentToken });
-  // The once-ever points for using the installed app (hangouts /points/pwa).
-  usePwaPoints({ apiUrl: pointsApiUrl, user, authenticated, getToken: silentToken });
+  // 3Speak Points live on the checker (utils/pointsApi.js), which knows who
+  // asks from the session vouch: no points session here, never a wallet popup.
+  // The day's sign-in point (POST /points/daily), silently, once a day.
+  useDailyPoints({ apiUrl: pointsApiBase(), user, authenticated });
+  // The once-ever points for using the installed app (POST /points/pwa).
+  usePwaPoints({ apiUrl: pointsApiBase(), user, authenticated });
 
   return (
     <HangoutContext.Provider value={{
@@ -405,12 +374,6 @@ export function HangoutContextProvider({ children, tokenStorage = 'none' }) {
       sessionToken,
       sessionLoading,
       retryLogin:     loginToHangouts,
-      pointsLogin,
-      // For points reads that must never prompt (the bell's points section,
-      // lib/pointsNotifications.js): the server's base URL ('' when points are
-      // off here) and the silent session.
-      pointsApiUrl,
-      silentPointsToken: silentToken,
       hangoutsUser:   user,
     }}>
       {children}

@@ -3,8 +3,8 @@ import { pointsApiBase, POINTS_CHANGED } from '../../utils/pointsApi';
 import { formatNumber } from '../../i18n';
 import { questTitle } from './pointsEarn';
 
-// Channel points from the live server's public routes (hangouts
-// routes/points): the balance card (PointsCard) and the movements in the
+// Channel points from the points server's public routes (the checker,
+// utils/pointsApi.js): the balance card (PointsCard) and the movements in the
 // wallet's Activity list (PointsHistory) read them from here.
 
 export const POINTS_PAGE = 20;
@@ -59,7 +59,7 @@ export const POINTS_KIND = {
   pwa: { icon: 'install_mobile', key: 'pwa' },
   party: { icon: 'celebration', key: 'party' },
   quest: { icon: 'checklist', key: 'quest' },
-  // Points sent to or from another account (hangouts POST /points/transfer):
+  // Points sent to or from another account (checker POST /points/transfer):
   // the ref is the other account, or the post a points tip was for. Channel
   // memberships move points this way too (hangouts lib/membershipPay.ts): the
   // payer's row has 'member:<channel>', 'post:<author>/<permlink>' or
@@ -255,7 +255,7 @@ function usePointsJson(path, select = asIs) {
 }
 
 /**
- * What every award is worth (hangouts GET /points/awards/config), for the earn
+ * What every award is worth (checker GET /points/awards/config), for the earn
  * explainer on the points card; null without it. `enabled` false skips it.
  */
 export function usePointsAwardsConfig(enabled = true) {
@@ -263,7 +263,7 @@ export function usePointsAwardsConfig(enabled = true) {
 }
 
 /**
- * The points shop's catalog (hangouts GET /points/shop): `{ items: { <item>:
+ * The points shop's catalog (checker GET /points/shop): `{ items: { <item>:
  * { enabled, price?, min?, ... } }, stickers, cosmetics, supporterMin }`, or
  * null without it (an older server). `enabled` false skips it.
  */
@@ -282,7 +282,7 @@ export function readPointsDouble(body, now = Date.now()) {
 }
 
 /**
- * The double points window (hangouts GET /points/events): { active, until? }
+ * The double points window (checker GET /points/events): { active, until? }
  * while every earning pays twice, else null (also without the route).
  */
 export function usePointsDouble(enabled = true) {
@@ -307,7 +307,7 @@ export function readPointsQuests(body) {
 }
 
 /**
- * `user`'s weekly quests (hangouts GET /points/quests?user=):
+ * `user`'s weekly quests (checker GET /points/quests?user=):
  * { week, quests: [{ id, kind, target, progress, done, points, titleKey }] },
  * or null while loading, for nobody and without the route.
  */
@@ -321,7 +321,7 @@ export function readPromoteQuote(body) {
   return body?.enabled && per24h > 0 ? { per24h, maxDays: Number(body.maxDays) || 7 } : null;
 }
 
-/** What promoting a video costs in points (hangouts GET /points/promote/quote), or null. */
+/** What promoting a video costs in points (checker GET /points/promote/quote), or null. */
 export function usePointsPromoteQuote(enabled = true) {
   return usePointsJson(enabled ? '/points/promote/quote' : null, readPromoteQuote);
 }

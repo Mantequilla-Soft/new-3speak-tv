@@ -6,13 +6,14 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import { renderWithProviders } from './_render.jsx'
 
-vi.mock('../../../src/utils/hangoutsEndpoints', () => ({ defaultEndpoint: () => ({ api: 'https://live.test' }) }))
 const { default: PointsDoubleBanner, PointsDoubleHint } = await import('../../../src/components/Wallet/PointsDouble.jsx')
 
 let response
 let calls
 beforeEach(() => {
   calls = []
+  // The points server (the checker in production).
+  vi.stubEnv('VITE_POINTS_API_URL', 'https://live.test')
   vi.stubGlobal('fetch', vi.fn(async (url) => { calls.push(url); return response }))
 })
 afterEach(() => vi.unstubAllGlobals())
