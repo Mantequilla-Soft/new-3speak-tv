@@ -151,7 +151,7 @@ describe('useStoryCreators', () => {
     expect(result.current).toEqual({
       storyCreators: [{ username: 'bob' }], currentUserHasStory: true, currentUserStreak: 3, isLoading: false,
     })
-    expect(lastQuery().queryKey).toEqual(['stories', 'alice', true])
+    expect(lastQuery().queryKey).toEqual(['stories', 'alice', true, false])
     expect(await lastQuery().queryFn()).toBe('payload')
     expect(h.axiosGet).toHaveBeenCalledWith('https://checker.test/stories', { params: { currentuser: 'alice', nsfw: 'true' } })
   })
@@ -163,6 +163,15 @@ describe('useStoryCreators', () => {
     expect(result.current).toEqual({ storyCreators: [], currentUserHasStory: false, currentUserStreak: 0, isLoading: true })
     await lastQuery().queryFn()
     expect(h.axiosGet).toHaveBeenCalledWith('https://checker.test/stories', { params: {} })
+  })
+
+  it('asks the checker to leave AI-flagged stories out when Hide AI-generated is on', async () => {
+    h.store = { user: 'alice', showNsfw: false, hideAi: true }
+    h.axiosGet.mockResolvedValue({ data: null })
+    renderHook(() => useStoryCreators())
+    expect(lastQuery().queryKey).toEqual(['stories', 'alice', false, true])
+    await lastQuery().queryFn()
+    expect(h.axiosGet).toHaveBeenCalledWith('https://checker.test/stories', { params: { currentuser: 'alice', hideai: '1' } })
   })
 })
 
@@ -222,9 +231,18 @@ describe('useStoryNotifications', () => {
     renderHook(() => useStoryNotifications(null))
     expect(lastQuery().enabled).toBe(false)
     renderHook(() => useStoryNotifications('me'))
-    expect(lastQuery()).toMatchObject({ enabled: true, queryKey: ['story-notifications', 'me', true] })
+    expect(lastQuery()).toMatchObject({ enabled: true, queryKey: ['story-notifications', 'me', true, false] })
     await lastQuery().queryFn()
     expect(h.axiosGet).toHaveBeenCalledWith('https://checker.test/stories/following', { params: { currentuser: 'me', nsfw: 'true' } })
+  })
+
+  it('passes Hide AI-generated on to the checker', async () => {
+    h.store = { hideAi: true }
+    h.axiosGet.mockResolvedValue({ data: { stories: [] } })
+    renderHook(() => useStoryNotifications('me'))
+    expect(lastQuery().queryKey).toEqual(['story-notifications', 'me', undefined, true])
+    await lastQuery().queryFn()
+    expect(h.axiosGet).toHaveBeenCalledWith('https://checker.test/stories/following', { params: { currentuser: 'me', hideai: '1' } })
   })
 })
 
