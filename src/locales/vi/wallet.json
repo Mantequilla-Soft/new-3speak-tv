@@ -79,6 +79,9 @@
       "sent": "Đã gửi",
       "points": "Điểm"
     },
+    "tabs": {
+      "hive": "Hive"
+    },
     "from": "Từ @{{user}}",
     "sentTo": "Đã gửi cho @{{user}}",
     "emptyTitle": "Chưa có gì ở đây",
@@ -221,7 +224,11 @@
       "invited": "Đã tham gia qua lời mời từ @{{user}}",
       "pwa": "Đã cài đặt ứng dụng",
       "party": "Tiệc xem chung trong buổi phát của bạn",
-      "quest": "Đã hoàn thành nhiệm vụ tuần: {{title}}"
+      "quest": "Đã hoàn thành nhiệm vụ tuần: {{title}}",
+      "transfer": "Điểm đã gửi hoặc nhận",
+      "sent": "Đã gửi cho @{{user}}",
+      "received": "Từ @{{user}}",
+      "tipSent": "Tip điểm cho @{{user}}"
     },
     "empty": "Chưa có biến động điểm nào.",
     "more": "Hiện thêm",
@@ -275,7 +282,26 @@
       "findLive": "Tìm buổi phát trực tiếp",
       "needMore": "cần thêm {{n}}",
       "from": "từ {{n}}",
-      "anyAmount": "bao nhiêu cũng được"
+      "anyAmount": "bao nhiêu cũng được",
+      "send": "Gửi điểm cho ai đó",
+      "tip": "Tip điểm cho nhà sáng tạo",
+      "sendNow": "Gửi điểm",
+      "findVideo": "Tìm video"
+    },
+    "send": {
+      "title": "Gửi điểm",
+      "sub": "Bạn có {{n}} điểm.",
+      "toLabel": "Đến (tài khoản Hive)",
+      "amountLabel": "Bao nhiêu điểm",
+      "button": "Gửi {{n}} điểm",
+      "badName": "Nhập tên tài khoản Hive.",
+      "notYourself": "Bạn không thể gửi điểm cho chính mình.",
+      "badAmount": "Gửi ít nhất 1 điểm.",
+      "tooMany": "Bạn chỉ có {{n}} điểm.",
+      "noAccount": "Không có tài khoản Hive @{{user}}.",
+      "pending": "Đang gửi điểm của bạn. Điểm sẽ đến ngay khi được xác nhận.",
+      "done": "Đã gửi {{n}} điểm cho @{{user}}.",
+      "failed": "Không gửi được điểm. Hãy thử lại."
     }
   }
 }

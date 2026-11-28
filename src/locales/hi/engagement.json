@@ -90,6 +90,15 @@
       "stopped": "मासिक सपोर्ट रोक दिया गया",
       "stopFailed": "रोका नहीं जा सका: {{message}}",
       "successNote": "अगला भुगतान 30 दिन में अपने-आप जाएगा।"
+    },
+    "methodPoints": "पॉइंट",
+    "points": {
+      "amountLabel": "टिप के पॉइंट",
+      "note": "पॉइंट सीधे @{{recipient}} के 3Speak Points में जाते हैं।",
+      "paidIn": "3Speak Points से भुगतान",
+      "yours": "आपके पॉइंट",
+      "unit": "पॉइंट",
+      "badAmount": "कम से कम 1 पॉइंट टिप दें।"
     }
   },
   "cardMenu": {

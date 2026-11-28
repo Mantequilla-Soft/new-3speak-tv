@@ -44,6 +44,10 @@ vi.mock('../../../src/components/tip-reward/OtherWays', () => ({
   useSupportLinks: () => m.links,
 }))
 vi.mock('../../../src/components/tip-reward/WalletTip', () => ({ default: () => <p>Wallet tip form</p> }))
+// The points tab needs a points session (HangoutContext pointsLogin): none
+// unless a test sets one.
+vi.mock('../../../src/context/HangoutContext', () => ({ useHangoutOptional: () => m.hangout ?? null }))
+vi.mock('../../../src/utils/hangoutsEndpoints', () => ({ defaultEndpoint: () => ({ api: 'https://live.test' }) }))
 
 const { toast } = await import('sonner')
 const { useAppStore } = await import('../../../src/lib/store')
@@ -72,10 +76,11 @@ beforeEach(() => {
     paid: vi.fn(async () => false),
     payWebln: vi.fn(async () => {}),
     receiver: vi.fn(async () => ({ via: 'v4v' })),
+    hangout: null,
   })
   useAppStore.setState({ user: null })
 })
-afterEach(() => vi.useRealTimers())
+afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals() })
 
 describe('the tip window for a visitor: Lightning', () => {
   it('opens on Lightning, the one way that needs no Hive account', async () => {
@@ -358,5 +363,55 @@ describe('the Boost window (boost)', () => {
     await user.type(screen.getByPlaceholderText('Say something to the creator'), 'Hi')
     await user.click(screen.getByRole('button', { name: 'Show QR code' }))
     expect(m.invoice).toHaveBeenCalledWith({ to: 'badadib', sats: 1000, comment: `Hi ${LINK} #boost` })
+  })
+})
+
+describe('the tip window for a member: Points', () => {
+  let posts
+  const stubPoints = ({ transfer = true } = {}) => {
+    posts = []
+    vi.stubGlobal('fetch', vi.fn(async (url, init) => {
+      if (url.endsWith('/users/listener/points')) return { ok: true, json: async () => ({ account: 'listener', balance: 1200, earn: {} }) }
+      if (url.endsWith('/points/awards/config')) return { ok: true, json: async () => (transfer ? { transfer: { min: 1, max: 10000000 } } : {}) }
+      if (url.endsWith('/points/transfer')) {
+        posts.push(JSON.parse(init.body))
+        return { ok: true, status: 201, json: async () => ({ balance: 700, to: 'badadib', amount: 500 }) }
+      }
+      return { ok: false, json: async () => ({}) }
+    }))
+  }
+
+  it('a Points tab sends a points tip for this post, and the thank-you names the points', async () => {
+    stubPoints()
+    m.hangout = { pointsLogin: vi.fn(async () => 'tok') }
+    signIn()
+    const { user } = mount()
+    await user.click(await screen.findByRole('tab', { name: /Points/ }))
+    expect(screen.getByText(/The points go straight to @badadib/)).toBeInTheDocument()
+    expect(screen.getByText('1,200')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: '500' }))
+    await user.click(screen.getByRole('button', { name: /Send 500 points/ }))
+    await waitFor(() => expect(posts).toEqual([{ to: 'badadib', amount: 500, post: 'badadib/lake-day' }]))
+    expect((await screen.findAllByText(/500 points/)).length).toBeGreaterThan(0)
+    expect(screen.getByText('Tip sent')).toBeInTheDocument()
+  })
+
+  it('no Points tab when the points server cannot send points, in a Boost, or without a points session', async () => {
+    stubPoints({ transfer: false })
+    m.hangout = { pointsLogin: vi.fn(async () => 'tok') }
+    signIn()
+    mount()
+    await waitFor(() => expect(fetch).toHaveBeenCalled())
+    await new Promise((r) => setTimeout(r, 20))
+    expect(screen.queryByRole('tab', { name: /Points/ })).toBeNull()
+  })
+
+  it('never in the Boost window', async () => {
+    stubPoints()
+    m.hangout = { pointsLogin: vi.fn(async () => 'tok') }
+    signIn()
+    mount({ boost: true })
+    await new Promise((r) => setTimeout(r, 20))
+    expect(screen.queryByRole('tab', { name: /Points/ })).toBeNull()
   })
 })

@@ -79,6 +79,9 @@
       "sent": "보냄",
       "points": "포인트"
     },
+    "tabs": {
+      "hive": "Hive"
+    },
     "from": "@{{user}}님에게서",
     "sentTo": "@{{user}}님에게 보냄",
     "emptyTitle": "아직 아무것도 없어요",
@@ -221,7 +224,11 @@
       "invited": "@{{user}}님의 초대로 가입함",
       "pwa": "앱을 설치함",
       "party": "내 방송에서 시청 파티",
-      "quest": "주간 퀘스트 완료: {{title}}"
+      "quest": "주간 퀘스트 완료: {{title}}",
+      "transfer": "보내거나 받은 포인트",
+      "sent": "@{{user}}님에게 보냄",
+      "received": "@{{user}}님에게서",
+      "tipSent": "@{{user}}님에게 포인트 팁"
     },
     "empty": "아직 포인트 내역이 없어요.",
     "more": "더보기",
@@ -275,7 +282,26 @@
       "findLive": "라이브 방송 찾기",
       "needMore": "{{n}} 더 필요",
       "from": "{{n}}부터",
-      "anyAmount": "원하는 만큼"
+      "anyAmount": "원하는 만큼",
+      "send": "다른 사람에게 포인트 보내기",
+      "tip": "포인트로 크리에이터에게 팁 주기",
+      "sendNow": "포인트 보내기",
+      "findVideo": "영상 찾기"
+    },
+    "send": {
+      "title": "포인트 보내기",
+      "sub": "{{n}} 포인트가 있습니다.",
+      "toLabel": "받는 사람 (Hive 계정)",
+      "amountLabel": "포인트 수",
+      "button": "{{n}} 포인트 보내기",
+      "badName": "Hive 계정 이름을 입력하세요.",
+      "notYourself": "자신에게는 포인트를 보낼 수 없습니다.",
+      "badAmount": "최소 1 포인트를 보내세요.",
+      "tooMany": "{{n}} 포인트만 있습니다.",
+      "noAccount": "Hive 계정 @{{user}}이(가) 없습니다.",
+      "pending": "포인트를 보내는 중입니다. 확인되는 대로 도착합니다.",
+      "done": "@{{user}}님에게 {{n}} 포인트를 보냈습니다.",
+      "failed": "포인트를 보내지 못했습니다. 다시 시도하세요."
     }
   }
 }

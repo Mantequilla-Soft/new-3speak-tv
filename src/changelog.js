@@ -18,6 +18,18 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.188',
+    category: 'tips',
+    date: '2026-11-28',
+    summary: 'Send 3Speak Points to anyone from your wallet, or tip a creator with points from the Tip button.',
+  },
+  {
+    version: '2.0.187',
+    category: 'tips',
+    date: '2026-11-28',
+    summary: 'Your points now sit under your wallet balances, and Activity has three tabs: Hive, Points and In progress.',
+  },
+  {
     version: '2.0.186',
     category: 'tips',
     date: '2026-11-27',

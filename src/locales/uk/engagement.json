@@ -90,6 +90,15 @@
       "stopped": "Щомісячну підтримку зупинено",
       "stopFailed": "Не вдалося зупинити: {{message}}",
       "successNote": "Наступний платіж піде сам через 30 днів."
+    },
+    "methodPoints": "Бали",
+    "points": {
+      "amountLabel": "Бали на чайові",
+      "note": "Бали одразу надходять у 3Speak Points @{{recipient}}.",
+      "paidIn": "Оплата в 3Speak Points",
+      "yours": "Ваші бали",
+      "unit": "балів",
+      "badAmount": "Дайте щонайменше 1 бал."
     }
   },
   "cardMenu": {

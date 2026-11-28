@@ -1,14 +1,15 @@
 // @vitest-environment jsdom
-// "What you can do with your points" on the points card (PointsCard.jsx +
-// pointsSpend.js): every way to spend points with its price from the live
-// server, a button where the balance covers it, how many are missing where not.
+// "What you can do with your points" in the points row under the wallet's
+// balances (PointsTile.jsx + pointsSpend.js): a tap opens every way to spend
+// points with its price from the live server, a button where the balance
+// covers it, how many are missing where not.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { screen, within } from '@testing-library/react'
+import { screen, within, fireEvent } from '@testing-library/react'
 import i18n from 'i18next'
 import { renderWithProviders } from './_render.jsx'
 
 vi.mock('../../../src/utils/hangoutsEndpoints', () => ({ defaultEndpoint: () => ({ api: 'https://live.test' }) }))
-const { default: PointsCard } = await import('../../../src/components/Wallet/PointsCard.jsx')
+const { default: PointsTile } = await import('../../../src/components/Wallet/PointsTile.jsx')
 const { buildSpendRows } = await import('../../../src/components/Wallet/pointsSpend.js')
 const { readPromoteQuote } = await import('../../../src/components/Wallet/channelPoints.js')
 
@@ -22,11 +23,16 @@ beforeEach(() => {
 })
 afterEach(() => vi.unstubAllGlobals())
 
-const region = () => screen.findByRole('region', { name: 'What you can do with your points' })
+const SPEND = 'What you can do with your points'
+// Open the row, then the spend list it shows.
+const region = async () => {
+  fireEvent.click(screen.getByRole('button', { name: new RegExp(SPEND) }))
+  return screen.findByRole('region', { name: SPEND })
+}
 
 describe('what you can do with your points', () => {
   it('a button for everything the balance covers', async () => {
-    renderWithProviders(<PointsCard info={info(6000)} own />)
+    renderWithProviders(<PointsTile info={info(6000)} own />)
     const r = await region()
     expect(await within(r).findByText('Put a video at the top of Discover')).toBeTruthy()
     expect(within(r).getByText('5,000 a day')).toBeTruthy()
@@ -37,7 +43,7 @@ describe('what you can do with your points', () => {
   })
 
   it('what the balance does not cover says how many points are missing, with no button', async () => {
-    renderWithProviders(<PointsCard info={info(2000)} own />)
+    renderWithProviders(<PointsTile info={info(2000)} own />)
     const r = await region()
     expect(await within(r).findByText('3,000 more needed')).toBeTruthy()
     expect(within(r).getByText('500 more needed')).toBeTruthy()
@@ -46,10 +52,28 @@ describe('what you can do with your points', () => {
     expect(within(r).getAllByRole('link', { name: 'Find a live stream' })).toHaveLength(1)
   })
 
-  it('only on your own wallet', async () => {
-    renderWithProviders(<PointsCard info={info(6000)} />)
-    await screen.findByText(/Earned on 3Speak/)
-    expect(screen.queryByRole('region', { name: 'What you can do with your points' })).toBeNull()
+  it('the row shows the balance and opens and closes on a tap', async () => {
+    renderWithProviders(<PointsTile info={info(6000)} own />)
+    expect(screen.getByText('6,000')).toBeTruthy()
+    const row = screen.getByRole('button', { name: new RegExp(SPEND) })
+    expect(row.getAttribute('aria-expanded')).toBe('false')
+    expect(screen.queryByRole('region', { name: SPEND })).toBeNull()
+    fireEvent.click(row)
+    expect(row.getAttribute('aria-expanded')).toBe('true')
+    expect(await screen.findByRole('region', { name: SPEND })).toBeTruthy()
+    fireEvent.click(row)
+    expect(screen.queryByRole('region', { name: SPEND })).toBeNull()
+  })
+
+  it('someone else\'s wallet shows the balance only, nothing to open', () => {
+    renderWithProviders(<PointsTile info={info(6000)} />)
+    expect(screen.getByText('6,000')).toBeTruthy()
+    expect(screen.queryByRole('button')).toBeNull()
+  })
+
+  it('draws nothing without points info', () => {
+    const { container } = renderWithProviders(<PointsTile info={null} own />)
+    expect(container.querySelector('.points-tile')).toBeNull()
   })
 
   it('without the promote price only the stream spends show', () => {

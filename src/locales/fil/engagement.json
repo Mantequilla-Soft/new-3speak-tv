@@ -90,6 +90,15 @@
       "stopped": "Inihinto ang buwanang suporta",
       "stopFailed": "Hindi ito maihinto: {{message}}",
       "successNote": "Kusang lalabas ang susunod pagkalipas ng 30 araw."
+    },
+    "methodPoints": "Points",
+    "points": {
+      "amountLabel": "Points na itip",
+      "note": "Diretso ang points sa 3Speak Points ni @{{recipient}}.",
+      "paidIn": "Bayad gamit ang 3Speak Points",
+      "yours": "Points mo",
+      "unit": "points",
+      "badAmount": "Mag-tip ng kahit 1 point."
     }
   },
   "cardMenu": {

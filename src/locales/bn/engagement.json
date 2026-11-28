@@ -90,6 +90,15 @@
       "stopped": "মাসিক সাপোর্ট বন্ধ হয়েছে",
       "stopFailed": "বন্ধ করা যায়নি: {{message}}",
       "successNote": "পরেরটি ৩০ দিন পরে নিজে থেকেই যাবে।"
+    },
+    "methodPoints": "পয়েন্ট",
+    "points": {
+      "amountLabel": "টিপের পয়েন্ট",
+      "note": "পয়েন্ট সরাসরি @{{recipient}}-এর 3Speak Points-এ যায়।",
+      "paidIn": "3Speak Points দিয়ে পরিশোধ",
+      "yours": "আপনার পয়েন্ট",
+      "unit": "পয়েন্ট",
+      "badAmount": "অন্তত ১ পয়েন্ট টিপ দিন।"
     }
   },
   "cardMenu": {

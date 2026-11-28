@@ -90,6 +90,15 @@
       "stopped": "Monthly support stopped",
       "stopFailed": "Could not stop it: {{message}}",
       "successNote": "The next one goes out by itself in 30 days."
+    },
+    "methodPoints": "Points",
+    "points": {
+      "amountLabel": "Points to tip",
+      "note": "The points go straight to @{{recipient}}'s 3Speak Points.",
+      "paidIn": "Paid in 3Speak Points",
+      "yours": "Your points",
+      "unit": "points",
+      "badAmount": "Tip at least 1 point."
     }
   },
   "cardMenu": {

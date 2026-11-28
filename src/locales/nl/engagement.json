@@ -90,6 +90,15 @@
       "stopped": "Maandelijkse steun gestopt",
       "stopFailed": "Kon het niet stoppen: {{message}}",
       "successNote": "De volgende gaat over 30 dagen vanzelf de deur uit."
+    },
+    "methodPoints": "Punten",
+    "points": {
+      "amountLabel": "Punten als fooi",
+      "note": "De punten gaan direct naar de 3Speak Points van @{{recipient}}.",
+      "paidIn": "Betaald met 3Speak Points",
+      "yours": "Jouw punten",
+      "unit": "punten",
+      "badAmount": "Geef minstens 1 punt."
     }
   },
   "cardMenu": {

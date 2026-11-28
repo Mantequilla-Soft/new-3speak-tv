@@ -7,6 +7,7 @@ import { transferWithAioha, isLoggedIn, broadcastWithAioha } from '../../hive-ap
 import { fetchBalances } from '../../hive-api/api';
 import { useAppStore } from '../../lib/store';
 import { spendPoints, walletSigner } from '../../lib/pointsSpend';
+import { pointsApiBase, notifyPointsChanged } from '../../utils/pointsApi';
 import { usePointsInfo } from '../Wallet/channelPoints';
 import { useHangoutOptional } from '../../context/HangoutContext';
 import { formatNumber } from '../../i18n';
@@ -31,9 +32,9 @@ const withTimeout = (promise, ms) => new Promise((resolve, reject) => {
   promise.then((v) => { clearTimeout(id); resolve(v); }, (e) => { clearTimeout(id); reject(e); });
 });
 
-// 3Speak Points are spent on the live server (hangouts), the session token
-// comes from HangoutContext. Read at call time, so tests can stub it.
-const pointsApi = () => (import.meta.env.VITE_HANGOUTS_API_URL || '').replace(/\/+$/, '');
+// 3Speak Points are spent on the points server (utils/pointsApi.js), the
+// session token comes from HangoutContext (pointsLogin).
+const pointsApi = () => pointsApiBase();
 const POINTS = 'POINTS';
 
 /** The live server's points price `{ per24h, maxDays }`, or null when it has none. */
@@ -85,7 +86,10 @@ export default function PromoteModal({ open, onClose, author, permlink, promoted
   const post = usePostThumb(author, permlink, open);
 
   // Points need a signed-in account and a way to get its live server session.
-  const pointsAvailable = !!(pointsQuote && me && authenticated && hangout?.retryLogin);
+  // The points server's session (HangoutContext pointsLogin; the hangouts one
+  // on a context without it).
+  const pointsLogin = hangout?.pointsLogin || hangout?.retryLogin;
+  const pointsAvailable = !!(pointsQuote && me && authenticated && pointsLogin);
   const pointsInfo = usePointsInfo(open && pointsAvailable ? me : null);
   const pointsBalance = typeof pointsInfo?.balance === 'number' ? pointsInfo.balance : null;
   // What is paid with: a Points pick falls back to HBD once points are gone.
@@ -219,12 +223,12 @@ export default function PromoteModal({ open, onClose, author, permlink, promoted
   // Sign in there silently first (the @threespeak signature), then with the
   // wallet; a 428 asks the wallet to sign the burn, a 202 is followed until done.
   const handlePointsPromote = async () => {
-    if (!me || !hangout?.retryLogin) { toast.error(t('ads.promote.loginRequired')); return; }
+    if (!me || !pointsLogin) { toast.error(t('ads.promote.loginRequired')); return; }
     if (insufficient) { toast.error(t('ads.promote.notEnoughPoints')); return; }
     setBusy(true);
     try {
-      const token = (await hangout.retryLogin(me, { interactive: false }))
-        || (await hangout.retryLogin(me, { interactive: true }));
+      const token = (await pointsLogin(me, { interactive: false }))
+        || (await pointsLogin(me, { interactive: true }));
       if (!token) { toast.error(t('ads.promote.pointsSignInFailed')); return; }
       const api = pointsApi();
       const outcome = await spendPoints({
@@ -247,6 +251,7 @@ export default function PromoteModal({ open, onClose, author, permlink, promoted
         return;
       }
 
+      notifyPointsChanged();
       let until = outcome.body?.promotedUntil || null;
       if (!until) {
         // An older server that does not say: ask the checker.

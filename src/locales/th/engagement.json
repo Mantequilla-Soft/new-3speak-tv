@@ -90,6 +90,15 @@
       "stopped": "หยุดการสนับสนุนรายเดือนแล้ว",
       "stopFailed": "หยุดไม่ได้: {{message}}",
       "successNote": "ครั้งถัดไปจะส่งเองในอีก 30 วัน"
+    },
+    "methodPoints": "แต้ม",
+    "points": {
+      "amountLabel": "แต้มที่จะทิป",
+      "note": "แต้มจะเข้า 3Speak Points ของ @{{recipient}} โดยตรง",
+      "paidIn": "จ่ายด้วย 3Speak Points",
+      "yours": "แต้มของคุณ",
+      "unit": "แต้ม",
+      "badAmount": "ทิปอย่างน้อย 1 แต้ม"
     }
   },
   "cardMenu": {

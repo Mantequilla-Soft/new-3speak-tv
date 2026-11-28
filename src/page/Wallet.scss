@@ -217,7 +217,7 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    @media (max-width: 960px) { order: -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    @media (max-width: 960px) { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
   }
   &__card { @include v2.card; padding: 16px; min-width: 0; }
   &__card-head {
@@ -387,20 +387,10 @@
   }
 }
 
-// "In progress": power down, savings withdrawals, conversions, delegations.
-.wallet-v2__pending {
-  ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-  li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 13px;
-    > .material-symbols-rounded { color: var(--muted); flex: none; }
-    > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-    b { font-weight: 700; overflow-wrap: anywhere; }
-    span { color: var(--muted); font-size: 12px; }
-    .v2-btn { flex: none; }
-  }
+// "In progress" rows in Activity (WalletPending): the whole text, wrapped.
+.trx__row.wallet-v2__pending {
+  .trx__body b, .trx__body > span { white-space: normal; overflow-wrap: anywhere; }
+  .v2-btn { margin-right: 4px; }
 }
 
 // Every perk of the open tab in view (owner 2026-11-17): the SDK gives the list

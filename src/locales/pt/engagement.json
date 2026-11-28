@@ -90,6 +90,15 @@
       "stopped": "Apoio mensal encerrado",
       "stopFailed": "Não foi possível parar: {{message}}",
       "successNote": "O próximo sai sozinho daqui a 30 dias."
+    },
+    "methodPoints": "Pontos",
+    "points": {
+      "amountLabel": "Pontos de gorjeta",
+      "note": "Os pontos vão direto para os 3Speak Points de @{{recipient}}.",
+      "paidIn": "Pago em 3Speak Points",
+      "yours": "Seus pontos",
+      "unit": "pontos",
+      "badAmount": "Dê pelo menos 1 ponto."
     }
   },
   "cardMenu": {

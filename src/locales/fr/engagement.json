@@ -90,6 +90,15 @@
       "stopped": "Soutien mensuel arrêté",
       "stopFailed": "Impossible de l'arrêter : {{message}}",
       "successNote": "Le prochain part tout seul dans 30 jours."
+    },
+    "methodPoints": "Points",
+    "points": {
+      "amountLabel": "Points à donner",
+      "note": "Les points vont directement dans les 3Speak Points de @{{recipient}}.",
+      "paidIn": "Payé en 3Speak Points",
+      "yours": "Vos points",
+      "unit": "points",
+      "badAmount": "Donnez au moins 1 point."
     }
   },
   "cardMenu": {

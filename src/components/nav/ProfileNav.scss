@@ -205,8 +205,17 @@
   padding: 0 14px;
 }
 .pn-meter { min-width: 0; }
-// With a points balance: a third, narrower column (no bar, points have no top).
-.pn-meters.has-points { grid-template-columns: 1fr 1fr auto; }
+// With a points balance: a third column (no bar, points have no top), set
+// apart from Resource credits. The phone sheet is wide enough to give it room
+// for a 7-digit balance; the desktop menu is not, so there it takes its width.
+.pn-meters.has-points {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  column-gap: 8px;
+  @include v2.mobile {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(84px, auto);
+    column-gap: 20px;
+  }
+}
 .pn-meter.is-points {
   display: flex;
   flex-direction: column;

@@ -90,6 +90,15 @@
       "stopped": "Sostegno mensile fermato",
       "stopFailed": "Impossibile fermarlo: {{message}}",
       "successNote": "Il prossimo parte da solo tra 30 giorni."
+    },
+    "methodPoints": "Punti",
+    "points": {
+      "amountLabel": "Punti da donare",
+      "note": "I punti vanno direttamente nei 3Speak Points di @{{recipient}}.",
+      "paidIn": "Pagato in 3Speak Points",
+      "yours": "I tuoi punti",
+      "unit": "punti",
+      "badAmount": "Dona almeno 1 punto."
     }
   },
   "cardMenu": {

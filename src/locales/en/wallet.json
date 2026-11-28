@@ -79,6 +79,9 @@
       "sent": "Sent",
       "points": "Points"
     },
+    "tabs": {
+      "hive": "Hive"
+    },
     "from": "From @{{user}}",
     "sentTo": "Sent to @{{user}}",
     "emptyTitle": "Nothing here yet",
@@ -223,7 +226,11 @@
       "invited": "Joined with an invite from @{{user}}",
       "pwa": "Installed the app",
       "party": "Watch party in your stream",
-      "quest": "Weekly quest done: {{title}}"
+      "quest": "Weekly quest done: {{title}}",
+      "transfer": "Points sent or received",
+      "sent": "Sent to @{{user}}",
+      "received": "From @{{user}}",
+      "tipSent": "Points tip to @{{user}}"
     },
     "empty": "No points movements yet.",
     "more": "Show more",
@@ -277,7 +284,26 @@
       "findLive": "Find a live stream",
       "needMore": "{{n}} more needed",
       "from": "from {{n}}",
-      "anyAmount": "any amount"
+      "anyAmount": "any amount",
+      "send": "Send points to someone",
+      "tip": "Tip a creator with points",
+      "sendNow": "Send points",
+      "findVideo": "Find a video"
+    },
+    "send": {
+      "title": "Send points",
+      "sub": "You have {{n}} points.",
+      "toLabel": "To (Hive account)",
+      "amountLabel": "How many points",
+      "button": "Send {{n}} points",
+      "badName": "Enter a Hive account name.",
+      "notYourself": "You cannot send points to yourself.",
+      "badAmount": "Send at least 1 point.",
+      "tooMany": "You only have {{n}} points.",
+      "noAccount": "There is no Hive account @{{user}}.",
+      "pending": "Sending your points. They arrive as soon as it is confirmed.",
+      "done": "Sent {{n}} points to @{{user}}.",
+      "failed": "The points could not be sent. Try again."
     }
   }
 }

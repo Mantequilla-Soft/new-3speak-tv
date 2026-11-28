@@ -79,6 +79,9 @@
       "sent": "Envoyés",
       "points": "Points"
     },
+    "tabs": {
+      "hive": "Hive"
+    },
     "from": "De @{{user}}",
     "sentTo": "Envoyé à @{{user}}",
     "emptyTitle": "Rien pour l'instant",
@@ -225,7 +228,11 @@
       "invited": "Inscription avec une invitation de @{{user}}",
       "pwa": "App installée",
       "party": "Watch party sur votre live",
-      "quest": "Quête hebdomadaire terminée : {{title}}"
+      "quest": "Quête hebdomadaire terminée : {{title}}",
+      "transfer": "Points envoyés ou reçus",
+      "sent": "Envoyé à @{{user}}",
+      "received": "De @{{user}}",
+      "tipSent": "Pourboire en points à @{{user}}"
     },
     "empty": "Aucun mouvement de points pour l'instant.",
     "more": "Afficher plus",
@@ -279,7 +286,26 @@
       "findLive": "Trouver un live",
       "needMore": "encore {{n}}",
       "from": "à partir de {{n}}",
-      "anyAmount": "le montant de votre choix"
+      "anyAmount": "le montant de votre choix",
+      "send": "Envoyer des points à quelqu'un",
+      "tip": "Donner un pourboire en points à un créateur",
+      "sendNow": "Envoyer des points",
+      "findVideo": "Trouver une vidéo"
+    },
+    "send": {
+      "title": "Envoyer des points",
+      "sub": "Vous avez {{n}} points.",
+      "toLabel": "À (compte Hive)",
+      "amountLabel": "Combien de points",
+      "button": "Envoyer {{n}} points",
+      "badName": "Saisissez un nom de compte Hive.",
+      "notYourself": "Vous ne pouvez pas vous envoyer des points.",
+      "badAmount": "Envoyez au moins 1 point.",
+      "tooMany": "Vous n'avez que {{n}} points.",
+      "noAccount": "Il n'existe pas de compte Hive @{{user}}.",
+      "pending": "Envoi de vos points. Ils arrivent dès que c'est confirmé.",
+      "done": "{{n}} points envoyés à @{{user}}.",
+      "failed": "Les points n'ont pas pu être envoyés. Réessayez."
     }
   }
 }

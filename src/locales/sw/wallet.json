@@ -79,6 +79,9 @@
       "sent": "Zilizotumwa",
       "points": "Pointi"
     },
+    "tabs": {
+      "hive": "Hive"
+    },
     "from": "Kutoka kwa @{{user}}",
     "sentTo": "Imetumwa kwa @{{user}}",
     "emptyTitle": "Bado hakuna kitu hapa",
@@ -223,7 +226,11 @@
       "invited": "Ulijiunga kwa mwaliko kutoka kwa @{{user}}",
       "pwa": "Ulisakinisha programu",
       "party": "Sherehe ya kutazama kwenye mtiririko wako",
-      "quest": "Jukumu la wiki limekamilika: {{title}}"
+      "quest": "Jukumu la wiki limekamilika: {{title}}",
+      "transfer": "Pointi zilizotumwa au kupokelewa",
+      "sent": "Zimetumwa kwa @{{user}}",
+      "received": "Kutoka kwa @{{user}}",
+      "tipSent": "Bakshishi ya pointi kwa @{{user}}"
     },
     "empty": "Bado hakuna miamala ya pointi.",
     "more": "Onyesha zaidi",
@@ -277,7 +284,26 @@
       "findLive": "Tafuta matangazo ya moja kwa moja",
       "needMore": "zinahitajika {{n}} zaidi",
       "from": "kuanzia {{n}}",
-      "anyAmount": "kiasi chochote"
+      "anyAmount": "kiasi chochote",
+      "send": "Mtumie mtu pointi",
+      "tip": "Mpe mtayarishaji bakshishi ya pointi",
+      "sendNow": "Tuma pointi",
+      "findVideo": "Tafuta video"
+    },
+    "send": {
+      "title": "Tuma pointi",
+      "sub": "Una pointi {{n}}.",
+      "toLabel": "Kwa (akaunti ya Hive)",
+      "amountLabel": "Pointi ngapi",
+      "button": "Tuma pointi {{n}}",
+      "badName": "Andika jina la akaunti ya Hive.",
+      "notYourself": "Huwezi kujitumia pointi mwenyewe.",
+      "badAmount": "Tuma angalau pointi 1.",
+      "tooMany": "Una pointi {{n}} tu.",
+      "noAccount": "Hakuna akaunti ya Hive @{{user}}.",
+      "pending": "Pointi zako zinatumwa. Zitafika mara tu zitakapothibitishwa.",
+      "done": "Umetuma pointi {{n}} kwa @{{user}}.",
+      "failed": "Pointi hazikuweza kutumwa. Jaribu tena."
     }
   }
 }

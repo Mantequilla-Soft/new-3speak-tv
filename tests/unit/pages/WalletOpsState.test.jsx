@@ -25,12 +25,13 @@ vi.mock('../../../src/lib/store', () => {
   const s = { user: 'alice' }
   return { useAppStore: (sel) => (sel ? sel(s) : s) }
 })
-vi.mock('../../../src/components/Wallet/TrxHistory', () => ({ default: () => null }))
+vi.mock('../../../src/components/Wallet/TrxHistory', () => ({ default: ({ pending }) => <>{pending}</> }))
 vi.mock('../../../src/components/Wallet/TransferModal', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/ProPlansPanel', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/ReceiveDialog', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/WalletPending', () => ({
   default: ({ state }) => <div data-testid="ops">{`${state.user}:${state.tag}`}</div>,
+  pendingCount: () => 0,
 }))
 // Each read waits until the test answers it, so the order they land in is chosen here.
 const reads = []

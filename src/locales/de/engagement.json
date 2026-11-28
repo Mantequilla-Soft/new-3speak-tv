@@ -90,6 +90,15 @@
       "stopped": "Monatliche Unterstützung beendet",
       "stopFailed": "Konnte nicht beendet werden: {{message}}",
       "successNote": "Die nächste Zahlung geht in 30 Tagen von selbst raus."
+    },
+    "methodPoints": "Punkte",
+    "points": {
+      "amountLabel": "Punkte als Trinkgeld",
+      "note": "Die Punkte gehen direkt an die 3Speak Points von @{{recipient}}.",
+      "paidIn": "Bezahlt mit 3Speak Points",
+      "yours": "Deine Punkte",
+      "unit": "Punkte",
+      "badAmount": "Gib mindestens 1 Punkt."
     }
   },
   "cardMenu": {

@@ -79,6 +79,9 @@
       "sent": "已发送",
       "points": "积分"
     },
+    "tabs": {
+      "hive": "Hive"
+    },
     "from": "来自 @{{user}}",
     "sentTo": "已发送给 @{{user}}",
     "emptyTitle": "这里还没有内容",
@@ -221,7 +224,11 @@
       "invited": "通过 @{{user}} 的邀请加入",
       "pwa": "安装了应用",
       "party": "你的直播中有一场观看派对",
-      "quest": "完成每周任务：{{title}}"
+      "quest": "完成每周任务：{{title}}",
+      "transfer": "发送或收到的积分",
+      "sent": "发送给 @{{user}}",
+      "received": "来自 @{{user}}",
+      "tipSent": "积分打赏 @{{user}}"
     },
     "empty": "暂无积分变动。",
     "more": "显示更多",
@@ -275,7 +282,26 @@
       "findLive": "查找直播",
       "needMore": "还差 {{n}}",
       "from": "{{n}} 起",
-      "anyAmount": "任意数量"
+      "anyAmount": "任意数量",
+      "send": "把积分发送给别人",
+      "tip": "用积分打赏创作者",
+      "sendNow": "发送积分",
+      "findVideo": "查找视频"
+    },
+    "send": {
+      "title": "发送积分",
+      "sub": "你有 {{n}} 积分。",
+      "toLabel": "发送给(Hive 账户)",
+      "amountLabel": "积分数量",
+      "button": "发送 {{n}} 积分",
+      "badName": "请输入 Hive 账户名。",
+      "notYourself": "不能给自己发送积分。",
+      "badAmount": "至少发送 1 积分。",
+      "tooMany": "你只有 {{n}} 积分。",
+      "noAccount": "没有 Hive 账户 @{{user}}。",
+      "pending": "正在发送你的积分,确认后即可到账。",
+      "done": "已向 @{{user}} 发送 {{n}} 积分。",
+      "failed": "积分发送失败,请重试。"
     }
   }
 }

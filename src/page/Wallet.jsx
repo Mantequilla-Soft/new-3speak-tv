@@ -8,8 +8,9 @@ import ProPlansPanel from '../components/Wallet/ProPlansPanel';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import ReceiveDialog from '../components/Wallet/ReceiveDialog';
 import WalletOpModal from '../components/Wallet/WalletOpModal';
-import WalletPending from '../components/Wallet/WalletPending';
+import WalletPending, { pendingCount } from '../components/Wallet/WalletPending';
 import PointsCard from '../components/Wallet/PointsCard';
+import PointsTile from '../components/Wallet/PointsTile';
 import PointsQuests from '../components/Wallet/PointsQuests';
 import PointsDoubleBanner from '../components/Wallet/PointsDouble';
 import { usePointsInfo } from '../components/Wallet/channelPoints';
@@ -351,6 +352,7 @@ function Wallet() {
                 <div className="wallet-v2__coin-amt is-wide num">{isLoading ? '' : c.amount}</div>
               </div>
             ))}
+            <PointsTile info={pointsInfo} own={own} user={user} />
           </section>
 
           <section className="wallet-v2__ops" aria-label={t('walletOps.actions.aria')}>
@@ -366,9 +368,11 @@ function Wallet() {
           </section>
 
           <div className="wallet-v2__grid">
-            <TrxHistory user={user} onLoaded={onLoaded} points={pointsInfo} filter={activityFilter} onFilter={setActivityFilter} />
+            <TrxHistory
+              user={user} onLoaded={onLoaded} points={pointsInfo} filter={activityFilter} onFilter={setActivityFilter}
+              pending={ops ? <WalletPending user={user} state={ops} own={own} onChanged={refreshAll} /> : null}
+              pendingCount={pendingCount(ops)} />
             <aside className="wallet-v2__side">
-              {ops && <WalletPending user={user} state={ops} own={own} onChanged={refreshAll} />}
               {pointsInfo && <PointsDoubleBanner />}
               <PointsCard info={pointsInfo} own={own} onShowHistory={showPointsHistory} />
               {/* The weekly quests are the signed-in account's own. */}

@@ -8,23 +8,6 @@
   &__token { margin-top: 8px; font-size: 12px; color: var(--muted); }
   &__note { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
 
-  // What you can do with your points: a button where the balance covers it.
-  &__spend {
-    margin-top: 12px;
-    h4 { margin: 0; font-size: 13px; font-weight: 700; color: var(--text); }
-    ul { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    li { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; }
-  }
-  &__spend-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-    > span:first-child { color: var(--text); }
-    .num { color: var(--muted); font-weight: 700; }
-  }
-  &__spend-missing { flex-shrink: 0; color: var(--muted); text-align: right; }
-
   &__earn {
     margin-top: 12px;
     summary {

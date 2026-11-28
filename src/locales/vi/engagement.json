@@ -90,6 +90,15 @@
       "stopped": "Đã dừng ủng hộ hằng tháng",
       "stopFailed": "Không thể dừng: {{message}}",
       "successNote": "Khoản tiếp theo sẽ tự gửi sau 30 ngày."
+    },
+    "methodPoints": "Điểm",
+    "points": {
+      "amountLabel": "Số điểm tip",
+      "note": "Điểm được chuyển thẳng vào 3Speak Points của @{{recipient}}.",
+      "paidIn": "Trả bằng 3Speak Points",
+      "yours": "Điểm của bạn",
+      "unit": "điểm",
+      "badAmount": "Tip ít nhất 1 điểm."
     }
   },
   "cardMenu": {

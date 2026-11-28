@@ -79,6 +79,9 @@
       "sent": "Gönderilen",
       "points": "Puanlar"
     },
+    "tabs": {
+      "hive": "Hive"
+    },
     "from": "@{{user}} hesabından",
     "sentTo": "@{{user}} hesabına gönderildi",
     "emptyTitle": "Burada henüz bir şey yok",
@@ -223,7 +226,11 @@
       "invited": "@{{user}} kullanıcısının davetiyle katıldın",
       "pwa": "Uygulama yüklendi",
       "party": "Yayınında birlikte izleme",
-      "quest": "Haftalık görev tamamlandı: {{title}}"
+      "quest": "Haftalık görev tamamlandı: {{title}}",
+      "transfer": "Gönderilen veya alınan puanlar",
+      "sent": "@{{user}} hesabına gönderildi",
+      "received": "@{{user}} hesabından",
+      "tipSent": "@{{user}} için puan bahşişi"
     },
     "empty": "Henüz puan hareketi yok.",
     "more": "Daha fazla göster",
@@ -277,7 +284,26 @@
       "findLive": "Canlı yayın bul",
       "needMore": "{{n}} daha gerekli",
       "from": "{{n}} puandan başlayarak",
-      "anyAmount": "istediğin kadar"
+      "anyAmount": "istediğin kadar",
+      "send": "Birine puan gönder",
+      "tip": "Bir içerik üreticisine puanla bahşiş ver",
+      "sendNow": "Puan gönder",
+      "findVideo": "Video bul"
+    },
+    "send": {
+      "title": "Puan gönder",
+      "sub": "{{n}} puanın var.",
+      "toLabel": "Alıcı (Hive hesabı)",
+      "amountLabel": "Kaç puan",
+      "button": "{{n}} puan gönder",
+      "badName": "Bir Hive hesap adı gir.",
+      "notYourself": "Kendine puan gönderemezsin.",
+      "badAmount": "En az 1 puan gönder.",
+      "tooMany": "Yalnızca {{n}} puanın var.",
+      "noAccount": "@{{user}} adında bir Hive hesabı yok.",
+      "pending": "Puanların gönderiliyor. Onaylanır onaylanmaz ulaşır.",
+      "done": "@{{user}} hesabına {{n}} puan gönderildi.",
+      "failed": "Puanlar gönderilemedi. Tekrar dene."
     }
   }
 }

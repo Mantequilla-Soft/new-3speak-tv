@@ -90,6 +90,15 @@
       "stopped": "Aylık destek durduruldu",
       "stopFailed": "Durdurulamadı: {{message}}",
       "successNote": "Bir sonraki 30 gün sonra kendiliğinden gönderilir."
+    },
+    "methodPoints": "Puan",
+    "points": {
+      "amountLabel": "Bahşiş puanı",
+      "note": "Puanlar doğrudan @{{recipient}} hesabının 3Speak Points bakiyesine gider.",
+      "paidIn": "3Speak Points ile ödendi",
+      "yours": "Puanların",
+      "unit": "puan",
+      "badAmount": "En az 1 puan bahşiş ver."
     }
   },
   "cardMenu": {

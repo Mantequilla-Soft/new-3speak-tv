@@ -79,6 +79,9 @@
       "sent": "Wysłane",
       "points": "Punkty"
     },
+    "tabs": {
+      "hive": "Hive"
+    },
     "from": "Od @{{user}}",
     "sentTo": "Wysłano do @{{user}}",
     "emptyTitle": "Jeszcze nic tu nie ma",
@@ -227,7 +230,11 @@
       "invited": "Dołączono z zaproszenia od @{{user}}",
       "pwa": "Zainstalowano aplikację",
       "party": "Wspólne oglądanie na twoim streamie",
-      "quest": "Ukończone zadanie tygodniowe: {{title}}"
+      "quest": "Ukończone zadanie tygodniowe: {{title}}",
+      "transfer": "Punkty wysłane lub otrzymane",
+      "sent": "Wysłano do @{{user}}",
+      "received": "Od @{{user}}",
+      "tipSent": "Napiwek w punktach dla @{{user}}"
     },
     "empty": "Na razie brak ruchów punktów.",
     "more": "Pokaż więcej",
@@ -281,7 +288,26 @@
       "findLive": "Znajdź transmisję",
       "needMore": "brakuje {{n}}",
       "from": "od {{n}}",
-      "anyAmount": "dowolna kwota"
+      "anyAmount": "dowolna kwota",
+      "send": "Wyślij komuś punkty",
+      "tip": "Daj twórcy napiwek w punktach",
+      "sendNow": "Wyślij punkty",
+      "findVideo": "Znajdź film"
+    },
+    "send": {
+      "title": "Wyślij punkty",
+      "sub": "Masz {{n}} pkt.",
+      "toLabel": "Do (konto Hive)",
+      "amountLabel": "Ile punktów",
+      "button": "Wyślij {{n}} pkt.",
+      "badName": "Wpisz nazwę konta Hive.",
+      "notYourself": "Nie możesz wysłać punktów sobie.",
+      "badAmount": "Wyślij co najmniej 1 punkt.",
+      "tooMany": "Masz tylko {{n}} pkt.",
+      "noAccount": "Nie ma konta Hive @{{user}}.",
+      "pending": "Wysyłamy Twoje punkty. Dotrą, gdy tylko zostanie to potwierdzone.",
+      "done": "Wysłano {{n}} pkt. do @{{user}}.",
+      "failed": "Nie udało się wysłać punktów. Spróbuj ponownie."
     }
   }
 }

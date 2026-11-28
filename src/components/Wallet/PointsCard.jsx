@@ -1,10 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 import { Button } from '../v2/ui';
 import { formatDate, formatNumber } from '../../i18n';
-import { usePointsAwardsConfig, usePointsPromoteQuote } from './channelPoints';
+import { usePointsAwardsConfig } from './channelPoints';
 import { buildEarnGroups } from './pointsEarn';
-import { buildSpendRows } from './pointsSpend';
 import './PointsCard.scss';
 
 /**
@@ -14,16 +12,13 @@ import './PointsCard.scss';
  * opens it. `info` comes from usePointsInfo; nothing shows without it. With
  * 3Speak Points on Magi, `info.token` says how many are on chain already. The
  * "How to earn" list (collapsed) is grouped and reads the award amounts from
- * the live server (usePointsAwardsConfig, pointsEarn.js). On your own wallet,
- * "What you can do with your points" lists the ways to spend them with a button
- * for each one the balance covers (pointsSpend.js).
+ * the live server (usePointsAwardsConfig, pointsEarn.js). The ways to spend
+ * them are on the points row under the balances (PointsTile.jsx).
  */
 export default function PointsCard({ info, own, onShowHistory }) {
   const { t } = useTranslation();
   const awardsConfig = usePointsAwardsConfig(!!info);
-  const promoteQuote = usePointsPromoteQuote(!!info && !!own);
   if (!info) return null;
-  const spend = own ? buildSpendRows(t, { balance: info.balance, boostMin: info.boostMin, promote: promoteQuote }) : [];
   // The ways to earn, grouped, with what the live server pays for each.
   const groups = buildEarnGroups(t, info.earn, awardsConfig);
   // 3Speak Points (3SP) on Magi: what is there now, and earnings on the way.
@@ -49,25 +44,6 @@ export default function PointsCard({ info, own, onShowHistory }) {
           {t('wallet.points.token.onChain', { n: formatNumber(token.onChain) })}
           {token.unminted > 0 && <> {t('wallet.points.token.onTheWay', { n: formatNumber(token.unminted) })}</>}
         </div>
-      )}
-
-      {spend.length > 0 && (
-        <section className="points-card__spend" aria-label={t('wallet.points.spend.title')}>
-          <h4>{t('wallet.points.spend.title')}</h4>
-          <ul>
-            {spend.map((r) => (
-              <li key={r.key} className={r.missing > 0 ? 'is-locked' : undefined}>
-                <span className="points-card__spend-text">
-                  <span>{r.label}</span>
-                  <span className="num">{r.rate}</span>
-                </span>
-                {r.missing > 0
-                  ? <span className="points-card__spend-missing num">{r.missingText}</span>
-                  : <Button as={Link} to={r.to} variant="secondary" size={36}>{r.action}</Button>}
-              </li>
-            ))}
-          </ul>
-        </section>
       )}
 
       <details className="points-card__earn">

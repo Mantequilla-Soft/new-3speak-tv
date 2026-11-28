@@ -90,6 +90,15 @@
       "stopped": "毎月の応援を停止しました",
       "stopFailed": "停止できませんでした: {{message}}",
       "successNote": "次回は30日後に自動で送られます。"
+    },
+    "methodPoints": "ポイント",
+    "points": {
+      "amountLabel": "投げ銭するポイント",
+      "note": "ポイントは @{{recipient}} さんの 3Speak Points に直接届きます。",
+      "paidIn": "3Speak Points で支払い",
+      "yours": "あなたのポイント",
+      "unit": "ポイント",
+      "badAmount": "1 ポイント以上を投げ銭してください。"
     }
   },
   "cardMenu": {

@@ -90,6 +90,15 @@
       "stopped": "Dukungan bulanan dihentikan",
       "stopFailed": "Tidak bisa dihentikan: {{message}}",
       "successNote": "Pembayaran berikutnya terkirim sendiri dalam 30 hari."
+    },
+    "methodPoints": "Poin",
+    "points": {
+      "amountLabel": "Poin untuk tip",
+      "note": "Poin langsung masuk ke 3Speak Points milik @{{recipient}}.",
+      "paidIn": "Dibayar dengan 3Speak Points",
+      "yours": "Poinmu",
+      "unit": "poin",
+      "badAmount": "Beri tip minimal 1 poin."
     }
   },
   "cardMenu": {

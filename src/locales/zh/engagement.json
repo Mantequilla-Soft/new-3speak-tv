@@ -90,6 +90,15 @@
       "stopped": "每月支持已停止",
       "stopFailed": "无法停止：{{message}}",
       "successNote": "下一笔将在 30 天后自动发出。"
+    },
+    "methodPoints": "积分",
+    "points": {
+      "amountLabel": "打赏积分",
+      "note": "积分会直接进入 @{{recipient}} 的 3Speak Points。",
+      "paidIn": "用 3Speak Points 支付",
+      "yours": "你的积分",
+      "unit": "积分",
+      "badAmount": "至少打赏 1 积分。"
     }
   },
   "cardMenu": {

@@ -90,6 +90,15 @@
       "stopped": "월간 후원을 멈췄어요",
       "stopFailed": "멈출 수 없었어요: {{message}}",
       "successNote": "다음 후원은 30일 뒤에 자동으로 나갑니다."
+    },
+    "methodPoints": "포인트",
+    "points": {
+      "amountLabel": "팁으로 줄 포인트",
+      "note": "포인트는 @{{recipient}}님의 3Speak Points로 바로 갑니다.",
+      "paidIn": "3Speak Points로 결제",
+      "yours": "내 포인트",
+      "unit": "포인트",
+      "badAmount": "최소 1 포인트를 팁으로 주세요."
     }
   },
   "cardMenu": {

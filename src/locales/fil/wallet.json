@@ -79,6 +79,9 @@
       "sent": "Naipadala",
       "points": "Points"
     },
+    "tabs": {
+      "hive": "Hive"
+    },
     "from": "Mula kay @{{user}}",
     "sentTo": "Ipinadala kay @{{user}}",
     "emptyTitle": "Wala pang laman dito",
@@ -223,7 +226,11 @@
       "invited": "Sumali gamit ang imbitasyon ni @{{user}}",
       "pwa": "Na-install ang app",
       "party": "Watch party sa stream mo",
-      "quest": "Tapos na ang lingguhang quest: {{title}}"
+      "quest": "Tapos na ang lingguhang quest: {{title}}",
+      "transfer": "Points na ipinadala o natanggap",
+      "sent": "Ipinadala kay @{{user}}",
+      "received": "Mula kay @{{user}}",
+      "tipSent": "Points tip kay @{{user}}"
     },
     "empty": "Wala pang galaw ng points.",
     "more": "Ipakita pa",
@@ -277,7 +284,26 @@
       "findLive": "Maghanap ng live stream",
       "needMore": "kulang pa ng {{n}}",
       "from": "mula {{n}}",
-      "anyAmount": "kahit magkano"
+      "anyAmount": "kahit magkano",
+      "send": "Magpadala ng points sa iba",
+      "tip": "Mag-tip sa creator gamit ang points",
+      "sendNow": "Magpadala ng points",
+      "findVideo": "Maghanap ng video"
+    },
+    "send": {
+      "title": "Magpadala ng points",
+      "sub": "Mayroon kang {{n}} points.",
+      "toLabel": "Para kay (Hive account)",
+      "amountLabel": "Ilang points",
+      "button": "Ipadala ang {{n}} points",
+      "badName": "Maglagay ng pangalan ng Hive account.",
+      "notYourself": "Hindi ka puwedeng magpadala ng points sa sarili mo.",
+      "badAmount": "Magpadala ng kahit 1 point.",
+      "tooMany": "{{n}} points lang ang mayroon ka.",
+      "noAccount": "Walang Hive account na @{{user}}.",
+      "pending": "Ipinapadala ang points mo. Darating ito kapag nakumpirma na.",
+      "done": "Naipadala ang {{n}} points kay @{{user}}.",
+      "failed": "Hindi naipadala ang points. Subukan ulit."
     }
   }
 }

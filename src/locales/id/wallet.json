@@ -79,6 +79,9 @@
       "sent": "Terkirim",
       "points": "Poin"
     },
+    "tabs": {
+      "hive": "Hive"
+    },
     "from": "Dari @{{user}}",
     "sentTo": "Dikirim ke @{{user}}",
     "emptyTitle": "Belum ada apa-apa di sini",
@@ -221,7 +224,11 @@
       "invited": "Bergabung lewat undangan dari @{{user}}",
       "pwa": "Memasang aplikasi",
       "party": "Nonton bareng di siaranmu",
-      "quest": "Misi mingguan selesai: {{title}}"
+      "quest": "Misi mingguan selesai: {{title}}",
+      "transfer": "Poin dikirim atau diterima",
+      "sent": "Dikirim ke @{{user}}",
+      "received": "Dari @{{user}}",
+      "tipSent": "Tip poin ke @{{user}}"
     },
     "empty": "Belum ada pergerakan poin.",
     "more": "Tampilkan lebih banyak",
@@ -275,7 +282,26 @@
       "findLive": "Cari siaran langsung",
       "needMore": "kurang {{n}}",
       "from": "mulai {{n}}",
-      "anyAmount": "berapa saja"
+      "anyAmount": "berapa saja",
+      "send": "Kirim poin ke seseorang",
+      "tip": "Beri tip kreator dengan poin",
+      "sendNow": "Kirim poin",
+      "findVideo": "Cari video"
+    },
+    "send": {
+      "title": "Kirim poin",
+      "sub": "Kamu punya {{n}} poin.",
+      "toLabel": "Ke (akun Hive)",
+      "amountLabel": "Berapa poin",
+      "button": "Kirim {{n}} poin",
+      "badName": "Masukkan nama akun Hive.",
+      "notYourself": "Kamu tidak bisa mengirim poin ke dirimu sendiri.",
+      "badAmount": "Kirim minimal 1 poin.",
+      "tooMany": "Kamu hanya punya {{n}} poin.",
+      "noAccount": "Tidak ada akun Hive @{{user}}.",
+      "pending": "Poinmu sedang dikirim. Poin sampai begitu dikonfirmasi.",
+      "done": "{{n}} poin terkirim ke @{{user}}.",
+      "failed": "Poin tidak bisa dikirim. Coba lagi."
     }
   }
 }

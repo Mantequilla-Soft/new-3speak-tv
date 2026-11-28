@@ -79,6 +79,9 @@
       "sent": "Verstuurd",
       "points": "Punten"
     },
+    "tabs": {
+      "hive": "Hive"
+    },
     "from": "Van @{{user}}",
     "sentTo": "Verstuurd naar @{{user}}",
     "emptyTitle": "Nog niets hier",
@@ -223,7 +226,11 @@
       "invited": "Lid geworden via een uitnodiging van @{{user}}",
       "pwa": "App geïnstalleerd",
       "party": "Watchparty in je stream",
-      "quest": "Wekelijkse quest voltooid: {{title}}"
+      "quest": "Wekelijkse quest voltooid: {{title}}",
+      "transfer": "Punten verstuurd of ontvangen",
+      "sent": "Gestuurd naar @{{user}}",
+      "received": "Van @{{user}}",
+      "tipSent": "Fooi in punten aan @{{user}}"
     },
     "empty": "Nog geen puntenbewegingen.",
     "more": "Meer tonen",
@@ -277,7 +284,26 @@
       "findLive": "Zoek een livestream",
       "needMore": "nog {{n}} nodig",
       "from": "vanaf {{n}}",
-      "anyAmount": "elk bedrag"
+      "anyAmount": "elk bedrag",
+      "send": "Punten naar iemand sturen",
+      "tip": "Een creator een fooi in punten geven",
+      "sendNow": "Punten sturen",
+      "findVideo": "Zoek een video"
+    },
+    "send": {
+      "title": "Punten sturen",
+      "sub": "Je hebt {{n}} punten.",
+      "toLabel": "Aan (Hive-account)",
+      "amountLabel": "Hoeveel punten",
+      "button": "{{n}} punten sturen",
+      "badName": "Vul een Hive-accountnaam in.",
+      "notYourself": "Je kunt geen punten naar jezelf sturen.",
+      "badAmount": "Stuur minstens 1 punt.",
+      "tooMany": "Je hebt maar {{n}} punten.",
+      "noAccount": "Er is geen Hive-account @{{user}}.",
+      "pending": "Je punten worden verstuurd. Ze komen aan zodra het bevestigd is.",
+      "done": "{{n}} punten naar @{{user}} gestuurd.",
+      "failed": "De punten konden niet worden verstuurd. Probeer het opnieuw."
     }
   }
 }

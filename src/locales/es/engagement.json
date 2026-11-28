@@ -90,6 +90,15 @@
       "stopped": "Apoyo mensual detenido",
       "stopFailed": "No se pudo detener: {{message}}",
       "successNote": "El siguiente sale solo dentro de 30 días."
+    },
+    "methodPoints": "Puntos",
+    "points": {
+      "amountLabel": "Puntos de propina",
+      "note": "Los puntos van directo a los 3Speak Points de @{{recipient}}.",
+      "paidIn": "Pagado con 3Speak Points",
+      "yours": "Tus puntos",
+      "unit": "puntos",
+      "badAmount": "Da al menos 1 punto."
     }
   },
   "cardMenu": {

@@ -90,6 +90,15 @@
       "stopped": "Miesięczne wsparcie zatrzymane",
       "stopFailed": "Nie udało się zatrzymać: {{message}}",
       "successNote": "Kolejna płatność wyjdzie sama za 30 dni."
+    },
+    "methodPoints": "Punkty",
+    "points": {
+      "amountLabel": "Punkty na napiwek",
+      "note": "Punkty trafiają prosto do 3Speak Points @{{recipient}}.",
+      "paidIn": "Płatność w 3Speak Points",
+      "yours": "Twoje punkty",
+      "unit": "pkt.",
+      "badAmount": "Daj co najmniej 1 punkt."
     }
   },
   "cardMenu": {

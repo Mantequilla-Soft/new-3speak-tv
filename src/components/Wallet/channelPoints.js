@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { defaultEndpoint } from '../../utils/hangoutsEndpoints';
+import { pointsApiBase, POINTS_CHANGED } from '../../utils/pointsApi';
 
 // Channel points from the live server's public routes (hangouts
 // routes/points): the balance card (PointsCard) and the movements in the
@@ -55,6 +55,9 @@ export const POINTS_KIND = {
   pwa: { icon: 'install_mobile', key: 'pwa' },
   party: { icon: 'celebration', key: 'party' },
   quest: { icon: 'checklist', key: 'quest' },
+  // Points sent to or from another account (hangouts POST /points/transfer):
+  // the ref is the other account, or the post a points tip was for.
+  transfer: { icon: 'send', iconIn: 'south_west', key: 'transfer', ref: 'transfer' },
 };
 
 const ACCOUNT_RE = /^[a-z][a-z0-9.-]{2,15}$/;
@@ -63,7 +66,8 @@ const POST_RE = /^([a-z][a-z0-9.-]{2,15})\/([^\s/]+)$/;
 /** Who a movement names: a remix's ref is the source post (author/permlink). */
 export function pointsRefUser(item) {
   const ref = item?.ref || '';
-  return POINTS_KIND[item?.kind]?.ref === 'post' ? ref.split('/')[0] : ref;
+  const kind = POINTS_KIND[item?.kind]?.ref;
+  return kind === 'post' || kind === 'transfer' ? ref.split('/')[0] : ref;
 }
 
 /**
@@ -80,6 +84,11 @@ export function pointsRefLink(item) {
       return m ? { type: 'post', author: m[1], permlink: m[2] } : null;
     }
     case 'user': return ACCOUNT_RE.test(ref) ? { type: 'user', user: ref } : null;
+    case 'transfer': {
+      const m = POST_RE.exec(ref);
+      if (m) return { type: 'post', author: m[1], permlink: m[2] };
+      return ACCOUNT_RE.test(ref) ? { type: 'user', user: ref } : null;
+    }
     case 'playlist': return /^[\w-]{1,64}$/.test(ref) ? { type: 'playlist', id: ref } : null;
     case 'community': return /^hive-\d{1,9}$/.test(ref) ? { type: 'community', id: ref } : null;
     default: return null;
@@ -97,7 +106,7 @@ export function pointsPromoteRef(item) {
 
 /** One page of `user`'s movements, newest first: { items, next }. */
 export async function fetchPointsHistory(user, before) {
-  const api = defaultEndpoint().api;
+  const api = pointsApiBase();
   const q = new URLSearchParams({ limit: String(POINTS_PAGE), ...(before ? { before: String(before) } : {}) });
   const r = await fetch(`${api}/users/${encodeURIComponent(user)}/points/history?${q}`);
   if (!r.ok) throw new Error(`history ${r.status}`);
@@ -110,9 +119,16 @@ export async function fetchPointsHistory(user, before) {
  */
 export function usePointsInfo(user) {
   const [info, setInfo] = useState(null);
+  // Read again after a transfer or a promotion (notifyPointsChanged).
+  const [rev, setRev] = useState(0);
   useEffect(() => {
-    const api = defaultEndpoint().api;
-    setInfo(null);
+    const bump = () => setRev((n) => n + 1);
+    window.addEventListener(POINTS_CHANGED, bump);
+    return () => window.removeEventListener(POINTS_CHANGED, bump);
+  }, []);
+  useEffect(() => {
+    const api = pointsApiBase();
+    if (!rev) setInfo(null);
     if (!api || !user) return undefined;
     let gone = false;
     (async () => {
@@ -124,7 +140,7 @@ export function usePointsInfo(user) {
       } catch { /* no points on this server */ }
     })();
     return () => { gone = true; };
-  }, [user]);
+  }, [user, rev]);
   return info;
 }
 
@@ -134,7 +150,7 @@ export function usePointsInfo(user) {
  * then, never an error.
  */
 async function fetchPointsJson(path, signal) {
-  const api = defaultEndpoint().api;
+  const api = pointsApiBase();
   if (!api) return null;
   try {
     const r = await fetch(`${api}${path}`, signal ? { signal } : undefined);

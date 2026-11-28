@@ -90,6 +90,15 @@
       "stopped": "Ежемесячная поддержка остановлена",
       "stopFailed": "Не удалось остановить: {{message}}",
       "successNote": "Следующий платёж уйдёт сам через 30 дней."
+    },
+    "methodPoints": "Очки",
+    "points": {
+      "amountLabel": "Очки на чаевые",
+      "note": "Очки сразу попадают в 3Speak Points @{{recipient}}.",
+      "paidIn": "Оплата в 3Speak Points",
+      "yours": "Ваши очки",
+      "unit": "очков",
+      "badAmount": "Дайте хотя бы 1 очко."
     }
   },
   "cardMenu": {

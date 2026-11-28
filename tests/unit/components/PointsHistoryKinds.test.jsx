@@ -79,6 +79,20 @@ describe('points history: the earn kinds', () => {
     expect(document.body.textContent).not.toMatch(/wallet\.points/)
   })
 
+  it('points sent, received and tipped name the other account and link it or the tipped post', async () => {
+    items = [
+      row('1', 'transfer', 'alice', -500),
+      row('2', 'transfer', 'bob', 300),
+      row('3', 'transfer', 'carol/lake-day', -100),
+    ]
+    renderWithProviders(<PointsHistory user="badadib" ttlDays={90} />)
+    expect(await screen.findByText('Sent to @alice')).toBeInTheDocument()
+    expect(within(rowOf('Sent to @alice')).getByRole('link', { name: 'Open profile' }).getAttribute('href')).toBe('/@alice')
+    expect(within(rowOf('From @bob')).getByText('+300')).toBeInTheDocument()
+    expect(within(rowOf('Points tip to @carol')).getByRole('link', { name: 'Open video' }).getAttribute('href')).toBe('/watch?v=carol/lake-day')
+    expect(icons.has(POINTS_KIND.transfer.icon) && icons.has(POINTS_KIND.transfer.iconIn)).toBe(true)
+  })
+
   it('pointsRefLink only links refs that look like what the kind names', () => {
     expect(pointsRefLink({ kind: 'reach', ref: 'badadib/a-post' })).toEqual({ type: 'post', author: 'badadib', permlink: 'a-post' })
     expect(pointsRefLink({ kind: 'reach', ref: 'reach:badadib/a-post' })).toBeNull()

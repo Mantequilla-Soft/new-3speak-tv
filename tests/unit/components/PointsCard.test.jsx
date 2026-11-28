@@ -93,11 +93,30 @@ describe('usePointsInfo', () => {
 })
 
 describe('Activity > Points', () => {
-  it('has no Points filter without points info', async () => {
+  it('has no tabs without points info', async () => {
     renderWithProviders(<TrxHistory user="badadib" />)
     expect(await screen.findByText('Nothing here yet')).toBeTruthy()
     expect(screen.getByRole('tab', { name: 'Sent' })).toBeTruthy()
     expect(screen.queryByRole('tab', { name: 'Points' })).toBeNull()
+    expect(screen.queryByRole('tab', { name: 'Hive' })).toBeNull()
+  })
+
+  it('splits Hive and Points into tabs; the Hive tab keeps its filters', async () => {
+    const onFilter = vi.fn()
+    renderWithProviders(<TrxHistory user="badadib" points={info} filter="sent" onFilter={onFilter} />)
+    expect(screen.getByRole('tab', { name: 'Hive' }).getAttribute('aria-selected')).toBe('true')
+    expect(screen.getByRole('tab', { name: 'Sent' }).getAttribute('aria-selected')).toBe('true')
+    expect(await screen.findByText('Nothing here yet')).toBeTruthy()
+  })
+
+  it('the Points tab has no Hive filters, and Hive goes back to all of them', async () => {
+    const onFilter = vi.fn()
+    renderWithProviders(<TrxHistory user="badadib" points={info} filter="points" onFilter={onFilter} />)
+    expect(screen.getByRole('tab', { name: 'Points' }).getAttribute('aria-selected')).toBe('true')
+    expect(screen.queryByRole('tab', { name: 'Sent' })).toBeNull()
+    fireEvent.click(screen.getByRole('tab', { name: 'Hive' }))
+    expect(onFilter).toHaveBeenCalledWith('all')
+    await screen.findByText('Watched streams')
   })
 
   it('the Points tab switches the list to the movements', async () => {

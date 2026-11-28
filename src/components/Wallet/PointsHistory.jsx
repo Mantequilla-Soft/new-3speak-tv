@@ -21,6 +21,12 @@ function kindLabel(t, i18n, it, k, ttlDays) {
     case 'followers': return isCount(ref) ? t(base, { n: formatNumber(Number(ref)) }) : t('wallet.points.history.followersAny');
     case 'first': return t(FIRST_TYPES.includes(ref) ? `wallet.points.history.firstOf.${ref}` : 'wallet.points.history.firstOf.any');
     case 'quest': return t(base, { title: questTitle(t, i18n, { id: ref }) });
+    // Sent (a points tip when the ref is the post) or received.
+    case 'transfer': {
+      const user = pointsRefUser(it);
+      if (it.delta > 0) return t('wallet.points.history.received', { user });
+      return t(ref.includes('/') ? 'wallet.points.history.tipSent' : 'wallet.points.history.sent', { user });
+    }
     default: break;
   }
   return t(base, { user: pointsRefUser(it), days: ttlDays });
@@ -91,7 +97,7 @@ export default function PointsHistory({ user, ttlDays }) {
         const link = promo ? null : pointsRefLink(it);
         return (
           <div key={it.id} className="trx__row">
-            <span className={cx('trx__icon', up && 'is-in')}><Icon name={promo && it.kind !== 'refund' ? 'campaign' : k.icon} size={24} /></span>
+            <span className={cx('trx__icon', up && 'is-in')}><Icon name={promo && it.kind !== 'refund' ? 'campaign' : (up && k.iconIn) || k.icon} size={24} /></span>
             <div className="trx__body">
               <b>{label}</b>
               <span>
