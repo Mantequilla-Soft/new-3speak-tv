@@ -254,5 +254,9 @@
     "overMonthly": "Tháng này bạn chỉ có thể trả thêm tối đa {{hbd}} HBD quảng cáo bằng điểm.",
     "tooMuch": "Vượt mức điểm tháng này",
     "pay": "Trả {{n}} điểm"
+  },
+  "mode": {
+    "spend": "Tiêu",
+    "earn": "Kiếm"
   }
 }

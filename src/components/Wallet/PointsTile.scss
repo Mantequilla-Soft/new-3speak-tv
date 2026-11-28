@@ -113,4 +113,18 @@
     .v2-btn { white-space: normal; line-height: 1.2; text-align: center; }
   }
   &__missing, &__hint { font-size: 12px; color: var(--muted); }
+
+  // Until when points are kept, the 3SP line, and Points history.
+  &__info {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    @include v2.mobile { flex-direction: column; gap: 6px; }
+  }
+  &__history { flex: none; }
+  &__note { margin: 0; font-size: 12px; color: var(--muted); }
+  // Earn tiles have no button: the icon reads green-cyan like an earning.
+  &__tile.is-earn { gap: 4px; }
 }

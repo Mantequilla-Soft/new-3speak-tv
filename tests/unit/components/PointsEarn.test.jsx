@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
-// The points card's "How to earn" list (components/Wallet/PointsCard.jsx +
-// pointsEarn.js): grouped, with the amounts from the live server's
+// The points tile's Earn tab (components/Wallet/PointsTile.jsx + pointsEarn.js):
+// a tab per group of tiles, with the amounts from the live server's
 // GET /points/awards/config; a way to earn the server does not name is left
-// out, and without the route the card lists only what the points info says.
+// out, and without the route the tab lists only what the points info says.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { screen, within } from '@testing-library/react'
+import { screen, within, fireEvent } from '@testing-library/react'
 import i18n from 'i18next'
 import { renderWithProviders } from './_render.jsx'
 
 vi.mock('../../../src/utils/hangoutsEndpoints', () => ({ defaultEndpoint: () => ({ api: 'https://live.test' }) }))
-const { default: PointsCard } = await import('../../../src/components/Wallet/PointsCard.jsx')
+const { default: PointsTile } = await import('../../../src/components/Wallet/PointsTile.jsx')
 const { buildEarnGroups, awardConfig, questTitle } = await import('../../../src/components/Wallet/pointsEarn.js')
 
 const info = {
@@ -48,45 +48,60 @@ beforeEach(() => {
 })
 afterEach(() => vi.unstubAllGlobals())
 
-const rate = (label) => screen.getByText(label).closest('div').querySelector('dd').textContent
+const rate = (label) => screen.getByText(label).closest('li').querySelector('.points-shop__rate').textContent
+/** Open the points tile on Earn (own wallet: past the Spend tab). */
+const openEarn = (own = true) => {
+  renderWithProviders(<PointsTile info={info} own={own} />)
+  fireEvent.click(screen.getByRole('button', { name: /What you can do with your points|How to earn/ }))
+  if (own) fireEvent.click(screen.getByRole('tab', { name: /^Earn/ }))
+}
+const group = (name) => fireEvent.click(screen.getByRole('tab', { name: new RegExp(`^${name}`) }))
 
 describe('earn explainer', () => {
   it('lists the ways to earn by group with the amounts from the config', async () => {
-    renderWithProviders(<PointsCard info={info} own />)
+    openEarn()
     expect(await screen.findByText('A sign-in streak')).toBeTruthy()
+    // Habits first.
     expect(rate('A sign-in streak')).toBe('20 at day 7, 100 at day 30')
     expect(rate('Signing in on 5 days of a week')).toBe('25 a week')
     expect(rate('Your Hive anniversary')).toBe('100 a year')
     expect(rate('Installing the app')).toBe('50, once')
+    expect(rate('Signing in, once a day')).toBe('1 a day')
+    expect(screen.getByText('A weekly quest')).toBeTruthy()
+    group('Watching and listening')
     expect(rate('Watching videos')).toBe('2 a minute, up to 120 a day')
     expect(rate('Listening to audio')).toBe('2 a minute, up to 120 a day')
     expect(rate('Watching a video to the end')).toBe('5 each, up to 10 a day')
+    // Watching and listening say they need the viewer rewards opt-in.
+    expect(screen.getByText(/only with “Earn while you watch” on in Settings, and listening also needs “Count my listening too”/)).toBeTruthy()
+    group('Creating')
+    expect(rate('A remix or reaction of someone else\'s video')).toBe('100 each, up to 3 a day')
+    group('Engaging')
     expect(rate('Joining a community')).toBe('10 each, up to 5')
     expect(rate('Tipping a creator')).toBe('100 plus 100 per HBD, up to 2,000')
+    group('Recognition')
     expect(rate('A video watched by 20 people in its first week')).toBe('100 each')
+    group('Growing')
     expect(rate('Reaching 10, 100 and 1,000 followers')).toBe('100 / 500 / 2,000')
     expect(rate('A friend you invited posting a video')).toBe('1,000')
-    expect(rate('Signing in, once a day')).toBe('1 a day')
-    expect(rate('A remix or reaction of someone else\'s video')).toBe('100 each, up to 3 a day')
-    // Grouped under their headings; the streaming rates sit under Live.
-    const habits = screen.getByRole('region', { name: 'Habits' })
-    expect(within(habits).getByText('A weekly quest')).toBeTruthy()
-    const live = screen.getByRole('region', { name: 'Live' })
-    expect(within(live).getByText('Watching a stream')).toBeTruthy()
-    expect(within(live).getByText('A collab stream of 10 minutes or more')).toBeTruthy()
+    group('Live')
+    expect(screen.getByText('Watching a stream')).toBeTruthy()
+    expect(screen.getByText('A collab stream of 10 minutes or more')).toBeTruthy()
     // Not in the config: not listed.
     expect(screen.queryByText('Getting raided')).toBeNull()
-    expect(screen.queryByRole('region', { name: 'Creating' })).toBeTruthy()
-    // Watching and listening say they need the viewer rewards opt-in.
-    const watching = screen.getByRole('region', { name: 'Watching and listening' })
-    expect(within(watching).getByText(/only with “Earn while you watch” on in Settings, and listening also needs “Count my listening too”/)).toBeTruthy()
   })
 
-  it('without the config route the card lists what the points info says, no error', async () => {
+  it('someone else\'s wallet opens straight to Earn, no Spend tab', async () => {
+    openEarn(false)
+    expect(await screen.findByText('A sign-in streak')).toBeTruthy()
+    expect(screen.queryByRole('tab', { name: /^Spend/ })).toBeNull()
+  })
+
+  it('without the config route the tab lists what the points info says, no error', async () => {
     configResponse = { ok: false, status: 404, json: async () => ({}) }
-    renderWithProviders(<PointsCard info={info} own />)
-    expect(screen.getByText('Watching a stream')).toBeTruthy()
+    openEarn()
     await new Promise((r) => setTimeout(r, 0))
+    expect(screen.getByText('Watching a stream')).toBeTruthy()
     expect(screen.queryByText('A sign-in streak')).toBeNull()
     expect(screen.queryByRole('alert')).toBeNull()
   })

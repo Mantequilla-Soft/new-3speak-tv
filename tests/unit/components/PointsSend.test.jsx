@@ -66,7 +66,7 @@ describe('the points row', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Send points' }))
     expect(onSend).toHaveBeenCalledTimes(1)
     openList()
-    const list = screen.getByRole('region', { name: 'What you can do with your points' })
+    const list = screen.getByRole('region', { name: 'Channel points' })
     fireEvent.click(within(list).getByRole('tab', { name: /^You and others/ }))
     expect(within(list).getByText('Send points to someone')).toBeTruthy()
     expect(within(list).getByText('Tip a creator with points')).toBeTruthy()

@@ -254,5 +254,9 @@
     "overMonthly": "Met punten kun je deze maand nog tot {{hbd}} HBD aan advertenties betalen.",
     "tooMuch": "Te veel voor punten deze maand",
     "pay": "{{n}} punten betalen"
+  },
+  "mode": {
+    "spend": "Uitgeven",
+    "earn": "Verdienen"
   }
 }

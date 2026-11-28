@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-// Wallet > Channel points: the balance card (components/Wallet/PointsCard.jsx),
-// its info from the live server (usePointsInfo, nothing when that server has no
+// Wallet > Channel points: the points tile's info line (components/Wallet/
+// PointsTile.jsx: kept until, the 3SP line, Points history), its info from the live server (usePointsInfo, nothing when that server has no
 // points routes), and the movements in the Activity list's Points filter
 // (TrxHistory + PointsHistory), "Show more" paging back.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
@@ -12,7 +12,7 @@ const history = vi.fn(async () => [])
 vi.mock('../../../src/utils/hiveNode', () => ({
   getHiveClient: () => ({ database: { getAccountHistory: history, getDynamicGlobalProperties: vi.fn() } }),
 }))
-const { default: PointsCard } = await import('../../../src/components/Wallet/PointsCard.jsx')
+const { default: PointsTile } = await import('../../../src/components/Wallet/PointsTile.jsx')
 const { default: TrxHistory } = await import('../../../src/components/Wallet/TrxHistory.jsx')
 const { usePointsInfo } = await import('../../../src/components/Wallet/channelPoints.js')
 
@@ -39,18 +39,24 @@ beforeEach(() => {
 })
 afterEach(() => vi.unstubAllGlobals())
 
-describe('PointsCard', () => {
-  it('shows the balance, how long it is kept and how to earn, but no movements', () => {
-    renderWithProviders(<PointsCard info={info} own />)
+const openTile = (props) => {
+  renderWithProviders(<PointsTile own {...props} />)
+  fireEvent.click(screen.getByRole('button', { name: /What you can do with your points/ }))
+}
+
+describe('the points tile: what the old points card said', () => {
+  it('shows the balance, how long it is kept, Spend and Earn tabs', () => {
+    openTile({ info })
     expect(screen.getByText('4,250')).toBeTruthy()
     expect(screen.getByText(/Kept until/)).toBeTruthy()
-    expect(screen.getByText('How to earn')).toBeTruthy()
+    expect(screen.getByRole('tab', { name: /^Spend/ }).getAttribute('aria-selected')).toBe('true')
+    expect(screen.getByRole('tab', { name: /^Earn/ })).toBeTruthy()
     expect(screen.queryByText('Watched streams')).toBeNull()
   })
 
   it('its Points history button opens the movements', () => {
     const onShowHistory = vi.fn()
-    renderWithProviders(<PointsCard info={info} own onShowHistory={onShowHistory} />)
+    openTile({ info, onShowHistory })
     fireEvent.click(screen.getByRole('button', { name: 'Points history' }))
     expect(onShowHistory).toHaveBeenCalled()
   })
@@ -58,24 +64,19 @@ describe('PointsCard', () => {
   it('lists the award earnings and the 3SP on Magi when the server has them', () => {
     const token = { contract: 'vsc1x', netId: 'vsc-mainnet', symbol: '3SP', onChain: 3000, unminted: 250 }
     const earn = { ...info.earn, login: 1, rank: 100, remix: 100, remixPerDay: 3 }
-    renderWithProviders(<PointsCard info={{ ...info, earn, token }} own />)
-    expect(screen.getByText('Signing in, once a day')).toBeTruthy()
-    expect(screen.getByText('1 a day')).toBeTruthy()
-    expect(screen.getByText('100 per board')).toBeTruthy()
-    expect(screen.getByText('100 each, up to 3 a day')).toBeTruthy()
+    openTile({ info: { ...info, earn, token } })
     expect(screen.getByText(/3,000 of them are on Magi as 3SP\./)).toBeTruthy()
     expect(screen.getByText(/250 more arrive within the hour\./)).toBeTruthy()
+    fireEvent.click(screen.getByRole('tab', { name: /^Earn/ }))
+    expect(screen.getByText('Signing in, once a day')).toBeTruthy()
+    expect(screen.getByText('1 a day')).toBeTruthy()
   })
 
   it('no award rows or 3SP line from an older server', () => {
-    renderWithProviders(<PointsCard info={info} own />)
-    expect(screen.queryByText('Signing in, once a day')).toBeNull()
+    openTile({ info })
     expect(screen.queryByText(/on Magi/)).toBeNull()
-  })
-
-  it('draws nothing without points info', () => {
-    const { container } = renderWithProviders(<PointsCard info={null} own />)
-    expect(container.querySelector('.points-card')).toBeNull()
+    fireEvent.click(screen.getByRole('tab', { name: /^Earn/ }))
+    expect(screen.queryByText('Signing in, once a day')).toBeNull()
   })
 })
 

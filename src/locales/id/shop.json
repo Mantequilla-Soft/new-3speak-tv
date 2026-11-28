@@ -254,5 +254,9 @@
     "overMonthly": "Dengan poin, kamu bisa membayar iklan hingga {{hbd}} HBD lagi bulan ini.",
     "tooMuch": "Terlalu banyak untuk poin bulan ini",
     "pay": "Bayar {{n}} poin"
+  },
+  "mode": {
+    "spend": "Pakai",
+    "earn": "Dapatkan"
   }
 }

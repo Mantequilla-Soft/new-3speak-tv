@@ -33,7 +33,6 @@ vi.mock('../../../src/components/Wallet/channelPoints', async (orig) => ({
   usePointsInfo: (u) => (u === 'alice' ? { account: 'alice', balance: 900, earn: {} } : null),
   usePointsAwardsConfig: (on) => (on ? { transfer: { min: 1, max: 10000000 } } : null),
 }))
-vi.mock('../../../src/components/Wallet/PointsCard', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/PointsQuests', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/PointsDouble', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/ProPlansPanel', () => ({ default: () => null }))

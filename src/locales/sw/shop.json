@@ -254,5 +254,9 @@
     "overMonthly": "Kwa pointi unaweza kulipia matangazo ya hadi HBD {{hbd}} zaidi mwezi huu.",
     "tooMuch": "Ni nyingi mno kwa pointi mwezi huu",
     "pay": "Lipa pointi {{n}}"
+  },
+  "mode": {
+    "spend": "Tumia",
+    "earn": "Pata"
   }
 }

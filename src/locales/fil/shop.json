@@ -254,5 +254,9 @@
     "overMonthly": "Gamit ang points, puwede ka pang magbayad ng hanggang {{hbd}} HBD na ads ngayong buwan.",
     "tooMuch": "Sobra na para sa points ngayong buwan",
     "pay": "Magbayad ng {{n}} points"
+  },
+  "mode": {
+    "spend": "Gastusin",
+    "earn": "Kitain"
   }
 }

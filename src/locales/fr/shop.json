@@ -254,5 +254,9 @@
     "overMonthly": "Avec des points, vous pouvez payer jusqu'à {{hbd}} HBD de pubs en plus ce mois-ci.",
     "tooMuch": "Trop pour des points ce mois-ci",
     "pay": "Payer {{n}} points"
+  },
+  "mode": {
+    "spend": "Dépenser",
+    "earn": "Gagner"
   }
 }

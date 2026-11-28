@@ -9,7 +9,6 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import ReceiveDialog from '../components/Wallet/ReceiveDialog';
 import WalletOpModal from '../components/Wallet/WalletOpModal';
 import WalletPending, { pendingCount } from '../components/Wallet/WalletPending';
-import PointsCard from '../components/Wallet/PointsCard';
 import PointsTile from '../components/Wallet/PointsTile';
 import PointsQuests from '../components/Wallet/PointsQuests';
 import PointsDoubleBanner from '../components/Wallet/PointsDouble';
@@ -372,7 +371,7 @@ function Wallet() {
                 <div className="wallet-v2__coin-amt is-wide num">{isLoading ? '' : c.amount}</div>
               </div>
             ))}
-            <PointsTile info={pointsInfo} own={own} onSend={pointsSend ? () => handleTransfer('POINTS') : null} />
+            <PointsTile info={pointsInfo} own={own} onSend={pointsSend ? () => handleTransfer('POINTS') : null} onShowHistory={showPointsHistory} />
           </section>
 
           <section className="wallet-v2__ops" aria-label={t('walletOps.actions.aria')}>
@@ -394,7 +393,6 @@ function Wallet() {
               pendingCount={pendingCount(ops)} />
             <aside className="wallet-v2__side">
               {pointsInfo && <PointsDoubleBanner />}
-              <PointsCard info={pointsInfo} own={own} onShowHistory={showPointsHistory} />
               {/* The weekly quests are the signed-in account's own. */}
               {own && pointsInfo && <PointsQuests user={user} />}
               <div className="wallet-v2__card">

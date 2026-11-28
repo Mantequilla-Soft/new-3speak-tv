@@ -27,7 +27,7 @@ const SPEND = 'What you can do with your points'
 // Open the row, then the spend list it shows.
 const region = async () => {
   fireEvent.click(screen.getByRole('button', { name: new RegExp(SPEND) }))
-  return screen.findByRole('region', { name: SPEND })
+  return screen.findByRole('region', { name: 'Channel points' })
 }
 
 describe('what you can do with your points', () => {
@@ -62,12 +62,12 @@ describe('what you can do with your points', () => {
     expect(screen.getByText('6,000')).toBeTruthy()
     const row = screen.getByRole('button', { name: new RegExp(SPEND) })
     expect(row.getAttribute('aria-expanded')).toBe('false')
-    expect(screen.queryByRole('region', { name: SPEND })).toBeNull()
+    expect(screen.queryByRole('region', { name: 'Channel points' })).toBeNull()
     fireEvent.click(row)
     expect(row.getAttribute('aria-expanded')).toBe('true')
-    expect(await screen.findByRole('region', { name: SPEND })).toBeTruthy()
+    expect(await screen.findByRole('region', { name: 'Channel points' })).toBeTruthy()
     fireEvent.click(row)
-    expect(screen.queryByRole('region', { name: SPEND })).toBeNull()
+    expect(screen.queryByRole('region', { name: 'Channel points' })).toBeNull()
   })
 
   it('someone else\'s wallet shows the balance only, nothing to open', () => {

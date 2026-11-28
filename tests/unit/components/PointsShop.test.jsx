@@ -113,7 +113,7 @@ describe('the spend list with the shop', () => {
     renderWithProviders(<PointsTile info={info()} own onSend={vi.fn()} />)
     await waitFor(() => expect(calls.some((u) => u.endsWith('/points/shop'))).toBe(true))
     fireEvent.click(screen.getByRole('button', { name: /What you can do with your points/ }))
-    const list = await screen.findByRole('region', { name: 'What you can do with your points' })
+    const list = await screen.findByRole('region', { name: 'Channel points' })
     expect(within(list).getByRole('tab', { name: /^In live streams/ }).getAttribute('aria-selected')).toBe('true')
     fireEvent.click(within(list).getByRole('tab', { name: /^You and others/ }))
     const row = within(list).getByText('A day of 3Speak Pro, for you or as a gift').closest('li')

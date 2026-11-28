@@ -254,5 +254,9 @@
     "overMonthly": "Bu ay puanla en fazla {{hbd}} HBD daha reklam ödeyebilirsin.",
     "tooMuch": "Bu ay puan için fazla",
     "pay": "{{n}} puan öde"
+  },
+  "mode": {
+    "spend": "Harca",
+    "earn": "Kazan"
   }
 }
