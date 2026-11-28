@@ -348,6 +348,18 @@ const VideoShort = () => {
     })();
     return () => { cancelled = true; };
   }, [hideAi]);
+
+  // "Hide warm-up users" switched on while shorts are loaded: same rule as above,
+  // only the warm-up shorts AHEAD of the current one go.
+  const hideWarmup = useAppStore((s) => s.hideWarmup);
+  useEffect(() => {
+    if (!hideWarmup) return;
+    setVideos((prev) => {
+      const at = currentIndexRef.current;
+      const next = prev.filter((v, i) => i <= at || !v._incubation);
+      return next.length === prev.length ? prev : next;
+    });
+  }, [hideWarmup]);
   // Desktop opens the comments side-panel by default, or as the viewer last left it;
   // mobile keeps it closed (it's a full-screen bottom sheet there, opened per short).
   const [showComments, setShowComments] = useState(() => {
@@ -1532,6 +1544,8 @@ const VideoShort = () => {
     let warmupPending = null;
     const startWarmupShorts = () => {
       if (!warmupRailEnabledFor(user || incubationHandle)) return Promise.resolve([]);
+      // "Hide warm-up users" (Settings): read at load time, like hideAi below.
+      if (useAppStore.getState().hideWarmup) return Promise.resolve([]);
       return settleWithin(fetchIncubationShorts(10).then((data) => data?.items || []), WARMUP_SHORTS_WAIT_MS, []);
     };
     const withWarmupShorts = async (formatted) => {

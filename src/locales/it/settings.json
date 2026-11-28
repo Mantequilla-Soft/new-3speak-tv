@@ -204,6 +204,10 @@
       "title": "Nascondi video generati dall'IA",
       "desc": "In base a un controllo automatico, alcuni possono sfuggire"
     },
+    "hideWarmup": {
+      "title": "Nascondi utenti in riscaldamento",
+      "desc": "Esclude dai feed i nuovi utenti non ancora su Hive"
+    },
     "privateMode": {
       "title": "Modalità privata",
       "desc": "Tieni il tuo paese fuori dalle statistiche dei creator. Non salviamo mai il tuo IP."

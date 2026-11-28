@@ -204,6 +204,10 @@
       "title": "Ficha video zilizotengenezwa na AI",
       "desc": "Kutokana na ukaguzi wa kiotomatiki, baadhi zinaweza kupenya"
     },
+    "hideWarmup": {
+      "title": "Ficha watumiaji walio kwenye maandalizi",
+      "desc": "Watumiaji wapya ambao bado hawako kwenye Hive hawaonekani kwenye milisho"
+    },
     "privateMode": {
       "title": "Hali ya faragha",
       "desc": "Usiweke nchi yako kwenye takwimu za watayarishaji. Hatuhifadhi kamwe IP yako."

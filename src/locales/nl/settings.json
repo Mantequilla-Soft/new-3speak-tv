@@ -204,6 +204,10 @@
       "title": "AI-gegenereerde video's verbergen",
       "desc": "Via een automatische controle, sommige kunnen erdoor glippen"
     },
+    "hideWarmup": {
+      "title": "Warming-up-gebruikers verbergen",
+      "desc": "Laat nieuwe gebruikers die nog niet op Hive zitten weg uit de feeds"
+    },
     "privateMode": {
       "title": "Privémodus",
       "desc": "Houd je land buiten de statistieken van makers. We slaan je IP-adres nooit op."

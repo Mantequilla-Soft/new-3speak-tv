@@ -109,7 +109,7 @@ beforeEach(() => {
     saveLinks: vi.fn(async () => {}),
   })
   useAppStore.setState({
-    user: null, authenticated: false, theme: 'light', showNsfw: false, hideWatched: true, hideAi: true,
+    user: null, authenticated: false, theme: 'light', showNsfw: false, hideWatched: true, hideAi: true, hideWarmup: false,
     privateMode: false, previewEnabled: true, resumeLastPage: false, inlineShorts: true,
     shortsCommentBar: false, interests: [], homeCardSize: 'small',
   })
@@ -271,8 +271,10 @@ describe('settings: General and Content', () => {
     await user.click(sw('Show NSFW content'))
     await user.click(sw('Hide watched videos'))
     await user.click(sw('Hide AI-generated videos'))
+    expect(sw('Hide warm-up users')).toHaveAttribute('aria-checked', 'false')
+    await user.click(sw('Hide warm-up users'))
     await user.click(sw('Private mode'))
-    expect(useAppStore.getState()).toMatchObject({ showNsfw: true, hideWatched: false, hideAi: false, privateMode: true })
+    expect(useAppStore.getState()).toMatchObject({ showNsfw: true, hideWatched: false, hideAi: false, hideWarmup: true, privateMode: true })
   })
 
   it('Shorts inside the feeds is on the Feed card; there is no Open Shorts on start, and no Shorts card on a desktop', async () => {

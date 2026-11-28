@@ -204,6 +204,10 @@
       "title": "Ukryj filmy wygenerowane przez AI",
       "desc": "Na podstawie automatycznego sprawdzenia, niektóre mogą się prześlizgnąć"
     },
+    "hideWarmup": {
+      "title": "Ukryj użytkowników na rozgrzewce",
+      "desc": "Pomija w kanałach nowych użytkowników, którzy nie są jeszcze na Hive"
+    },
     "privateMode": {
       "title": "Tryb prywatny",
       "desc": "Nie pokazuj swojego kraju w statystykach twórców. Nigdy nie przechowujemy twojego IP."

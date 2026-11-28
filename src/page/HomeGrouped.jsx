@@ -607,7 +607,7 @@ function useVisibleKeys(rootRef, sig, count) {
 
 const HomeGrouped = () => {
   const { t } = useTranslation();
-  const { authenticated, user, showNsfw, hideWatched, hideAi, interests } = useAppStore();
+  const { authenticated, user, showNsfw, hideWatched, hideAi, hideWarmup, interests } = useAppStore();
   const navigate = useNavigate();
   const homeCardSize = useCardSize(); // large only on mobile, see hooks/useCardSize
   // Who is looking, for feature gates that are keyed on a name. A warm-up user
@@ -726,8 +726,11 @@ const HomeGrouped = () => {
   // A warm-up user is identified by their HANDLE, not a Hive username, which is
   // why the gate uses gateViewer: `user` alone would hide these from exactly the
   // people they are about.
+  //
+  // "Hide warm-up users" (Settings, default off) turns it off for this viewer,
+  // and with it the followed warm-up users in the Follow feed.
   const warmupVideos = useWarmupVideos({
-    enabled: warmupRailEnabledFor(gateViewer),
+    enabled: warmupRailEnabledFor(gateViewer) && !hideWarmup,
     ownHandle: incubationHandle,
   });
 

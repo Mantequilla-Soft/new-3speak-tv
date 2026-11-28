@@ -1086,7 +1086,7 @@ const DROPDOWN_WIDTH = 600;
 // linked-profiles prompt does with 'connections' (components/SocialLinksPrompt).
 export default function SettingsModal({ isOpen, onClose, dropdown = null, leaving = false, hoverProps, typingProps, initialTab = null }) {
   const { t } = useTranslation();
-  const { theme, showNsfw, setShowNsfw, toggleTheme, homeCardSize, setHomeCardSize, previewEnabled, setPreviewEnabled, shortsCommentBar, setShortsCommentBar, resumeLastPage, setResumeLastPage, inlineShorts, setInlineShorts, hideWatched, setHideWatched, hideAi, setHideAi, privateMode, setPrivateMode, heroPreviewEnabled, setHeroPreviewEnabled, setDataSaver } = useAppStore();
+  const { theme, showNsfw, setShowNsfw, toggleTheme, homeCardSize, setHomeCardSize, previewEnabled, setPreviewEnabled, shortsCommentBar, setShortsCommentBar, resumeLastPage, setResumeLastPage, inlineShorts, setInlineShorts, hideWatched, setHideWatched, hideAi, setHideAi, hideWarmup, setHideWarmup, privateMode, setPrivateMode, heroPreviewEnabled, setHeroPreviewEnabled, setDataSaver } = useAppStore();
   // On by choice, or by itself on a data-saving connection (lib/dataSaver.js).
   const dataSaver = useDataSaver();
   const cardSize = useCardSize();
@@ -1334,6 +1334,13 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
             desc={t('settings.feed.hideAi.desc')}
             checked={!!hideAi}
             onChange={(v) => setHideAi(v)}
+          />
+          <Row
+            tone="cyan"
+            title={t('settings.feed.hideWarmup.title')}
+            desc={t('settings.feed.hideWarmup.desc')}
+            checked={!!hideWarmup}
+            onChange={(v) => setHideWarmup(v)}
           />
           <Row
             tone="cyan"

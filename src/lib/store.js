@@ -100,6 +100,13 @@ export const useAppStore = create(
       // see utils/aiFlags.
       hideAi: true,
       setHideAi: (val) => a[0]({ hideAi: !!(typeof val === 'function' ? val(a[1]().hideAi) : val) }),
+      // Leave out posts from warm-up users (on 3Speak, not on Hive yet): the warm-up
+      // videos mixed into the home sections (hooks/useWarmupVideos) and the warm-up
+      // shorts in the swipe feed (page/Short withWarmupShorts). Their profiles and
+      // single posts still open. Default OFF, so no store migration: a store saved
+      // before this existed simply has no value and gets the default.
+      hideWarmup: false,
+      setHideWarmup: (val) => a[0]({ hideWarmup: !!(typeof val === 'function' ? val(a[1]().hideWarmup) : val) }),
       // Private mode: suppresses the COUNTRY on this viewer's watch sessions.
       //
       // It is no longer about the IP. As of 2026-07-14 no viewer IP is stored for
@@ -159,6 +166,7 @@ export const useAppStore = create(
         hideWatched: state.hideWatched,
         followFeedSort: state.followFeedSort,
         hideAi: state.hideAi,
+        hideWarmup: state.hideWarmup,
         privateMode: state.privateMode,
       }),
     }

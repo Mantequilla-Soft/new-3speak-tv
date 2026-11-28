@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.201',
+    category: 'settings',
+    date: '2026-11-28',
+    summary: 'New setting: hide warm-up users, so posts from new members not on Hive yet stay out of your feeds and Shorts.',
+  },
+  {
     version: '2.0.200',
     category: 'home',
     date: '2026-11-28',

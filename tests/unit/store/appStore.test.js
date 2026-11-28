@@ -37,7 +37,7 @@ describe('first visit defaults', () => {
     const s = (await loadStore()).getState()
     expect(s).toMatchObject({
       theme: 'dark', homeCardSize: 'large', spotlightSize: 'small', previewEnabled: true,
-      hideWatched: true, hideAi: true, inlineShorts: true, privateMode: false,
+      hideWatched: true, hideAi: true, hideWarmup: false, inlineShorts: true, privateMode: false,
       shortsFeedMode: 'discover', shortsCommentBar: false, resumeLastPage: true,
       watchHistoryEnabled: true, showNsfw: false, interests: [], appUpdatedFrom: null,
     })
@@ -69,13 +69,14 @@ describe('what survives a reload', () => {
     store.getState().setUser('badadib')
     store.getState().setPrivateMode(true)
     store.getState().setResumeLastPage(true)
+    store.getState().setHideWarmup(true)
     store.getState().setInterests(['music'])
     store.getState().setAppUpdatedFrom('1.80.0')
     store.getState().setMiniPlayer({ author: 'badadib', permlink: 'p' })
 
     const saved = persisted()
     expect(saved.version).toBe(5)
-    expect(saved.state).toMatchObject({ user: 'badadib', privateMode: true, resumeLastPage: true, interests: ['music'], theme: 'dark' })
+    expect(saved.state).toMatchObject({ user: 'badadib', privateMode: true, resumeLastPage: true, hideWarmup: true, interests: ['music'], theme: 'dark' })
     expect(saved.state).not.toHaveProperty('appUpdatedFrom')
     expect(saved.state).not.toHaveProperty('miniPlayer')
     expect(saved.state).not.toHaveProperty('authenticated')
@@ -148,6 +149,7 @@ describe('the setters', () => {
     ['setInlineShorts', 'inlineShorts'],
     ['setResumeLastPage', 'resumeLastPage'],
     ['setHideAi', 'hideAi'],
+    ['setHideWarmup', 'hideWarmup'],
   ])('%s always stores a boolean, from a value or an updater', (setter, key) => {
     store.getState()[setter]('yes')
     expect(store.getState()[key]).toBe(true)
