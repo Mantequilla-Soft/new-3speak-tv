@@ -237,3 +237,6 @@
     }
   }
 }
+
+// Keep it 48 hours for points (BuyWithPoints).
+.storyOwnerTools__points { display: inline-flex; flex-direction: column; gap: 4px; margin-top: 8px; }

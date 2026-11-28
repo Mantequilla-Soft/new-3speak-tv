@@ -40,6 +40,16 @@ vi.mock('../../../src/lib/podcasts', () => ({
   artUrl: () => '/art.jpg', onArtError: () => {}, PODCAST_PLACEHOLDER: '',
 }))
 
+vi.mock('../../../src/lib/pointsNotifications', () => ({
+  usePointsNotifications: () => ({ items: n.points, unseenCount: n.points.filter((p) => !p.seen).length }),
+}))
+// The checker's seen cursors (lib/notifySeen.js, its own tests): spies here.
+vi.mock('../../../src/lib/notifySeen', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useSeenWhileOpen: (...a) => n.seenWhileOpen(...a),
+  useMarkNotifySeen: () => ({ markAll: (...a) => n.markSectionsSeen(...a), send: async () => true, apply: () => {} }),
+}))
+
 const { toast } = await import('sonner')
 const { useAppStore } = await import('../../../src/lib/store')
 const { default: NotificationBell } = await import('../../../src/components/nav/NotificationBell.jsx')
@@ -90,6 +100,9 @@ beforeEach(() => {
     markStoriesSeen: vi.fn(),
     markStorySeen: vi.fn(),
     markPodcastsSeen: vi.fn(),
+    points: [],
+    seenWhileOpen: vi.fn(),
+    markSectionsSeen: vi.fn(),
   })
   n.hive = vi.fn(() => hive())
   useAppStore.setState({ user: 'listener', authenticated: true, audioCurrent: null, audioQueue: [] })
@@ -188,6 +201,35 @@ describe('the notifications bell', () => {
     expect(n.markAllAsRead).toHaveBeenCalledTimes(1)
     expect(n.markStoriesSeen).toHaveBeenCalledWith(n.stories)
     expect(n.markPodcastsSeen).toHaveBeenCalledWith('listener')
+    // ...and the checker's cursors, newest story first in line.
+    expect(n.markSectionsSeen).toHaveBeenCalledWith({ stories: Date.parse(n.stories[0].posted_at), checker: 0, podcasts: 0, points: 0 })
+  })
+
+  it('counts unseen points in the badge and lists them under All only', async () => {
+    n.points = [
+      { id: 'quest:1', kind: 'quest', points: 300, count: 1, at: ago(2), seen: false },
+      { id: 'pwa:1', kind: 'pwa', points: 1, count: 1, at: ago(60), seen: true },
+    ]
+    const { user } = mount()
+    expect(bell()).toHaveAccessibleName('Notifications (3 unread)')
+    const menu = await openList(user)
+    const points = within(menu).getByRole('list', { name: 'Points you earned' })
+    expect(within(points).getAllByRole('listitem')).toHaveLength(2)
+    expect(within(points).getByText('+300 points')).toBeInTheDocument()
+    expect(within(menu).getByRole('link', { name: 'Points history' })).toHaveAttribute('href', '/wallet?points=open')
+    await user.click(within(menu).getByRole('tab', { name: 'Mentions' }))
+    expect(within(menu).queryByRole('list', { name: 'Points you earned' })).not.toBeInTheDocument()
+  })
+
+  it('opening it with a click marks the sections seen with their newest times; a signed-in peek does not', async () => {
+    n.points = [{ id: 'quest:1', kind: 'quest', points: 300, count: 1, at: '2026-11-28T11:00:00.000Z', seen: false }]
+    n.episodes = [{ id: 'ep1', title: 'Episode one', seen: false, first_seen_at: '2026-11-28T10:00:00.000Z', feed: { title: 'A show' } }]
+    const { user } = mount()
+    expect(n.seenWhileOpen).toHaveBeenLastCalledWith('listener', false, expect.anything())
+    await openList(user)
+    expect(n.seenWhileOpen).toHaveBeenLastCalledWith('listener', true, {
+      stories: 0, checker: 0, podcasts: Date.parse('2026-11-28T10:00:00.000Z'), points: Date.parse('2026-11-28T11:00:00.000Z'),
+    })
   })
 
   it('"Mark all read" still clears the cyan dot when only a podcast episode is new', async () => {

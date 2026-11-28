@@ -99,11 +99,13 @@ const MATCH = {
  * The wallet's Activity list (design 21e, 25c): transfers in and out and
  * claimed rewards, newest first, in a fixed-height panel that scrolls inside.
  * `onLoaded(list)` hands the loaded list to the page (the earnings chart).
- * With `points` (usePointsInfo) a Points filter lists the channel points
- * movements; the page can drive the filter (`filter`, `onFilter`) so the
- * points card opens it.
+ * With `points` (usePointsInfo) or `pending` (the In progress rows,
+ * WalletPending, with `pendingCount`) it has tabs: Hive (the transfers and
+ * rewards, with their filters), Points (the channel points movements) and In
+ * progress. The page can drive it (`filter`, `onFilter`; 'points' and
+ * 'pending' are those tabs) so the points card opens the movements.
  */
-function TrxHistory({ user, onLoaded, points = null, filter: filterProp, onFilter }) {
+function TrxHistory({ user, onLoaded, points = null, pending = null, pendingCount = 0, filter: filterProp, onFilter }) {
   const { t } = useTranslation();
   const [isLoading, setIsLoading] = useState(true);
   const [transactions, setTransactions] = useState([]);
@@ -111,7 +113,23 @@ function TrxHistory({ user, onLoaded, points = null, filter: filterProp, onFilte
   const [ownFilter, setOwnFilter] = useState("all");
   const filter = filterProp ?? ownFilter;
   const setFilter = onFilter ?? setOwnFilter;
-  const filters = points ? [...FILTERS, "points"] : FILTERS;
+  const tabs = [
+    { value: "hive", label: t('wallet.activity.tabs.hive') },
+    points && { value: "points", label: t('wallet.activity.filters.points') },
+    pending && { value: "pending", label: t('walletOps.pending.title'), count: pendingCount > 0 ? pendingCount : undefined },
+  ].filter(Boolean);
+  const tab = tabs.some((x) => x.value === filter) ? filter : "hive";
+  const filterBar = (
+    <Segmented
+      block={false}
+      size={28}
+      className="trx__filter"
+      label={t('wallet.activity.title')}
+      value={filter}
+      onChange={setFilter}
+      options={FILTERS.map((f) => ({ value: f, label: t(`wallet.activity.filters.${f}`) }))}
+    />
+  );
 
   useEffect(() => {
     const loadTransactions = async () => {
@@ -139,19 +157,24 @@ function TrxHistory({ user, onLoaded, points = null, filter: filterProp, onFilte
     <section className="trx" id="wallet-activity" aria-labelledby="wallet-activity-title">
       <div className="trx__head">
         <h2 id="wallet-activity-title">{t('wallet.activity.title')}</h2>
-        <Segmented
-          block={false}
-          size={28}
-          className="trx__filter"
-          label={t('wallet.activity.title')}
-          value={filter}
-          onChange={setFilter}
-          options={filters.map((f) => ({ value: f, label: t(`wallet.activity.filters.${f}`) }))}
-        />
+        {tabs.length > 1 ? (
+          <Segmented
+            block={false}
+            size={28}
+            className="trx__filter trx__tabs"
+            label={t('wallet.activity.title')}
+            value={tab}
+            onChange={(v) => setFilter(v === "hive" ? "all" : v)}
+            options={tabs}
+          />
+        ) : filterBar}
       </div>
+      {tabs.length > 1 && tab === "hive" && <div className="trx__sub">{filterBar}</div>}
       <div className="trx__list">
-        {filter === "points" && points ? (
+        {tab === "points" ? (
           <PointsHistory user={user} ttlDays={points.ttlDays} />
+        ) : tab === "pending" ? (
+          pending
         ) : isLoading ? (
           <Skeleton />
         ) : error ? (

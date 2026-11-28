@@ -24,7 +24,22 @@
     "cancelled": "Abgebrochen, alle behalten ihre Punkte",
     "close": "Schließen",
     "showResult": "Ergebnis zeigen",
-    "hideResult": "Ergebnis ausblenden"
+    "hideResult": "Ergebnis ausblenden",
+    "highlightTag": "Hervorgehoben",
+    "rewardLine": "@{name} hat {title} eingelöst",
+    "bountyLine": "@{name} hat eine Challenge gestartet: {title} ({points} Punkte)",
+    "bountyDoneLine": "@{name} hat geschafft: {title} ({points} Punkte)",
+    "pinnedTag": "Angeheftet",
+    "supporterMark": "Kanal-Unterstützer",
+    "stickersRow": "Sticker",
+    "memberBadgeDefault": "Mitglied",
+    "memberMonths": "{months} Mon.",
+    "memberTitle": "{badge}: Mitglied seit {months} Monaten",
+    "memberLine": "@{name} ist gerade Mitglied geworden!",
+    "membersOnlyChat": "🔒 Gerade können nur Mitglieder dieses Kanals chatten.",
+    "membersOnlyChatOn": "Chat nur für Mitglieder",
+    "membersOnlyPoll": "Nur für Mitglieder",
+    "membersOnlyVote": "Nur Mitglieder dieses Kanals können mitmachen."
   },
   "replay": {
     "tab": "Live-Chat-Wiederholung",

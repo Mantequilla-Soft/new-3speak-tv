@@ -204,6 +204,10 @@
       "title": "Sembunyikan video buatan AI",
       "desc": "Dari pemeriksaan otomatis, beberapa mungkin lolos"
     },
+    "hideWarmup": {
+      "title": "Sembunyikan pengguna pemanasan",
+      "desc": "Pengguna baru yang belum ada di Hive tidak muncul di feed"
+    },
     "privateMode": {
       "title": "Mode privat",
       "desc": "Jangan sertakan negaramu dalam statistik kreator. Kami tidak pernah menyimpan IP-mu."

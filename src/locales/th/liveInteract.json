@@ -24,7 +24,22 @@
     "cancelled": "ยกเลิกแล้ว ทุกคนได้แต้มคืนครบ",
     "close": "ปิด",
     "showResult": "ดูผล",
-    "hideResult": "ซ่อนผล"
+    "hideResult": "ซ่อนผล",
+    "highlightTag": "ไฮไลต์",
+    "rewardLine": "@{name} แลก {title}",
+    "bountyLine": "@{name} ตั้งชาเลนจ์: {title} ({points} แต้ม)",
+    "bountyDoneLine": "@{name} ทำสำเร็จ: {title} ({points} แต้ม)",
+    "pinnedTag": "ปักหมุด",
+    "supporterMark": "ผู้สนับสนุนช่อง",
+    "stickersRow": "สติกเกอร์",
+    "memberBadgeDefault": "สมาชิก",
+    "memberMonths": "{months} เดือน",
+    "memberTitle": "{badge}: เป็นสมาชิกมา {months} เดือน",
+    "memberLine": "@{name} เพิ่งเป็นสมาชิก!",
+    "membersOnlyChat": "🔒 ตอนนี้เฉพาะสมาชิกของช่องนี้ที่แชตได้",
+    "membersOnlyChatOn": "แชตเฉพาะสมาชิก",
+    "membersOnlyPoll": "เฉพาะสมาชิก",
+    "membersOnlyVote": "เฉพาะสมาชิกของช่องนี้ที่ร่วมได้"
   },
   "replay": {
     "tab": "แชทสดย้อนหลัง",

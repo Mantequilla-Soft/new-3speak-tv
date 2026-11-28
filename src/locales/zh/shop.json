@@ -1,0 +1,269 @@
+{
+  "title": "积分商店",
+  "balance": "你有 {{n}} 积分。",
+  "nothing": "目前没有可购买的东西。",
+  "failed": "没有成功，请再试一次。",
+  "loading": "加载中…",
+  "open": "打开",
+  "bid": "出价",
+  "buyFor": "用 {{n}} 积分购买",
+  "buyNamed": "用 {{n}} 积分购买 {{name}}",
+  "tabs": {
+    "pro": "Pro",
+    "style": "装扮",
+    "creator": "创作者",
+    "streak": "连续记录",
+    "spotlight": "Spotlight",
+    "request": "请求"
+  },
+  "groups": {
+    "live": "直播中",
+    "channel": "你的频道",
+    "you": "你和其他人"
+  },
+  "items": {
+    "highlight": {
+      "row": "让你的聊天消息高亮显示"
+    },
+    "readaloud": {
+      "row": "让直播朗读你的消息"
+    },
+    "suggestpoll": {
+      "row": "向主播建议一个投票"
+    },
+    "reward": {
+      "row": "兑换主播的频道奖励",
+      "rate": "由主播设定"
+    },
+    "bounty": {
+      "row": "为直播挑战投入积分"
+    },
+    "stickers": {
+      "row": "解锁频道的聊天贴纸"
+    },
+    "spotlight": {
+      "row": "竞拍下周首页 Spotlight"
+    },
+    "publishslot": {
+      "row": "今天多发布一个视频或短视频"
+    },
+    "minutes": {
+      "row": "今天多直播 30 分钟"
+    },
+    "audiolong": {
+      "row": "上传更长的音频"
+    },
+    "story48": {
+      "row": "让快拍保留 48 小时",
+      "where": "在你的快拍菜单中"
+    },
+    "encode": {
+      "row": "优先编码视频",
+      "where": "在视频等待编码时的页面中"
+    },
+    "proday": {
+      "row": "一天 3Speak Pro，自己用或送人"
+    },
+    "cosmetic": {
+      "row": "名字颜色、徽章、头像框和主题"
+    },
+    "streakfreeze": {
+      "row": "冻结一天漏掉的登录"
+    },
+    "storyfreeze": {
+      "row": "冻结一天漏掉的快拍"
+    },
+    "premierefront": {
+      "row": "坐在首映的前排",
+      "where": "在首映倒计时页面"
+    },
+    "request": {
+      "row": "请创作者做一个视频"
+    }
+  },
+  "gift": {
+    "label": "给谁？",
+    "me": "给我自己",
+    "someone": "给别人",
+    "to": "Hive 账号"
+  },
+  "pro": {
+    "title": "{{hours}} 小时 3Speak Pro",
+    "sub": "享有 Pro 的全部功能，从更长的直播到更大的上传。在通行期内购买的天数会累加上去。",
+    "done": "接下来一天你都有 Pro。",
+    "gifted": "你送给 @{{user}} 一天 Pro。"
+  },
+  "style": {
+    "bought": "{{name}} 归你了。",
+    "gifted": "你把 {{name}} 送给了 @{{user}}。",
+    "wear": "使用",
+    "wearNamed": "使用 {{name}}",
+    "kinds": {
+      "color": "名字颜色",
+      "badge": "徽章",
+      "frame": "头像框",
+      "theme": "主页主题"
+    },
+    "where": {
+      "color": "你在直播聊天中的名字。",
+      "badge": "在直播聊天和你的主页上，显示在名字旁边。",
+      "frame": "在你主页的头像周围。",
+      "theme": "你主页的颜色。"
+    }
+  },
+  "cosmetics": {
+    "color-gold": "金色",
+    "color-cyan": "青色",
+    "color-pink": "粉色",
+    "color-green": "绿色",
+    "color-violet": "紫罗兰",
+    "badge-flame": "火焰",
+    "badge-star": "星星",
+    "badge-diamond": "钻石",
+    "badge-crown": "皇冠",
+    "frame-gold": "金色头像框",
+    "frame-neon": "霓虹头像框",
+    "frame-rainbow": "彩虹头像框",
+    "theme-midnight": "午夜",
+    "theme-sunset": "日落",
+    "theme-forest": "森林"
+  },
+  "creator": {
+    "publishslot": "今天多发布一次",
+    "publishslotSub": "超出每日限制，在接下来 24 小时内有效。",
+    "publishslotDone": "今天你还可以多发布一次。",
+    "video": "视频",
+    "short": "短视频",
+    "audiolong": "多上传 {{n}} 分钟音频",
+    "audiolongSub": "用于一次超出免费时长的音频上传，{{days}} 天内有效。",
+    "audiolongHave": "可用的加长上传：{{n}}",
+    "audiolongDone": "你的下一次音频上传可以更长。",
+    "minutes": "今天多直播 {{n}} 分钟",
+    "minutesSub": "超出免费直播时长，用于今天的直播。",
+    "minutesHave": "今天额外：{{n}} 分钟",
+    "minutesDone": "你今天的直播可以更久。"
+  },
+  "streak": {
+    "login": "冻结一天漏掉的登录",
+    "loginSub": "你已连续 {{n}} 天。本月剩余冻结次数：{{left}}。",
+    "loginNone": "保持你的连续登录不中断。",
+    "noGaps": "过去两周没有漏掉的日子。",
+    "story": "冻结一天漏掉的快拍",
+    "storySub": "保持你的连续快拍不中断。每月两次。",
+    "done": "{{day}} 已补上。"
+  },
+  "spotlight": {
+    "title": "下周首页 Spotlight",
+    "sub": "一周开始时出价最高者获得首页 Spotlight。竞拍于 {{date}} 结束。被超过的出价会立即退回。",
+    "top": "最高出价：{{n}} 积分",
+    "topMine": "你的出价领先：{{n}} 积分",
+    "noBids": "还没有人出价。从 {{n}} 积分起拍。",
+    "video": "你的视频",
+    "videoHint": "粘贴你的一个 3Speak 视频链接。",
+    "bid": "你的出价",
+    "bidHint": "至少 {{n}} 积分。",
+    "bidN": "出价 {{n}} 积分",
+    "badVideo": "请粘贴一个 3Speak 视频链接。",
+    "tooLow": "出价至少 {{n}} 积分。",
+    "done": "你出价 {{n}} 积分。",
+    "chip": "Spotlight，用积分出价"
+  },
+  "request": {
+    "sub": "为你想看的视频出积分。创作者有 {{open}} 天时间来制作。交付后，积分在你确认时或 {{review}} 天后归创作者所有。如果对方拒绝或一直没有交付，你的积分会退回。",
+    "creator": "创作者",
+    "text": "你想要什么视频？",
+    "points": "你出的积分",
+    "send": "出 {{n}} 积分",
+    "sent": "你的请求已发送给 @{{user}}。",
+    "noText": "说说你想要什么视频。",
+    "tooFew": "至少出 {{n}} 积分。",
+    "lists": "你的请求",
+    "mine": "你发出的",
+    "forMe": "别人向你发出的",
+    "none": "还没有请求。",
+    "deliverLabel": "你的视频链接",
+    "deliver": "交付",
+    "decline": "拒绝",
+    "cancel": "撤回",
+    "approve": "确认",
+    "autoPay": "{{days}} 天后自动支付。",
+    "state": {
+      "open": "进行中",
+      "delivered": "已交付",
+      "done": "已支付",
+      "refunded": "已退回"
+    },
+    "profileAction": "用积分请求视频"
+  },
+  "history": {
+    "spend": "{{thing}}",
+    "refund": "{{thing}}：积分退回",
+    "payout": "{{thing}}：已付给你",
+    "items": {
+      "highlight": "高亮聊天消息",
+      "readaloud": "朗读消息",
+      "suggestpoll": "建议的投票",
+      "reward": "频道奖励",
+      "bounty": "直播挑战",
+      "stickers": "聊天贴纸",
+      "minutes": "额外直播时间",
+      "cosmetic": "装扮",
+      "proday": "一天 Pro",
+      "audiolong": "加长音频上传",
+      "streakfreeze": "连续登录冻结",
+      "storyfreeze": "连续快拍冻结",
+      "request": "视频请求",
+      "spotlight": "首页 Spotlight 出价",
+      "publishslot": "额外发布",
+      "story48": "快拍保留 48 小时",
+      "premierefront": "首映前排",
+      "encode": "更快编码"
+    }
+  },
+  "supporters": {
+    "title": "本月积分支持者排行",
+    "badge": "支持者：在这个频道花了很多积分",
+    "badgeShort": "支持者",
+    "board": "本月最佳支持者",
+    "boardSub": "在别人的频道上花费 3Speak 积分最多的人。",
+    "channels": "{{n}} 个频道"
+  },
+  "withPoints": "用 {{n}} 积分{{label}}",
+  "story48": {
+    "label": "保留 48 小时",
+    "done": "你的快拍会保留 48 小时。"
+  },
+  "encode": {
+    "label": "优先编码",
+    "done": "你的视频排在下一个编码。"
+  },
+  "premierefront": {
+    "label": "坐前排",
+    "done": "你有了一个前排座位。",
+    "title": "前排",
+    "more": "还有 {{n}} 人"
+  },
+  "mode": {
+    "spend": "使用",
+    "earn": "赚取"
+  },
+  "intro": {
+    "title": "认识 3Speak 积分",
+    "lead": "只要使用 3Speak 就能赚取积分，并在全站兑换真正的福利。",
+    "balance": "你的积分：",
+    "open": "打开我的积分",
+    "later": "稍后",
+    "earn": {
+      "title": "赚取",
+      "text": "观看、直播、聊天、发布，并保持连续登录。"
+    },
+    "spend": {
+      "title": "使用",
+      "text": "助力主播、获得一天 Pro、装扮、首页聚光位等更多。"
+    },
+    "send": {
+      "title": "发送",
+      "text": "把积分送给朋友，或用积分打赏创作者。"
+    }
+  }
+}

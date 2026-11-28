@@ -1,0 +1,33 @@
+// Channel points earned (PointsNotifications.jsx). Section, rows, unseen wash
+// and age line come from StoryNotifications.scss (the podcast rows); here only
+// the head with its "Points history" link and the 44px kind tile, flat, in the
+// accent like the rest of the money.
+.points-notifs-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.points-notifs-link {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover { text-decoration: underline; }
+}
+
+.points-notif-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-lg);
+  display: grid;
+  place-items: center;
+  background: var(--accent-wash);
+  color: var(--accent);
+}

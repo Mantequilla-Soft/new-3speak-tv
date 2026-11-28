@@ -4,32 +4,40 @@ import { useTranslation } from 'react-i18next';
 import { Dialog, Field } from '../v2/ui';
 import { cx } from '../v2/helpers';
 import { formatNumber } from '../../i18n';
-import { receiveCode } from '../../lib/scannedRecipient';
+import { pointsReceiveCode, receiveCode } from '../../lib/scannedRecipient';
 
 const COINS = ['HIVE', 'HBD'];
+const origin = () => (typeof window !== 'undefined' && window.location?.origin) || 'https://3speak.tv';
 
 /**
  * Receive (the wallet page): a QR code of the account, and optionally an
  * amount, a coin and a memo to ask for (owner 2026-11-12). With none of them
  * the code is the plain account name, which every Hive wallet reads; with any,
  * it is a Hive transfer request (lib/scannedRecipient receiveCode) that 3Speak's
- * Scan and Hive wallets that read payment codes fill in.
+ * Scan and Hive wallets that read payment codes fill in. With `points` (the
+ * points server sends points) a Points chip asks for 3Speak Points instead:
+ * the code is a 3Speak link that opens the Send window on Points
+ * (pointsReceiveCode), whole points and no memo.
  */
-export default function ReceiveDialog({ open, onClose, user }) {
+export default function ReceiveDialog({ open, onClose, user, points = false }) {
   const { t } = useTranslation();
   const [amount, setAmount] = useState('');
   const [coin, setCoin] = useState('HBD');
   const [memo, setMemo] = useState('');
 
-  const n = Number(amount);
+  const isPoints = points && coin === 'POINTS';
+  const coins = points ? [...COINS, 'POINTS'] : COINS;
+  const n = isPoints ? Math.floor(Number(amount)) : Number(amount);
   const asksAmount = n > 0;
-  const asksMemo = memo.trim() !== '';
-  const code = receiveCode(user || '', amount, coin, memo);
+  const asksMemo = !isPoints && memo.trim() !== '';
+  const code = isPoints ? pointsReceiveCode(user || '', amount, origin()) : receiveCode(user || '', amount, coin, memo);
   const close = () => { setAmount(''); setMemo(''); onClose(); };
 
-  const sub = asksAmount
-    ? t('wallet.receive.subRequest', { amount: formatNumber(n, { minimumFractionDigits: 3, maximumFractionDigits: 3 }), coin })
-    : asksMemo ? t('wallet.receive.subMemo') : t('wallet.receive.sub');
+  const sub = isPoints
+    ? (asksAmount ? t('wallet.receive.subPointsRequest', { n: formatNumber(n) }) : t('wallet.receive.subPoints'))
+    : asksAmount
+      ? t('wallet.receive.subRequest', { amount: formatNumber(n, { minimumFractionDigits: 3, maximumFractionDigits: 3 }), coin })
+      : asksMemo ? t('wallet.receive.subMemo') : t('wallet.receive.sub');
 
   return (
     <Dialog open={open} onClose={close} title={t('wallet.receive.title')} closeLabel={t('common.actions.close')} width={400}>
@@ -47,28 +55,28 @@ export default function ReceiveDialog({ open, onClose, user }) {
               type="number"
               inputMode="decimal"
               min="0"
-              step="0.001"
-              placeholder="0.000"
+              step={isPoints ? '1' : '0.001'}
+              placeholder={isPoints ? '0' : '0.000'}
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
             />
             <div className="wallet-v2__receive-coins" role="radiogroup" aria-label={t('engagement.tip.currencyLabel').replace(/:\s*$/, '')}>
-              {COINS.map((c) => (
+              {coins.map((c) => (
                 <button key={c} type="button" role="radio" aria-checked={coin === c} className={cx('v2-chip', coin === c && 'is-on')} onClick={() => setCoin(c)}>
-                  {c}
+                  {c === 'POINTS' ? t('engagement.tip.methodPoints') : c}
                 </button>
               ))}
             </div>
           </div>
         </div>
-        <Field
+        {!isPoints && <Field
           className="wallet-v2__receive-memo"
           label={t('wallet.receive.memoLabel')}
           value={memo}
           onChange={(e) => setMemo(e.target.value)}
           placeholder={t('wallet.receive.memoPlaceholder')}
           maxLength={200}
-        />
+        />}
       </div>
     </Dialog>
   );

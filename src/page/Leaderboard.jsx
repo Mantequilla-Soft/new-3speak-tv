@@ -25,6 +25,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { t as tNow, formatDate } from '../i18n';
 import { Banner, Button, Chip, EmptyState, Segmented } from '../components/v2/ui';
+import { PointsSupportersBoard } from '../components/Supporters/PointsSupporters';
 import { cx } from '../components/v2/helpers';
 import { Icon } from '../components/v2/Icon';
 import './Leaderboard.scss';
@@ -506,6 +507,8 @@ function Leaderboard() {
           )}
         </>
       )}
+      {/* Who spent the most 3Speak Points on others this month. */}
+      <PointsSupportersBoard />
     </div>
   );
 }

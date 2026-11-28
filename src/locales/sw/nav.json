@@ -63,7 +63,9 @@
       "creator": "Zana za mtayarishaji",
       "community": "Jumuiya",
       "help": "Msaada na 3Speak"
-    }
+    },
+    "points": "Pointi",
+    "pointsTooltip": "3Speak Points zako: fungua pochi"
   },
   "notifications": {
     "pushOff": "Arifa zimezimwa kwa kifaa hiki",
@@ -114,6 +116,13 @@
       "follows": "Ufuatiliaji",
       "uploads": "Upakiaji",
       "pods": "Pods"
+    },
+    "points": {
+      "heading": "Pointi ulizopata",
+      "history": "Historia ya pointi",
+      "activity": "Kutazama, kusikiliza na kuchati",
+      "amount_one": "+{{n}} pointi",
+      "amount_other": "+{{n}} pointi"
     }
   },
   "search": {

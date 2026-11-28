@@ -13,6 +13,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSyncExternalStore } from 'react';
 import { CHECKER_URL } from '../utils/config';
 import { sessionVouch } from './podcastProgress';
+import { useSeenCursor } from './notifySeen';
 
 export const LEVELS = ['all', 'highlights', 'off'];
 export const DEFAULT_LEVEL = 'all';
@@ -84,8 +85,9 @@ export function useSetNotifyLevel(user) {
 }
 
 // ─── The checker's notification feed ────────────────────────────────────────
-// Not Hive notifications: injected next to the Hive list like the 24h stories,
-// so they keep their own "seen until" in this browser.
+// Not Hive notifications: injected next to the Hive list like the 24h stories.
+// "Seen until" is the checker's `checker` cursor (lib/notifySeen.js), with this
+// browser's older value as a fallback.
 
 const SEEN_KEY = (user) => `checker-notifs-seen:${user}`;
 const listeners = new Set();
@@ -112,7 +114,9 @@ export async function fetchCheckerNotifications(user) {
 
 /** [{ id, type, actor, title, url, thumbnail, at, seen, ... }], newest first. */
 export function useCheckerNotifications(user) {
-  const seenAt = useSyncExternalStore(subscribeSeen, () => (user ? readSeen(user) : 0), () => 0);
+  const localSeenAt = useSyncExternalStore(subscribeSeen, () => (user ? readSeen(user) : 0), () => 0);
+  // The checker's cursor (shared across devices) or this browser's, the later.
+  const seenAt = Math.max(localSeenAt, useSeenCursor(user, 'checker'));
   const { data } = useQuery({
     queryKey: ['checker-notifications', user],
     enabled: !!user,

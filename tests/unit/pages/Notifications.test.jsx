@@ -35,6 +35,16 @@ vi.mock('../../../src/lib/podcasts', () => ({
   episodeToTrack: () => ({}), episodePath: () => '/', artUrl: () => '', onArtError: () => {}, PODCAST_PLACEHOLDER: '',
 }))
 
+vi.mock('../../../src/lib/pointsNotifications', () => ({
+  usePointsNotifications: () => ({ items: n.points, unseenCount: n.points.filter((p) => !p.seen).length }),
+}))
+// The checker's seen cursors (lib/notifySeen.js, its own tests): spies here.
+vi.mock('../../../src/lib/notifySeen', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useSeenWhileOpen: (...a) => n.seenWhileOpen(...a),
+  useMarkNotifySeen: () => ({ markAll: (...a) => n.markSectionsSeen(...a), send: async () => true, apply: () => {} }),
+}))
+
 const { useAppStore } = await import('../../../src/lib/store')
 const { default: Notifications } = await import('../../../src/page/Notifications.jsx')
 
@@ -67,6 +77,7 @@ const listText = () => [...document.querySelectorAll('.notifications-list .notif
 beforeEach(() => {
   Object.assign(n, {
     refetch: vi.fn(), loadMore: vi.fn(), markAll: vi.fn(), markStoriesSeen: vi.fn(), markPodcastsSeen: vi.fn(),
+    points: [], seenWhileOpen: vi.fn(), markSectionsSeen: vi.fn(),
     unseenStories: 0,
     post: vi.fn(async () => ({ data: { result: [] } })),
   })
@@ -153,6 +164,7 @@ describe('the notifications page', () => {
     expect(n.markAll).toHaveBeenCalledTimes(1)
     expect(n.markStoriesSeen).toHaveBeenCalledWith([])
     expect(n.markPodcastsSeen).toHaveBeenCalledWith('listener')
+    expect(n.markSectionsSeen).toHaveBeenCalledTimes(1)
   })
 
   it('offers no "Mark all read" when everything is read', () => {

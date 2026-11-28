@@ -204,6 +204,10 @@
       "title": "KI-generierte Videos ausblenden",
       "desc": "Per automatischer Prüfung, einige können durchrutschen"
     },
+    "hideWarmup": {
+      "title": "Warm-up-Nutzer ausblenden",
+      "desc": "Neue Nutzer, die noch nicht auf Hive sind, erscheinen nicht in den Feeds"
+    },
     "privateMode": {
       "title": "Privater Modus",
       "desc": "Dein Land aus den Statistiken der Creator heraushalten. Wir speichern deine IP-Adresse nie."

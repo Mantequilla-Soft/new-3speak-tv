@@ -31,10 +31,7 @@
   "gated": {
     "title": "Para lang sa mga miyembro",
     "checkFailed": "Hindi namin makumpirma ang subscription mo ngayon. Subukan ulit maya-maya.",
-    "preview": "Libreng preview ang pinapanood mo",
-    "previewSub": "Binubuksan ng 3Speak Pro ang buong video.",
-    "subscribersOnly": "Available ang video na ito sa mga 3Speak Pro subscriber.",
-    "cta": "Kumuha ng 3Speak Pro"
+    "preview": "Libreng preview ang pinapanood mo"
   },
   "reactions": {
     "show": "Ipakita ang mga Reaction",

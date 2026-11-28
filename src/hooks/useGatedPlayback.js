@@ -6,6 +6,9 @@ const GATE_URL = import.meta.env.VITE_GATE_URL || 'https://gate.3speak.tv';
 /**
  * 🔐 Resolves playback for a supporters-only (gated) video.
  *
+ * Signed-out viewers ask too: after a video's early access ends the gate hands
+ * them a session as well (the segments stay encrypted), so never skip the call.
+ *
  * Gated videos are AES-128 encrypted on IPFS. The gate decides whether this
  * viewer may watch, and if so returns a manifest URL whose key requests carry a
  * short-lived session token. Segments still stream straight from the CDN, so
@@ -30,12 +33,18 @@ export function useGatedPlayback(videoId, isGated) {
   const [manifestUrl, setManifestUrl] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [creator, setCreator] = useState(null);
+  // From the 402: whose membership opens it (join: true), and when it opens up for
+  // everyone (early access, ISO while still ahead).
+  const [lock, setLock] = useState({ channel: null, join: false, publicAt: null });
+  // Bumped by retry() (after joining or unlocking) to ask the gate again.
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (!isGated || !videoId) {
       setState('idle');
       setManifestUrl(null);
       setPreviewUrl(null);
+      setLock({ channel: null, join: false, publicAt: null });
       return undefined;
     }
 
@@ -84,6 +93,11 @@ export function useGatedPlayback(videoId, isGated) {
           if (cancelled) return;
           setPreviewUrl(data.previewUrl || null);
           setCreator(data.creator || null);
+          setLock({
+            channel: data.channel || data.creator || null,
+            join: data.join === true,
+            publicAt: data.publicAt || null,
+          });
           setState('locked');
           return;
         }
@@ -109,13 +123,17 @@ export function useGatedPlayback(videoId, isGated) {
     })();
 
     return () => { cancelled = true; };
-  }, [videoId, isGated]);
+  }, [videoId, isGated, attempt]);
 
   return {
     state,
     manifestUrl,
     previewUrl,
     creator,
+    channel: lock.channel,
+    join: lock.join,
+    publicAt: lock.publicAt,
+    retry: () => setAttempt((n) => n + 1),
     isLocked: state === 'locked' || state === 'error',
     isEntitled: state === 'entitled',
   };

@@ -63,7 +63,9 @@
       "creator": "Инструменты автора",
       "community": "Сообщество",
       "help": "Помощь и 3Speak"
-    }
+    },
+    "points": "Баллы",
+    "pointsTooltip": "Ваши 3Speak Points: открыть кошелёк"
   },
   "notifications": {
     "pushOff": "Уведомления на этом устройстве выключены",
@@ -122,6 +124,15 @@
       "follows": "Подписки",
       "uploads": "Загрузки",
       "pods": "Подкасты"
+    },
+    "points": {
+      "heading": "Заработанные очки",
+      "history": "История очков",
+      "activity": "Просмотр, прослушивание и чат",
+      "amount_one": "+{{n}} очко",
+      "amount_few": "+{{n}} очка",
+      "amount_many": "+{{n}} очков",
+      "amount_other": "+{{n}} очка"
     }
   },
   "search": {

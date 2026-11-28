@@ -90,6 +90,15 @@
       "stopped": "Monthly support stopped",
       "stopFailed": "Could not stop it: {{message}}",
       "successNote": "The next one goes out by itself in 30 days."
+    },
+    "methodPoints": "Points",
+    "points": {
+      "amountLabel": "Points to tip",
+      "note": "The points go straight to @{{recipient}}'s 3Speak Points.",
+      "paidIn": "Paid in 3Speak Points",
+      "yours": "Your points",
+      "unit": "points",
+      "badAmount": "Tip at least 1 point."
     }
   },
   "cardMenu": {
@@ -115,10 +124,8 @@
     "saveFailed": "Could not save the guest list",
     "invalidAccounts": "Not valid Hive accounts: {{names}}",
     "title": "🔒 Guest list",
-    "hint": "These accounts can watch without 3Speak Pro. Kept private on our servers, never published to your post.",
     "notRegistered": "This video has not finished processing yet. You can still edit the list once it has.",
     "placeholder": "username, another.user",
-    "empty": "Nobody yet. Only Pro subscribers can watch this.",
     "removeAria": "Remove {{name}}"
   },
   "voters": {

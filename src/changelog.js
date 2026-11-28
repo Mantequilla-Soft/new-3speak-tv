@@ -18,6 +18,54 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.207',
+    category: 'notifications',
+    date: '2026-11-28',
+    summary: 'Points you earn now show up in the notification bell, and what you have seen there stays seen on your other devices too.',
+  },
+  {
+    version: '2.0.202',
+    category: 'upload',
+    date: '2026-11-28',
+    summary: 'Paste a chapter list like "0:00 Intro" into your description and it fills in your chapters, even after you go back and change it.',
+  },
+  {
+    version: '2.0.201',
+    category: 'settings',
+    date: '2026-11-28',
+    summary: 'New setting: hide warm-up users, so posts from new members not on Hive yet stay out of your feeds and Shorts.',
+  },
+  {
+    version: '2.0.200',
+    category: 'home',
+    date: '2026-11-28',
+    summary: 'Use points to promote a video, bid for the home spotlight, publish one more today, or ask a creator for a video.',
+  },
+  {
+    version: '2.0.199',
+    category: 'live',
+    date: '2026-11-28',
+    summary: 'In live streams, use points to highlight a message, have it read aloud, suggest a poll, back a challenge or redeem channel rewards.',
+  },
+  {
+    version: '2.0.198',
+    category: 'tips',
+    date: '2026-11-28',
+    summary: 'New points shop: a day of Pro, name colours, badges, frames and themes, streak freezes and more, for you or as a gift.',
+  },
+  {
+    version: '2.0.197',
+    category: 'tips',
+    date: '2026-11-28',
+    summary: '3Speak Points: earn them in many more ways, send them to anyone, and see your balance in the wallet and the account menu.',
+  },
+  {
+    version: '2.0.183',
+    category: 'general',
+    date: '2026-11-27',
+    summary: 'Descriptions and comments with @mentions, #hashtags or links now read in the order they were written.',
+  },
+  {
     version: '2.0.182',
     category: 'upload',
     date: '2026-11-25',

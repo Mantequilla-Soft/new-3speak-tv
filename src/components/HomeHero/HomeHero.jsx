@@ -508,7 +508,10 @@ export default function HomeHero({ videos = [], pending = false }) {
 
   const href = watchPath(author, permlink);
   const duration = clock(video.spkvideo?.duration || video.duration);
-  const community = post?.community_title || null;
+  // The week's paid spotlight (bid with 3Speak Points) says so instead of its community.
+  const paid = !!video.paidSpotlight;
+  const spotLabel = paid ? t("shop.spotlight.chip") : t("cards.badges.spotlight");
+  const community = paid ? null : post?.community_title || null;
   // The community's id (hive-123456): the chip opens its page (owner 2026-11-12).
   const communityId = post?.community || (/^hive-\d+$/.test(post?.category || "") ? post.category : null);
   const Chip = community && communityId ? Link : "div";
@@ -559,12 +562,12 @@ export default function HomeHero({ videos = [], pending = false }) {
       <div className="home-hero__body" key={keyOf(video)}>
         <Chip className="home-hero__chip" {...chipProps}>
           <span className="home-hero__chip-tile" aria-hidden="true">
-            {(community || t("cards.badges.spotlight")).slice(0, 1).toUpperCase()}
+            {(community || spotLabel).slice(0, 1).toUpperCase()}
           </span>
           <span className="home-hero__chip-text is-wide">
-            {community ? t("feeds.home.hero.spotlightIn", { community }) : t("cards.badges.spotlight")}
+            {community ? t("feeds.home.hero.spotlightIn", { community }) : spotLabel}
           </span>
-          <span className="home-hero__chip-text is-narrow">{community || t("cards.badges.spotlight")}</span>
+          <span className="home-hero__chip-text is-narrow">{community || spotLabel}</span>
           {duration && <span className="home-hero__chip-time">· {duration}</span>}
         </Chip>
 

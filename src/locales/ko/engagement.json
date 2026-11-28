@@ -90,6 +90,15 @@
       "stopped": "월간 후원을 멈췄어요",
       "stopFailed": "멈출 수 없었어요: {{message}}",
       "successNote": "다음 후원은 30일 뒤에 자동으로 나갑니다."
+    },
+    "methodPoints": "포인트",
+    "points": {
+      "amountLabel": "팁으로 줄 포인트",
+      "note": "포인트는 @{{recipient}}님의 3Speak Points로 바로 갑니다.",
+      "paidIn": "3Speak Points로 결제",
+      "yours": "내 포인트",
+      "unit": "포인트",
+      "badAmount": "최소 1 포인트를 팁으로 주세요."
     }
   },
   "cardMenu": {
@@ -114,10 +123,8 @@
     "saveFailed": "게스트 목록을 저장하지 못했어요",
     "invalidAccounts": "유효하지 않은 Hive 계정: {{names}}",
     "title": "🔒 게스트 목록",
-    "hint": "이 계정들은 3Speak Pro 없이 시청할 수 있어요. 저희 서버에 비공개로 보관되며, 게시물에는 절대 공개되지 않아요.",
     "notRegistered": "이 동영상은 아직 처리가 끝나지 않았어요. 처리가 끝나면 목록을 수정할 수 있어요.",
     "placeholder": "username, another.user",
-    "empty": "아직 아무도 없어요. Pro 구독자만 시청할 수 있어요.",
     "removeAria": "{{name}} 제거"
   },
   "voters": {

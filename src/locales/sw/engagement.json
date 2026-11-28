@@ -90,6 +90,15 @@
       "stopped": "Usaidizi wa kila mwezi umesimamishwa",
       "stopFailed": "Haikuweza kusimamishwa: {{message}}",
       "successNote": "Unaofuata utatumwa wenyewe baada ya siku 30."
+    },
+    "methodPoints": "Pointi",
+    "points": {
+      "amountLabel": "Pointi za bakshishi",
+      "note": "Pointi zinaenda moja kwa moja kwenye 3Speak Points za @{{recipient}}.",
+      "paidIn": "Imelipwa kwa 3Speak Points",
+      "yours": "Pointi zako",
+      "unit": "pointi",
+      "badAmount": "Toa bakshishi ya angalau pointi 1."
     }
   },
   "cardMenu": {
@@ -115,10 +124,8 @@
     "saveFailed": "Imeshindwa kuhifadhi orodha ya wageni",
     "invalidAccounts": "Si akaunti halali za Hive: {{names}}",
     "title": "🔒 Orodha ya wageni",
-    "hint": "Akaunti hizi zinaweza kutazama bila 3Speak Pro. Huhifadhiwa kwa siri kwenye seva zetu, hazichapishwi kamwe kwenye chapisho lako.",
     "notRegistered": "Video hii bado haijamaliza kuchakatwa. Bado utaweza kuhariri orodha ikishamaliza.",
     "placeholder": "jina, mtumiaji.mwingine",
-    "empty": "Bado hakuna mtu. Wanachama wa Pro pekee ndio wanaweza kutazama hii.",
     "removeAria": "Ondoa {{name}}"
   },
   "voters": {

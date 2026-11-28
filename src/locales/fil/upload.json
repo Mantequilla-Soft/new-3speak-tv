@@ -237,7 +237,6 @@
       "invalidNames": "Hindi valid na Hive name: {{names}}",
       "missingAccounts": "Walang ganitong Hive account: {{names}}",
       "title": "Guest list",
-      "note": "Puwedeng manood ang mga Hive account na ito kahit walang 3Speak Pro. Pribadong nakatago ang listahan sa mga server namin at hindi kailanman ipa-publish sa post mo, kaya walang makakaalam kung kanino mo ito ibinahagi.",
       "placeholder": "username, another.user",
       "checking": "Tinitingnan…",
       "remove": "Alisin si {{name}}"
@@ -253,6 +252,8 @@
     "titleShort": "Pamagat (opsyonal)",
     "description": "Description",
     "descriptionPlaceholderShort": "I-describe ang short mo...",
+    "chaptersHint": "Para magdagdag ng mga kabanata, i-paste dito, isa bawat linya gaya ng \"0:00 Intro\" (hindi bababa sa 3). Lalabas ang mga ito sa susunod na hakbang, kung saan puwede mo pa itong baguhin.",
+    "chaptersFound": "May nakitang mga kabanata. Lalabas ang mga ito sa susunod na hakbang, kung saan puwede mo pa itong baguhin.",
     "descriptionPlaceholder": "Isulat dito ang description ng video mo... Puwede ang markdown formatting!",
     "tag": "Tag",
     "tagCount": "{{n}}/10 tags",
@@ -312,11 +313,7 @@
       "hintOff": "Banner at ticker lang sa video na ito."
     },
     "gated": {
-      "label": "Para lang sa mga miyembro",
-      "info": "Ine-encrypt ang video na ito para mga 3Speak Pro subscriber lang ang makapanood. May kasamang <b>10 segundong hindi naka-encrypt na preview</b> na ipa-publish, kaya may trailer pa rin ang post kahit saan sa Hive. Ang pamagat, description at tags mo ay ordinaryong content ng Hive post at <b>hindi naka-encrypt</b>: ang video lang. <b>Hindi na ito mababago pagkatapos ng upload.</b>",
-      "withGuests_one": "Pro subscribers + {{count}} guest.",
-      "withGuests_other": "Pro subscribers + {{count}} guests.",
-      "hint": "Naka-encrypt para sa mga Pro subscriber. Hindi na mababago pagkatapos mag-upload."
+      "label": "Para lang sa mga miyembro"
     },
     "trailer": {
       "label": "Channel trailer",
@@ -554,6 +551,9 @@
   "timeline": {
     "title": "Mga kabanata at link",
     "intro": "Hatiin ang video mo sa mga kabanata at magdagdag ng mga link na lumalabas sa kanang itaas ng video habang nagpe-play: ibang 3Speak video, mga Hive profile o kahit anong website. Opsyonal ang dalawa.",
+    "descChaptersChanged": "May bagong listahan ng kabanata ang iyong description. Gamitin ito sa halip na ang mga kabanata sa ibaba?",
+    "descChaptersUse": "Gamitin ang bagong listahan",
+    "descChaptersKeep": "Panatilihin ang mga ito",
     "previewUnavailable": "Hindi mape-play dito ang video na ito, pero puwede mo pa ring i-type nang mano-mano ang mga oras.",
     "noPreview": "Walang preview ng video na ito dito. Puwede mo pa ring i-type nang mano-mano ang mga oras.",
     "setNow": "Itakda sa kasalukuyang oras",

@@ -90,6 +90,15 @@
       "stopped": "Dukungan bulanan dihentikan",
       "stopFailed": "Tidak bisa dihentikan: {{message}}",
       "successNote": "Pembayaran berikutnya terkirim sendiri dalam 30 hari."
+    },
+    "methodPoints": "Poin",
+    "points": {
+      "amountLabel": "Poin untuk tip",
+      "note": "Poin langsung masuk ke 3Speak Points milik @{{recipient}}.",
+      "paidIn": "Dibayar dengan 3Speak Points",
+      "yours": "Poinmu",
+      "unit": "poin",
+      "badAmount": "Beri tip minimal 1 poin."
     }
   },
   "cardMenu": {
@@ -114,10 +123,8 @@
     "saveFailed": "Daftar tamu tidak dapat disimpan",
     "invalidAccounts": "Bukan akun Hive yang valid: {{names}}",
     "title": "🔒 Daftar tamu",
-    "hint": "Akun-akun ini bisa menonton tanpa 3Speak Pro. Disimpan secara privat di server kami, tidak pernah diterbitkan di postinganmu.",
     "notRegistered": "Video ini belum selesai diproses. Kamu tetap bisa mengedit daftarnya setelah selesai.",
     "placeholder": "username, user.lain",
-    "empty": "Belum ada siapa pun. Hanya pelanggan Pro yang bisa menonton ini.",
     "removeAria": "Hapus {{name}}"
   },
   "voters": {

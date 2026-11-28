@@ -25,6 +25,7 @@ const SIGNED_OUT = [
   ['/api/captions/edit-signature', { permlink: 'p', lang: 'en', srtSha256: 'a'.repeat(64) }, 401, { error: 'Unauthorized' }],
   ['/api/comments/pin-signature', { permlink: 'p', comment: 'c', pinned: true }, 401, { error: 'Unauthorized', reason: 'not_signed_in_as' }],
   ['/api/supports/hide-signature', { trx_id: 'a'.repeat(40), hidden: true }, 401, { error: 'Unauthorized', reason: 'not_signed_in_as' }],
+  ['/api/memberships/sign', { kind: 'settings', body: { enabled: true } }, 401, { error: 'Unauthorized', reason: 'not_signed_in_as' }],
   ['/api/verify/sign', { action: 'check', platform: 'youtube', platform_username: 'x' }, 401, { error: 'Unauthorized' }],
   ['/api/announcements/read-signature', {}, 401, { error: 'Not signed in' }],
   ['/api/announcements/reply-signature', { number: 3 }, 401, { error: 'Not signed in' }],
@@ -138,6 +139,7 @@ describe('credentials that prove nothing', () => {
       ['/api/captions/edit-signature', { username: 'alice', permlink: 'p', lang: 'en', srtSha256: 'a'.repeat(64) }],
       ['/api/comments/pin-signature', { username: 'alice', permlink: 'p', comment: 'c', pinned: true }],
       ['/api/supports/hide-signature', { username: 'alice', trx_id: 'a'.repeat(40), hidden: true }],
+      ['/api/memberships/sign', { username: 'alice', kind: 'settings', body: { enabled: true } }],
       ['/api/verify/sign', { username: 'alice', action: 'check', platform: 'youtube', platform_username: 'x' }],
       ['/api/ads/identity-signature', { username: 'alice' }],
       ['/api/announcements/read-signature', { username: 'alice' }],
@@ -262,7 +264,7 @@ describe('a server with nothing configured', () => {
     for (const route of [
       '/api/openpods/sign-challenge', '/api/snapie-chat/sign-challenge', '/api/ads/opt-out-signature',
       '/api/ads/viewer-signature', '/api/ads/identity-signature', '/api/captions/edit-signature',
-      '/api/comments/pin-signature', '/api/supports/hide-signature', '/api/verify/sign',
+      '/api/comments/pin-signature', '/api/supports/hide-signature', '/api/memberships/sign', '/api/verify/sign',
       '/api/announcements/read-signature', '/api/announcements/reply-signature',
       '/api/scheduled-posts/signature',
     ]) {

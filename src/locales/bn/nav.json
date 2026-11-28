@@ -63,7 +63,9 @@
       "creator": "ক্রিয়েটর টুল",
       "community": "কমিউনিটি",
       "help": "সাহায্য ও 3Speak"
-    }
+    },
+    "points": "পয়েন্ট",
+    "pointsTooltip": "আপনার 3Speak Points: ওয়ালেট খুলুন"
   },
   "notifications": {
     "pushOff": "এই ডিভাইসে নোটিফিকেশন বন্ধ করা হয়েছে",
@@ -114,6 +116,13 @@
       "follows": "ফলো",
       "uploads": "আপলোড",
       "pods": "পডকাস্ট"
+    },
+    "points": {
+      "heading": "আপনার অর্জিত পয়েন্ট",
+      "history": "পয়েন্টের ইতিহাস",
+      "activity": "দেখা, শোনা ও চ্যাট",
+      "amount_one": "+{{n}} পয়েন্ট",
+      "amount_other": "+{{n}} পয়েন্ট"
     }
   },
   "search": {

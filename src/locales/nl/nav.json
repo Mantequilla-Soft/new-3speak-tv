@@ -63,7 +63,9 @@
       "creator": "Creator-tools",
       "community": "Community",
       "help": "Hulp en 3Speak"
-    }
+    },
+    "points": "Punten",
+    "pointsTooltip": "Je 3Speak Points: open de wallet"
   },
   "notifications": {
     "pushOff": "Meldingen uitgeschakeld voor dit apparaat",
@@ -114,6 +116,13 @@
       "follows": "Volgers",
       "uploads": "Uploads",
       "pods": "Pods"
+    },
+    "points": {
+      "heading": "Verdiende punten",
+      "history": "Puntengeschiedenis",
+      "activity": "Kijken, luisteren en chatten",
+      "amount_one": "+{{n}} punt",
+      "amount_other": "+{{n}} punten"
     }
   },
   "search": {

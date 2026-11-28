@@ -283,6 +283,35 @@ export function chaptersFromText(text) {
   return block.chapters.map((c) => ({ start: c.start, title: cleanText(c.title, CHAPTER_TITLE_MAX) }));
 }
 
+/** A chapter list as a comparable string: its [start, title] pairs, in order. */
+export function chapterListKey(chapters) {
+  return JSON.stringify((Array.isArray(chapters) ? chapters : [])
+    .map((c) => [Number(c?.start) || 0, String(c?.title ?? '').trim()])
+    .sort((a, b) => a[0] - b[0]));
+}
+
+/**
+ * What the upload's Timeline step does with the chapter list in the description
+ * each time it opens. `applied` is the key (chapterListKey) of the description
+ * list it last took or turned down, anything else for none yet.
+ *   'none'   no list, or the same list as last time: what was done with it here
+ *            (cleared, edited) stays
+ *   'apply'  a new list, and the chapters here are empty or still the last list
+ *            taken, unchanged: replace them
+ *   'ask'    a new list, but the chapters here came from elsewhere or were
+ *            changed by hand
+ * Returns { action, chapters, key }.
+ */
+export function descriptionChapterSync(description, current, applied) {
+  const found = chaptersFromText(description);
+  if (!found.length) return { action: 'none', chapters: [], key: '' };
+  const key = chapterListKey(found);
+  const last = typeof applied === 'string' ? applied : '';
+  if (key === last) return { action: 'none', chapters: found, key };
+  const untouched = !(current || []).length || chapterListKey(current) === last;
+  return { action: untouched ? 'apply' : 'ask', chapters: found, key };
+}
+
 // ── The timeline sections written into a description ─────────────────────
 //
 //   #### Video Chapters

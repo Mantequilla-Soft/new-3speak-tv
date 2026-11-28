@@ -63,7 +63,9 @@
       "creator": "Mga tool ng creator",
       "community": "Komunidad",
       "help": "Tulong at 3Speak"
-    }
+    },
+    "points": "Points",
+    "pointsTooltip": "Ang iyong 3Speak Points: buksan ang wallet"
   },
   "notifications": {
     "pushOff": "Naka-off ang mga notification sa device na ito",
@@ -114,6 +116,13 @@
       "follows": "Mga follow",
       "uploads": "Mga upload",
       "pods": "Podcast"
+    },
+    "points": {
+      "heading": "Mga point na nakuha mo",
+      "history": "History ng points",
+      "activity": "Panonood, pakikinig at pag-chat",
+      "amount_one": "+{{n}} point",
+      "amount_other": "+{{n}} points"
     }
   },
   "search": {

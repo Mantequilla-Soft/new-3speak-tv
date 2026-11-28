@@ -87,6 +87,10 @@ export function normalizeAudioQuota(data) {
   if (entry) {
     const max = num(data.audio.max_seconds ?? data.audio.maxSeconds);
     entry.maxSeconds = Number.isFinite(max) && max > 0 ? max : null;
+    // A longer upload bought with 3Speak Points (the points shop's `audiolong`):
+    // the next free upload may run this many seconds past the cap.
+    const extra = num(data.audio.extra_seconds);
+    entry.extraSeconds = Number.isFinite(extra) && extra > 0 ? extra : 0;
   }
   return { exempt: false, reason: null, audio: entry };
 }

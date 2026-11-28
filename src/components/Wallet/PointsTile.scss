@@ -1,0 +1,130 @@
+// The points balance as an asset row (PointsTile.jsx): the whole width under
+// the Hive balances, and on your own wallet it opens to the ways to spend them.
+@use "../../styles/v2" as v2;
+
+.wallet-v2__coin.points-tile {
+  grid-column: 1 / -1;
+  @include v2.mobile { display: block; }
+}
+
+.points-tile {
+  &__head { display: flex; align-items: center; gap: 8px; }
+  &__row {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+  }
+  button#{&}__row { cursor: pointer; }
+
+  &__name {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    b { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  }
+  &__hint {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    @include v2.mobile { font-size: 11px; }
+  }
+  &__balance {
+    @include v2.mono(28, 900);
+    color: var(--cyan);
+    @include v2.mobile { font-size: 16px; }
+  }
+  &__chev {
+    flex: none;
+    color: var(--muted);
+    transition: transform var(--t-fast) var(--ease);
+    &.is-open { transform: rotate(180deg); }
+  }
+
+  // What you can do with your points: tabs over a grid of tiles (PointsTile.jsx).
+  &__spend {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+}
+
+// The spend tiles: one per way to spend, the cost, and a button where the
+// balance covers it, else how far the balance is.
+.points-shop {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  .v2-seg { flex: none; }
+
+  &__grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    @include v2.mobile { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  }
+
+  &__tile {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    // No fill: the secondary buttons (surface-2) must stand out from the tile.
+    background: transparent;
+  }
+
+  &__icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(19, 196, 214, 0.12);
+    color: var(--cyan);
+    .is-locked & { background: var(--surface-2); color: var(--muted); }
+  }
+
+  &__name { font-size: 14px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+  &__rate { font-size: 12px; color: var(--muted); font-weight: 700; }
+
+  // The button or the progress sits at the bottom, so a row of tiles lines up.
+  &__foot {
+    margin-top: auto;
+    padding-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    .v2-btn { white-space: normal; line-height: 1.2; text-align: center; }
+  }
+  &__missing, &__hint { font-size: 12px; color: var(--muted); }
+
+  // Until when points are kept, the 3SP line, and Points history.
+  &__info {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    @include v2.mobile { flex-direction: column; gap: 6px; }
+  }
+  &__history { flex: none; }
+  &__note { margin: 0; font-size: 12px; color: var(--muted); }
+  // Earn tiles have no button: the icon reads green-cyan like an earning.
+  &__tile.is-earn { gap: 4px; }
+}

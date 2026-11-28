@@ -40,6 +40,7 @@ import { cx } from '../components/v2/helpers';
 import AccountImg from '../components/HiveAvatar/AccountImg';
 import { ProfileTile } from '../components/Userprofilepage/ProfileActions';
 import { openEmbedCode } from '../components/Embed/EmbedCodeModal';
+import { BuyPlaylistButton, PaidPlaylistOwnerButton } from '../components/memberships/PaidPlaylist';
 
 // Every toast from this module is headed "Playlist"; the message becomes the
 // line under it. See utils/toast.js.
@@ -631,6 +632,8 @@ function PlaylistView() {
       <Button variant="secondary" size={40} icon="reorder" className={cx('pod-btn', reorderMode && 'is-on')} onClick={() => setReorderMode(!reorderMode)} disabled={isSaving} aria-pressed={reorderMode}>
         {reorderMode ? t('common.actions.done') : t('playlists.view.reorder')}
       </Button>
+      {/* Sell it to channel members for a one-time price (memberships). */}
+      {!isPrivate && <PaidPlaylistOwnerButton owner={playlist.owner} playlistId={playlistId} playlistName={playlist.name} className="pod-btn" />}
       <Button variant="danger" size={40} icon="delete" className="pod-btn" onClick={() => setShowDeleteConfirm(true)} disabled={isSaving}>
         {t('playlists.view.deletePlaylist')}
       </Button>
@@ -1028,6 +1031,8 @@ function PlaylistView() {
                 {t('playlists.view.playAll')}
               </Button>
             ) : null}
+            {/* A paid playlist: members buy it once (memberships). */}
+            {!isOwner && !isPrivate && <BuyPlaylistButton owner={playlist.owner} playlistId={playlistId} />}
             {/* Shuffle (28d): the same playlist, in a random order, from the top. */}
             {shuffleable.length > 1 ? (
               <ProfileTile icon="shuffle" label={t('playlists.view.shuffle')} onClick={playShuffled} />

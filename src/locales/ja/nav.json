@@ -63,7 +63,9 @@
       "creator": "クリエイターツール",
       "community": "コミュニティ",
       "help": "ヘルプと3Speak"
-    }
+    },
+    "points": "ポイント",
+    "pointsTooltip": "あなたの3Speak Points: ウォレットを開く"
   },
   "notifications": {
     "pushOff": "この端末の通知をオフにしました",
@@ -110,6 +112,12 @@
       "follows": "フォロー",
       "uploads": "アップロード",
       "pods": "Pods"
+    },
+    "points": {
+      "heading": "獲得したポイント",
+      "history": "ポイント履歴",
+      "activity": "視聴、リスニング、チャット",
+      "amount_other": "+{{n}} ポイント"
     }
   },
   "search": {

@@ -237,7 +237,6 @@
       "invalidNames": "无效的 Hive 用户名：{{names}}",
       "missingAccounts": "不存在的 Hive 账号：{{names}}",
       "title": "嘉宾名单",
-      "note": "这些 Hive 账号无需 3Speak Pro 即可观看。名单私密保存在我们的服务器上，绝不会发布到你的帖子中，所以没有人能看到你分享给了谁。",
       "placeholder": "username, another.user",
       "checking": "检查中…",
       "remove": "移除 {{name}}"
@@ -253,6 +252,8 @@
     "titleShort": "标题(可选)",
     "description": "简介",
     "descriptionPlaceholderShort": "描述一下你的短视频...",
+    "chaptersHint": "要添加章节，请把它们粘贴到这里，每行一个，例如“0:00 开场”（至少 3 个）。它们会出现在下一步，你还可以修改。",
+    "chaptersFound": "已找到章节。它们会出现在下一步，你还可以修改。",
     "descriptionPlaceholder": "在这里写视频简介……支持 Markdown 格式！",
     "tag": "标签",
     "tagCount": "{{n}}/10 个标签",
@@ -311,10 +312,7 @@
       "hintOff": "此视频只显示横幅和滚动字幕。"
     },
     "gated": {
-      "label": "仅限会员",
-      "info": "加密此视频，只有 3Speak Pro 订阅者可以播放。同时会发布一段 <b>10 秒的未加密预览</b>，因此帖子在 Hive 上的任何地方仍会显示预告。你的标题、简介和标签是普通的 Hive 帖子内容，<b>不会被加密</b>，只有视频会被加密。<b>上传后无法更改。</b>",
-      "withGuests_other": "Pro 订阅者 + {{count}} 位嘉宾。",
-      "hint": "为 Pro 订阅者加密。上传后无法更改。"
+      "label": "仅限会员"
     },
     "trailer": {
       "label": "频道预告片",
@@ -551,6 +549,9 @@
   "timeline": {
     "title": "章节和链接",
     "intro": "把视频分成章节，并添加在播放时出现在视频右上角的链接：其他 3Speak 视频、Hive 个人主页或任何网站。两者都是可选的。",
+    "descChaptersChanged": "你的简介里有新的章节列表。要用它替换下面的章节吗？",
+    "descChaptersUse": "使用新列表",
+    "descChaptersKeep": "保留这些",
     "previewUnavailable": "这个视频无法在这里播放，但你仍然可以手动输入时间。",
     "noPreview": "这里没有该视频的预览。你仍然可以手动输入时间。",
     "setNow": "设为当前时间",

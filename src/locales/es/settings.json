@@ -204,6 +204,10 @@
       "title": "Ocultar videos generados por IA",
       "desc": "Según una comprobación automática, algunos pueden colarse"
     },
+    "hideWarmup": {
+      "title": "Ocultar usuarios en calentamiento",
+      "desc": "Deja fuera de los feeds a los usuarios nuevos que aún no están en Hive"
+    },
     "privateMode": {
       "title": "Modo privado",
       "desc": "Mantén tu país fuera de las estadísticas de los creadores. Nunca guardamos tu IP."

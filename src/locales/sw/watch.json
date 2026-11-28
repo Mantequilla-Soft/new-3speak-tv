@@ -31,10 +31,7 @@
   "gated": {
     "title": "Kwa wanachama pekee",
     "checkFailed": "Hatukuweza kuthibitisha usajili wako sasa hivi. Jaribu tena baada ya muda mfupi.",
-    "preview": "Unatazama onyesho la bure",
-    "previewSub": "3Speak Pro hufungua video nzima.",
-    "subscribersOnly": "Video hii inapatikana kwa wanachama wa 3Speak Pro.",
-    "cta": "Pata 3Speak Pro"
+    "preview": "Unatazama onyesho la bure"
   },
   "reactions": {
     "show": "Onyesha miitikio",

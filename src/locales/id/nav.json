@@ -63,7 +63,9 @@
       "creator": "Alat kreator",
       "community": "Komunitas",
       "help": "Bantuan dan 3Speak"
-    }
+    },
+    "points": "Poin",
+    "pointsTooltip": "3Speak Points kamu: buka dompet"
   },
   "notifications": {
     "pushOff": "Notifikasi dimatikan untuk perangkat ini",
@@ -110,6 +112,12 @@
       "follows": "Pengikut",
       "uploads": "Unggahan",
       "pods": "Podcast"
+    },
+    "points": {
+      "heading": "Poin yang kamu dapat",
+      "history": "Riwayat poin",
+      "activity": "Menonton, mendengarkan, dan mengobrol",
+      "amount_other": "+{{n}} poin"
     }
   },
   "search": {

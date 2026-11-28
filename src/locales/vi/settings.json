@@ -204,6 +204,10 @@
       "title": "Ẩn video do AI tạo",
       "desc": "Theo một bước kiểm tra tự động, có thể lọt một số video"
     },
+    "hideWarmup": {
+      "title": "Ẩn người dùng đang khởi động",
+      "desc": "Không hiện người dùng mới chưa có trên Hive trong các bảng tin"
+    },
     "privateMode": {
       "title": "Chế độ riêng tư",
       "desc": "Không đưa quốc gia của bạn vào số liệu của nhà sáng tạo. Chúng tôi không bao giờ lưu IP của bạn."

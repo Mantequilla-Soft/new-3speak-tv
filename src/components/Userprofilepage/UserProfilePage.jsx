@@ -44,6 +44,9 @@ import { fetchSnaps } from '../../lib/snaps';
 import SocialLinks from './SocialLinks';
 import LeaderboardBadges from '../LeaderboardBadges/LeaderboardBadges';
 import SupportersList from '../Supporters/SupportersList';
+import PointsSupporters from '../Supporters/PointsSupporters';
+import ShopDialog from '../Shop/ShopDialog';
+import { usePointsInfo, usePointsShop } from '../Wallet/channelPoints';
 import { useSupporters, useSupported } from '../../lib/supports';
 import HiveBadges from '../HiveBadges/HiveBadges';
 import ProfileHeader from '../ProfileHeader/ProfileHeader';
@@ -54,6 +57,9 @@ import ProfileEmptyState from './ProfileEmptyState';
 import { Button, Dialog, Field, Segmented, EmptyState } from '../v2/ui';
 import { Icon } from '../v2/Icon';
 import { ProfileTile, ProfileMoreMenu, ProfileTabs, ProfileSearch, ProfileSearchResults } from './ProfileActions';
+import JoinMembershipButton from '../memberships/JoinMembershipButton';
+import MembersWall from '../memberships/MembersWall';
+import { useMembershipSettings } from '../../hooks/useMemberships';
 import { useTranslation, Trans } from 'react-i18next';
 
 // Every toast from this module is headed "Profile"; the message becomes the
@@ -74,6 +80,10 @@ function UserProfilePage({ user: userProp }) {
     const queryClient = useReactQueryClient();
     const { user: authenticatedUser, authenticated } = useAppStore();
     const incubationHandle = useAppStore((st) => st.incubationHandle);
+    // Ask this creator for a video with points (the points shop's request tab).
+    const [requestOpen, setRequestOpen] = useState(false);
+    const myPoints = usePointsInfo(authenticated ? authenticatedUser : null);
+    const pointsShop = usePointsShop(!!myPoints);
     const [follower, setFollower] = useState(null)
     const [isFollowing, setIsFollowing] = useState(false);
     const [followLoading, setFollowLoading] = useState(false);
@@ -90,6 +100,7 @@ function UserProfilePage({ user: userProp }) {
       if (tab === 'curation') return 'curation';
       if (tab === 'video') return 'video';
       if (tab === 'members') return 'members';
+      if (tab === 'wall') return 'wall';
       // `supporters` was the members-only shelf's old id; it now means tippers.
       if (tab === 'supports' || tab === 'supporters') return 'supports';
       // Overview is the landing tab: it shows what KIND of channel this is
@@ -111,6 +122,7 @@ function UserProfilePage({ user: userProp }) {
       else if (tab === 'curation') setShow('curation');
       else if (tab === 'video') setShow('video');
       else if (tab === 'members') setShow('members');
+      else if (tab === 'wall') setShow('wall');
       else if (tab === 'supports' || tab === 'supporters') setShow('supports');
       else if (!tab) setShow('overview');
     }, [searchParams]);
@@ -192,6 +204,9 @@ function UserProfilePage({ user: userProp }) {
     });
     const gatedVideos = gatedData?.videos || [];
     const hasGated = gatedVideos.length > 0;
+    // Channel memberships: the members wall tab, when the creator shows one.
+    const { data: membershipSettings } = useMembershipSettings(user);
+    const hasWall = !!membershipSettings?.perks?.wall;
 
     // Tips on this creator's videos (the `supports` tab, not
     // the 🔒 `members` shelf above). The tab shows once there is one, and
@@ -584,6 +599,7 @@ const {
     streamCount > 0 && { value: 'streams', label: t('profile.tabs.streams') },
     (supporterCount > 0 || hasGivenTips || isOwnProfile) && { value: 'supports', label: t('profile.tabs.supporters') },
     hasGated && { value: 'members', label: t('profile.tabs.members') },
+    hasWall && { value: 'wall', label: t('memberships.wall.tab') },
     isOwnProfile && { value: 'links', label: t('profile.tabs.links') },
     canSeeStats && { value: 'stats', label: t('profile.tabs.analytics') },
     // What this account voted for on 3Speak (the /curation/:user page): Hive votes,
@@ -625,6 +641,8 @@ const {
             >
               {followLoading ? t('common.status.loading') : isFollowing ? t('common.actions.following') : t('common.actions.follow')}
             </Button>
+            {/* Channel memberships: only while the channel takes members. */}
+            <JoinMembershipButton channel={user} variant="tile" />
             {/* All / Highlights / Off for this creator, once followed. */}
             {authenticated && isFollowing && <NotifyLevelButton creator={user} />}
             <ProfileTile
@@ -657,6 +675,7 @@ const {
                 latestVideo && { icon: 'smart_display', label: t('profile.fab.latestVideo'), onClick: () => navigate(`/@${latestVideo.author}/${latestVideo.permlink}`) },
                 latestShort && { icon: 'view_day', label: t('profile.fab.latestShort'), onClick: () => navigate(`/shorts?v=${latestShort.author}/${latestShort.permlink}&user=${user}`) },
                 { icon: 'link', label: t('profile.page.copyProfileLink'), onClick: copyProfileLink },
+                { icon: 'request_quote', label: t('shop.request.profileAction'), onClick: () => setRequestOpen(true), hidden: !pointsShop?.items?.request?.enabled },
                 // Wallet left the tab row for "Search this channel" (20b).
                 { icon: 'account_balance_wallet', label: t('common.nav.wallet'), onClick: () => handleWalletNavigate(user) },
                 { icon: 'rss_feed', label: t('profile.page.podcastFeed'), href: `/rss/${user}.xml`, external: true, title: t('profile.page.podcastFeedTitle', { user }) },
@@ -685,6 +704,9 @@ const {
         }
         aside={<SocialLinks hiveUsername={user} column />}
       />
+      {pointsShop && myPoints && (
+        <ShopDialog open={requestOpen} onClose={() => setRequestOpen(false)} tab="request" shop={pointsShop} balance={myPoints.balance} prefill={{ creator: user }} />
+      )}
       <ProfileTabs
         tabs={tabs}
         value={show}
@@ -751,8 +773,13 @@ const {
     <UserAudioList user={user} isOwnProfile={isOwnProfile} />
   ) : show === "members" ? (
     <Card3 videos={gatedVideos} getViewCount={getViewCount} hideAuthor />
+  ) : show === "wall" ? (
+    <MembersWall channel={user} />
   ) : show === "supports" ? (
-    <SupportersList user={user} isOwnProfile={isOwnProfile} />
+    <>
+      <PointsSupporters channel={user} />
+      <SupportersList user={user} isOwnProfile={isOwnProfile} />
+    </>
   ) : show === "streams" ? (
     <ProfileStreams user={user} getViewCount={getViewCount} />
   ) : show === "community" ? (

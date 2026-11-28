@@ -24,7 +24,22 @@
     "cancelled": "İptal edildi, herkes puanını korur",
     "close": "Kapat",
     "showResult": "Sonucu göster",
-    "hideResult": "Sonucu gizle"
+    "hideResult": "Sonucu gizle",
+    "highlightTag": "Öne çıkan",
+    "rewardLine": "@{name} ödül kullandı: {title}",
+    "bountyLine": "@{name} meydan okuma başlattı: {title} ({points} puan)",
+    "bountyDoneLine": "@{name} tamamladı: {title} ({points} puan)",
+    "pinnedTag": "Sabitlendi",
+    "supporterMark": "Kanal destekçisi",
+    "stickersRow": "Çıkartmalar",
+    "memberBadgeDefault": "Üye",
+    "memberMonths": "{months} ay",
+    "memberTitle": "{badge}: {months} aydır üye",
+    "memberLine": "@{name} az önce üye oldu!",
+    "membersOnlyChat": "🔒 Şu an yalnızca bu kanalın üyeleri sohbet edebilir.",
+    "membersOnlyChatOn": "Üyelere özel sohbet",
+    "membersOnlyPoll": "Yalnızca üyelere",
+    "membersOnlyVote": "Yalnızca bu kanalın üyeleri katılabilir."
   },
   "replay": {
     "tab": "Canlı sohbet tekrarı",

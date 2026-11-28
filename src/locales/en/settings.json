@@ -204,6 +204,10 @@
       "title": "Hide AI-generated videos",
       "desc": "From an automatic check, some may slip through"
     },
+    "hideWarmup": {
+      "title": "Hide warm-up users",
+      "desc": "Leaves new users who are not on Hive yet out of the feeds"
+    },
     "privateMode": {
       "title": "Private mode",
       "desc": "Keep your country out of creators' stats. We never store your IP."

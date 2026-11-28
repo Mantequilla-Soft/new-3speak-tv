@@ -1,0 +1,269 @@
+{
+  "title": "Sklep z punktami",
+  "balance": "Masz {{n}} pkt.",
+  "nothing": "Teraz nie ma tu nic do kupienia.",
+  "failed": "To się nie udało. Spróbuj ponownie.",
+  "loading": "Wczytywanie…",
+  "open": "Otwórz",
+  "bid": "Licytuj",
+  "buyFor": "Kup za {{n}} pkt",
+  "buyNamed": "Kup {{name}} za {{n}} pkt",
+  "tabs": {
+    "pro": "Pro",
+    "style": "Styl",
+    "creator": "Twórca",
+    "streak": "Serie",
+    "spotlight": "Spotlight",
+    "request": "Prośby"
+  },
+  "groups": {
+    "live": "Na streamach na żywo",
+    "channel": "Twój kanał",
+    "you": "Ty i inni"
+  },
+  "items": {
+    "highlight": {
+      "row": "Wyróżnij swoją wiadomość na czacie"
+    },
+    "readaloud": {
+      "row": "Niech stream przeczyta twoją wiadomość na głos"
+    },
+    "suggestpoll": {
+      "row": "Zaproponuj streamerowi ankietę"
+    },
+    "reward": {
+      "row": "Odbierz nagrodę z kanału streamera",
+      "rate": "ustala streamer"
+    },
+    "bounty": {
+      "row": "Postaw punkty na wyzwanie w streamie"
+    },
+    "stickers": {
+      "row": "Odblokuj naklejki czatu kanału"
+    },
+    "spotlight": {
+      "row": "Licytuj Spotlight na stronie głównej w przyszłym tygodniu"
+    },
+    "publishslot": {
+      "row": "Opublikuj dziś jeszcze jeden film lub Short"
+    },
+    "minutes": {
+      "row": "Streamuj dziś o 30 minut dłużej"
+    },
+    "audiolong": {
+      "row": "Prześlij dłuższe audio"
+    },
+    "story48": {
+      "row": "Zostaw relację na 48 godzin",
+      "where": "Z menu twojej relacji"
+    },
+    "encode": {
+      "row": "Zakoduj film jako pierwszy",
+      "where": "Przy twoim filmie, gdy czeka"
+    },
+    "proday": {
+      "row": "Dzień 3Speak Pro, dla siebie lub w prezencie"
+    },
+    "cosmetic": {
+      "row": "Kolory nazwy, odznaki, ramki i motywy"
+    },
+    "streakfreeze": {
+      "row": "Zamroź pominięty dzień logowania"
+    },
+    "storyfreeze": {
+      "row": "Zamroź pominięty dzień relacji"
+    },
+    "premierefront": {
+      "row": "Usiądź w pierwszym rzędzie premiery",
+      "where": "Na odliczaniu do premiery"
+    },
+    "request": {
+      "row": "Poproś twórcę o film"
+    }
+  },
+  "gift": {
+    "label": "Dla kogo?",
+    "me": "Dla mnie",
+    "someone": "Dla kogoś innego",
+    "to": "Konto Hive"
+  },
+  "pro": {
+    "title": "{{hours}} godz. 3Speak Pro",
+    "sub": "Wszystko, co daje Pro, od dłuższych streamów po większe przesyłane pliki. Dzień kupiony w trakcie trwającego dostępu dolicza się do niego.",
+    "done": "Masz Pro na najbliższą dobę.",
+    "gifted": "@{{user}} dostaje od ciebie dzień Pro."
+  },
+  "style": {
+    "bought": "{{name}} należy do ciebie.",
+    "gifted": "@{{user}} dostaje od ciebie: {{name}}.",
+    "wear": "Załóż",
+    "wearNamed": "Załóż: {{name}}",
+    "kinds": {
+      "color": "Kolor nazwy",
+      "badge": "Odznaka",
+      "frame": "Ramka awatara",
+      "theme": "Motyw profilu"
+    },
+    "where": {
+      "color": "Twoja nazwa na czacie na żywo.",
+      "badge": "Obok twojej nazwy na czacie na żywo i w profilu.",
+      "frame": "Wokół twojego zdjęcia w profilu.",
+      "theme": "Kolor twojej strony profilu."
+    }
+  },
+  "cosmetics": {
+    "color-gold": "Złoty",
+    "color-cyan": "Cyjan",
+    "color-pink": "Różowy",
+    "color-green": "Zielony",
+    "color-violet": "Fioletowy",
+    "badge-flame": "Płomień",
+    "badge-star": "Gwiazda",
+    "badge-diamond": "Diament",
+    "badge-crown": "Korona",
+    "frame-gold": "Złota ramka",
+    "frame-neon": "Neonowa ramka",
+    "frame-rainbow": "Tęczowa ramka",
+    "theme-midnight": "Północ",
+    "theme-sunset": "Zachód słońca",
+    "theme-forest": "Las"
+  },
+  "creator": {
+    "publishslot": "Jeszcze jedna publikacja dziś",
+    "publishslotSub": "Ponad dzienny limit, w ciągu najbliższych 24 godzin.",
+    "publishslotDone": "Możesz dziś opublikować jeszcze jedną rzecz.",
+    "video": "Film",
+    "short": "Short",
+    "audiolong": "Prześlij {{n}} min audio więcej",
+    "audiolongSub": "Na jedno przesłanie audio dłuższego niż darmowy limit, w ciągu {{days}} dni.",
+    "audiolongHave": "Dłuższe przesyłania do wykorzystania: {{n}}",
+    "audiolongDone": "Twoje następne audio może być dłuższe.",
+    "minutes": "Streamuj dziś o {{n}} min dłużej",
+    "minutesSub": "Ponad darmowy czas streamu, na dzisiejsze streamy.",
+    "minutesHave": "Dodatkowo dziś: {{n}} min",
+    "minutesDone": "Twoje dzisiejsze streamy mogą trwać dłużej."
+  },
+  "streak": {
+    "login": "Zamroź pominięty dzień logowania",
+    "loginSub": "Twoja seria: {{n}} dni. Zamrożenia w tym miesiącu: {{left}}.",
+    "loginNone": "Podtrzymuje twoją serię logowań.",
+    "noGaps": "Brak pominiętych dni w ostatnich dwóch tygodniach.",
+    "story": "Zamroź pominięty dzień relacji",
+    "storySub": "Podtrzymuje twoją serię relacji. Dwa razy w miesiącu.",
+    "done": "{{day}}: zaliczone."
+  },
+  "spotlight": {
+    "title": "Spotlight na stronie głównej w przyszłym tygodniu",
+    "sub": "Najwyższa oferta w chwili startu tygodnia dostaje Spotlight na stronie głównej. Licytacja kończy się {{date}}. Przebita oferta wraca od razu.",
+    "top": "Najwyższa oferta: {{n}} pkt",
+    "topMine": "Twoja oferta prowadzi: {{n}} pkt",
+    "noBids": "Brak ofert. Zacznij od {{n}} pkt.",
+    "video": "Twój film",
+    "videoHint": "Wklej link do jednego ze swoich filmów na 3Speak.",
+    "bid": "Twoja oferta",
+    "bidHint": "Co najmniej {{n}} pkt.",
+    "bidN": "Licytuj {{n}} pkt",
+    "badVideo": "Wklej link do filmu na 3Speak.",
+    "tooLow": "Zaoferuj co najmniej {{n}} pkt.",
+    "done": "Twoja oferta: {{n}} pkt.",
+    "chip": "Spotlight, licytuj punktami"
+  },
+  "request": {
+    "sub": "Zaoferuj punkty za film, który chcesz zobaczyć. Twórca ma {{open}} dni na jego zrobienie. Gdy go dostarczy, punkty są jego, kiedy zatwierdzisz, albo po {{review}} dniach. Jeśli odmówi lub nigdy nie dostarczy, punkty wrócą do ciebie.",
+    "creator": "Twórca",
+    "text": "Jaki film chcesz?",
+    "points": "Oferowane punkty",
+    "send": "Zaoferuj {{n}} pkt",
+    "sent": "Twoja prośba trafiła do @{{user}}.",
+    "noText": "Napisz, jaki film chcesz.",
+    "tooFew": "Zaoferuj co najmniej {{n}} pkt.",
+    "lists": "Twoje prośby",
+    "mine": "Od ciebie",
+    "forMe": "Do ciebie",
+    "none": "Brak próśb.",
+    "deliverLabel": "Link do twojego filmu",
+    "deliver": "Dostarcz",
+    "decline": "Odrzuć",
+    "cancel": "Wycofaj",
+    "approve": "Zatwierdź",
+    "autoPay": "Wypłata nastąpi sama po {{days}} dniach.",
+    "state": {
+      "open": "Otwarta",
+      "delivered": "Dostarczona",
+      "done": "Wypłacona",
+      "refunded": "Zwrócona"
+    },
+    "profileAction": "Poproś o film za punkty"
+  },
+  "history": {
+    "spend": "{{thing}}",
+    "refund": "{{thing}}: zwrot punktów",
+    "payout": "{{thing}}: wypłata dla ciebie",
+    "items": {
+      "highlight": "Wyróżniona wiadomość na czacie",
+      "readaloud": "Wiadomość przeczytana na głos",
+      "suggestpoll": "Zaproponowana ankieta",
+      "reward": "Nagroda z kanału",
+      "bounty": "Wyzwanie w streamie",
+      "stickers": "Naklejki czatu",
+      "minutes": "Dodatkowy czas streamu",
+      "cosmetic": "Wygląd",
+      "proday": "Dzień Pro",
+      "audiolong": "Dłuższe przesłanie audio",
+      "streakfreeze": "Zamrożenie serii logowań",
+      "storyfreeze": "Zamrożenie serii relacji",
+      "request": "Prośba o film",
+      "spotlight": "Oferta na Spotlight na stronie głównej",
+      "publishslot": "Dodatkowa publikacja",
+      "story48": "Relacja na 48 godzin",
+      "premierefront": "Pierwszy rząd premiery",
+      "encode": "Szybsze kodowanie"
+    }
+  },
+  "supporters": {
+    "title": "Najwięksi wspierający w punktach w tym miesiącu",
+    "badge": "Wspierający: dużo punktów wydanych na tym kanale",
+    "badgeShort": "Wspierający",
+    "board": "Najwięksi wspierający w tym miesiącu",
+    "boardSub": "Kto wydał najwięcej 3Speak Points na kanałach innych osób.",
+    "channels": "Kanały: {{n}}"
+  },
+  "withPoints": "{{label}} za {{n}} pkt",
+  "story48": {
+    "label": "Zostaw na 48 godzin",
+    "done": "Twoja relacja zostaje na 48 godzin."
+  },
+  "encode": {
+    "label": "Zakoduj najpierw",
+    "done": "Twój film jest następny w kolejce do kodowania."
+  },
+  "premierefront": {
+    "label": "Usiądź w pierwszym rzędzie",
+    "done": "Masz miejsce w pierwszym rzędzie.",
+    "title": "Pierwszy rząd",
+    "more": "i jeszcze {{n}}"
+  },
+  "mode": {
+    "spend": "Wydawaj",
+    "earn": "Zdobywaj"
+  },
+  "intro": {
+    "title": "Poznaj 3Speak Points",
+    "lead": "Zdobywasz punkty po prostu korzystając z 3Speak, a za nie dostajesz prawdziwe dodatki w całym serwisie.",
+    "balance": "Twoje punkty:",
+    "open": "Otwórz moje punkty",
+    "later": "Później",
+    "earn": {
+      "title": "Zdobywaj",
+      "text": "Oglądaj, streamuj, czatuj, publikuj i utrzymuj serię logowań."
+    },
+    "spend": {
+      "title": "Wydawaj",
+      "text": "Wspieraj streamerów, zdobądź dzień Pro, dodatki wyglądu, wyróżnienie na stronie głównej i więcej."
+    },
+    "send": {
+      "title": "Wysyłaj",
+      "text": "Wysyłaj punkty znajomym lub dawaj nimi napiwki twórcom."
+    }
+  }
+}

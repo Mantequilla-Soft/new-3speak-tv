@@ -33,6 +33,8 @@ import { FocusBackdropProvider } from '../common/FocusWriter/focusBackdrop';
 import { fixVideoThumbnail, fallbackImg } from '../../utils/fixThumbnails';
 import { getHiveRenderer } from '../../lib/hiveRenderer';
 import { setCommentPinned } from '../../lib/commentPins';
+import { MemberLooksProvider, useMemberLook } from '../memberships/MemberLooks';
+import MemberBadge from '../memberships/MemberBadge';
 import {
   readCommentSort, saveCommentSort, sortComments, pinnedFirst,
 } from './commentTools';
@@ -897,6 +899,8 @@ function CommentSection({ videoDetails, author, permlink, currentTime, duration,
   const thumb = backdrop || (videoDetails ? fixVideoThumbnail(videoDetails) : null);
   return (
     <FocusBackdropProvider value={thumb && thumb !== fallbackImg ? thumb : null}>
+    {/* Member colour + badge for this channel's members, one request per thread. */}
+    <MemberLooksProvider channel={author} comments={commentList}>
     <div className={cx('vid-comment-wrap', panel ? 'is-panel' : 'is-page')}>
       <div className="comments-header-row">
         {/* The panel's tab already carries the count (02). */}
@@ -913,6 +917,7 @@ function CommentSection({ videoDetails, author, permlink, currentTime, duration,
       </div>
       {panel ? <>{list}{composer}</> : <>{composer}{list}</>}
     </div>
+    </MemberLooksProvider>
     </FocusBackdropProvider>
   );
 }
@@ -968,6 +973,9 @@ function Comment({
       toPreviewHtml,
 }) {
   const { t } = useI18n();
+  // A member of this channel: their name in the channel's member colour (it wins
+  // over a points shop colour here) and the member badge with their months.
+  const memberLook = useMemberLook(comment?.author?.username);
   const isReplying = activeReply === comment.permlink;
   const replyInputRef = useRef(null);
   // One click handler for the life of the comment: MarkdownView is memoised, and
@@ -1110,8 +1118,13 @@ function Comment({
             <span className="comment-pinned-badge"><Icon name="push_pin" size={12} fill />{t('comments.section.pinnedByCreator')}</span>
           )}
           <div className="comment-header">
-            <Link to={`/@${username}`} className="comment-author">{username}</Link>
+            <Link
+              to={`/@${username}`}
+              className={cx('comment-author', memberLook && 'member-name')}
+              style={memberLook ? { '--member-color': memberLook.color } : undefined}
+            >{username}</Link>
             {isCreator && <span className="v2-pill is-accent comment-creator-pill">{t('comments.section.creator')}</span>}
+            {memberLook && !isCreator && <MemberBadge look={memberLook} channel={memberLook.channel} />}
             <span className="comment-date"><TimeAgo date={comment?.created_at} /></span>
             {comment?.edited && <span className="comment-edited">{t('comments.section.edited')}</span>}
             {comment?.parentTimestamp != null && (

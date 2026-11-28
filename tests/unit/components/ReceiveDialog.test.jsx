@@ -36,3 +36,21 @@ describe('the Receive window', () => {
     expect(screen.getByText(/fills in your account name and the memo/)).toBeInTheDocument()
   })
 })
+
+describe('the Receive window: points', () => {
+  it('no Points chip unless the points server sends points', () => {
+    mount()
+    expect(screen.queryByRole('radio', { name: 'Points' })).not.toBeInTheDocument()
+  })
+
+  it('on Points the code is a 3Speak link asking for whole points, and there is no memo', async () => {
+    const { user } = renderWithProviders(<ReceiveDialog open onClose={vi.fn()} user="badadib" points />)
+    await user.click(screen.getByRole('radio', { name: 'Points' }))
+    expect(screen.queryByLabelText('Memo (optional)')).not.toBeInTheDocument()
+    expect(screen.getByText('Anyone on 3Speak can scan this code to send you points.')).toBeInTheDocument()
+    expect(qr()).toMatch(/\/wallet\?send=points&to=badadib$/)
+    await user.type(screen.getByLabelText('Ask for an amount (optional)'), '500')
+    expect(parseScannedRecipient(qr())).toEqual({ to: 'badadib', coin: 'POINTS', amount: '500' })
+    expect(screen.getByText('Scanning this code on 3Speak asks for 500 points.')).toBeInTheDocument()
+  })
+})

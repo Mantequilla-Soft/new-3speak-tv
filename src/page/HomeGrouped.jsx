@@ -294,6 +294,19 @@ const fetchFeedShorts = async (mode, sectionKey, page = 1) => {
   return shorts;
 };
 
+// The week's home spotlight, won with a 3Speak Points bid (checker
+// GET /feeds/spotlight): the hero's first slide, labelled. Null without one.
+const fetchPaidSpotlight = async () => {
+  const st = useAppStore.getState();
+  try {
+    const res = await axios.get(appendNsfw(`${CHECKER_URL}/feeds/spotlight`, st.showNsfw));
+    const v = res.data?.spotlight;
+    return v && v.author && v.permlink ? { ...v, paidSpotlight: true } : null;
+  } catch {
+    return null;
+  }
+};
+
 // Promoted leads every feed, so the checker drops dismissed and (with the
 // preference on) already-watched promos up front. Filtering only client-side
 // flashed a watched promo for a split second until watch history loaded.
@@ -594,7 +607,7 @@ function useVisibleKeys(rootRef, sig, count) {
 
 const HomeGrouped = () => {
   const { t } = useTranslation();
-  const { authenticated, user, showNsfw, hideWatched, hideAi, interests } = useAppStore();
+  const { authenticated, user, showNsfw, hideWatched, hideAi, hideWarmup, interests } = useAppStore();
   const navigate = useNavigate();
   const homeCardSize = useCardSize(); // large only on mobile, see hooks/useCardSize
   // Who is looking, for feature gates that are keyed on a name. A warm-up user
@@ -713,8 +726,11 @@ const HomeGrouped = () => {
   // A warm-up user is identified by their HANDLE, not a Hive username, which is
   // why the gate uses gateViewer: `user` alone would hide these from exactly the
   // people they are about.
+  //
+  // "Hide warm-up users" (Settings, default off) turns it off for this viewer,
+  // and with it the followed warm-up users in the Follow feed.
   const warmupVideos = useWarmupVideos({
-    enabled: warmupRailEnabledFor(gateViewer),
+    enabled: warmupRailEnabledFor(gateViewer) && !hideWarmup,
     ownHandle: incubationHandle,
   });
 
@@ -725,13 +741,19 @@ const HomeGrouped = () => {
   // section is prefixed with them and deduped, so a promoted video that also
   // shows up organically further down that feed isn't rendered twice. The
   // warm-up videos are mixed in by the caller (placeByDate / mixWarmup).
+  // `first`: the promoted video the checker put at Discover #1. It rotates
+  // between the promotions on every load, so it leads that section.
   const leadWithPromoted = useCallback(
-    (videos) => {
-      const lead = promotedData || [];
+    (videos, first = null) => {
+      const lead = first ? [first, ...(promotedData || [])] : (promotedData || []);
       return lead.length ? deduplicateVideos([...lead, ...(videos || [])]) : (videos || []);
     },
     [promotedData],
   );
+  const discoverPick = useMemo(() => {
+    const top = discoverQ.data?.pages?.[0]?.[0];
+    return top?.promoted ? top : null;
+  }, [discoverQ.data]);
   // Warm-up videos spread through a ranked feed (lib/spreadIn.js), at spots
   // that stay put while the page is open (the feed's session seed).
   const warmupSeed = getFeedSeed();
@@ -759,10 +781,20 @@ const HomeGrouped = () => {
   // Minus anything the viewer dismissed during this visit (issue #565): the pool
   // is cached, so a "Not interested" here would otherwise come back as a slide.
   const dismissalsVersion = useDismissals(user);
+  const { data: paidSpotlight } = useQuery({
+    queryKey: ["paid-spotlight", showNsfw],
+    queryFn: fetchPaidSpotlight,
+    staleTime: 5 * 60 * 1000,
+  });
   const spotlight = useMemo(
-    () => orderFeatured((featuredPool || []).filter((v) => !isDismissed(v)), feedSeed),
+    () => {
+      const ordered = orderFeatured((featuredPool || []).filter((v) => !isDismissed(v)), feedSeed);
+      if (!paidSpotlight || isDismissed(paidSpotlight)) return ordered;
+      const key = featuredKeyOf(paidSpotlight).toLowerCase();
+      return [paidSpotlight, ...ordered.filter((v) => featuredKeyOf(v).toLowerCase() !== key)];
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps -- dismissalsVersion: the shared list changed
-    [featuredPool, feedSeed, dismissalsVersion],
+    [featuredPool, paidSpotlight, feedSeed, dismissalsVersion],
   );
   // The hero's videos are not repeated in the grid below it.
   const spotlightKeys = useMemo(() => new Set(spotlight.map((v) => featuredKeyOf(v).toLowerCase())), [spotlight]);
@@ -780,7 +812,7 @@ const HomeGrouped = () => {
 
   // ── Build the section list (natural order), then apply the user's saved order ──
   const baseSections = [
-    { key: 'discover', title: 'Discover', label: t('feeds.home.sections.discover'), tab: t('feeds.home.sections.discover'), videos: withFeatured(withLive(liveAll, leadWithPromoted(mixWarmup(discoverData, discoverQ.hasNextPage === false)))), isLoading: discoverLoading, priority: true },
+    { key: 'discover', title: 'Discover', label: t('feeds.home.sections.discover'), tab: t('feeds.home.sections.discover'), videos: withFeatured(withLive(liveAll, leadWithPromoted(mixWarmup(discoverData, discoverQ.hasNextPage === false), discoverPick))), isLoading: discoverLoading, priority: true },
     { key: 'home', title: authenticated ? 'Follow Feed' : 'Home Feed', label: authenticated ? t('feeds.home.sections.follow') : t('feeds.home.sections.home'), tab: authenticated ? t('feeds.home.tabFollowing') : t('common.nav.trending'), videos: withLive(authenticated ? liveFollowing : liveAll, authenticated ? leadWithPromoted(placeByDate(homeData, followedWarmupVideos, homeQ.hasNextPage === false)) : leadWithPromoted(mixWarmup(homeData, homeQ.hasNextPage === false))), linkTo: authenticated ? '/follow-feed' : '/home-feed', isLoading: homeLoading, priority: true },
     { key: 'new', title: 'New Content', label: t('feeds.home.sections.new'), tab: t('common.nav.new'), videos: withLive(liveAll, leadWithPromoted(placeByDate(newContentData, warmupVideos, newQ.hasNextPage === false))), linkTo: '/new', isLoading: newContentLoading },
   ];

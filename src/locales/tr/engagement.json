@@ -90,6 +90,15 @@
       "stopped": "Aylık destek durduruldu",
       "stopFailed": "Durdurulamadı: {{message}}",
       "successNote": "Bir sonraki 30 gün sonra kendiliğinden gönderilir."
+    },
+    "methodPoints": "Puan",
+    "points": {
+      "amountLabel": "Bahşiş puanı",
+      "note": "Puanlar doğrudan @{{recipient}} hesabının 3Speak Points bakiyesine gider.",
+      "paidIn": "3Speak Points ile ödendi",
+      "yours": "Puanların",
+      "unit": "puan",
+      "badAmount": "En az 1 puan bahşiş ver."
     }
   },
   "cardMenu": {
@@ -115,10 +124,8 @@
     "saveFailed": "Misafir listesi kaydedilemedi",
     "invalidAccounts": "Geçerli Hive hesabı değil: {{names}}",
     "title": "🔒 Misafir listesi",
-    "hint": "Bu hesaplar 3Speak Pro olmadan izleyebilir. Sunucularımızda gizli tutulur, gönderinde asla yayınlanmaz.",
     "notRegistered": "Bu videonun işlenmesi henüz bitmedi. Bittiğinde listeyi yine düzenleyebilirsin.",
     "placeholder": "kullaniciadi, baska.kullanici",
-    "empty": "Henüz kimse yok. Bunu yalnızca Pro aboneleri izleyebilir.",
     "removeAria": "{{name}} kaldır"
   },
   "voters": {

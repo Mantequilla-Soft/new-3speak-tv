@@ -64,6 +64,21 @@
   }
 
   .preview-tags .item { gap: 4px; }
+
+  // Under the description (long-form): a pasted chapter list becomes the
+  // Timeline step's chapters. Turns cyan with a tick once a list is read.
+  .details-chapters-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    .v2-icon, .material-symbols-rounded { flex: none; margin-top: 1px; }
+    &.is-found { color: var(--cyan); }
+  }
 }
 
 .details-options {

@@ -63,7 +63,9 @@
       "creator": "创作者工具",
       "community": "社区",
       "help": "帮助与 3Speak"
-    }
+    },
+    "points": "积分",
+    "pointsTooltip": "你的 3Speak Points：打开钱包"
   },
   "notifications": {
     "pushOff": "已关闭此设备的通知",
@@ -110,6 +112,12 @@
       "follows": "关注",
       "uploads": "上传",
       "pods": "Pods"
+    },
+    "points": {
+      "heading": "你获得的积分",
+      "history": "积分记录",
+      "activity": "观看、收听和聊天",
+      "amount_other": "+{{n}} 积分"
     }
   },
   "search": {

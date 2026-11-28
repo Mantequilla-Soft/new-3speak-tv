@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-// Wallet > Channel points: the balance card (components/Wallet/PointsCard.jsx),
-// its info from the live server (usePointsInfo, nothing when that server has no
+// Wallet > Channel points: the points tile's info line (components/Wallet/
+// PointsTile.jsx: kept until, the 3SP line, Points history), its info from the live server (usePointsInfo, nothing when that server has no
 // points routes), and the movements in the Activity list's Points filter
 // (TrxHistory + PointsHistory), "Show more" paging back.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
@@ -9,10 +9,13 @@ import { renderWithProviders } from './_render.jsx'
 
 vi.mock('../../../src/utils/hangoutsEndpoints', () => ({ defaultEndpoint: () => ({ api: 'https://live.test' }) }))
 const history = vi.fn(async () => [])
-vi.mock('../../../src/utils/hiveNode', () => ({
+// The rest of the module stays real: the points tile's shop reaches the wallet
+// signer (hive-api/aioha), which reads the node helpers at load.
+vi.mock('../../../src/utils/hiveNode', async (orig) => ({
+  ...(await orig()),
   getHiveClient: () => ({ database: { getAccountHistory: history, getDynamicGlobalProperties: vi.fn() } }),
 }))
-const { default: PointsCard } = await import('../../../src/components/Wallet/PointsCard.jsx')
+const { default: PointsTile } = await import('../../../src/components/Wallet/PointsTile.jsx')
 const { default: TrxHistory } = await import('../../../src/components/Wallet/TrxHistory.jsx')
 const { usePointsInfo } = await import('../../../src/components/Wallet/channelPoints.js')
 
@@ -32,32 +35,51 @@ beforeEach(() => {
       return { ok: true, json: async () => ({ items: [row('c', -2500, 'spend'), row('d', -700, 'expire')], next: null }) }
     }
     if (url.includes('/points/history')) {
-      return { ok: true, json: async () => ({ items: [row('a', 100, 'watch', { tx: 'abc123' }), row('b', 500, 'raid', { ref: 'fan2' })], next: 1795000000000 }) }
+      return { ok: true, json: async () => ({ items: [row('a', 100, 'watch', { tx: 'abc123' }), row('b', 500, 'raid', { ref: 'fan2' }), row('e', 100, 'remix', { ref: 'bob/some-video' }), row('f', 1, 'login'), row('g', 100, 'rank', { ref: '2026-11:streams' })], next: 1795000000000 }) }
     }
     return { ok: false, json: async () => ({}) }
   }))
 })
 afterEach(() => vi.unstubAllGlobals())
 
-describe('PointsCard', () => {
-  it('shows the balance, how long it is kept and how to earn, but no movements', () => {
-    renderWithProviders(<PointsCard info={info} own />)
+const openTile = (props) => {
+  renderWithProviders(<PointsTile own {...props} />)
+  fireEvent.click(screen.getByRole('button', { name: /What you can do with your points/ }))
+}
+
+describe('the points tile: what the old points card said', () => {
+  it('shows the balance, how long it is kept, Spend and Earn tabs', () => {
+    openTile({ info })
     expect(screen.getByText('4,250')).toBeTruthy()
     expect(screen.getByText(/Kept until/)).toBeTruthy()
-    expect(screen.getByText('How to earn')).toBeTruthy()
+    expect(screen.getByRole('tab', { name: /^Spend/ }).getAttribute('aria-selected')).toBe('true')
+    expect(screen.getByRole('tab', { name: /^Earn/ })).toBeTruthy()
     expect(screen.queryByText('Watched streams')).toBeNull()
   })
 
   it('its Points history button opens the movements', () => {
     const onShowHistory = vi.fn()
-    renderWithProviders(<PointsCard info={info} own onShowHistory={onShowHistory} />)
+    openTile({ info, onShowHistory })
     fireEvent.click(screen.getByRole('button', { name: 'Points history' }))
     expect(onShowHistory).toHaveBeenCalled()
   })
 
-  it('draws nothing without points info', () => {
-    const { container } = renderWithProviders(<PointsCard info={null} own />)
-    expect(container.querySelector('.points-card')).toBeNull()
+  it('lists the award earnings and the 3SP on Magi when the server has them', () => {
+    const token = { contract: 'vsc1x', netId: 'vsc-mainnet', symbol: '3SP', onChain: 3000, unminted: 250 }
+    const earn = { ...info.earn, login: 1, rank: 100, remix: 100, remixPerDay: 3 }
+    openTile({ info: { ...info, earn, token } })
+    expect(screen.getByText(/3,000 of them are on Magi as 3SP\./)).toBeTruthy()
+    expect(screen.getByText(/250 more arrive within the hour\./)).toBeTruthy()
+    fireEvent.click(screen.getByRole('tab', { name: /^Earn/ }))
+    expect(screen.getByText('Signing in, once a day')).toBeTruthy()
+    expect(screen.getByText('1 a day')).toBeTruthy()
+  })
+
+  it('no award rows or 3SP line from an older server', () => {
+    openTile({ info })
+    expect(screen.queryByText(/on Magi/)).toBeNull()
+    fireEvent.click(screen.getByRole('tab', { name: /^Earn/ }))
+    expect(screen.queryByText('Signing in, once a day')).toBeNull()
   })
 })
 
@@ -75,11 +97,30 @@ describe('usePointsInfo', () => {
 })
 
 describe('Activity > Points', () => {
-  it('has no Points filter without points info', async () => {
+  it('has no tabs without points info', async () => {
     renderWithProviders(<TrxHistory user="badadib" />)
     expect(await screen.findByText('Nothing here yet')).toBeTruthy()
     expect(screen.getByRole('tab', { name: 'Sent' })).toBeTruthy()
     expect(screen.queryByRole('tab', { name: 'Points' })).toBeNull()
+    expect(screen.queryByRole('tab', { name: 'Hive' })).toBeNull()
+  })
+
+  it('splits Hive and Points into tabs; the Hive tab keeps its filters', async () => {
+    const onFilter = vi.fn()
+    renderWithProviders(<TrxHistory user="badadib" points={info} filter="sent" onFilter={onFilter} />)
+    expect(screen.getByRole('tab', { name: 'Hive' }).getAttribute('aria-selected')).toBe('true')
+    expect(screen.getByRole('tab', { name: 'Sent' }).getAttribute('aria-selected')).toBe('true')
+    expect(await screen.findByText('Nothing here yet')).toBeTruthy()
+  })
+
+  it('the Points tab has no Hive filters, and Hive goes back to all of them', async () => {
+    const onFilter = vi.fn()
+    renderWithProviders(<TrxHistory user="badadib" points={info} filter="points" onFilter={onFilter} />)
+    expect(screen.getByRole('tab', { name: 'Points' }).getAttribute('aria-selected')).toBe('true')
+    expect(screen.queryByRole('tab', { name: 'Sent' })).toBeNull()
+    fireEvent.click(screen.getByRole('tab', { name: 'Hive' }))
+    expect(onFilter).toHaveBeenCalledWith('all')
+    await screen.findByText('Watched streams')
   })
 
   it('the Points tab switches the list to the movements', async () => {
@@ -93,6 +134,10 @@ describe('Activity > Points', () => {
     renderWithProviders(<TrxHistory user="badadib" points={info} filter="points" onFilter={() => {}} />)
     expect(await screen.findByText('Watched streams')).toBeTruthy()
     expect(screen.getByText('Raided @fan2')).toBeTruthy()
+    // A remix names the source post's author; login and rank name nobody.
+    expect(screen.getByText('Remix or reaction of @bob')).toBeTruthy()
+    expect(screen.getByText('Signed in')).toBeTruthy()
+    expect(screen.getByText('#1 on a leaderboard')).toBeTruthy()
     expect(screen.getByText('+500')).toBeTruthy()
     expect(screen.getByRole('link', { name: 'on Hive' }).getAttribute('href')).toBe('https://hivehub.dev/tx/abc123')
     fireEvent.click(screen.getByRole('button', { name: 'Show more' }))

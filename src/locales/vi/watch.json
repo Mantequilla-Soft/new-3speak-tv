@@ -31,10 +31,7 @@
   "gated": {
     "title": "Chỉ dành cho thành viên",
     "checkFailed": "Hiện chúng tôi không thể xác nhận gói đăng ký của bạn. Hãy thử lại sau giây lát.",
-    "preview": "Bạn đang xem bản xem trước miễn phí",
-    "previewSub": "3Speak Pro mở khóa toàn bộ video.",
-    "subscribersOnly": "Video này dành cho người đăng ký 3Speak Pro.",
-    "cta": "Nhận 3Speak Pro"
+    "preview": "Bạn đang xem bản xem trước miễn phí"
   },
   "reactions": {
     "show": "Hiện phản ứng",

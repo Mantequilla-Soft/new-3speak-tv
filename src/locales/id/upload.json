@@ -237,7 +237,6 @@
       "invalidNames": "Bukan nama Hive yang valid: {{names}}",
       "missingAccounts": "Akun Hive tidak ada: {{names}}",
       "title": "Daftar tamu",
-      "note": "Akun-akun Hive ini bisa menonton tanpa 3Speak Pro. Daftar ini disimpan secara privat di server kami dan tidak pernah diterbitkan di postinganmu, jadi tidak ada yang bisa melihat dengan siapa kamu membagikannya.",
       "placeholder": "username, user.lain",
       "checking": "Memeriksa…",
       "remove": "Hapus {{name}}"
@@ -253,6 +252,8 @@
     "titleShort": "Judul (opsional)",
     "description": "Deskripsi",
     "descriptionPlaceholderShort": "Jelaskan Shorts-mu...",
+    "chaptersHint": "Untuk menambah bab, tempel di sini, satu per baris seperti \"0:00 Pembuka\" (minimal 3). Bab akan muncul di langkah berikutnya, dan masih bisa kamu ubah.",
+    "chaptersFound": "Bab ditemukan. Bab akan muncul di langkah berikutnya, dan masih bisa kamu ubah.",
     "descriptionPlaceholder": "Tulis deskripsi videomu di sini... Mendukung format markdown!",
     "tag": "Tag",
     "tagCount": "{{n}}/10 tag",
@@ -311,10 +312,7 @@
       "hintOff": "Hanya banner dan ticker di video ini."
     },
     "gated": {
-      "label": "Khusus anggota",
-      "info": "Mengenkripsi video ini agar hanya pelanggan 3Speak Pro yang bisa memutarnya. <b>Pratinjau 10 detik tanpa enkripsi</b> diterbitkan bersamanya, jadi postingan tetap menampilkan cuplikan di mana pun di Hive. Judul, deskripsi, dan tag-mu adalah konten postingan Hive biasa dan <b>tidak dienkripsi</b>: hanya videonya. <b>Ini tidak bisa diubah setelah diunggah.</b>",
-      "withGuests_other": "Pelanggan Pro + {{count}} tamu.",
-      "hint": "Dienkripsi untuk pelanggan Pro. Tidak bisa diubah setelah diunggah."
+      "label": "Khusus anggota"
     },
     "trailer": {
       "label": "Trailer channel",
@@ -551,6 +549,9 @@
   "timeline": {
     "title": "Bab dan tautan",
     "intro": "Bagi videomu menjadi bab dan tambahkan tautan yang muncul di kanan atas video saat diputar: video 3Speak lain, profil Hive, atau situs web apa pun. Keduanya opsional.",
+    "descChaptersChanged": "Deskripsimu punya daftar bab baru. Pakai daftar itu menggantikan bab di bawah?",
+    "descChaptersUse": "Pakai daftar baru",
+    "descChaptersKeep": "Simpan yang ini",
     "previewUnavailable": "Video ini tidak bisa diputar di sini, tetapi kamu tetap bisa mengetik waktunya secara manual.",
     "noPreview": "Tidak ada pratinjau untuk video ini di sini. Kamu tetap bisa mengetik waktunya secara manual.",
     "setNow": "Atur ke waktu saat ini",

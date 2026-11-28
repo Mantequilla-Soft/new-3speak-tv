@@ -24,6 +24,7 @@ export const AREA_INFO = {
   feeds: 'The home page and feeds: Home, New, Trending, Discover, tag pages, the feed filter bar, "New from people you follow", live-stream rows, and Channel Surfing (/surf).',
   incubation: 'New accounts that are not on Hive yet ("warm-up"): the progress panel, tasks to unlock things, tips, the graduation popup, and the advertiser warm-up pages.',
   live: 'Livestreaming (OpenPods): the live strip, going live, boosting a stream, clipping, reporting, and publishing a recording.',
+  memberships: 'Channel memberships: the Join button and window on channels and videos, the member badge next to names in comments, the members wall on profiles, the Memberships page for creators (/memberships: prices, member colour, perks, paid playlists), "Join to watch" and "Unlock" on members-only videos, and the early-access and one-time payment options when uploading.',
   misc: 'Smaller pages and shared helpers: Channel Surfing names, the leaderboard metrics, the Following feed, error boundaries, the Groups page, and other one-offs.',
   modals: 'Assorted popups: report a video, add a tag, QR code, add a social link, beneficiaries, verify account, edit-video hints, and the profile popup.',
   nav: 'The top bar and menus: search, the notification bell, the profile menu (top right), the sidebar, and the bottom bar on phones.',

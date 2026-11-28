@@ -237,7 +237,6 @@
       "invalidNames": "Geçerli Hive adı değil: {{names}}",
       "missingAccounts": "Böyle bir Hive hesabı yok: {{names}}",
       "title": "Misafir listesi",
-      "note": "Bu Hive hesapları 3Speak Pro olmadan izleyebilir. Liste sunucularımızda gizli tutulur ve gönderinde asla yayınlanmaz, böylece kimse kiminle paylaştığını göremez.",
       "placeholder": "kullaniciadi, baska.kullanici",
       "checking": "Kontrol ediliyor…",
       "remove": "{{name}} kaldır"
@@ -253,6 +252,8 @@
     "titleShort": "Başlık (isteğe bağlı)",
     "description": "Açıklama",
     "descriptionPlaceholderShort": "Shorts videonu anlat...",
+    "chaptersHint": "Bölüm eklemek için onları buraya yapıştır, her satıra bir tane, örneğin \"0:00 Giriş\" (en az 3). Bir sonraki adımda görünürler, orada hâlâ değiştirebilirsin.",
+    "chaptersFound": "Bölümler bulundu. Bir sonraki adımda görünürler, orada hâlâ değiştirebilirsin.",
     "descriptionPlaceholder": "Video açıklamanı buraya yaz... Markdown biçimlendirmesi desteklenir!",
     "tag": "Etiket",
     "tagCount": "{{n}}/10 etiket",
@@ -312,11 +313,7 @@
       "hintOff": "Bu videoda yalnızca bannerlar ve kayan yazılar."
     },
     "gated": {
-      "label": "Yalnızca üyelere",
-      "info": "Bu videoyu şifreler, böylece yalnızca 3Speak Pro aboneleri oynatabilir. Yanında <b>10 saniyelik şifresiz bir önizleme</b> yayınlanır, böylece gönderi Hive'ın her yerinde yine bir fragman gösterir. Başlığın, açıklaman ve etiketlerin sıradan Hive gönderi içeriğidir ve <b>şifrelenmez</b>; yalnızca video şifrelenir. <b>Bu, yüklemeden sonra değiştirilemez.</b>",
-      "withGuests_one": "Pro aboneleri + {{count}} misafir.",
-      "withGuests_other": "Pro aboneleri + {{count}} misafir.",
-      "hint": "Pro aboneleri için şifrelenir. Yüklemeden sonra değiştirilemez."
+      "label": "Yalnızca üyelere"
     },
     "trailer": {
       "label": "Kanal fragmanı",
@@ -554,6 +551,9 @@
   "timeline": {
     "title": "Bölümler ve bağlantılar",
     "intro": "Videonu bölümlere ayır ve video oynarken sağ üst köşede beliren bağlantılar ekle: diğer 3Speak videoları, Hive profilleri veya herhangi bir web sitesi. İkisi de isteğe bağlı.",
+    "descChaptersChanged": "Açıklamanda yeni bir bölüm listesi var. Aşağıdaki bölümler yerine bu kullanılsın mı?",
+    "descChaptersUse": "Yeni listeyi kullan",
+    "descChaptersKeep": "Bunları koru",
     "previewUnavailable": "Bu video burada oynatılamıyor ama zamanları yine de elle yazabilirsin.",
     "noPreview": "Bu video için burada önizleme yok. Zamanları yine de elle yazabilirsin.",
     "setNow": "Şu anki zamana ayarla",

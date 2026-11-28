@@ -29,6 +29,7 @@ const CATEGORY_STYLE = {
   Gated_video: ['lock', 'accent'],
   Install: ['install_mobile', 'cyan'],
   Live: ['sensors', 'accent'],
+  Memberships: ['stars', 'cyan'],
   Notifications: ['notifications', 'cyan'],
   Playlist: ['playlist_add', 'cyan'],
   Podcasts: ['podcasts', 'cyan'],

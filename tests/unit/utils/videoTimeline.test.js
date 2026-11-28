@@ -6,6 +6,7 @@ import {
   cleanUrl, siteOf, normalizeChapters, normalizeLink, normalizeLinks, withTimeline, timelineMeta,
   parseJsonMetadata, readTimeline, chaptersWithEnds, findChapterBlock, chaptersFromText, chapterBlock,
   linkBlock, applyTimelineToDescription, splitSystemTail, applyTimelineToBody, activeLinksAt,
+  chapterListKey, descriptionChapterSync,
   MAX_CHAPTERS, MAX_LINKS, CHAPTER_TITLE_MAX,
 } from '../../../src/utils/videoTimeline.js'
 
@@ -241,6 +242,49 @@ describe('reading a chapter list from a description', () => {
     expect(chaptersFromText(desc)).toEqual(CH)
     expect(chaptersFromText('0:30 A\n1:00\n2:00 C')).toEqual([{ start: 30, title: 'A' }, { start: 60, title: '' }, { start: 120, title: 'C' }])
     expect(chaptersFromText('no list')).toEqual([])
+  })
+})
+
+describe('descriptionChapterSync (the upload Timeline step, each visit)', () => {
+  const desc = 'About this video\n\n0:00 Intro\n1:05 Setup\n3:20 Demo'
+  const keyed = (list) => list.map((c, i) => ({ ...c, _k: `k${i}` }))
+
+  it('chapterListKey ignores editor keys and order, not times or titles', () => {
+    expect(chapterListKey(keyed(CH))).toBe(chapterListKey(CH))
+    expect(chapterListKey([...CH].reverse())).toBe(chapterListKey(CH))
+    expect(chapterListKey([{ start: 0, title: 'Intro ' }])).toBe(chapterListKey([{ start: 0, title: 'Intro' }]))
+    expect(chapterListKey([{ start: 1, title: 'Intro' }])).not.toBe(chapterListKey([{ start: 0, title: 'Intro' }]))
+    expect(chapterListKey(null)).toBe('[]')
+  })
+
+  it('fills an empty list on the first visit', () => {
+    expect(descriptionChapterSync(desc, [], false)).toEqual({ action: 'apply', chapters: CH, key: chapterListKey(CH) })
+  })
+
+  it('does nothing without a list in the description', () => {
+    expect(descriptionChapterSync('just words', [], false).action).toBe('none')
+    expect(descriptionChapterSync('just words', keyed(CH), chapterListKey(CH)).action).toBe('none')
+  })
+
+  it('leaves the same list alone, so clearing or editing it here sticks', () => {
+    const key = chapterListKey(CH)
+    expect(descriptionChapterSync(desc, [], key).action).toBe('none')
+    expect(descriptionChapterSync(desc, [{ start: 0, title: 'Renamed' }], key).action).toBe('none')
+  })
+
+  it('replaces an untouched list when the description list changed (back to Details, Next again)', () => {
+    const changed = `${desc}\n5:00 Outro`
+    const r = descriptionChapterSync(changed, keyed(CH), chapterListKey(CH))
+    expect(r.action).toBe('apply')
+    expect(r.chapters.map((c) => c.title)).toEqual(['Intro', 'Setup', 'Demo', 'Outro'])
+  })
+
+  it('asks before replacing chapters edited by hand or made elsewhere', () => {
+    const changed = `${desc}\n5:00 Outro`
+    const edited = keyed([{ start: 0, title: 'My intro' }, { start: 65, title: 'Setup' }])
+    expect(descriptionChapterSync(changed, edited, chapterListKey(CH)).action).toBe('ask')
+    // e.g. marks from the video editor, before any description list was seen
+    expect(descriptionChapterSync(desc, edited, false).action).toBe('ask')
   })
 })
 

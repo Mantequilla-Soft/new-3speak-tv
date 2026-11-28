@@ -237,7 +237,6 @@
       "invalidNames": "Nieprawidłowe nazwy Hive: {{names}}",
       "missingAccounts": "Nie ma takiego konta Hive: {{names}}",
       "title": "Lista gości",
-      "note": "Te konta Hive mogą oglądać bez 3Speak Pro. Lista jest przechowywana prywatnie na naszych serwerach i nigdy nie jest publikowana w twoim poście, więc nikt nie zobaczy, komu ją udostępniono.",
       "placeholder": "nazwa_użytkownika, inny.użytkownik",
       "checking": "Sprawdzanie…",
       "remove": "Usuń {{name}}"
@@ -253,6 +252,8 @@
     "titleShort": "Tytuł (opcjonalnie)",
     "description": "Opis",
     "descriptionPlaceholderShort": "Opisz swojego shorta...",
+    "chaptersHint": "Aby dodać rozdziały, wklej je tutaj, po jednym w wierszu, np. \"0:00 Intro\" (co najmniej 3). Pojawią się w następnym kroku, gdzie nadal możesz je zmienić.",
+    "chaptersFound": "Znaleziono rozdziały. Pojawią się w następnym kroku, gdzie nadal możesz je zmienić.",
     "descriptionPlaceholder": "Napisz tu opis filmu... Obsługuje formatowanie markdown!",
     "tag": "Tag",
     "tagCount": "Tagi: {{n}}/10",
@@ -314,13 +315,7 @@
       "hintOff": "W tym filmie tylko banery i paski."
     },
     "gated": {
-      "label": "Tylko dla członków",
-      "info": "Szyfruje ten film, aby mogli go odtwarzać tylko subskrybenci 3Speak Pro. Razem z nim publikowany jest <b>10-sekundowy niezaszyfrowany podgląd</b>, więc post nadal pokazuje zwiastun wszędzie na Hive. Tytuł, opis i tagi to zwykła treść posta Hive i <b>nie są szyfrowane</b>: szyfrowany jest tylko film. <b>Nie można tego zmienić po przesłaniu.</b>",
-      "withGuests_one": "Subskrybenci Pro + {{count}} gość.",
-      "withGuests_few": "Subskrybenci Pro + {{count}} gości.",
-      "withGuests_many": "Subskrybenci Pro + {{count}} gości.",
-      "withGuests_other": "Subskrybenci Pro + {{count}} gościa.",
-      "hint": "Zaszyfrowane dla subskrybentów Pro. Nie można zmienić po przesłaniu."
+      "label": "Tylko dla członków"
     },
     "trailer": {
       "label": "Zwiastun kanału",
@@ -560,6 +555,9 @@
   "timeline": {
     "title": "Rozdziały i linki",
     "intro": "Podziel film na rozdziały i dodaj linki, które pojawiają się w prawym górnym rogu filmu podczas odtwarzania: inne filmy z 3Speak, profile Hive lub dowolne strony. Jedno i drugie jest opcjonalne.",
+    "descChaptersChanged": "Twój opis ma nową listę rozdziałów. Użyć jej zamiast rozdziałów poniżej?",
+    "descChaptersUse": "Użyj nowej listy",
+    "descChaptersKeep": "Zostaw te",
     "previewUnavailable": "Tego filmu nie da się tu odtworzyć, ale nadal możesz wpisać czasy ręcznie.",
     "noPreview": "Brak podglądu tego filmu. Nadal możesz wpisać czasy ręcznie.",
     "setNow": "Ustaw na bieżący czas",

@@ -29,6 +29,9 @@ import StoryNotifications from '../components/nav/StoryNotifications';
 import { useStoryNotifications, markStoriesSeen } from '../lib/stories';
 import PodcastNotifications from '../components/nav/PodcastNotifications';
 import { usePodcastNotifications, markPodcastNotificationsSeen } from '../lib/podcasts';
+import PointsNotifications from '../components/nav/PointsNotifications';
+import { usePointsNotifications } from '../lib/pointsNotifications';
+import { newestBySection, useMarkNotifySeen, useSeenWhileOpen } from '../lib/notifySeen';
 import './Notifications.scss';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '../components/v2/Icon';
@@ -111,12 +114,19 @@ function Notifications() {
   } = useHiveNotifications(authenticated ? user : null, { limit: 50 });
   const { stories, unseenCount: unseenStories } = useStoryNotifications(authenticated ? user : null);
   const { episodes: podcastEpisodes, unseenCount: unseenPodcasts } = usePodcastNotifications(authenticated ? user : null);
-  // "Mark all read" clears Hive (on chain) plus stories and podcast episodes
-  // (this browser), same as the bell.
-  const anythingUnread = unreadCount > 0 || unseenStories > 0 || unseenPodcasts > 0;
+  const { items: pointItems, unseenCount: unseenPoints } = usePointsNotifications(authenticated ? user : null);
+  // Seen on this page = seen (the checker's cursors, lib/notifySeen.js): sent
+  // while it is open, shown seen once it is left, like the bell.
+  const newest = newestBySection({ stories, episodes: podcastEpisodes, points: pointItems });
+  useSeenWhileOpen(authenticated ? user : null, true, newest);
+  const { markAll: markSectionsSeen } = useMarkNotifySeen(authenticated ? user : null);
+  // "Mark all read" clears Hive (on chain) plus stories, podcast episodes and
+  // points (the checker's cursors), same as the bell.
+  const anythingUnread = unreadCount > 0 || unseenStories > 0 || unseenPodcasts > 0 || unseenPoints > 0;
   const markEverythingRead = () => {
     markStoriesSeen(stories);
     if (user) markPodcastNotificationsSeen(user);
+    markSectionsSeen(newest);
     if (unreadCount > 0) markAllAsRead();
   };
 
@@ -400,7 +410,10 @@ function Notifications() {
       <StoryNotifications stories={stories} variant="page" />
 
       {/* ─── New episodes of followed outside podcasts (injected, not on chain) ── */}
-      <PodcastNotifications episodes={podcastEpisodes} user={user} variant="page" />
+      <PodcastNotifications episodes={podcastEpisodes} variant="page" />
+
+      {/* ─── Channel points earned (the points server, not on chain) ─────── */}
+      <PointsNotifications items={pointItems} variant="page" />
 
       {/* ─── Activity Summary (tabbed) ─────── */}
       {authenticated && user && (

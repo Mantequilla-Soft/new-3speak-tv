@@ -90,6 +90,15 @@
       "stopped": "毎月の応援を停止しました",
       "stopFailed": "停止できませんでした: {{message}}",
       "successNote": "次回は30日後に自動で送られます。"
+    },
+    "methodPoints": "ポイント",
+    "points": {
+      "amountLabel": "投げ銭するポイント",
+      "note": "ポイントは @{{recipient}} さんの 3Speak Points に直接届きます。",
+      "paidIn": "3Speak Points で支払い",
+      "yours": "あなたのポイント",
+      "unit": "ポイント",
+      "badAmount": "1 ポイント以上を投げ銭してください。"
     }
   },
   "cardMenu": {
@@ -114,10 +123,8 @@
     "saveFailed": "ゲストリストを保存できませんでした",
     "invalidAccounts": "有効な Hive アカウントではありません: {{names}}",
     "title": "🔒 ゲストリスト",
-    "hint": "これらのアカウントは 3Speak Pro なしで視聴できます。リストは私たちのサーバーで非公開に保管され、投稿に公開されることはありません。",
     "notRegistered": "この動画はまだ処理が終わっていません。処理が終わればリストを編集できます。",
     "placeholder": "username, another.user",
-    "empty": "まだ誰もいません。Pro 登録者のみ視聴できます。",
     "removeAria": "{{name}} を削除"
   },
   "voters": {

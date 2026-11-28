@@ -6,7 +6,9 @@ import { proPlansPath } from '../../lib/uploadQuota';
 import { getMinMaxDates } from '../../utils/schedulingHelpers';
 import {
   conflictLines, formatPublishTime, isPublishBlocked, nextFreeLocalValue, nextFreeText, publishRuleText,
+  refreshPublishQuota,
 } from '../../lib/publishQuota';
+import BuyWithPoints from '../Shop/BuyWithPoints';
 import './PublishLimitNote.scss';
 
 /**
@@ -67,6 +69,13 @@ export default function PublishLimitNote({ info, mode = 'publish', now = false, 
       {text}
       {children ? <> {children}</> : null}
       {goPro}
+      {/* Or one more publish today, paid with 3Speak Points (the checker raises the limit). */}
+      {user && (
+        <span className="publish-limit-note__actions">
+          <BuyWithPoints item="publishslot" fields={{ kind: short ? 'short' : 'video' }} label={t('shop.creator.publishslot')}
+            doneText={t('shop.creator.publishslotDone')} onDone={() => refreshPublishQuota()} />
+        </span>
+      )}
       {value && (
         <span className="publish-limit-note__actions">
           <Button variant="secondary" size={40} icon="event" onClick={() => onUseTime(value)}>

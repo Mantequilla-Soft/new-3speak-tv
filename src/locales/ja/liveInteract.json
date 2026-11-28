@@ -24,7 +24,22 @@
     "cancelled": "中止になりました。ポイントはそのままです",
     "close": "閉じる",
     "showResult": "結果を表示",
-    "hideResult": "結果を隠す"
+    "hideResult": "結果を隠す",
+    "highlightTag": "注目",
+    "rewardLine": "@{name} さんが {title} と交換しました",
+    "bountyLine": "@{name} さんがチャレンジを出しました: {title} ({points} ポイント)",
+    "bountyDoneLine": "@{name} さんが達成: {title} ({points} ポイント)",
+    "pinnedTag": "固定",
+    "supporterMark": "チャンネルサポーター",
+    "stickersRow": "ステッカー",
+    "memberBadgeDefault": "メンバー",
+    "memberMonths": "{months} か月",
+    "memberTitle": "{badge}: メンバー歴 {months} か月",
+    "memberLine": "@{name} さんがメンバーになりました！",
+    "membersOnlyChat": "🔒 現在、このチャンネルのメンバーだけがチャットできます。",
+    "membersOnlyChatOn": "メンバー限定チャット",
+    "membersOnlyPoll": "メンバー限定",
+    "membersOnlyVote": "このチャンネルのメンバーだけが参加できます。"
   },
   "replay": {
     "tab": "ライブチャットのリプレイ",

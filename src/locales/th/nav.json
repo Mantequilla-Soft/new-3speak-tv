@@ -63,7 +63,9 @@
       "creator": "เครื่องมือครีเอเตอร์",
       "community": "ชุมชน",
       "help": "ความช่วยเหลือและ 3Speak"
-    }
+    },
+    "points": "แต้ม",
+    "pointsTooltip": "3Speak Points ของคุณ: เปิดกระเป๋าเงิน"
   },
   "notifications": {
     "pushOff": "ปิดการแจ้งเตือนสำหรับอุปกรณ์นี้แล้ว",
@@ -110,6 +112,12 @@
       "follows": "การติดตาม",
       "uploads": "การอัปโหลด",
       "pods": "Pods"
+    },
+    "points": {
+      "heading": "แต้มที่คุณได้รับ",
+      "history": "ประวัติแต้ม",
+      "activity": "การดู การฟัง และการแชท",
+      "amount_other": "+{{n}} แต้ม"
     }
   },
   "search": {

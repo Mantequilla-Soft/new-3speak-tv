@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LiveKitRoom, useParticipants, useRoomInfo } from "@livekit/components-react";
 import { useChat, resolveStreamCap, BoostAlerts, HangoutsProvider, StudioLivePanel, BoostSettingsPanel } from "@snapie/hangouts-react";
+import { useShopLabels } from "../components/openpods/shopLabels";
 import "@snapie/hangouts-react/src/styles/hangouts.css";
 import { useTranslation } from "react-i18next";
 import { getHangoutsEndpoints, defaultEndpoint } from "../utils/hangoutsEndpoints";
@@ -166,6 +167,7 @@ function DockClipSuggestions({ session }) {
 
 /** The live controls as the studio has them: Polls (and predictions) and Raid, then Boosts. */
 function DockPanel({ room, session, tab }) {
+  const shopLabels = useShopLabels();
   const { t } = useTranslation();
   const info = useRoomInfo();
   const fromRoom = useMemo(() => {
@@ -189,7 +191,7 @@ function DockPanel({ room, session, tab }) {
   return (
     <div className="obs-chat__panel" data-hh-theme="dark">
       <HangoutsProvider apiBaseUrl={API} sessionToken={session.token} username={session.username} theme="dark">
-        {tab === "live" && <StudioLivePanel roomName={room} />}
+        {tab === "live" && <StudioLivePanel roomName={room} shopLabels={shopLabels} />}
         {tab === "boosts" && boost === undefined && <p className="obs-chat__status">{t("common.status.loading")}</p>}
         {tab === "boosts" && boost !== undefined && (
           <BoostSettingsPanel
@@ -198,6 +200,7 @@ function DockPanel({ room, session, tab }) {
             currentConfig={boost ?? undefined}
             embedded
             payoutLocked
+            shopLabels={shopLabels}
             onClose={() => {}}
             onSaved={() => {}}
           />
@@ -280,7 +283,7 @@ function hbd(n) {
  * host and the silent `obs-` observers (this dock among them). The cap is the
  * same one the studio and server enforce (resolveStreamCap): 30 minutes free.
  */
-function DockCounters({ room }) {
+function DockCounters({ room, session }) {
   const { t } = useTranslation();
   const participants = useParticipants();
   const [info, setInfo] = useState(null);       // { host, liveAt }
@@ -340,7 +343,22 @@ function DockCounters({ room }) {
     (p) => !p.isLocal && p.identity !== host && !p.identity.startsWith("obs-"),
   ).length;
   const elapsed = info?.liveAt ? now - info.liveAt : null;
-  const capMs = premium == null ? null : resolveStreamCap(premium).capMs;
+  // Minutes past the free cap the host bought with points today (hangouts
+  // GET /points/stream-extra, a dock session may read it).
+  const [extraMs, setExtraMs] = useState(0);
+  const token = session?.token;
+  useEffect(() => {
+    if (!token || premium !== false) return undefined;
+    let alive = true;
+    const read = () => fetch(`${API}/points/stream-extra`, { headers: { Authorization: `Bearer ${token}` } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (alive && d && Number.isFinite(d.extraMs)) setExtraMs(d.extraMs); })
+      .catch(() => { /* keep the last answer */ });
+    read();
+    const id = setInterval(read, INFO_POLL_MS);
+    return () => { alive = false; clearInterval(id); };
+  }, [token, premium]);
+  const capMs = premium == null ? null : resolveStreamCap(premium, extraMs).capMs;
   const left = capMs != null && elapsed != null ? capMs - elapsed : null;
   const showLeft = left != null && (!premium || left < PRO_LEFT_SHOWN_MS);
   const { goal } = boosts;
@@ -487,7 +505,7 @@ export default function ObsChatOverlay() {
                 at the top, under the header, which stays put. */}
             <div className="obs-chat__head">
               <DockBrand />
-              <DockCounters room={room} />
+              <DockCounters room={room} session={controls} />
               {dockSession === "invalid" && <p className="obs-chat__notice">{t("live.obs.chatOverlay.controlInvalid")}</p>}
               {controls && (
                 <div className="obs-chat__tabs" role="tablist" aria-label={t("live.obs.chatOverlay.tabs.label")}>

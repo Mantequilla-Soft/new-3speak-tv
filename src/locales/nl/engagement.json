@@ -90,6 +90,15 @@
       "stopped": "Maandelijkse steun gestopt",
       "stopFailed": "Kon het niet stoppen: {{message}}",
       "successNote": "De volgende gaat over 30 dagen vanzelf de deur uit."
+    },
+    "methodPoints": "Punten",
+    "points": {
+      "amountLabel": "Punten als fooi",
+      "note": "De punten gaan direct naar de 3Speak Points van @{{recipient}}.",
+      "paidIn": "Betaald met 3Speak Points",
+      "yours": "Jouw punten",
+      "unit": "punten",
+      "badAmount": "Geef minstens 1 punt."
     }
   },
   "cardMenu": {
@@ -115,10 +124,8 @@
     "saveFailed": "De gastenlijst kon niet worden opgeslagen",
     "invalidAccounts": "Geen geldige Hive-accounts: {{names}}",
     "title": "🔒 Gastenlijst",
-    "hint": "Deze accounts kunnen kijken zonder 3Speak Pro. Wordt privé bewaard op onze servers en nooit in je post gepubliceerd.",
     "notRegistered": "Deze video is nog niet klaar met verwerken. Daarna kun je de lijst nog steeds bewerken.",
     "placeholder": "gebruikersnaam, nog.een.gebruiker",
-    "empty": "Nog niemand. Alleen Pro-abonnees kunnen dit bekijken.",
     "removeAria": "{{name}} verwijderen"
   },
   "voters": {

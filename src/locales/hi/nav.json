@@ -63,7 +63,9 @@
       "creator": "क्रिएटर टूल",
       "community": "समुदाय",
       "help": "मदद और 3Speak"
-    }
+    },
+    "points": "पॉइंट्स",
+    "pointsTooltip": "आपके 3Speak Points: वॉलेट खोलें"
   },
   "notifications": {
     "pushOff": "इस डिवाइस के लिए सूचनाएँ बंद कर दी गईं",
@@ -114,6 +116,13 @@
       "follows": "फ़ॉलो",
       "uploads": "अपलोड",
       "pods": "पॉडकास्ट"
+    },
+    "points": {
+      "heading": "आपके कमाए पॉइंट",
+      "history": "पॉइंट इतिहास",
+      "activity": "देखना, सुनना और चैट करना",
+      "amount_one": "+{{n}} पॉइंट",
+      "amount_other": "+{{n}} पॉइंट"
     }
   },
   "search": {

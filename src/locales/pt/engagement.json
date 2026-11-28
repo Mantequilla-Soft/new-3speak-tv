@@ -90,6 +90,15 @@
       "stopped": "Apoio mensal encerrado",
       "stopFailed": "Não foi possível parar: {{message}}",
       "successNote": "O próximo sai sozinho daqui a 30 dias."
+    },
+    "methodPoints": "Pontos",
+    "points": {
+      "amountLabel": "Pontos de gorjeta",
+      "note": "Os pontos vão direto para os 3Speak Points de @{{recipient}}.",
+      "paidIn": "Pago em 3Speak Points",
+      "yours": "Seus pontos",
+      "unit": "pontos",
+      "badAmount": "Dê pelo menos 1 ponto."
     }
   },
   "cardMenu": {
@@ -116,10 +125,8 @@
     "saveFailed": "Não foi possível salvar a lista de convidados",
     "invalidAccounts": "Contas da Hive inválidas: {{names}}",
     "title": "🔒 Lista de convidados",
-    "hint": "Essas contas podem assistir sem o 3Speak Pro. A lista fica privada nos nossos servidores e nunca é publicada no seu post.",
     "notRegistered": "Este vídeo ainda não terminou de ser processado. Você poderá editar a lista quando terminar.",
     "placeholder": "usuario, outro.usuario",
-    "empty": "Ninguém ainda. Só assinantes Pro podem assistir.",
     "removeAria": "Remover {{name}}"
   },
   "voters": {

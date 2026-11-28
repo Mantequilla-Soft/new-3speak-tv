@@ -90,6 +90,15 @@
       "stopped": "Miesięczne wsparcie zatrzymane",
       "stopFailed": "Nie udało się zatrzymać: {{message}}",
       "successNote": "Kolejna płatność wyjdzie sama za 30 dni."
+    },
+    "methodPoints": "Punkty",
+    "points": {
+      "amountLabel": "Punkty na napiwek",
+      "note": "Punkty trafiają prosto do 3Speak Points @{{recipient}}.",
+      "paidIn": "Płatność w 3Speak Points",
+      "yours": "Twoje punkty",
+      "unit": "pkt.",
+      "badAmount": "Daj co najmniej 1 punkt."
     }
   },
   "cardMenu": {
@@ -117,10 +126,8 @@
     "saveFailed": "Nie udało się zapisać listy gości",
     "invalidAccounts": "Nieprawidłowe konta Hive: {{names}}",
     "title": "🔒 Lista gości",
-    "hint": "Te konta mogą oglądać bez 3Speak Pro. Lista jest przechowywana prywatnie na naszych serwerach i nigdy nie jest publikowana w twoim poście.",
     "notRegistered": "Ten film nie został jeszcze przetworzony. Listę możesz edytować, gdy to nastąpi.",
     "placeholder": "nazwa_użytkownika, inny.użytkownik",
-    "empty": "Nikogo jeszcze nie ma. Tylko subskrybenci Pro mogą to obejrzeć.",
     "removeAria": "Usuń {{name}}"
   },
   "voters": {

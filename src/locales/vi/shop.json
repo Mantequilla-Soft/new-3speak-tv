@@ -1,0 +1,269 @@
+{
+  "title": "Cửa hàng điểm",
+  "balance": "Bạn có {{n}} điểm.",
+  "nothing": "Hiện chưa có gì để mua.",
+  "failed": "Chưa thực hiện được. Hãy thử lại.",
+  "loading": "Đang tải…",
+  "open": "Mở",
+  "bid": "Đặt giá",
+  "buyFor": "Mua với {{n}} điểm",
+  "buyNamed": "Mua {{name}} với {{n}} điểm",
+  "tabs": {
+    "pro": "Pro",
+    "style": "Phong cách",
+    "creator": "Nhà sáng tạo",
+    "streak": "Chuỗi",
+    "spotlight": "Spotlight",
+    "request": "Yêu cầu"
+  },
+  "groups": {
+    "live": "Trong buổi phát trực tiếp",
+    "channel": "Kênh của bạn",
+    "you": "Bạn và người khác"
+  },
+  "items": {
+    "highlight": {
+      "row": "Làm nổi bật tin nhắn chat của bạn"
+    },
+    "readaloud": {
+      "row": "Cho buổi phát đọc to tin nhắn của bạn"
+    },
+    "suggestpoll": {
+      "row": "Gợi ý một cuộc bình chọn cho streamer"
+    },
+    "reward": {
+      "row": "Đổi phần thưởng kênh của streamer",
+      "rate": "do streamer đặt"
+    },
+    "bounty": {
+      "row": "Đặt điểm vào một thử thách của buổi phát"
+    },
+    "stickers": {
+      "row": "Mở khóa nhãn dán chat của một kênh"
+    },
+    "spotlight": {
+      "row": "Đặt giá cho Spotlight trang chủ tuần sau"
+    },
+    "publishslot": {
+      "row": "Đăng thêm một video hoặc Short hôm nay"
+    },
+    "minutes": {
+      "row": "Phát trực tiếp thêm 30 phút hôm nay"
+    },
+    "audiolong": {
+      "row": "Tải lên âm thanh dài hơn"
+    },
+    "story48": {
+      "row": "Giữ tin trong 48 giờ",
+      "where": "Từ menu tin của bạn"
+    },
+    "encode": {
+      "row": "Mã hóa video trước",
+      "where": "Từ video của bạn khi đang chờ"
+    },
+    "proday": {
+      "row": "Một ngày 3Speak Pro, cho bạn hoặc làm quà"
+    },
+    "cosmetic": {
+      "row": "Màu tên, huy hiệu, khung và giao diện"
+    },
+    "streakfreeze": {
+      "row": "Đóng băng một ngày lỡ đăng nhập"
+    },
+    "storyfreeze": {
+      "row": "Đóng băng một ngày lỡ đăng tin"
+    },
+    "premierefront": {
+      "row": "Ngồi hàng đầu tại buổi công chiếu",
+      "where": "Trên màn hình đếm ngược buổi công chiếu"
+    },
+    "request": {
+      "row": "Nhờ nhà sáng tạo làm một video"
+    }
+  },
+  "gift": {
+    "label": "Dành cho ai?",
+    "me": "Cho tôi",
+    "someone": "Cho người khác",
+    "to": "Tài khoản Hive"
+  },
+  "pro": {
+    "title": "{{hours}} giờ 3Speak Pro",
+    "sub": "Mọi thứ Pro có, từ buổi phát dài hơn đến tải lên lớn hơn. Ngày bạn mua khi gói đang chạy sẽ được cộng thêm vào.",
+    "done": "Bạn có Pro trong một ngày tới.",
+    "gifted": "Bạn đã tặng @{{user}} một ngày Pro."
+  },
+  "style": {
+    "bought": "{{name}} giờ là của bạn.",
+    "gifted": "Bạn đã tặng @{{user}} {{name}}.",
+    "wear": "Dùng",
+    "wearNamed": "Dùng {{name}}",
+    "kinds": {
+      "color": "Màu tên",
+      "badge": "Huy hiệu",
+      "frame": "Khung ảnh đại diện",
+      "theme": "Giao diện hồ sơ"
+    },
+    "where": {
+      "color": "Tên của bạn trong chat trực tiếp.",
+      "badge": "Cạnh tên bạn trong chat trực tiếp và trên hồ sơ.",
+      "frame": "Quanh ảnh của bạn trên hồ sơ.",
+      "theme": "Màu trang hồ sơ của bạn."
+    }
+  },
+  "cosmetics": {
+    "color-gold": "Vàng kim",
+    "color-cyan": "Xanh lơ",
+    "color-pink": "Hồng",
+    "color-green": "Xanh lá",
+    "color-violet": "Tím",
+    "badge-flame": "Ngọn lửa",
+    "badge-star": "Ngôi sao",
+    "badge-diamond": "Kim cương",
+    "badge-crown": "Vương miện",
+    "frame-gold": "Khung vàng",
+    "frame-neon": "Khung neon",
+    "frame-rainbow": "Khung cầu vồng",
+    "theme-midnight": "Nửa đêm",
+    "theme-sunset": "Hoàng hôn",
+    "theme-forest": "Rừng xanh"
+  },
+  "creator": {
+    "publishslot": "Thêm một lượt đăng hôm nay",
+    "publishslotSub": "Vượt giới hạn hằng ngày, trong vòng 24 giờ tới.",
+    "publishslotDone": "Hôm nay bạn có thể đăng thêm một lần.",
+    "video": "Video",
+    "short": "Short",
+    "audiolong": "Tải lên thêm {{n}} phút âm thanh",
+    "audiolongSub": "Cho một lần tải âm thanh vượt độ dài miễn phí, trong vòng {{days}} ngày.",
+    "audiolongHave": "Lượt tải dài sẵn sàng: {{n}}",
+    "audiolongDone": "Lần tải âm thanh tiếp theo của bạn có thể dài hơn.",
+    "minutes": "Phát trực tiếp thêm {{n}} phút hôm nay",
+    "minutesSub": "Vượt độ dài phát miễn phí, cho các buổi phát hôm nay.",
+    "minutesHave": "Thêm hôm nay: {{n}} phút",
+    "minutesDone": "Buổi phát hôm nay của bạn có thể dài hơn."
+  },
+  "streak": {
+    "login": "Đóng băng một ngày lỡ đăng nhập",
+    "loginSub": "Chuỗi của bạn: {{n}} ngày. Lượt đóng băng còn lại tháng này: {{left}}.",
+    "loginNone": "Giữ chuỗi đăng nhập của bạn không bị đứt.",
+    "noGaps": "Không có ngày nào bị lỡ trong hai tuần qua.",
+    "story": "Đóng băng một ngày lỡ đăng tin",
+    "storySub": "Giữ chuỗi đăng tin của bạn không bị đứt. Hai lần mỗi tháng.",
+    "done": "Đã giữ ngày {{day}}."
+  },
+  "spotlight": {
+    "title": "Spotlight trang chủ tuần sau",
+    "sub": "Giá cao nhất khi tuần mới bắt đầu sẽ được Spotlight trên trang chủ. Đặt giá kết thúc {{date}}. Giá bị vượt sẽ được hoàn lại ngay.",
+    "top": "Giá cao nhất: {{n}} điểm",
+    "topMine": "Bạn đang dẫn đầu: {{n}} điểm",
+    "noBids": "Chưa có ai đặt giá. Bắt đầu từ {{n}} điểm.",
+    "video": "Video của bạn",
+    "videoHint": "Dán liên kết một video 3Speak của bạn.",
+    "bid": "Giá của bạn",
+    "bidHint": "Ít nhất {{n}} điểm.",
+    "bidN": "Đặt {{n}} điểm",
+    "badVideo": "Dán liên kết một video 3Speak.",
+    "tooLow": "Đặt ít nhất {{n}} điểm.",
+    "done": "Bạn đã đặt {{n}} điểm.",
+    "chip": "Spotlight, đặt giá bằng điểm"
+  },
+  "request": {
+    "sub": "Đưa ra điểm cho một video bạn muốn xem. Nhà sáng tạo có {{open}} ngày để làm. Khi họ giao video, điểm sẽ thuộc về họ khi bạn duyệt, hoặc sau {{review}} ngày. Nếu họ từ chối hoặc không giao, điểm sẽ quay về với bạn.",
+    "creator": "Nhà sáng tạo",
+    "text": "Bạn muốn video gì?",
+    "points": "Số điểm bạn đưa ra",
+    "send": "Đưa ra {{n}} điểm",
+    "sent": "Yêu cầu của bạn đã được gửi tới @{{user}}.",
+    "noText": "Hãy nói bạn muốn video gì.",
+    "tooFew": "Đưa ra ít nhất {{n}} điểm.",
+    "lists": "Yêu cầu của bạn",
+    "mine": "Bạn đã yêu cầu",
+    "forMe": "Yêu cầu gửi bạn",
+    "none": "Chưa có yêu cầu nào.",
+    "deliverLabel": "Liên kết video của bạn",
+    "deliver": "Giao video",
+    "decline": "Từ chối",
+    "cancel": "Rút lại",
+    "approve": "Duyệt",
+    "autoPay": "Tự động trả sau {{days}} ngày.",
+    "state": {
+      "open": "Đang mở",
+      "delivered": "Đã giao",
+      "done": "Đã trả",
+      "refunded": "Đã hoàn"
+    },
+    "profileAction": "Yêu cầu video bằng điểm"
+  },
+  "history": {
+    "spend": "{{thing}}",
+    "refund": "{{thing}}: hoàn điểm",
+    "payout": "{{thing}}: đã trả cho bạn",
+    "items": {
+      "highlight": "Tin nhắn chat nổi bật",
+      "readaloud": "Tin nhắn đọc to",
+      "suggestpoll": "Bình chọn đã gợi ý",
+      "reward": "Phần thưởng kênh",
+      "bounty": "Thử thách buổi phát",
+      "stickers": "Nhãn dán chat",
+      "minutes": "Thêm thời gian phát",
+      "cosmetic": "Vật phẩm trang trí",
+      "proday": "Một ngày Pro",
+      "audiolong": "Tải âm thanh dài hơn",
+      "streakfreeze": "Đóng băng chuỗi đăng nhập",
+      "storyfreeze": "Đóng băng chuỗi đăng tin",
+      "request": "Yêu cầu video",
+      "spotlight": "Đặt giá Spotlight trang chủ",
+      "publishslot": "Thêm lượt đăng",
+      "story48": "Tin giữ 48 giờ",
+      "premierefront": "Hàng đầu buổi công chiếu",
+      "encode": "Mã hóa nhanh hơn"
+    }
+  },
+  "supporters": {
+    "title": "Người ủng hộ nhiều điểm nhất tháng này",
+    "badge": "Người ủng hộ: đã dùng nhiều điểm cho kênh này",
+    "badgeShort": "Người ủng hộ",
+    "board": "Người ủng hộ hàng đầu tháng này",
+    "boardSub": "Ai đã dùng nhiều điểm 3Speak nhất cho kênh của người khác.",
+    "channels": "{{n}} kênh"
+  },
+  "withPoints": "{{label}} với {{n}} điểm",
+  "story48": {
+    "label": "Giữ 48 giờ",
+    "done": "Tin của bạn sẽ hiển thị 48 giờ."
+  },
+  "encode": {
+    "label": "Mã hóa trước",
+    "done": "Video của bạn là video tiếp theo được mã hóa."
+  },
+  "premierefront": {
+    "label": "Ngồi hàng đầu",
+    "done": "Bạn đã có chỗ ở hàng đầu.",
+    "title": "Hàng đầu",
+    "more": "và {{n}} người khác"
+  },
+  "mode": {
+    "spend": "Tiêu",
+    "earn": "Kiếm"
+  },
+  "intro": {
+    "title": "Làm quen với 3Speak Points",
+    "lead": "Bạn nhận điểm chỉ bằng cách dùng 3Speak, và đổi điểm lấy những tiện ích thật trên khắp trang.",
+    "balance": "Điểm của bạn:",
+    "open": "Mở điểm của tôi",
+    "later": "Để sau",
+    "earn": {
+      "title": "Kiếm",
+      "text": "Xem, phát trực tiếp, trò chuyện, đăng bài và giữ chuỗi đăng nhập."
+    },
+    "spend": {
+      "title": "Tiêu",
+      "text": "Ủng hộ streamer, nhận một ngày Pro, trang trí, vị trí nổi bật trên trang chủ và hơn nữa."
+    },
+    "send": {
+      "title": "Gửi",
+      "text": "Gửi điểm cho bạn bè hoặc tặng điểm cho nhà sáng tạo."
+    }
+  }
+}

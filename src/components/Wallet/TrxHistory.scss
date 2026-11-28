@@ -21,6 +21,9 @@
     @include v2.mobile { display: flex; width: 100%; }
   }
 
+  // Hive tab: its filters on a row of their own under the Hive / Points tabs
+  &__sub { margin-bottom: 10px; }
+
   // Fixed height: switching the filter or loading never moves the page
   &__list {
     display: flex;

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, Icon } from '../v2/ui';
+import { Button, Icon, EmptyState } from '../v2/ui';
 import { broadcastWithAioha, KeyTypes } from '../../hive-api/aioha';
 import { formatNumber, formatDate } from '../../i18n';
 import { toastIn } from '../../utils/toast';
@@ -10,10 +10,11 @@ const toast = toastIn('Wallet');
 const fmt = (n) => formatNumber(Number(n) || 0, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 
 /**
- * Wallet side card "In progress": the running power down, savings withdrawals on
- * their way, conversions and outgoing delegations, each with its undo where Hive
- * has one (stop, cancel, remove). `state` is loadWalletState(); `own` shows the
- * buttons; `onChanged` reloads after one of them went through.
+ * The wallet's "In progress" (a tab of the Activity list, TrxHistory): the
+ * running power down, savings withdrawals on their way, conversions and
+ * outgoing delegations, each with its undo where Hive has one (stop, cancel,
+ * remove), as rows like the transfers. `state` is loadWalletState(); `own`
+ * shows the buttons; `onChanged` reloads after one of them went through.
  */
 export default function WalletPending({ user, state, own, onChanged }) {
   const { t } = useTranslation();
@@ -21,7 +22,6 @@ export default function WalletPending({ user, state, own, onChanged }) {
   if (!state) return null;
   const { powerDown, withdrawals = [], conversions = [], delegations = [] } = state;
   const date = (d) => (d ? formatDate(d, { dateStyle: 'medium', timeStyle: 'short' }) : '');
-  const empty = !powerDown && !withdrawals.length && !conversions.length && !delegations.length;
 
   const run = async (key, op, doneText) => {
     setBusy(key);
@@ -35,66 +35,55 @@ export default function WalletPending({ user, state, own, onChanged }) {
       setBusy(null);
     }
   };
+  // The undo button of a row, on your own wallet only.
+  const undo = (key, op, doneText, label, variant = 'secondary') => (own ? (
+    <Button variant={variant} size={32} loading={busy === key} disabled={!!busy} onClick={() => run(key, op, doneText)}>
+      {label}
+    </Button>
+  ) : null);
 
-  return (
-    <div className="wallet-v2__card wallet-v2__pending">
-      <div className="wallet-v2__card-head"><b>{t('walletOps.pending.title')}</b></div>
-      {empty && <div className="wallet-v2__card-sub">{t('walletOps.pending.empty')}</div>}
-      <ul>
-        {powerDown && (
-          <li>
-            <Icon name="trending_down" size={18} />
-            <div>
-              <b>{t('walletOps.pending.powerDown', { weekly: fmt(powerDown.weeklyHp), weeks: powerDown.weeksLeft })}</b>
-              <span>{t('walletOps.pending.nextPayment', { date: date(powerDown.next) })}</span>
-            </div>
-            {own && (
-              <Button variant="danger" size={32} loading={busy === 'pd'} disabled={!!busy}
-                onClick={() => run('pd', cancelPowerDownOp({ account: user }), t('walletOps.powerDown.stopped'))}>
-                {t('walletOps.pending.stop')}
-              </Button>
-            )}
-          </li>
-        )}
-        {withdrawals.map((w) => (
-          <li key={`w${w.requestId}`}>
-            <Icon name="savings" size={18} />
-            <div>
-              <b>{t('walletOps.pending.withdrawal', { amount: `${fmt(w.amount)} ${w.symbol}` })}</b>
-              <span>{t('walletOps.pending.arrives', { date: date(w.complete) })}</span>
-            </div>
-            {own && (
-              <Button variant="secondary" size={32} loading={busy === `w${w.requestId}`} disabled={!!busy}
-                onClick={() => run(`w${w.requestId}`, cancelSavingsWithdrawOp({ from: user, requestId: w.requestId }), t('walletOps.pending.cancelled'))}>
-                {t('walletOps.pending.cancel')}
-              </Button>
-            )}
-          </li>
-        ))}
-        {conversions.map((c) => (
-          <li key={`c${c.kind}${c.requestId}`}>
-            <Icon name="swap_horiz" size={18} />
-            <div>
-              <b>{c.kind === 'hbd'
-                ? t('walletOps.pending.convertHbd', { amount: `${fmt(c.amount)} ${c.symbol}` })
-                : t('walletOps.pending.convertHive', { amount: `${fmt(c.amount)} ${c.symbol}` })}</b>
-              <span>{t('walletOps.pending.ready', { date: date(c.date) })}</span>
-            </div>
-          </li>
-        ))}
-        {delegations.map((d) => (
-          <li key={`d${d.delegatee}`}>
-            <Icon name="group_add" size={18} />
-            <div><b>{t('walletOps.pending.delegation', { to: d.delegatee, hp: fmt(d.hp) })}</b></div>
-            {own && (
-              <Button variant="secondary" size={32} loading={busy === `d${d.delegatee}`} disabled={!!busy}
-                onClick={() => run(`d${d.delegatee}`, removeDelegationOp({ delegator: user, delegatee: d.delegatee }), t('walletOps.delegate.removed'))}>
-                {t('walletOps.delegate.remove')}
-              </Button>
-            )}
-          </li>
-        ))}
-      </ul>
+  const rows = [
+    powerDown && {
+      key: 'pd', icon: 'trending_down',
+      title: t('walletOps.pending.powerDown', { weekly: fmt(powerDown.weeklyHp), weeks: powerDown.weeksLeft }),
+      sub: t('walletOps.pending.nextPayment', { date: date(powerDown.next) }),
+      action: undo('pd', cancelPowerDownOp({ account: user }), t('walletOps.powerDown.stopped'), t('walletOps.pending.stop'), 'danger'),
+    },
+    ...withdrawals.map((w) => ({
+      key: `w${w.requestId}`, icon: 'savings',
+      title: t('walletOps.pending.withdrawal', { amount: `${fmt(w.amount)} ${w.symbol}` }),
+      sub: t('walletOps.pending.arrives', { date: date(w.complete) }),
+      action: undo(`w${w.requestId}`, cancelSavingsWithdrawOp({ from: user, requestId: w.requestId }), t('walletOps.pending.cancelled'), t('walletOps.pending.cancel')),
+    })),
+    ...conversions.map((c) => ({
+      key: `c${c.kind}${c.requestId}`, icon: 'swap_horiz',
+      title: c.kind === 'hbd'
+        ? t('walletOps.pending.convertHbd', { amount: `${fmt(c.amount)} ${c.symbol}` })
+        : t('walletOps.pending.convertHive', { amount: `${fmt(c.amount)} ${c.symbol}` }),
+      sub: t('walletOps.pending.ready', { date: date(c.date) }),
+    })),
+    ...delegations.map((d) => ({
+      key: `d${d.delegatee}`, icon: 'group_add',
+      title: t('walletOps.pending.delegation', { to: d.delegatee, hp: fmt(d.hp) }),
+      action: undo(`d${d.delegatee}`, removeDelegationOp({ delegator: user, delegatee: d.delegatee }), t('walletOps.delegate.removed'), t('walletOps.delegate.remove')),
+    })),
+  ].filter(Boolean);
+
+  if (!rows.length) return <EmptyState icon="hourglass_empty" title={t('walletOps.pending.empty')} />;
+  return rows.map((r) => (
+    <div key={r.key} className="trx__row wallet-v2__pending">
+      <span className="trx__icon"><Icon name={r.icon} size={24} /></span>
+      <div className="trx__body">
+        <b>{r.title}</b>
+        {r.sub && <span>{r.sub}</span>}
+      </div>
+      {r.action || <span />}
     </div>
-  );
+  ));
+}
+
+/** How many things `state` (loadWalletState) has in progress. */
+export function pendingCount(state) {
+  if (!state) return 0;
+  return (state.powerDown ? 1 : 0) + (state.withdrawals?.length || 0) + (state.conversions?.length || 0) + (state.delegations?.length || 0);
 }

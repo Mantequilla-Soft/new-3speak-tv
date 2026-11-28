@@ -90,6 +90,15 @@
       "stopped": "每月支持已停止",
       "stopFailed": "无法停止：{{message}}",
       "successNote": "下一笔将在 30 天后自动发出。"
+    },
+    "methodPoints": "积分",
+    "points": {
+      "amountLabel": "打赏积分",
+      "note": "积分会直接进入 @{{recipient}} 的 3Speak Points。",
+      "paidIn": "用 3Speak Points 支付",
+      "yours": "你的积分",
+      "unit": "积分",
+      "badAmount": "至少打赏 1 积分。"
     }
   },
   "cardMenu": {
@@ -114,10 +123,8 @@
     "saveFailed": "无法保存嘉宾名单",
     "invalidAccounts": "无效的 Hive 账号：{{names}}",
     "title": "🔒 嘉宾名单",
-    "hint": "这些账号无需 3Speak Pro 即可观看。名单私密保存在我们的服务器上，绝不会发布到你的帖子中。",
     "notRegistered": "此视频尚未处理完成。处理完成后你仍可编辑名单。",
     "placeholder": "username, another.user",
-    "empty": "暂时没有人。只有 Pro 订阅者可以观看。",
     "removeAria": "移除 {{name}}"
   },
   "voters": {

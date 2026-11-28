@@ -24,7 +24,22 @@
     "cancelled": "Cancelada, ninguém perde pontos",
     "close": "Fechar",
     "showResult": "Ver o resultado",
-    "hideResult": "Ocultar o resultado"
+    "hideResult": "Ocultar o resultado",
+    "highlightTag": "Destacada",
+    "rewardLine": "@{name} resgatou {title}",
+    "bountyLine": "@{name} lançou um desafio: {title} ({points} pontos)",
+    "bountyDoneLine": "@{name} cumpriu: {title} ({points} pontos)",
+    "pinnedTag": "Fixada",
+    "supporterMark": "Apoiador do canal",
+    "stickersRow": "Figurinhas",
+    "memberBadgeDefault": "Membro",
+    "memberMonths": "{months} m",
+    "memberTitle": "{badge}: membro há {months} meses",
+    "memberLine": "@{name} acabou de virar membro!",
+    "membersOnlyChat": "🔒 Agora só membros deste canal podem conversar no chat.",
+    "membersOnlyChatOn": "Chat só para membros",
+    "membersOnlyPoll": "Só para membros",
+    "membersOnlyVote": "Só membros deste canal podem participar."
   },
   "replay": {
     "tab": "Replay do chat ao vivo",

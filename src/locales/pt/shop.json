@@ -1,0 +1,269 @@
+{
+  "title": "Loja de pontos",
+  "balance": "Você tem {{n}} pontos.",
+  "nothing": "Nada para comprar aqui agora.",
+  "failed": "Não deu certo. Tente de novo.",
+  "loading": "Carregando…",
+  "open": "Abrir",
+  "bid": "Dar lance",
+  "buyFor": "Comprar por {{n}} pontos",
+  "buyNamed": "Comprar {{name}} por {{n}} pontos",
+  "tabs": {
+    "pro": "Pro",
+    "style": "Estilo",
+    "creator": "Criador",
+    "streak": "Sequências",
+    "spotlight": "Destaque",
+    "request": "Pedidos"
+  },
+  "groups": {
+    "live": "Nas lives",
+    "channel": "Seu canal",
+    "you": "Você e outras pessoas"
+  },
+  "items": {
+    "highlight": {
+      "row": "Destaque sua mensagem no chat"
+    },
+    "readaloud": {
+      "row": "Faça a live ler sua mensagem em voz alta"
+    },
+    "suggestpoll": {
+      "row": "Sugira uma enquete ao streamer"
+    },
+    "reward": {
+      "row": "Resgate uma recompensa do canal de um streamer",
+      "rate": "definido pelo streamer"
+    },
+    "bounty": {
+      "row": "Aposte pontos em um desafio da live"
+    },
+    "stickers": {
+      "row": "Desbloqueie as figurinhas do chat de um canal"
+    },
+    "spotlight": {
+      "row": "Dê lance pelo destaque da página inicial na próxima semana"
+    },
+    "publishslot": {
+      "row": "Publique mais um vídeo ou Short hoje"
+    },
+    "minutes": {
+      "row": "Transmita 30 minutos a mais hoje"
+    },
+    "audiolong": {
+      "row": "Envie um áudio mais longo"
+    },
+    "story48": {
+      "row": "Mantenha um story no ar por 48 horas",
+      "where": "No menu do seu story"
+    },
+    "encode": {
+      "row": "Codifique um vídeo primeiro",
+      "where": "No seu vídeo enquanto ele espera"
+    },
+    "proday": {
+      "row": "Um dia de 3Speak Pro, para você ou de presente"
+    },
+    "cosmetic": {
+      "row": "Cores de nome, selos, molduras e temas"
+    },
+    "streakfreeze": {
+      "row": "Congele um dia de entrada perdido"
+    },
+    "storyfreeze": {
+      "row": "Congele um dia de story perdido"
+    },
+    "premierefront": {
+      "row": "Sente na primeira fila de uma estreia",
+      "where": "Na contagem regressiva de uma estreia"
+    },
+    "request": {
+      "row": "Peça um vídeo a um criador"
+    }
+  },
+  "gift": {
+    "label": "Para quem é?",
+    "me": "Para mim",
+    "someone": "Para outra pessoa",
+    "to": "Conta da Hive"
+  },
+  "pro": {
+    "title": "{{hours}} horas de 3Speak Pro",
+    "sub": "Tudo o que o Pro tem, de lives mais longas a envios maiores. Um dia comprado enquanto um passe está ativo é somado a ele.",
+    "done": "Você tem Pro pelo próximo dia.",
+    "gifted": "Você deu a @{{user}} um dia de Pro."
+  },
+  "style": {
+    "bought": "{{name}} agora é seu.",
+    "gifted": "Você deu {{name}} a @{{user}}.",
+    "wear": "Usar",
+    "wearNamed": "Usar {{name}}",
+    "kinds": {
+      "color": "Cor do nome",
+      "badge": "Selo",
+      "frame": "Moldura do avatar",
+      "theme": "Tema do perfil"
+    },
+    "where": {
+      "color": "Seu nome no chat ao vivo.",
+      "badge": "Ao lado do seu nome no chat ao vivo e no seu perfil.",
+      "frame": "Em volta da sua foto no perfil.",
+      "theme": "A cor da sua página de perfil."
+    }
+  },
+  "cosmetics": {
+    "color-gold": "Dourado",
+    "color-cyan": "Ciano",
+    "color-pink": "Rosa",
+    "color-green": "Verde",
+    "color-violet": "Violeta",
+    "badge-flame": "Chama",
+    "badge-star": "Estrela",
+    "badge-diamond": "Diamante",
+    "badge-crown": "Coroa",
+    "frame-gold": "Moldura dourada",
+    "frame-neon": "Moldura neon",
+    "frame-rainbow": "Moldura arco-íris",
+    "theme-midnight": "Meia-noite",
+    "theme-sunset": "Pôr do sol",
+    "theme-forest": "Floresta"
+  },
+  "creator": {
+    "publishslot": "Mais uma publicação hoje",
+    "publishslotSub": "Além do seu limite diário, nas próximas 24 horas.",
+    "publishslotDone": "Você pode publicar mais uma vez hoje.",
+    "video": "Vídeo",
+    "short": "Short",
+    "audiolong": "Envie {{n}} minutos a mais de áudio",
+    "audiolongSub": "Para um envio de áudio além da duração grátis, em até {{days}} dias.",
+    "audiolongHave": "Envios mais longos prontos para usar: {{n}}",
+    "audiolongDone": "Seu próximo envio de áudio pode ser mais longo.",
+    "minutes": "Transmita {{n}} minutos a mais hoje",
+    "minutesSub": "Além da duração grátis da live, para as lives de hoje.",
+    "minutesHave": "Extra hoje: {{n}} minutos",
+    "minutesDone": "Suas lives de hoje podem durar mais."
+  },
+  "streak": {
+    "login": "Congele um dia de entrada perdido",
+    "loginSub": "Sua sequência: {{n}} dias. Congelamentos restantes neste mês: {{left}}.",
+    "loginNone": "Mantém sua sequência de entradas.",
+    "noGaps": "Nenhum dia perdido nas últimas duas semanas.",
+    "story": "Congele um dia de story perdido",
+    "storySub": "Mantém sua sequência de stories. Dois por mês.",
+    "done": "{{day}} está coberto."
+  },
+  "spotlight": {
+    "title": "Destaque da página inicial na próxima semana",
+    "sub": "O maior lance quando a semana começa ganha o destaque na página inicial. Os lances terminam em {{date}}. Um lance superado volta para você na hora.",
+    "top": "Maior lance: {{n}} pontos",
+    "topMine": "Seu lance está na frente: {{n}} pontos",
+    "noBids": "Nenhum lance ainda. Comece com {{n}} pontos.",
+    "video": "Seu vídeo",
+    "videoHint": "Cole o link de um dos seus vídeos do 3Speak.",
+    "bid": "Seu lance",
+    "bidHint": "No mínimo {{n}} pontos.",
+    "bidN": "Dar lance de {{n}} pontos",
+    "badVideo": "Cole o link de um vídeo do 3Speak.",
+    "tooLow": "Dê um lance de pelo menos {{n}} pontos.",
+    "done": "Você deu um lance de {{n}} pontos.",
+    "chip": "Destaque, lance com pontos"
+  },
+  "request": {
+    "sub": "Ofereça pontos por um vídeo que você gostaria de ver. O criador tem {{open}} dias para fazê-lo. Depois da entrega, os pontos são dele quando você aprovar, ou após {{review}} dias. Se ele recusar ou nunca entregar, seus pontos voltam para você.",
+    "creator": "Criador",
+    "text": "Que vídeo você gostaria?",
+    "points": "Pontos que você oferece",
+    "send": "Oferecer {{n}} pontos",
+    "sent": "Seu pedido foi enviado para @{{user}}.",
+    "noText": "Diga que vídeo você gostaria.",
+    "tooFew": "Ofereça pelo menos {{n}} pontos.",
+    "lists": "Seus pedidos",
+    "mine": "Feitos por você",
+    "forMe": "Feitos a você",
+    "none": "Nenhum pedido ainda.",
+    "deliverLabel": "Link do seu vídeo",
+    "deliver": "Entregar",
+    "decline": "Recusar",
+    "cancel": "Retirar",
+    "approve": "Aprovar",
+    "autoPay": "Pago automaticamente após {{days}} dias.",
+    "state": {
+      "open": "Aberto",
+      "delivered": "Entregue",
+      "done": "Pago",
+      "refunded": "Devolvido"
+    },
+    "profileAction": "Peça um vídeo com pontos"
+  },
+  "history": {
+    "spend": "{{thing}}",
+    "refund": "{{thing}}: pontos devolvidos",
+    "payout": "{{thing}}: pago a você",
+    "items": {
+      "highlight": "Mensagem destacada no chat",
+      "readaloud": "Mensagem lida em voz alta",
+      "suggestpoll": "Enquete sugerida",
+      "reward": "Recompensa do canal",
+      "bounty": "Desafio da live",
+      "stickers": "Figurinhas do chat",
+      "minutes": "Tempo extra de live",
+      "cosmetic": "Item visual",
+      "proday": "Dia de Pro",
+      "audiolong": "Envio de áudio mais longo",
+      "streakfreeze": "Congelamento da sequência de entradas",
+      "storyfreeze": "Congelamento da sequência de stories",
+      "request": "Pedido de vídeo",
+      "spotlight": "Lance pelo destaque da página inicial",
+      "publishslot": "Publicação extra",
+      "story48": "Story mantido por 48 horas",
+      "premierefront": "Primeira fila da estreia",
+      "encode": "Codificação mais rápida"
+    }
+  },
+  "supporters": {
+    "title": "Maiores apoiadores em pontos este mês",
+    "badge": "Apoiador: gastou muitos pontos neste canal",
+    "badgeShort": "Apoiador",
+    "board": "Maiores apoiadores do mês",
+    "boardSub": "Quem gastou mais 3Speak Points nos canais de outras pessoas.",
+    "channels": "{{n}} canais"
+  },
+  "withPoints": "{{label}} por {{n}} pontos",
+  "story48": {
+    "label": "Manter 48 horas",
+    "done": "Seu story fica no ar por 48 horas."
+  },
+  "encode": {
+    "label": "Codificar primeiro",
+    "done": "Seu vídeo é o próximo da fila para codificar."
+  },
+  "premierefront": {
+    "label": "Sentar na primeira fila",
+    "done": "Você tem um lugar na primeira fila.",
+    "title": "Primeira fila",
+    "more": "e mais {{n}}"
+  },
+  "mode": {
+    "spend": "Gastar",
+    "earn": "Ganhar"
+  },
+  "intro": {
+    "title": "Conheça os 3Speak Points",
+    "lead": "Você ganha pontos só de usar o 3Speak, e eles compram extras de verdade em todo o site.",
+    "balance": "Seus pontos:",
+    "open": "Abrir meus pontos",
+    "later": "Depois",
+    "earn": {
+      "title": "Ganhar",
+      "text": "Assista, transmita, converse, publique e mantenha sua sequência de entradas."
+    },
+    "spend": {
+      "title": "Gastar",
+      "text": "Impulsione streamers, ganhe um dia de Pro, cosméticos, o destaque da página inicial e mais."
+    },
+    "send": {
+      "title": "Enviar",
+      "text": "Envie pontos para amigos ou dê gorjetas a criadores com eles."
+    }
+  }
+}

@@ -237,7 +237,6 @@
       "invalidNames": "Keine gültigen Hive-Namen: {{names}}",
       "missingAccounts": "Kein solches Hive-Konto: {{names}}",
       "title": "Gästeliste",
-      "note": "Diese Hive-Konten können ohne 3Speak Pro zuschauen. Die Liste bleibt privat auf unseren Servern und wird nie in deinem Post veröffentlicht, sodass niemand sehen kann, mit wem du das Video geteilt hast.",
       "placeholder": "benutzername, anderer.nutzer",
       "checking": "Wird geprüft…",
       "remove": "{{name}} entfernen"
@@ -253,6 +252,8 @@
     "titleShort": "Titel (optional)",
     "description": "Beschreibung",
     "descriptionPlaceholderShort": "Beschreibe deinen Short...",
+    "chaptersHint": "Kapitel hinzufügen: füge sie hier ein, eins pro Zeile wie \"0:00 Intro\" (mindestens 3). Sie erscheinen im nächsten Schritt, wo du sie noch ändern kannst.",
+    "chaptersFound": "Kapitel gefunden. Sie erscheinen im nächsten Schritt, wo du sie noch ändern kannst.",
     "descriptionPlaceholder": "Schreib hier deine Videobeschreibung... Markdown wird unterstützt!",
     "tag": "Tag",
     "tagCount": "{{n}}/10 Tags",
@@ -312,11 +313,7 @@
       "hintOff": "Auf diesem Video nur Banner und Ticker."
     },
     "gated": {
-      "label": "Nur für Mitglieder",
-      "info": "Verschlüsselt dieses Video, sodass nur 3Speak-Pro-Abonnenten es abspielen können. Zusätzlich wird eine <b>unverschlüsselte Vorschau von 10 Sekunden</b> veröffentlicht, damit der Post überall auf Hive trotzdem einen Trailer zeigt. Titel, Beschreibung und Tags sind normale Hive-Post-Inhalte und <b>nicht verschlüsselt</b>: Nur das Video ist es. <b>Das kann nach dem Upload nicht mehr geändert werden.</b>",
-      "withGuests_one": "Pro-Abonnenten + {{count}} Gast.",
-      "withGuests_other": "Pro-Abonnenten + {{count}} Gäste.",
-      "hint": "Für Pro-Abonnenten verschlüsselt. Nach dem Hochladen nicht mehr änderbar."
+      "label": "Nur für Mitglieder"
     },
     "trailer": {
       "label": "Kanaltrailer",
@@ -554,6 +551,9 @@
   "timeline": {
     "title": "Kapitel und Links",
     "intro": "Teile dein Video in Kapitel und füge Links hinzu, die beim Abspielen oben rechts im Video erscheinen: andere 3Speak-Videos, Hive-Profile oder beliebige Websites. Beides ist optional.",
+    "descChaptersChanged": "Deine Beschreibung hat eine neue Kapitelliste. Statt der Kapitel unten verwenden?",
+    "descChaptersUse": "Neue Liste verwenden",
+    "descChaptersKeep": "Diese behalten",
     "previewUnavailable": "Dieses Video kann hier nicht abgespielt werden, aber du kannst die Zeiten trotzdem von Hand eingeben.",
     "noPreview": "Für dieses Video gibt es hier keine Vorschau. Du kannst die Zeiten trotzdem von Hand eingeben.",
     "setNow": "Auf die aktuelle Zeit setzen",

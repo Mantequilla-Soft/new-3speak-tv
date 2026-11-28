@@ -22,6 +22,9 @@ vi.mock('../../../src/hive-api/aioha', () => ({
 vi.mock('../../../src/utils/config', () => ({ CHECKER_URL: 'https://checker.example' }))
 vi.mock('../../../src/i18n', () => ({ t: (k) => k }))
 vi.mock('../../../src/lib/podcastProgress', () => ({ sessionVouch: h.sessionVouch, lastVouchUser: h.lastUser }))
+// The checker's seen cursor (lib/notifySeen.js has its own tests).
+const seen = vi.hoisted(() => ({ podcasts: 0 }))
+vi.mock('../../../src/lib/notifySeen', () => ({ useSeenCursor: (user, section) => (user ? seen[section] || 0 : 0) }))
 // The hooks hand their options back, so each queryFn can be run directly.
 vi.mock('@tanstack/react-query', () => ({
   useQuery: (opts) => { h.lastQuery = opts; return { opts, data: h.queryData } },
@@ -343,6 +346,15 @@ describe('the bell', () => {
     act(() => P.markPodcastNotificationsSeen('alice'))
     expect(result.current.unseenCount).toBe(0)
     vi.useRealTimers()
+  })
+
+  it('the checker cursor (another device) counts as seen too', () => {
+    h.queryData = data
+    seen.podcasts = Date.parse('2026-03-01T00:00:00Z')
+    const { result } = renderHook(() => P.usePodcastNotifications('alice'))
+    expect(result.current.episodes.map((e) => e.seen)).toEqual([true, true])
+    expect(result.current.unseenCount).toBe(0)
+    seen.podcasts = 0
   })
 
   it('signed out the bell is empty, and marking does nothing', async () => {

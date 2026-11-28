@@ -11,7 +11,7 @@ import { useServerUnread } from '../../hooks/useServerUnread';
 import useLayoutMediaQuery from '../../hooks/useLayoutMediaQuery';
 import { getVotePower } from '../../utils/hiveUtils';
 import { getHiveUrl, ensureHealthyNode } from '../../utils/hiveNode';
-import { adsEnabledFor, automationsEnabledFor, narrationEnabledFor, VIDEO_IMPORT_ENABLED } from '../../utils/config';
+import { adsEnabledFor, automationsEnabledFor, narrationEnabledFor, VIDEO_IMPORT_ENABLED, isTestUser } from '../../utils/config';
 import useCanImportVideos from '../../hooks/useCanImportVideos';
 import MountWhenOpened from '../common/LazyMount';
 import { useAvatarUrl } from '../../utils/avatarCache';
@@ -22,6 +22,8 @@ import { usePwaInstall } from '../../utils/pwaInstall';
 import { toastIn } from '../../utils/toast';
 import { isTranslatorName } from '../../lib/translatorApi';
 import hiveMark from '../../assets/image/hive-mark.png';
+import { usePointsInfo } from '../Wallet/channelPoints';
+import { formatNumber } from '../../i18n';
 
 // Opened from the menu's Settings row: not part of the first download.
 const SettingsModal = lazy(() => import('../SettingsModal/SettingsModal'));
@@ -55,6 +57,8 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
   const location = useLocation();
   const navigate = useNavigate()
   const { user } = useAppStore();
+  // The 3Speak Points balance beside the meters, read while the menu shows.
+  const pointsInfo = usePointsInfo(isVisible ? user : null);
   const effectiveTheme = useAppStore((s) => s.getEffectiveTheme?.() || s.theme);
   const setTheme = useAppStore((s) => s.setTheme);
   const chat = useChat();
@@ -190,6 +194,8 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
     backlogPending > 0 && { key: 'backlog', to: '/publish-backlog', icon: 'inventory_2', label: t('nav.profile.publishBacklog'), extra: <span className="profilenav-count num">{backlogPending}</span> },
     !isIncubating && { key: 'stats', to: '/profile?tab=stats', icon: 'monitoring', label: t('nav.profile.analytics') },
     !isIncubating && { key: 'inbox', to: '/profile?tab=comments', icon: 'forum', label: t('creator.inbox.menu') },
+    // Channel memberships: the same test accounts as members-only uploads for now.
+    !isIncubating && isTestUser(user) && { key: 'memberships', to: '/memberships', icon: 'stars', label: t('memberships.menuEntry') },
     // Your own videos from YouTube & co.: needs a Hive account to publish and
     // a verified link to a platform we import from.
     VIDEO_IMPORT_ENABLED && !isIncubating && canImport && { key: 'import', to: '/import', icon: 'move_to_inbox', label: t('ytimport.menuEntry') },
@@ -321,7 +327,7 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
           )}
 
           {!isIncubating && (
-            <div className="pn-meters">
+            <div className={`pn-meters${pointsInfo ? ' has-points' : ''}`}>
               <div className="pn-meter" title={t('nav.profile.vpTooltip')}>
                 <div className="pn-meter-head">
                   <span className="pn-meter-label">{t('nav.profile.votingPower')}</span>
@@ -336,6 +342,15 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
                 </div>
                 <div className="pn-meter-track"><div className="pn-meter-fill" style={{ width: `${Math.min(100, Number(rc) || 0)}%` }} /></div>
               </div>
+              {pointsInfo && (
+                <Link to="/wallet" className="pn-meter is-points" title={`${t('nav.profile.pointsTooltip')} (${formatNumber(pointsInfo.balance)})`} onClick={onclose}>
+                  {/* One row like the bars' heads, the balance short (1.8K). */}
+                  <div className="pn-meter-head">
+                    <span className="pn-meter-label">{t('nav.profile.points')}</span>
+                    <strong className="num">{formatNumber(pointsInfo.balance, { compact: true })}</strong>
+                  </div>
+                </Link>
+              )}
             </div>
           )}
 

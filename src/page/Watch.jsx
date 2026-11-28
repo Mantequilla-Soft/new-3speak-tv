@@ -8,6 +8,7 @@ import Card3 from '../components/Cards/Card3';
 import { useContentBatch } from '../hooks/useContentBatch';
 import { useSearchParams, useLocation, useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { formatDate } from '../i18n';
 import { useQuery, useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
 import { fetchVideoDetails, fetchPlaySource, fetchTrendingFeed, fetchAuthorVideos, fetchRelatedFeed, fetchDiscoverPage } from '../lib/videoData';
 import InfiniteSentinel from '../components/InfiniteSentinel/InfiniteSentinel';
@@ -40,6 +41,9 @@ import { useAdPlayback } from '../hooks/useAdPlayback';
 
 import { useGatedPlayback } from '../hooks/useGatedPlayback';
 import GuestListEditor from '../components/gated/GuestListEditor';
+import EarlyAccessEditor from '../components/memberships/EarlyAccessEditor';
+import JoinMembershipButton from '../components/memberships/JoinMembershipButton';
+import { PostUnlockButton, PostOneTimeEditor } from '../components/memberships/PostUnlock';
 import SurfBar from '../components/SurfBar/SurfBar';
 import { SURF_PARAM, getChannel } from '../utils/surf';
 import { ThreeSpeakApi } from '@mantequilla-soft/3speak-player';
@@ -1426,6 +1430,8 @@ function Watch({ v2 = false, routeV = null }) {
   const isGatedPost = gatedMeta?.gated === true;
   const gateVideoId = isGatedPost ? (gatedMeta?.gatedVideoId || permlink) : null;
   const gatedPlayback = useGatedPlayback(gateVideoId, isGatedPost);
+  // Whose membership opens it: the gate says (402 `channel`), else the author.
+  const gatedChannel = String(gatedPlayback.channel || author || '').toLowerCase();
 
   // Publish gate state to the ref the player load effect reads, then nudge it.
   useEffect(() => {
@@ -2133,32 +2139,51 @@ function Watch({ v2 = false, routeV = null }) {
             permission. Keyed on the EMBED asset id, which is what the gate knows
             the video by and is not always the Hive permlink. */}
         {isGatedPost && user && author && user.toLowerCase() === String(author).toLowerCase() && (
-          <GuestListEditor permlink={gateVideoId || permlink} />
+          <>
+            <GuestListEditor permlink={gateVideoId || permlink} />
+            <EarlyAccessEditor permlink={gateVideoId || permlink} />
+            <PostOneTimeEditor author={author} permlink={permlink} videoId={gateVideoId || permlink} />
+          </>
         )}
         {/* 🔐 Supporters-only posts. With a free preview playing above, a state
             card (33a "You're watching a free preview"); with nothing to play, the
             lock is drawn over the player (31c) and this is its one action. */}
+        {/* "Join to watch": only members of the channel unlock it (3Speak Pro no
+            longer does). The gate's 402 names the channel; early access says
+            from when everyone can watch. */}
         {isGatedPost && gatedPlayback.isLocked && (gatedPlayback.previewUrl || gatedPlayback.state === 'error' ? (
           <div className="gated-paywall" role="status">
             <span className="gated-paywall__icon" aria-hidden="true"><Icon name="workspace_premium" size={24} /></span>
             <div className="gated-paywall__text">
               <strong>{gatedPlayback.state === 'error' ? t('watch.gated.title') : t('watch.gated.preview')}</strong>
               <span>
-                {gatedPlayback.state === 'error' ? t('watch.gated.checkFailed') : t('watch.gated.previewSub')}
+                {gatedPlayback.state === 'error' ? t('watch.gated.checkFailed') : t('memberships.toJoin.previewSub', { channel: gatedChannel })}
               </span>
-              <Button as="a" href="/wallet" variant="primary" size={36} next className="gated-paywall__cta">{t('watch.gated.cta')}</Button>
+              {gatedPlayback.publicAt && (
+                <span>{t('memberships.toJoin.earlyAccess', { date: formatDate(gatedPlayback.publicAt, { dateStyle: 'medium', timeStyle: 'short' }) })}</span>
+              )}
+              <div className="gated-paywall__actions">
+                <JoinMembershipButton channel={gatedChannel} variant="primary" size={36} always label={t('memberships.toJoin.cta')} className="gated-paywall__cta" />
+                <PostUnlockButton author={author} permlink={permlink} size={36} className="gated-paywall__cta" onUnlocked={gatedPlayback.retry} />
+              </div>
             </div>
           </div>
         ) : (
-          <Button as="a" href="/wallet" variant="primary" size={48} block trailing="workspace_premium" className="gated-lock-cta">{t('watch.gated.cta')}</Button>
+          <div className="gated-lock-actions">
+            <JoinMembershipButton channel={gatedChannel} variant="primary" size={48} block always label={t('memberships.toJoin.cta')} className="gated-lock-cta" />
+            <PostUnlockButton author={author} permlink={permlink} size={48} block className="gated-lock-cta" onUnlocked={gatedPlayback.retry} />
+          </div>
         ))}
           </>
         )}
         playerOverlay={isGatedPost && gatedPlayback.isLocked && !gatedPlayback.previewUrl && gatedPlayback.state !== 'error' ? (
           <div className="gated-lock" role="status">
             <span className="gated-lock__icon" aria-hidden="true"><Icon name="workspace_premium" size={28} /></span>
-            <b>{t('watch.gated.title')}</b>
-            <span>{t('watch.gated.subscribersOnly')}</span>
+            <b>{t('memberships.toJoin.title')}</b>
+            <span>{t('memberships.toJoin.body', { channel: gatedChannel })}</span>
+            {gatedPlayback.publicAt && (
+              <span>{t('memberships.toJoin.earlyAccess', { date: formatDate(gatedPlayback.publicAt, { dateStyle: 'medium', timeStyle: 'short' }) })}</span>
+            )}
           </div>
         ) : null}
         videoDetails={videoDetails}

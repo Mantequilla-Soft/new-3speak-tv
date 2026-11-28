@@ -61,7 +61,7 @@ describe('reading the quotas', () => {
     const a = await q.fetchAudioQuota('badadib')
     expect(fetchMock.mock.calls[0][0]).toBe('https://audio.test/api/audio/quota')
     expect(fetchMock.mock.calls[0][1].headers).toEqual({ 'X-API-Key': 'audio-key', 'X-User': 'badadib' })
-    expect(a.audio).toEqual({ limit: 2, used: 0, remaining: 2, nextAt: null, maxSeconds: 900 })
+    expect(a.audio).toEqual({ limit: 2, used: 0, remaining: 2, nextAt: null, maxSeconds: 900, extraSeconds: 0 })
   })
 
   it('fails open: a 404 (backend not deployed), an error, a network failure or limits off are all "no limit known"', async () => {
@@ -138,5 +138,14 @@ describe('wording', () => {
   })
   it('Go Pro leads to the viewer\'s own wallet, like the servers\' upgrade_url', () => {
     expect(q.proPlansPath('badadib')).toBe('/wallet/badadib#pro')
+  })
+})
+
+describe('longer audio bought with points', () => {
+  it('reads extra_seconds from the audio quota', async () => {
+    const q = await import('../../../src/lib/uploadQuota.js')
+    const n = q.normalizeAudioQuota({ enabled: true, exempt: false, audio: { limit: 2, used: 1, remaining: 1, next_at: null, max_seconds: 1200, extra_seconds: 1200 } })
+    expect(n.audio).toMatchObject({ maxSeconds: 1200, extraSeconds: 1200 })
+    expect(q.normalizeAudioQuota({ enabled: true, exempt: false, audio: { limit: 2, used: 0, remaining: 2, next_at: null, max_seconds: 1200, extra_seconds: -5 } }).audio.extraSeconds).toBe(0)
   })
 })

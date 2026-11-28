@@ -63,7 +63,9 @@
       "creator": "크리에이터 도구",
       "community": "커뮤니티",
       "help": "도움말 및 3Speak"
-    }
+    },
+    "points": "포인트",
+    "pointsTooltip": "내 3Speak Points: 지갑 열기"
   },
   "notifications": {
     "pushOff": "이 기기의 알림을 껐어요",
@@ -110,6 +112,12 @@
       "follows": "팔로우",
       "uploads": "업로드",
       "pods": "Pods"
+    },
+    "points": {
+      "heading": "획득한 포인트",
+      "history": "포인트 내역",
+      "activity": "시청, 듣기, 채팅",
+      "amount_other": "+{{n}} 포인트"
     }
   },
   "search": {

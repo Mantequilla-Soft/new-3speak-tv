@@ -204,6 +204,10 @@
       "title": "Yapay zekâ ile üretilmiş videoları gizle",
       "desc": "Otomatik bir kontrole dayanır, bazıları gözden kaçabilir"
     },
+    "hideWarmup": {
+      "title": "Isınmadaki kullanıcıları gizle",
+      "desc": "Henüz Hive'da olmayan yeni kullanıcıları akışlarda göstermez"
+    },
     "privateMode": {
       "title": "Gizli mod",
       "desc": "Ülkeni içerik üreticilerinin istatistiklerinin dışında tut. IP adresini asla saklamayız."

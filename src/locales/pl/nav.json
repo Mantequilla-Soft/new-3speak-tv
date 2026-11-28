@@ -63,7 +63,9 @@
       "creator": "Narzędzia twórcy",
       "community": "Społeczność",
       "help": "Pomoc i 3Speak"
-    }
+    },
+    "points": "Punkty",
+    "pointsTooltip": "Twoje 3Speak Points: otwórz portfel"
   },
   "notifications": {
     "pushOff": "Powiadomienia wyłączone na tym urządzeniu",
@@ -122,6 +124,15 @@
       "follows": "Obserwacje",
       "uploads": "Przesłane",
       "pods": "Pods"
+    },
+    "points": {
+      "heading": "Zdobyte punkty",
+      "history": "Historia punktów",
+      "activity": "Oglądanie, słuchanie i czat",
+      "amount_one": "+{{n}} punkt",
+      "amount_few": "+{{n}} punkty",
+      "amount_many": "+{{n}} punktów",
+      "amount_other": "+{{n}} punktu"
     }
   },
   "search": {

@@ -9,9 +9,12 @@ import IncubatingProfile from './IncubatingProfile';
 // new build instead of showing the route error panel.
 const UserProfilePage = lazyRoute(() => import('../Userprofilepage/UserProfilePage'), '../Userprofilepage/UserProfilePage');
 
-// A name is EITHER a Hive account or an incubating handle, never both: the
-// handle claim refuses any name that already exists on chain, so there is no
-// ambiguity to resolve and no precedence rule to get wrong.
+// A warm-up handle is not a reservation on Hive (see HandleTakenPrompt): the
+// claim refuses names that exist on chain THEN, but the same name can be
+// registered on Hive later, by somebody else or by the warm-up user themselves
+// through another app (Ecency, a friend). Once that happens the Hive account
+// wins the URL: /@name is a Hive address, the account there is real and posting,
+// and the warm-up page would show it as "not on Hive yet".
 //
 // Cached for the session because a profile is often opened repeatedly (comment
 // thread, back button, author badge) and the answer cannot change without a
@@ -44,10 +47,16 @@ export default function ProfileRouter({ user: userProp }) {
     let alive = true;
     setVerdict(null);
     fetchIncubationProfile(handle)
-      .then(p => {
+      .then(async (p) => {
         // 'graduated' goes to the normal Hive profile: they have a real account
         // now, and that page is richer than anything here.
-        const v = p?.status === 'incubating' ? 'incubating' : 'hive';
+        if (p?.status !== 'incubating') return 'hive';
+        // Still warming up as far as the warm-up service knows. Only a definite
+        // "taken" on chain overrides that; a failed lookup keeps the warm-up page.
+        const { handleStateOnHive } = await import('../../hive-api/api');
+        return (await handleStateOnHive(handle)) === 'taken' ? 'hive' : 'incubating';
+      })
+      .then((v) => {
         cache.set(handle, v);
         if (alive) setVerdict(v);
       })

@@ -237,7 +237,6 @@
       "invalidNames": "Si majina halali ya Hive: {{names}}",
       "missingAccounts": "Hakuna akaunti ya Hive kama hiyo: {{names}}",
       "title": "Orodha ya wageni",
-      "note": "Akaunti hizi za Hive zinaweza kutazama bila 3Speak Pro. Orodha huhifadhiwa kwa siri kwenye seva zetu na haichapishwi kamwe kwenye chapisho lako, kwa hivyo hakuna anayeweza kuona umeishiriki na nani.",
       "placeholder": "jina, mtumiaji.mwingine",
       "checking": "Inakagua…",
       "remove": "Ondoa {{name}}"
@@ -253,6 +252,8 @@
     "titleShort": "Kichwa (si lazima)",
     "description": "Maelezo",
     "descriptionPlaceholderShort": "Eleza short yako...",
+    "chaptersHint": "Kuongeza sura, zibandike hapa, moja kwa kila mstari kama \"0:00 Utangulizi\" (angalau 3). Zitaonekana katika hatua inayofuata, ambapo bado unaweza kuzibadilisha.",
+    "chaptersFound": "Sura zimepatikana. Zitaonekana katika hatua inayofuata, ambapo bado unaweza kuzibadilisha.",
     "descriptionPlaceholder": "Andika maelezo ya video yako hapa... Inakubali muundo wa markdown!",
     "tag": "Lebo",
     "tagCount": "lebo {{n}}/10",
@@ -312,11 +313,7 @@
       "hintOff": "Mabango na tika pekee kwenye video hii."
     },
     "gated": {
-      "label": "Kwa wanachama pekee",
-      "info": "Inasimba video hii kwa njia fiche ili wanachama wa 3Speak Pro pekee waweze kuicheza. <b>Onyesho la sekunde 10 lisilosimbwa</b> huchapishwa pamoja nayo, ili chapisho bado lionyeshe trela kila mahali kwenye Hive. Kichwa, maelezo na lebo zako ni maudhui ya kawaida ya chapisho la Hive na <b>hayasimbwi kwa njia fiche</b>: ni video tu inayosimbwa. <b>Hili haliwezi kubadilishwa baada ya kupakia.</b>",
-      "withGuests_one": "Wanachama wa Pro + mgeni {{count}}.",
-      "withGuests_other": "Wanachama wa Pro + wageni {{count}}.",
-      "hint": "Imesimbwa kwa wanaojisajili Pro. Haiwezi kubadilishwa baada ya kupakia."
+      "label": "Kwa wanachama pekee"
     },
     "trailer": {
       "label": "Trela ya chaneli",
@@ -554,6 +551,9 @@
   "timeline": {
     "title": "Sura na viungo",
     "intro": "Gawanya video yako kwa sura na uongeze viungo vinavyotokea juu kulia kwenye video inapocheza: video nyingine za 3Speak, wasifu wa Hive au tovuti yoyote. Vyote viwili ni hiari.",
+    "descChaptersChanged": "Maelezo yako yana orodha mpya ya sura. Itumike badala ya sura zilizo hapa chini?",
+    "descChaptersUse": "Tumia orodha mpya",
+    "descChaptersKeep": "Baki na hizi",
     "previewUnavailable": "Video hii haiwezi kuchezwa hapa, lakini bado unaweza kuandika nyakati kwa mkono.",
     "noPreview": "Hakuna onyesho la awali la video hii hapa. Bado unaweza kuandika nyakati kwa mkono.",
     "setNow": "Weka muda wa sasa",

@@ -24,7 +24,22 @@
     "cancelled": "Скасовано, усі зберігають свої бали",
     "close": "Закрити",
     "showResult": "Показати підсумок",
-    "hideResult": "Сховати підсумок"
+    "hideResult": "Сховати підсумок",
+    "highlightTag": "Виділено",
+    "rewardLine": "@{name} отримує нагороду: {title}",
+    "bountyLine": "@{name} оголошує челендж: {title} ({points} балів)",
+    "bountyDoneLine": "@{name}: виконано «{title}» ({points} балів)",
+    "pinnedTag": "Закріплено",
+    "supporterMark": "Підтримує канал",
+    "stickersRow": "Стікери",
+    "memberBadgeDefault": "Учасник",
+    "memberMonths": "{months} міс.",
+    "memberTitle": "{badge}: учасник уже {months} міс.",
+    "memberLine": "@{name} тепер учасник!",
+    "membersOnlyChat": "🔒 Зараз писати в чаті можуть лише учасники цього каналу.",
+    "membersOnlyChatOn": "Чат лише для учасників",
+    "membersOnlyPoll": "Лише для учасників",
+    "membersOnlyVote": "Голосувати можуть лише учасники цього каналу."
   },
   "replay": {
     "tab": "Повтор чату трансляції",

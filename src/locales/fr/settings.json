@@ -204,6 +204,10 @@
       "title": "Masquer les vidéos générées par IA",
       "desc": "Selon une vérification automatique, certaines peuvent passer"
     },
+    "hideWarmup": {
+      "title": "Masquer les utilisateurs en échauffement",
+      "desc": "Retire des flux les nouveaux utilisateurs qui ne sont pas encore sur Hive"
+    },
     "privateMode": {
       "title": "Mode privé",
       "desc": "Gardez votre pays hors des statistiques des créateurs. Nous ne stockons jamais votre IP."

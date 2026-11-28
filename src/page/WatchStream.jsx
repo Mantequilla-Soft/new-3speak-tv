@@ -6,6 +6,7 @@ import {
 } from '@snapie/hangouts-react';
 import '@snapie/hangouts-react/src/styles/hangouts.css';
 import StreamBoostButton from '../components/openpods/StreamBoostButton';
+import StreamPointsButton from '../components/openpods/StreamPointsButton';
 import StreamReportButton from '../components/openpods/StreamReportButton';
 import StreamClipButton from '../components/openpods/StreamClipButton';
 import { StreamRewindButton, StreamRewindPlayer } from '../components/openpods/StreamRewind';
@@ -534,6 +535,7 @@ export default function WatchStream() {
                       </div>
                       <CollabRequest variant="rail" canRequest={canInteract} />
                       <StreamBoostButton variant="rail" />
+                      <StreamPointsButton variant="rail" />
                       <StreamVolumeControl variant="rail" volume={vol.volume} muted={vol.muted} onVolume={vol.setVolume} onToggleMute={vol.toggleMute} />
                       <LiveCaptionsToggle variant="rail" on={captionsOn} onToggle={toggleCaptions} />
                       {canCrop && (
@@ -695,6 +697,7 @@ export default function WatchStream() {
                   <StreamRewindButton rewind={rewind} />
                   <StreamClipButton roomName={streamId} />
                   <StreamBoostButton />
+                  <StreamPointsButton />
                   <LiveCaptionsToggle on={captionsOn} onToggle={toggleCaptions} />
                   <DockTile icon={copied ? 'check' : 'ios_share'} label={copied ? t('common.actions.copied') : t('common.actions.share')} onClick={copyLink} title={t('misc.watchStream.copyLink')} />
                   <StreamReportButton roomName={streamId} host={host} />

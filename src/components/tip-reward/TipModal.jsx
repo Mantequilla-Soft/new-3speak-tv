@@ -22,6 +22,10 @@ import { QRCodeSVG } from 'qrcode.react';
 import { recurrentTransferOp, stopRecurrentTransferOp, findMonthlySupport, formatMonth, formatInterval, isMonthly } from '../../lib/recurringTip';
 import { LIGHTNING_PRESETS, requestLightningInvoice, isLightningInvoicePaid, hasWebln, payWithWebln, fetchLightningReceiver } from '../../lib/lightningTip';
 import { boostMemo, boostWallKey } from '../../lib/boosts';
+import { usePointsAwardsConfig, usePointsInfo } from '../Wallet/channelPoints';
+import { sendPoints } from '../../lib/pointsTransfer';
+
+const POINTS_PRESETS = [100, 500, 1000, 5000];
 
 // Every toast from this module is headed "Tip"; the message becomes the
 // line under it. See utils/toast.js.
@@ -77,6 +81,15 @@ const TipModal = ({ recipient, permlink, memoLink, onClose, variant, boost = fal
   // depends on it; the server picks the route for the invoice itself.
   const [receiver, setReceiver] = useState(null);
   const supportLinks = useSupportLinks(recipient);
+  // 'points' = a points tip (3Speak Points straight to the creator's balance,
+  // lib/pointsTransfer.js): signed in, not to yourself, not a Boost, and only
+  // when the points server sends points between accounts.
+  const canPoints = !isPage && !boost && !!activetUser && activetUser !== recipient;
+  const pointsInfo = usePointsInfo(canPoints ? activetUser : null);
+  const pointsConfig = usePointsAwardsConfig(!!pointsInfo);
+  const pointsTips = canPoints && !!pointsInfo && !!pointsConfig?.transfer;
+  const [points, setPoints] = useState(String(POINTS_PRESETS[0]));
+  const [sendingPoints, setSendingPoints] = useState(false);
   // The context card (17a): the creator, and the post the tip is for.
   const post = usePostThumb(recipient, permlink, !isPage && !!permlink);
   useEffect(() => {
@@ -315,6 +328,39 @@ const TipModal = ({ recipient, permlink, memoLink, onClose, variant, boost = fal
     : t('engagement.tip.send');
   const signedIn = !!(activetUser && isLoggedIn());
   const lightningForm = step === 1 && method === 'lightning' && !invoice;
+  const pointsForm = step === 1 && method === 'points' && pointsTips;
+  const pointsNum = Math.floor(Number(points));
+
+  const handlePointsTip = async () => {
+    if (!(pointsNum >= 1)) { toast.error(t('engagement.tip.points.badAmount')); return; }
+    if (pointsNum > pointsInfo.balance) { toast.error(t('wallet.points.send.tooMany', { n: formatNumber(pointsInfo.balance) })); return; }
+    setSendingPoints(true);
+    try {
+      const outcome = await sendPoints({
+        user: activetUser,
+        to: recipient,
+        amount: pointsNum,
+        // The tip names the post it was for (its author is the receiver).
+        post: permlink && /^[a-z0-9-]{1,255}$/.test(permlink) ? `${recipient}/${permlink}` : undefined,
+        sign: (ops) => broadcastWithAioha(ops, KeyTypes.Posting),
+        onPending: () => toast.message(t('wallet.points.send.pending')),
+      });
+      if (!outcome.ok) {
+        if (outcome.code === 'sign' && /cancel|reject|denied/i.test(outcome.message || '')) return;
+        toast.error(outcome.code === 'insufficient'
+          ? t('wallet.points.send.tooMany', { n: formatNumber(pointsInfo.balance) })
+          : outcome.message || t('wallet.points.send.failed'));
+        return;
+      }
+      setAmount(String(pointsNum));
+      setCurrency(t('engagement.tip.points.unit'));
+      setStep(2);
+    } catch (err) {
+      toast.error(err?.message || t('wallet.points.send.failed'));
+    } finally {
+      setSendingPoints(false);
+    }
+  };
   const hiveForm = step === 1 && method === 'hive' && !isPage && signedIn;
 
   // The buttons that finish the form: the dialog's footer, or the end of the
@@ -334,6 +380,21 @@ const TipModal = ({ recipient, permlink, memoLink, onClose, variant, boost = fal
           </span>
         </div>
         <Button variant="primary" size={48} block className="dlg-main tip-v2__send" trailing="volunteer_activism" onClick={handleSubmitTransfer}>{sendLabel}</Button>
+      </>
+    );
+  } else if (pointsForm) {
+    actions = (
+      <>
+        <div className="dlg-note tip-v2__note">
+          <span>{t('engagement.tip.points.paidIn')}</span>
+          <span className="tip-v2__balance">
+            <span>{t('engagement.tip.points.yours')}</span>
+            <span className="num">{formatNumber(pointsInfo.balance)}</span>
+          </span>
+        </div>
+        <Button variant="primary" size={48} block className="dlg-main tip-v2__send" trailing="toll" loading={sendingPoints} disabled={sendingPoints} onClick={handlePointsTip}>
+          {pointsNum >= 1 ? t('wallet.points.send.button', { n: formatNumber(pointsNum) }) : t('engagement.tip.send')}
+        </Button>
       </>
     );
   } else if (lightningForm) {
@@ -364,6 +425,7 @@ const TipModal = ({ recipient, permlink, memoLink, onClose, variant, boost = fal
           options={[
             { value: 'hive', label: t('engagement.tip.methodHive') },
             { value: 'lightning', label: t('engagement.tip.methodLightning'), icon: 'bolt' },
+            ...(pointsTips ? [{ value: 'points', label: t('engagement.tip.methodPoints'), icon: 'toll' }] : []),
             ...(supportLinks.length > 0 ? [{ value: 'more', label: t('engagement.tip.methodMore') }] : []),
           ]}
         />
@@ -528,6 +590,31 @@ const TipModal = ({ recipient, permlink, memoLink, onClose, variant, boost = fal
               onChange={(e) => setMemo(e.target.value)}
               hint={boost ? t('boosts.messageHint') : memoLink ? t('engagement.tip.memoLinkNote', { link: memoLink }) : undefined}
             />
+          </div>
+        )}
+        {pointsForm && (
+          <div className="tip-v2__form">
+            <div className="v2-field">
+              <label className="v2-eyebrow" htmlFor={`${fieldId}-points`}>{t('engagement.tip.points.amountLabel')}</label>
+              <div className="v2-chips tip-v2__presets">
+                {POINTS_PRESETS.map((p) => (
+                  <Chip key={p} selected={String(p) === points} onClick={() => setPoints(String(p))}>
+                    {formatNumber(p)}
+                  </Chip>
+                ))}
+              </div>
+              <input
+                id={`${fieldId}-points`}
+                className="v2-input h48 tip-v2__big"
+                type="number"
+                min="1"
+                step="1"
+                inputMode="numeric"
+                value={points}
+                onChange={(e) => setPoints(e.target.value)}
+              />
+            </div>
+            <Banner tone="info" icon="toll">{t('engagement.tip.points.note', { recipient })}</Banner>
           </div>
         )}
         {step === 1 && method === 'more' && <OtherWays recipient={recipient} links={supportLinks} />}

@@ -35,6 +35,9 @@ vi.mock('../../../src/i18n', () => ({ t: (key) => key }))
 // Levels and the checker's own notifications (lib/notifyLevels.js) ride along in
 // useStoryNotifications; stand-ins here so the stories queries stay the only ones.
 const nl = vi.hoisted(() => ({ levels: {}, items: [], markSeen: vi.fn() }))
+// The checker's `stories` cursor (lib/notifySeen.js has its own tests).
+const seenCursor = vi.hoisted(() => ({ stories: 0 }))
+vi.mock('../../../src/lib/notifySeen', () => ({ useSeenCursor: (user, section) => seenCursor[section] || 0 }))
 vi.mock('../../../src/lib/notifyLevels', () => ({
   useNotifyLevels: () => nl.levels,
   levelOf: (levels, c) => levels[c] || 'all',
@@ -151,7 +154,7 @@ describe('useStoryCreators', () => {
     expect(result.current).toEqual({
       storyCreators: [{ username: 'bob' }], currentUserHasStory: true, currentUserStreak: 3, isLoading: false,
     })
-    expect(lastQuery().queryKey).toEqual(['stories', 'alice', true])
+    expect(lastQuery().queryKey).toEqual(['stories', 'alice', true, false])
     expect(await lastQuery().queryFn()).toBe('payload')
     expect(h.axiosGet).toHaveBeenCalledWith('https://checker.test/stories', { params: { currentuser: 'alice', nsfw: 'true' } })
   })
@@ -163,6 +166,15 @@ describe('useStoryCreators', () => {
     expect(result.current).toEqual({ storyCreators: [], currentUserHasStory: false, currentUserStreak: 0, isLoading: true })
     await lastQuery().queryFn()
     expect(h.axiosGet).toHaveBeenCalledWith('https://checker.test/stories', { params: {} })
+  })
+
+  it('asks the checker to leave AI-flagged stories out when Hide AI-generated is on', async () => {
+    h.store = { user: 'alice', showNsfw: false, hideAi: true }
+    h.axiosGet.mockResolvedValue({ data: null })
+    renderHook(() => useStoryCreators())
+    expect(lastQuery().queryKey).toEqual(['stories', 'alice', false, true])
+    await lastQuery().queryFn()
+    expect(h.axiosGet).toHaveBeenCalledWith('https://checker.test/stories', { params: { currentuser: 'alice', hideai: '1' } })
   })
 })
 
@@ -197,6 +209,22 @@ describe('useStoryNotifications', () => {
     expect(result.current.unseenCount).toBe(1)
   })
 
+  it('a story posted before the checker\'s cursor no longer lights the dot, but keeps its ring', () => {
+    seenCursor.stories = Date.parse('2026-11-28T10:00:00Z')
+    h.query = {
+      data: {
+        stories: [
+          { owner: 'bob', permlink: 'b', posted_at: '2026-11-28T09:00:00Z' },
+          { owner: 'dan', permlink: 'd', posted_at: '2026-11-28T11:00:00Z' },
+        ],
+      },
+    }
+    const { result } = renderHook(() => useStoryNotifications('me'))
+    expect(result.current.stories.map((s) => s.seen)).toEqual([false, false])
+    expect(result.current.unseenCount).toBe(1)
+    seenCursor.stories = 0
+  })
+
   it('leaves out stories of creators at Highlights or Off', () => {
     nl.levels = { bob: 'highlights', carol: 'off' }
     h.query = { data: { stories: [{ owner: 'alice', permlink: 'a' }, { owner: 'bob', permlink: 'b' }, { owner: 'carol', permlink: 'c' }] } }
@@ -222,9 +250,18 @@ describe('useStoryNotifications', () => {
     renderHook(() => useStoryNotifications(null))
     expect(lastQuery().enabled).toBe(false)
     renderHook(() => useStoryNotifications('me'))
-    expect(lastQuery()).toMatchObject({ enabled: true, queryKey: ['story-notifications', 'me', true] })
+    expect(lastQuery()).toMatchObject({ enabled: true, queryKey: ['story-notifications', 'me', true, false] })
     await lastQuery().queryFn()
     expect(h.axiosGet).toHaveBeenCalledWith('https://checker.test/stories/following', { params: { currentuser: 'me', nsfw: 'true' } })
+  })
+
+  it('passes Hide AI-generated on to the checker', async () => {
+    h.store = { hideAi: true }
+    h.axiosGet.mockResolvedValue({ data: { stories: [] } })
+    renderHook(() => useStoryNotifications('me'))
+    expect(lastQuery().queryKey).toEqual(['story-notifications', 'me', undefined, true])
+    await lastQuery().queryFn()
+    expect(h.axiosGet).toHaveBeenCalledWith('https://checker.test/stories/following', { params: { currentuser: 'me', hideai: '1' } })
   })
 })
 

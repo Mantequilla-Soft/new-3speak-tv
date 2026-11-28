@@ -24,7 +24,22 @@
     "cancelled": "Отменено, все сохраняют свои очки",
     "close": "Закрыть",
     "showResult": "Показать итог",
-    "hideResult": "Скрыть итог"
+    "hideResult": "Скрыть итог",
+    "highlightTag": "Выделено",
+    "rewardLine": "@{name} получает награду: {title}",
+    "bountyLine": "@{name} объявляет челлендж: {title} ({points} очков)",
+    "bountyDoneLine": "@{name}: выполнено «{title}» ({points} очков)",
+    "pinnedTag": "Закреплено",
+    "supporterMark": "Поддерживает канал",
+    "stickersRow": "Стикеры",
+    "memberBadgeDefault": "Участник",
+    "memberMonths": "{months} мес.",
+    "memberTitle": "{badge}: участник уже {months} мес.",
+    "memberLine": "@{name} теперь участник!",
+    "membersOnlyChat": "🔒 Сейчас писать в чат могут только участники этого канала.",
+    "membersOnlyChatOn": "Чат только для участников",
+    "membersOnlyPoll": "Только для участников",
+    "membersOnlyVote": "Голосовать могут только участники этого канала."
   },
   "replay": {
     "tab": "Повтор чата трансляции",

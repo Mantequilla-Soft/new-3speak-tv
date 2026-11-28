@@ -101,6 +101,8 @@ const EmbedStudioPage = lazyRoute(() => import("./components/embed-studio/EmbedS
 const EmbedThumbnail = lazyRoute(() => import("./components/embed-studio/EmbedThumbnail"), "./components/embed-studio/EmbedThumbnail");
 const YoutubeImportPage = lazyRoute(() => import("./page/YoutubeImportPage"), "./page/YoutubeImportPage");
 const Automations = lazyRoute(() => import("./page/Automations"), "./page/Automations");
+// Channel memberships: the creator's studio page (prices, colour, perks, paid playlists).
+const Memberships = lazyRoute(() => import("./page/Memberships"), "./page/Memberships");
 const Narrate = lazyRoute(() => import("./page/Narrate"), "./page/Narrate");
 // /youtube-import → /import, keeping ?platform= / ?mode=.
 function OldImportRedirect() {
@@ -226,6 +228,7 @@ const EditorModal = lazy(() => import("./components/modal/EditorModal"));
 // 🔒 What a free account gets instead of the landscape video editor (SDK upsell, lazy)
 const LandscapeEditorUpsell = lazy(() => import("./components/ProUpsell/LandscapeEditorUpsell"));
 const ChangelogModal = lazy(() => import("./components/Changelog/ChangelogModal"));
+const PointsIntro = lazy(() => import("./components/PointsIntro/PointsIntro"));
 const GraduationPrompt = lazy(() => import("./components/Incubation/GraduationPrompt"));
 const BacklogPrompt = lazy(() => import("./components/Incubation/BacklogPrompt"));
 const IncubationWelcome = lazy(() => import("./components/Incubation/IncubationWelcome"));
@@ -820,6 +823,8 @@ function App() {
       />
       <LazyBoundary name="changelog"><ChangelogModal /></LazyBoundary>
       <AnnouncementModal />
+      {/* Once per account: what 3Speak Points are (waits for the popups above). */}
+      {authenticated && <LazyBoundary name="points-intro"><PointsIntro /></LazyBoundary>}
       <EmbedCodeHost />
       <SupportModal />
       <CookieConsent />
@@ -886,6 +891,7 @@ function App() {
               {/* 🤖 Automations: closed beta, the page itself says so to anyone outside it. */}
               <Route path="/automations" element={<Automations />} />
               <Route path="/automations/:id" element={<Automations />} />
+              <Route path="/memberships" element={<Memberships />} />
               <Route path="/narrate" element={<Narrate />} />
               <Route path="/narrate/:permlink" element={<Narrate />} />
               <Route path="/trend" element={<Trend />} />

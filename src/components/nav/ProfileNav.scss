@@ -205,6 +205,18 @@
   padding: 0 14px;
 }
 .pn-meter { min-width: 0; }
+// With a points balance: a third column (no bar, points have no top). The two
+// bars and the points take a third of the menu each (owner 2026-11-28).
+.pn-meters.has-points {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 12px;
+}
+.pn-meter.is-points {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  strong { color: var(--cyan); }
+}
 .pn-meter-head {
   display: flex;
   align-items: baseline;

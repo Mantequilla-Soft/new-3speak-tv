@@ -90,6 +90,15 @@
       "stopped": "मासिक सपोर्ट रोक दिया गया",
       "stopFailed": "रोका नहीं जा सका: {{message}}",
       "successNote": "अगला भुगतान 30 दिन में अपने-आप जाएगा।"
+    },
+    "methodPoints": "पॉइंट",
+    "points": {
+      "amountLabel": "टिप के पॉइंट",
+      "note": "पॉइंट सीधे @{{recipient}} के 3Speak Points में जाते हैं।",
+      "paidIn": "3Speak Points से भुगतान",
+      "yours": "आपके पॉइंट",
+      "unit": "पॉइंट",
+      "badAmount": "कम से कम 1 पॉइंट टिप दें।"
     }
   },
   "cardMenu": {
@@ -115,10 +124,8 @@
     "saveFailed": "गेस्ट लिस्ट सेव नहीं हो सकी",
     "invalidAccounts": "ये सही Hive अकाउंट नहीं हैं: {{names}}",
     "title": "🔒 गेस्ट लिस्ट",
-    "hint": "ये अकाउंट 3Speak Pro के बिना देख सकते हैं। यह लिस्ट हमारे सर्वर पर प्राइवेट रहती है, आपकी पोस्ट में कभी पब्लिश नहीं होती।",
     "notRegistered": "यह वीडियो अभी प्रोसेस हो रहा है। प्रोसेस होने के बाद भी आप लिस्ट एडिट कर सकते हैं।",
     "placeholder": "username, another.user",
-    "empty": "अभी कोई नहीं। इसे सिर्फ़ Pro सब्सक्राइबर देख सकते हैं।",
     "removeAria": "{{name}} को हटाएँ"
   },
   "voters": {

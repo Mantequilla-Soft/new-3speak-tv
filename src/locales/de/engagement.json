@@ -90,6 +90,15 @@
       "stopped": "Monatliche Unterstützung beendet",
       "stopFailed": "Konnte nicht beendet werden: {{message}}",
       "successNote": "Die nächste Zahlung geht in 30 Tagen von selbst raus."
+    },
+    "methodPoints": "Punkte",
+    "points": {
+      "amountLabel": "Punkte als Trinkgeld",
+      "note": "Die Punkte gehen direkt an die 3Speak Points von @{{recipient}}.",
+      "paidIn": "Bezahlt mit 3Speak Points",
+      "yours": "Deine Punkte",
+      "unit": "Punkte",
+      "badAmount": "Gib mindestens 1 Punkt."
     }
   },
   "cardMenu": {
@@ -115,10 +124,8 @@
     "saveFailed": "Die Gästeliste konnte nicht gespeichert werden",
     "invalidAccounts": "Keine gültigen Hive-Konten: {{names}}",
     "title": "🔒 Gästeliste",
-    "hint": "Diese Konten können ohne 3Speak Pro zuschauen. Die Liste bleibt privat auf unseren Servern und wird nie in deinem Post veröffentlicht.",
     "notRegistered": "Dieses Video ist noch nicht fertig verarbeitet. Sobald es so weit ist, kannst du die Liste trotzdem bearbeiten.",
     "placeholder": "benutzername, anderer.nutzer",
-    "empty": "Noch niemand. Nur Pro-Abonnenten können das ansehen.",
     "removeAria": "{{name}} entfernen"
   },
   "voters": {

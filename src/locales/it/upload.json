@@ -237,7 +237,6 @@
       "invalidNames": "Nomi Hive non validi: {{names}}",
       "missingAccounts": "Account Hive inesistente: {{names}}",
       "title": "Elenco ospiti",
-      "note": "Questi account Hive possono guardare senza 3Speak Pro. L'elenco resta privato sui nostri server e non viene mai pubblicato nel tuo post, quindi nessuno può vedere con chi l'hai condiviso.",
       "placeholder": "nomeutente, altro.utente",
       "checking": "Verifica…",
       "remove": "Rimuovi {{name}}"
@@ -253,6 +252,8 @@
     "titleShort": "Titolo (facoltativo)",
     "description": "Descrizione",
     "descriptionPlaceholderShort": "Descrivi il tuo short...",
+    "chaptersHint": "Per aggiungere capitoli, incollali qui, uno per riga come \"0:00 Intro\" (almeno 3). Compariranno nel passaggio successivo, dove puoi ancora modificarli.",
+    "chaptersFound": "Capitoli trovati. Compariranno nel passaggio successivo, dove puoi ancora modificarli.",
     "descriptionPlaceholder": "Scrivi qui la descrizione del video... Supporta la formattazione markdown!",
     "tag": "Tag",
     "tagCount": "{{n}}/10 tag",
@@ -313,12 +314,7 @@
       "hintOff": "Solo banner e ticker su questo video."
     },
     "gated": {
-      "label": "Solo per i membri",
-      "info": "Cripta questo video in modo che solo gli abbonati a 3Speak Pro possano riprodurlo. Insieme al video viene pubblicata un'<b>anteprima non criptata di 10 secondi</b>, così il post mostra comunque un trailer ovunque su Hive. Titolo, descrizione e tag sono normali contenuti di un post Hive e <b>non sono criptati</b>: lo è solo il video. <b>Non è possibile modificarlo dopo il caricamento.</b>",
-      "withGuests_one": "Abbonati Pro + {{count}} ospite.",
-      "withGuests_many": "Abbonati Pro + {{count}} ospiti.",
-      "withGuests_other": "Abbonati Pro + {{count}} ospiti.",
-      "hint": "Crittografato per gli abbonati Pro. Non modificabile dopo il caricamento."
+      "label": "Solo per i membri"
     },
     "trailer": {
       "label": "Trailer del canale",
@@ -557,6 +553,9 @@
   "timeline": {
     "title": "Capitoli e link",
     "intro": "Dividi il tuo video in capitoli e aggiungi link che compaiono in alto a destra del video durante la riproduzione: altri video di 3Speak, profili Hive o qualsiasi sito web. Entrambi sono facoltativi.",
+    "descChaptersChanged": "La tua descrizione ha un nuovo elenco di capitoli. Usarlo al posto dei capitoli qui sotto?",
+    "descChaptersUse": "Usa il nuovo elenco",
+    "descChaptersKeep": "Tieni questi",
     "previewUnavailable": "Questo video non può essere riprodotto qui, ma puoi comunque inserire i tempi a mano.",
     "noPreview": "Nessuna anteprima per questo video qui. Puoi comunque inserire i tempi a mano.",
     "setNow": "Usa il tempo attuale",

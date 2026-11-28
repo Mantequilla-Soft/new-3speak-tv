@@ -136,6 +136,9 @@ describe('DraftCard: the daily publish limit', () => {
     refreshPublishQuota()
     vi.stubGlobal('fetch', vi.fn(async (url) => {
       const u = new URL(String(url))
+      // Only the publish limit is under test: the card also reads the points
+      // balance (publish one more with points), which is not a quota call.
+      if (!u.pathname.startsWith('/publish-quota/')) return { ok: false, status: 404, json: async () => ({}) }
       quotaCalls.push(u)
       const at = u.searchParams.get('at') ? Date.parse(u.searchParams.get('at')) : Date.now()
       const taken = at < freeAt

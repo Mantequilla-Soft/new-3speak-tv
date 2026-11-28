@@ -1,0 +1,269 @@
+{
+  "title": "Points shop",
+  "balance": "May {{n}} points ka.",
+  "nothing": "Walang mabibili rito sa ngayon.",
+  "failed": "Hindi ito natuloy. Subukan ulit.",
+  "loading": "Naglo-load…",
+  "open": "Buksan",
+  "bid": "Mag-bid",
+  "buyFor": "Bilhin sa {{n}} points",
+  "buyNamed": "Bilhin ang {{name}} sa {{n}} points",
+  "tabs": {
+    "pro": "Pro",
+    "style": "Style",
+    "creator": "Creator",
+    "streak": "Streak",
+    "spotlight": "Spotlight",
+    "request": "Mga request"
+  },
+  "groups": {
+    "live": "Sa mga live stream",
+    "channel": "Ang channel mo",
+    "you": "Ikaw at ang iba"
+  },
+  "items": {
+    "highlight": {
+      "row": "I-highlight ang chat message mo"
+    },
+    "readaloud": {
+      "row": "Ipabasa nang malakas sa stream ang message mo"
+    },
+    "suggestpoll": {
+      "row": "Magmungkahi ng poll sa streamer"
+    },
+    "reward": {
+      "row": "Kunin ang channel reward ng isang streamer",
+      "rate": "itinakda ng streamer"
+    },
+    "bounty": {
+      "row": "Maglagay ng points sa isang stream challenge"
+    },
+    "stickers": {
+      "row": "I-unlock ang chat stickers ng isang channel"
+    },
+    "spotlight": {
+      "row": "Mag-bid para sa home spotlight sa susunod na linggo"
+    },
+    "publishslot": {
+      "row": "Mag-publish ng isa pang video o Short ngayong araw"
+    },
+    "minutes": {
+      "row": "Mag-stream nang 30 minuto pa ngayong araw"
+    },
+    "audiolong": {
+      "row": "Mag-upload ng mas mahabang audio"
+    },
+    "story48": {
+      "row": "Panatilihin ang isang story nang 48 oras",
+      "where": "Mula sa menu ng story mo"
+    },
+    "encode": {
+      "row": "Unahin ang encode ng isang video",
+      "where": "Mula sa video mo habang naghihintay ito"
+    },
+    "proday": {
+      "row": "Isang araw ng 3Speak Pro, para sa iyo o bilang regalo"
+    },
+    "cosmetic": {
+      "row": "Kulay ng pangalan, badge, frame at theme"
+    },
+    "streakfreeze": {
+      "row": "I-freeze ang isang araw na hindi ka nag-sign in"
+    },
+    "storyfreeze": {
+      "row": "I-freeze ang isang araw na walang story"
+    },
+    "premierefront": {
+      "row": "Umupo sa front row ng isang premiere",
+      "where": "Sa countdown ng isang premiere"
+    },
+    "request": {
+      "row": "Humiling ng video sa isang creator"
+    }
+  },
+  "gift": {
+    "label": "Para kanino ito?",
+    "me": "Para sa akin",
+    "someone": "Para sa iba",
+    "to": "Hive account"
+  },
+  "pro": {
+    "title": "{{hours}} oras ng 3Speak Pro",
+    "sub": "Lahat ng meron sa Pro, mula sa mas mahabang stream hanggang sa mas malaking upload. Ang araw na binili mo habang may tumatakbong pass ay idinadagdag dito.",
+    "done": "May Pro ka para sa susunod na araw.",
+    "gifted": "Binigyan mo si @{{user}} ng isang araw ng Pro."
+  },
+  "style": {
+    "bought": "Sa iyo na ang {{name}}.",
+    "gifted": "Binigyan mo si @{{user}} ng {{name}}.",
+    "wear": "Gamitin",
+    "wearNamed": "Gamitin ang {{name}}",
+    "kinds": {
+      "color": "Kulay ng pangalan",
+      "badge": "Badge",
+      "frame": "Avatar frame",
+      "theme": "Profile theme"
+    },
+    "where": {
+      "color": "Ang pangalan mo sa live chat.",
+      "badge": "Katabi ng pangalan mo sa live chat at sa profile mo.",
+      "frame": "Sa paligid ng picture mo sa profile mo.",
+      "theme": "Ang kulay ng profile page mo."
+    }
+  },
+  "cosmetics": {
+    "color-gold": "Ginto",
+    "color-cyan": "Cyan",
+    "color-pink": "Pink",
+    "color-green": "Berde",
+    "color-violet": "Violet",
+    "badge-flame": "Apoy",
+    "badge-star": "Bituin",
+    "badge-diamond": "Diyamante",
+    "badge-crown": "Korona",
+    "frame-gold": "Gintong frame",
+    "frame-neon": "Neon frame",
+    "frame-rainbow": "Rainbow frame",
+    "theme-midnight": "Hatinggabi",
+    "theme-sunset": "Paglubog ng araw",
+    "theme-forest": "Gubat"
+  },
+  "creator": {
+    "publishslot": "Isa pang publish ngayong araw",
+    "publishslotSub": "Lampas sa daily limit mo, sa loob ng susunod na 24 oras.",
+    "publishslotDone": "Puwede kang mag-publish ng isa pa ngayong araw.",
+    "video": "Video",
+    "short": "Short",
+    "audiolong": "Mag-upload ng {{n}} minuto pang audio",
+    "audiolongSub": "Para sa isang audio upload na lampas sa libreng haba, sa loob ng {{days}} araw.",
+    "audiolongHave": "Mas mahahabang upload na handa nang gamitin: {{n}}",
+    "audiolongDone": "Puwedeng mas mahaba ang susunod mong audio upload.",
+    "minutes": "Mag-stream nang {{n}} minuto pa ngayong araw",
+    "minutesSub": "Lampas sa libreng haba ng stream, para sa mga stream mo ngayong araw.",
+    "minutesHave": "Dagdag ngayong araw: {{n}} minuto",
+    "minutesDone": "Puwedeng mas tumagal ang mga stream mo ngayong araw."
+  },
+  "streak": {
+    "login": "I-freeze ang isang araw na hindi ka nag-sign in",
+    "loginSub": "Ang streak mo: {{n}} araw. Natitirang freeze ngayong buwan: {{left}}.",
+    "loginNone": "Tuloy-tuloy ang sunod-sunod mong pag-sign in.",
+    "noGaps": "Walang araw na nalaktawan sa nakaraang dalawang linggo.",
+    "story": "I-freeze ang isang araw na walang story",
+    "storySub": "Tuloy-tuloy ang story streak mo. Dalawa kada buwan.",
+    "done": "Sakop na ang {{day}}."
+  },
+  "spotlight": {
+    "title": "Home spotlight sa susunod na linggo",
+    "sub": "Ang pinakamataas na bid pagsimula ng linggo ang makakakuha ng spotlight sa home page. Matatapos ang bidding sa {{date}}. Ang bid na nalampasan ay ibinabalik agad.",
+    "top": "Pinakamataas na bid: {{n}} points",
+    "topMine": "Nangunguna ang bid mo: {{n}} points",
+    "noBids": "Wala pang bid. Magsimula sa {{n}} points.",
+    "video": "Ang video mo",
+    "videoHint": "I-paste ang link ng isa sa mga 3Speak video mo.",
+    "bid": "Ang bid mo",
+    "bidHint": "Hindi bababa sa {{n}} points.",
+    "bidN": "Mag-bid ng {{n}} points",
+    "badVideo": "I-paste ang link ng isang 3Speak video.",
+    "tooLow": "Mag-bid ng hindi bababa sa {{n}} points.",
+    "done": "Nag-bid ka ng {{n}} points.",
+    "chip": "Spotlight, mag-bid gamit ang points"
+  },
+  "request": {
+    "sub": "Mag-alok ng points para sa video na gusto mong mapanood. May {{open}} araw ang creator para gawin ito. Kapag naibigay na nila, sa kanila na ang points kapag inaprubahan mo, o pagkalipas ng {{review}} araw. Kung tumanggi sila o hindi kailanman nagbigay, babalik sa iyo ang points mo.",
+    "creator": "Creator",
+    "text": "Anong video ang gusto mo?",
+    "points": "Points na iaalok mo",
+    "send": "Mag-alok ng {{n}} points",
+    "sent": "Naipadala na ang request mo kay @{{user}}.",
+    "noText": "Sabihin kung anong video ang gusto mo.",
+    "tooFew": "Mag-alok ng hindi bababa sa {{n}} points.",
+    "lists": "Ang mga request mo",
+    "mine": "Hiniling mo",
+    "forMe": "Hiniling sa iyo",
+    "none": "Wala pang request.",
+    "deliverLabel": "Link ng video mo",
+    "deliver": "Ibigay",
+    "decline": "Tanggihan",
+    "cancel": "Bawiin",
+    "approve": "Aprubahan",
+    "autoPay": "Kusang babayaran pagkalipas ng {{days}} araw.",
+    "state": {
+      "open": "Bukas",
+      "delivered": "Naibigay",
+      "done": "Nabayaran",
+      "refunded": "Ibinalik"
+    },
+    "profileAction": "Humiling ng video gamit ang points"
+  },
+  "history": {
+    "spend": "{{thing}}",
+    "refund": "{{thing}}: ibinalik na points",
+    "payout": "{{thing}}: ibinayad sa iyo",
+    "items": {
+      "highlight": "Na-highlight na chat message",
+      "readaloud": "Message na binasa nang malakas",
+      "suggestpoll": "Iminungkahing poll",
+      "reward": "Channel reward",
+      "bounty": "Stream challenge",
+      "stickers": "Chat stickers",
+      "minutes": "Dagdag na oras ng stream",
+      "cosmetic": "Style item",
+      "proday": "Isang araw ng Pro",
+      "audiolong": "Mas mahabang audio upload",
+      "streakfreeze": "Freeze ng sign-in streak",
+      "storyfreeze": "Freeze ng story streak",
+      "request": "Video request",
+      "spotlight": "Bid sa home spotlight",
+      "publishslot": "Dagdag na publish",
+      "story48": "Story na pinanatili nang 48 oras",
+      "premierefront": "Front row ng premiere",
+      "encode": "Mas mabilis na encoding"
+    }
+  },
+  "supporters": {
+    "title": "Mga top supporter sa points ngayong buwan",
+    "badge": "Supporter: gumastos ng maraming points sa channel na ito",
+    "badgeShort": "Supporter",
+    "board": "Mga top supporter ngayong buwan",
+    "boardSub": "Kung sino ang gumastos ng pinakamaraming 3Speak Points sa mga channel ng iba.",
+    "channels": "{{n}} channel"
+  },
+  "withPoints": "{{label}} sa {{n}} points",
+  "story48": {
+    "label": "Panatilihin nang 48 oras",
+    "done": "Mananatili ang story mo nang 48 oras."
+  },
+  "encode": {
+    "label": "Unahin ang encode",
+    "done": "Susunod na sa pila ng encode ang video mo."
+  },
+  "premierefront": {
+    "label": "Umupo sa front row",
+    "done": "May upuan ka na sa front row.",
+    "title": "Front row",
+    "more": "at {{n}} pa"
+  },
+  "mode": {
+    "spend": "Gastusin",
+    "earn": "Kitain"
+  },
+  "intro": {
+    "title": "Kilalanin ang 3Speak Points",
+    "lead": "Kumikita ka ng points basta ginagamit mo ang 3Speak, at pwede mo itong ipalit sa totoong extras sa buong site.",
+    "balance": "Ang points mo:",
+    "open": "Buksan ang points ko",
+    "later": "Mamaya",
+    "earn": {
+      "title": "Kitain",
+      "text": "Manood, mag-stream, mag-chat, mag-post at panatilihin ang sign-in streak mo."
+    },
+    "spend": {
+      "title": "Gastusin",
+      "text": "I-boost ang mga streamer, kumuha ng isang araw ng Pro, cosmetics, ang home spotlight at iba pa."
+    },
+    "send": {
+      "title": "Ipadala",
+      "text": "Magpadala ng points sa mga kaibigan o mag-tip sa mga creator gamit ito."
+    }
+  }
+}

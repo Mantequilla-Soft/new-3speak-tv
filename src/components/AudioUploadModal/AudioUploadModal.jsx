@@ -57,8 +57,9 @@ import AudioClip from '../AudioClip/AudioClip';
 import { audioCategorySymbol } from '../AudioTile/audioSymbols';
 import Composer from '../common/Composer/Composer';
 import useUploadQuota from '../../hooks/useUploadQuota';
+import BuyWithPoints from '../Shop/BuyWithPoints';
 import UploadQuotaNote from '../UploadQuota/UploadQuotaNote';
-import { AUDIO_LIMIT_CODE, AUDIO_TOO_LONG_CODE, isUsedUp, uploadLimitMessage, usedUpInfo } from '../../lib/uploadQuota';
+import { AUDIO_LIMIT_CODE, AUDIO_TOO_LONG_CODE, isUsedUp, refreshUploadQuota, uploadLimitMessage, usedUpInfo } from '../../lib/uploadQuota';
 import { derivedSource, registerDerivedLater, splitRef } from '../../lib/derived';
 
 // Every toast from this module is headed "Upload"; the message becomes the
@@ -163,7 +164,10 @@ const AUDIO_EXT_RE = /\.(mp3|wav|ogg|webm|m4a|flac|aac)$/i;
 export function audioQuotaCheck(tracks, quota, done = () => false) {
   if (!quota) return { tooLong: [], over: 0, blocked: false };
   const pending = tracks.filter((tr) => !done(tr));
-  const tooLong = quota.maxSeconds ? pending.filter((tr) => Number(tr.durationSec) > quota.maxSeconds + 0.5) : [];
+  const long = quota.maxSeconds ? pending.filter((tr) => Number(tr.durationSec) > quota.maxSeconds + 0.5) : [];
+  // A longer upload bought with points covers one track up to the cap plus its extra.
+  const covered = quota.extraSeconds > 0 ? long.find((tr) => Number(tr.durationSec) <= quota.maxSeconds + quota.extraSeconds + 0.5) : null;
+  const tooLong = long.filter((tr) => tr !== covered);
   const over = Math.max(0, pending.length - quota.remaining);
   return { tooLong, over, blocked: tooLong.length > 0 || over > 0 };
 }
@@ -1941,6 +1945,10 @@ function AudioUploadModal({ isOpen, onClose, initialTrack }) {
           {stepKey === 'source' && audioQuota && (
             <UploadQuotaNote kind="audio" entry={audioQuota} user={user} warn={quotaCheck.blocked} newTab className="audio-upload-quota-note">
               {quotaCheck.tooLong.length > 0 && t('uploadLimits.tooLongTracks', { minutes: quotaMinutes })}
+              {quotaCheck.tooLong.length > 0 && (
+                <BuyWithPoints item="audiolong" label={t('shop.creator.audiolong', { n: 20 })} doneText={t('shop.creator.audiolongDone')}
+                  onDone={() => refreshUploadQuota()} className="audio-upload-quota-note__points" />
+              )}
               {quotaCheck.tooLong.length > 0 && quotaCheck.over > 0 && audioQuota.remaining > 0 && ' '}
               {quotaCheck.over > 0 && audioQuota.remaining > 0 && t('uploadLimits.tooMany', { count: audioQuota.remaining })}
             </UploadQuotaNote>

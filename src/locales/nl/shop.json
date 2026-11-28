@@ -1,0 +1,269 @@
+{
+  "title": "Puntenwinkel",
+  "balance": "Je hebt {{n}} punten.",
+  "nothing": "Er is nu niets te koop.",
+  "failed": "Dat is niet gelukt. Probeer het opnieuw.",
+  "loading": "Laden…",
+  "open": "Openen",
+  "bid": "Bieden",
+  "buyFor": "Kopen voor {{n}} punten",
+  "buyNamed": "{{name}} kopen voor {{n}} punten",
+  "tabs": {
+    "pro": "Pro",
+    "style": "Stijl",
+    "creator": "Maker",
+    "streak": "Reeksen",
+    "spotlight": "Spotlight",
+    "request": "Verzoeken"
+  },
+  "groups": {
+    "live": "In livestreams",
+    "channel": "Je kanaal",
+    "you": "Jij en anderen"
+  },
+  "items": {
+    "highlight": {
+      "row": "Laat je chatbericht opvallen"
+    },
+    "readaloud": {
+      "row": "Laat de stream je bericht voorlezen"
+    },
+    "suggestpoll": {
+      "row": "Stel de streamer een peiling voor"
+    },
+    "reward": {
+      "row": "Wissel een kanaalbeloning van een streamer in",
+      "rate": "bepaald door de streamer"
+    },
+    "bounty": {
+      "row": "Zet punten op een streamchallenge"
+    },
+    "stickers": {
+      "row": "Ontgrendel de chatstickers van een kanaal"
+    },
+    "spotlight": {
+      "row": "Bied op de spotlight van volgende week op de homepage"
+    },
+    "publishslot": {
+      "row": "Publiceer vandaag nog een video of Short"
+    },
+    "minutes": {
+      "row": "Stream vandaag 30 minuten langer"
+    },
+    "audiolong": {
+      "row": "Upload langere audio"
+    },
+    "story48": {
+      "row": "Houd een story 48 uur online",
+      "where": "Via het menu van je story"
+    },
+    "encode": {
+      "row": "Laat een video als eerste coderen",
+      "where": "Bij je video terwijl die wacht"
+    },
+    "proday": {
+      "row": "Een dag 3Speak Pro, voor jezelf of als cadeau"
+    },
+    "cosmetic": {
+      "row": "Naamkleuren, badges, randen en thema's"
+    },
+    "streakfreeze": {
+      "row": "Bevries een gemiste inlogdag"
+    },
+    "storyfreeze": {
+      "row": "Bevries een gemiste storydag"
+    },
+    "premierefront": {
+      "row": "Zit op de eerste rij bij een première",
+      "where": "Bij het aftellen van een première"
+    },
+    "request": {
+      "row": "Vraag een maker om een video"
+    }
+  },
+  "gift": {
+    "label": "Voor wie is het?",
+    "me": "Voor mij",
+    "someone": "Voor iemand anders",
+    "to": "Hive-account"
+  },
+  "pro": {
+    "title": "{{hours}} uur 3Speak Pro",
+    "sub": "Alles wat Pro heeft, van langere streams tot grotere uploads. Een dag die je koopt terwijl een pas loopt, komt erbij.",
+    "done": "Je hebt Pro voor de komende dag.",
+    "gifted": "Je gaf @{{user}} een dag Pro."
+  },
+  "style": {
+    "bought": "{{name}} is van jou.",
+    "gifted": "Je gaf @{{user}} {{name}}.",
+    "wear": "Dragen",
+    "wearNamed": "{{name}} dragen",
+    "kinds": {
+      "color": "Naamkleur",
+      "badge": "Badge",
+      "frame": "Avatarrand",
+      "theme": "Profielthema"
+    },
+    "where": {
+      "color": "Je naam in de livechat.",
+      "badge": "Naast je naam in de livechat en op je profiel.",
+      "frame": "Rond je foto op je profiel.",
+      "theme": "De kleur van je profielpagina."
+    }
+  },
+  "cosmetics": {
+    "color-gold": "Goud",
+    "color-cyan": "Cyaan",
+    "color-pink": "Roze",
+    "color-green": "Groen",
+    "color-violet": "Violet",
+    "badge-flame": "Vlam",
+    "badge-star": "Ster",
+    "badge-diamond": "Diamant",
+    "badge-crown": "Kroon",
+    "frame-gold": "Gouden rand",
+    "frame-neon": "Neonrand",
+    "frame-rainbow": "Regenboogrand",
+    "theme-midnight": "Middernacht",
+    "theme-sunset": "Zonsondergang",
+    "theme-forest": "Bos"
+  },
+  "creator": {
+    "publishslot": "Vandaag nog één keer publiceren",
+    "publishslotSub": "Boven je daglimiet, binnen de komende 24 uur.",
+    "publishslotDone": "Je kunt vandaag nog één keer publiceren.",
+    "video": "Video",
+    "short": "Short",
+    "audiolong": "Upload {{n}} minuten audio extra",
+    "audiolongSub": "Voor één audio-upload langer dan de gratis lengte, binnen {{days}} dagen.",
+    "audiolongHave": "Langere uploads klaar voor gebruik: {{n}}",
+    "audiolongDone": "Je volgende audio-upload mag langer zijn.",
+    "minutes": "Stream vandaag {{n}} minuten langer",
+    "minutesSub": "Boven de gratis streamlengte, voor de streams van vandaag.",
+    "minutesHave": "Extra vandaag: {{n}} minuten",
+    "minutesDone": "Je streams van vandaag mogen langer duren."
+  },
+  "streak": {
+    "login": "Bevries een gemiste inlogdag",
+    "loginSub": "Je reeks: {{n}} dagen. Bevriezingen over deze maand: {{left}}.",
+    "loginNone": "Houdt je inlogreeks in stand.",
+    "noGaps": "Geen gemiste dagen in de afgelopen twee weken.",
+    "story": "Bevries een gemiste storydag",
+    "storySub": "Houdt je storyreeks in stand. Twee per maand.",
+    "done": "{{day}} is gedekt."
+  },
+  "spotlight": {
+    "title": "Spotlight van volgende week op de homepage",
+    "sub": "Het hoogste bod bij de start van de week krijgt de spotlight op de homepage. Bieden sluit op {{date}}. Een overboden bod krijg je meteen terug.",
+    "top": "Hoogste bod: {{n}} punten",
+    "topMine": "Jouw bod staat voor: {{n}} punten",
+    "noBids": "Nog geen biedingen. Begin bij {{n}} punten.",
+    "video": "Je video",
+    "videoHint": "Plak de link van een van je 3Speak-video's.",
+    "bid": "Je bod",
+    "bidHint": "Minstens {{n}} punten.",
+    "bidN": "{{n}} punten bieden",
+    "badVideo": "Plak de link van een 3Speak-video.",
+    "tooLow": "Bied minstens {{n}} punten.",
+    "done": "Je bood {{n}} punten.",
+    "chip": "Spotlight, bied met punten"
+  },
+  "request": {
+    "sub": "Bied punten voor een video die je graag wilt zien. De maker heeft {{open}} dagen om hem te maken. Zodra hij geleverd is, zijn de punten van de maker als je goedkeurt, of na {{review}} dagen. Zegt de maker nee of levert die nooit, dan krijg je je punten terug.",
+    "creator": "Maker",
+    "text": "Welke video wil je?",
+    "points": "Punten die je biedt",
+    "send": "{{n}} punten bieden",
+    "sent": "Je verzoek is naar @{{user}} gestuurd.",
+    "noText": "Zeg welke video je wilt.",
+    "tooFew": "Bied minstens {{n}} punten.",
+    "lists": "Je verzoeken",
+    "mine": "Door jou gevraagd",
+    "forMe": "Aan jou gevraagd",
+    "none": "Nog geen verzoeken.",
+    "deliverLabel": "Link naar je video",
+    "deliver": "Leveren",
+    "decline": "Afwijzen",
+    "cancel": "Intrekken",
+    "approve": "Goedkeuren",
+    "autoPay": "Wordt na {{days}} dagen vanzelf uitbetaald.",
+    "state": {
+      "open": "Open",
+      "delivered": "Geleverd",
+      "done": "Betaald",
+      "refunded": "Teruggegeven"
+    },
+    "profileAction": "Vraag een video met punten"
+  },
+  "history": {
+    "spend": "{{thing}}",
+    "refund": "{{thing}}: punten terug",
+    "payout": "{{thing}}: aan jou betaald",
+    "items": {
+      "highlight": "Opvallend chatbericht",
+      "readaloud": "Voorgelezen bericht",
+      "suggestpoll": "Voorgestelde peiling",
+      "reward": "Kanaalbeloning",
+      "bounty": "Streamchallenge",
+      "stickers": "Chatstickers",
+      "minutes": "Extra streamtijd",
+      "cosmetic": "Uiterlijk",
+      "proday": "Dag Pro",
+      "audiolong": "Langere audio-upload",
+      "streakfreeze": "Bevriezing inlogreeks",
+      "storyfreeze": "Bevriezing storyreeks",
+      "request": "Videoverzoek",
+      "spotlight": "Bod op homepage-spotlight",
+      "publishslot": "Extra publicatie",
+      "story48": "Story 48 uur online",
+      "premierefront": "Eerste rij bij première",
+      "encode": "Sneller coderen"
+    }
+  },
+  "supporters": {
+    "title": "Topsupporters in punten deze maand",
+    "badge": "Supporter: gaf veel punten uit op dit kanaal",
+    "badgeShort": "Supporter",
+    "board": "Topsupporters deze maand",
+    "boardSub": "Wie de meeste 3Speak Points uitgaf op kanalen van anderen.",
+    "channels": "{{n}} kanalen"
+  },
+  "withPoints": "{{label}} voor {{n}} punten",
+  "story48": {
+    "label": "48 uur houden",
+    "done": "Je story blijft 48 uur online."
+  },
+  "encode": {
+    "label": "Eerst coderen",
+    "done": "Je video is de volgende die gecodeerd wordt."
+  },
+  "premierefront": {
+    "label": "Op de eerste rij",
+    "done": "Je hebt een plek op de eerste rij.",
+    "title": "Eerste rij",
+    "more": "en nog {{n}}"
+  },
+  "mode": {
+    "spend": "Uitgeven",
+    "earn": "Verdienen"
+  },
+  "intro": {
+    "title": "Maak kennis met 3Speak Points",
+    "lead": "Je verdient punten gewoon door 3Speak te gebruiken, en ze leveren echte extra's op de hele site.",
+    "balance": "Jouw punten:",
+    "open": "Mijn punten openen",
+    "later": "Later",
+    "earn": {
+      "title": "Verdienen",
+      "text": "Kijk, stream, chat, post en houd je inlogreeks vast."
+    },
+    "spend": {
+      "title": "Uitgeven",
+      "text": "Boost streamers, krijg een dag Pro, cosmetica, de spotlight op de startpagina en meer."
+    },
+    "send": {
+      "title": "Sturen",
+      "text": "Stuur punten naar vrienden of geef er creators een fooi mee."
+    }
+  }
+}

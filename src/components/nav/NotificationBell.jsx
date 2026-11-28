@@ -31,6 +31,9 @@ import { useStoryNotifications, markStoriesSeen } from '../../lib/stories';
 import StoryNotifications from './StoryNotifications';
 import PodcastNotifications from './PodcastNotifications';
 import { usePodcastNotifications, markPodcastNotificationsSeen } from '../../lib/podcasts';
+import PointsNotifications from './PointsNotifications';
+import { usePointsNotifications } from '../../lib/pointsNotifications';
+import { newestBySection, useMarkNotifySeen, useSeenWhileOpen } from '../../lib/notifySeen';
 import './NotificationBell.scss';
 
 // Every toast from this module is headed "Notifications"; the message becomes the
@@ -152,12 +155,22 @@ function NotificationBell() {
   // New episodes of outside podcasts the user follows ("External" on /audio); an
   // unseen one turns on the same cyan dot.
   const { episodes: podcastEpisodes, unseenCount: unseenPodcasts } = usePodcastNotifications(authenticated ? user : null);
-  // "Mark all read" clears every dot: Hive (on chain), plus stories and podcast
-  // episodes (this browser). Before, it left the cyan dot on.
-  const anythingUnread = unreadCount > 0 || unseenStories > 0 || unseenPodcasts > 0;
+  // Channel points earned (the points server); an unseen one lights the dot too.
+  const { items: pointItems, unseenCount: unseenPoints } = usePointsNotifications(authenticated ? user : null);
+  // What was seen of stories, the checker's feed, episodes and points is kept
+  // on the checker (lib/notifySeen.js), so another device shows it seen too.
+  // Opening the bell with a click (not a hover peek) sends the newest of each
+  // in one go; the rows keep their highlight until it closes.
+  const newest = newestBySection({ stories, episodes: podcastEpisodes, points: pointItems });
+  useSeenWhileOpen(authenticated ? user : null, open, newest);
+  const { markAll: markSectionsSeen } = useMarkNotifySeen(authenticated ? user : null);
+  // "Mark all read" clears every dot: Hive (on chain), plus stories, podcast
+  // episodes and points (the checker's cursors). Before, it left the cyan dot on.
+  const anythingUnread = unreadCount > 0 || unseenStories > 0 || unseenPodcasts > 0 || unseenPoints > 0;
   const markEverythingRead = () => {
     markStoriesSeen(stories);
     if (user) markPodcastNotificationsSeen(user);
+    markSectionsSeen(newest);
     if (unreadCount > 0) markAllAsRead();
   };
 
@@ -170,6 +183,7 @@ function NotificationBell() {
   }, [grouped, tab]);
   const showStories = tab === 'all' || tab === 'uploads';
   const showPods = tab === 'all' || tab === 'pods';
+  const showPoints = tab === 'all';
 
   // 3Speak detection
   const postKeys = notifications.map(getNotificationPostKey).filter(Boolean);
@@ -264,11 +278,11 @@ function NotificationBell() {
         aria-expanded={shown}
         aria-label={unseenStories
           ? t('nav.notifications.stories.ariaUnseen', { count: unseenStories })
-          : unreadCount + unseenPodcasts ? t('nav.notifications.ariaUnread', { count: unreadCount + unseenPodcasts }) : t('common.nav.notifications')}
+          : unreadCount + unseenPodcasts + unseenPoints ? t('nav.notifications.ariaUnread', { count: unreadCount + unseenPodcasts + unseenPoints }) : t('common.nav.notifications')}
         title={t('common.nav.notifications')}
       >
         <Icon name="notifications" size={24} fill={shown} />
-        {/* One cyan dot (20a) for anything new: Hive activity, stories, episodes */}
+        {/* One cyan dot (20a) for anything new: Hive activity, stories, episodes, points */}
         {anythingUnread && (
           <span className="notif-bell-dot" aria-hidden="true" />
         )}
@@ -364,10 +378,11 @@ function NotificationBell() {
           )}
 
           {showStories && <StoryNotifications stories={stories} onOpen={close} />}
-          {/* A peek is not "seen": only a dropdown opened with a click marks episodes. */}
-          {showPods && <PodcastNotifications episodes={podcastEpisodes} user={user} onOpen={close} markSeen={open} />}
+          {/* A peek is not "seen": only a dropdown opened with a click marks them (useSeenWhileOpen above). */}
+          {showPods && <PodcastNotifications episodes={podcastEpisodes} onOpen={close} />}
+          {showPoints && <PointsNotifications items={pointItems} onOpen={close} />}
 
-          {!loading && preview.length === 0 && !(showStories && stories.length) && !(showPods && podcastEpisodes.length) && (
+          {!loading && preview.length === 0 && !(showStories && stories.length) && !(showPods && podcastEpisodes.length) && !(showPoints && pointItems.length) && (
             <div className="notif-dropdown-empty">
               <Icon name="notifications_none" size={28} />
               <span>{t('nav.notifications.empty')}</span>

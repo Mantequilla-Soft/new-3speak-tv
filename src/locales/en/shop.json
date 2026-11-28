@@ -1,0 +1,269 @@
+{
+  "title": "Points shop",
+  "balance": "You have {{n}} points.",
+  "nothing": "Nothing to buy here right now.",
+  "failed": "That did not go through. Try again.",
+  "loading": "Loading…",
+  "open": "Open",
+  "bid": "Bid",
+  "buyFor": "Buy for {{n}} points",
+  "buyNamed": "Buy {{name}} for {{n}} points",
+  "tabs": {
+    "pro": "Pro",
+    "style": "Style",
+    "creator": "Creator",
+    "streak": "Streaks",
+    "spotlight": "Spotlight",
+    "request": "Requests"
+  },
+  "groups": {
+    "live": "In live streams",
+    "channel": "Your channel",
+    "you": "You and others"
+  },
+  "items": {
+    "highlight": {
+      "row": "Highlight your chat message"
+    },
+    "readaloud": {
+      "row": "Have the stream read your message aloud"
+    },
+    "suggestpoll": {
+      "row": "Suggest a poll to the streamer"
+    },
+    "reward": {
+      "row": "Redeem a streamer's channel reward",
+      "rate": "set by the streamer"
+    },
+    "bounty": {
+      "row": "Put points on a stream challenge"
+    },
+    "stickers": {
+      "row": "Unlock a channel's chat stickers"
+    },
+    "spotlight": {
+      "row": "Bid for next week's home spotlight"
+    },
+    "publishslot": {
+      "row": "Publish one more video or Short today"
+    },
+    "minutes": {
+      "row": "Stream 30 more minutes today"
+    },
+    "audiolong": {
+      "row": "Upload a longer audio"
+    },
+    "story48": {
+      "row": "Keep a Story up 48 hours",
+      "where": "From your Story's menu"
+    },
+    "encode": {
+      "row": "Encode a video first",
+      "where": "From your video while it waits"
+    },
+    "proday": {
+      "row": "A day of 3Speak Pro, for you or as a gift"
+    },
+    "cosmetic": {
+      "row": "Name colours, badges, frames and themes"
+    },
+    "streakfreeze": {
+      "row": "Freeze a missed sign-in day"
+    },
+    "storyfreeze": {
+      "row": "Freeze a missed Story day"
+    },
+    "premierefront": {
+      "row": "Sit in a premiere's front row",
+      "where": "On a premiere's countdown"
+    },
+    "request": {
+      "row": "Ask a creator for a video"
+    }
+  },
+  "gift": {
+    "label": "Who is it for?",
+    "me": "For me",
+    "someone": "For someone else",
+    "to": "Hive account"
+  },
+  "pro": {
+    "title": "{{hours}} hours of 3Speak Pro",
+    "sub": "Everything Pro has, from longer streams to bigger uploads. A day you buy while a pass is running adds on to it.",
+    "done": "You have Pro for the next day.",
+    "gifted": "You gave @{{user}} a day of Pro."
+  },
+  "style": {
+    "bought": "{{name}} is yours.",
+    "gifted": "You gave @{{user}} {{name}}.",
+    "wear": "Wear",
+    "wearNamed": "Wear {{name}}",
+    "kinds": {
+      "color": "Name colour",
+      "badge": "Badge",
+      "frame": "Avatar frame",
+      "theme": "Profile theme"
+    },
+    "where": {
+      "color": "Your name in live chat.",
+      "badge": "Next to your name in live chat and on your profile.",
+      "frame": "Around your picture on your profile.",
+      "theme": "The colour of your profile page."
+    }
+  },
+  "cosmetics": {
+    "color-gold": "Gold",
+    "color-cyan": "Cyan",
+    "color-pink": "Pink",
+    "color-green": "Green",
+    "color-violet": "Violet",
+    "badge-flame": "Flame",
+    "badge-star": "Star",
+    "badge-diamond": "Diamond",
+    "badge-crown": "Crown",
+    "frame-gold": "Gold frame",
+    "frame-neon": "Neon frame",
+    "frame-rainbow": "Rainbow frame",
+    "theme-midnight": "Midnight",
+    "theme-sunset": "Sunset",
+    "theme-forest": "Forest"
+  },
+  "creator": {
+    "publishslot": "One more publish today",
+    "publishslotSub": "Past your daily limit, within the next 24 hours.",
+    "publishslotDone": "You can publish one more today.",
+    "video": "Video",
+    "short": "Short",
+    "audiolong": "Upload {{n}} more minutes of audio",
+    "audiolongSub": "For one audio upload past the free length, within {{days}} days.",
+    "audiolongHave": "Longer uploads ready to use: {{n}}",
+    "audiolongDone": "Your next audio upload can be longer.",
+    "minutes": "Stream {{n}} more minutes today",
+    "minutesSub": "Past the free stream length, for today's streams.",
+    "minutesHave": "Extra today: {{n}} minutes",
+    "minutesDone": "Your streams today can run longer."
+  },
+  "streak": {
+    "login": "Freeze a missed sign-in day",
+    "loginSub": "Your streak: {{n}} days. Freezes left this month: {{left}}.",
+    "loginNone": "Keeps your sign-in streak going.",
+    "noGaps": "No missed days in the last two weeks.",
+    "story": "Freeze a missed Story day",
+    "storySub": "Keeps your Story streak going. Two a month.",
+    "done": "{{day}} is covered."
+  },
+  "spotlight": {
+    "title": "Next week's home spotlight",
+    "sub": "The top bid when the week starts gets the spotlight on the home page. Bidding ends {{date}}. A bid that is beaten comes back right away.",
+    "top": "Top bid: {{n}} points",
+    "topMine": "Your bid leads: {{n}} points",
+    "noBids": "No bids yet. Start at {{n}} points.",
+    "video": "Your video",
+    "videoHint": "Paste the link of one of your 3Speak videos.",
+    "bid": "Your bid",
+    "bidHint": "At least {{n}} points.",
+    "bidN": "Bid {{n}} points",
+    "badVideo": "Paste the link of a 3Speak video.",
+    "tooLow": "Bid at least {{n}} points.",
+    "done": "You bid {{n}} points.",
+    "chip": "Spotlight, bid with points"
+  },
+  "request": {
+    "sub": "Offer points for a video you would like to see. The creator has {{open}} days to make it. Once they deliver, the points are theirs when you approve, or after {{review}} days. If they say no or never deliver, your points come back.",
+    "creator": "Creator",
+    "text": "What video would you like?",
+    "points": "Points you offer",
+    "send": "Offer {{n}} points",
+    "sent": "Your request went to @{{user}}.",
+    "noText": "Say what video you would like.",
+    "tooFew": "Offer at least {{n}} points.",
+    "lists": "Your requests",
+    "mine": "Asked by you",
+    "forMe": "Asked of you",
+    "none": "No requests yet.",
+    "deliverLabel": "Link to your video",
+    "deliver": "Deliver",
+    "decline": "Turn down",
+    "cancel": "Take it back",
+    "approve": "Approve",
+    "autoPay": "Paid on its own after {{days}} days.",
+    "state": {
+      "open": "Open",
+      "delivered": "Delivered",
+      "done": "Paid",
+      "refunded": "Returned"
+    },
+    "profileAction": "Request a video with points"
+  },
+  "history": {
+    "spend": "{{thing}}",
+    "refund": "{{thing}}: points back",
+    "payout": "{{thing}}: paid to you",
+    "items": {
+      "highlight": "Highlighted chat message",
+      "readaloud": "Read-aloud message",
+      "suggestpoll": "Suggested poll",
+      "reward": "Channel reward",
+      "bounty": "Stream challenge",
+      "stickers": "Chat stickers",
+      "minutes": "Extra stream time",
+      "cosmetic": "Cosmetic",
+      "proday": "Day of Pro",
+      "audiolong": "Longer audio upload",
+      "streakfreeze": "Sign-in streak freeze",
+      "storyfreeze": "Story streak freeze",
+      "request": "Video request",
+      "spotlight": "Home spotlight bid",
+      "publishslot": "Extra publish",
+      "story48": "Story kept 48 hours",
+      "premierefront": "Premiere front row",
+      "encode": "Faster encoding"
+    }
+  },
+  "supporters": {
+    "title": "Top supporters in points this month",
+    "badge": "Supporter: spent a lot of points on this channel",
+    "badgeShort": "Supporter",
+    "board": "Top supporters this month",
+    "boardSub": "Who spent the most 3Speak Points on other people's channels.",
+    "channels": "{{n}} channels"
+  },
+  "withPoints": "{{label}} for {{n}} points",
+  "story48": {
+    "label": "Keep it 48 hours",
+    "done": "Your Story stays up 48 hours."
+  },
+  "encode": {
+    "label": "Encode it first",
+    "done": "Your video is next in line to encode."
+  },
+  "premierefront": {
+    "label": "Sit in the front row",
+    "done": "You have a front-row seat.",
+    "title": "Front row",
+    "more": "and {{n}} more"
+  },
+  "mode": {
+    "spend": "Spend",
+    "earn": "Earn"
+  },
+  "intro": {
+    "title": "Meet 3Speak Points",
+    "lead": "You earn points just by using 3Speak, and they buy you real extras across the site.",
+    "balance": "Your points:",
+    "open": "Open my points",
+    "later": "Later",
+    "earn": {
+      "title": "Earn",
+      "text": "Watch, stream, chat, post and keep your sign-in streak."
+    },
+    "spend": {
+      "title": "Spend",
+      "text": "Boost streamers, get a day of Pro, cosmetics, the home spotlight and more."
+    },
+    "send": {
+      "title": "Send",
+      "text": "Send points to friends or tip creators with them."
+    }
+  }
+}

@@ -204,6 +204,10 @@
       "title": "Itago ang mga AI-generated na video",
       "desc": "Mula sa awtomatikong check, may ilang puwedeng makalusot"
     },
+    "hideWarmup": {
+      "title": "Itago ang mga warm-up user",
+      "desc": "Hindi isinasama sa mga feed ang mga bagong user na wala pa sa Hive"
+    },
     "privateMode": {
       "title": "Private mode",
       "desc": "Huwag isama ang bansa mo sa stats ng mga creator. Hindi namin kailanman sine-save ang IP mo."

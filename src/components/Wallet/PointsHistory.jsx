@@ -1,10 +1,23 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { Button, EmptyState, Icon } from '../v2/ui';
 import { cx } from '../v2/helpers';
 import { formatDate, formatNumber, formatTimeAgoCompact } from '../../i18n';
-import { POINTS_KIND, fetchPointsHistory } from './channelPoints';
+import { POINTS_KIND, fetchPointsHistory, pointsKindLabel, pointsPromoteRef, pointsRefLink } from './channelPoints';
+import { SHOP_ICON, shopRefOf } from '../../lib/shopItems';
 import Skeleton from './Skeleton';
+
+/** The link under a movement whose ref is a post, an account, a playlist or a community. */
+function RefLink({ link }) {
+  const { t } = useTranslation();
+  if (!link) return null;
+  if (link.type === 'post') return <Link to={`/watch?v=${link.author}/${link.permlink}`}>{t('wallet.points.openVideo')}</Link>;
+  if (link.type === 'user') return <Link to={`/@${link.user}`}>{t('wallet.points.openProfile')}</Link>;
+  if (link.type === 'playlist') return <Link to={`/playlist/${encodeURIComponent(link.id)}`}>{t('wallet.points.openPlaylist')}</Link>;
+  if (link.type === 'community') return <Link to={`/community/${link.id}`}>{t('wallet.points.openCommunity')}</Link>;
+  return null;
+}
 
 /**
  * The channel points movements, as the wallet's Activity list draws them (its
@@ -12,7 +25,7 @@ import Skeleton from './Skeleton';
  * on Hive, "Show more" paging back.
  */
 export default function PointsHistory({ user, ttlDays }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [items, setItems] = useState(null);
   const [next, setNext] = useState(null);
   const [failed, setFailed] = useState(false);
@@ -52,15 +65,32 @@ export default function PointsHistory({ user, ttlDays }) {
         const k = POINTS_KIND[it.kind] || POINTS_KIND.watch;
         const up = it.delta > 0;
         const at = new Date(it.at);
+        // Points spent on promoting a video (or given back when that failed).
+        const promo = pointsPromoteRef(it);
+        // Points shop spends, their refunds and what a held order paid out.
+        const shop = promo ? null : shopRefOf(it.ref);
+        const thing = shop && t(`shop.history.items.${shop.item}`, { defaultValue: t('shop.title') });
+        const label = promo
+          ? t(it.kind === 'refund' ? 'wallet.points.history.promoteRefund' : 'wallet.points.history.promote', { user: promo.author })
+          : shop ? t(it.kind === 'refund' ? 'shop.history.refund' : it.kind === 'payout' ? 'shop.history.payout' : 'shop.history.spend', { thing })
+            : pointsKindLabel(t, i18n, it, ttlDays);
+        const link = promo || shop ? null : pointsRefLink(it);
+        const icon = promo && it.kind !== 'refund' ? 'campaign'
+          : shop && it.kind === 'spend' ? (SHOP_ICON[shop.item] || 'shopping_bag')
+            : (up && k.iconIn) || k.icon;
         return (
           <div key={it.id} className="trx__row">
-            <span className={cx('trx__icon', up && 'is-in')}><Icon name={k.icon} size={24} /></span>
+            <span className={cx('trx__icon', up && 'is-in')}><Icon name={icon} size={24} /></span>
             <div className="trx__body">
-              <b>{t(`wallet.points.history.${k.key}`, { user: it.ref || '', days: ttlDays })}</b>
+              <b>{label}</b>
               <span>
                 <time dateTime={at.toISOString()} title={formatDate(at, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}>
                   {formatTimeAgoCompact(at)}
                 </time>
+                {promo && (
+                  <> · <Link to={`/watch?v=${promo.author}/${promo.permlink}`}>{t('wallet.points.openVideo')}</Link></>
+                )}
+                {link && <> · <RefLink link={link} /></>}
                 {it.tx && (
                   <> · <a href={`https://hivehub.dev/tx/${it.tx}`} target="_blank" rel="noopener noreferrer">{t('wallet.points.onHive')}</a></>
                 )}

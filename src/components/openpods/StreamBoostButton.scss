@@ -212,3 +212,6 @@ div.hh-boost-dialog {
   .hh-btn--primary { background: var(--accent); color: var(--on-accent); font-weight: 900; }
   .hh-btn--secondary { background: var(--surface-2); color: var(--text); }
 }
+
+// "Use points" (StreamPointsButton.jsx): the site draws the tile, the SDK's own trigger stays hidden.
+.stream-points-btn__sdk { display: none !important; }
