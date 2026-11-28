@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.207',
+    category: 'notifications',
+    date: '2026-11-28',
+    summary: 'Points you earn now show up in the notification bell, and what you have seen there stays seen on your other devices too.',
+  },
+  {
     version: '2.0.202',
     category: 'upload',
     date: '2026-11-28',
