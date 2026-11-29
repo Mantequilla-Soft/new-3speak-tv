@@ -18,6 +18,18 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.213',
+    category: 'general',
+    date: '2026-11-29',
+    summary: 'More pages now show loading placeholders instead of a spinner, including podcasts, profiles, playlists, live and the watch page.',
+  },
+  {
+    version: '2.0.212',
+    category: 'general',
+    date: '2026-11-29',
+    summary: 'Covers and thumbnails now show the same dither pattern while their image loads.',
+  },
+  {
     version: '2.0.211',
     category: 'general',
     date: '2026-11-29',
