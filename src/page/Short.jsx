@@ -1608,38 +1608,10 @@ const VideoShort = () => {
      * ?v= in the URL.
      */
     const resolveSharedShort = async (sharedVideo) => {
-      // Resolve by asset permlink first; if the URL carried the Hive permlink
-      // (wave-/snap-/3speak-… shares), resolve via embed_url instead. Either
-      // way `actualShort.permlink` is the embed asset id — what the player and
-      // the /api/view endpoint need (sending the Hive permlink 404s both).
-      let actualShort = await hiveApi.findShortByPermlink(sharedVideo.permlink);
-      if (!actualShort) {
-        actualShort = await hiveApi.findShortByEmbedUrl(sharedVideo.author, sharedVideo.permlink);
-      }
-      // findShort* only scans the shorts feed, so a direct-linked short that
-      // isn't in the feed (or is beyond the scanned pages) isn't found and we
-      // fall back to "@author/<assetId>" — which can't resolve the Hive post
-      // (breaks edit/vote). The checker's /videodetails authoritatively maps
-      // the asset id → embed_url + Hive permlink, so use it as a fallback.
-      if (!actualShort) {
-        try {
-          const d = await fetch(`${import.meta.env.VITE_CHECKER_URL}/videodetails/${sharedVideo.author}/${sharedVideo.permlink}`).then(r => (r.ok ? r.json() : null));
-          if (d && d.owner && d.embed_url) {
-            actualShort = {
-              owner: d.owner,
-              permlink: d.permlink,
-              embed_url: d.embed_url,
-              thumbnail_url: d.thumbnail_url || '',
-              views: d.views || 0,
-              createdAt: d.createdAt || new Date().toISOString(),
-              embed_title: d.embed_title || d.hive_title || '',
-              // An expired story is in no feed, so this is how a direct link learns it.
-              story: d.story === true,
-              story_expires_at: d.story_expires_at || null,
-            };
-          }
-        } catch { /* ignore — falls through to the minimal shortItem below */ }
-      }
+      // One lookup for either kind of permlink (asset id or Hive permlink, as
+      // shares use). `actualShort.permlink` is the embed asset id, what the
+      // player and the /api/view endpoint need (the Hive permlink 404s both).
+      const actualShort = await hiveApi.findShortForLink(sharedVideo.author, sharedVideo.permlink);
       const shortItem = actualShort || {
         owner: sharedVideo.author,
         permlink: sharedVideo.permlink,
@@ -1931,7 +1903,7 @@ const VideoShort = () => {
     setShortNavLoading(true);
     (async () => {
       try {
-        const shortEntry = await hiveApi.findShortByPermlink(targetPermlink);
+        const shortEntry = await hiveApi.findShortForLink(targetAuthor, targetPermlink);
         const shortItem = shortEntry || {
           owner: targetAuthor,
           permlink: targetPermlink,
