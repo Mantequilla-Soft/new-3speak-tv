@@ -18,6 +18,24 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.211',
+    category: 'general',
+    date: '2026-11-29',
+    summary: 'Loading placeholders now fill with a flickering ░▒▓ dither pattern while content loads.',
+  },
+  {
+    version: '2.0.210',
+    category: 'shorts',
+    date: '2026-11-29',
+    summary: 'Tap the 3Speak logo on the Shorts loading screen to go straight to the home screen.',
+  },
+  {
+    version: '2.0.209',
+    category: 'shorts',
+    date: '2026-11-29',
+    summary: 'Reopening the app on Shorts is much faster: the short you were watching now loads with one quick lookup.',
+  },
+  {
     version: '2.0.207',
     category: 'notifications',
     date: '2026-11-28',
