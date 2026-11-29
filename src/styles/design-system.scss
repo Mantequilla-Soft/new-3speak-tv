@@ -415,6 +415,15 @@ p { text-wrap: pretty; }
 }
 .v2-media-pill { position: absolute; @include v2.scrim-pill; &.is-br { right: 6px; bottom: 6px; } &.is-tl { left: 6px; top: 6px; } &.is-tr { right: 6px; top: 6px; } &.is-bl { left: 6px; bottom: 6px; } &.is-live { background: var(--accent); color: var(--on-accent); } }
 .v2-skeleton { @include v2.thumb-placeholder; border-radius: var(--r-md); &.is-line { height: 12px; border-radius: 6px; } }
+// A placeholder drawn by utils/ditherSkeleton.js: a flat tint under its canvas of
+// block characters replaces the stripes and the pulse. Set by the driver, so it
+// has to win over each skeleton's own background and animation.
+.is-dither {
+  overflow: hidden;
+  background: color-mix(in srgb, var(--text) 6%, transparent) !important;
+  animation: none !important;
+  > canvas.dither-skeleton { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; border-radius: inherit; }
+}
 .v2-dock { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 60px; min-width: 0; padding: 0 6px; border-radius: var(--r-lg); border: 0;
   background: var(--surface-2); color: var(--text); font-size: 10px; font-weight: 700; cursor: pointer; font-family: inherit;
   transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);

@@ -70,6 +70,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { Provider } from 'react-redux'; // Importing the Provider from react-redux
 import Bootstrap from './components/EmergencyScreen/Bootstrap';
 import { resumePendingSupports } from './lib/supports';
+import { startDitherSkeletons } from './utils/ditherSkeleton';
 // The v2 design system (tokens, base, .v2-* primitives) loads first; every
 // other stylesheet builds on it. See src/styles/design-system.scss.
 import './styles/design-system.scss';
@@ -153,6 +154,9 @@ ensurePlayerUrl();
 // slow or failed language download renders in English and swaps when it lands,
 // never a blank page.
 Promise.race([languageReady, new Promise((r) => setTimeout(r, 1500))]).finally(boot);
+// Loading placeholders fill with the dither animation (utils/ditherSkeleton.js):
+// one driver for every skeleton in the app, watching for new ones as they mount.
+startDitherSkeletons();
 // Tip reports that a reload or a closed tab cut short (see lib/supports.js), on
 // every page, not just the watch page. After first paint, off the critical path.
 setTimeout(resumePendingSupports, 3000);
