@@ -155,8 +155,20 @@ function Follower({ count = {}, username }) {
       />
 
       {isLoading ? (
-        <div className="follower-loading" role="status" aria-label={t('common.status.loading')}>
-          <Icon name="progress_activity" size={28} className="v2-spin" />
+        // The eyebrow and a page of rows, their boxes empty (avatar, two lines).
+        <div className="follower-skeleton" aria-busy="true" aria-label={t('common.status.loading')}>
+          <div className="follower-skel-eyebrow" aria-hidden="true" />
+          <div className="users-grid" aria-hidden="true">
+            {Array.from({ length: 12 }, (_, i) => (
+              <div className="user-card user-card--skeleton" key={i}>
+                <span className="user-avatar" />
+                <span className="user-text">
+                  <span className="follower-skel-line follower-skel-line--name" />
+                  <span className="follower-skel-line" />
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       ) : users.length === 0 ? (
         <p className="follower-empty">

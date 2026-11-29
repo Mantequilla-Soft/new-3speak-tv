@@ -31,6 +31,7 @@ vi.mock('../../../src/lib/translatorApi', () => ({ isTranslatorName: async () =>
 vi.mock('../../../src/components/LeaderboardBadges/LeaderboardBadges', () => ({ default: () => <a href="/leaderboard?board=views">Top 10 views</a> }))
 vi.mock('../../../src/utils/pwaInstall', () => ({ usePwaInstall: () => m.pwa }))
 vi.mock('../../../src/context/ChatContext', () => ({ useChat: () => ({ ready: false, warmup: false }) }))
+vi.mock('../../../src/lib/shareBountyApi', () => ({ useShareEarnOpen: () => m.shareEarn !== false }))
 vi.mock('../../../src/components/Wallet/channelPoints', () => ({ usePointsInfo: (u) => (u && m.points != null ? { balance: m.points } : null) }))
 vi.mock('../../../src/hooks/useServerUnread', () => ({ useServerUnread: () => ({ unreadCount: 0 }) }))
 vi.mock('../../../src/components/SettingsModal/SettingsModal', () => ({ default: ({ isOpen }) => (isOpen ? <div role="dialog" aria-label="Settings" /> : null) }))
@@ -134,7 +135,7 @@ describe('the account menu', () => {
     const { user, menu } = mount()
     const head = (name) => screen.getByRole('button', { name: new RegExp(`^${name}`) })
     expect(head('Creator tools')).toHaveAttribute('aria-expanded', 'true')
-    expect(head('Community')).toHaveTextContent('Groups, Live, Chat, Rankings, Weekly challenge')
+    expect(head('Community')).toHaveTextContent('Groups, Live, Chat, Rankings, Weekly challenge, Share & earn')
     expect(head('Help and 3Speak')).toHaveTextContent('About 3Speak, FAQ, Discord, X, Telegram')
     await openFolder(user, 'Community')
     expect(head('Community')).toHaveAttribute('aria-expanded', 'true')
@@ -142,10 +143,20 @@ describe('the account menu', () => {
     expect(within(menu()).queryByRole('menuitem', { name: 'Analytics' })).toBeNull()
     expect(within(menu()).getByRole('menuitem', { name: 'Rankings' })).toHaveAttribute('href', '/leaderboard')
     expect(within(menu()).getByRole('menuitem', { name: 'Weekly challenge' })).toHaveAttribute('href', '/challenge')
+    expect(within(menu()).getByRole('menuitem', { name: 'Share & earn' })).toHaveAttribute('href', '/share-earn')
     expect(within(menu()).getByRole('menuitem', { name: 'Live' })).toHaveAttribute('href', '/live')
     // Tapping the open one closes it.
     await openFolder(user, 'Community')
     expect(head('Community')).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('Share & earn is only listed once the checker has it switched on', () => {
+    m.shareEarn = false
+    mount()
+    const head = screen.getByRole('button', { name: /^Community/ })
+    expect(head).toHaveTextContent('Groups, Live, Chat, Rankings, Weekly challenge')
+    expect(head).not.toHaveTextContent('Share & earn')
+    m.shareEarn = true
   })
 
   it('keeps the folder last opened open the next time', async () => {

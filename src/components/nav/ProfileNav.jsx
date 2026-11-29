@@ -24,6 +24,7 @@ import { isTranslatorName } from '../../lib/translatorApi';
 import hiveMark from '../../assets/image/hive-mark.png';
 import { usePointsInfo } from '../Wallet/channelPoints';
 import { formatNumber } from '../../i18n';
+import { useShareEarnOpen } from '../../lib/shareBountyApi';
 
 // Opened from the menu's Settings row: not part of the first download.
 const SettingsModal = lazy(() => import('../SettingsModal/SettingsModal'));
@@ -68,6 +69,8 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
   // the advertiser console are all things that read or spend an account that
   // does not exist yet. Showing them was offering a menu of dead ends.
   const isIncubating = !user && !!incubationHandle;
+  // Listed once the checker has Share & earn switched on.
+  const shareEarnOpen = useShareEarnOpen();
   const warmup = useWarmupProgress(isIncubating);
   const warmupNums = warmupFigures(warmup);
   const canImport = useCanImportVideos(VIDEO_IMPORT_ENABLED ? user : null);
@@ -213,6 +216,8 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
     { key: 'rankings', to: '/leaderboard', icon: 'leaderboard', label: t('app.routes.rankings') },
     // Also the way back to the challenge once its Home strip is hidden
     { key: 'challenge', to: '/challenge', icon: 'emoji_events', label: t('challenges.menuEntry') },
+    // Share & earn: videos with a pool to share and what your links earned.
+    !isIncubating && shareEarnOpen && { key: 'share-earn', to: '/share-earn', icon: 'payments', label: t('shareEarn.menuEntry') },
   ].filter(Boolean);
   const helpItems = [
     { key: 'about', to: '/about', icon: 'info', label: t('nav.aboutLink') },

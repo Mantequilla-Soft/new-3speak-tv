@@ -588,6 +588,27 @@
 
   .sp-e-loading { display: flex; justify-content: center; padding: 64px; color: var(--muted); }
 
+  // ── loading (sp-e-skeleton): the header card and the page column, empty ──
+  .sp-e-skel-box {
+    display: block;
+    border-radius: 6px;
+    @include v2.thumb-placeholder(6px);
+  }
+  .sp-e-skel-icon { flex: none; width: 40px; height: 40px; border-radius: var(--r-md); }
+  .sp-e-skel-line { width: 160px; max-width: 40vw; height: 10px; }
+  .sp-e-skel-line--title { width: 90px; height: 14px; margin-bottom: 4px; }
+  .sp-e-skel-action { width: 200px; max-width: 100%; height: 40px; border-radius: var(--r-md); }
+  .sp-e-skel-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 32px 16px;
+  }
+  .sp-e-skel-avatar { width: 96px; height: 96px; border-radius: 50%; }
+  .sp-e-skel-name { width: 180px; height: 28px; margin-bottom: 12px; border-radius: var(--r-md); }
+  .sp-e-skel-link { width: min(560px, 100%); height: 56px; border-radius: var(--r-lg); }
+
   @include v2.mobile {
     .sp-e-top-actions { width: 100%; }
     .sp-e-url { flex: 1 1 100%; height: 44px; border-radius: var(--r-lg); }

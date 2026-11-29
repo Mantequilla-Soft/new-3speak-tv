@@ -16,6 +16,7 @@ vi.mock('../../../src/utils/viewerRewards', () => ({ viewerRewardsName: async ()
 vi.mock('../../../src/lib/advertiseData', () => ({ fetchWatchToken: async (...a) => { deps.tokenArgs = a; return deps.token } }))
 vi.mock('../../../src/lib/incubation', () => ({ currentHandle: () => deps.handle }))
 const { default: useWatchDuration } = await import('../../../src/hooks/useWatchDuration.js')
+const { captureShare } = await import('../../../src/utils/shareBounty.js')
 
 let fetchMock
 let startAnswers
@@ -47,6 +48,8 @@ beforeEach(() => {
   vi.useFakeTimers({ now: 1_000_000 })
   Object.assign(deps, { meta: null, rewardName: null, token: null, handle: null, tokenArgs: null })
   store.privateMode = false
+  store.user = null
+  sessionStorage.clear()
   Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'visible' })
   startAnswers = [{ ok: true, json: async () => ({ sid: 's1', token: 't1', beatSeconds: 10 }) }]
   fetchMock = vi.fn(async (url) => (url.endsWith('/start') ? startAnswers.shift() || { ok: false } : { ok: true }))
@@ -124,6 +127,55 @@ describe('opening a session', () => {
     fetchMock.mockImplementation(async () => { throw new TypeError('Failed to fetch') })
     const h = await playing()
     expect(() => h.update({ paused: true })).not.toThrow()
+  })
+})
+
+// Share & earn: a share link (&s=) opened this video. The share is kept under the
+// URL's author/permlink (utils/shareBounty.js) and looked up with those, even
+// though the session itself opens on the embed asset.
+describe('a session opened from a share link', () => {
+  it('sends the sharer, and no token for a signed-out viewer', async () => {
+    captureShare('badadib', 'p1', 'alice')
+    deps.meta = { owner: 'asset-owner', permlink: 'asset-perm' }
+    await playing()
+    expect(bodies('/api/watch/start')[0]).toMatchObject({ owner: 'asset-owner', permlink: 'asset-perm', share: 'alice' })
+    expect(bodies('/api/watch/start')[0]).not.toHaveProperty('shareViewerToken')
+    expect(deps.tokenArgs).toBeNull()
+  })
+
+  it('a signed-in viewer also proves who watched, with a token for the asset', async () => {
+    captureShare('badadib', 'p1', 'alice')
+    deps.meta = { owner: 'asset-owner', permlink: 'asset-perm' }
+    store.user = 'dave'
+    deps.token = 'dave-proof'
+    await playing()
+    expect(deps.tokenArgs).toEqual(['asset-owner', 'asset-perm'])
+    expect(bodies('/api/watch/start')[0]).toMatchObject({ share: 'alice', shareViewerToken: 'dave-proof', viewer: null })
+    expect(bodies('/api/watch/start')[0]).not.toHaveProperty('viewerToken')
+  })
+
+  it('the sharer watching their own link sends no share at all', async () => {
+    captureShare('badadib', 'p1', 'alice')
+    store.user = 'alice'
+    deps.token = 'alice-proof'
+    await playing()
+    expect(bodies('/api/watch/start')[0]).not.toHaveProperty('share')
+    expect(bodies('/api/watch/start')[0]).not.toHaveProperty('shareViewerToken')
+    expect(deps.tokenArgs).toBeNull()
+  })
+
+  it('no share link: no share fields and no token asked for a signed-in viewer', async () => {
+    store.user = 'dave'
+    deps.token = 'dave-proof'
+    await playing()
+    expect(bodies('/api/watch/start')[0]).not.toHaveProperty('share')
+    expect(deps.tokenArgs).toBeNull()
+  })
+
+  it('a share kept for another video does not count for this one', async () => {
+    captureShare('badadib', 'other', 'alice')
+    await playing()
+    expect(bodies('/api/watch/start')[0]).not.toHaveProperty('share')
   })
 })
 

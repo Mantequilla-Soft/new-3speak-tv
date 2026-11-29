@@ -161,6 +161,14 @@
     }
   }
 
+  // Your standing while it loads (MyStanding).
+  .lb-me-skel {
+    .lb-me-skel__rank { @include v2.thumb-placeholder; flex: none; width: 44px; height: 36px; border-radius: var(--r-md); }
+    .lb-me-skel__avatar { @include v2.thumb-placeholder; flex: none; width: 44px; height: 44px; border-radius: 50%; }
+    .lb-me-skel__name { width: 120px; }
+    .lb-me-skel__value { flex: none; width: 56px; }
+  }
+
   // --- Podium (26b) ---------------------------------------------------------------
   // Three cards on one baseline, content at the foot: 240 tall, the winner 280,
   // in the middle, on its accent tint.

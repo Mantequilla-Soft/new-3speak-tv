@@ -1,0 +1,161 @@
+import axios from 'axios';
+import { useEffect, useSyncExternalStore } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { CHECKER_URL } from '../utils/config';
+
+/**
+ * Share & earn (share bounties) on the checker, routes/shareBounties.js there.
+ *
+ *   GET  /share-bounties?limit=100                 the active pools, biggest first
+ *   GET  /share-bounties/video/:author/:permlink   one video's pool, the memo to fund it
+ *   GET  /share-bounties/sharer/:name              what a sharer earned and is earning
+ *   POST /share-bounties/claim { author, permlink } after the creator's transfer
+ *
+ * The list is kept here for LIST_TTL_MS and shared by every caller: the
+ * /share-earn page, the watch page's Share button and the badge on every video
+ * card all read the same copy, so a grid of cards costs no request of its own.
+ */
+
+const BASE = `${CHECKER_URL}/share-bounties`;
+const enc = encodeURIComponent;
+export const LIST_TTL_MS = 2 * 60 * 1000;
+const TIMEOUT_MS = 12000;
+
+export async function fetchShareBounties(limit = 100) {
+  const { data } = await axios.get(BASE, { params: { limit }, timeout: TIMEOUT_MS });
+  return data;
+}
+
+export async function fetchVideoBounty(author, permlink) {
+  const { data } = await axios.get(`${BASE}/video/${enc(author)}/${enc(permlink)}`, { timeout: TIMEOUT_MS });
+  return data;
+}
+
+export async function fetchSharerEarnings(name) {
+  const { data } = await axios.get(`${BASE}/sharer/${enc(name)}`, { timeout: TIMEOUT_MS });
+  return data;
+}
+
+export async function claimShareBounty(author, permlink) {
+  const { data } = await axios.post(`${BASE}/claim`, { author, permlink }, { timeout: TIMEOUT_MS });
+  return data;
+}
+
+/* ---------- The shared list ---------- */
+
+const keyOf = (author, permlink) => `${String(author || '').toLowerCase().replace(/^@/, '')}/${permlink}`;
+const EMPTY = { loaded: false, loading: false, error: false, at: 0, bounties: [], index: new Map(), meta: null };
+let state = EMPTY;
+let inFlight = null;
+const listeners = new Set();
+
+function set(next) {
+  state = { ...state, ...next };
+  listeners.forEach((fn) => fn());
+}
+
+const isActive = (b) => !!b && (b.status ? b.status === 'active' : true) && (!b.endsAt || new Date(b.endsAt).getTime() > Date.now());
+
+/**
+ * Load the list unless the copy here is fresh. A failed load is remembered for
+ * the same time as a good one, so a checker without the route is not asked again
+ * by every card that mounts.
+ */
+export function loadShareBounties({ force = false } = {}) {
+  if (inFlight) return inFlight;
+  if (!force && state.at && Date.now() - state.at < LIST_TTL_MS) return Promise.resolve(state);
+  set({ loading: true });
+  inFlight = fetchShareBounties()
+    .then((data) => {
+      const list = Array.isArray(data?.bounties) ? data.bounties.filter(isActive) : [];
+      const index = new Map(list.map((b) => [keyOf(b.author, b.permlink), b]));
+      const meta = data ? { enabled: data.enabled === true, account: data.account, minHbd: data.minHbd, days: data.days, feePct: data.feePct } : null;
+      set({ loaded: true, loading: false, error: false, at: Date.now(), bounties: list, index, meta });
+      return state;
+    })
+    .catch(() => {
+      set({ loaded: true, loading: false, error: true, at: Date.now() });
+      return state;
+    })
+    .finally(() => { inFlight = null; });
+  return inFlight;
+}
+
+/** The active pool on a video from the shared list (no request), or null. */
+export function bountyFor(author, permlink) {
+  if (!author || !permlink) return null;
+  const b = state.index.get(keyOf(author, permlink));
+  return isActive(b) ? b : null;
+}
+
+const subscribe = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
+const snapshot = () => state;
+
+/**
+ * The shared list: `{ loaded, loading, error, bounties, meta, refresh }`.
+ * Loads it on first use and again once it is older than LIST_TTL_MS.
+ */
+export function useShareBounties(enabled = true) {
+  const s = useSyncExternalStore(subscribe, snapshot, snapshot);
+  useEffect(() => { if (enabled) loadShareBounties(); }, [enabled]);
+  return { ...s, refresh: () => loadShareBounties({ force: true }) };
+}
+
+/** The active pool on one video, from the shared list, or null. */
+export function useShareBounty(author, permlink, enabled = true) {
+  const s = useShareBounties(enabled && !!author && !!permlink);
+  if (!enabled) return null;
+  const b = s.index.get(keyOf(author, permlink));
+  return isActive(b) ? b : null;
+}
+
+/**
+ * Whether Share & earn is switched on at the checker (its SHARE_BOUNTIES_ENABLED).
+ * False until the list has loaded and said so: funding while it is off would send
+ * HBD nothing picks up, so every way in to funding waits for this.
+ */
+export function useShareEarnOpen() {
+  const s = useShareBounties();
+  return !!(s.loaded && !s.error && s.meta && s.meta.enabled === true);
+}
+
+/** For tests: forget the shared list. */
+export function _resetShareBounties() {
+  state = EMPTY;
+  inFlight = null;
+  listeners.forEach((fn) => fn());
+}
+
+/* ---------- One video, one sharer ---------- */
+
+export const videoBountyKey = (author, permlink) => ['share-bounty', 'video', author, permlink];
+export const sharerEarningsKey = (name) => ['share-bounty', 'sharer', name];
+
+export function useVideoBounty(author, permlink, enabled = true) {
+  return useQuery({
+    queryKey: videoBountyKey(author, permlink),
+    queryFn: () => fetchVideoBounty(author, permlink),
+    enabled: !!(enabled && author && permlink),
+    staleTime: 30 * 1000,
+    retry: false,
+  });
+}
+
+export function useSharerEarnings(name, enabled = true) {
+  return useQuery({
+    queryKey: sharerEarningsKey(name),
+    queryFn: () => fetchSharerEarnings(name),
+    enabled: !!(enabled && name),
+    staleTime: 60 * 1000,
+    retry: false,
+  });
+}
+
+/* ---------- Small helpers for the screens ---------- */
+
+/** Whole days left until `endsAt`, at least 0 (a pool ending in 3 hours has 1 day left). */
+export function daysLeft(endsAt, now = Date.now()) {
+  const ms = new Date(endsAt).getTime() - now;
+  if (!Number.isFinite(ms) || ms <= 0) return 0;
+  return Math.ceil(ms / (24 * 60 * 60 * 1000));
+}

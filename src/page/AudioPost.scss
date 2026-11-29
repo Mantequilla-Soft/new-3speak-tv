@@ -338,3 +338,29 @@
   @include v2.card(24);
   @include v2.mobile { padding: 16px; }
 }
+
+// ─── While it loads (AudioPostSkeleton, NotesSkeleton) ──────────────────────
+// The real layout classes with empty boxes in them; the dither driver
+// (utils/ditherSkeleton.js) animates every box of an .audio-post-skel.
+.audio-post-skel {
+  pointer-events: none;
+  .audio-post-by__avatar { box-shadow: none; }
+}
+.audio-post-skel__stack { display: flex; flex-direction: column; gap: 8px; padding-top: 2px; }
+.audio-post-skel__strip { width: 220px; max-width: 60%; }
+.audio-post-skel__eyebrow { width: 140px; }
+.audio-post-skel__title {
+  width: 90%;
+  height: 44px;
+  margin-top: 12px;
+  border-radius: var(--r-sm);
+  &.is-short { width: 55%; margin-top: 8px; }
+  @media (max-width: 1279px) { height: 36px; }
+  @include v2.mobile { height: 24px; margin-top: 8px; &.is-short { margin-top: 6px; } }
+}
+.audio-post-skel__name { width: 96px; }
+.audio-post-skel__meta { width: 72px; }
+.audio-post-skel__wave { height: 96px; margin-top: 36px; @include v2.mobile { height: 44px; margin-top: 32px; } }
+.audio-post-skel__play { width: 64px; height: 64px; border-radius: var(--r-xl); }
+.audio-post-skel__skip { width: 56px; height: 56px; border-radius: var(--r-xl); @include v2.mobile { width: 52px; height: 52px; } }
+.audio-post-skel__tabs { height: 48px; margin: 12px 12px 0; border-radius: var(--r-lg); }

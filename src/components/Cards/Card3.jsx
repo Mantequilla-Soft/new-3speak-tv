@@ -22,16 +22,18 @@ import { useState, useMemo, memo, useCallback, useRef, useEffect } from "react";
 import img from "../../assets/image/speak.jpg";
 import CardThumbnail from "./CardThumbnail";
 import { SpotlightSkeleton } from "./GridSkeleton";
+import CardSkeleton from "./CardSkeleton";
 import { fixVideoThumbnail, LANDSCAPE_LARGE } from "../../utils/fixThumbnails";
 import ProfileModal from "../modal/ProfileModal";
 import useHoverPreview from "../../hooks/useHoverPreview";
 import { useCardWindowing, useWindowedCard } from "../../hooks/useCardWindowing";
 import { AiPill } from "../AiBadge/AiBadge";
+import { useShareBounties, bountyFor } from "../../lib/shareBountyApi";
 import { aiKey, isAiFlagged, useAiFlags } from "../../utils/aiFlags";
 import { useAppStore } from "../../lib/store";
 import { useDismissals, isDismissed } from "../../utils/userFilters";
 import { useTranslation } from "react-i18next";
-import { formatDate } from "../../i18n";
+import { formatDate, formatNumber } from "../../i18n";
 import { watchPath } from '../../utils/urls';
 import { shortHeading } from '../../utils/shortTitle';
 import { surfaceForPath, useCardSeen, rememberOpenSource } from '../../lib/cardReach';
@@ -293,6 +295,9 @@ function Card3({ videos = [], loading = false, error = null, interleaveEvery = 0
   const hideAi = useAppStore((s) => s.hideAi);
   const aiKeys = useMemo(() => videos.flatMap(aiKeysFor), [videos]);
   const aiVersion = useAiFlags(aiKeys);
+  // Share & earn pools: the one shared list (lib/shareBountyApi.js), read per card
+  // below with no request of its own. Re-renders the grid when the list arrives.
+  useShareBounties(videos.length > 0);
 
   // Memoize video processing to prevent re-computing thumbnails on every render
   const processedVideos = useMemo(() => {
@@ -374,7 +379,8 @@ function Card3({ videos = [], loading = false, error = null, interleaveEvery = 0
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [featuredFirstKey]);
 
-  if (loading && videos.length === 0) return <div className="card-grid-status">{t('cards.loading')}</div>;
+  // Nothing to show yet: a page of card skeletons in the same grid.
+  if (loading && videos.length === 0) return <CardSkeleton count={shortsGrid ? 8 : 6} shorts={shortsGrid} bare={variant === 'bare'} />;
   if (error) return <div className="card-grid-status is-error" role="alert">{t('cards.error', { error })}</div>;
 
   return (
@@ -430,6 +436,9 @@ function Card3({ videos = [], loading = false, error = null, interleaveEvery = 0
               const gatedBadge = video.gated && !shortCard;
               const vodBadge = video.streamVod && !shortCard && !video._liveStream;
               const newBadge = !!isNew?.(video);
+              const shareBounty = !video._liveStream && !video._scheduled
+                ? bountyFor(cardAuthor, video.permlink) || (video.hivePermlink ? bountyFor(cardAuthor, video.hivePermlink) : null)
+                : null;
               const views = (() => {
                 // Prefer the count already in the feed payload (the only source that
                 // resolves embed videos — /views can't look them up by hive permlink).
@@ -517,7 +526,7 @@ function Card3({ videos = [], loading = false, error = null, interleaveEvery = 0
               {/* Status pills, stacked at the top-left (the options button owns
                   the top-right). LIVE and PRO are solid accent; the rest are
                   scrim pills with the tone on their icon (43c). */}
-              {(video._liveStream || video.promoted || gatedBadge || vodBadge || newBadge || badgeLabel || video.status || video.publish_type || video.unlisted) && (
+              {(video._liveStream || video.promoted || gatedBadge || vodBadge || newBadge || shareBounty || badgeLabel || video.status || video.publish_type || video.unlisted) && (
                 <div className="card-badges">
                   {/* Live tile. A group-chat (conference) room reads "LIVE CHAT";
                       a standalone stream reads "LIVE". */}
@@ -543,6 +552,13 @@ function Card3({ videos = [], loading = false, error = null, interleaveEvery = 0
                       it `promoted`, e.g. the Discover #1 card and the Promoted row. */}
                   {video.promoted && (
                     <span className="card-pill card-promoted-badge"><Icon name="campaign" size={12} fill /> {t('feeds.promoted')}</span>
+                  )}
+
+                  {/* Share & earn: HBD to earn by sharing this video (its pool). */}
+                  {shareBounty && (
+                    <span className="card-pill card-share-badge" title={t('shareEarn.card.badgeTitle')}>
+                      {t('shareEarn.card.badge', { amount: formatNumber(Number(shareBounty.funded) || 0, { maximumFractionDigits: 3 }) })}
+                    </span>
                   )}
 
                   {/* A page-wide label, cyan (First Uploads: "First", 49c) */}

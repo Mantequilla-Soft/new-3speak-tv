@@ -641,7 +641,29 @@ export default function SpotlightEditor({ username }) {
     return fn;
   }, [uploading]);
 
-  if (loading || !layout) return <div className="sp-e-loading" role="status"><Icon name="progress_activity" size={28} className="v2-spin" /></div>;
+  // Loading: the header card and the page's column (avatar, name, a stack of
+  // links), their boxes empty.
+  if (loading || !layout) {
+    return (
+      <div className="spotlight-editor sp-e-skeleton" aria-busy="true" aria-label={t('common.status.loading')}>
+        <div className="v2-card sp-e-top" aria-hidden="true">
+          <div className="sp-e-brand">
+            <span className="sp-e-skel-box sp-e-skel-icon" />
+            <span className="sp-e-brand-text">
+              <span className="sp-e-skel-box sp-e-skel-line sp-e-skel-line--title" />
+              <span className="sp-e-skel-box sp-e-skel-line" />
+            </span>
+          </div>
+          <span className="sp-e-skel-box sp-e-skel-action" />
+        </div>
+        <div className="v2-card sp-e-skel-column" aria-hidden="true">
+          <span className="sp-e-skel-box sp-e-skel-avatar" />
+          <span className="sp-e-skel-box sp-e-skel-name" />
+          {Array.from({ length: 5 }, (_, i) => <span className="sp-e-skel-box sp-e-skel-link" key={i} />)}
+        </div>
+      </div>
+    );
+  }
 
   const { theme, sections, headline } = layout;
   const selectedSection = sections.find((s) => s.id === selectedId) || null;

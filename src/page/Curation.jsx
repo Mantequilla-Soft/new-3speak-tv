@@ -1,6 +1,6 @@
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import BarLoader from '../components/Loader/BarLoader';
+import WatchedRowsSkeleton from './WatchedRowsSkeleton';
 import { Button, EmptyState, StatTile, StatusPill } from '../components/v2/ui';
 import { useAppStore } from '../lib/store';
 import { useCuration, pickLink } from '../lib/curation';
@@ -66,7 +66,7 @@ export function CurationView({ user, withSub = false }) {
         <p className="curation-page__sub">{me === user ? t('curation.page.sub', { days }) : t('curation.page.subOther', { days })}</p>
       )}
       {isLoading ? (
-        <div className="loading-more"><BarLoader /></div>
+        <WatchedRowsSkeleton stats />
       ) : isError ? (
         <div className="empty-wrap"><div className="v2-failure" role="alert"><b>{t('curation.page.loadFailed')}</b></div></div>
       ) : (

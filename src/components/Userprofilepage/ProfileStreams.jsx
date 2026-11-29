@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 import Card3 from '../Cards/Card3';
+import CardSkeleton from '../Cards/CardSkeleton';
 import { MY_VIDEOS_URL } from '../../utils/config';
 import { fetchAllEndpoints } from '../../utils/hangoutsEndpoints';
 import { useTranslation } from 'react-i18next';
@@ -100,7 +101,14 @@ export default function ProfileStreams({ user, getViewCount }) {
   });
 
   if (isLoading && !liveRooms.length) {
-    return <div className="profile-streams__empty" role="status"><Icon name="progress_activity" size={20} className="v2-spin" />{t('profile.streams.loading')}</div>;
+    // The "Past" heading pill and the VOD grid, empty. No room card: most
+    // channels have none open, so one here would vanish when the list lands.
+    return (
+      <div className="profile-streams profile-streams--skeleton" aria-busy="true" aria-label={t('common.status.loading')}>
+        <div className="profile-streams__heading" aria-hidden="true"><span className="profile-streams__skel-pill" /></div>
+        <CardSkeleton count={6} />
+      </div>
+    );
   }
 
   if (!liveRooms.length && !vods.length) {

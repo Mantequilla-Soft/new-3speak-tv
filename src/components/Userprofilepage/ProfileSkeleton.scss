@@ -1,0 +1,58 @@
+@use "../../styles/v2" as v2;
+
+// ProfileSkeleton: the empty boxes of a profile header and its tab track, on
+// the striped placeholder. Sizes follow ProfileHeader.scss and ProfileActions.scss.
+.profile-skeleton {
+  pointer-events: none;
+
+  // The ring stays neutral until we know whose avatar it is.
+  .profile-card .avatar { background: var(--border); }
+  .profile-card .avatar__inner { @include v2.thumb-placeholder; }
+
+  .profile-skel-name,
+  .profile-skel-line,
+  .profile-skel-action,
+  .profile-skel-tabs { @include v2.thumb-placeholder(6px); }
+
+  .profile-skel-name {
+    width: min(320px, 70%);
+    height: 44px;
+    border-radius: var(--r-md);
+
+    @include v2.below-wide { height: 38px; }
+    @include v2.mobile { height: 30px; }
+  }
+
+  .profile-skel-line {
+    width: min(160px, 40%);
+    height: 12px;
+    margin-top: 10px;
+    border-radius: 6px;
+  }
+
+  // Follow (the wide one) and the 64px tiles; one row of 56px on phones.
+  .profile-skel-action {
+    display: block;
+    flex: none;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--r-xl);
+
+    &--main { width: 160px; }
+
+    @include v2.mobile {
+      flex: 0 1 56px;
+      min-width: 48px;
+      height: 56px;
+      border-radius: var(--r-lg);
+
+      &--main { flex: 1 1 0; min-width: 104px; }
+    }
+  }
+
+  .profile-skel-tabs {
+    width: min(560px, 100%);
+    height: 36px;
+    border-radius: var(--r-lg);
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "title": "Delen & verdienen",
+  "menuEntry": "Delen & verdienen",
+  "sub": "Deel video's met een pot en verdien HBD voor echte weergaven.",
+  "hbd": "{{amount}} HBD",
+  "copied": "Link gekopieerd. Deel hem waar je wilt.",
+  "how": {
+    "title": "Zo werkt het",
+    "step1Title": "Kies een video",
+    "step1": "Makers zetten {{days}} dagen HBD op een video.",
+    "step2Title": "Deel je link",
+    "step2": "Kopieer je persoonlijke link en plaats hem overal.",
+    "step3Title": "Verdien HBD",
+    "step3": "Weergaven van 30 seconden of meer tellen. Aan het eind wordt de pot verdeeld naar weergaven."
+  },
+  "list": {
+    "title": "Video's om te delen",
+    "empty": "Nu geen video's om te delen",
+    "emptySub": "Kom snel terug. Makers kunnen het delen van hun eigen video's financieren.",
+    "loadFailed": "De video's om te delen konden niet worden geladen.",
+    "pool": "Pot van {{amount}} HBD",
+    "ends": "Eindigt {{when}}",
+    "views": "Weergaven: {{n}}",
+    "copy": "Kopieer mijn link",
+    "signIn": "Log in om te delen"
+  },
+  "signedOut": {
+    "title": "Log in voor je eigen links",
+    "body": "Je persoonlijke link hoort bij je Hive-account, zo tellen de weergaven voor jou.",
+    "action": "Inloggen"
+  },
+  "earnings": {
+    "title": "Je verdiensten met delen",
+    "pending": "In afwachting",
+    "paid": "Uitbetaald",
+    "active": "Loopt nu",
+    "paidList": "Uitbetaald",
+    "myViews": "Jouw weergaven: {{n}}",
+    "estimate": "Ongeveer {{amount}} HBD",
+    "paidAt": "Uitbetaald {{when}}",
+    "empty": "Nog niets. Kopieer hierboven een link om te beginnen.",
+    "loadFailed": "Je verdiensten met delen konden niet worden geladen."
+  },
+  "card": {
+    "badge": "{{amount}} HBD om te delen",
+    "badgeTitle": "Deel deze video en verdien HBD"
+  },
+  "watch": {
+    "shareAndEarn": "Delen & verdienen",
+    "note": "Pot van {{amount}} HBD, eindigt {{when}}. Weergaven via jouw link tellen voor jou.",
+    "noteSignedOut": "Pot van {{amount}} HBD, eindigt {{when}}. Log in voor je eigen link en verdien mee.",
+    "howLink": "Zo werkt het"
+  },
+  "fund": {
+    "action": "Delen financieren",
+    "actionTitle": "Zet HBD op deze video zodat mensen verdienen door hem te delen",
+    "title": "Delen financieren",
+    "intro": "Wie je video deelt, verdient HBD voor echte weergaven. Jij krijgt meer bereik.",
+    "amount": "Bedrag in HBD",
+    "min": "Minstens {{min}} HBD",
+    "rule1": "Loopt {{days}} dagen.",
+    "rule2": "3Speak houdt {{fee}}% alleen van wat wordt uitbetaald.",
+    "rule3": "HBD die niemand verdient, gaat terug naar jou.",
+    "send": "Financier met {{amount}} HBD",
+    "topUp": "{{amount}} HBD toevoegen",
+    "topUpTitle": "Meer HBD toevoegen",
+    "checking": "Betaling verstuurd. We controleren hem nu.",
+    "live": "Delen is gefinancierd. Mensen kunnen je video nu delen.",
+    "pending": "Betaling verstuurd. Het kan een paar minuten duren voor hij verschijnt.",
+    "failed": "De betaling is niet gelukt.",
+    "loadFailed": "De details van het delen konden niet worden geladen.",
+    "signIn": "Log in met je Hive-wallet om delen te financieren.",
+    "active": "Delen loopt",
+    "funded": "Gefinancierd",
+    "views": "Weergaven",
+    "sharers": "Delers",
+    "ends": "Eindigt",
+    "signNote": "Je ondertekent één HBD-overboeking naar @{{account}} in je wallet."
+  },
+  "wallet": {
+    "title": "Verdiensten met delen",
+    "sub": "Van je Delen-&-verdienen-links"
+  }
+}

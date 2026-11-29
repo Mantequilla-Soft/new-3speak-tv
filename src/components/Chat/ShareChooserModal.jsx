@@ -72,8 +72,9 @@ function AppTile({ icon, label, onClick, className }) {
  *  - onClip: optional () => void, the page's clip mode; adds the Clip tab
  *  - onClose: () => void
  *  - onGeneralShare: () => void  — the page's existing share handler
+ *  - note: optional node shown under the video (Share & earn's pool line)
  */
-export default function ShareChooserModal({ open, url, title, embed, hivePost, startAt, onClip, onClose, onGeneralShare }) {
+export default function ShareChooserModal({ open, url, title, embed, hivePost, startAt, onClip, onClose, onGeneralShare, note }) {
   const { t } = useTranslation()
   const openChat = useOpenChat()
   const { setShareDraft, backToList } = useChat()
@@ -216,6 +217,7 @@ export default function ShareChooserModal({ open, url, title, embed, hivePost, s
       {(title || post.thumbnail) && (
         <SheetContext className="share-ctx" thumb={post.thumbnail} title={title} meta={ctxPost?.author ? `@${ctxPost.author}` : undefined} />
       )}
+      {note}
       {tabs.length > 1 && (
         <Segmented className="share-tabs" size={36} label={t('common.actions.share')} value={view} onChange={pickTab} options={tabs} />
       )}

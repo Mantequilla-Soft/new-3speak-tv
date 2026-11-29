@@ -22,6 +22,9 @@ vi.mock('../../../src/lib/store', () => ({
 vi.mock('../../../src/components/Incubation/IncubatingProfile', () => ({
   default: ({ handle }) => createElement('div', null, `warm-up:${handle}`),
 }))
+vi.mock('../../../src/components/Userprofilepage/ProfileSkeleton', () => ({
+  default: () => createElement('div', null, 'profile skeleton'),
+}))
 vi.mock('../../../src/utils/lazyRoute', () => ({
   default: () => ({ user }) => createElement('div', null, `hive:${user}`),
 }))
@@ -41,6 +44,16 @@ beforeEach(() => {
 })
 
 describe('ProfileRouter', () => {
+  it('shows the profile skeleton, not a blank page, while it asks', async () => {
+    let answer
+    h.profile.mockReturnValue(new Promise((r) => { answer = r }))
+    open('waiting3')
+    expect(screen.getByText('profile skeleton')).toBeTruthy()
+    answer({ status: 'none' })
+    expect(await screen.findByText('hive:waiting3')).toBeTruthy()
+    expect(screen.queryByText('profile skeleton')).toBeNull()
+  })
+
   it('a warm-up handle with no Hive account opens the warm-up page', async () => {
     h.profile.mockResolvedValue({ status: 'incubating' })
     h.onHive.mockResolvedValue('free')

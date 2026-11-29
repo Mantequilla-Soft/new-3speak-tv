@@ -57,6 +57,15 @@
     background-repeat: no-repeat;
   }
 
+  // Loading: the size of the muted "Past" pill.
+  &__skel-pill {
+    display: block;
+    width: 64px;
+    height: 24px;
+    border-radius: var(--r-sm);
+    @include v2.thumb-placeholder(6px);
+  }
+
   &__badge {
     position: absolute;
     top: 8px;

@@ -144,12 +144,23 @@ describe('the notifications bell', () => {
     expect(within(menu).getByRole('link', { name: 'See all' })).toHaveAttribute('href', '/notifications')
   })
 
-  it('says it is loading before the first notifications arrive', async () => {
+  it('shows skeleton rows before the first notifications arrive', async () => {
     n.hive = vi.fn(() => hive({ notifications: [], unreadCount: 0, loading: true }))
     const { user } = mount()
     await openList(user)
-    expect(screen.getByText('Loading…')).toBeInTheDocument()
+    const skel = screen.getByLabelText('Loading…')
+    expect(skel).toHaveAttribute('aria-busy', 'true')
+    expect(skel.querySelectorAll('.notif-row')).toHaveLength(5)
     expect(screen.queryByText('You have no notifications yet.')).not.toBeInTheDocument()
+
+  })
+
+  it('drops the skeleton once rows are in, even while a refresh is still loading', async () => {
+    n.hive = vi.fn(() => hive({ loading: true }))
+    const { user } = mount()
+    await openList(user)
+    expect(screen.queryByLabelText('Loading…')).not.toBeInTheDocument()
+    expect(screen.getByText(msg('badadib replied to your post'))).toBeInTheDocument()
   })
 
   it('says when there is nothing yet, without a "Mark all read"', async () => {

@@ -17,6 +17,7 @@ import { parseTimeParam } from '../GlobalAudioPlayer/playerMath';
 import { fmtDuration, useDateFormat } from '../../lib/podcastFormat';
 import { getUersContent } from '../../utils/hiveUtils';
 import { DownloadButton } from '../Podcasts/PodcastBits';
+import { PodItemSkeleton } from '../Podcasts/PodSkeletons';
 import PayoutAmount from '../PayoutAmount/PayoutAmount';
 import CommentVoteTooltip from '../tooltip/CommentVoteTooltip';
 import BlogContent from '../playVideo/BlogContent';
@@ -145,7 +146,7 @@ export default function AudioItemView({ owner, id, onBack }) {
       <Icon name="arrow_back" size={18} /> {t('audio.item.back')}
     </button>
   );
-  if (isLoading) return <div className="pod-empty">{t('common.status.loading')}</div>;
+  if (isLoading) return <PodItemSkeleton />;
   if (error || !item || (item.status && item.status !== 'published')) {
     return <div className="pod-show">{back}<EmptyState className="pod-missing" icon="music_off" title={t('audio.item.missing')} /></div>;
   }

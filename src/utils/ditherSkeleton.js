@@ -7,9 +7,12 @@
  *
  * One driver for the whole app (startDitherSkeletons, from main.jsx). It finds
  * placeholders by class: an element whose class names a skeleton ("skel",
- * "Skel", "__ghost") and every empty box inside one. Each gets a canvas child
- * and the `is-dither` class (design-system.scss: a flat tint replaces the
- * stripes and the pulse). Only placeholders on screen are drawn, about 30 times
+ * "Skel", "__ghost") and every empty box inside one. Images too: an <img>
+ * still loading into a box with the striped placeholder background (the v2
+ * thumb-placeholder) shows the animation over that box until it arrives, then
+ * fades out; a failed image leaves the stripes. Each gets a canvas child and
+ * the `is-dither` class (design-system.scss: a flat tint replaces the stripes
+ * and the pulse). Only placeholders on screen are drawn, about 30 times
  * a second, nothing while the tab is hidden; with reduced motion the
  * characters stand still.
  */
@@ -110,6 +113,34 @@ export function findPlaceholders(root) {
   return found;
 }
 
+/**
+ * The box an image loads into, when it shows the striped thumb placeholder
+ * meanwhile (its own parent or the one above), or opts in with
+ * `data-dither-img`. Null for every other image: icons, logos, emoji...
+ */
+export function imageBoxOf(img) {
+  let el = img.parentElement;
+  for (let d = 0; el && d < 2; d += 1, el = el.parentElement) {
+    if (el.hasAttribute('data-dither-img')) return el;
+    if ((getComputedStyle(el).backgroundImage || '').includes('repeating-linear-gradient')) return el;
+  }
+  return null;
+}
+
+/** Images in `root` (itself included) still loading into a placeholder box: [img, box] pairs. */
+export function findLoadingImages(root) {
+  const out = [];
+  if (!root || root.nodeType !== 1) return out;
+  const imgs = root.tagName === 'IMG' ? [root] : root.querySelectorAll('img');
+  for (const img of imgs) {
+    if (img.complete || !(img.currentSrc || img.getAttribute('src') || img.getAttribute('srcset'))) continue;
+    if (img.closest('[data-no-dither]')) continue;
+    const box = imageBoxOf(img);
+    if (box) out.push([img, box]);
+  }
+  return out;
+}
+
 /** True for a light colour (the text colour of a dark theme). */
 export function isLight(color) {
   const m = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/.exec(color || '');
@@ -206,21 +237,40 @@ function draw(s, t) {
   ctx.globalAlpha = 1;
 }
 
-function attach(el) {
+function attach(el, img = null) {
   if (items.has(el)) return;
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return; // no canvas (tests, very old browsers): keep the CSS placeholder
   canvas.className = CANVAS_CLASS;
   canvas.setAttribute('aria-hidden', 'true');
-  const s = { el, canvas, ctx, n: items.size + 1, dirty: true, visible: true, staticPos: false };
+  const s = { el, img, canvas, ctx, n: items.size + 1, dirty: true, visible: true, staticPos: false };
   if (getComputedStyle(el).position === 'static') { el.style.position = 'relative'; s.staticPos = true; }
   el.classList.add('is-dither');
-  el.appendChild(canvas);
+  if (img) {
+    // Right after the image: over it while it loads, under any badge that follows.
+    if (img.parentElement === el) img.after(canvas); else el.appendChild(canvas);
+    const done = () => fadeOut(el);
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', done, { once: true });
+  } else {
+    el.appendChild(canvas);
+  }
   items.set(el, s);
   io?.observe(el);
   ro?.observe(el);
   if (!raf) raf = requestAnimationFrame(tick);
+}
+
+/** The image arrived: fade the characters out, then let go of the box. */
+function fadeOut(el) {
+  const s = items.get(el);
+  if (!s || s.fading) return;
+  s.fading = true;
+  if (reduced) { detach(el); return; }
+  s.canvas.style.transition = 'opacity .2s ease';
+  s.canvas.style.opacity = '0';
+  setTimeout(() => detach(el), 220);
 }
 
 function detach(el) {
@@ -240,8 +290,15 @@ function tick(now) {
   last = now;
   const t = now - started;
   for (const [el, s] of items) {
-    // Gone, or no longer an empty box (its content arrived in place).
-    if (!el.isConnected || [...el.children].some((c) => c !== s.canvas) || (el.textContent || '').trim()) { detach(el); continue; }
+    if (s.img) {
+      // An image box: until its image has arrived (or failed), or is gone.
+      if (!el.isConnected || !s.img.isConnected) { detach(el); continue; }
+      if (s.img.complete) { fadeOut(el); continue; }
+    } else if (!el.isConnected || [...el.children].some((c) => c !== s.canvas) || (el.textContent || '').trim()) {
+      // Gone, or no longer an empty box (its content arrived in place).
+      detach(el);
+      continue;
+    }
     if (!s.visible) continue;
     if (s.dirty) layout(s);
     if (reduced && s.drawn) continue;
@@ -252,6 +309,7 @@ function tick(now) {
 
 function scan(root) {
   for (const el of findPlaceholders(root)) attach(el);
+  for (const [img, box] of findLoadingImages(root)) attach(box, img);
 }
 
 /** Start the driver once; returns a stop function (tests, hot reload). */
@@ -281,12 +339,15 @@ export function startDitherSkeletons() {
   }
   mo = new MutationObserver((records) => {
     for (const r of records) {
-      // A theme switch (on <html>) recolours everything.
-      if (r.type === 'attributes') { for (const s of items.values()) { s.dirty = true; s.drawn = false; } continue; }
+      if (r.type === 'attributes') {
+        // A theme switch (on <html>) recolours everything; a new src loads again.
+        if (r.target === document.documentElement) { for (const s of items.values()) { s.dirty = true; s.drawn = false; } } else if (r.target.tagName === 'IMG') scan(r.target);
+        continue;
+      }
       for (const n of r.addedNodes) if (n.nodeType === 1 && !n.classList.contains(CANVAS_CLASS)) scan(n);
     }
   });
-  mo.observe(document.body, { childList: true, subtree: true });
+  mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
   scan(document.body);
   return () => {

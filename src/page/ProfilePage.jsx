@@ -37,7 +37,8 @@ import { UPLOAD_TOKEN, UPLOAD_URL } from "../utils/config";
 import "./ProfilePage.scss";
 import { useMyPlaylists } from "../hooks/useMyPlaylists";
 import { useWatchedVideosCount } from "../hooks/useWatchedVideos";
-import PlaylistCard from "../components/Cards/PlaylistCard";
+import PlaylistCard, { PlaylistCardSkeleton } from "../components/Cards/PlaylistCard";
+import CardSkeleton from "../components/Cards/CardSkeleton";
 import WatchedPlaylistCard from "../components/Cards/WatchedPlaylistCard";
 import WatchLaterPlaylistCard from "../components/Cards/WatchLaterPlaylistCard";
 import UserAudioList from "../components/Userprofilepage/UserAudioList";
@@ -743,6 +744,8 @@ function ProfilePage() {
             playlists={playlists}
             snapCount={snapCount}
             onOpenTab={selectTab}
+            videosLoading={isLoading}
+            shortsLoading={isShortsLoading}
             getContentForVideo={getContentForVideo}
             isWatched={isWatched}
             getViewCount={getViewCount}
@@ -753,7 +756,7 @@ function ProfilePage() {
             <ProfileLiveNow user={user} />
             <UpcomingPremieres owner={user} />
             {isLoading ? (
-              <BarLoader />
+              <CardSkeleton count={6} />
             ) : videoListItems.length === 0 ? (
               <ProfileEmptyState kind="video" isOwnProfile username={user} />
             ) : (
@@ -762,7 +765,7 @@ function ProfilePage() {
           </>
         ) : show === "shorts" ? (
           isShortsLoading ? (
-            <BarLoader />
+            <CardSkeleton count={8} shorts />
           ) : shortsVideos.length === 0 ? (
             <ProfileEmptyState kind="shorts" isOwnProfile username={user} />
           ) : (
@@ -772,7 +775,7 @@ function ProfilePage() {
           <MembersWall channel={user} />
         ) : show === "members" ? (
           isGatedLoading ? (
-            <BarLoader />
+            <CardSkeleton count={6} />
           ) : (
             <Card3 videos={gatedVideos} getViewCount={getViewCount} hideAuthor />
           )
@@ -802,7 +805,7 @@ function ProfilePage() {
               </Button>
             </div>
             {playlistsLoading && watchedCountLoading ? (
-              <BarLoader />
+              <PlaylistCardSkeleton />
             ) : (
               <>
                 {/* Watch Later and Watched lead the same grid as the rest (28d). */}

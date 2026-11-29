@@ -25,7 +25,7 @@ import { estimate, getUersContent, getVotePower } from "../../utils/hiveUtils";
 import ToolTip from "../tooltip/ToolTip";
 import BeneficiariesTooltip from "../tooltip/BeneficiariesTooltip";
 import { useNavigate } from "react-router-dom";
-import BarLoader from "../Loader/BarLoader";
+import SkeletonLoader from "./SkeletonLoader";
 import TipModal from "../../components/tip-reward/TipModal";
 import BoostWall from "../boosts/BoostWall";
 import { useBoostWall } from "../../lib/boosts";
@@ -92,7 +92,12 @@ import MadeFromThis from "../MadeFromThis/MadeFromThis";
 import StreamChapters from "../openpods/StreamChapters";
 import { audioVersionUpload, makeAudioVersion } from "../../lib/audioVersion";
 import JoinMembershipButton from '../memberships/JoinMembershipButton';
+import { useShareBounty, useShareEarnOpen } from '../../lib/shareBountyApi';
+import { shareLink } from '../../utils/shareBounty';
+import ShareEarnNote from '../ShareBounty/ShareEarnNote';
+import MountWhenOpened from '../common/LazyMount';
 const QuoteCardModal = lazy(() => import("../QuoteCard/QuoteCardModal"));
+const FundShareModal = lazy(() => import("../ShareBounty/FundShareModal"));
 
 // Every toast from this module is headed "Video"; the message becomes the
 // line under it. See utils/toast.js.
@@ -649,6 +654,9 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
   // Chapters the edit dialog starts from (a stream's highlights, StreamChapters).
   const [suggestedChapters, setSuggestedChapters] = useState(null);
   const [promoteOpen, setPromoteOpen] = useState(false);
+  // "Fund sharing" (Share & earn) on your own video.
+  const [fundShareOpen, setFundShareOpen] = useState(false);
+  const shareEarnOpen = useShareEarnOpen();
   const [isRemovingWatchLater, setIsRemovingWatchLater] = useState(false);
   const [communityData, setCommunityData] = useState(null);
   const [communitySubscribed, setCommunitySubscribed] = useState(false);
@@ -1208,10 +1216,17 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
     setShowTooltip((prev) => !prev);
   }, [authenticated]);
 
+  // Share & earn: the active pool on this video, from the shared list (no request
+  // of its own). With one, a signed-in viewer shares a link with their name in it.
+  const shareBounty = useShareBounty(author, permlink, !scheduled && !isLive && !postIsOffChain);
+  const shareEarnUrl = shareBounty && authenticated && user ? shareLink('watch', author, permlink, user) : null;
+
   const handleShare = useCallback(async () => {
     const time = Math.floor(videoControls?.currentTime || 0);
-    const timeParam = time > 0 ? `?t=${time}` : '';
-    const shareUrl = `${window.location.origin}/@${author}/${permlink}${timeParam}`;
+    // With a Share & earn pool, a signed-in viewer's link carries their name (&s=).
+    const shareUrl = shareEarnUrl
+      ? `${shareEarnUrl}${time > 0 ? `&t=${time}` : ''}`
+      : `${window.location.origin}/@${author}/${permlink}${time > 0 ? `?t=${time}` : ''}`;
     const shareData = { title: videoDetails?.title || t('watch.share.defaultTitle'), url: shareUrl };
     try {
       if (navigator.share && navigator.canShare?.(shareData)) {
@@ -1230,7 +1245,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
         }
       }
     }
-  }, [author, permlink, videoDetails?.title, videoControls?.currentTime]);
+  }, [author, permlink, videoDetails?.title, videoControls?.currentTime, shareEarnUrl]);
 
   const handleFabFollow = useCallback(async () => {
     if (!isLoggedIn()) { toast.error(t('watch.follow.loginRequired')); return; }
@@ -1402,7 +1417,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
   const boostWall = useBoostWall(author, permlink, hasBoosts);
 
   if (!videoDetails) {
-    return <BarLoader />;
+    return <SkeletonLoader />;
   }
 
   // ── The dock (02): vote, comment, tip, save, share, react, more ─────────────
@@ -1460,7 +1475,8 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
       setAudioVersionBusy(false);
     }
   };
-  const shareTile = { id: 'share', icon: 'share', label: t('common.actions.share'), onClick: () => setShareChooserOpen(true) };
+  // "Share & earn" while the video has a pool (lib/shareBountyApi.js).
+  const shareTile = { id: shareBounty ? 'shareEarn' : 'share', icon: 'share', label: shareBounty ? t('shareEarn.watch.shareAndEarn') : t('common.actions.share'), onClick: () => setShareChooserOpen(true) };
   const tipTile = isOwner ? {
     id: 'edit',
     icon: 'edit',
@@ -1499,7 +1515,8 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
       ariaLabel: t('comments.section.commentTab'),
       onClick: openDiscussion,
     },
-    reblogTile || shareTile,
+    // With a Share & earn pool, Share takes Reblog's place (Reblog stays in the share sheet).
+    (!shareBounty && reblogTile) || shareTile,
     {
       id: 'save',
       icon: 'bookmark',
@@ -1602,6 +1619,14 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
       label: t('derived.teaser.label'),
       title: scheduled ? t('derived.teaser.titlePremiere') : t('derived.teaser.title'),
       onClick: () => navigate(`/embed-studio?from=story&teaser=${author}/${permlink}`),
+    },
+    // Share & earn: put HBD on your own video so people earn by sharing it.
+    shareEarnOpen && isOwner && loggedInOnChain && !isLive && !scheduled && !postIsOffChain && {
+      id: 'fundShare',
+      icon: 'payments',
+      label: t('shareEarn.fund.action'),
+      title: t('shareEarn.fund.actionTitle'),
+      onClick: () => setFundShareOpen(true),
     },
     // The creator's own video again as an audio episode (lib/audioVersion.js).
     isOwner && loggedInOnChain && !isLive && !scheduled && !postIsOffChain && {
@@ -2530,7 +2555,8 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
 
       <ShareChooserModal
         open={shareChooserOpen}
-        url={`${window.location.origin}/@${author}/${permlink}`}
+        url={shareEarnUrl || `${window.location.origin}/@${author}/${permlink}`}
+        note={shareBounty ? <ShareEarnNote bounty={shareBounty} signedIn={!!shareEarnUrl} onNavigate={() => setShareChooserOpen(false)} /> : null}
         title={videoDetails?.title}
         /* Embed code is offered only for something a stranger's page can
            actually play: a scheduled post isn't public yet, and a live stream
@@ -2632,6 +2658,16 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
         author={author}
         permlink={permlink}
       />
+
+      <MountWhenOpened when={fundShareOpen} name="fund-share">
+        <FundShareModal
+          open={fundShareOpen}
+          onClose={() => setFundShareOpen(false)}
+          author={author}
+          permlink={permlink}
+          title={videoDetails?.title}
+        />
+      </MountWhenOpened>
     </>
   );
 };

@@ -185,11 +185,14 @@ export async function fetchPointsHistory(user, before) {
 }
 
 /**
- * `user`'s balance, expiry and earning rates, or null while loading and when
- * the live server has no points routes (then nothing about points shows).
+ * `user`'s balance, expiry and earning rates as `{ info, loading }`: `info` is
+ * null while loading and when the live server has no points routes (then
+ * nothing about points shows); `loading` is true only until the first read for
+ * this user finishes, so a page can hold the tile's place with a skeleton.
  */
-export function usePointsInfo(user) {
+export function usePointsInfoStatus(user) {
   const [info, setInfo] = useState(null);
+  const [doneFor, setDoneFor] = useState(null); // the user whose first read finished
   // Read again after a transfer or a promotion (notifyPointsChanged).
   const [rev, setRev] = useState(0);
   useEffect(() => {
@@ -208,11 +211,21 @@ export function usePointsInfo(user) {
         if (!r.ok) return;
         const body = await r.json();
         if (!gone && typeof body?.balance === 'number') setInfo(body);
-      } catch { /* no points on this server */ }
+      } catch { /* no points on this server */ } finally {
+        if (!gone) setDoneFor(user);
+      }
     })();
     return () => { gone = true; };
   }, [user, rev]);
-  return info;
+  return { info, loading: !!user && !!pointsApiBase() && !info && doneFor !== user };
+}
+
+/**
+ * `user`'s balance, expiry and earning rates, or null while loading and when
+ * the live server has no points routes (then nothing about points shows).
+ */
+export function usePointsInfo(user) {
+  return usePointsInfoStatus(user).info;
 }
 
 /**

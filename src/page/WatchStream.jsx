@@ -392,7 +392,33 @@ export default function WatchStream() {
     catch { /* clipboard unavailable */ }
   };
 
-  if (state.status === 'loading') return <BarLoader />;
+  // The stream page's frame while the room loads: strip, 16:9 player, title
+  // and host lines, chat panel. Empty boxes the dither driver animates.
+  if (state.status === 'loading') {
+    return (
+      <div className="ws-page ws-skeleton" aria-busy="true" aria-label={t('common.status.loading')}>
+        <div className="ws-skeleton__strip" />
+        <div className="ws-grid">
+          <div className="ws-col-main">
+            <div className="ws-skeleton__player" />
+            <div className="ws-head">
+              <div className="ws-head__text">
+                <div className="ws-skeleton__title" />
+                <div className="v2-skeleton is-line ws-skeleton__meta" />
+              </div>
+            </div>
+            <div className="ws-skeleton__author">
+              <div className="ws-skeleton__avatar" />
+              <div className="v2-skeleton is-line" />
+            </div>
+          </div>
+          <div className="ws-col-side">
+            <div className="ws-skeleton__chat" />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   // An announced stream that ended: its post page shows the recording as it
   // processes, then plays it.

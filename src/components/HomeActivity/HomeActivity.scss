@@ -118,6 +118,11 @@
 
 .home-activity__text { min-width: 0; }
 
+// While a tab's list loads (RowSkeletons): the avatar and two lines.
+.home-activity__skel-avatar { width: 36px; height: 36px; border-radius: var(--r-md); @include v2.thumb-placeholder; }
+.home-activity__skel-who { width: 55%; margin-top: 2px; }
+.home-activity__skel-body { width: 85%; margin-top: 8px; }
+
 .home-activity__line {
   font-size: 12px;
   line-height: 1.4;

@@ -109,3 +109,17 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+// Loading stand-ins (PlaylistCardSkeleton): the card frame, the cover box on
+// its stack and two text lines on the striped placeholder.
+.plc--skeleton {
+  pointer-events: none;
+
+  .plc-skel-line {
+    height: 12px;
+    border-radius: 6px;
+    @include v2.thumb-placeholder(6px);
+    &--title { width: 75%; margin: 10px 4px 6px; }
+    &--sub { width: 45%; height: 10px; margin: 0 4px 4px; }
+  }
+}

@@ -21,9 +21,20 @@ import './ProfileStats.scss';
 
 const fmt = (n) => formatNumber(Number(n) || 0, { compact: true });
 
+/** Three empty chips where the stat line will be, while its counts load. */
+export function ProfileStatsSkeleton() {
+  return (
+    <div className="profile-stats profile-stats--skeleton" aria-hidden="true">
+      <span className="profile-stat-skel" />
+      <span className="profile-stat-skel" />
+      <span className="profile-stat-skel" />
+    </div>
+  );
+}
+
 export default function ProfileStats({ username, followers, onFollowersClick }) {
   const { t } = useTranslation();
-  const { data } = useQuery(profileCountsQuery(username));
+  const { data, isLoading } = useQuery(profileCountsQuery(username));
 
   // Audio count: the SAME query (key + URL) the profile pages use for the Audio
   // tab header, so the stat and the tab share one cached request and can never
@@ -47,7 +58,8 @@ export default function ProfileStats({ username, followers, onFollowersClick }) 
     },
   });
 
-  if (!data) return null;
+  // Still loading: chips in its place, so the header does not grow when it lands.
+  if (!data) return isLoading ? <ProfileStatsSkeleton /> : null;
 
   // Only render the parts that are actually true for this creator — a row of
   // zeroes says less than a shorter row.

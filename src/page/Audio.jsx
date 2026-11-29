@@ -176,6 +176,46 @@ function loadFilters() {
 }
 
 
+/** "Albums & playlists" while they load: the heading line and square tiles (AudioPlaylistTile). */
+function AudioPlaylistGridSkeleton({ count = 4 }) {
+  const { t } = useTranslation();
+  return (
+    <section className="audio-section audio-skel" aria-busy="true" aria-label={t('common.status.loading')}>
+      <div className="v2-skeleton is-line audio-skel__title" />
+      <div className="audio-playlist-grid">
+        {[...Array(count).keys()].map((i) => (
+          <div key={i} className="audio-tile audio-playlist-tile">
+            <div className="v2-skeleton audio-skel__cover" />
+            <div className="v2-skeleton is-line audio-skel__kind" />
+            <div className="v2-skeleton is-line audio-skel__name" />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** The creators row while it loads: round avatar, name and count (AudioAuthorBadge). */
+function AudioCreatorsSkeleton({ count = 6 }) {
+  const { t } = useTranslation();
+  return (
+    <section className="audio-section audio-skel" aria-busy="true" aria-label={t('common.status.loading')}>
+      <div className="v2-skeleton is-line audio-skel__title" />
+      <div className="audio-creators-row">
+        {[...Array(count).keys()].map((i) => (
+          <div key={i} className="audio-author-badge">
+            <div className="v2-skeleton audio-skel__avatar" />
+            <div className="audio-author-info audio-skel__info">
+              <div className="v2-skeleton is-line audio-skel__who" />
+              <div className="v2-skeleton is-line audio-skel__count" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Audio() {
   const { t } = useTranslation();
   const { showNsfw, authenticated, user, audioCurrent, audioIsPlaying, audioPlay, audioAddToQueue, audioSetDock, audioSetDockOpener } = useAppStore();
@@ -405,7 +445,7 @@ function Audio() {
 
   // Music playlists, split "by artist" (only the creator's tracks) vs
   // "by listeners" (contains tracks from other authors).
-  const { data: playlistGroups } = useQuery({
+  const { data: playlistGroups, isLoading: playlistsLoading } = useQuery({
     queryKey: ['audio-playlists', typeFilter, genreFilter, user || null],
     queryFn: async () => {
       const p = new URLSearchParams();
@@ -448,7 +488,7 @@ function Audio() {
     return p.toString();
   }, [tagsInUse, datePreset, minDur, maxDur, typeFilter, genreFilter, showNsfw]);
 
-  const { data: creators } = useQuery({
+  const { data: creators, isLoading: creatorsLoading } = useQuery({
     queryKey: ['audio-creators', creatorsParams, user || null],
     queryFn: async () => {
       const { data } = await axios.get(withViewer(`${CHECKER_URL}/audio/creators?${creatorsParams}`, user));
@@ -748,8 +788,8 @@ function Audio() {
               )}
 
               {/* ─── Popular, ranked, beside the albums and playlists ────── */}
-              {(popularList.length > 0 || playlistTiles.length > 0) && (
-                <div className={cx('audio-split', !(popularList.length && playlistTiles.length) && 'is-single')}>
+              {(popularList.length > 0 || playlistTiles.length > 0 || playlistsLoading) && (
+                <div className={cx('audio-split', !(popularList.length && (playlistTiles.length || playlistsLoading)) && 'is-single')}>
                   {popularList.length > 0 && (
                     <section className="audio-section">
                       <h2 className="audio-section-title">{t(SECTION_CONFIG.popular.labelKey)}</h2>
@@ -767,6 +807,7 @@ function Audio() {
                       </div>
                     </section>
                   )}
+                  {playlistsLoading && <AudioPlaylistGridSkeleton />}
                   {playlistTiles.length > 0 && (
                     <section className="audio-section">
                       <h2 className="audio-section-title is-cyan">
@@ -782,6 +823,7 @@ function Audio() {
               )}
 
               {/* ─── Creators ────── */}
+              {creatorsLoading && <AudioCreatorsSkeleton />}
               {sortedCreators.length > 0 && (
                 <section className="audio-section">
                   <h2 className="audio-section-title is-cyan">{t('audio.page.creators')}</h2>

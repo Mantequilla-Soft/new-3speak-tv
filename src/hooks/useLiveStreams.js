@@ -19,9 +19,15 @@ import { FEED_EXCLUDED_HOSTS } from '../utils/config';
  *
  * `standby: true` also keeps the rooms that are open but not broadcasting yet
  * (the /live page's Scheduled tab), each marked `_standby`.
+ *
+ * The returned array also carries a non-enumerable `loading` flag: true until
+ * the first /streams answer (and, for `following`, the follow list) is in, so
+ * a page can show skeletons instead of its empty state. Callers that treat the
+ * result as a plain array are unaffected.
  */
 export function useLiveStreams({ following = false, standby = false } = {}) {
   const [streams, setStreams] = useState([]);
+  const [fetched, setFetched] = useState(false);
   const [followSet, setFollowSet] = useState(null); // null = not loaded
   const user = useAppStore((s) => s.user);
   const authenticated = useAppStore((s) => s.authenticated);
@@ -43,7 +49,8 @@ export function useLiveStreams({ following = false, standby = false } = {}) {
       // show live sessions wherever they're hosted.
       fetchAllEndpoints('/streams')
         .then((list) => { if (alive) setStreams(Array.isArray(list) ? list : []); })
-        .catch(() => { if (alive) setStreams([]); });
+        .catch(() => { if (alive) setStreams([]); })
+        .finally(() => { if (alive) setFetched(true); });
     };
     load();
     const t = setInterval(load, 30000);
@@ -61,7 +68,7 @@ export function useLiveStreams({ following = false, standby = false } = {}) {
       list = list.filter((s) => !FEED_EXCLUDED_HOSTS.has(String(s.host || '').toLowerCase()));
     }
     if (following) list = followSet ? list.filter((s) => followSet.has(s.host)) : [];
-    return list.map((s) => ({
+    const out = list.map((s) => ({
       _liveStream: true,
       // A conference ROOM, not a standalone stream — Card3 links it to the
       // OpenPods room UI (join to talk) rather than the watch page.
@@ -78,5 +85,7 @@ export function useLiveStreams({ following = false, standby = false } = {}) {
       views: s.viewers ?? 0,
       ...(standby ? { _standby: !s.live } : {}),
     }));
-  }, [streams, following, followSet, authenticated, standby]);
+    Object.defineProperty(out, 'loading', { value: !fetched || (following && !followSet), enumerable: false });
+    return out;
+  }, [streams, fetched, following, followSet, authenticated, standby]);
 }

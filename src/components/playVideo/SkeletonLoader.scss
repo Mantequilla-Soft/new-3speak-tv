@@ -1,28 +1,84 @@
 @use "../../styles/v2" as v2;
 
-// A loading stand-in for the watch page (02): the player, the title, the dock
-// and the description, all on the striped placeholder.
-.skeleton-loader {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 16px;
-  border-radius: var(--r-2xl);
-  background: var(--surface);
-  border: 1px solid var(--border);
-
+// The watch page (02) while it loads. The outer grid is .play-video.wv2 itself
+// (PlayVideo.scss); this only sizes the boxes like the parts they stand in for.
+.play-video.wv2.skeleton-loader {
   %skeleton { @include v2.thumb-placeholder; border-radius: var(--r-sm); }
 
-  .skeleton-video { @extend %skeleton; aspect-ratio: 16 / 9; border-radius: var(--r-3xl); }
-  .skeleton-title { @extend %skeleton; height: 24px; width: 70%; }
-  .skeleton-tags { display: flex; gap: 6px; }
-  .skeleton-tag { @extend %skeleton; height: 28px; width: 80px; }
-  .skeleton-community { @extend %skeleton; height: 52px; border-radius: var(--r-lg); }
-  .skeleton-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; > div { @extend %skeleton; height: 60px; border-radius: var(--r-lg); } }
-  .skeleton-publisher { display: flex; align-items: center; gap: 12px; }
-  .skeleton-publisher-avatar { @extend %skeleton; width: 40px; height: 40px; border-radius: 50%; }
-  .skeleton-publisher-info { flex: 1; display: flex; flex-direction: column; gap: 6px; > div { @extend %skeleton; height: 12px; width: 40%; &:last-child { width: 30%; } } }
-  .skeleton-publisher-button { @extend %skeleton; width: 80px; height: 32px; border-radius: var(--r-md); }
-  .skeleton-description { @extend %skeleton; height: 100px; border-radius: var(--r-xl); }
-  .skeleton-comment { @extend %skeleton; height: 120px; border-radius: var(--r-xl); }
+  .skeleton-video {
+    @extend %skeleton;
+    grid-area: stage;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--r-2xl);
+
+    // Phones: edge to edge, like the player.
+    @include v2.mobile {
+      border-radius: 0;
+      margin: 0 calc(-1 * var(--page-pad));
+    }
+  }
+
+  // Beside the player on a wide screen (as tall as it), under the details on a
+  // narrow one.
+  .skeleton-side {
+    @extend %skeleton;
+    grid-area: side;
+    min-height: 360px;
+    border-radius: var(--r-3xl);
+    // As tall as the player beside it, like .wv2-side.is-wide.
+    @media (min-width: 1024px) { align-self: stretch; }
+    @media (max-width: 1023px) { height: 360px; }
+  }
+
+  .skeleton-main {
+    grid-area: main;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    @include v2.mobile { gap: 12px; }
+  }
+
+  .skeleton-head { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .skeleton-title {
+    @extend %skeleton;
+    height: 32px;
+    width: 80%;
+    &.is-short { width: 45%; }
+    @include v2.mobile { height: 20px; }
+  }
+  .skeleton-meta {
+    display: flex;
+    gap: 8px;
+    margin-top: 2px;
+    > div { @extend %skeleton; height: 14px; width: 72px; border-radius: 7px; }
+  }
+
+  .skeleton-dock {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 8px;
+    > div { @extend %skeleton; height: 64px; border-radius: var(--r-xl); @include v2.mobile { height: 60px; } }
+  }
+
+  .skeleton-description {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 18px;
+    border-radius: var(--r-xl);
+    border: 1px solid var(--border);
+    > div { @extend %skeleton; height: 12px; border-radius: 6px; }
+    > .is-short { width: 55%; }
+    @include v2.mobile { padding: 0; border: 0; }
+  }
+
+  .skeleton-aside {
+    @extend %skeleton;
+    grid-area: aside;
+    height: 300px;
+    border-radius: var(--r-2xl);
+    @media (max-width: 1023px) { display: none; }
+  }
 }

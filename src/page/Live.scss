@@ -189,3 +189,10 @@
   font-size: 12px;
   font-weight: 900;
 }
+
+// --- While the first list loads (StreamTileSkeleton) --------------------------
+.live-tile-skel {
+  &__thumb { @include v2.thumb-placeholder; aspect-ratio: 16 / 9; border-radius: 16px; }
+  .live-tile-text { gap: 8px; padding-top: 10px; }
+  &__short { width: 45%; }
+}

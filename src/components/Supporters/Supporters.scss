@@ -74,6 +74,25 @@
   gap: 1px;
 }
 
+// Loading rows (SupportersList while a page loads): empty boxes on the stripes.
+.sp-card--skeleton {
+  pointer-events: none;
+
+  .sp-card-body { gap: 8px; }
+  .sp-skel-line,
+  .sp-skel-pill {
+    display: block;
+    border-radius: 6px;
+    @include v2.thumb-placeholder(6px);
+  }
+  .sp-skel-line {
+    height: 10px;
+    width: min(220px, 70%);
+    &--name { height: 12px; width: min(120px, 45%); }
+  }
+  .sp-skel-pill { flex: none; width: 56px; height: 24px; border-radius: var(--r-sm); }
+}
+
 .sp-card-name {
   @include v2.text(body-sm);
   font-weight: 700;

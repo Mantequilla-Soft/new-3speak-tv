@@ -10,7 +10,6 @@ import { useAppStore } from '../lib/store';
 import { CHECKER_URL } from '../utils/config';
 import BlogContent from '../components/playVideo/BlogContent';
 import CommentSection from '../components/playVideo/CommentSection';
-import BarLoader from '../components/Loader/BarLoader';
 import PayoutAmount from '../components/PayoutAmount/PayoutAmount';
 import UpvoteCount from '../components/UpvoteCount/UpvoteCount';
 import CommentVoteTooltip from '../components/tooltip/CommentVoteTooltip';
@@ -65,6 +64,70 @@ function audioCover(item) {
     return `/img/u/${item.owner}/avatar/small`;
   }
   return fixed;
+}
+
+const range = (n) => [...Array(n).keys()];
+
+/** Notes (comments) beside the player while they load: avatar and two lines each. */
+function NotesSkeleton({ count = 3 }) {
+  const { t } = useTranslation();
+  return (
+    <ul className="audio-post-notes audio-post-skel" aria-busy="true" aria-label={t('common.status.loading')}>
+      {range(count).map((i) => (
+        <li key={i} className="audio-post-note">
+          <div className="audio-post-note__avatar" />
+          <div className="audio-post-note__body audio-post-skel__stack">
+            <div className="v2-skeleton is-line audio-post-skel__name" />
+            <div className="v2-skeleton is-line" />
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * The page while the post loads, in its own layout (18b): the community strip,
+ * the player card (cover, eyebrow, title, the creator, the waveform, the
+ * controls) and the side card with a few notes.
+ */
+function AudioPostSkeleton() {
+  const { t } = useTranslation();
+  return (
+    <div className="audio-post-page audio-post-skel" aria-busy="true" aria-label={t('common.status.loading')}>
+      <div className="audio-post-strip">
+        <div className="audio-post-strip__mark" />
+        <div className="v2-skeleton is-line audio-post-skel__strip" />
+      </div>
+      <div className="audio-post-grid">
+        <section className="audio-post-card">
+          <div className="audio-post-hero">
+            <div className="audio-post-cover" />
+            <div className="audio-post-hero-body">
+              <div className="v2-skeleton is-line audio-post-skel__eyebrow" />
+              <div className="v2-skeleton audio-post-skel__title" />
+              <div className="v2-skeleton audio-post-skel__title is-short" />
+              <div className="audio-post-by">
+                <div className="audio-post-by__avatar" />
+                <div className="v2-skeleton is-line audio-post-skel__name" />
+                <div className="v2-skeleton is-line audio-post-skel__meta" />
+              </div>
+            </div>
+          </div>
+          <div className="v2-skeleton audio-post-skel__wave" />
+          <div className="audio-post-controls">
+            <div className="v2-skeleton audio-post-skel__play" />
+            <div className="v2-skeleton audio-post-skel__skip" />
+            <div className="v2-skeleton audio-post-skel__skip" />
+          </div>
+        </section>
+        <aside className="audio-post-side">
+          <div className="v2-skeleton audio-post-skel__tabs" />
+          <div className="audio-post-side__body"><NotesSkeleton /></div>
+        </aside>
+      </div>
+    </div>
+  );
 }
 
 function AudioPost() {
@@ -258,7 +321,7 @@ function AudioPost() {
     },
   }), [docId]);
 
-  if (loading) return <BarLoader />;
+  if (loading) return <AudioPostSkeleton />;
   if (error || !post) {
     return (
       <div className="audio-post-page">
@@ -545,8 +608,10 @@ function AudioPost() {
                   </li>
                 ))}
               </ul>
+            ) : comments.loading ? (
+              <NotesSkeleton />
             ) : (
-              <p className="audio-post-side__note">{comments.loading ? t('common.status.loading') : t('comments.section.empty')}</p>
+              <p className="audio-post-side__note">{t('comments.section.empty')}</p>
             )}
           </div>
         </aside>

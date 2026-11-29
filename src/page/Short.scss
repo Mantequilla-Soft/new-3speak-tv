@@ -2008,6 +2008,14 @@ body { --shorts-bottom-reserve: 0px; --shorts-panel-w: 400px; --shorts-top: var(
     }
 
     &__empty { margin: 8px; @include v2.text(meta); color: var(--muted); }
+
+    // More on the way: the row's frame, the thumb and two lines empty.
+    &__row.is-skel {
+      cursor: default;
+      &:hover { background: transparent; }
+      .shortsUpNext__text { gap: 8px; }
+      .is-short { width: 45%; }
+    }
   }
 
   .commentsCount {
@@ -2060,6 +2068,26 @@ body { --shorts-bottom-reserve: 0px; --shorts-panel-w: 400px; --shorts-top: var(
 
     span { color: var(--muted); }
   }
+
+  // Comment rows while they load: the avatar and two lines, as in .commentItem.
+  .commentsLoading.commentsSkel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 0;
+    padding: 0;
+  }
+  .commentsSkel__row {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .commentsSkel__avatar { width: 32px; height: 32px; border-radius: 50%; @include v2.thumb-placeholder; }
+  .commentsSkel__lines { display: flex; flex-direction: column; gap: 8px; padding-top: 2px; min-width: 0; }
+  .commentsSkel__who { width: 35%; }
 
   // One comment
   .commentWrapper:not(.nested) { border-bottom: 1px solid var(--border); }

@@ -4,6 +4,7 @@ import { Navigate, useParams } from 'react-router-dom';
 import { fetchIncubationProfile } from '../../lib/incubation';
 import { useAppStore } from '../../lib/store';
 import IncubatingProfile from './IncubatingProfile';
+import ProfileSkeleton from '../Userprofilepage/ProfileSkeleton';
 
 // lazyRoute, not lazy: a tab left open across a deploy reloads once onto the
 // new build instead of showing the route error panel.
@@ -77,10 +78,12 @@ export default function ProfileRouter({ user: userProp }) {
     return <Navigate to="/profile" replace />;
   }
 
-  if (verdict === null) return null;          // one tick; the app already shows a shell
+  // Still asking whether this is a warm-up account (or the profile page's code is
+  // still loading): the profile skeleton, not a blank page.
+  if (verdict === null) return <ProfileSkeleton />;
   if (verdict === 'incubating') return <IncubatingProfile handle={handle} />;
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<ProfileSkeleton />}>
       <UserProfilePage user={user} />
     </Suspense>
   );

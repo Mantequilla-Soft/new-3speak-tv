@@ -19,6 +19,19 @@ const answer = {
 }
 
 describe('Curation page', () => {
+  it('holds the stat tiles and the rows with skeletons until the answer comes, then shows them', async () => {
+    let resolve
+    axios.get.mockReturnValueOnce(new Promise((r) => { resolve = r }))
+    renderWithProviders(<Curation />, { route: '/curation/fan', path: '/curation/:user' })
+    const skel = await screen.findByLabelText('Loading…')
+    expect(skel).toHaveAttribute('aria-busy', 'true')
+    expect(skel.querySelectorAll('.curation-page__stats .v2-stat')).toHaveLength(3)
+    expect(skel.querySelectorAll('ul.watched-list .watched-row').length).toBeGreaterThan(0)
+    resolve({ data: answer })
+    expect(await screen.findByText('My video')).toBeInTheDocument()
+    expect(screen.queryByLabelText('Loading…')).not.toBeInTheDocument()
+  })
+
   it('shows totals, picks, rewards and the early badge', async () => {
     axios.get.mockResolvedValueOnce({ data: answer })
     renderWithProviders(<Curation />, { route: '/curation/fan', path: '/curation/:user' })

@@ -511,20 +511,34 @@ function TrendRow({ v, index, views, watched }) {
 
 function TopCreators() {
   const { t } = useTranslation();
-  const { data } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ['discover-top-creators'],
     queryFn: () => fetchLeaderboard({ window: '7d', metric: 'video_watch_secs', limit: 3 }),
     staleTime: 10 * 60 * 1000,
     retry: 1,
   });
   const entries = data?.entries || [];
-  if (!entries.length) return null;
+  if (!entries.length && !isLoading) return null;
   return (
     <section className="discover-panel">
       <div className="discover-panel__head">
         <h2>{t('feeds.discover.topCreators')}</h2>
         <Link to="/leaderboard" className="discover-panel__link">{t('app.routes.rankings')}</Link>
       </div>
+      {/* While the board loads: three rows (rank, face, name, time) as empty
+          boxes that utils/ditherSkeleton.js animates. */}
+      {!entries.length && (
+        <div className="discover-panel__skels" aria-busy="true" aria-label={t('common.status.loading')}>
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="discover-panel__row">
+              <span className="discover-panel__skel-n" />
+              <span className="discover-panel__skel-pic" />
+              <span className="v2-skeleton is-line discover-panel__skel-name" />
+              <span className="v2-skeleton is-line discover-panel__skel-value" />
+            </div>
+          ))}
+        </div>
+      )}
       {entries.map((e, i) => (
         <Link key={e.user} to={`/@${e.user}`} className="discover-panel__row">
           <span className={cx('discover-panel__n', rankTone(i))}>{e.rank || i + 1}</span>

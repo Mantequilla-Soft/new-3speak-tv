@@ -2,11 +2,14 @@
 // columns, sizes and gaps of the cards that replace them and nothing jumps.
 // Styles: Cards.scss (.card--skeleton).
 
-/** One card: thumbnail, then the avatar beside two title lines and the meta line. */
-export function SkeletonCard() {
+/**
+ * One card: thumbnail, then the avatar beside two title lines and the meta line.
+ * `short`: the 9:16 thumbnail of a Shorts grid (.card-container--shorts).
+ */
+export function SkeletonCard({ short = false }) {
   return (
     <div className="card card--skeleton" aria-hidden="true">
-      <div className="card-skeleton-block card-skeleton-thumb" />
+      <div className={`card-skeleton-block card-skeleton-thumb${short ? ' card-skeleton-thumb--short' : ''}`} />
       <SkeletonBody />
     </div>
   );

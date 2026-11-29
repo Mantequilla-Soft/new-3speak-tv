@@ -4,10 +4,9 @@ import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import { CHECKER_URL } from '../../utils/config';
 import { useProfileAudioPlaylists } from '../../lib/profileLayout';
-import AudioTile from '../AudioTile/AudioTile';
+import AudioTile, { AudioTileSkeleton } from '../AudioTile/AudioTile';
 import { audioItemPath } from '../AudioItem/AudioItemView';
 import AudioPlaylistTile from '../AudioPlaylistTile/AudioPlaylistTile';
-import BarLoader from '../Loader/BarLoader';
 import ProfileEmptyState from './ProfileEmptyState';
 import { Segmented } from '../v2/ui';
 import './UserAudioList.scss';
@@ -34,7 +33,14 @@ function UserAudioList({ user, limit = 0, isOwnProfile = false }) {
   const { data: playlists = [] } = useProfileAudioPlaylists(limit > 0 ? null : user);
   const podcasts = limit > 0 ? [] : playlists.filter(isAudioOnly);
 
-  if (isLoading) return <BarLoader />;
+  // Loading: empty tiles in the same grid the tracks will fill.
+  if (isLoading) {
+    return (
+      <div className="audio-tile-grid user-audio-list-grid" aria-busy="true" aria-label={t('common.status.loading')}>
+        <AudioTileSkeleton count={limit > 0 ? Math.min(limit, 6) : 10} />
+      </div>
+    );
+  }
   if (audio.length === 0 && podcasts.length === 0) {
     return <ProfileEmptyState kind="audio" isOwnProfile={isOwnProfile} username={user} />;
   }

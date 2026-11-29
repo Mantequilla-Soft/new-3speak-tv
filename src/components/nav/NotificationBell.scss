@@ -322,6 +322,12 @@
   &.notif-row-unread:hover { background: color-mix(in srgb, var(--cyan) 20%, transparent); }
 }
 
+// The rows while the first page loads (NotificationBell's skeleton list).
+.notif-list-skel .notif-row { cursor: default; &:hover { background: transparent; } }
+.notif-skel__avatar { @include v2.thumb-placeholder; flex: none; width: 44px; height: 44px; border-radius: var(--r-lg); }
+.notif-skel__lines { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.notif-skel__short { width: 40%; }
+
 .notif-avatar-wrap {
   position: relative;
   flex: none;

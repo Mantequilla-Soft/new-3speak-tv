@@ -6,7 +6,12 @@
 import { describe, it, expect, afterEach } from 'vitest'
 import {
   BASE_GLYPHS, WAVE_GLYPHS, rand, glyphRow, bandAt, sliceAlpha, isPlaceholderBox, findPlaceholders, isLight, startDitherSkeletons,
+  imageBoxOf, findLoadingImages,
 } from '../../../src/utils/ditherSkeleton.js'
+
+// jsdom never loads images: `complete` is set per test.
+const loading = (img, still = true) => Object.defineProperty(img, 'complete', { configurable: true, get: () => !still })
+const STRIPES = 'background-image: repeating-linear-gradient(135deg, red 0 8px, blue 8px 16px)'
 
 const html = (markup) => {
   document.body.innerHTML = markup
@@ -65,6 +70,44 @@ describe('which elements are placeholders', () => {
   it('no root, or a text node: nothing', () => {
     expect(findPlaceholders(null).size).toBe(0)
     expect(findPlaceholders(document.createTextNode('x')).size).toBe(0)
+  })
+})
+
+describe('images still loading', () => {
+  it('an image loading into a striped placeholder box: that box, its parent or the one above', () => {
+    html(`
+      <div class="cover" style="${STRIPES}"><img id="a" src="a.jpg"></div>
+      <div class="tile" style="${STRIPES}"><span class="frame"><img id="b" src="b.jpg"></span></div>`)
+    const a = document.getElementById('a')
+    const b = document.getElementById('b')
+    loading(a); loading(b)
+    expect(imageBoxOf(a).className).toBe('cover')
+    expect(imageBoxOf(b).className).toBe('tile')
+    expect(findLoadingImages(document.body).map(([img, box]) => [img.id, box.className])).toEqual([['a', 'cover'], ['b', 'tile']])
+    expect(findLoadingImages(a).map(([img]) => img.id)).toEqual(['a']) // an added <img> itself
+  })
+
+  it('not an image that has arrived, has no source, or sits in no placeholder box', () => {
+    html(`
+      <div style="${STRIPES}"><img id="done" src="d.jpg"><img id="nosrc"></div>
+      <div style="background: #333"><img id="icon" src="i.svg"></div>
+      <div style="${STRIPES}"><div><div><img id="deep" src="x.jpg"></div></div></div>
+      <div data-no-dither style="${STRIPES}"><img id="opted" src="o.jpg"></div>`)
+    loading(document.getElementById('done'), false)
+    for (const id of ['nosrc', 'icon', 'deep', 'opted']) loading(document.getElementById(id))
+    expect(findLoadingImages(document.body)).toEqual([])
+    expect(imageBoxOf(document.getElementById('icon'))).toBeNull()
+  })
+
+  it('a box without stripes can opt in with data-dither-img', () => {
+    html('<div class="avatar" data-dither-img><img id="av" src="av.jpg"></div>')
+    loading(document.getElementById('av'))
+    expect(findLoadingImages(document.body).map(([, box]) => box.className)).toEqual(['avatar'])
+  })
+
+  it('nothing for no root or a text node', () => {
+    expect(findLoadingImages(null)).toEqual([])
+    expect(findLoadingImages(document.createTextNode('x'))).toEqual([])
   })
 })
 

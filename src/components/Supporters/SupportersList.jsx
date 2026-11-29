@@ -6,7 +6,6 @@ import { Icon } from '../v2/Icon';
 import { Button, IconButton, Segmented } from '../v2/ui';
 import AccountImg from '../HiveAvatar/AccountImg';
 import TimeAgo from '../TimeAgo/TimeAgo';
-import BarLoader from '../Loader/BarLoader';
 import { fetchSupports, fetchSupportsGiven, supportItemLink, formatHbd, formatSats, formatSupportTotal, useSupported } from '../../lib/supports';
 import { setSupportHidden } from '../../lib/supportsHide';
 import { toastIn } from '../../utils/toast';
@@ -210,7 +209,21 @@ export default function SupportersList({ user, isOwnProfile }) {
   const items = (active.data?.pages || []).flatMap((p) => p?.items || []);
   let body;
   if (active.isLoading) {
-    body = <BarLoader />;
+    // Tip rows with their boxes empty: avatar, name and what, amount.
+    body = (
+      <div className="sp-grid sp-grid--skeleton" aria-busy="true" aria-label={t('common.status.loading')}>
+        {Array.from({ length: 5 }, (_, i) => (
+          <div className="sp-card sp-card--skeleton" key={i} aria-hidden="true">
+            <span className="sp-card-av" />
+            <div className="sp-card-body">
+              <span className="sp-skel-line sp-skel-line--name" />
+              <span className="sp-skel-line" />
+            </div>
+            <span className="sp-skel-pill" />
+          </div>
+        ))}
+      </div>
+    );
   } else if (active.isError) {
     body = (
       <div className="sp-list-empty">

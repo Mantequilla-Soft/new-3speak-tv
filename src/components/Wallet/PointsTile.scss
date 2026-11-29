@@ -128,3 +128,10 @@
   // Earn tiles have no button: the icon reads green-cyan like an earning.
   &__tile.is-earn { gap: 4px; }
 }
+
+// The row's place while the first read is out (PointsTile with `loading`).
+.points-tile-skel {
+  .points-tile-skel__sym { @include v2.thumb-placeholder; flex: none; width: 32px; height: 32px; border-radius: var(--r-md); @include v2.mobile { width: 40px; height: 40px; } }
+  .points-tile-skel__name { width: 96px; }
+  .points-tile-skel__balance { flex: none; width: 96px; height: 28px; border-radius: var(--r-sm); @include v2.mobile { width: 64px; height: 16px; } }
+}

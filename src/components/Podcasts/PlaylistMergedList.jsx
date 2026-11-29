@@ -1,9 +1,9 @@
 import { Icon } from '../v2/Icon';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import BarLoader from '../Loader/BarLoader';
 import { EpisodeTile } from './EpisodeTile';
 import PlaylistEpisodeTile from './PlaylistEpisodeTile';
+import { PodTileGridSkeleton } from './PodSkeletons';
 import { podcastPath, episodePath } from '../../lib/podcasts';
 import { fmtDuration, useDateFormat } from '../../lib/podcastFormat';
 import { audioItemPath } from '../AudioItem/AudioItemView';
@@ -53,7 +53,7 @@ export default function PlaylistMergedList({
 }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  if (loading) return <BarLoader />;
+  if (loading) return <PodTileGridSkeleton count={4} />;
   return (
     <>
       {pending > 0 && <p className="pod-empty">{t('playlists.feeds.pending', { count: pending })}</p>}

@@ -202,6 +202,35 @@
     gap: 12px;
   }
 
+  // Loading: a snap card's frame with empty boxes on the striped placeholder.
+  .snap-card--skeleton {
+    pointer-events: none;
+
+    .snap-skel-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .snap-skel-avatar {
+      flex: none;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--r-md);
+      @include v2.thumb-placeholder(6px);
+    }
+    .snap-skel-line {
+      display: block;
+      height: 12px;
+      width: 92%;
+      border-radius: 6px;
+      @include v2.thumb-placeholder(6px);
+      & + .snap-skel-line { margin-top: 10px; }
+      &--name { width: 120px; }
+      &--short { width: 55%; }
+    }
+  }
+
   .snap-card {
     @include v2.card;
     padding: 16px;

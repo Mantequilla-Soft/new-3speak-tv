@@ -1,0 +1,84 @@
+{
+  "title": "Condividi e guadagna",
+  "menuEntry": "Condividi e guadagna",
+  "sub": "Condividi video con un fondo e guadagna HBD per visualizzazioni reali.",
+  "hbd": "{{amount}} HBD",
+  "copied": "Link copiato. Condividilo dove vuoi.",
+  "how": {
+    "title": "Come funziona",
+    "step1Title": "Scegli un video",
+    "step1": "I creator mettono HBD su un video per {{days}} giorni.",
+    "step2Title": "Condividi il tuo link",
+    "step2": "Copia il tuo link personale e pubblicalo ovunque.",
+    "step3Title": "Guadagna HBD",
+    "step3": "Contano le visualizzazioni di almeno 30 secondi. Alla fine il fondo viene diviso in base alle visualizzazioni."
+  },
+  "list": {
+    "title": "Video da condividere",
+    "empty": "Nessun video da condividere al momento",
+    "emptySub": "Torna presto. I creator possono finanziare la condivisione dei propri video.",
+    "loadFailed": "Impossibile caricare i video da condividere.",
+    "pool": "Fondo di {{amount}} HBD",
+    "ends": "Termina {{when}}",
+    "views": "Visualizzazioni: {{n}}",
+    "copy": "Copia il mio link",
+    "signIn": "Accedi per condividere"
+  },
+  "signedOut": {
+    "title": "Accedi per avere i tuoi link",
+    "body": "Il tuo link personale è legato al tuo account Hive, così le visualizzazioni contano per te.",
+    "action": "Accedi"
+  },
+  "earnings": {
+    "title": "I tuoi guadagni dalle condivisioni",
+    "pending": "In sospeso",
+    "paid": "Pagato",
+    "active": "In corso",
+    "paidList": "Pagati",
+    "myViews": "Le tue visualizzazioni: {{n}}",
+    "estimate": "Circa {{amount}} HBD",
+    "paidAt": "Pagato {{when}}",
+    "empty": "Ancora niente. Copia un link qui sopra per iniziare a guadagnare.",
+    "loadFailed": "Impossibile caricare i tuoi guadagni dalle condivisioni."
+  },
+  "card": {
+    "badge": "{{amount}} HBD da condividere",
+    "badgeTitle": "Condividi questo video e guadagna HBD"
+  },
+  "watch": {
+    "shareAndEarn": "Condividi e guadagna",
+    "note": "Fondo di {{amount}} HBD, termina {{when}}. Le visualizzazioni dal tuo link contano per te.",
+    "noteSignedOut": "Fondo di {{amount}} HBD, termina {{when}}. Accedi per avere il tuo link e guadagnare.",
+    "howLink": "Come funziona"
+  },
+  "fund": {
+    "action": "Finanzia la condivisione",
+    "actionTitle": "Metti HBD su questo video così le persone guadagnano condividendolo",
+    "title": "Finanzia la condivisione",
+    "intro": "Chi condivide il tuo video guadagna HBD per visualizzazioni reali. Tu ottieni più visibilità.",
+    "amount": "Importo in HBD",
+    "min": "Almeno {{min}} HBD",
+    "rule1": "Dura {{days}} giorni.",
+    "rule2": "3Speak trattiene il {{fee}}% solo di quanto viene pagato.",
+    "rule3": "Gli HBD che nessuno guadagna tornano a te.",
+    "send": "Finanzia con {{amount}} HBD",
+    "topUp": "Aggiungi {{amount}} HBD",
+    "topUpTitle": "Aggiungi altri HBD",
+    "checking": "Pagamento inviato. Lo stiamo verificando.",
+    "live": "La condivisione è finanziata. Ora le persone possono condividere il tuo video.",
+    "pending": "Pagamento inviato. Può volerci qualche minuto prima che compaia.",
+    "failed": "Il pagamento non è andato a buon fine.",
+    "loadFailed": "Impossibile caricare i dettagli della condivisione.",
+    "signIn": "Accedi con il tuo wallet Hive per finanziare la condivisione.",
+    "active": "La condivisione è in corso",
+    "funded": "Finanziato",
+    "views": "Visualizzazioni",
+    "sharers": "Chi condivide",
+    "ends": "Termina",
+    "signNote": "Firmi un trasferimento di HBD a @{{account}} nel tuo wallet."
+  },
+  "wallet": {
+    "title": "Guadagni dalle condivisioni",
+    "sub": "Dai tuoi link di Condividi e guadagna"
+  }
+}

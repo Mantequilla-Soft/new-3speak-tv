@@ -1,0 +1,84 @@
+{
+  "title": "Chia sẻ & kiếm tiền",
+  "menuEntry": "Chia sẻ & kiếm tiền",
+  "sub": "Chia sẻ video có quỹ thưởng và kiếm HBD cho lượt xem thật.",
+  "hbd": "{{amount}} HBD",
+  "copied": "Đã sao chép liên kết. Hãy chia sẻ ở bất cứ đâu.",
+  "how": {
+    "title": "Cách hoạt động",
+    "step1Title": "Chọn một video",
+    "step1": "Nhà sáng tạo đặt HBD vào video trong {{days}} ngày.",
+    "step2Title": "Chia sẻ liên kết của bạn",
+    "step2": "Sao chép liên kết cá nhân và đăng ở bất cứ đâu.",
+    "step3Title": "Kiếm HBD",
+    "step3": "Lượt xem từ 30 giây trở lên được tính. Cuối cùng quỹ được chia theo lượt xem."
+  },
+  "list": {
+    "title": "Video để chia sẻ",
+    "empty": "Hiện chưa có video để chia sẻ",
+    "emptySub": "Hãy quay lại sau. Nhà sáng tạo có thể tài trợ chia sẻ cho video của chính họ.",
+    "loadFailed": "Không thể tải video để chia sẻ.",
+    "pool": "Quỹ {{amount}} HBD",
+    "ends": "Kết thúc {{when}}",
+    "views": "Lượt xem: {{n}}",
+    "copy": "Sao chép liên kết của tôi",
+    "signIn": "Đăng nhập để chia sẻ"
+  },
+  "signedOut": {
+    "title": "Đăng nhập để nhận liên kết của bạn",
+    "body": "Liên kết cá nhân gắn với tài khoản Hive của bạn, nên lượt xem được tính cho bạn.",
+    "action": "Đăng nhập"
+  },
+  "earnings": {
+    "title": "Thu nhập chia sẻ của bạn",
+    "pending": "Đang chờ",
+    "paid": "Đã trả",
+    "active": "Đang diễn ra",
+    "paidList": "Đã chi trả",
+    "myViews": "Lượt xem của bạn: {{n}}",
+    "estimate": "Khoảng {{amount}} HBD",
+    "paidAt": "Đã trả {{when}}",
+    "empty": "Chưa có gì. Sao chép một liên kết ở trên để bắt đầu kiếm tiền.",
+    "loadFailed": "Không thể tải thu nhập chia sẻ của bạn."
+  },
+  "card": {
+    "badge": "{{amount}} HBD để chia sẻ",
+    "badgeTitle": "Chia sẻ video này và kiếm HBD"
+  },
+  "watch": {
+    "shareAndEarn": "Chia sẻ & kiếm tiền",
+    "note": "Quỹ {{amount}} HBD, kết thúc {{when}}. Lượt xem từ liên kết của bạn được tính cho bạn.",
+    "noteSignedOut": "Quỹ {{amount}} HBD, kết thúc {{when}}. Đăng nhập để nhận liên kết riêng và kiếm tiền.",
+    "howLink": "Cách hoạt động"
+  },
+  "fund": {
+    "action": "Tài trợ chia sẻ",
+    "actionTitle": "Đặt HBD vào video này để mọi người kiếm tiền khi chia sẻ",
+    "title": "Tài trợ chia sẻ",
+    "intro": "Người chia sẻ video của bạn kiếm HBD cho lượt xem thật. Bạn có thêm lượt tiếp cận.",
+    "amount": "Số tiền bằng HBD",
+    "min": "Ít nhất {{min}} HBD",
+    "rule1": "Kéo dài {{days}} ngày.",
+    "rule2": "3Speak giữ {{fee}}% chỉ trên phần được chi trả.",
+    "rule3": "HBD không ai kiếm được sẽ trả lại cho bạn.",
+    "send": "Tài trợ {{amount}} HBD",
+    "topUp": "Thêm {{amount}} HBD",
+    "topUpTitle": "Thêm HBD",
+    "checking": "Đã gửi thanh toán. Đang kiểm tra.",
+    "live": "Đã tài trợ chia sẻ. Mọi người có thể chia sẻ video của bạn ngay.",
+    "pending": "Đã gửi thanh toán. Có thể mất vài phút để hiển thị.",
+    "failed": "Thanh toán không thành công.",
+    "loadFailed": "Không thể tải chi tiết chia sẻ.",
+    "signIn": "Đăng nhập bằng ví Hive để tài trợ chia sẻ.",
+    "active": "Chia sẻ đang diễn ra",
+    "funded": "Đã tài trợ",
+    "views": "Lượt xem",
+    "sharers": "Người chia sẻ",
+    "ends": "Kết thúc",
+    "signNote": "Bạn ký một lệnh chuyển HBD tới @{{account}} trong ví của mình."
+  },
+  "wallet": {
+    "title": "Thu nhập chia sẻ",
+    "sub": "Từ các liên kết Chia sẻ & kiếm tiền của bạn"
+  }
+}

@@ -15,6 +15,7 @@ import { fmtClock, episodeShareUrl, deepLinkTimes } from '../../lib/podcastLibra
 import { canTipEpisode } from '../../lib/podcastTips';
 import { fmtDuration, useDateFormat, sanitizeShowNotes } from '../../lib/podcastFormat';
 import PodcastArt from './PodcastArt';
+import { PodEpisodeSkeleton, PodMarksSkeleton, PodLinesSkeleton } from './PodSkeletons';
 import PodcastTipModal from './PodcastTipModal';
 import { EpisodeBadges, DownloadButton, PersonsRow, PrivateBadge } from './PodcastBits';
 import { isLoggedIn } from '../../hive-api/aioha';
@@ -133,7 +134,7 @@ export default function EpisodeView({ episodeId, user, onOpenShow }) {
     staleTime: 30 * 60 * 1000,
   });
 
-  if (isLoading) return <div className="pod-empty">{t('common.status.loading')}</div>;
+  if (isLoading) return <PodEpisodeSkeleton />;
   if (error || !ep) {
     return (
       <div className="pod-show">
@@ -313,7 +314,7 @@ export default function EpisodeView({ episodeId, user, onOpenShow }) {
       {ep.chapters && (
         <section className="pod-section">
           <h2 className="pod-section-title"><Icon name="format_list_bulleted" size={18} />{t('audio.podcasts.chapters.title')}</h2>
-          {chapters.isLoading && <p className="pod-empty">{t('audio.podcasts.chapters.loading')}</p>}
+          {chapters.isLoading && <PodMarksSkeleton />}
           {!chapters.isLoading && chapterList.length === 0 && <p className="pod-empty">{t('audio.podcasts.chapters.none')}</p>}
           <ol className="pod-marks">
             {chapterList.map((c, i) => {
@@ -350,7 +351,7 @@ export default function EpisodeView({ episodeId, user, onOpenShow }) {
             : (
               <div className="pod-notes">
                 {ep.summary && <p>{ep.summary}</p>}
-                {notes.isLoading && <p className="pod-empty">{t('audio.podcasts.notesLoading')}</p>}
+                {notes.isLoading && <PodLinesSkeleton />}
                 {!notes.isLoading && !ep.summary && <p className="pod-empty">{t('audio.podcasts.noNotes')}</p>}
               </div>
             )}

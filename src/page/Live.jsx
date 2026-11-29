@@ -57,6 +57,31 @@ function RoomRow({ room }) {
   );
 }
 
+/** Stream tiles while the first list loads: the tile frame with an empty 16:9
+ *  thumb and two text lines, animated by utils/ditherSkeleton.js. */
+function StreamTileSkeleton() {
+  return (
+    <li>
+      <div className="live-tile live-tile-skel">
+        <div className="live-tile-skel__thumb" />
+        <span className="live-tile-text">
+          <b className="v2-skeleton is-line" />
+          <span className="v2-skeleton is-line live-tile-skel__short" />
+        </span>
+      </div>
+    </li>
+  );
+}
+
+function LiveGridSkeleton({ count = 6 }) {
+  const { t } = useTranslation();
+  return (
+    <ul className="live-grid" aria-busy="true" aria-label={t("common.status.loading")}>
+      {Array.from({ length: count }, (_, i) => <StreamTileSkeleton key={i} />)}
+    </ul>
+  );
+}
+
 /**
  * /live, where the top bar's Live tab leads (20a): the Live grid of 26b. The
  * title with Go live (for the accounts that can host), a Streams | OpenPods |
@@ -73,6 +98,7 @@ export default function Live() {
   const rooms = useMemo(() => all.filter((s) => s._openpodRoom && !s._standby), [all]);
   const waiting = useMemo(() => all.filter((s) => s._standby), [all]);
   const canHost = openpodsEnabledFor(user);
+  const listLoading = !!all.loading && !all.length;
 
   const roomList = (
     <ul className="live-rooms">
@@ -106,7 +132,10 @@ export default function Live() {
         ]}
       />
 
-      {tab === "streams" && (streams.length || rooms.length ? (
+      {/* Until the first list is in, tiles in place of the empty state. */}
+      {listLoading && <LiveGridSkeleton />}
+
+      {!listLoading && tab === "streams" && (streams.length || rooms.length ? (
         <>
           {streams.length > 0 ? (
             <ul className="live-grid">
@@ -134,11 +163,11 @@ export default function Live() {
         </EmptyState>
       ))}
 
-      {tab === "rooms" && (rooms.length ? roomList : (
+      {!listLoading && tab === "rooms" && (rooms.length ? roomList : (
         <EmptyState icon="podcasts" title={t("live.grid.emptyRooms")}>{t("live.grid.emptySub")}</EmptyState>
       ))}
 
-      {tab === "scheduled" && (waiting.length ? (
+      {!listLoading && tab === "scheduled" && (waiting.length ? (
         <ul className="live-grid">
           {waiting.map((s) => <StreamTile key={s.roomName} stream={s} />)}
         </ul>

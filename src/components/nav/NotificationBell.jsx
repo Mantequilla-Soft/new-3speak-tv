@@ -386,11 +386,20 @@ function NotificationBell() {
           {/* Fixed height (NotificationBell.scss): loading, empty and full all
               keep the panel the same size; the list scrolls inside. */}
           <div className="notif-dropdown-body">
+          {/* While the first page loads: rows of the same size (avatar and two
+              lines) that utils/ditherSkeleton.js animates. */}
           {loading && notifications.length === 0 && (
-            <div className="notif-dropdown-empty">
-              <Icon name="progress_activity" size={20} className="v2-spin" />
-              <span>{t('common.status.loading')}</span>
-            </div>
+            <ul className="notif-list notif-list-skel" aria-busy="true" aria-label={t('common.status.loading')}>
+              {[0, 1, 2, 3, 4].map((i) => (
+                <li key={i} className="notif-row" aria-hidden="true">
+                  <span className="notif-skel__avatar" />
+                  <span className="notif-skel__lines">
+                    <span className="v2-skeleton is-line" />
+                    <span className="v2-skeleton is-line notif-skel__short" />
+                  </span>
+                </li>
+              ))}
+            </ul>
           )}
 
           {showStories && <StoryNotifications stories={stories} onOpen={close} withChecker={tab === 'uploads'} />}

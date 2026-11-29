@@ -56,6 +56,14 @@
 
   .pov-more { color: var(--muted); &:hover { color: var(--text); } }
 
+  // The section title while the layout loads (the .pov-skeleton page).
+  .pov-skel-title {
+    width: 140px;
+    height: 20px;
+    border-radius: 6px;
+    @include v2.thumb-placeholder(6px);
+  }
+
   // An empty audio list renders its own "nothing here" block; in a preview row
   // that reads as a broken section, so the whole section hides instead.
   .pov-section--audio:has(.profile-empty) {

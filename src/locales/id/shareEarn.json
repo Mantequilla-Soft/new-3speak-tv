@@ -1,0 +1,84 @@
+{
+  "title": "Bagikan & dapatkan",
+  "menuEntry": "Bagikan & dapatkan",
+  "sub": "Bagikan video yang punya dana dan dapatkan HBD untuk tontonan nyata.",
+  "hbd": "{{amount}} HBD",
+  "copied": "Tautan disalin. Bagikan di mana saja.",
+  "how": {
+    "title": "Cara kerjanya",
+    "step1Title": "Pilih video",
+    "step1": "Kreator menaruh HBD pada video selama {{days}} hari.",
+    "step2Title": "Bagikan tautanmu",
+    "step2": "Salin tautan pribadimu dan unggah di mana saja.",
+    "step3Title": "Dapatkan HBD",
+    "step3": "Tontonan 30 detik atau lebih dihitung. Di akhir, dana dibagi berdasarkan tontonan."
+  },
+  "list": {
+    "title": "Video untuk dibagikan",
+    "empty": "Belum ada video untuk dibagikan",
+    "emptySub": "Cek lagi nanti. Kreator bisa mendanai pembagian video mereka sendiri.",
+    "loadFailed": "Tidak dapat memuat video untuk dibagikan.",
+    "pool": "Dana {{amount}} HBD",
+    "ends": "Berakhir {{when}}",
+    "views": "Tontonan: {{n}}",
+    "copy": "Salin tautanku",
+    "signIn": "Masuk untuk berbagi"
+  },
+  "signedOut": {
+    "title": "Masuk untuk mendapatkan tautanmu",
+    "body": "Tautan pribadimu terhubung ke akun Hive-mu, jadi tontonannya dihitung untukmu.",
+    "action": "Masuk"
+  },
+  "earnings": {
+    "title": "Penghasilan berbagimu",
+    "pending": "Tertunda",
+    "paid": "Dibayar",
+    "active": "Sedang berjalan",
+    "paidList": "Sudah dibayar",
+    "myViews": "Tontonanmu: {{n}}",
+    "estimate": "Sekitar {{amount}} HBD",
+    "paidAt": "Dibayar {{when}}",
+    "empty": "Belum ada. Salin tautan di atas untuk mulai menghasilkan.",
+    "loadFailed": "Tidak dapat memuat penghasilan berbagimu."
+  },
+  "card": {
+    "badge": "{{amount}} HBD untuk dibagikan",
+    "badgeTitle": "Bagikan video ini dan dapatkan HBD"
+  },
+  "watch": {
+    "shareAndEarn": "Bagikan & dapatkan",
+    "note": "Dana {{amount}} HBD, berakhir {{when}}. Tontonan dari tautanmu dihitung untukmu.",
+    "noteSignedOut": "Dana {{amount}} HBD, berakhir {{when}}. Masuk untuk mendapatkan tautanmu sendiri dan menghasilkan.",
+    "howLink": "Cara kerjanya"
+  },
+  "fund": {
+    "action": "Danai berbagi",
+    "actionTitle": "Taruh HBD pada video ini agar orang mendapat hasil dengan membagikannya",
+    "title": "Danai berbagi",
+    "intro": "Orang yang membagikan videomu mendapatkan HBD untuk tontonan nyata. Jangkauanmu jadi lebih luas.",
+    "amount": "Jumlah dalam HBD",
+    "min": "Minimal {{min}} HBD",
+    "rule1": "Berlangsung {{days}} hari.",
+    "rule2": "3Speak mengambil {{fee}}% hanya dari yang dibayarkan.",
+    "rule3": "HBD yang tidak didapat siapa pun kembali kepadamu.",
+    "send": "Danai dengan {{amount}} HBD",
+    "topUp": "Tambah {{amount}} HBD",
+    "topUpTitle": "Tambah HBD lagi",
+    "checking": "Pembayaran terkirim. Sedang diperiksa.",
+    "live": "Berbagi sudah didanai. Orang sekarang bisa membagikan videomu.",
+    "pending": "Pembayaran terkirim. Mungkin perlu beberapa menit untuk muncul.",
+    "failed": "Pembayaran tidak berhasil.",
+    "loadFailed": "Tidak dapat memuat detail berbagi.",
+    "signIn": "Masuk dengan dompet Hive-mu untuk mendanai berbagi.",
+    "active": "Berbagi sedang berjalan",
+    "funded": "Didanai",
+    "views": "Tontonan",
+    "sharers": "Pembagi",
+    "ends": "Berakhir",
+    "signNote": "Kamu menandatangani satu transfer HBD ke @{{account}} di dompetmu."
+  },
+  "wallet": {
+    "title": "Penghasilan berbagi",
+    "sub": "Dari tautan Bagikan & dapatkan milikmu"
+  }
+}

@@ -188,6 +188,25 @@ function Row({ to, avatar, icon, who, verb, age, body, children }) {
   );
 }
 
+// Rows while a tab's list loads: the avatar and two text lines, as empty
+// boxes that utils/ditherSkeleton.js animates.
+function RowSkeletons({ count = 5 }) {
+  const { t } = useTranslation();
+  return (
+    <div className="home-activity__skels" aria-busy="true" aria-label={t("common.status.loading")}>
+      {Array.from({ length: count }, (_, i) => (
+        <div key={i} className="home-activity__row">
+          <div className="home-activity__skel-avatar" />
+          <div className="home-activity__text">
+            <div className="v2-skeleton is-line home-activity__skel-who" />
+            <div className="v2-skeleton is-line home-activity__skel-body" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 // An audio row's inline player (20a): play, the waveform, the length.
 function InlineAudio({ item, queue }) {
   const { t } = useTranslation();
@@ -309,7 +328,9 @@ export default function HomeActivity() {
         <Row key={r.key} to={`/@${r.who}?tab=community`} avatar={`/img/u/${r.who}/avatar/small`}
           who={r.who} verb={t("feeds.activity.verbs.snap")} age={ageOf(r.at)} body={bodyToPlaintext(r.data.body || "")} />
       );
-    }) : !community.loading && <p className="home-activity__empty">{t("feeds.activity.emptyCommunity")}</p>;
+    }) : community.loading ? <RowSkeletons /> : <p className="home-activity__empty">{t("feeds.activity.emptyCommunity")}</p>;
+  } else if (tab === "live" && live.loading && !live.length) {
+    list = <RowSkeletons />;
   } else if (tab === "live") {
     list = live.length ? live.map((s) => (
       <Row key={s.roomName} to={s._openpodRoom ? `/openpods/${s.roomName}` : `/watch/${s.roomName}`}
@@ -334,7 +355,7 @@ export default function HomeActivity() {
     list = groups.data?.length ? groups.data.map((g) => (
       <Row key={g.name} to={`/community/${g.name}`} avatar={`/img/u/${g.name}/avatar/small`}
         who={g.title} verb={t("feeds.activity.verbs.group", { count: g.week })} body={g.latest?.title || ""} />
-    )) : !groups.isLoading && <p className="home-activity__empty">{t("feeds.activity.emptyGroups")}</p>;
+    )) : groups.isLoading ? <RowSkeletons /> : <p className="home-activity__empty">{t("feeds.activity.emptyGroups")}</p>;
   }
 
   return (

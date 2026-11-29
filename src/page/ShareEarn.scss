@@ -1,0 +1,167 @@
+@use "../styles/v2" as v2;
+
+// Share & earn (/share-earn): the page head, three steps, the videos with a pool
+// as rows (thumbnail, title, facts, Copy my link) and the signed-in account's
+// earnings. Built like the curator page: board head with the accent bar, cards
+// on the surface, rows inside one list card.
+.share-earn {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0;
+  min-height: 60vh;
+
+  &__head {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    h1 {
+      margin: 0;
+      @include v2.text(heading-lg);
+      color: var(--text);
+      @include v2.mobile { @include v2.text(heading); }
+    }
+    p { margin: 2px 0 0; @include v2.text(body-sm); color: var(--muted); }
+  }
+  &__bar {
+    flex: none;
+    width: 4px;
+    height: 28px;
+    margin-top: 2px;
+    border-radius: var(--r-bar);
+    background: var(--accent);
+  }
+
+  // The three steps: one row of cards on a wide screen, stacked on a phone.
+  &__how {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+    @include v2.mobile { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  }
+  &__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    @include v2.card(24);
+    b { @include v2.text(title-sm); color: var(--text); }
+    p { margin: 0; @include v2.text(body-sm); color: var(--muted); }
+    // A phone: icon beside the text, so the three steps stay short.
+    @include v2.mobile {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      column-gap: 12px;
+      row-gap: 2px;
+      padding: 12px 40px 12px 16px;
+      .share-earn__step-icon { grid-row: span 2; }
+    }
+  }
+  &__step-n {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    @include v2.mobile { top: 12px; }
+    @include v2.mono(12, 700);
+    color: var(--muted);
+  }
+  &__step-icon { color: var(--accent); }
+
+  &__signin { margin-bottom: 16px; }
+
+  &__section {
+    margin-top: 24px;
+    h2 { margin: 0 0 12px; @include v2.text(title); color: var(--text); }
+    h3 { margin: 16px 0 8px; @include v2.text(eyebrow); color: var(--muted); }
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 8px;
+    @include v2.card(24);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 8px;
+    border-radius: var(--r-lg);
+    &:hover { background: var(--bg-hover); }
+    @include v2.mobile { flex-wrap: wrap; }
+  }
+  &__main {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  &__thumb {
+    flex: none;
+    width: 128px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--r-md);
+    @include v2.thumb-placeholder;
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    &.is-short { width: 54px; aspect-ratio: 9 / 16; }
+    @include v2.mobile { width: 104px; }
+  }
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    b {
+      @include v2.text(label);
+      color: var(--text);
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+  }
+  &__meta { @include v2.text(meta); color: var(--muted); }
+  &__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    @include v2.text(meta);
+    color: var(--muted);
+  }
+  &__pool { @include v2.mono(12, 700); }
+  &__amount { flex: none; @include v2.mono(13, 700); white-space: nowrap; }
+  &__copy {
+    flex: none;
+    @include v2.mobile { width: 100%; justify-content: center; }
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    .v2-stat { @include v2.card(24); padding: 16px; min-width: 0; }
+    @include v2.mobile { gap: 8px; .v2-stat { padding: 12px; } }
+  }
+  &__note { margin: 12px 0 0; @include v2.text(body-sm); color: var(--muted); }
+
+  // Placeholders while the lists load (utils/ditherSkeleton.js animates them).
+  &__skel {
+    display: block;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+    &--title { width: 70%; height: 14px; }
+    &--line { width: 45%; height: 12px; margin-top: 6px; }
+    &--value { width: 60%; height: 20px; margin-top: 8px; }
+  }
+  &__list--skeleton .share-earn__row:hover { background: none; }
+  &__list--skeleton .share-earn__text { flex: 1; }
+}

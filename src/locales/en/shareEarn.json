@@ -1,0 +1,84 @@
+{
+  "title": "Share & earn",
+  "menuEntry": "Share & earn",
+  "sub": "Share videos that have a pool and earn HBD for real views.",
+  "hbd": "{{amount}} HBD",
+  "copied": "Link copied. Share it anywhere.",
+  "how": {
+    "title": "How it works",
+    "step1Title": "Pick a video",
+    "step1": "Creators put HBD on a video for {{days}} days.",
+    "step2Title": "Share your link",
+    "step2": "Copy your personal link and post it anywhere.",
+    "step3Title": "Earn HBD",
+    "step3": "Views of 30 seconds or more count. The pool is split by views at the end."
+  },
+  "list": {
+    "title": "Videos to share",
+    "empty": "No videos to share right now",
+    "emptySub": "Check back soon. Creators can fund sharing on their own videos.",
+    "loadFailed": "Could not load the videos to share.",
+    "pool": "{{amount}} HBD pool",
+    "ends": "Ends {{when}}",
+    "views": "Views: {{n}}",
+    "copy": "Copy my link",
+    "signIn": "Sign in to share"
+  },
+  "signedOut": {
+    "title": "Sign in to get your links",
+    "body": "Your personal link is tied to your Hive account, so the views count for you.",
+    "action": "Sign in"
+  },
+  "earnings": {
+    "title": "Your share earnings",
+    "pending": "Pending",
+    "paid": "Paid",
+    "active": "Running now",
+    "paidList": "Paid out",
+    "myViews": "Your views: {{n}}",
+    "estimate": "About {{amount}} HBD",
+    "paidAt": "Paid {{when}}",
+    "empty": "Nothing yet. Copy a link above to start earning.",
+    "loadFailed": "Could not load your share earnings."
+  },
+  "card": {
+    "badge": "{{amount}} HBD to share",
+    "badgeTitle": "Share this video and earn HBD"
+  },
+  "watch": {
+    "shareAndEarn": "Share & earn",
+    "note": "{{amount}} HBD pool, ends {{when}}. Views from your link count for you.",
+    "noteSignedOut": "{{amount}} HBD pool, ends {{when}}. Sign in to get your own link and earn.",
+    "howLink": "How it works"
+  },
+  "fund": {
+    "action": "Fund sharing",
+    "actionTitle": "Put HBD on this video so people earn by sharing it",
+    "title": "Fund sharing",
+    "intro": "People who share your video earn HBD for real views. You get more reach.",
+    "amount": "Amount in HBD",
+    "min": "At least {{min}} HBD",
+    "rule1": "Runs for {{days}} days.",
+    "rule2": "3Speak keeps {{fee}}% only of what is paid out.",
+    "rule3": "HBD nobody earns goes back to you.",
+    "send": "Fund with {{amount}} HBD",
+    "topUp": "Add {{amount}} HBD",
+    "topUpTitle": "Add more HBD",
+    "checking": "Payment sent. Checking it now.",
+    "live": "Sharing is funded. People can share your video now.",
+    "pending": "Payment sent. It can take a few minutes to show up.",
+    "failed": "The payment did not go through.",
+    "loadFailed": "Could not load the sharing details.",
+    "signIn": "Sign in with your Hive wallet to fund sharing.",
+    "active": "Sharing is running",
+    "funded": "Funded",
+    "views": "Views",
+    "sharers": "Sharers",
+    "ends": "Ends",
+    "signNote": "You sign one HBD transfer to @{{account}} in your wallet."
+  },
+  "wallet": {
+    "title": "Share earnings",
+    "sub": "From your Share & earn links"
+  }
+}

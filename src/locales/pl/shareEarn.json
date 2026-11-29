@@ -1,0 +1,84 @@
+{
+  "title": "Udostępniaj i zarabiaj",
+  "menuEntry": "Udostępniaj i zarabiaj",
+  "sub": "Udostępniaj filmy z pulą i zarabiaj HBD za prawdziwe wyświetlenia.",
+  "hbd": "{{amount}} HBD",
+  "copied": "Link skopiowany. Udostępnij go, gdzie chcesz.",
+  "how": {
+    "title": "Jak to działa",
+    "step1Title": "Wybierz film",
+    "step1": "Twórcy wpłacają HBD na film na {{days}} dni.",
+    "step2Title": "Udostępnij swój link",
+    "step2": "Skopiuj swój osobisty link i opublikuj go gdziekolwiek.",
+    "step3Title": "Zarabiaj HBD",
+    "step3": "Liczą się wyświetlenia od 30 sekund. Na koniec pula jest dzielona według wyświetleń."
+  },
+  "list": {
+    "title": "Filmy do udostępnienia",
+    "empty": "Teraz nie ma filmów do udostępnienia",
+    "emptySub": "Zajrzyj wkrótce. Twórcy mogą finansować udostępnianie własnych filmów.",
+    "loadFailed": "Nie udało się wczytać filmów do udostępnienia.",
+    "pool": "Pula: {{amount}} HBD",
+    "ends": "Kończy się {{when}}",
+    "views": "Wyświetlenia: {{n}}",
+    "copy": "Kopiuj mój link",
+    "signIn": "Zaloguj się, aby udostępniać"
+  },
+  "signedOut": {
+    "title": "Zaloguj się, aby dostać swoje linki",
+    "body": "Twój osobisty link jest powiązany z kontem Hive, więc wyświetlenia liczą się dla Ciebie.",
+    "action": "Zaloguj się"
+  },
+  "earnings": {
+    "title": "Twoje zarobki z udostępniania",
+    "pending": "Oczekujące",
+    "paid": "Wypłacone",
+    "active": "Trwają teraz",
+    "paidList": "Wypłacone",
+    "myViews": "Twoje wyświetlenia: {{n}}",
+    "estimate": "Około {{amount}} HBD",
+    "paidAt": "Wypłacono {{when}}",
+    "empty": "Jeszcze nic. Skopiuj link powyżej, aby zacząć zarabiać.",
+    "loadFailed": "Nie udało się wczytać Twoich zarobków z udostępniania."
+  },
+  "card": {
+    "badge": "{{amount}} HBD za udostępnianie",
+    "badgeTitle": "Udostępnij ten film i zarabiaj HBD"
+  },
+  "watch": {
+    "shareAndEarn": "Udostępniaj i zarabiaj",
+    "note": "Pula: {{amount}} HBD, kończy się {{when}}. Wyświetlenia z Twojego linku liczą się dla Ciebie.",
+    "noteSignedOut": "Pula: {{amount}} HBD, kończy się {{when}}. Zaloguj się, aby dostać własny link i zarabiać.",
+    "howLink": "Jak to działa"
+  },
+  "fund": {
+    "action": "Sfinansuj udostępnianie",
+    "actionTitle": "Wpłać HBD na ten film, aby ludzie zarabiali na jego udostępnianiu",
+    "title": "Sfinansuj udostępnianie",
+    "intro": "Osoby, które udostępniają Twój film, zarabiają HBD za prawdziwe wyświetlenia. Ty zyskujesz większy zasięg.",
+    "amount": "Kwota w HBD",
+    "min": "Co najmniej {{min}} HBD",
+    "rule1": "Trwa {{days}} dni.",
+    "rule2": "3Speak zatrzymuje {{fee}}% tylko z tego, co zostanie wypłacone.",
+    "rule3": "HBD, którego nikt nie zarobi, wraca do Ciebie.",
+    "send": "Sfinansuj kwotą {{amount}} HBD",
+    "topUp": "Dodaj {{amount}} HBD",
+    "topUpTitle": "Dodaj więcej HBD",
+    "checking": "Płatność wysłana. Sprawdzamy ją teraz.",
+    "live": "Udostępnianie jest sfinansowane. Ludzie mogą już udostępniać Twój film.",
+    "pending": "Płatność wysłana. Może minąć kilka minut, zanim się pojawi.",
+    "failed": "Płatność nie powiodła się.",
+    "loadFailed": "Nie udało się wczytać szczegółów udostępniania.",
+    "signIn": "Zaloguj się portfelem Hive, aby sfinansować udostępnianie.",
+    "active": "Udostępnianie trwa",
+    "funded": "Wpłacono",
+    "views": "Wyświetlenia",
+    "sharers": "Udostępniający",
+    "ends": "Koniec",
+    "signNote": "Podpisujesz w portfelu jeden przelew HBD do @{{account}}."
+  },
+  "wallet": {
+    "title": "Zarobki z udostępniania",
+    "sub": "Z Twoich linków Udostępniaj i zarabiaj"
+  }
+}

@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { getHiveClient } from '../utils/hiveNode';
 import { fetchSpotlight, iconForSlug, bgToCss } from '../utils/spotlight';
 import HiveAvatar from '../components/HiveAvatar/HiveAvatar';
-import { Icon } from '../components/v2/Icon';
 import './Spotlight.scss';
 
 const FONT_STACK = {
@@ -239,7 +238,20 @@ export default function Spotlight() {
   }, [theme]);
 
   if (state.loading) {
-    return <div className="spotlight-page spotlight-page--plain" role="status"><Icon name="progress_activity" size={28} className="v2-spin sp-spinner" /></div>;
+    // The page's column with its boxes empty: avatar, name, a stack of links.
+    return (
+      <div className="spotlight-page spotlight-page--plain spotlight-page--skeleton" aria-busy="true" aria-label={t('common.status.loading')}>
+        <div className="sp-inner" aria-hidden="true">
+          <span className="sp-avatar sp-skel-avatar" />
+          <span className="sp-skel-name" />
+          <div className="sp-sections">
+            {Array.from({ length: 5 }, (_, i) => (
+              <div className="sp-cell" key={i}><div className="sp-skel-link" /></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
   }
 
   const sections = state.page?.sections || [];

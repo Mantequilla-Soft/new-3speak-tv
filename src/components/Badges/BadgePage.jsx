@@ -302,11 +302,22 @@ function BadgeView({ account }) {
 function RecipientList({ data, error }) {
   const { t } = useTranslation();
   if (error) return <div className="v2-failure"><b>{t('badges.page.recipientsError')}</b></div>;
+  // While they load: the card with holder rows (face, name, count) as empty
+  // boxes that utils/ditherSkeleton.js animates.
   if (!data) {
     return (
-      <p className="badge-recipients-loading v2-meta">
-        <Icon name="progress_activity" size={16} className="v2-spin" /> {t('badges.page.recipientsLoading')}
-      </p>
+      <div className="badge-recipients-card badge-recipients-skel" aria-busy="true" aria-label={t('badges.page.recipientsLoading')}>
+        <span className="v2-skeleton is-line badge-recipients-skel__summary" />
+        <div className="badge-recipients">
+          {Array.from({ length: 6 }, (_, i) => (
+            <div key={i} className="badge-recipient">
+              <span className="badge-recipients-skel__avatar" />
+              <span className="v2-skeleton is-line badge-recipients-skel__name" />
+              <span className="v2-skeleton is-line badge-recipients-skel__count" />
+            </div>
+          ))}
+        </div>
+      </div>
     );
   }
   if (!data.recipients?.length) {

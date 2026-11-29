@@ -24,7 +24,6 @@ vi.mock('../../../src/utils/playlistOperations', () => ({
 }))
 vi.mock('../../../src/utils/uploadThumbnail', () => ({ uploadThumbnail: (...a) => m.upload(...a) }))
 vi.mock('../../../src/hooks/useHoverPreview', () => ({ default: () => ({ containerProps: {}, getCardProps: () => ({}), overlay: null }) }))
-vi.mock('../../../src/components/Loader/BarLoader', () => ({ default: () => <div role="progressbar" aria-label="Loading" /> }))
 vi.mock('../../../src/components/AudioTile/AudioTile', () => ({ default: ({ item }) => <div>Audio tile {item.title}</div> }))
 vi.mock('../../../src/components/Podcasts/PlaylistEpisodeTile', () => ({
   default: ({ item, number, onOpen }) => <li><button type="button" onClick={onOpen}>{`${number}. ${item.title}`}</button></li>,
@@ -85,10 +84,24 @@ beforeEach(() => {
 })
 
 describe('a playlist page', () => {
-  it('shows a loader while the playlist loads', () => {
+  it('draws the page as a skeleton while the playlist loads (hero and rows)', () => {
     m.get = vi.fn(() => new Promise(() => {}))
     mount()
-    expect(screen.getByRole('progressbar', { name: 'Loading' })).toBeInTheDocument()
+    const skel = screen.getByLabelText('Loading…')
+    expect(skel).toHaveAttribute('aria-busy', 'true')
+    expect(skel.querySelector('.pv-layout .pv-hero .pv-cover')).toBeInTheDocument()
+    expect(skel.querySelectorAll('.pv-row--skeleton').length).toBeGreaterThan(0)
+  })
+
+  it('keeps the hero and holds the list with skeleton rows until the videos arrive', async () => {
+    let resolve
+    m.videos = vi.fn(() => new Promise((r) => { resolve = r }))
+    mount()
+    expect(await screen.findByRole('heading', { name: 'Best of badadib' })).toBeInTheDocument()
+    expect(document.querySelectorAll('.pv-rows-skeleton .pv-row--skeleton').length).toBeGreaterThan(0)
+    await act(async () => resolve(VIDEOS))
+    expect(await screen.findByText('First video')).toBeInTheDocument()
+    expect(document.querySelector('.pv-rows-skeleton')).not.toBeInTheDocument()
   })
 
   it('says what went wrong when the playlist cannot be loaded', async () => {
@@ -321,6 +334,17 @@ describe('an all-audio playlist', () => {
   beforeEach(() => {
     m.playlist = { ...PLAYLIST, name: 'Daily Voice', json_metadata: JSON.stringify({ type: 'audio' }) }
     m.videos = vi.fn(async () => [track(1), track(2)])
+  })
+
+  it('holds the episode list with skeleton tiles while it loads', async () => {
+    let resolve
+    m.videos = vi.fn(() => new Promise((r) => { resolve = r }))
+    mount()
+    expect(await screen.findByRole('heading', { name: 'Daily Voice' })).toBeInTheDocument()
+    expect(document.querySelectorAll('ul.pod-tile-grid.pv-tiles-skeleton .pv-tile--skeleton').length).toBeGreaterThan(0)
+    await act(async () => resolve([track(1), track(2)]))
+    expect(await screen.findByRole('button', { name: '1. Track 1' })).toBeInTheDocument()
+    expect(document.querySelector('.pv-tiles-skeleton')).not.toBeInTheDocument()
   })
 
   it('is shown as a podcast show with its episodes', async () => {

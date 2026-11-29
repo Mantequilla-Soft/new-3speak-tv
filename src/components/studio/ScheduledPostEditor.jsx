@@ -21,6 +21,7 @@ import { publishLimitFromError, refreshPublishQuota } from '../../lib/publishQuo
 // Edit scheduled post (44c): v2 cards, its own stylesheet. The calendar and
 // the payout choice sit inline instead of in sheets.
 import '../../page/EditScheduledPost.scss';
+import './ScheduledPostEditor.scss';
 
 // Every toast from this module is headed "Post"; the message becomes the
 // line under it. See utils/toast.js.
@@ -269,11 +270,44 @@ export default function ScheduledPostEditor({ permlink, onClose, onSaved, onCanc
     }
   }
 
+  // While the post loads: the form's two cards with its fields as empty boxes
+  // (title, description, thumbnail, tags; the date card), animated by
+  // utils/ditherSkeleton.js.
   if (loading) {
+    const field = (cls) => (
+      <div className="v2-field">
+        <span className="v2-skeleton is-line esp-skel__label" />
+        <span className={cx('esp-skel__box', cls)} />
+      </div>
+    );
     return (
-      <div className="edit-scheduled-page is-loading" role="status">
-        <Icon name="progress_activity" size={18} className="v2-spin" />
-        <span>{t('common.status.loading')}</span>
+      <div className="edit-scheduled-page esp-skel" aria-busy="true" aria-label={t('common.status.loading')}>
+        {showHeader && (
+          <div className="esp-head">
+            <span className="esp-skel__heading" />
+            <span className="v2-skeleton is-line esp-skel__permlink" />
+          </div>
+        )}
+        <div className="esp-grid">
+          <section className="esp-card">
+            {field('is-input')}
+            {field('is-text')}
+            <div className="v2-field">
+              <span className="v2-skeleton is-line esp-skel__label" />
+              <div className="thumbnail-edit-row">
+                <span className="esp-skel__box is-thumb" />
+                <span className="esp-skel__box is-button" />
+              </div>
+            </div>
+            {field('is-input')}
+          </section>
+          <div className="esp-side">
+            <section className="esp-card">
+              <span className="v2-skeleton is-line esp-skel__label" />
+              <span className="esp-skel__box is-calendar" />
+            </section>
+          </div>
+        </div>
       </div>
     );
   }

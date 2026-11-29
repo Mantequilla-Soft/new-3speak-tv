@@ -7,7 +7,6 @@ import { useAppStore } from '../lib/store';
 import BlogContent from '../components/playVideo/BlogContent';
 import CommentSection from '../components/playVideo/CommentSection';
 import CommentVoteTooltip from '../components/tooltip/CommentVoteTooltip';
-import BarLoader from '../components/Loader/BarLoader';
 import AuthorBadge from '../components/AuthorBadge/AuthorBadge';
 import PayoutAmount from '../components/PayoutAmount/PayoutAmount';
 import TipModal from '../components/tip-reward/TipModal';
@@ -45,6 +44,36 @@ function formatRelativeTime(dateString) {
 }
 
 // Props on /@author/permlink (App.jsx's HivePostRoute), route params on /post/.
+// A text post (19b) while it loads: the community strip, the title, the
+// byline, a few lines of text and the dock, as empty boxes in the same grid.
+// utils/ditherSkeleton.js animates them.
+function PostViewSkeleton() {
+  const { t } = useTranslation();
+  return (
+    <div className="post-view-page post-view-skeleton" aria-busy="true" aria-label={t('common.status.loading')}>
+      <div className="post-view-skeleton__community" />
+      <div className="post-view-grid">
+        <div className="post-view-main">
+          <div className="post-view-skeleton__title" />
+          <div className="post-view-skeleton__title is-short" />
+          <div className="post-view-skeleton__byline">
+            <div className="post-view-skeleton__avatar" />
+            <div className="v2-skeleton is-line" />
+          </div>
+          <div className="post-view-skeleton__body">
+            {['100%', '96%', '100%', '88%', '100%', '92%', '60%'].map((w, i) => (
+              <div key={i} className="v2-skeleton is-line" style={{ width: w }} />
+            ))}
+          </div>
+        </div>
+        <div className="post-view-dock">
+          {Array.from({ length: 5 }, (_, i) => <div key={i} className="post-view-skeleton__tile" />)}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function PostView({ author: authorProp, permlink: permlinkProp }) {
   const { t } = useTranslation();
   const params = useParams();
@@ -360,7 +389,7 @@ function PostView({ author: authorProp, permlink: permlinkProp }) {
     return <Navigate to={`/@${author}/${permlink}`} replace />;
   }
 
-  if (loading) return <BarLoader />;
+  if (loading) return <PostViewSkeleton />;
 
   if (error || !post) {
     return (

@@ -1,0 +1,84 @@
+{
+  "title": "Shiriki upate",
+  "menuEntry": "Shiriki upate",
+  "sub": "Shiriki video zenye mfuko na upate HBD kwa watazamaji halisi.",
+  "hbd": "{{amount}} HBD",
+  "copied": "Kiungo kimenakiliwa. Kishiriki popote.",
+  "how": {
+    "title": "Inavyofanya kazi",
+    "step1Title": "Chagua video",
+    "step1": "Watayarishi huweka HBD kwenye video kwa siku {{days}}.",
+    "step2Title": "Shiriki kiungo chako",
+    "step2": "Nakili kiungo chako binafsi na ukichapishe popote.",
+    "step3Title": "Pata HBD",
+    "step3": "Matazamo ya sekunde 30 au zaidi yanahesabiwa. Mwishoni mfuko hugawanywa kwa matazamo."
+  },
+  "list": {
+    "title": "Video za kushiriki",
+    "empty": "Hakuna video za kushiriki kwa sasa",
+    "emptySub": "Rudi baadaye. Watayarishi wanaweza kufadhili kushiriki video zao wenyewe.",
+    "loadFailed": "Imeshindwa kupakia video za kushiriki.",
+    "pool": "Mfuko wa HBD {{amount}}",
+    "ends": "Inaisha {{when}}",
+    "views": "Matazamo: {{n}}",
+    "copy": "Nakili kiungo changu",
+    "signIn": "Ingia ili kushiriki"
+  },
+  "signedOut": {
+    "title": "Ingia ili upate viungo vyako",
+    "body": "Kiungo chako binafsi kimeunganishwa na akaunti yako ya Hive, hivyo matazamo yanahesabiwa kwako.",
+    "action": "Ingia"
+  },
+  "earnings": {
+    "title": "Mapato yako ya kushiriki",
+    "pending": "Yanasubiri",
+    "paid": "Yamelipwa",
+    "active": "Yanaendelea sasa",
+    "paidList": "Yaliyolipwa",
+    "myViews": "Matazamo yako: {{n}}",
+    "estimate": "Takriban HBD {{amount}}",
+    "paidAt": "Imelipwa {{when}}",
+    "empty": "Bado hakuna. Nakili kiungo hapo juu ili uanze kupata.",
+    "loadFailed": "Imeshindwa kupakia mapato yako ya kushiriki."
+  },
+  "card": {
+    "badge": "HBD {{amount}} kwa kushiriki",
+    "badgeTitle": "Shiriki video hii upate HBD"
+  },
+  "watch": {
+    "shareAndEarn": "Shiriki upate",
+    "note": "Mfuko wa HBD {{amount}}, inaisha {{when}}. Matazamo kutoka kiungo chako yanahesabiwa kwako.",
+    "noteSignedOut": "Mfuko wa HBD {{amount}}, inaisha {{when}}. Ingia ili upate kiungo chako na upate mapato.",
+    "howLink": "Inavyofanya kazi"
+  },
+  "fund": {
+    "action": "Fadhili kushiriki",
+    "actionTitle": "Weka HBD kwenye video hii ili watu wapate kwa kuishiriki",
+    "title": "Fadhili kushiriki",
+    "intro": "Wanaoshiriki video yako hupata HBD kwa matazamo halisi. Unawafikia watu wengi zaidi.",
+    "amount": "Kiasi kwa HBD",
+    "min": "Angalau HBD {{min}}",
+    "rule1": "Inadumu siku {{days}}.",
+    "rule2": "3Speak huchukua {{fee}}% tu ya kinacholipwa.",
+    "rule3": "HBD ambayo hakuna aliyeipata inarudi kwako.",
+    "send": "Fadhili kwa HBD {{amount}}",
+    "topUp": "Ongeza HBD {{amount}}",
+    "topUpTitle": "Ongeza HBD zaidi",
+    "checking": "Malipo yametumwa. Tunayakagua sasa.",
+    "live": "Kushiriki kumefadhiliwa. Watu wanaweza kushiriki video yako sasa.",
+    "pending": "Malipo yametumwa. Huenda ikachukua dakika chache kuonekana.",
+    "failed": "Malipo hayakufanikiwa.",
+    "loadFailed": "Imeshindwa kupakia maelezo ya kushiriki.",
+    "signIn": "Ingia kwa pochi yako ya Hive ili kufadhili kushiriki.",
+    "active": "Kushiriki kunaendelea",
+    "funded": "Imefadhiliwa",
+    "views": "Matazamo",
+    "sharers": "Wanaoshiriki",
+    "ends": "Inaisha",
+    "signNote": "Unatia saini uhamisho mmoja wa HBD kwenda @{{account}} kwenye pochi yako."
+  },
+  "wallet": {
+    "title": "Mapato ya kushiriki",
+    "sub": "Kutoka viungo vyako vya Shiriki upate"
+  }
+}

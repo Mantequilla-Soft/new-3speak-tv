@@ -11,12 +11,30 @@
 
   .follower-tabs.v2-seg { background: var(--surface); }
 
-  .follower-loading {
-    display: grid;
-    place-items: center;
+  // Loading: the eyebrow line and a grid of empty rows (user-card--skeleton).
+  .follower-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
     width: 100%;
-    min-height: 200px;
-    color: var(--cyan);
+  }
+  .follower-skel-eyebrow,
+  .follower-skel-line {
+    display: block;
+    border-radius: 6px;
+    @include v2.thumb-placeholder(6px);
+  }
+  .follower-skel-eyebrow { width: 96px; height: 12px; }
+  .follower-skel-line {
+    width: 140px;
+    max-width: 100%;
+    height: 10px;
+    &--name { width: 110px; height: 12px; }
+  }
+  .user-card--skeleton {
+    cursor: default;
+    pointer-events: none;
+    .user-text { gap: 8px; }
   }
 
   .follower-empty {

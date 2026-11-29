@@ -46,9 +46,10 @@ function TileTabs({ label, groups, value, onChange, children }) {
  * on Magi, and "Points history" (`onShowHistory`, the Activity list's Points
  * tab). Someone else's wallet opens to Earn only. `defaultOpen` starts it
  * open and in view (the wallet's `?points=open`). `info` comes from
- * usePointsInfo; nothing shows without it.
+ * usePointsInfo; nothing shows without it, except a skeleton row of the same
+ * size while `loading` (the first read is still out).
  */
-export default function PointsTile({ info, own, onSend, onShowHistory, defaultOpen = false }) {
+export default function PointsTile({ info, own, onSend, onShowHistory, defaultOpen = false, loading = false }) {
   const { t } = useTranslation();
   const promoteQuote = usePointsPromoteQuote(!!info && !!own);
   const shop = usePointsShop(!!info && !!own);
@@ -65,7 +66,20 @@ export default function PointsTile({ info, own, onSend, onShowHistory, defaultOp
   const [spendGroup, setSpendGroup] = useState(SPEND_GROUPS[0]);
   const [earnGroup, setEarnGroup] = useState(null);
   const panelId = useId();
-  if (!info) return null;
+  if (!info) {
+    if (!loading) return null;
+    return (
+      <div className="wallet-v2__coin points-tile points-tile-skel" aria-busy="true" aria-label={t('common.status.loading')}>
+        <div className="points-tile__head">
+          <div className="points-tile__row">
+            <span className="points-tile-skel__sym" />
+            <span className="points-tile__name"><span className="v2-skeleton is-line points-tile-skel__name" /></span>
+            <span className="v2-skeleton is-line points-tile-skel__balance" />
+          </div>
+        </div>
+      </div>
+    );
+  }
   const transfers = !!own && !!onSend;
   const spend = own ? buildSpendRows(t, { balance: info.balance, boostMin: info.boostMin, promote: promoteQuote, transfers, shop }) : [];
   const earn = buildEarnGroups(t, info.earn, awardsConfig);

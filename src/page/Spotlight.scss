@@ -254,6 +254,25 @@
   }
 
   .sp-spinner { color: var(--muted); }
+
+  // Loading (Spotlight.jsx): the column at the top, its boxes on the stripes.
+  &--skeleton {
+    align-items: flex-start;
+    pointer-events: none;
+
+    .sp-skel-avatar,
+    .sp-skel-name,
+    .sp-skel-link { @include v2.thumb-placeholder; }
+    .sp-skel-avatar { border-radius: 50%; }
+    .sp-skel-name {
+      display: block;
+      width: 180px;
+      height: 30px;
+      margin-top: 14px;
+      border-radius: var(--r-md);
+    }
+    .sp-skel-link { height: 56px; border-radius: var(--r-lg); }
+  }
 }
 
 @keyframes sp-vspin { to { transform: rotate(360deg); } }

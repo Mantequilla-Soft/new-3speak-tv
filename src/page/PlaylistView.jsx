@@ -8,7 +8,6 @@ import { isSeries } from '../lib/series';
 import SeriesModal from '../components/Episodes/SeriesModal';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
-import BarLoader from '../components/Loader/BarLoader';
 import { useAppStore } from '../lib/store';
 import {
   executePlaylistChanges,
@@ -47,6 +46,75 @@ import { BuyPlaylistButton, PaidPlaylistOwnerButton } from '../components/member
 const toast = toastIn('Playlist');
 
 dayjs.extend(relativeTime);
+
+// ── Loading stand-ins, in the page's own classes (PlaylistView.scss) ──
+
+/** List rows with their boxes empty: number well, thumbnail, two text lines. */
+function PvRowsSkeleton({ count = 6, label }) {
+  return (
+    <div className="playlist-videos-grid pv-rows pv-rows-skeleton" aria-busy="true" aria-label={label}>
+      {Array.from({ length: count }, (_, i) => (
+        <div className="pv-row pv-row--skeleton" key={i} aria-hidden="true">
+          <span className="pv-num" />
+          <div className="pv-thumb" />
+          <div className="pv-info">
+            <span className="pv-skel-line pv-skel-line--title" />
+            <span className="pv-skel-line" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Episode tiles of an audio playlist, empty: the cover square and three lines. */
+function PvTilesSkeleton({ count = 4, label }) {
+  return (
+    <ul className="pod-tile-grid pv-tiles-skeleton" aria-busy="true" aria-label={label}>
+      {Array.from({ length: count }, (_, i) => (
+        <li className="pod-tile pv-tile--skeleton" key={i} aria-hidden="true">
+          <div className="pod-tile-top">
+            <span className="pv-skel-cover" />
+            <div className="pv-skel-head">
+              <span className="pv-skel-line pv-skel-line--title" />
+              <span className="pv-skel-line pv-skel-line--short" />
+            </div>
+          </div>
+          <span className="pv-skel-line" />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The whole page while the playlist loads: the hero on the left, the rows. */
+function PvPageSkeleton({ label }) {
+  return (
+    <div className="playlist-view-container pv-page-skeleton" aria-busy="true" aria-label={label}>
+      <div className="pv-layout" aria-hidden="true">
+        <aside className="pv-hero">
+          <div className="pv-cover" />
+          <span className="pv-skel-pill" />
+          <span className="pv-skel-title" />
+          <div className="pv-owner">
+            <span className="pv-owner-avatar" />
+            <span className="pv-skel-line pv-skel-line--owner" />
+          </div>
+          <div className="pv-actions">
+            <span className="pv-skel-play" />
+            <span className="pv-skel-tile" />
+          </div>
+        </aside>
+        <section className="pv-main">
+          <div className="playlist-toolbar"><span className="pv-skel-filters" /></div>
+          <div className="playlist-videos">
+            <PvRowsSkeleton />
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
 
 function PlaylistView() {
   const { t } = useTranslation();
@@ -544,11 +612,7 @@ function PlaylistView() {
   );
 
   if (playlistLoading) {
-    return (
-      <div className="playlist-view-container">
-        <BarLoader />
-      </div>
-    );
+    return <PvPageSkeleton label={t('common.status.loading')} />;
   }
 
   if (playlistError) {
@@ -681,7 +745,7 @@ function PlaylistView() {
   const videoList = (
     <div className="playlist-videos">
       {hasFeeds && !reorderMode ? mergedList : videosLoading ? (
-        <BarLoader />
+        <PvRowsSkeleton label={t('common.status.loading')} />
       ) : displayVideos.length === 0 ? (
         <EmptyState icon="playlist_play" title={dateFilter !== 'all' ? t('playlists.view.emptyPeriod') : t('playlists.view.empty')} className="pv-empty" />
       ) : reorderMode ? (
@@ -932,7 +996,7 @@ function PlaylistView() {
             </div>
           )}
           {hasFeeds ? mergedList : videosLoading ? (
-            <BarLoader />
+            <PvTilesSkeleton label={t('common.status.loading')} />
           ) : shownEpisodes.length > 0 ? (
             <ul className="pod-tile-grid">
               {shownEpisodes.map((video, i) => (
