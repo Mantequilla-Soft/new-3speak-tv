@@ -114,9 +114,6 @@
     "title": "Punti canale",
     "subAll": "Si guadagnano su 3Speak e si spendono in previsioni e boost nelle dirette.",
     "keptUntil": "Validi fino al {{date}}. Guarda, chatta o fai stream per mantenerli.",
-    "startsAt_one": "Tutti partono con {{n}} punto.",
-    "startsAt_many": "Tutti partono con {{n}} punti.",
-    "startsAt_other": "Tutti partono con {{n}} punti.",
     "earnTitle": "Come guadagnarli",
     "earn": {
       "watch": "Guardare una diretta",

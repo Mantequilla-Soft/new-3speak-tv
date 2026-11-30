@@ -113,8 +113,6 @@
     "title": "Pointi za chaneli",
     "subAll": "Hupatikana kwenye 3Speak, hutumika kwa utabiri na boost kwenye mitiririko mubashara.",
     "keptUntil": "Zinahifadhiwa hadi {{date}}. Tazama, chati au tiririsha ili uzibakize.",
-    "startsAt_one": "Kila mtu anaanza na pointi {{n}}.",
-    "startsAt_other": "Kila mtu anaanza na pointi {{n}}.",
     "earnTitle": "Jinsi ya kupata pointi",
     "earn": {
       "watch": "Kutazama mtiririko",

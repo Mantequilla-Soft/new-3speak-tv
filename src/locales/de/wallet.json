@@ -113,8 +113,6 @@
     "title": "Kanalpunkte",
     "subAll": "Gesammelt auf 3Speak, ausgegeben für Vorhersagen und Boosts in Livestreams.",
     "keptUntil": "Gültig bis {{date}}. Schau zu, chatte oder streame, damit sie bleiben.",
-    "startsAt_one": "Jeder startet mit {{n}} Punkt.",
-    "startsAt_other": "Jeder startet mit {{n}} Punkten.",
     "earnTitle": "So sammelst du Punkte",
     "earn": {
       "watch": "Einen Stream ansehen",

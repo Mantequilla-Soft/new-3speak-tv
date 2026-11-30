@@ -113,8 +113,6 @@
     "title": "Kanaalpunten",
     "subAll": "Verdiend op 3Speak, uitgegeven aan voorspellingen en boosts in livestreams.",
     "keptUntil": "Geldig tot {{date}}. Kijk, chat of stream om ze te houden.",
-    "startsAt_one": "Iedereen begint met {{n}} punt.",
-    "startsAt_other": "Iedereen begint met {{n}} punten.",
     "earnTitle": "Zo verdien je punten",
     "earn": {
       "watch": "Een stream kijken",

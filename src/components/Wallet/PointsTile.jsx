@@ -139,10 +139,10 @@ export default function PointsTile({ info, own, onSend, onShowHistory, defaultOp
           <div className="points-shop__info">
             <p>
               {t('wallet.points.subAll')}
-              {own && (
-                <> {info.expiresAt
-                  ? t('wallet.points.keptUntil', { date: formatDate(info.expiresAt) })
-                  : t('wallet.points.startsAt', { count: info.start, n: formatNumber(info.start) })}</>
+              {/* New accounts start at 0 since 2026-11-30, so there is no
+                  "everyone starts with" line any more; only an expiry date. */}
+              {own && info.expiresAt && (
+                <> {t('wallet.points.keptUntil', { date: formatDate(info.expiresAt) })}</>
               )}
               {token && (
                 <> {t('wallet.points.token.onChain', { n: formatNumber(token.onChain) })}

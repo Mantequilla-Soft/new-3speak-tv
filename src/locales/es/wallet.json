@@ -114,9 +114,6 @@
     "title": "Puntos del canal",
     "subAll": "Se ganan en 3Speak y se gastan en predicciones e impulsos en los directos.",
     "keptUntil": "Se conservan hasta el {{date}}. Mira, chatea o transmite para no perderlos.",
-    "startsAt_one": "Todos empiezan con {{n}} punto.",
-    "startsAt_many": "Todos empiezan con {{n}} puntos.",
-    "startsAt_other": "Todos empiezan con {{n}} puntos.",
     "earnTitle": "Cómo ganar puntos",
     "earn": {
       "watch": "Ver un directo",

@@ -112,7 +112,6 @@
     "title": "频道积分",
     "subAll": "在 3Speak 赚取，可用于直播中的预测和助力。",
     "keptUntil": "保留至 {{date}}。观看、聊天或直播即可继续保留。",
-    "startsAt_other": "每个人初始都有 {{n}} 积分。",
     "earnTitle": "如何赚取",
     "earn": {
       "watch": "观看直播",

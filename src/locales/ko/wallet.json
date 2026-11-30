@@ -112,7 +112,6 @@
     "title": "채널 포인트",
     "subAll": "3Speak에서 모으고 라이브 방송의 예측과 부스트에 써요.",
     "keptUntil": "{{date}}까지 유지돼요. 시청, 채팅, 방송을 하면 계속 유지할 수 있어요.",
-    "startsAt_other": "모두 {{n}} 포인트로 시작해요.",
     "earnTitle": "모으는 방법",
     "earn": {
       "watch": "방송 시청",

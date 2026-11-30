@@ -114,9 +114,6 @@
     "title": "Points de chaîne",
     "subAll": "Gagnés sur 3Speak, dépensés en prédictions et en boosts pendant les lives.",
     "keptUntil": "Conservés jusqu'au {{date}}. Regardez, discutez ou streamez pour les garder.",
-    "startsAt_one": "Chacun commence avec {{n}} point.",
-    "startsAt_many": "Chacun commence avec {{n}} points.",
-    "startsAt_other": "Chacun commence avec {{n}} points.",
     "earnTitle": "Comment en gagner",
     "earn": {
       "watch": "Regarder un live",

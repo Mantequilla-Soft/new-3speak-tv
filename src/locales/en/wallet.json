@@ -113,8 +113,6 @@
     "title": "Channel points",
     "subAll": "Earned on 3Speak, spent on predictions and boosts in live streams.",
     "keptUntil": "Kept until {{date}}. Watch, chat or stream to keep them.",
-    "startsAt_one": "Everyone starts with {{n}} point.",
-    "startsAt_other": "Everyone starts with {{n}} points.",
     "earnTitle": "How to earn",
     "earn": {
       "watch": "Watching a stream",

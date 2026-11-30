@@ -115,10 +115,6 @@
     "title": "Punkty kanału",
     "subAll": "Zdobywane w 3Speak, wydawane na przewidywania i boosty na streamach na żywo.",
     "keptUntil": "Ważne do {{date}}. Oglądaj, czatuj lub streamuj, żeby je zachować.",
-    "startsAt_one": "Na start każdy dostaje {{n}} punkt.",
-    "startsAt_few": "Na start każdy dostaje {{n}} punkty.",
-    "startsAt_many": "Na start każdy dostaje {{n}} punktów.",
-    "startsAt_other": "Na start każdy dostaje {{n}} punktu.",
     "earnTitle": "Jak zdobywać punkty",
     "earn": {
       "watch": "Oglądanie streamu",

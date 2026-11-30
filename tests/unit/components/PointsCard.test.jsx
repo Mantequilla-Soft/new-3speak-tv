@@ -57,6 +57,13 @@ describe('the points tile: what the old points card said', () => {
     expect(screen.queryByText('Watched streams')).toBeNull()
   })
 
+  it('no expiry date and no "everyone starts with" line when nothing expires (new accounts start at 0)', () => {
+    openTile({ info: { ...info, balance: 0, start: 0, expiresAt: null } })
+    expect(screen.queryByText(/Kept until/)).toBeNull()
+    expect(screen.queryByText(/starts with/i)).toBeNull()
+    expect(screen.getByText(/Earned on 3Speak/)).toBeTruthy()
+  })
+
   it('its Points history button opens the movements', () => {
     const onShowHistory = vi.fn()
     openTile({ info, onShowHistory })

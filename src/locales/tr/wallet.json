@@ -113,8 +113,6 @@
     "title": "Kanal puanları",
     "subAll": "3Speak'te kazanılır, canlı yayınlarda tahminlere ve boostlara harcanır.",
     "keptUntil": "{{date}} tarihine kadar geçerli. Korumak için izle, sohbet et ya da yayın yap.",
-    "startsAt_one": "Herkes {{n}} puanla başlar.",
-    "startsAt_other": "Herkes {{n}} puanla başlar.",
     "earnTitle": "Nasıl kazanılır",
     "earn": {
       "watch": "Yayın izlemek",

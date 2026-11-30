@@ -113,8 +113,6 @@
     "title": "Channel points",
     "subAll": "Kinikita sa 3Speak, ginagastos sa mga hula at boost sa mga live stream.",
     "keptUntil": "Mananatili hanggang {{date}}. Manood, mag-chat o mag-stream para hindi mawala ang mga ito.",
-    "startsAt_one": "Nagsisimula ang lahat sa {{n}} point.",
-    "startsAt_other": "Nagsisimula ang lahat sa {{n}} points.",
     "earnTitle": "Paano kumita",
     "earn": {
       "watch": "Panonood ng stream",

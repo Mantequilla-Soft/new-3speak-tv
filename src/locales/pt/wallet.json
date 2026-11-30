@@ -114,9 +114,6 @@
     "title": "Pontos do canal",
     "subAll": "Ganhos no 3Speak, gastos em previsões e boosts nas lives.",
     "keptUntil": "Válidos até {{date}}. Assista, converse no chat ou transmita para mantê-los.",
-    "startsAt_one": "Todos começam com {{n}} ponto.",
-    "startsAt_many": "Todos começam com {{n}} pontos.",
-    "startsAt_other": "Todos começam com {{n}} pontos.",
     "earnTitle": "Como ganhar",
     "earn": {
       "watch": "Assistir a uma live",
