@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.214',
+    category: 'profile',
+    date: '2026-11-30',
+    summary: 'Your own AI-flagged videos and Shorts now always show for you, even with "Hide AI-generated" turned on.',
+  },
+  {
     version: '2.0.213',
     category: 'general',
     date: '2026-11-29',

@@ -232,6 +232,13 @@ describe('a grid of video cards', () => {
     expect(within(card('Title human')).queryByText('AI')).not.toBeInTheDocument()
   })
 
+  it('never hides the viewer their OWN AI-flagged videos', () => {
+    m.ai = new Set(['badadib/robot', 'viewer/mine'])
+    mount({ videos: [video('badadib', 'robot'), video('viewer', 'mine')] })
+    expect(screen.queryByRole('heading', { name: 'Title robot' })).not.toBeInTheDocument()
+    expect(within(card('Title mine')).getByText('AI')).toBeInTheDocument()
+  })
+
   it('drops watched videos only for a feed that asks for it', () => {
     const isWatched = (_a, p) => p === 'seen'
     const { unmount } = mount({ videos: [video('badadib', 'seen'), video('badadib', 'unseen')], isWatched })

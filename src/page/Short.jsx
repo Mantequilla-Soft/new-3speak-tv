@@ -355,7 +355,7 @@ const VideoShort = () => {
     (async () => {
       const ahead = videosRef.current.slice(currentIndexRef.current + 1);
       if (!ahead.length) return;
-      const kept = new Set((await dropAiShorts(ahead, { allowEmpty: true, hide: true })).map((v) => v.id));
+      const kept = new Set((await dropAiShorts(ahead, { allowEmpty: true, hide: true, viewer: useAppStore.getState().user })).map((v) => v.id));
       const drop = new Set(ahead.filter((v) => !kept.has(v.id)).map((v) => v.id));
       if (cancelled || !drop.size) return;
       setVideos((prev) => prev.filter((v, i) => i <= currentIndexRef.current || !drop.has(v.id)));
@@ -1732,7 +1732,7 @@ const VideoShort = () => {
           setLoading(true);
           const data = await fetchUserShortsWithDetails(feedUser, 1, 20, false, { story: storyMode });
           if (data.success) {
-            const formattedVideos = await dropAiShorts(formatShorts(data.shorts), { hide: useAppStore.getState().hideAi });
+            const formattedVideos = await dropAiShorts(formatShorts(data.shorts), { hide: useAppStore.getState().hideAi, viewer: useAppStore.getState().user });
             await applySharedVideoLogic(formattedVideos, data);
           }
         } else {
@@ -1748,7 +1748,7 @@ const VideoShort = () => {
 
             const preloaded = await consumePreloadedShorts();
             if (preloaded?.success) {
-              const formattedVideos = await withWarmupShorts(await dropAiShorts(dropWatchedShorts(formatShorts(preloaded.shorts)), { hide: useAppStore.getState().hideAi }));
+              const formattedVideos = await withWarmupShorts(await dropAiShorts(dropWatchedShorts(formatShorts(preloaded.shorts)), { hide: useAppStore.getState().hideAi, viewer: useAppStore.getState().user }));
               await applySharedVideoLogic(formattedVideos, preloaded);
               setLoading(false);
               return;
@@ -1770,7 +1770,7 @@ const VideoShort = () => {
             // Global feed only. A user-specific feed (`feedUser`, above) is
             // "this person's shorts", so mixing somebody else's into it would
             // be answering a different question than the one asked.
-            const formattedVideos = await withWarmupShorts(await dropAiShorts(dropWatchedShorts(formatShorts(data.shorts)), { hide: useAppStore.getState().hideAi }));
+            const formattedVideos = await withWarmupShorts(await dropAiShorts(dropWatchedShorts(formatShorts(data.shorts)), { hide: useAppStore.getState().hideAi, viewer: useAppStore.getState().user }));
             await applySharedVideoLogic(formattedVideos, data);
           }
         }
@@ -2038,7 +2038,7 @@ const VideoShort = () => {
 
         // "Hide AI-generated": resolved before the append, because a short cannot
         // disappear from an index-addressed list once it is in.
-        const aiFiltered = await dropAiShorts(formattedVideos, { allowEmpty: true, hide: useAppStore.getState().hideAi });
+        const aiFiltered = await dropAiShorts(formattedVideos, { allowEmpty: true, hide: useAppStore.getState().hideAi, viewer: useAppStore.getState().user });
 
         // Dedup on append: if the server's list ever shifts under us, a page can
         // overlap what we already hold. Appending blindly would show the same short

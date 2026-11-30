@@ -113,6 +113,12 @@ const aiKeysFor = (v) => (v._liveStream ? [] : [
 ].filter(Boolean));
 const isAiCard = (v) => !v._liveStream
   && (isAiFlagged(cardAuthorOf(v), v.permlink) || (!!v.owner && isAiFlagged(v.owner, v.permlink)));
+// A creator always sees their OWN uploads, AI-flagged or not: "Hide AI-generated"
+// is about other people's content, and hiding yours made your channel look empty.
+const isOwnCard = (v, viewer) => {
+  const me = String(viewer || '').toLowerCase();
+  return !!me && [cardAuthorOf(v), v.owner].some((a) => String(a || '').toLowerCase() === me);
+};
 
 // One card: the grid cell (.card) holding the card's link and, beside the link,
 // the controls drawn on the card (`renderControls`). Controls are never inside
@@ -305,7 +311,7 @@ function Card3({ videos = [], loading = false, error = null, interleaveEvery = 0
     return videos
       .filter((v) => !isDismissed(v))
       .filter((v) => !deadVideos.has(`${ownerOf(v)}/${v.permlink}`))
-      .filter((v) => !(hideAi && isAiCard(v)))
+      .filter((v) => !(hideAi && isAiCard(v) && !isOwnCard(v, viewer)))
       // Already-watched: same reason as the dismissals above — the checker only drops
       // watched videos from the NEXT feed fetch, so a just-watched one lingers in the
       // cached feed until then. When the caller opts in (feeds with "Hide watched"
@@ -332,7 +338,7 @@ function Card3({ videos = [], loading = false, error = null, interleaveEvery = 0
       }));
     // aiVersion: isAiFlagged reads a module cache, so the counter is what makes
     // this recompute when answers arrive.
-  }, [videos, shortsGrid, dismissalsVersion, deadVideos, hideWatched, isWatched, watchedVersion, hideAi, aiVersion, featuredKey, featuredLayout]);
+  }, [videos, shortsGrid, dismissalsVersion, deadVideos, hideWatched, isWatched, watchedVersion, hideAi, aiVersion, viewer, featuredKey, featuredLayout]);
 
   // A mixed grid (shorts beside videos) sizes each card's WIDTH from its content
   // on desktop, so an empty slot would collapse. It is only ever a short profile
