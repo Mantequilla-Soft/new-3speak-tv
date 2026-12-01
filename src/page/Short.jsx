@@ -101,6 +101,7 @@ import PromoteModal from '../components/Promote/PromoteModal';
 import TipModal from '../components/tip-reward/TipModal';
 import { notifyMediaPlay, onMediaPlay } from '../utils/mediaCoordinator';
 import HiveAvatar from '../components/HiveAvatar/HiveAvatar';
+import PremiumBadge from '../components/PremiumBadge/PremiumBadge';
 import { markStorySeen, useInvalidateStories, useStoryClock } from '../lib/stories';
 import StoryOwnerTools from '../components/StoryOwnerTools/StoryOwnerTools';
 import ModalHeader from '../components/ModalHeader/ModalHeader';
@@ -5001,7 +5002,7 @@ export const CommentItem = ({
       <div className="commentItem">
         <div className="comment-collapsed-bar" onClick={() => setCollapsed(false)}>
           <img className="comment-collapsed-avatar" src={authorAvatar} alt="" />
-          <span className="comment-collapsed-name">@{authorName}</span>
+          <span className="comment-collapsed-name">@{authorName}<PremiumBadge username={authorName} size={11} /></span>
           <Icon name="expand_more" size={18} className="comment-collapsed-chevron" />
         </div>
       </div>
@@ -5030,6 +5031,8 @@ export const CommentItem = ({
             ) : (
               <span className="commentUsername">{comment.user?.username}</span>
             )}
+            {/* The commenter's badge or Pro mark, after the name. */}
+            <PremiumBadge username={authorName || comment.user?.username} size={11} />
             {comment.timeAgo && <span className="commentTime">· {comment.timeAgo}</span>}
             {isPinned && (
               <span className="commentPinned"><Icon name="push_pin" size={12} fill />{t('comments.section.pinnedByCreator')}</span>

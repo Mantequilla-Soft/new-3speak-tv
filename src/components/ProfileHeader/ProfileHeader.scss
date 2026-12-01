@@ -105,8 +105,24 @@
       > img { width: 100%; height: 100%; object-fit: cover; }
     }
 
-    // The Pro badge sits on the ring, outside the clipped picture.
-    .hive-avatar__badge { top: 4px; right: 4px; }
+    // The Pro mark or the worn badge sits on the ring, in front of it and outside
+    // the clipped picture (ProfileHeader draws it as a sibling of avatar__inner).
+    > .profile-avatar-mark {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      z-index: 3;
+      margin: 0;
+      padding: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--on-accent);
+      box-shadow: 0 0 0 3px var(--bg);
+      line-height: 1;
+
+      &.is-cosmetic { padding: 3px; background: var(--surface-2); }
+      @include v2.mobile { top: -5px; right: -5px; padding: 3px; }
+    }
 
     // Badge page: the badge's medal spins like a coin on hover.
     &--coin {
@@ -294,16 +310,3 @@
 // The big follow button (.ph-follow) and the 64px tiles (.ph-tile) live in
 // Userprofilepage/ProfileActions.scss, next to the component that draws them.
 
-// Points shop cosmetics (lib/cosmetics.js): a profile theme tints the cover flat.
-.profile-card.profile-theme .profile-header {
-  position: relative;
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--theme-tint);
-    opacity: 0.35;
-    pointer-events: none;
-  }
-}
-.profile-cosmetic-badge { font-size: 22px; line-height: 1; margin-left: 8px; }

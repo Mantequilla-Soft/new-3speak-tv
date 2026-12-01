@@ -632,7 +632,8 @@
   gap: 2px;
 
   b { @include v2.text(title-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  span { @include v2.text(meta); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  // Direct children only: the Pro mark inside the name keeps its own look.
+  > span { @include v2.text(meta); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 
 .settings-account-chev { flex: none; color: var(--muted); }

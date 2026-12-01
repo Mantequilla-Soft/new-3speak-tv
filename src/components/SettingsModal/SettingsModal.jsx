@@ -29,6 +29,7 @@ import LanguagePicker from '../LanguagePicker/LanguagePicker';
 import useDialog from '../../hooks/useDialog';
 import AddSocialLink_modal from '../modal/AddSocialLink_modal';
 import AccountImg from '../HiveAvatar/AccountImg';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import { parseSupportLink, readSupportLinks, saveSupportLinks, SUPPORT_LINK_MAX, SUPPORT_SITE_NAMES } from '../../lib/supportLinks';
 import { Banner, Button, Icon, IconButton, Segmented, SettingRow, Toggle } from '../v2/ui';
 import { cx } from '../v2/helpers';
@@ -1531,7 +1532,7 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
                 <Link to={`/p/${encodeURIComponent(settingsUser)}`} className="settings-account" onClick={onClose}>
                   <span className="v2-avatar settings-account-avatar"><AccountImg account={settingsUser} alt="" /></span>
                   <span className="settings-account-text">
-                    <b>{profileName}</b>
+                    <b>{profileName}<PremiumBadge username={settingsUser} size={13} /></b>
                     <span>@{settingsUser}{walletName ? ` · ${walletName}` : ''}</span>
                   </span>
                   <Icon name="chevron_right" size={20} className="settings-account-chev" />

@@ -35,6 +35,7 @@ import SEOHead from '../components/SEOHead';
 import BarLoader from '../components/Loader/BarLoader';
 import Card3 from '../components/Cards/Card3';
 import AuthorBadge from '../components/AuthorBadge/AuthorBadge';
+import PremiumBadge from '../components/PremiumBadge/PremiumBadge';
 import { Button, DockTile, EmptyState, Icon, Segmented, StatusPill } from '../components/v2/ui';
 import { useAvatarUrl } from '../utils/avatarCache';
 import { formatTimeAgo } from '../i18n';
@@ -128,7 +129,7 @@ function SupporterRow({ rank, name, amount }) {
     <li className="ws-supporters__row">
       <span className="ws-supporters__rank">{rank}</span>
       <img className="ws-supporters__avatar" src={avatar} alt="" loading="lazy" />
-      <Link className="ws-supporters__name" to={`/@${name}`}>@{name}</Link>
+      <Link className="ws-supporters__name" to={`/@${name}`}>@{name}<PremiumBadge username={name} size={12} /></Link>
       <span className="ws-supporters__usd money">{amount}</span>
     </li>
   );

@@ -19,6 +19,7 @@ import TimeAgo from "../components/TimeAgo/TimeAgo";
 import { useTranslation } from "react-i18next";
 import { formatNumber } from "../i18n";
 import AccountImg from "../components/HiveAvatar/AccountImg";
+import PremiumBadge from "../components/PremiumBadge/PremiumBadge";
 import SearchSuggest from "../components/nav/SearchSuggest";
 import { addRecentSearch, useFollowerCount } from "../components/nav/searchHelpers";
 import AddToPlaylistModal from "../components/AddToPlaylistModal/AddToPlaylistModal";
@@ -283,7 +284,7 @@ function CreatorCard({ u, top }) {
       </Link>
       <div className="discover-creator__body">
         {top && <div className="discover-creator__eyebrow">{t('feeds.discover.topCreator')}</div>}
-        <Link to={`/@${u.username}`} className="discover-creator__name">{u.display_name || u.username}</Link>
+        <Link to={`/@${u.username}`} className="discover-creator__name">{u.display_name || u.username}<PremiumBadge username={u.username} size={13} /></Link>
         <div className="discover-creator__meta">
           {followers != null ? t('profile.creators.followers', { count: followers, num: formatNumber(followers) }) : `@${u.username}`}
         </div>
@@ -546,7 +547,7 @@ function TopCreators() {
             <span aria-hidden="true">{String(e.user).slice(0, 1).toUpperCase()}</span>
             <img src={`/img/u/${e.user}/avatar/small`} alt="" loading="lazy" onError={(ev) => { ev.currentTarget.style.display = 'none'; }} />
           </span>
-          <b className="discover-panel__name">{e.user}</b>
+          <b className="discover-panel__name">{e.user}<PremiumBadge username={e.user} size={12} /></b>
           <span className="discover-panel__value">{formatMetric(e.video_watch_secs, 'duration')}</span>
         </Link>
       ))}

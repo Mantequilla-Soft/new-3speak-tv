@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { formatNumber } from '../../i18n';
 import { Button, Segmented } from '../v2/ui';
 import { Icon } from '../v2/Icon';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import './Follower.scss';
 
 const PAGE = 100;
@@ -199,7 +200,7 @@ function Follower({ count = {}, username }) {
                   }}
                 />
                 <span className="user-text">
-                  <span className="user-name">@{u}</span>
+                  <span className="user-name">@{u}<PremiumBadge username={u} size={11} /></span>
                   {details[u] ? (
                     <span className="user-stats">
                       {typeof details[u].followers === 'number'

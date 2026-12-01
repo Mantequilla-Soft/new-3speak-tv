@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAppStore } from '../../lib/store';
 import { getFollowing } from '../../utils/hiveUtils';
 import { useTranslation } from 'react-i18next';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import './LiveStreamRow.scss';
 
 const API_URL = (import.meta.env.VITE_HANGOUTS_API_URL || '').replace(/\/$/, '');
@@ -71,7 +72,7 @@ export default function LiveStreamRow({ title, following = false }) {
               <img className="live-card-avatar" src={`/img/u/${s.host}/avatar/small`} alt={s.host} loading="lazy" />
               <div className="live-card-text">
                 <span className="live-card-name">{s.title}</span>
-                <span className="live-card-host">@{s.host}</span>
+                <span className="live-card-host">@{s.host}<PremiumBadge username={s.host} size={11} /></span>
               </div>
             </div>
           </Link>

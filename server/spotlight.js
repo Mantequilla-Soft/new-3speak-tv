@@ -442,9 +442,47 @@ function renderSection(s, theme) {
   return '';
 }
 
+// The points shop badges (src/lib/cosmetics.js COSMETIC_LOOK, the badge-* ids;
+// keep in step). The one an account wears sits on its avatar's corner.
+const BADGE_EMOJI = {
+  'badge-flame': '🔥',
+  'badge-star': '⭐',
+  'badge-diamond': '💎',
+  'badge-crown': '👑',
+  'badge-rocket': '🚀',
+  'badge-alien': '👽',
+  'badge-robot': '🤖',
+  'badge-unicorn': '🦄',
+  'badge-ghost': '👻',
+  'badge-dragon': '🐉',
+  'badge-lightning': '⚡',
+  'badge-mic': '🎙️',
+  'badge-clapper': '🎬',
+  'badge-headphones': '🎧',
+  'badge-pizza': '🍕',
+  'badge-octopus': '🐙',
+  'badge-cat': '🐱',
+  'badge-dog': '🐶',
+  'badge-fox': '🦊',
+  'badge-panda': '🐼',
+  'badge-penguin': '🐧',
+  'badge-frog': '🐸',
+  'badge-owl': '🦉',
+  'badge-sloth': '🦥',
+  'badge-koala': '🐨',
+  'badge-hamster': '🐹',
+  'badge-burger': '🍔',
+  'badge-fries': '🍟',
+  'badge-hotdog': '🌭',
+  'badge-taco': '🌮',
+  'badge-donut': '🍩',
+  'badge-popcorn': '🍿',
+};
+
 // shareImage: the channel's 1200x630 share card (og-cards.cjs), so a shared
 // link page unfurls as the channel does; without one, the bare avatar.
-function renderSpotlightHtml(username, page, { displayName, shareImage } = {}) {
+// badge: the badge id the account wears from the points shop, or none.
+function renderSpotlightHtml(username, page, { displayName, shareImage, badge } = {}) {
   const user = esc(username);
   const name = esc(displayName || `@${username}`);
   const avatar = `https://images.hive.blog/u/${encodeURIComponent(username)}/avatar`;
@@ -475,7 +513,10 @@ function renderSpotlightHtml(username, page, { displayName, shareImage } = {}) {
   const avShadowParts = [];
   if (avSh > 0) avShadowParts.push(`0 ${Math.round(avSh * 0.14) + 2}px ${Math.round(avSh * 0.45) + 6}px rgba(0,0,0,${(avSh * 0.0075).toFixed(2)})`);
   if (avGlow) avShadowParts.push(`0 0 ${Math.round(avGlowSize * 0.6)}px ${esc(avGlow)},0 0 ${avGlowSize}px ${esc(avGlow)}`);
-  const avStyle = `${avShadowParts.length ? `box-shadow:${avShadowParts.join(',')};` : ''}${animCss(theme, 'avatarAnim')}`;
+  // The shadow on the picture; the motion on its wrapper, so the badge moves with it.
+  const avStyle = avShadowParts.length ? `box-shadow:${avShadowParts.join(',')};` : '';
+  const avWrapStyle = animCss(theme, 'avatarAnim');
+  const badgeEmoji = badge && Object.prototype.hasOwnProperty.call(BADGE_EMOJI, badge) ? BADGE_EMOJI[badge] : '';
 
   return `<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -493,6 +534,8 @@ body{--fs:${fs};min-height:100vh;padding:44px 16px 60px;background:${bgCss(theme
 font-family:${FONTS[theme.font] || FONTS.system};font-style:${italic ? 'italic' : 'normal'};display:flex;justify-content:center;-webkit-font-smoothing:antialiased}
 .wrap{width:100%;max-width:600px;text-align:center}
 .av{width:${avPx}px;height:${avPx}px;border-radius:50%;object-fit:cover}
+.avw{position:relative;display:inline-block;line-height:0;text-decoration:none}
+.avb{position:absolute;top:4%;right:4%;padding:${Math.max(2, Math.round(avPx * 0.025))}px;border-radius:50%;background:rgba(20,20,22,.88);box-shadow:0 0 0 2px rgba(255,255,255,.12);font-size:${Math.max(14, Math.round(avPx * 0.17))}px;line-height:1;font-style:normal}
 .nm{margin:14px 0 0;font-size:calc(22px*var(--fs));font-weight:800}
 .hd{margin:2px 0 0;font-size:calc(14px*var(--fs));opacity:.65}
 .bio{margin:10px auto 0;max-width:460px;font-size:calc(15px*var(--fs));line-height:1.5;opacity:.9}
@@ -548,7 +591,7 @@ transition:transform .12s,filter .12s,box-shadow .12s}
 </style></head>
 <body>
 <div class="wrap">
-<a href="/@${user}"><img class="av" src="${esc(avatar)}" alt="${name}"${avStyle ? ` style="${avStyle}"` : ''}></a>
+<a class="avw" href="/@${user}"${avWrapStyle ? ` style="${avWrapStyle}"` : ''}><img class="av" src="${esc(avatar)}" alt="${name}"${avStyle ? ` style="${avStyle}"` : ''}>${badgeEmoji ? `<span class="avb" role="img" aria-label="${esc(badge.replace(/^badge-/, ''))}">${badgeEmoji}</span>` : ''}</a>
 <h1 class="nm">${name}</h1>
 ${displayName ? `<div class="hd">@${user}</div>` : ''}
 ${headline ? `<p class="bio">${esc(headline)}</p>` : ''}

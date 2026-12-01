@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Icon } from '../v2/Icon';
 import { Button, IconButton, Segmented } from '../v2/ui';
 import AccountImg from '../HiveAvatar/AccountImg';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import TimeAgo from '../TimeAgo/TimeAgo';
 import { fetchSupports, fetchSupportsGiven, supportItemLink, formatHbd, formatSats, formatSupportTotal, useSupported } from '../../lib/supports';
 import { setSupportHidden } from '../../lib/supportsHide';
@@ -109,7 +110,7 @@ function SupportCard({ item, person, canHide }) {
       )}
       <div className="sp-card-body">
         {person ? (
-          <Link to={`/@${person}`} className="sp-card-name">@{person}</Link>
+          <Link to={`/@${person}`} className="sp-card-name">@{person}<PremiumBadge username={person} size={11} /></Link>
         ) : (
           <span className="sp-card-name">{t('profile.supports.lightningSupporter')}</span>
         )}
@@ -155,7 +156,7 @@ function SupportsSummary({ user }) {
           <Link key={s.author} to={`/@${s.author}`} className="sp-who-row">
             <span className={`sp-who-av ${i % 2 ? 'is-cyan' : 'is-accent'}`}><AccountImg account={s.author} alt="" loading="lazy" /></span>
             <span className="sp-who-text">
-              <b>@{s.author}</b>
+              <b>@{s.author}<PremiumBadge username={s.author} size={11} /></b>
               <span>{t('profile.supports.tipped', { count: s.count || 1 })} · {formatSupportTotal(s.hbd_total, s.sats_total)}</span>
             </span>
           </Link>

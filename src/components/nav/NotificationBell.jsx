@@ -4,6 +4,8 @@ import useHoverPeek from '../../hooks/useHoverPeek';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '../v2/Icon';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
+import AvatarBadge from '../HiveAvatar/AvatarBadge';
 import { notifTypeIcon } from './notifTypeIcon';
 import { toastIn } from '../../utils/toast';
 import { useAppStore } from '../../lib/store';
@@ -58,11 +60,15 @@ const TAB_TYPES = {
 };
 
 // "@jza voted on your post ($0.12)" → the name in bold, then the rest (26a).
+// Whether the row's text opens with the actor's name (then their mark goes
+// after the name; otherwise it sits on the avatar's corner).
+function namesActor(actor, msg) {
+  return !!actor && String(msg || '').toLowerCase().startsWith(`@${actor}`.toLowerCase());
+}
 function ActorMsg({ actor, msg }) {
   const text = String(msg || '');
-  const lead = actor ? `@${actor}` : null;
-  if (lead && text.toLowerCase().startsWith(lead.toLowerCase())) {
-    return <><b>{actor}</b>{text.slice(lead.length)}</>;
+  if (namesActor(actor, text)) {
+    return <><b>{actor}</b><PremiumBadge username={actor} size={11} />{text.slice(actor.length + 1)}</>;
   }
   return text;
 }
@@ -457,6 +463,7 @@ function NotificationBell() {
                       {actor && (
                         <NotifAvatar actor={actor} />
                       )}
+                      {actor && !namesActor(actor, formatNotificationMsg(n.msg)) && <AvatarBadge username={actor} size={11} />}
                       <span className={`notif-kind is-${kind.tone}`} aria-hidden="true"><Icon name={kind.icon} size={13} fill /></span>
                     </div>
                     <div className="notif-body">
@@ -572,12 +579,14 @@ function GroupRow({ group, isUnread, is3Speak, getWhaleTier, onClick, hovered, o
       <div className="notif-avatar-stack">
         <span className={`notif-kind is-${notifTypeIcon(notifType).tone}`} aria-hidden="true"><Icon name={notifTypeIcon(notifType).icon} size={13} fill /></span>
         {topActors.map((actor, i) => (
-          <NotifAvatar
+          <span
             key={actor}
-            actor={actor}
-            className="notif-stacked-avatar"
+            className="avatar-badge-host"
             style={{ zIndex: MAX_STACKED_AVATARS - i, marginLeft: i === 0 ? 0 : -10 }}
-          />
+          >
+            <NotifAvatar actor={actor} className="notif-stacked-avatar" />
+            <AvatarBadge username={actor} size={9} />
+          </span>
         ))}
         {remaining > 0 && <span className="notif-avatar-more">+{remaining}</span>}
       </div>

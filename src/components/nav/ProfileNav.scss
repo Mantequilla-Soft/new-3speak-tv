@@ -127,6 +127,10 @@
   display: flex;
   border-radius: 50%;
 }
+.pn-avatar-face { display: block; width: 52px; height: 52px; border-radius: 50%; }
+// A worn frame replaces the cyan ring.
+.pn-avatar-face.avatar-frame .pn-avatar { border-color: transparent; }
+.pn-cosmetic-badge { margin-left: 6px; font-size: 15px; line-height: 1; }
 .pn-avatar {
   width: 52px;
   height: 52px;

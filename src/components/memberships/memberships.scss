@@ -103,6 +103,8 @@
   .members-wall__who { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0;
     b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     span { font-size: 11px; color: var(--muted); }
+    // The Pro mark after the name keeps its accent (the rule above greys spans).
+    .hh-premium-badge { color: var(--accent); }
   }
 }
 

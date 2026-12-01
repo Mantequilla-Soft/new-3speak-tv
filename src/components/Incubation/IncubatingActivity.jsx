@@ -7,6 +7,7 @@ import {
 import { batchGetContent } from '../../utils/hiveUtils';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '../v2/ui';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import './IncubatingActivity.scss';
 import '../Userprofilepage/Follower.scss';
 
@@ -219,7 +220,8 @@ export default function IncubatingActivity({ handle, tab, onCount }) {
               }}
             />
             <span className="user-text">
-              <span className="user-name">@{f.name}</span>
+              {/* No mark for a warm-up handle: it can share a Hive name it does not own. */}
+              <span className="user-name">@{f.name}{f.kind !== 'incubating' && <PremiumBadge username={f.name} size={11} />}</span>
               <span className="user-stats">
                 {/* Only for the ones already on Hive: somebody incubating being
                     followed by real accounts says something a raw count does not. */}

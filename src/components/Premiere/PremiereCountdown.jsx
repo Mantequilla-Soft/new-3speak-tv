@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { Button, StatusPill } from '../v2/ui';
 import { Icon } from '../v2/Icon';
 import AccountImg from '../HiveAvatar/AccountImg';
+import AvatarBadge from '../HiveAvatar/AvatarBadge';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import { profilePath } from '../../utils/urls';
 import { toastIn } from '../../utils/toast';
 import { usePremiereReminder } from './usePremiereReminders';
@@ -77,7 +79,7 @@ export default function PremiereCountdown({ premiere, serverNow, starting = fals
           <h1 className="premiere-info__title">{premiere.title || premiere.permlink}</h1>
           <Link to={profilePath(premiere.owner)} className="premiere-info__by">
             <AccountImg account={premiere.owner} alt="" className="premiere-info__avatar" />
-            <span>@{premiere.owner}</span>
+            <span>@{premiere.owner}<PremiumBadge username={premiere.owner} size={12} /></span>
           </Link>
           <p className="premiere-info__when">
             <Icon name="event" size={18} /> {t('premieres.startsAt', { when })}
@@ -89,7 +91,10 @@ export default function PremiereCountdown({ premiere, serverNow, starting = fals
               <span className="v2-eyebrow">{t('shop.premierefront.title')}</span>
               <span className="premiere-front__faces">
                 {frontRow.slice(0, 12).map((u) => (
-                  <Link key={u} to={profilePath(u)} title={`@${u}`}><AccountImg account={u} alt={`@${u}`} className="premiere-front__face" /></Link>
+                  <Link key={u} to={profilePath(u)} title={`@${u}`} className="premiere-front__seat">
+                    <AccountImg account={u} alt={`@${u}`} className="premiere-front__face" />
+                    <AvatarBadge username={u} size={9} />
+                  </Link>
                 ))}
                 {frontRow.length > 12 && <span className="v2-meta">{t('shop.premierefront.more', { n: frontRow.length - 12 })}</span>}
               </span>

@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import HiveAvatar from '../HiveAvatar/HiveAvatar';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import { formatNotifTime } from '../../utils/notificationHelpers';
 import { markStorySeen, storyViewerPath, useStoryClock } from '../../lib/stories';
 import CheckerNotifications from './CheckerNotifications';
@@ -57,7 +58,8 @@ export default function StoryNotifications({ stories: all, onOpen, variant = 'dr
               <span className={`story-notif-ring${s.seen ? ' story-notif-ring--seen' : ''}`}>
                 <HiveAvatar username={s.owner} size={null} alt="" imgClassName="story-notif-avatar" badgeSize={10} />
               </span>
-              <span className="story-notif-name">{s.owner}</span>
+              {/* The avatar's corner chip is hidden in this ring; the mark sits after the name. */}
+              <span className="story-notif-name">{s.owner}<PremiumBadge username={s.owner} size={10} /></span>
               <span className="story-notif-left">{t('nav.notifications.stories.hoursLeft', { count: hoursLeft })}</span>
             </button>
           </li>

@@ -2913,6 +2913,23 @@ const EDITOR_TOKEN_TTL_MS = 6 * 60 * 60 * 1000
 const CHECKER_URL = (process.env.CHECKER_URL || 'https://checker.3speak.tv').replace(/\/+$/, '')
 const premiumCache = new Map() // user -> { pro, at }
 
+// The points server (the checker unless POINTS_API_URL names another, as on
+// preview): the badge an account wears, for its link page. Cached a minute.
+const POINTS_API_URL = (process.env.POINTS_API_URL || CHECKER_URL).replace(/\/+$/, '')
+const wornBadgeCache = new Map() // user -> { badge, at }
+async function wornBadge(user) {
+  const hit = wornBadgeCache.get(user)
+  if (hit && Date.now() - hit.at < 60 * 1000) return hit.badge
+  try {
+    const r = await fetch(`${POINTS_API_URL}/users/${encodeURIComponent(user)}/cosmetics`, { signal: AbortSignal.timeout(2000) })
+    const badge = r.ok ? ((await r.json())?.equipped?.badge || '') : ''
+    wornBadgeCache.set(user, { badge, at: Date.now() })
+    return badge
+  } catch {
+    return hit ? hit.badge : ''
+  }
+}
+
 async function isPro(user) {
   const hit = premiumCache.get(user)
   if (hit && Date.now() - hit.at < 5 * 60 * 1000) return hit.pro
@@ -3061,7 +3078,8 @@ app.post('/api/spotlight/render', baseLimiter, async (req, res) => {
     const u = String(username || 'preview').replace(/^@/, '').toLowerCase()
     const page = spotlight.sanitizeLayout(layout || {})
     await resolveDynamicSections(page, u)
-    const html = spotlight.renderSpotlightHtml(u, page, { displayName: String(displayName || '') })
+    const badge = /^[a-z][a-z0-9.-]{2,15}$/.test(u) ? await wornBadge(u) : ''
+    const html = spotlight.renderSpotlightHtml(u, page, { displayName: String(displayName || ''), badge })
     res.set('Content-Type', 'text/html; charset=utf-8')
     res.set('Cache-Control', 'no-store')
     return res.send(html)
@@ -3312,7 +3330,8 @@ app.get('/spotlight-page/:username', baseLimiter, async (req, res) => {
     // The channel's share card on the host that was asked (3speak.tv or preview).
     const host = /^(preview\.)?3speak\.tv$/.test(req.get('host') || '') ? req.get('host') : '3speak.tv'
     const shareImage = require('./og-cards.cjs').cardUrl(`https://${host}`, 'user', username)
-    const html = spotlight.renderSpotlightHtml(username, page, { displayName, shareImage })
+    const badge = await wornBadge(username)
+    const html = spotlight.renderSpotlightHtml(username, page, { displayName, shareImage, badge })
     res.set('Content-Type', 'text/html; charset=utf-8')
     // Short cache so an edit shows up quickly (on-chain propagation is the real floor).
     res.set('Cache-Control', 'public, max-age=15')

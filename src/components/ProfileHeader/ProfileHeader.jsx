@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Icon } from '../v2/Icon';
 import HiveAvatar from '../HiveAvatar/HiveAvatar';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import { getHiveClient } from '../../utils/hiveNode';
 import { fetchProfile } from '../../utils/profileMeta';
 import { setResolvedAvatar } from '../../utils/avatarCache';
@@ -46,7 +47,7 @@ export default function ProfileHeader({
   // The linked channels: on the stat line, right after "on Hive since"
   // (owner 2026-11-12), so the badge row below stays badges only.
   aside,
-  avatarBadgeSize = 16,
+  avatarBadgeSize = 22,
   refreshKey = 0,
   showHandle = false,
   onAvatarClick,
@@ -159,7 +160,7 @@ export default function ProfileHeader({
 
   return (
     <div
-      className={`profile-card${look.theme ? ` profile-theme is-${look.theme}` : ''}`}
+      className="profile-card"
       style={{ '--panel-scrim': scrim }}
     >
       {/* 20b: the cover across the top, fading into the page at the bottom so
@@ -193,7 +194,7 @@ export default function ProfileHeader({
                 username={username}
                 size={null}
                 alt={t('profile.header.avatarAlt', { name: heading })}
-                badgeSize={avatarBadgeSize}
+                badge={false}
                 srcOverride={avatarUrl}
               />
               {avatarClickable ? (
@@ -202,11 +203,13 @@ export default function ProfileHeader({
                 </span>
               ) : null}
             </div>
+            {/* The Pro mark or the worn badge, on the ring and in front of it: outside
+                the clipped picture so the border never cuts it (owner 2026-12-01). */}
+            <PremiumBadge username={username} size={avatarBadgeSize} className="profile-avatar-mark" focusable={!avatarClickable} />
           </div>
           <div className="user-meta">
             <div className="name-row">
               <h2>{heading}</h2>
-              {look.emoji ? <span className="profile-cosmetic-badge" aria-hidden="true">{look.emoji}</span> : null}
             </div>
             {displayName || locationText ? (
               <p className="profile-sub">

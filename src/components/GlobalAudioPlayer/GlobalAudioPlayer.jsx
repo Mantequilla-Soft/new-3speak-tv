@@ -63,6 +63,8 @@ import useListenTime from '../../hooks/useListenTime';
 import useAudioAd from '../../hooks/useAudioAd';
 import { traceEnded, traceStep, traceBad, tracePlaying, traceBack, traceDrop, traceOpen, traceTick } from './queueTrace';
 import TickerCrawl from '../ads/TickerCrawl';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
+import AvatarBadge from '../HiveAvatar/AvatarBadge';
 import { audioItemPath } from '../AudioItem/AudioItemView';
 import { mseAvailable, isVideoTrack } from '../../lib/videoAsAudio';
 import { watchPath } from '../../utils/urls';
@@ -2265,6 +2267,8 @@ function GlobalAudioPlayer() {
               <div className="gap-hero__by">
                 <img className="gap-hero__avatar" src={nowPlaying.external ? audioThumb(nowPlaying) : `/img/u/${nowPlaying.owner}/avatar/small`} alt="" onError={thumbFallback(nowPlaying)} />
                 <b className="audio-np-author" onClick={goCreator}>{bylineOf(nowPlaying)}</b>
+                {/* The creator's badge or Pro mark; an outside show has no Hive account. */}
+                {!nowPlaying.external && <PremiumBadge username={nowPlaying.owner} size={12} />}
                 {isLive && <span className="v2-pill is-live">{t('audio.player.live')}</span>}
                 {nowPlaying.plays > 0 && <span className="gap-hero__meta">· {t('audio.tile.plays', { count: nowPlaying.plays })}</span>}
                 {post && <span className="gap-hero__meta gap-hero__money"><PayoutAmount amount={npPayout} size={12} /></span>}
@@ -2428,7 +2432,7 @@ function GlobalAudioPlayer() {
                         <img className="gap-comment__avatar" src={`/img/u/${c.author}/avatar/small`} alt="" loading="lazy" />
                         <div className="gap-comment__body">
                           <div className="gap-comment__who">
-                            <b>{c.author}</b>
+                            <b>{c.author}<PremiumBadge username={c.author} size={11} /></b>
                             {c.at != null && <button type="button" className="gap-time" onClick={() => seekTo(c.at)}>{fmt(c.at)}</button>}
                           </div>
                           <p>{c.text}</p>
@@ -2514,7 +2518,10 @@ function GlobalAudioPlayer() {
                   <div className="audio-np-ad-card">
                     <span className="v2-pill is-muted audio-np-ad-card-label">{audioAd.heardSpot.label}</span>
                     {audioAd.heardSpot.account && (
-                      <img className="audio-np-ad-card-avatar" src={`/img/u/${audioAd.heardSpot.account}/avatar/small`} alt="" loading="lazy" />
+                      <span className="avatar-badge-host">
+                        <img className="audio-np-ad-card-avatar" src={`/img/u/${audioAd.heardSpot.account}/avatar/small`} alt="" loading="lazy" />
+                        <AvatarBadge username={audioAd.heardSpot.account} size={10} />
+                      </span>
                     )}
                     <span className="audio-np-ad-card-text">
                       {audioAd.heardSpot.productName && <strong>{audioAd.heardSpot.productName}</strong>}

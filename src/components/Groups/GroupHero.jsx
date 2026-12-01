@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Icon } from '../v2/Icon';
 import { cx } from '../v2/helpers';
 import { useAvatarUrl } from '../../utils/avatarCache';
+import AvatarBadge from '../HiveAvatar/AvatarBadge';
 import './GroupHero.scss';
 
 /**
@@ -29,6 +30,7 @@ function StackFace({ name }) {
   return (
     <span className="group-hero__face" title={`@${name}`}>
       {src ? <img src={src} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} /> : null}
+      <AvatarBadge username={name} size={9} />
     </span>
   );
 }

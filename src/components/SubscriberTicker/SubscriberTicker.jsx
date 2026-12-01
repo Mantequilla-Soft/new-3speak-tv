@@ -2,6 +2,7 @@ import { useEffect, useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CHECKER_URL } from '../../utils/config';
 import { Dialog, Icon } from '../v2/ui';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import { useTranslation } from 'react-i18next';
 import './SubscriberTicker.scss';
 
@@ -54,6 +55,7 @@ export default function SubscriberTicker() {
               <span className="sub-ticker-item" key={`${s.username}-${i}`}>
                 <img src={avatar(s.username)} alt="" loading="lazy" />
                 @{s.username}
+                <PremiumBadge username={s.username} size={11} />
               </span>
             ))}
           </div>
@@ -76,7 +78,7 @@ export default function SubscriberTicker() {
               onClick={() => goProfile(s.username)}
             >
               <img src={avatar(s.username)} alt="" loading="lazy" />
-              <span className="sub-modal-name">@{s.username}</span>
+              <span className="sub-modal-name">@{s.username}<PremiumBadge username={s.username} size={12} /></span>
             </button>
           ))}
         </div>

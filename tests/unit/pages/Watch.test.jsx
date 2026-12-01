@@ -49,7 +49,7 @@ vi.mock('../../../src/hooks/useAdPlayback', () => ({
 vi.mock('../../../src/hooks/useGatedPlayback', () => ({ useGatedPlayback: () => ({ state: 'idle', isEntitled: false, manifestUrl: null, previewUrl: null }) }))
 vi.mock('../../../src/hooks/useSubtitles', () => ({ default: () => ({ availableLanguages: [], selectedLang: null, selectLanguage: () => {}, cues: [], loading: false, subtitleStyle: {}, updateStyle: () => {} }) }))
 vi.mock('../../../src/hooks/useWatchDuration', () => ({ default: () => {} }))
-vi.mock('../../../src/hooks/usePremiumStatus', () => ({ usePremiumStatus: () => ({ premium: false, loading: false }) }))
+vi.mock('../../../src/hooks/usePremiumStatus', () => ({ usePremiumStatus: () => ({ premium: false, loading: false }), usePremiumBadge: () => false }))
 vi.mock('../../../src/hooks/useContentBatch', () => ({ useContentBatch: () => ({ getContentForVideo: () => null }) }))
 vi.mock('../../../src/hooks/useAiFilteredShorts', () => ({ useAiFilteredShorts: (list) => list }))
 vi.mock('../../../src/hooks/useGridMetrics', () => ({ useGridColumns: () => 1, useShortsPerRow: () => 3 }))

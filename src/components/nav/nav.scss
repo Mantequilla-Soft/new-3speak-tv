@@ -332,6 +332,9 @@
   }
 
   .nav-avatar-initial { font-size: 14px; font-weight: 900; }
+  // The picture's own box, so a points shop frame (and its burst) wraps the
+  // picture alone and never clips the Pro badge beside it.
+  .nav-avatar-face { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-lg); }
 
   @include compact { display: none; }
 }

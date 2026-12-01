@@ -27,6 +27,8 @@ const HiveAvatar = forwardRef(function HiveAvatar(
     className,
     imgClassName,
     badgeSize = 12,
+    // false: no corner mark here (the caller draws its own, e.g. outside a clip).
+    badge = true,
     alt,
     onClick,
     onError,
@@ -69,11 +71,13 @@ const HiveAvatar = forwardRef(function HiveAvatar(
           e.currentTarget.src = '/pwa-192x192.png';
         })}
       />
-      <PremiumBadge
-        username={username}
-        size={badgeSize}
-        className="hive-avatar__badge"
-      />
+      {badge && (
+        <PremiumBadge
+          username={username}
+          size={badgeSize}
+          className="hive-avatar__badge"
+        />
+      )}
     </span>
   );
 });

@@ -24,6 +24,7 @@ import BlogContent from '../playVideo/BlogContent';
 import { LazyBoundary } from '../common/LazyMount';
 import '../Podcasts/PodcastsTab.scss';
 import EpisodeBadge from '../Episodes/EpisodeBadge';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import { episodeNumbersOf, episodeNumbersOfMeta } from '../../utils/episodeNumbers';
 
 // Opened from a card's Tip / Save buttons only: not part of the first download.
@@ -188,6 +189,7 @@ export default function AudioItemView({ owner, id, onBack }) {
         <div className="pod-show-info">
           <button type="button" className="pod-show-kicker pod-episode-show" onClick={() => navigate(`/@${item.owner}?tab=audio`)}>
             <img className="audio-item-avatar" src={`/img/u/${item.owner}/avatar/small`} alt="" /> @{item.owner}
+            <PremiumBadge username={item.owner} size={11} />
           </button>
           <h2 className="pod-show-title">{title || t('audio.untitled')}</h2>
           <div className="pod-show-meta">

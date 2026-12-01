@@ -9,6 +9,7 @@ import { useTranslation, Trans } from "react-i18next";
 import { ENABLE_METAMASK_SNAP, ENABLE_BUTRAUTH } from "../../utils/config";
 import { useAppStore } from "../../lib/store";
 import AccountImg from "../HiveAvatar/AccountImg";
+import PremiumBadge from "../PremiumBadge/PremiumBadge";
 import { listButrauthAccounts, forgetButrauthAccount } from "../../utils/butrauthAccounts";
 import { toastIn } from "../../utils/toast";
 import { Dialog, Button, IconButton, Icon } from "../v2/ui";
@@ -433,7 +434,7 @@ function LoginModal({ displayed, onLogin, onClose, loginOptions, intent }) {
               <div className="login-switch__item" aria-current="true">
                 <AccountImg className="login-switch__avatar" account={currentName} alt="" />
                 <span className="login-switch__text">
-                  <span className="login-switch__name">@{currentName}</span>
+                  <span className="login-switch__name">@{currentName}<PremiumBadge username={currentName} size={12} /></span>
                   <span className="login-switch__via is-active">{t('auth.loginModal.active')} · Butter Auth</span>
                 </span>
                 <Icon name="check_circle" size={20} className="login-switch__check" />
@@ -445,7 +446,7 @@ function LoginModal({ displayed, onLogin, onClose, loginOptions, intent }) {
               <button type="button" className="login-switch__item" onClick={() => switchToWallet(a.name)}>
                 <AccountImg className="login-switch__avatar" account={a.name} alt="" />
                 <span className="login-switch__text">
-                  <span className="login-switch__name">@{a.name}</span>
+                  <span className="login-switch__name">@{a.name}<PremiumBadge username={a.name} size={12} /></span>
                   <span className="login-switch__via">{PROVIDER_NAMES[a.provider] || a.provider}</span>
                 </span>
               </button>
@@ -467,7 +468,11 @@ function LoginModal({ displayed, onLogin, onClose, loginOptions, intent }) {
                   ? <span className="login-switch__avatar login-switch__avatar--initial">{a.name.charAt(0).toUpperCase()}</span>
                   : <AccountImg className="login-switch__avatar" account={a.name} alt="" />}
                 <span className="login-switch__text">
-                  <span className="login-switch__name">{a.incubation ? a.name : `@${a.name}`}</span>
+                  <span className="login-switch__name">
+                    {a.incubation ? a.name : `@${a.name}`}
+                    {/* No Hive account yet while incubating: no mark to look up. */}
+                    {!a.incubation && <PremiumBadge username={a.name} size={12} />}
+                  </span>
                   <span className="login-switch__via">Butter Auth</span>
                 </span>
               </button>

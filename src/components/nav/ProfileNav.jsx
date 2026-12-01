@@ -15,6 +15,8 @@ import { adsEnabledFor, automationsEnabledFor, narrationEnabledFor, VIDEO_IMPORT
 import useCanImportVideos from '../../hooks/useCanImportVideos';
 import MountWhenOpened from '../common/LazyMount';
 import { useAvatarUrl } from '../../utils/avatarCache';
+import { useCosmeticLook } from '../../hooks/useCosmetics';
+import '../Shop/cosmetics.scss';
 import { fetchBackfillSummary } from '../../lib/incubation';
 import { fetchMyInviteLinks } from '../../lib/referralLinks';
 import LeaderboardBadges from '../LeaderboardBadges/LeaderboardBadges';
@@ -119,6 +121,8 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
   const displayName = user || incubationHandle;
   // Serves a freshly uploaded picture instead of the cached hive proxy copy.
   const myAvatar = useAvatarUrl(user, null);
+  // The points shop frame and badge the account wears, as on its profile.
+  const myLook = useCosmeticLook(user);
   const [votingPower, setVotingPower] = useState(0);
   const [rc, setRc] = useState(0);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -272,10 +276,12 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
         <div className="pn-grab" aria-hidden="true" />
         <div className="pn-header">
           <Link to="/profile" className="pn-avatar-link" onClick={onclose} aria-label={t('nav.profile.myChannelAria')}>
-            {myAvatar ? <img className="pn-avatar" src={myAvatar} alt="" /> : <span className="pn-avatar is-initial" aria-hidden="true">{initial}</span>}
+            <span className={`pn-avatar-face${myLook.frame ? ` avatar-frame is-${myLook.frame}` : ''}`}>
+              {myAvatar ? <img className="pn-avatar" src={myAvatar} alt="" /> : <span className="pn-avatar is-initial" aria-hidden="true">{initial}</span>}
+            </span>
           </Link>
           <div className="pn-identity">
-            <span className="pn-name">{fullName}</span>
+            <span className="pn-name">{fullName}{myLook.emoji ? <span className="pn-cosmetic-badge" aria-hidden="true">{myLook.emoji}</span> : null}</span>
             <span className="pn-handle">@{displayName}</span>
           </div>
           {/* For every login: wallet users get aioha's switcher (with their

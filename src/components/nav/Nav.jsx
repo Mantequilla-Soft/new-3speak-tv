@@ -22,6 +22,7 @@ import PremiumBadge from "../PremiumBadge/PremiumBadge";
 import MountWhenOpened, { LazyBoundary } from "../common/LazyMount";
 import { ENABLE_BUTRAUTH } from "../../utils/config";
 import { useAvatarUrl } from "../../utils/avatarCache";
+import { useCosmeticLook } from "../../hooks/useCosmetics";
 import { isRememberedAdvertiser, rememberAdvertiserAccount, hasAdvertiserProduct } from "../../utils/advertiserAccount";
 import { isWatchPath } from '../../utils/urls';
 
@@ -214,6 +215,8 @@ function Nav({ toggleProfileNav, profileMenuHover, openLoginModal }) {
   // Shows a just-uploaded profile picture immediately instead of the cached
   // hive proxy copy (utils/avatarCache).
   const myAvatar = useAvatarUrl(user, 'small');
+  // The points shop frame the signed-in account wears, on the top-bar avatar.
+  const myLook = useCosmeticLook(user);
   const location = useLocation();
   const navigate = useNavigate();
   const [navHidden, setNavHidden] = useState(false);
@@ -400,7 +403,9 @@ function Nav({ toggleProfileNav, profileMenuHover, openLoginModal }) {
                 aria-label={t('nav.profile.accountMenu')}
                 aria-haspopup="menu"
               >
-                {myAvatar ? <img src={myAvatar} alt="" /> : <span className="nav-avatar-initial" aria-hidden="true">{initial}</span>}
+                <span className={`nav-avatar-face${myLook.frame ? ` avatar-frame is-${myLook.frame}` : ''}`}>
+                  {myAvatar ? <img src={myAvatar} alt="" /> : <span className="nav-avatar-initial" aria-hidden="true">{initial}</span>}
+                </span>
                 <PremiumBadge username={user} size={10} className="nav-avatar-premium" />
               </button>
             </div>

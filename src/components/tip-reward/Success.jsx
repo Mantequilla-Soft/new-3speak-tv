@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Button, Eyebrow } from '../v2/ui';
+import AvatarBadge from '../HiveAvatar/AvatarBadge';
 import './Success.scss';
 
 // The confetti takes the theme's own accent and cyan (read from the tokens),
@@ -54,7 +55,12 @@ const Success = ({ amount, currency, recipient, monthly = false, onClose }) => {
 
   return (
     <div className="tip-success v2-success is-accent">
-      {recipient && <Avatar src={`/img/u/${recipient}/avatar/small`} name={recipient} size={72} ring="accent" className="tip-success__avatar" />}
+      {recipient && (
+        <span className="avatar-badge-host tip-success__avatar">
+          <Avatar src={`/img/u/${recipient}/avatar/small`} name={recipient} size={72} ring="accent" />
+          <AvatarBadge username={recipient} size={12} />
+        </span>
+      )}
       <Eyebrow tone="accent">{t('engagement.tip.sentEyebrow')}</Eyebrow>
       <h1 className="tip-success__title">
         {recipient ? t('engagement.tip.sentTo', { amount: `${amount} ${currency}`, recipient }) : `${amount} ${currency}`}

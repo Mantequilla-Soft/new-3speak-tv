@@ -9,6 +9,7 @@ import { Button, Field, Icon, IconButton, Avatar } from '../v2/ui';
 import { parseScannedRecipient } from '../../lib/scannedRecipient';
 import QrScanSheet from './QrScanSheet';
 import { cx } from '../v2/helpers';
+import AvatarBadge from '../HiveAvatar/AvatarBadge';
 import DialogShell from '../modal/DialogShell';
 import { POINTS_ACCOUNT_RE, sendPoints } from '../../lib/pointsTransfer';
 
@@ -180,7 +181,11 @@ function TransferModal({showModal, selectedCoin, balances, recent = [], prices, 
           <div className="transfer-v2__people">
             {recents.map((name) => (
               <button key={name} type="button" className={cx('transfer-v2__person', to === name && 'is-on')} onClick={() => { setRecipient(name); setError(''); }}>
-                <Avatar src={`/img/u/${name}/avatar/small`} name={name} size={52} />
+                {/* The name under the face is too narrow for a mark, so it sits on the face. */}
+                <span className="avatar-badge-host">
+                  <Avatar src={`/img/u/${name}/avatar/small`} name={name} size={52} />
+                  <AvatarBadge username={name} size={11} />
+                </span>
                 <span>{name}</span>
               </button>
             ))}

@@ -41,3 +41,13 @@
   &:hover::after,
   &:focus-visible::after { opacity: 1; }
 }
+
+// A worn points-shop badge in the Pro mark's place (PremiumBadge): the emoji on
+// a neutral disc, since the accent disc is the Pro colour.
+.hh-premium-badge.is-cosmetic { line-height: 1; }
+.hive-avatar > .hive-avatar__badge.is-cosmetic,
+.nav-avatar-premium.is-cosmetic,
+.bottom-nav-avatar-premium.is-cosmetic {
+  padding: 1px;
+  background: var(--surface-2);
+}

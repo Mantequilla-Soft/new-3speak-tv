@@ -19,6 +19,7 @@ import { progressFraction } from "../../lib/incubation";
 import useWarmupProgress from "../../hooks/useWarmupProgress";
 import { goalLabel, goalAmount, goalHint } from "../Incubation/IncubationProgressPanel";
 import { Progress } from "../v2/ui";
+import PremiumBadge from "../PremiumBadge/PremiumBadge";
 import { rankGroups, fitCount } from "./rankGroups";
 import "./HomeActivity.scss";
 
@@ -170,7 +171,9 @@ function WarmupGoals({ progress }) {
 // `icon`: a small badge on the avatar corner, only where it says something the
 // line does not (live now). The kind badges on community / group rows are gone
 // (owner 2026-11-12: "remove the little cyan content indicators").
-function Row({ to, avatar, icon, who, verb, age, body, children }) {
+// `account`: the person's account name, for their mark after the name (left
+// out on community rows).
+function Row({ to, avatar, icon, who, account, verb, age, body, children }) {
   return (
     <div className="home-activity__row">
       <Link to={to} className="home-activity__avatar" tabIndex={-1} aria-hidden="true">
@@ -179,7 +182,7 @@ function Row({ to, avatar, icon, who, verb, age, body, children }) {
       </Link>
       <div className="home-activity__text">
         <div className="home-activity__line">
-          <b>{who}</b> {verb}{age ? ` · ${age}` : ""}
+          <b>{who}</b>{account && <PremiumBadge username={account} size={11} />} {verb}{age ? ` · ${age}` : ""}
         </div>
         <Link to={to} className="home-activity__body">{body}</Link>
         {children}
@@ -313,7 +316,7 @@ export default function HomeActivity() {
       if (r.kind === "audio") {
         return (
           <Row key={r.key} to={audioItemPath(r.data)} avatar={`/img/u/${r.who}/avatar/small`}
-            who={r.who} verb={t("feeds.activity.verbs.audio")} age={ageOf(r.at)} body={r.data.title || r.data.originalFilename}>
+            who={r.who} account={r.who} verb={t("feeds.activity.verbs.audio")} age={ageOf(r.at)} body={r.data.title || r.data.originalFilename}>
             <InlineAudio item={r.data} queue={community.audio} />
           </Row>
         );
@@ -321,12 +324,12 @@ export default function HomeActivity() {
       if (r.kind === "playlist") {
         return (
           <Row key={r.key} to={`/playlist/${r.data.id}`} avatar={`/img/u/${r.who}/avatar/small`}
-            who={r.who} verb={t("feeds.activity.verbs.playlist")} age={ageOf(r.at)} body={r.data.name} />
+            who={r.who} account={r.who} verb={t("feeds.activity.verbs.playlist")} age={ageOf(r.at)} body={r.data.name} />
         );
       }
       return (
         <Row key={r.key} to={`/@${r.who}?tab=community`} avatar={`/img/u/${r.who}/avatar/small`}
-          who={r.who} verb={t("feeds.activity.verbs.snap")} age={ageOf(r.at)} body={bodyToPlaintext(r.data.body || "")} />
+          who={r.who} account={r.who} verb={t("feeds.activity.verbs.snap")} age={ageOf(r.at)} body={bodyToPlaintext(r.data.body || "")} />
       );
     }) : community.loading ? <RowSkeletons /> : <p className="home-activity__empty">{t("feeds.activity.emptyCommunity")}</p>;
   } else if (tab === "live" && live.loading && !live.length) {
@@ -335,7 +338,7 @@ export default function HomeActivity() {
     list = live.length ? live.map((s) => (
       <Row key={s.roomName} to={s._openpodRoom ? `/openpods/${s.roomName}` : `/watch/${s.roomName}`}
         avatar={`/img/u/${s.author}/avatar/small`} icon="sensors"
-        who={s.author} verb={t("feeds.activity.verbs.live")} age={ageOf(s.created_at)} body={s.title}>
+        who={s.author} account={s.author} verb={t("feeds.activity.verbs.live")} age={ageOf(s.created_at)} body={s.title}>
         <span className="home-activity__watching">{t("cards.watchingNow", { count: s.views || 0 })}</span>
       </Row>
     )) : (
@@ -345,7 +348,7 @@ export default function HomeActivity() {
         {(vods.data || []).map((v) => (
           <Row key={`${v.author}/${v.permlink}`} to={`/watch?v=${v.author}/${v.permlink}`}
             avatar={`/img/u/${v.author}/avatar/small`}
-            who={v.author} verb={t("feeds.activity.verbs.streamed")} age={ageOf(v.created)} body={v.title}>
+            who={v.author} account={v.author} verb={t("feeds.activity.verbs.streamed")} age={ageOf(v.created)} body={v.title}>
             {clock(v.duration) && <span className="home-activity__len home-activity__vod-len num">{clock(v.duration)}</span>}
           </Row>
         ))}

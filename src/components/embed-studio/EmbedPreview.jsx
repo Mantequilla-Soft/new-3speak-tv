@@ -17,6 +17,7 @@ import UploadGate from "../ads/UploadGate";
 import { fetchUploadGateAd, confirmUploadGatePost, gateSessionId } from "../../lib/uploadGate";
 import { useTranslation, Trans } from "react-i18next";
 import AccountImg from "../HiveAvatar/AccountImg";
+import PremiumBadge from "../PremiumBadge/PremiumBadge";
 import { timelineMeta, applyTimelineToDescription } from "../../utils/videoTimeline";
 import { getFollowers } from "../../hive-api/api";
 import { useStoryStreak, STREAK_MIN } from "../../lib/stories";
@@ -261,7 +262,7 @@ function EmbedPreview() {
       value: (
         <span className="ep-setting__value--community">
           <AccountImg account={collaborator.account} alt="" />
-          @{collaborator.account} · <span className="num">{collaborator.split}%</span>
+          @{collaborator.account}<PremiumBadge username={collaborator.account} size={11} /> · <span className="num">{collaborator.split}%</span>
         </span>
       ),
     },

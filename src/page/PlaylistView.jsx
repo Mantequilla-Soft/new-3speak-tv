@@ -37,6 +37,7 @@ import { Button, ConfirmBar, Dialog, EmptyState, Field, StatusPill } from '../co
 import { Icon } from '../components/v2/Icon';
 import { cx } from '../components/v2/helpers';
 import AccountImg from '../components/HiveAvatar/AccountImg';
+import PremiumBadge from '../components/PremiumBadge/PremiumBadge';
 import { ProfileTile } from '../components/Userprofilepage/ProfileActions';
 import { openEmbedCode } from '../components/Embed/EmbedCodeModal';
 import { BuyPlaylistButton, PaidPlaylistOwnerButton } from '../components/memberships/PaidPlaylist';
@@ -1051,7 +1052,7 @@ function PlaylistView() {
           )}
           <div className="pv-owner">
             <AccountImg account={playlist.owner} alt="" className="pv-owner-avatar" />
-            <Link to={`/@${playlist.owner}`} className="owner">@{playlist.owner}</Link>
+            <Link to={`/@${playlist.owner}`} className="owner">@{playlist.owner}<PremiumBadge username={playlist.owner} size={12} /></Link>
             <span className="pv-owner-meta">· {t('playlists.view.created', { when: dayjs.unix(playlist.created_at).fromNow() })}</span>
           </div>
 

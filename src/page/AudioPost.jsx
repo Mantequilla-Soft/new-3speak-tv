@@ -17,6 +17,7 @@ import TipModal from '../components/tip-reward/TipModal';
 import BoostWall from '../components/boosts/BoostWall';
 import AddToPlaylistModal from '../components/AddToPlaylistModal/AddToPlaylistModal';
 import AccountImg from '../components/HiveAvatar/AccountImg';
+import PremiumBadge from '../components/PremiumBadge/PremiumBadge';
 import Waveform from '../components/GlobalAudioPlayer/Waveform';
 import AudioHypeButton from '../components/GlobalAudioPlayer/AudioHypeButton';
 import FollowChip from '../components/GlobalAudioPlayer/FollowChip';
@@ -462,7 +463,7 @@ function AudioPost() {
               <div className="audio-post-by">
                 <Link to={`/@${author}?tab=audio`} className="audio-post-by__who">
                   <img className="audio-post-by__avatar" src={`/img/u/${author}/avatar/small`} alt="" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
-                  <b>{author}</b>
+                  <b>{author}<PremiumBadge username={author} size={12} /></b>
                 </Link>
                 <span className="audio-post-by__meta">
                   {audioDoc?.plays > 0 && <span>· {t('audio.tile.plays', { count: audioDoc.plays })}</span>}
@@ -600,7 +601,7 @@ function AudioPost() {
                     <img className="audio-post-note__avatar" src={`/img/u/${c.author}/avatar/small`} alt="" loading="lazy" />
                     <div className="audio-post-note__body">
                       <div className="audio-post-note__who">
-                        <b>{c.author}</b>
+                        <b>{c.author}<PremiumBadge username={c.author} size={11} /></b>
                         {c.at != null && <button type="button" className="audio-post-note__time num" onClick={() => seekTo(c.at)}>{fmt(c.at)}</button>}
                       </div>
                       <p>{c.text}</p>

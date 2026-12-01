@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import './TickerCrawl.scss';
 
 /**
@@ -124,7 +125,7 @@ export default function TickerCrawl({
             loading="lazy"
           />
         ) : null}
-        {account ? <strong className="ticker-account">@{account}</strong> : null}
+        {account ? <strong className="ticker-account">@{account}<PremiumBadge username={account} size={12} /></strong> : null}
         {productName ? <span className="ticker-product">{productName}</span> : null}
         <span className="ticker-message">{message}</span>
       </span>

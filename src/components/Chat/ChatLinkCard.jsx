@@ -4,6 +4,7 @@ import { Icon } from '../v2/Icon'
 import { fetchLinkMeta, formatDuration, timeAgo } from './chatLinks'
 import { useTranslation } from 'react-i18next'
 import lazyRoute from '../../utils/lazyRoute'
+import PremiumBadge from '../PremiumBadge/PremiumBadge'
 
 // The watch-page player (SDK, controls, ads). Only fetched once somebody presses
 // play on a video in chat.
@@ -66,7 +67,11 @@ export default function ChatLinkCard({ link }) {
         <img className="chat-linkcard-account-avatar" src={meta.avatar} alt=""
           onError={(e) => { e.currentTarget.style.visibility = 'hidden' }} />
         <div className="chat-linkcard-body">
-          <div className="chat-linkcard-title">{title}</div>
+          <div className="chat-linkcard-title">
+            {title}
+            {/* A person's card: their mark after the name. Communities get none. */}
+            {meta.kind === 'profile' && <PremiumBadge username={meta.author} size={12} />}
+          </div>
           <div className="chat-linkcard-meta"><span>{sub}</span></div>
           {meta.about && <div className="chat-linkcard-about">{meta.about}</div>}
         </div>

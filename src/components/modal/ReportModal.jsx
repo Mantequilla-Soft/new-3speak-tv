@@ -8,6 +8,7 @@ import usePostThumb from './usePostThumb';
 import { Avatar, Button, Field, IconButton } from '../v2/ui';
 import { Icon } from '../v2/Icon';
 import { cx } from '../v2/helpers';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import './ReportModal.scss';
 
 // Every toast from this module is headed "Report"; the message becomes the
@@ -194,7 +195,7 @@ export default function ReportModal({ isOpen, onClose, type = 'video', target })
           className="report-target"
           avatar={type === 'user' ? <Avatar size={40} name={target.author} src={`https://images.hive.blog/u/${target.author}/avatar/small`} /> : undefined}
           thumb={thumb.thumbnail}
-          title={targetLine}
+          title={type === 'user' ? <>{targetLine}<PremiumBadge username={target.author} size={12} /></> : targetLine}
         />
       )}
 

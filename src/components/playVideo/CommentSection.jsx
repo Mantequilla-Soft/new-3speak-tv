@@ -20,6 +20,7 @@ import { estimate, getVotePower } from '../../utils/hiveUtils';
 import { markByReputation, getUserReputation } from '../../utils/reputation';
 import { markByHidden, dropMuted } from '../../utils/hiddenCreators';
 import AuthorBadge from '../AuthorBadge/AuthorBadge';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import AccountImg from '../HiveAvatar/AccountImg';
 import PayoutAmount from '../PayoutAmount/PayoutAmount';
 import { commentWithAioha } from '../../hive-api/aioha';
@@ -1123,6 +1124,7 @@ function Comment({
               className={cx('comment-author', memberLook && 'member-name')}
               style={memberLook ? { '--member-color': memberLook.color } : undefined}
             >{username}</Link>
+            <PremiumBadge username={username} size={11} />
             {isCreator && <span className="v2-pill is-accent comment-creator-pill">{t('comments.section.creator')}</span>}
             {memberLook && !isCreator && <MemberBadge look={memberLook} channel={memberLook.channel} />}
             <span className="comment-date"><TimeAgo date={comment?.created_at} /></span>
