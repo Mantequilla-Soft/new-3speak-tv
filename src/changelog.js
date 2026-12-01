@@ -18,10 +18,34 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.222',
+    category: 'profile',
+    date: '2026-12-01',
+    summary: 'The badge you wear now shows on your avatar everywhere on 3Speak, in place of the Pro mark.',
+  },
+  {
+    version: '2.0.221',
+    category: 'upload',
+    date: '2026-12-01',
+    summary: 'Publishing a video now earns 50 points, a Short 25.',
+  },
+  {
+    version: '2.0.220',
+    category: 'profile',
+    date: '2026-12-01',
+    summary: 'More badges, animated avatar frames and a try-it-on preview in the points shop.',
+  },
+  {
+    version: '2.0.219',
+    category: 'account',
+    date: '2026-12-01',
+    summary: 'Sending points with Keychain no longer fails with a sign-in error; Keychain asks you to sign in once instead.',
+  },
+  {
     version: '2.0.218',
     category: 'sharing',
     date: '2026-12-01',
-    summary: 'Creators can now put HBD on their own video with "Fund sharing", so people who share it bring them more viewers.',
+    summary: 'Anyone can now put HBD on a video with "Share & earn" in its More menu, so the people who share it bring it more viewers.',
   },
   {
     version: '2.0.217',
