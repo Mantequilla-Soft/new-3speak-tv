@@ -47,6 +47,7 @@
   },
   "watch": {
     "shareAndEarn": "Paylaş ve kazan",
+    "addToPool": "Havuza ekle",
     "note": "{{amount}} HBD havuz, {{when}} bitiyor. Bağlantından gelen izlenmeler senin için sayılır.",
     "noteSignedOut": "{{amount}} HBD havuz, {{when}} bitiyor. Kendi bağlantını alıp kazanmak için giriş yap.",
     "howLink": "Nasıl çalışır"
@@ -54,6 +55,7 @@
   "fund": {
     "action": "Paylaşımı fonla",
     "actionTitle": "İnsanlar paylaşarak kazansın diye bu videoya HBD koy",
+    "addTitle": "İnsanlar paylaşarak kazansın diye bu videonun havuzuna daha fazla HBD koy",
     "title": "Paylaşımı fonla",
     "intro": "Videonu paylaşanlar gerçek izlenmeler için HBD kazanır. Sen daha fazla kişiye ulaşırsın.",
     "amount": "HBD tutarı",

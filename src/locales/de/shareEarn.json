@@ -47,6 +47,7 @@
   },
   "watch": {
     "shareAndEarn": "Teilen & verdienen",
+    "addToPool": "In den Topf legen",
     "note": "Topf: {{amount}} HBD, endet {{when}}. Aufrufe über deinen Link zählen für dich.",
     "noteSignedOut": "Topf: {{amount}} HBD, endet {{when}}. Melde dich an, um deinen eigenen Link zu bekommen und zu verdienen.",
     "howLink": "So funktioniert es"
@@ -54,6 +55,7 @@
   "fund": {
     "action": "Teilen finanzieren",
     "actionTitle": "Lege HBD auf dieses Video, damit Leute durch Teilen verdienen",
+    "addTitle": "Lege mehr HBD in den Topf dieses Videos, damit Leute durch Teilen verdienen",
     "title": "Teilen finanzieren",
     "intro": "Wer dein Video teilt, verdient HBD für echte Aufrufe. Du bekommst mehr Reichweite.",
     "amount": "Betrag in HBD",

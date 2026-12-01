@@ -129,6 +129,27 @@
   .share-link__start input:checked + .share-link__box { background: var(--cyan); border-color: var(--cyan); color: var(--bg); }
   .share-link__start input:focus-visible + .share-link__box { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+  // Share & earn (ShareChooserModal `earning`): what earns (your link) above
+  // what does not (Reblog, For a Hive post: they show the video as an embed).
+  .share-earn-group { display: flex; flex-direction: column; gap: 10px; flex: none; }
+  .share-earn-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    @include v2.text(body-sm);
+    b { font-weight: 700; }
+  }
+  // What earns sits in the pool note's red tint (ShareBounty.scss .share-earn-note).
+  .share-earn-group.is-earn {
+    padding: 12px;
+    border-radius: var(--r-xl);
+    @include v2.tint(accent, 10%);
+  }
+  .share-earn-group.is-earn .share-earn-head { color: var(--accent); }
+  .share-earn-group.is-no { padding-top: 14px; border-top: 1px solid var(--border); }
+  .share-earn-group.is-no .share-earn-head { color: var(--muted); }
+  .share-earn-why { margin: -4px 0 0; @include v2.text(meta); color: var(--muted); }
+
   @include v2.mobile {
     .share-ctx { display: flex; }
     .share-hive { min-height: 92px; padding: 14px; gap: 8px; }
@@ -142,6 +163,19 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.share-earn-embed {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  @include v2.text(body-sm);
+  color: var(--text);
+  .material-symbols-rounded { color: var(--muted); flex: none; }
 }
 
 .share-embed-hint,

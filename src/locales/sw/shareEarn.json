@@ -47,6 +47,7 @@
   },
   "watch": {
     "shareAndEarn": "Shiriki upate",
+    "addToPool": "Ongeza kwenye mfuko",
     "note": "Mfuko wa HBD {{amount}}, inaisha {{when}}. Matazamo kutoka kiungo chako yanahesabiwa kwako.",
     "noteSignedOut": "Mfuko wa HBD {{amount}}, inaisha {{when}}. Ingia ili upate kiungo chako na upate mapato.",
     "howLink": "Inavyofanya kazi"
@@ -54,6 +55,7 @@
   "fund": {
     "action": "Fadhili kushiriki",
     "actionTitle": "Weka HBD kwenye video hii ili watu wapate kwa kuishiriki",
+    "addTitle": "Weka HBD zaidi kwenye mfuko wa video hii ili watu wapate kwa kuishiriki",
     "title": "Fadhili kushiriki",
     "intro": "Wanaoshiriki video yako hupata HBD kwa matazamo halisi. Unawafikia watu wengi zaidi.",
     "amount": "Kiasi kwa HBD",

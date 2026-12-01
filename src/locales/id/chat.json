@@ -44,7 +44,14 @@
     "chat": "Chat",
     "more": "Lainnya",
     "startAt": "Mulai pada",
-    "toFollowers_other": "Ke {{n}} pengikutmu"
+    "toFollowers_other": "Ke {{n}} pengikutmu",
+    "earn": {
+      "yes": "Menghasilkan dengan tautanmu",
+      "yesWhy": "Tayangan dari orang yang membuka tautanmu di 3Speak dihitung untukmu.",
+      "no": "Tidak menghasilkan",
+      "noWhy": "Reblog atau tautan di postingan Hive menampilkan video sebagai sematan, dan tayangan sematan tidak dihitung.",
+      "embed": "Tayangan sematan tidak dihitung untuk Bagikan & dapatkan. Untuk menghasilkan, bagikan tautanmu dari tab Bagikan."
+    }
   },
   "gate": {
     "connectTitle": "Hubungkan ke 3Speak Chat",

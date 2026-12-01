@@ -47,6 +47,7 @@
   },
   "watch": {
     "shareAndEarn": "Udostępniaj i zarabiaj",
+    "addToPool": "Dorzuć do puli",
     "note": "Pula: {{amount}} HBD, kończy się {{when}}. Wyświetlenia z Twojego linku liczą się dla Ciebie.",
     "noteSignedOut": "Pula: {{amount}} HBD, kończy się {{when}}. Zaloguj się, aby dostać własny link i zarabiać.",
     "howLink": "Jak to działa"
@@ -54,6 +55,7 @@
   "fund": {
     "action": "Sfinansuj udostępnianie",
     "actionTitle": "Wpłać HBD na ten film, aby ludzie zarabiali na jego udostępnianiu",
+    "addTitle": "Wpłać więcej HBD do puli tego filmu, aby ludzie zarabiali na jego udostępnianiu",
     "title": "Sfinansuj udostępnianie",
     "intro": "Osoby, które udostępniają Twój film, zarabiają HBD za prawdziwe wyświetlenia. Ty zyskujesz większy zasięg.",
     "amount": "Kwota w HBD",

@@ -47,6 +47,7 @@
   },
   "watch": {
     "shareAndEarn": "分享赚钱",
+    "addToPool": "追加奖池",
     "note": "{{amount}} HBD 奖池，{{when}}结束。通过你的链接带来的观看计入你名下。",
     "noteSignedOut": "{{amount}} HBD 奖池，{{when}}结束。登录获取你自己的链接来赚钱。",
     "howLink": "如何运作"
@@ -54,6 +55,7 @@
   "fund": {
     "action": "资助分享",
     "actionTitle": "为这个视频放入 HBD，让分享的人赚钱",
+    "addTitle": "为这个视频的奖池追加 HBD，让分享的人赚钱",
     "title": "资助分享",
     "intro": "分享你视频的人按真实观看赚取 HBD。你的视频能触达更多人。",
     "amount": "金额（HBD）",

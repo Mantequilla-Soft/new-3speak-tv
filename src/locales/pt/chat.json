@@ -48,7 +48,14 @@
     "startAt": "Começar em",
     "toFollowers_one": "Para seu {{n}} seguidor",
     "toFollowers_many": "Para seus {{n}} seguidores",
-    "toFollowers_other": "Para seus {{n}} seguidores"
+    "toFollowers_other": "Para seus {{n}} seguidores",
+    "earn": {
+      "yes": "Ganha com seu link",
+      "yesWhy": "As visualizações de quem abre seu link no 3Speak contam para você.",
+      "no": "Não ganha",
+      "noWhy": "Um reblog ou um link num post do Hive mostra o vídeo incorporado, e visualizações incorporadas não contam.",
+      "embed": "Visualizações incorporadas não contam para Compartilhe e ganhe. Para ganhar, compartilhe seu link na aba Compartilhar."
+    }
   },
   "gate": {
     "connectTitle": "Conectar ao chat do 3Speak",

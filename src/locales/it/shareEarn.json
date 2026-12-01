@@ -47,6 +47,7 @@
   },
   "watch": {
     "shareAndEarn": "Condividi e guadagna",
+    "addToPool": "Aggiungi al fondo",
     "note": "Fondo di {{amount}} HBD, termina {{when}}. Le visualizzazioni dal tuo link contano per te.",
     "noteSignedOut": "Fondo di {{amount}} HBD, termina {{when}}. Accedi per avere il tuo link e guadagnare.",
     "howLink": "Come funziona"
@@ -54,6 +55,7 @@
   "fund": {
     "action": "Finanzia la condivisione",
     "actionTitle": "Metti HBD su questo video così le persone guadagnano condividendolo",
+    "addTitle": "Metti altri HBD nel fondo di questo video così le persone guadagnano condividendolo",
     "title": "Finanzia la condivisione",
     "intro": "Chi condivide il tuo video guadagna HBD per visualizzazioni reali. Tu ottieni più visibilità.",
     "amount": "Importo in HBD",

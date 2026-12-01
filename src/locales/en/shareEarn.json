@@ -47,6 +47,7 @@
   },
   "watch": {
     "shareAndEarn": "Share & earn",
+    "addToPool": "Add to the pool",
     "note": "{{amount}} HBD pool, ends {{when}}. Views from your link count for you.",
     "noteSignedOut": "{{amount}} HBD pool, ends {{when}}. Sign in to get your own link and earn.",
     "howLink": "How it works"
@@ -54,6 +55,7 @@
   "fund": {
     "action": "Fund sharing",
     "actionTitle": "Put HBD on this video so people earn by sharing it",
+    "addTitle": "Put more HBD into this video's pool so people earn by sharing it",
     "title": "Fund sharing",
     "intro": "People who share your video earn HBD for real views. You get more reach.",
     "amount": "Amount in HBD",

@@ -47,6 +47,7 @@
   },
   "watch": {
     "shareAndEarn": "공유하고 벌기",
+    "addToPool": "상금에 보태기",
     "note": "상금 {{amount}} HBD, {{when}} 종료. 내 링크로 들어온 시청은 나에게 인정돼요.",
     "noteSignedOut": "상금 {{amount}} HBD, {{when}} 종료. 로그인하고 내 링크로 수익을 받으세요.",
     "howLink": "이용 방법"
@@ -54,6 +55,7 @@
   "fund": {
     "action": "공유 상금 걸기",
     "actionTitle": "이 영상에 HBD를 걸어 공유한 사람이 수익을 받게 하세요",
+    "addTitle": "이 영상의 상금에 HBD를 더 걸어 공유한 사람이 수익을 받게 하세요",
     "title": "공유 상금 걸기",
     "intro": "영상을 공유한 사람은 실제 시청마다 HBD를 받아요. 더 많은 사람에게 닿을 수 있어요.",
     "amount": "HBD 금액",

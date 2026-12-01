@@ -5,7 +5,7 @@
 // viewer) only when a link brought the viewer to that video.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import {
-  normaliseSharer, captureShare, captureShareFromSearch, shareFor, shareForAny, shareLink, shareStartFields, earnsFromSharing, canFundShare,
+  normaliseSharer, captureShare, captureShareFromSearch, shareFor, shareForAny, shareLink, shareStartFields, earnsFromSharing, canFundShare, fundShareLabels,
 } from '../../../src/utils/shareBounty.js'
 
 beforeEach(() => sessionStorage.clear())
@@ -140,5 +140,14 @@ describe('canFundShare', () => {
     expect(canFundShare({ ...base, othersMayFund: false })).toBe(false)
     for (const k of ['open', 'onChain']) expect(canFundShare({ ...base, isOwner: true, [k]: false })).toBe(false)
     for (const k of ['isLive', 'scheduled', 'offChain']) expect(canFundShare({ ...base, isOwner: true, [k]: true })).toBe(false)
+  })
+})
+
+describe('fundShareLabels', () => {
+  it('is "Share & earn" while the video has no pool', () => {
+    expect(fundShareLabels(null)).toEqual({ label: 'watch.shareAndEarn', title: 'fund.actionTitle' })
+  })
+  it('is "Add to the pool" while a pool runs, so it never repeats the share tile', () => {
+    expect(fundShareLabels({ author: 'badadib', permlink: 'p' })).toEqual({ label: 'watch.addToPool', title: 'fund.addTitle' })
   })
 })

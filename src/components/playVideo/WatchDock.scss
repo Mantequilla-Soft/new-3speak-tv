@@ -28,6 +28,9 @@
     font-size: 11px;
 
     @include v2.mobile { height: 60px; gap: 2px; font-size: 10px; }
+
+    // Vote and Share & earn: the accent tint behind a text-coloured icon and label.
+    &.is-on.is-accent.is-primary { color: var(--text); }
   }
 
   // The popover, under the tiles and flush with their right edge.

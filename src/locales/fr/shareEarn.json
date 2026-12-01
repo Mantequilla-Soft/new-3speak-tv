@@ -47,6 +47,7 @@
   },
   "watch": {
     "shareAndEarn": "Partager et gagner",
+    "addToPool": "Ajouter à la cagnotte",
     "note": "Cagnotte de {{amount}} HBD, se termine {{when}}. Les vues venant de votre lien comptent pour vous.",
     "noteSignedOut": "Cagnotte de {{amount}} HBD, se termine {{when}}. Connectez-vous pour obtenir votre propre lien et gagner.",
     "howLink": "Comment ça marche"
@@ -54,6 +55,7 @@
   "fund": {
     "action": "Financer le partage",
     "actionTitle": "Mettez des HBD sur cette vidéo pour que les gens gagnent en la partageant",
+    "addTitle": "Mettez plus de HBD dans la cagnotte de cette vidéo pour que les gens gagnent en la partageant",
     "title": "Financer le partage",
     "intro": "Ceux qui partagent votre vidéo gagnent des HBD pour de vraies vues. Vous gagnez en visibilité.",
     "amount": "Montant en HBD",

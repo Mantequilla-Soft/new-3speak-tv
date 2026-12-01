@@ -4,7 +4,8 @@
 // dock's Share & earn tile, and the funding sheet (FundShareModal).
 
 // The watch dock's "Share & earn" tile (PlayVideo): the label may take two short
-// lines, so it reads whole in a 60-64px tile; the icon in the money accent.
+// lines, so it reads whole in a 60-64px tile. Tinted like the vote tile, icon and
+// label in the text colour (WatchDock is-primary, owner 2026-12-01).
 .wv2-dock .wv2-dock__shareEarn {
   > span:last-child {
     display: -webkit-box;
@@ -16,7 +17,6 @@
     overflow: hidden;
     overflow-wrap: anywhere;
   }
-  > .material-symbols-rounded { color: var(--accent); }
 }
 
 // The share sheet's pool line: an accent tint, like money everywhere.

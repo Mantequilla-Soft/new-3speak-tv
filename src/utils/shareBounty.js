@@ -115,6 +115,18 @@ export function canFundShare({ open, onChain, isOwner, othersMayFund, isLive, sc
 }
 
 /**
+ * Label and tooltip keys (shareEarn namespace) for the More menu funding entry.
+ * With no pool yet it is "Share & earn". While a pool runs, the share tile already
+ * reads "Share & earn" for viewers who can earn, so the entry says "Add to the
+ * pool" instead: one name per action, never the same label twice on the page.
+ */
+export function fundShareLabels(bounty) {
+  return bounty
+    ? { label: 'watch.addToPool', title: 'fund.addTitle' }
+    : { label: 'watch.shareAndEarn', title: 'fund.actionTitle' };
+}
+
+/**
  * The personal link for a video. `kind`: 'short' for the Shorts player, anything
  * else for the watch page. Without a sharer it is the plain link.
  */

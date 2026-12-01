@@ -44,7 +44,14 @@
     "chat": "Chat",
     "more": "Thêm",
     "startAt": "Bắt đầu tại",
-    "toFollowers_other": "Tới {{n}} người theo dõi của bạn"
+    "toFollowers_other": "Tới {{n}} người theo dõi của bạn",
+    "earn": {
+      "yes": "Kiếm tiền với liên kết của bạn",
+      "yesWhy": "Lượt xem của những người mở liên kết của bạn trên 3Speak được tính cho bạn.",
+      "no": "Không kiếm tiền",
+      "noWhy": "Reblog hoặc liên kết trong bài đăng Hive hiển thị video dạng nhúng, và lượt xem nhúng không được tính.",
+      "embed": "Lượt xem nhúng không được tính cho Chia sẻ & kiếm tiền. Để kiếm tiền, hãy chia sẻ liên kết của bạn từ thẻ Chia sẻ."
+    }
   },
   "gate": {
     "connectTitle": "Kết nối với 3Speak Chat",

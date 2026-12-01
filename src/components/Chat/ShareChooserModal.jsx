@@ -117,6 +117,11 @@ export default function ShareChooserModal({ open, url, title, embed, hivePost, s
   const start = Math.floor(Number(startAt) || 0)
   const shareUrl = start > 0 && withStart ? `${url}${url.includes('?') ? '&' : '?'}t=${start}` : url
   const shownUrl = shareUrl.replace(/^https?:\/\//, '')
+  // Share & earn (owner 2026-12-01): only views that come to the 3Speak page
+  // through the personal link (&s=) count. A reblog or a link in a Hive post
+  // shows the video as an embed, and an embed never counts, so with a personal
+  // link the sheet splits what earns from what does not.
+  const earning = /[?&]s=[^&]/.test(url || '')
 
   const sendInChat = () => {
     // Share & earn: a personal link (&s=) leaving here joins its pool (lib/shareJoined.js).
@@ -229,6 +234,9 @@ export default function ShareChooserModal({ open, url, title, embed, hivePost, s
 
       {view === 'embed' && (
         <div className="share-embed">
+          {earning && (
+            <p className="share-earn-embed" role="note"><Icon name="money_off" size={18} /><span>{t('chat.share.earn.embed')}</span></p>
+          )}
           <p className="share-embed-hint">{t('chat.share.embedHint')}</p>
           <Segmented
             className="share-embed-sizes"
@@ -254,50 +262,69 @@ export default function ShareChooserModal({ open, url, title, embed, hivePost, s
         </div>
       )}
 
-      {view === 'share' && (
-        <>
-          {(reblog.canReblog || hivePostUrl) && (
-            <div className={cx('share-hive-row', !(reblog.canReblog && hivePostUrl) && 'is-single')}>
-              {reblog.canReblog && (
-                <HiveTile
-                  icon="repeat"
-                  tone="cyan"
-                  className="share-reblog"
-                  title={reblog.label}
-                  sub={reblog.reblogged ? null : followers != null ? t('chat.share.toFollowers', { count: followers, n: followers.toLocaleString() }) : t('common.reblog.title')}
-                  pressed={reblog.reblogged || reblog.armed}
-                  disabled={reblog.busy || reblog.reblogged}
-                  onClick={() => reblog.press()}
-                />
-              )}
-              {hivePostUrl && (
-                <HiveTile icon="article" className="share-hivepost" title={t('chat.share.forHivePost')} sub={t('chat.share.forHivePostSub')} onClick={copyHivePostLink} />
-              )}
+      {view === 'share' && (() => {
+        const hiveRow = (reblog.canReblog || hivePostUrl) ? (
+          <div className={cx('share-hive-row', !(reblog.canReblog && hivePostUrl) && 'is-single')}>
+            {reblog.canReblog && (
+              <HiveTile
+                icon="repeat"
+                tone={earning ? undefined : 'cyan'}
+                className="share-reblog"
+                title={reblog.label}
+                sub={reblog.reblogged ? null : followers != null ? t('chat.share.toFollowers', { count: followers, n: followers.toLocaleString() }) : t('common.reblog.title')}
+                pressed={reblog.reblogged || reblog.armed}
+                disabled={reblog.busy || reblog.reblogged}
+                onClick={() => reblog.press()}
+              />
+            )}
+            {hivePostUrl && (
+              <HiveTile icon="article" className="share-hivepost" title={t('chat.share.forHivePost')} sub={t('chat.share.forHivePostSub')} onClick={copyHivePostLink} />
+            )}
+          </div>
+        ) : null
+        const yourLink = (
+          <>
+            <div className="share-apps">
+              <AppTile icon="forum" label={t('chat.share.chat')} onClick={sendInChat} className="share-app--chat" />
+              <AppTile icon="send" label="Telegram" onClick={() => openApp('telegram')} />
+              <AppTile icon="alternate_email" label="X" onClick={() => openApp('x')} />
+              <AppTile icon="more_horiz" label={t('chat.share.more')} onClick={generalShare} className="share-app--more" />
             </div>
-          )}
-          <div className="share-apps">
-            <AppTile icon="forum" label={t('chat.share.chat')} onClick={sendInChat} className="share-app--chat" />
-            <AppTile icon="send" label="Telegram" onClick={() => openApp('telegram')} />
-            <AppTile icon="alternate_email" label="X" onClick={() => openApp('x')} />
-            <AppTile icon="more_horiz" label={t('chat.share.more')} onClick={generalShare} className="share-app--more" />
-          </div>
-          <div className="share-link">
-            <span className="share-link__qr" aria-hidden="true">
-              <QRCodeSVG value={shareUrl} size={60} bgColor="white" fgColor="black" level="L" />
-            </span>
-            <span className="share-link__body">
-              <span className="share-link__url" title={shareUrl}>{shownUrl}</span>
-              {start > 0 && (
-                <label className="share-link__start">
-                  <input type="checkbox" checked={withStart} onChange={(e) => setWithStart(e.target.checked)} />
-                  <span className="share-link__box" aria-hidden="true"><Icon name="check" size={14} /></span>
-                  {t('chat.share.startAt')} <b className="num">{clock(start)}</b>
-                </label>
-              )}
-            </span>
-          </div>
-        </>
-      )}
+            <div className="share-link">
+              <span className="share-link__qr" aria-hidden="true">
+                <QRCodeSVG value={shareUrl} size={60} bgColor="white" fgColor="black" level="L" />
+              </span>
+              <span className="share-link__body">
+                <span className="share-link__url" title={shareUrl}>{shownUrl}</span>
+                {start > 0 && (
+                  <label className="share-link__start">
+                    <input type="checkbox" checked={withStart} onChange={(e) => setWithStart(e.target.checked)} />
+                    <span className="share-link__box" aria-hidden="true"><Icon name="check" size={14} /></span>
+                    {t('chat.share.startAt')} <b className="num">{clock(start)}</b>
+                  </label>
+                )}
+              </span>
+            </div>
+          </>
+        )
+        if (!earning) return <>{hiveRow}{yourLink}</>
+        return (
+          <>
+            <section className="share-earn-group is-earn" aria-label={t('chat.share.earn.yes')}>
+              <div className="share-earn-head"><Icon name="payments" size={18} /><b>{t('chat.share.earn.yes')}</b></div>
+              <p className="share-earn-why">{t('chat.share.earn.yesWhy')}</p>
+              {yourLink}
+            </section>
+            {hiveRow && (
+              <section className="share-earn-group is-no" aria-label={t('chat.share.earn.no')}>
+                <div className="share-earn-head"><Icon name="money_off" size={18} /><b>{t('chat.share.earn.no')}</b></div>
+                <p className="share-earn-why">{t('chat.share.earn.noWhy')}</p>
+                {hiveRow}
+              </section>
+            )}
+          </>
+        )
+      })()}
     </DialogShell>
   )
 }

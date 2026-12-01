@@ -47,6 +47,7 @@
   },
   "watch": {
     "shareAndEarn": "Delen & verdienen",
+    "addToPool": "Aan de pot toevoegen",
     "note": "Pot van {{amount}} HBD, eindigt {{when}}. Weergaven via jouw link tellen voor jou.",
     "noteSignedOut": "Pot van {{amount}} HBD, eindigt {{when}}. Log in voor je eigen link en verdien mee.",
     "howLink": "Zo werkt het"
@@ -54,6 +55,7 @@
   "fund": {
     "action": "Delen financieren",
     "actionTitle": "Zet HBD op deze video zodat mensen verdienen door hem te delen",
+    "addTitle": "Zet meer HBD in de pot van deze video zodat mensen verdienen door hem te delen",
     "title": "Delen financieren",
     "intro": "Wie je video deelt, verdient HBD voor echte weergaven. Jij krijgt meer bereik.",
     "amount": "Bedrag in HBD",

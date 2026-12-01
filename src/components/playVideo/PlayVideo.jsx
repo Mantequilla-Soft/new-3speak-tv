@@ -93,7 +93,7 @@ import StreamChapters from "../openpods/StreamChapters";
 import { audioVersionUpload, makeAudioVersion } from "../../lib/audioVersion";
 import JoinMembershipButton from '../memberships/JoinMembershipButton';
 import { useShareBounty, useShareEarnOpen, useVideoBounty } from '../../lib/shareBountyApi';
-import { shareLink, earnsFromSharing, canFundShare } from '../../utils/shareBounty';
+import { shareLink, earnsFromSharing, canFundShare, fundShareLabels } from '../../utils/shareBounty';
 import { rememberShareJoined } from '../../lib/shareJoined';
 import ShareEarnNote from '../ShareBounty/ShareEarnNote';
 import MountWhenOpened from '../common/LazyMount';
@@ -1485,8 +1485,9 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
   // "Share & earn" while the video has a pool (lib/shareBountyApi.js).
   // On their own video a creator gets a plain Share: they never earn from their
   // own pool, and "Share & earn" in the More menu is where they fund it.
+  // Share & earn wears the vote tile's accent tint (`primary`, owner 2026-12-01).
   const earnTile = earnsFromSharing(shareBounty, user, author);
-  const shareTile = { id: earnTile ? 'shareEarn' : 'share', icon: 'share', label: earnTile ? t('shareEarn.watch.shareAndEarn') : t('common.actions.share'), onClick: () => setShareChooserOpen(true) };
+  const shareTile = { id: earnTile ? 'shareEarn' : 'share', icon: 'share', label: earnTile ? t('shareEarn.watch.shareAndEarn') : t('common.actions.share'), primary: !!earnTile, onClick: () => setShareChooserOpen(true) };
   const tipTile = isOwner ? {
     id: 'edit',
     icon: 'edit',
@@ -1632,12 +1633,13 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
     },
     // Share & earn: put HBD on this video so people earn by sharing it. The
     // creator on their own video; anyone else when the creator accepts pools
-    // from others (default yes).
+    // from others (default yes). "Add to the pool" once a pool runs, so it never
+    // shares its label with the "Share & earn" share tile.
     canFundShare({ open: shareEarnOpen, onChain: loggedInOnChain, isOwner, othersMayFund, isLive, scheduled, offChain: postIsOffChain }) && {
       id: 'fundShare',
       icon: 'payments',
-      label: t('shareEarn.watch.shareAndEarn'),
-      title: t('shareEarn.fund.actionTitle'),
+      label: t(`shareEarn.${fundShareLabels(shareBounty).label}`),
+      title: t(`shareEarn.${fundShareLabels(shareBounty).title}`),
       onClick: () => setFundShareOpen(true),
     },
     // The creator's own video again as an audio episode (lib/audioVersion.js).

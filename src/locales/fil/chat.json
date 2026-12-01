@@ -46,7 +46,14 @@
     "more": "Iba pa",
     "startAt": "Simula sa",
     "toFollowers_one": "Sa {{n}} follower mo",
-    "toFollowers_other": "Sa {{n}} follower mo"
+    "toFollowers_other": "Sa {{n}} follower mo",
+    "earn": {
+      "yes": "Kumikita gamit ang link mo",
+      "yesWhy": "Binibilang para sa iyo ang views ng mga taong nagbubukas ng link mo sa 3Speak.",
+      "no": "Hindi kumikita",
+      "noWhy": "Ang reblog o link sa isang Hive post ay nagpapakita ng video bilang embed, at hindi binibilang ang embedded views.",
+      "embed": "Hindi binibilang ang embedded views para sa Ibahagi at kumita. Para kumita, ibahagi ang link mo mula sa tab na Share."
+    }
   },
   "gate": {
     "connectTitle": "Kumonekta sa 3Speak Chat",

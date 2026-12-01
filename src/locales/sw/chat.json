@@ -46,7 +46,14 @@
     "more": "Zaidi",
     "startAt": "Anza kwenye",
     "toFollowers_one": "Kwa mfuasi wako {{n}}",
-    "toFollowers_other": "Kwa wafuasi wako {{n}}"
+    "toFollowers_other": "Kwa wafuasi wako {{n}}",
+    "earn": {
+      "yes": "Unapata kwa kiungo chako",
+      "yesWhy": "Watazamaji wanaofungua kiungo chako kwenye 3Speak wanahesabiwa kwako.",
+      "no": "Haupati",
+      "noWhy": "Reblog au kiungo kwenye chapisho la Hive huonyesha video kama embed, na utazamaji wa embed hauhesabiwi.",
+      "embed": "Utazamaji wa embed hauhesabiwi kwa Shiriki upate. Ili upate, shiriki kiungo chako kutoka kichupo cha Shiriki."
+    }
   },
   "gate": {
     "connectTitle": "Unganisha na Gumzo la 3Speak",

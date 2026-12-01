@@ -47,6 +47,7 @@
   },
   "watch": {
     "shareAndEarn": "Ibahagi at kumita",
+    "addToPool": "Dagdagan ang pondo",
     "note": "Pondong {{amount}} HBD, matatapos {{when}}. Sa iyo nabibilang ang views mula sa link mo.",
     "noteSignedOut": "Pondong {{amount}} HBD, matatapos {{when}}. Mag-sign in para makuha ang sarili mong link at kumita.",
     "howLink": "Paano ito gumagana"
@@ -54,6 +55,7 @@
   "fund": {
     "action": "Pondohan ang pagbabahagi",
     "actionTitle": "Maglagay ng HBD sa video na ito para kumita ang mga tao sa pagbabahagi nito",
+    "addTitle": "Maglagay ng mas maraming HBD sa pondo ng video na ito para kumita ang mga tao sa pagbabahagi nito",
     "title": "Pondohan ang pagbabahagi",
     "intro": "Kumikita ng HBD ang mga nagbabahagi ng video mo para sa totoong views. Mas marami ang naaabot mo.",
     "amount": "Halaga sa HBD",

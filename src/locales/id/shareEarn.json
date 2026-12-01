@@ -47,6 +47,7 @@
   },
   "watch": {
     "shareAndEarn": "Bagikan & dapatkan",
+    "addToPool": "Tambah ke dana",
     "note": "Dana {{amount}} HBD, berakhir {{when}}. Tontonan dari tautanmu dihitung untukmu.",
     "noteSignedOut": "Dana {{amount}} HBD, berakhir {{when}}. Masuk untuk mendapatkan tautanmu sendiri dan menghasilkan.",
     "howLink": "Cara kerjanya"
@@ -54,6 +55,7 @@
   "fund": {
     "action": "Danai berbagi",
     "actionTitle": "Taruh HBD pada video ini agar orang mendapat hasil dengan membagikannya",
+    "addTitle": "Taruh lebih banyak HBD ke dana video ini agar orang mendapat hasil dengan membagikannya",
     "title": "Danai berbagi",
     "intro": "Orang yang membagikan videomu mendapatkan HBD untuk tontonan nyata. Jangkauanmu jadi lebih luas.",
     "amount": "Jumlah dalam HBD",

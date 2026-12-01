@@ -47,6 +47,7 @@
   },
   "watch": {
     "shareAndEarn": "Chia sẻ & kiếm tiền",
+    "addToPool": "Thêm vào quỹ",
     "note": "Quỹ {{amount}} HBD, kết thúc {{when}}. Lượt xem từ liên kết của bạn được tính cho bạn.",
     "noteSignedOut": "Quỹ {{amount}} HBD, kết thúc {{when}}. Đăng nhập để nhận liên kết riêng và kiếm tiền.",
     "howLink": "Cách hoạt động"
@@ -54,6 +55,7 @@
   "fund": {
     "action": "Tài trợ chia sẻ",
     "actionTitle": "Đặt HBD vào video này để mọi người kiếm tiền khi chia sẻ",
+    "addTitle": "Đặt thêm HBD vào quỹ của video này để mọi người kiếm tiền khi chia sẻ",
     "title": "Tài trợ chia sẻ",
     "intro": "Người chia sẻ video của bạn kiếm HBD cho lượt xem thật. Bạn có thêm lượt tiếp cận.",
     "amount": "Số tiền bằng HBD",
