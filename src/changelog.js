@@ -18,6 +18,18 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.218',
+    category: 'sharing',
+    date: '2026-12-01',
+    summary: 'Creators can now put HBD on their own video with "Fund sharing", so people who share it bring them more viewers.',
+  },
+  {
+    version: '2.0.217',
+    category: 'sharing',
+    date: '2026-12-01',
+    summary: 'New Share & earn page (/share-earn): share videos that have an HBD pool with your own link and earn HBD for the real views you bring.',
+  },
+  {
     version: '2.0.216',
     category: 'general',
     date: '2026-12-01',
