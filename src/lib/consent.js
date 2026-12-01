@@ -37,6 +37,11 @@
  *       first visit, owner 2026-11-16; components/ResumeLastPage.jsx)
  *     • "Pick up where you left off?" answered (3speak_start_prompt), so that
  *       popup does not come back
+ *     • Share & earn on Home (owner 2026-12-01): the pools whose card you hid
+ *       (3speak_share_strip_hidden:<you>) and the pools you joined by copying or
+ *       sharing your own link (3speak_share_joined:<you>, lib/shareJoined.js), so
+ *       the card does not keep offering what you already did. Your own actions in
+ *       a feature you use, capped, and pruned when a pool ends
  *     • This consent choice itself — we cannot remember "no" without storing "no"
  *
  *   FUNCTIONAL (optional — this is what the banner is actually for):

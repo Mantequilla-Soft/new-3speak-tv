@@ -12,6 +12,7 @@ import { toastIn } from '../../utils/toast';
 import { useChat } from '../../context/ChatContext'
 import { useOpenChat } from '../../hooks/useOpenChat'
 import { EMBED_SIZES, buildEmbedHtml } from '../../utils/embedCode'
+import { rememberShareJoined } from '../../lib/shareJoined'
 import './shareChooser.scss'
 import { useTranslation } from 'react-i18next'
 
@@ -118,6 +119,8 @@ export default function ShareChooserModal({ open, url, title, embed, hivePost, s
   const shownUrl = shareUrl.replace(/^https?:\/\//, '')
 
   const sendInChat = () => {
+    // Share & earn: a personal link (&s=) leaving here joins its pool (lib/shareJoined.js).
+    rememberShareJoined(shareUrl)
     // Just the link — the chat renders a rich card (title/author/thumb) from it.
     setShareDraft(shareUrl)
     // Back to the list so the user picks a target; an already-open thread would
@@ -135,6 +138,7 @@ export default function ShareChooserModal({ open, url, title, embed, hivePost, s
   // Telegram and X take the link in their own share URL; nothing is posted
   // until the user sends it there.
   const openApp = (app) => {
+    rememberShareJoined(shareUrl)
     const u = encodeURIComponent(shareUrl)
     const text = encodeURIComponent(title || '')
     const href = app === 'telegram'
@@ -144,6 +148,7 @@ export default function ShareChooserModal({ open, url, title, embed, hivePost, s
   }
 
   const copyLink = async () => {
+    rememberShareJoined(shareUrl)
     try {
       await navigator.clipboard.writeText(shareUrl)
       toast.success(t('watch.share.linkCopied'))

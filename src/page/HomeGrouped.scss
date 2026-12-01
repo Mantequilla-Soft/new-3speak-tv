@@ -38,10 +38,11 @@
 .home-grouped-container > .shorts-stories:first-child,
 .home-grouped-container > .welcome-banner + .shorts-stories { margin-top: 0; }
 
-// "New from people you follow" and "Continue watching": side by side from
-// tablet width up, one above the other on a phone. Either can be missing (each
-// renders nothing when it has nothing), and the other then takes the row.
-// Tops aligned, so opening one never stretches the other.
+// The Home cards ("New from people you follow", "Continue watching", Share & earn,
+// the Shorts challenge): side by side from tablet width up, one above the other
+// on a phone. Any can be missing (each renders nothing when it has nothing), and
+// the others then share the row. Tops aligned, so opening one never stretches
+// the other.
 .home-grouped-container > .home-strips {
   display: flex;
   align-items: flex-start;
@@ -51,10 +52,19 @@
 
   &:empty { display: none; }
 
-  // Up to three strips (following, continue watching, Shorts challenge): equal widths, at least 320px
-  // each, so a narrow screen puts the third on its own line
+  // Up to four strips (following, continue watching, Share & earn, Shorts
+  // challenge), each rendering nothing when empty. Owner 2026-12-01: up to three
+  // share ONE row at equal widths; four make two rows of two (counted with a
+  // quantity query on the strips actually rendered).
+  // Three in a row only from the wide breakpoint: at tablet widths a third of the
+  // row leaves one word per line, so there they keep wrapping at 320px each.
   flex-wrap: wrap;
-  > .new-from-following { flex: 1 1 320px; margin: 0; }
+  > .new-from-following { flex: 1 1 320px; min-width: 0; margin: 0; }
+  @include v2.wide { > .new-from-following { flex: 1 1 0; } }
+  > .new-from-following:first-child:nth-last-child(4),
+  > .new-from-following:first-child:nth-last-child(4) ~ .new-from-following {
+    flex: 0 0 calc(50% - 8px);
+  }
 
   @include v2.mobile {
     flex-direction: column;
@@ -64,7 +74,11 @@
     align-items: stretch;
     gap: 12px;
     margin-bottom: 12px;
-    > .new-from-following { flex: none; }
+    // Same selectors as the two-by-two rule, or its 50% basis (a height in a
+    // column) would win on specificity.
+    > .new-from-following,
+    > .new-from-following:first-child:nth-last-child(4),
+    > .new-from-following:first-child:nth-last-child(4) ~ .new-from-following { flex: none; }
   }
 }
 

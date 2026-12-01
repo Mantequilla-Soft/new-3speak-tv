@@ -80,5 +80,14 @@
   "wallet": {
     "title": "Gains de partage",
     "sub": "De vos liens Partager et gagner"
+  },
+  "strip": {
+    "aria": "Vidéos qui rapportent des HBD quand on les partage",
+    "summary_many": "<b>{{count}} vidéos</b> rapportent des HBD si vous les partagez",
+    "summary_one": "<b>{{count}} vidéo</b> rapporte des HBD si vous la partagez",
+    "summary_other": "<b>{{count}} vidéos</b> rapportent des HBD si vous les partagez",
+    "seeAll": "Tout voir",
+    "hide": "Masquer",
+    "hideTitle": "Masquer jusqu'à l'arrivée d'une nouvelle vidéo à partager"
   }
 }

@@ -80,5 +80,13 @@
   "wallet": {
     "title": "Verdiensten met delen",
     "sub": "Van je Delen-&-verdienen-links"
+  },
+  "strip": {
+    "aria": "Video's die HBD betalen voor delen",
+    "summary_one": "<b>{{count}} video</b> betaalt HBD als je hem deelt",
+    "summary_other": "<b>{{count}} video's</b> betalen HBD als je ze deelt",
+    "seeAll": "Alles bekijken",
+    "hide": "Verbergen",
+    "hideTitle": "Verbergen tot er een nieuwe video om te delen bijkomt"
   }
 }

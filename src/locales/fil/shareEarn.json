@@ -80,5 +80,13 @@
   "wallet": {
     "title": "Kita sa pagbabahagi",
     "sub": "Mula sa mga link mo sa Ibahagi at kumita"
+  },
+  "strip": {
+    "aria": "Mga video na nagbabayad ng HBD sa pag-share",
+    "summary_one": "<b>{{count}} video</b> ang nagbabayad ng HBD kapag ishinare mo",
+    "summary_other": "<b>{{count}} video</b> ang nagbabayad ng HBD kapag ishinare mo",
+    "seeAll": "Tingnan lahat",
+    "hide": "Itago",
+    "hideTitle": "Itago hanggang may dumating na bagong video na puwedeng i-share"
   }
 }

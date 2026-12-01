@@ -80,5 +80,12 @@
   "wallet": {
     "title": "Penghasilan berbagi",
     "sub": "Dari tautan Bagikan & dapatkan milikmu"
+  },
+  "strip": {
+    "aria": "Video yang membayar HBD untuk dibagikan",
+    "summary_other": "<b>{{count}} video</b> membayar HBD jika kamu membagikannya",
+    "seeAll": "Lihat semua",
+    "hide": "Sembunyikan",
+    "hideTitle": "Sembunyikan sampai ada video baru untuk dibagikan"
   }
 }

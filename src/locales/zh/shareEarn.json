@@ -80,5 +80,12 @@
   "wallet": {
     "title": "分享收益",
     "sub": "来自你的分享赚钱链接"
+  },
+  "strip": {
+    "aria": "分享即可赚取 HBD 的视频",
+    "summary_other": "<b>{{count}} 个视频</b>分享即可赚取 HBD",
+    "seeAll": "查看全部",
+    "hide": "隐藏",
+    "hideTitle": "隐藏，直到有新的可分享视频"
   }
 }

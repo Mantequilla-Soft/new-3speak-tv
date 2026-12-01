@@ -94,6 +94,7 @@ import { audioVersionUpload, makeAudioVersion } from "../../lib/audioVersion";
 import JoinMembershipButton from '../memberships/JoinMembershipButton';
 import { useShareBounty, useShareEarnOpen } from '../../lib/shareBountyApi';
 import { shareLink } from '../../utils/shareBounty';
+import { rememberShareJoined } from '../../lib/shareJoined';
 import ShareEarnNote from '../ShareBounty/ShareEarnNote';
 import MountWhenOpened from '../common/LazyMount';
 const QuoteCardModal = lazy(() => import("../QuoteCard/QuoteCardModal"));
@@ -1228,6 +1229,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
       ? `${shareEarnUrl}${time > 0 ? `&t=${time}` : ''}`
       : `${window.location.origin}/@${author}/${permlink}${time > 0 ? `?t=${time}` : ''}`;
     const shareData = { title: videoDetails?.title || t('watch.share.defaultTitle'), url: shareUrl };
+    rememberShareJoined(shareUrl); // a personal link (&s=) joins its Share & earn pool
     try {
       if (navigator.share && navigator.canShare?.(shareData)) {
         await navigator.share(shareData);

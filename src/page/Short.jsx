@@ -112,6 +112,7 @@ import useLayoutMediaQuery from '../hooks/useLayoutMediaQuery';
 import { soundLabel } from '../utils/soundCredits';
 import { reportOpen } from '../lib/cardReach';
 import { captureShareFromSearch, shareStartFields, shareLink } from '../utils/shareBounty';
+import { rememberShareJoined } from '../lib/shareJoined';
 import { fetchWatchToken } from '../lib/advertiseData';
 import { useShareBounty } from '../lib/shareBountyApi';
 import ShareEarnNote from '../components/ShareBounty/ShareEarnNote';
@@ -2536,6 +2537,7 @@ const VideoShort = () => {
       text: t('shorts.share.text', { user: currentVideo.user.username }),
       url: shareUrl
     };
+    rememberShareJoined(shareUrl); // a personal link (&s=) joins its Share & earn pool
 
     try {
       // Check if Web Share API is supported (mainly mobile)

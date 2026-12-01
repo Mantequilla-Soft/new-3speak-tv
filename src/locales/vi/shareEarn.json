@@ -80,5 +80,12 @@
   "wallet": {
     "title": "Thu nhập chia sẻ",
     "sub": "Từ các liên kết Chia sẻ & kiếm tiền của bạn"
+  },
+  "strip": {
+    "aria": "Video trả HBD khi chia sẻ",
+    "summary_other": "<b>{{count}} video</b> trả HBD khi bạn chia sẻ",
+    "seeAll": "Xem tất cả",
+    "hide": "Ẩn",
+    "hideTitle": "Ẩn cho đến khi có video mới để chia sẻ"
   }
 }

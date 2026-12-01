@@ -80,5 +80,14 @@
   "wallet": {
     "title": "Guadagni dalle condivisioni",
     "sub": "Dai tuoi link di Condividi e guadagna"
+  },
+  "strip": {
+    "aria": "Video che pagano HBD se li condividi",
+    "summary_many": "<b>{{count}} video</b> pagano HBD se li condividi",
+    "summary_one": "<b>{{count}} video</b> paga HBD se lo condividi",
+    "summary_other": "<b>{{count}} video</b> pagano HBD se li condividi",
+    "seeAll": "Vedi tutti",
+    "hide": "Nascondi",
+    "hideTitle": "Nascondi finché non arriva un nuovo video da condividere"
   }
 }

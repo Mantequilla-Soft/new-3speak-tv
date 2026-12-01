@@ -80,5 +80,13 @@
   "wallet": {
     "title": "Einnahmen durch Teilen",
     "sub": "Aus deinen Teilen-&-verdienen-Links"
+  },
+  "strip": {
+    "aria": "Videos, die fürs Teilen HBD zahlen",
+    "summary_one": "<b>{{count}} Video</b> zahlt HBD, wenn du es teilst",
+    "summary_other": "<b>{{count}} Videos</b> zahlen HBD, wenn du sie teilst",
+    "seeAll": "Alle ansehen",
+    "hide": "Ausblenden",
+    "hideTitle": "Ausblenden, bis ein neues Video zum Teilen dazukommt"
   }
 }

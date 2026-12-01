@@ -80,5 +80,13 @@
   "wallet": {
     "title": "Mapato ya kushiriki",
     "sub": "Kutoka viungo vyako vya Shiriki upate"
+  },
+  "strip": {
+    "aria": "Video zinazolipa HBD kwa kushiriki",
+    "summary_one": "<b>Video {{count}}</b> inalipa HBD ukiishiriki",
+    "summary_other": "<b>Video {{count}}</b> zinalipa HBD ukizishiriki",
+    "seeAll": "Tazama zote",
+    "hide": "Ficha",
+    "hideTitle": "Ficha hadi video mpya ya kushiriki ifike"
   }
 }

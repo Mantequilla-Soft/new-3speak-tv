@@ -80,5 +80,14 @@
   "wallet": {
     "title": "Ganancias por compartir",
     "sub": "De tus enlaces de Comparte y gana"
+  },
+  "strip": {
+    "aria": "Videos que pagan HBD por compartirlos",
+    "summary_many": "<b>{{count}} videos</b> pagan HBD si los compartes",
+    "summary_one": "<b>{{count}} video</b> paga HBD si lo compartes",
+    "summary_other": "<b>{{count}} videos</b> pagan HBD si los compartes",
+    "seeAll": "Ver todos",
+    "hide": "Ocultar",
+    "hideTitle": "Ocultar hasta que llegue un nuevo video para compartir"
   }
 }

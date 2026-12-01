@@ -80,5 +80,13 @@
   "wallet": {
     "title": "Share earnings",
     "sub": "From your Share & earn links"
+  },
+  "strip": {
+    "aria": "Videos that pay HBD for sharing",
+    "summary_one": "<b>{{count}} video</b> pays HBD when you share it",
+    "summary_other": "<b>{{count}} videos</b> pay HBD when you share them",
+    "seeAll": "See all",
+    "hide": "Hide",
+    "hideTitle": "Hide until a new video to share comes in"
   }
 }

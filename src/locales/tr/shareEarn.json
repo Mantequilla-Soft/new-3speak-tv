@@ -80,5 +80,13 @@
   "wallet": {
     "title": "Paylaşım kazançları",
     "sub": "Paylaş ve kazan bağlantılarından"
+  },
+  "strip": {
+    "aria": "Paylaşınca HBD kazandıran videolar",
+    "summary_one": "<b>{{count}} video</b> paylaşınca HBD kazandırıyor",
+    "summary_other": "<b>{{count}} video</b> paylaşınca HBD kazandırıyor",
+    "seeAll": "Tümünü gör",
+    "hide": "Gizle",
+    "hideTitle": "Paylaşılacak yeni bir video gelene kadar gizle"
   }
 }

@@ -80,5 +80,12 @@
   "wallet": {
     "title": "공유 수익",
     "sub": "공유하고 벌기 링크에서 받은 수익"
+  },
+  "strip": {
+    "aria": "공유하면 HBD를 받는 동영상",
+    "summary_other": "공유하면 HBD를 받는 동영상이 <b>{{count}}개</b> 있어요",
+    "seeAll": "모두 보기",
+    "hide": "숨기기",
+    "hideTitle": "공유할 새 동영상이 올라올 때까지 숨기기"
   }
 }

@@ -80,5 +80,15 @@
   "wallet": {
     "title": "Zarobki z udostępniania",
     "sub": "Z Twoich linków Udostępniaj i zarabiaj"
+  },
+  "strip": {
+    "aria": "Filmy, które płacą HBD za udostępnianie",
+    "summary_few": "<b>{{count}} filmy</b> płacą HBD za udostępnienie",
+    "summary_many": "<b>{{count}} filmów</b> płaci HBD za udostępnienie",
+    "summary_one": "<b>{{count}} film</b> płaci HBD za udostępnienie",
+    "summary_other": "<b>{{count}} filmu</b> płaci HBD za udostępnienie",
+    "seeAll": "Zobacz wszystkie",
+    "hide": "Ukryj",
+    "hideTitle": "Ukryj, dopóki nie pojawi się nowy film do udostępnienia"
   }
 }
