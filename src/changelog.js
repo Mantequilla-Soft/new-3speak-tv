@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.215',
+    category: 'general',
+    date: '2026-12-01',
+    summary: 'The data page now lists every keyed IP hash we keep and when it goes, and no longer says 3Speak has no ads.',
+  },
+  {
     version: '2.0.214',
     category: 'profile',
     date: '2026-11-30',
