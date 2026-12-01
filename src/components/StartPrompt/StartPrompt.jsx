@@ -18,7 +18,7 @@ const readAnswered = () => {
 
 /**
  * "Pick up where you left off?" (owner 2026-11-16): asks someone who used 3Speak
- * before, once, whether to turn on Continue where I left off (Settings, General;
+ * before and is logged in (owner 2026-12-01), once, whether to turn on Continue where I left off (Settings, General;
  * a first visit has it on already). Comes after the changelog popup (it waits
  * while `appUpdatedFrom` is set), never over another dialog, the cookie banner or
  * the tour. Turn on, Not now, the X and Escape all count as answered.
@@ -26,6 +26,7 @@ const readAnswered = () => {
 export default function StartPrompt() {
   const { t } = useTranslation();
   const appUpdatedFrom = useAppStore((s) => s.appUpdatedFrom);
+  const loggedIn = useAppStore((s) => !!s.user);
   const setResumeLastPage = useAppStore((s) => s.setResumeLastPage);
   const [open, setOpen] = useState(false);
   const [armed, setArmed] = useState(false);
@@ -37,10 +38,11 @@ export default function StartPrompt() {
   }, []);
 
   useEffect(() => {
-    if (!armed || shownRef.current || appUpdatedFrom) return undefined;
+    if (!armed || shownRef.current || appUpdatedFrom || !loggedIn) return undefined;
     const ask = () => shouldAsk({
       answered: readAnswered(),
       resumeLastPage: useAppStore.getState().resumeLastPage,
+      loggedIn: !!useAppStore.getState().user,
     });
     if (!ask()) return undefined;
     let id = null;
@@ -55,7 +57,7 @@ export default function StartPrompt() {
     };
     tryShow();
     return () => clearTimeout(id);
-  }, [armed, appUpdatedFrom]);
+  }, [armed, appUpdatedFrom, loggedIn]);
 
   // Holds the one-prompt slot while open, so the ad and rewards prompts wait (issue #578).
   useEffect(() => {

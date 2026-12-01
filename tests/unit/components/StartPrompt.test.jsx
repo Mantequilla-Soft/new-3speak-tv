@@ -19,16 +19,21 @@ const dialog = () => screen.queryByRole('dialog', { name: 'Pick up where you lef
 
 beforeEach(() => {
   localStorage.clear()
-  useAppStore.setState({ resumeLastPage: false, appUpdatedFrom: null })
+  useAppStore.setState({ resumeLastPage: false, appUpdatedFrom: null, user: 'badadib' })
   useFakeClock()
 })
 afterEach(() => { vi.useRealTimers() })
 
 describe('when it asks', () => {
-  it('while the setting is off and nobody answered', () => {
-    expect(shouldAsk({ resumeLastPage: false })).toBe(true)
-    expect(shouldAsk({ resumeLastPage: true })).toBe(false)
-    expect(shouldAsk({ resumeLastPage: false, answered: true })).toBe(false)
+  it('while logged in, the setting is off and nobody answered', () => {
+    expect(shouldAsk({ resumeLastPage: false, loggedIn: true })).toBe(true)
+    expect(shouldAsk({ resumeLastPage: true, loggedIn: true })).toBe(false)
+    expect(shouldAsk({ resumeLastPage: false, answered: true, loggedIn: true })).toBe(false)
+  })
+
+  it('never while logged out', () => {
+    expect(shouldAsk({ resumeLastPage: false })).toBe(false)
+    expect(shouldAsk({ resumeLastPage: false, loggedIn: false })).toBe(false)
   })
 })
 
@@ -64,6 +69,14 @@ describe('the popup', () => {
 
     other.remove()
     act(() => { vi.advanceTimersByTime(RETRY_MS + 10) })
+    expect(dialog()).toBeInTheDocument()
+  })
+
+  it('stays away while logged out, and comes once the user logs in', () => {
+    useAppStore.setState({ user: null })
+    openAfterDelay()
+    expect(dialog()).toBeNull()
+    act(() => { useAppStore.setState({ user: 'badadib' }) })
     expect(dialog()).toBeInTheDocument()
   })
 
