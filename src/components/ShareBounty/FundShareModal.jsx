@@ -52,13 +52,14 @@ export default function FundShareModal({ open, onClose, author, permlink, title,
   if (!open) return null;
 
   const data = info.data;
-  const minHbd = Number(data?.minHbd) > 0 ? Number(data.minHbd) : 2;
+  // The checker's minimum (1 HBD since 2026-12-01); the sheet starts at it.
+  const minHbd = Number(data?.minHbd) > 0 ? Number(data.minHbd) : 1;
   const days = Number(data?.days) || 7;
   const feePct = Number(data?.feePct) >= 0 && data?.feePct != null ? Number(data.feePct) : 10;
   const account = data?.account || '';
   const memo = data?.memo || '';
   const bounty = isActive(fresh) ? fresh : isActive(data?.bounty) ? data.bounty : null;
-  const value = typed ?? String(Math.max(2, minHbd));
+  const value = typed ?? String(minHbd);
   const amount = Number(value);
   const tooLow = !(Number.isFinite(amount) && amount >= minHbd);
   // Never fund while the checker has Share & earn switched off: nothing would

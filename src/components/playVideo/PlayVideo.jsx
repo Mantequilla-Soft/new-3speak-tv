@@ -93,7 +93,7 @@ import StreamChapters from "../openpods/StreamChapters";
 import { audioVersionUpload, makeAudioVersion } from "../../lib/audioVersion";
 import JoinMembershipButton from '../memberships/JoinMembershipButton';
 import { useShareBounty, useShareEarnOpen } from '../../lib/shareBountyApi';
-import { shareLink } from '../../utils/shareBounty';
+import { shareLink, earnsFromSharing } from '../../utils/shareBounty';
 import { rememberShareJoined } from '../../lib/shareJoined';
 import ShareEarnNote from '../ShareBounty/ShareEarnNote';
 import MountWhenOpened from '../common/LazyMount';
@@ -1478,7 +1478,10 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
     }
   };
   // "Share & earn" while the video has a pool (lib/shareBountyApi.js).
-  const shareTile = { id: shareBounty ? 'shareEarn' : 'share', icon: 'share', label: shareBounty ? t('shareEarn.watch.shareAndEarn') : t('common.actions.share'), onClick: () => setShareChooserOpen(true) };
+  // On their own video a creator gets a plain Share: they never earn from their
+  // own pool, and "Share & earn" in the More menu is where they fund it.
+  const earnTile = earnsFromSharing(shareBounty, user, author);
+  const shareTile = { id: earnTile ? 'shareEarn' : 'share', icon: 'share', label: earnTile ? t('shareEarn.watch.shareAndEarn') : t('common.actions.share'), onClick: () => setShareChooserOpen(true) };
   const tipTile = isOwner ? {
     id: 'edit',
     icon: 'edit',
@@ -1518,7 +1521,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
       onClick: openDiscussion,
     },
     // With a Share & earn pool, Share takes Reblog's place (Reblog stays in the share sheet).
-    (!shareBounty && reblogTile) || shareTile,
+    (!earnTile && reblogTile) || shareTile,
     {
       id: 'save',
       icon: 'bookmark',
@@ -1626,7 +1629,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
     shareEarnOpen && isOwner && loggedInOnChain && !isLive && !scheduled && !postIsOffChain && {
       id: 'fundShare',
       icon: 'payments',
-      label: t('shareEarn.fund.action'),
+      label: t('shareEarn.watch.shareAndEarn'),
       title: t('shareEarn.fund.actionTitle'),
       onClick: () => setFundShareOpen(true),
     },

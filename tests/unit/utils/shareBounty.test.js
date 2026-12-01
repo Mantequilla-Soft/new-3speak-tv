@@ -5,7 +5,7 @@
 // viewer) only when a link brought the viewer to that video.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import {
-  normaliseSharer, captureShare, captureShareFromSearch, shareFor, shareForAny, shareLink, shareStartFields,
+  normaliseSharer, captureShare, captureShareFromSearch, shareFor, shareForAny, shareLink, shareStartFields, earnsFromSharing,
 } from '../../../src/utils/shareBounty.js'
 
 beforeEach(() => sessionStorage.clear())
@@ -104,5 +104,17 @@ describe('the watch-session fields', () => {
     const failing = vi.fn(async () => { throw new Error('401') })
     expect(await shareStartFields({ author: 'badadib', permlinks: 'p1', viewer: 'dave', getToken: failing })).toEqual({ share: 'alice' })
     expect(await shareStartFields({ author: 'badadib', permlinks: 'p1', viewer: 'dave', getToken: async () => null })).toEqual({ share: 'alice' })
+  })
+})
+
+describe('earnsFromSharing', () => {
+  const pool = { id: 'a', author: 'badadib', permlink: 'lake' }
+  it('is yes for a video with a pool, signed in or not', () => {
+    expect(earnsFromSharing(pool, 'fan', 'badadib')).toBe(true)
+    expect(earnsFromSharing(pool, null, 'badadib')).toBe(true)
+  })
+  it('is no for its creator, however the name is written, and without a pool', () => {
+    expect(earnsFromSharing(pool, 'BadAdib', '@badadib')).toBe(false)
+    expect(earnsFromSharing(null, 'fan', 'badadib')).toBe(false)
   })
 })

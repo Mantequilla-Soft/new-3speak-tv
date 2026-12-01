@@ -86,6 +86,18 @@ export function shareForAny(author, permlinks) {
 }
 
 /**
+ * Whether sharing this video can earn the viewer anything: it has a running pool
+ * and the viewer is not its creator (the checker never pays the author as a
+ * sharer). Signed out counts as yes: signing in gets the personal link. The watch
+ * page's share tile says "Share & earn" only then.
+ */
+export function earnsFromSharing(bounty, viewer, author) {
+  if (!bounty) return false;
+  const me = normaliseSharer(viewer);
+  return !me || me !== cleanAuthor(author);
+}
+
+/**
  * The personal link for a video. `kind`: 'short' for the Shorts player, anything
  * else for the watch page. Without a sharer it is the plain link.
  */

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Share & earn from the upload studio's finished screen
-// (components/embed-studio/EmbedPreview.jsx): "Fund sharing" next to Promote opens
+// (components/embed-studio/EmbedPreview.jsx): "Share & earn" next to Promote opens
 // the same sheet as the watch page's More menu, for the video just published. It
 // is only there when the video is on Hive now and the creator can sign the HBD
 // transfer: not for a Short or Story, a scheduled post (no permlink yet), an
@@ -46,7 +46,7 @@ vi.mock('../../../src/context/EmbedUploadContext', () => {
 const { useAppStore } = await import('../../../src/lib/store')
 const { default: EmbedPreview } = await import('../../../src/components/embed-studio/EmbedPreview.jsx')
 
-const fundButton = () => screen.queryByRole('button', { name: /Fund sharing/ })
+const fundButton = () => screen.queryByRole('button', { name: /^Share & earn$/ })
 
 beforeEach(() => {
   stubMatchMedia(false)

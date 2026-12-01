@@ -791,7 +791,7 @@ function EmbedPreview() {
               )}
               {canFundShare && (
                 <Button variant="secondary" size={48} trailing="payments" className="is-next fund-share-btn" title={t("shareEarn.fund.actionTitle")} onClick={() => setFundShareOpen(true)}>
-                  {t("shareEarn.fund.action")}
+                  {t("shareEarn.watch.shareAndEarn")}
                 </Button>
               )}
               <Button
