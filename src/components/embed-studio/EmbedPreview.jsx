@@ -27,7 +27,12 @@ import { useAppStore } from "../../lib/store";
 import { toastIn } from "../../utils/toast";
 import usePublishQuota from "../../hooks/usePublishQuota";
 import PublishLimitNote from "../PublishLimit/PublishLimitNote";
+import MountWhenOpened from "../common/LazyMount";
+import { useShareEarnOpen } from "../../lib/shareBountyApi";
+import { isLoggedIn } from "../../hive-api/aioha";
 import { isPublishBlocked, loadPublishQuota, publishLimitMessage, refreshPublishQuota } from "../../lib/publishQuota";
+
+const FundShareModal = React.lazy(() => import("../ShareBounty/FundShareModal"));
 
 // Every toast from this module is headed "Upload"; the message becomes the
 // line under it. See utils/toast.js.
@@ -152,6 +157,13 @@ function EmbedPreview() {
   };
 
   const [promoteOpen, setPromoteOpen] = React.useState(false);
+  // Share & earn straight from the finished screen (same sheet as the watch page's
+  // More menu). Only for a video that is on Hive now: a scheduled one has no
+  // publishedPermlink yet, an off-chain (incubation) one has no Hive post, and the
+  // HBD transfer needs a Hive wallet login.
+  const [fundShareOpen, setFundShareOpen] = React.useState(false);
+  const shareEarnOpen = useShareEarnOpen();
+  const canFundShare = shareEarnOpen && completed && !fromStories && !!publishedPermlink && !!user && !incubationHandle && isLoggedIn();
   const [publishing, setPublishing] = React.useState(false);
   const publishingRef = React.useRef(false);
 
@@ -777,6 +789,11 @@ function EmbedPreview() {
                   {t("upload.done.promote")}
                 </Button>
               )}
+              {canFundShare && (
+                <Button variant="secondary" size={48} trailing="payments" className="is-next fund-share-btn" title={t("shareEarn.fund.actionTitle")} onClick={() => setFundShareOpen(true)}>
+                  {t("shareEarn.fund.action")}
+                </Button>
+              )}
               <Button
                 variant="inverse"
                 size={48}
@@ -806,6 +823,15 @@ function EmbedPreview() {
         permlink={publishedPermlink}
         promotedUntil={null}
       />
+      <MountWhenOpened when={fundShareOpen} name="fund-share">
+        <FundShareModal
+          open={fundShareOpen}
+          onClose={() => setFundShareOpen(false)}
+          author={user}
+          permlink={publishedPermlink}
+          title={title}
+        />
+      </MountWhenOpened>
     </>
   );
 }
