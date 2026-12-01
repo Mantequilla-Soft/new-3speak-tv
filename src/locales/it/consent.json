@@ -6,7 +6,7 @@
     "advertising": "Una di queste è la <b>pubblicità</b>. Quando è attiva, un'azienda pubblicitaria esterna carica il proprio codice sulla pagina e può memorizzare dati che non controlliamo. Per questo è una scelta separata e non è mai abbinata ad altro."
   },
   "noAds": {
-    "intro": "3Speak conserva nel tuo browser il tuo accesso e le impostazioni che scegli — è ciò che fa funzionare il sito. Non usiamo <b>cookie di tracciamento, pubblicità né strumenti di analisi di terze parti</b>. L'unica cosa che guardare un video può salvare sul tuo dispositivo è il punto in cui ti sei fermato — ed è l'unica scelta facoltativa qui sotto.",
+    "intro": "3Speak conserva nel tuo browser il tuo accesso e le impostazioni che scegli — è ciò che fa funzionare il sito. Non usiamo <b>cookie di tracciamento né strumenti di analisi di terze parti</b>. L'unica cosa che guardare un video può salvare sul tuo dispositivo è il punto in cui ti sei fermato — ed è l'unica scelta facoltativa qui sotto.",
     "optional": "L'unica cosa facoltativa: possiamo ricordare <b>il punto in cui ti sei fermato in ogni video</b>, così la riproduzione riprende da lì. Questa informazione non lascia mai il tuo dispositivo."
   },
   "details": {

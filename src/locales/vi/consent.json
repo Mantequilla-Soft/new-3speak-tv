@@ -6,7 +6,7 @@
     "advertising": "Một trong số đó là <b>quảng cáo</b>. Khi bật, một công ty quảng cáo bên ngoài sẽ tải mã của riêng họ lên trang và có thể lưu trữ những thứ mà chúng tôi không kiểm soát. Vì vậy đây là một lựa chọn riêng và không bao giờ đi kèm với bất kỳ thứ gì khác."
   },
   "noAds": {
-    "intro": "3Speak lưu thông tin đăng nhập và các cài đặt bạn chọn trong trình duyệt của bạn — đó là điều giúp trang web hoạt động. Chúng tôi <b>không dùng cookie theo dõi, không quảng cáo và không dùng công cụ phân tích của bên thứ ba</b>. Điều duy nhất mà việc xem video có thể lưu vào thiết bị của bạn là vị trí bạn đã xem đến — và đó là lựa chọn tùy chọn duy nhất bên dưới.",
+    "intro": "3Speak lưu thông tin đăng nhập và các cài đặt bạn chọn trong trình duyệt của bạn — đó là điều giúp trang web hoạt động. Chúng tôi <b>không dùng cookie theo dõi và không dùng công cụ phân tích của bên thứ ba</b>. Điều duy nhất mà việc xem video có thể lưu vào thiết bị của bạn là vị trí bạn đã xem đến — và đó là lựa chọn tùy chọn duy nhất bên dưới.",
     "optional": "Mục tùy chọn duy nhất: chúng tôi có thể ghi nhớ <b>vị trí bạn đã xem đến trong mỗi video</b> để tiếp tục phát. Dữ liệu này không bao giờ rời khỏi thiết bị của bạn."
   },
   "details": {

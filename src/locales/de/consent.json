@@ -6,7 +6,7 @@
     "advertising": "Eines davon ist <b>Werbung</b>. Wenn sie eingeschaltet ist, lädt ein externes Werbeunternehmen seinen eigenen Code auf der Seite und kann Daten speichern, die wir nicht kontrollieren. Deshalb ist das eine eigene Entscheidung und wird nie mit etwas anderem gebündelt."
   },
   "noAds": {
-    "intro": "3Speak speichert deine Anmeldung und die von dir gewählten Einstellungen in deinem Browser – erst dadurch funktioniert die Seite. Wir verwenden <b>keine Tracking-Cookies, keine Werbung und keine Analyse-Tools von Drittanbietern</b>. Das Einzige, was das Ansehen eines Videos auf deinem Gerät speichern kann, ist die Stelle, an der du aufgehört hast – und das ist die eine optionale Wahl unten.",
+    "intro": "3Speak speichert deine Anmeldung und die von dir gewählten Einstellungen in deinem Browser – erst dadurch funktioniert die Seite. Wir verwenden <b>keine Tracking-Cookies und keine Analyse-Tools von Drittanbietern</b>. Das Einzige, was das Ansehen eines Videos auf deinem Gerät speichern kann, ist die Stelle, an der du aufgehört hast – und das ist die eine optionale Wahl unten.",
     "optional": "Die eine optionale Sache: Wir können uns merken, <b>wo du in jedem Video aufgehört hast</b>, damit die Wiedergabe dort weitergeht. Diese Daten verlassen nie dein Gerät."
   },
   "details": {

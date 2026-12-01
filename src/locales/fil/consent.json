@@ -6,7 +6,7 @@
     "advertising": "Isa sa mga ito ang <b>advertising</b>. Kapag naka-on ito, naglo-load ang isang panlabas na advertising company ng sarili nitong code sa page at puwede itong mag-store ng mga bagay na hindi namin kontrolado. Kaya ito hiwalay na pagpipilian at hindi kailanman isinasama sa iba pa."
   },
   "noAds": {
-    "intro": "Sine-save ng 3Speak sa browser mo ang login mo at ang mga setting na pinili mo — iyon ang nagpapagana sa site. <b>Wala kaming tracking cookies, walang advertising at walang third-party analytics</b>. Ang tanging puwedeng ma-save sa device mo kapag nanonood ng video ay kung saan ka huminto — at iyon ang nag-iisang opsyonal na pagpipilian sa ibaba.",
+    "intro": "Sine-save ng 3Speak sa browser mo ang login mo at ang mga setting na pinili mo — iyon ang nagpapagana sa site. <b>Wala kaming tracking cookies at walang third-party analytics</b>. Ang tanging puwedeng ma-save sa device mo kapag nanonood ng video ay kung saan ka huminto — at iyon ang nag-iisang opsyonal na pagpipilian sa ibaba.",
     "optional": "Ang nag-iisang opsyonal: puwede naming tandaan <b>kung saan ka huminto sa bawat video</b> para tuloy-tuloy ang panonood. Hindi ito kailanman umaalis sa device mo."
   },
   "details": {

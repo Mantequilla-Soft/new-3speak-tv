@@ -1,6 +1,11 @@
 /**
  * Plain-language, INFORMATIONAL overview of how 3Speak handles user data, grounded
- * in what the code actually does (data flows current as of 2026-07-14).
+ * in what the code actually does (data flows current as of 2026-12-01).
+ *
+ * The 365-day promises in RETENTION are kept by the player's retention.js (daily
+ * job). "Our own ad system, not an ad network" holds while ENABLE_THIRDPARTY_ADS is
+ * off: turning it on means rewriting that sentence (the cookie banner already
+ * switches by itself). Share & earn's view rows get their own line at its launch.
  *
  * Deliberately NOT a formal/binding privacy policy or Impressum. 3Speak is framed as
  * a decentralised collective with no single operating company, so this page names no
@@ -37,8 +42,18 @@ const PROCESSING = [
     'Legitimate interest, Art. 6(1)(f)',
   ],
   [
-    <>View counts: we store a <strong>one-way, per-video hash</strong> of your IP, never the IP itself, to count a view once</>,
+    <>View counts: a <strong>keyed hash</strong> of your IP mixed with the video, never the IP itself. It cannot link your views across videos, and it is removed after 365 days</>,
     'Counting views without double-counting',
+    'Legitimate interest, Art. 6(1)(f)',
+  ],
+  [
+    <>Viewer rewards (only if you turn them on in Settings): seconds watched per video, and <strong>keyed hashes</strong> of your connection and its network, never the IP itself</>,
+    'Paying your share of ad revenue, spotting many reward accounts on one connection, and not showing creators ads on their own videos',
+    'Art. 6(1)(b) / your settings',
+  ],
+  [
+    <>Uploads: <strong>keyed hashes</strong> of the connection and network you upload from, never the IP itself</>,
+    'Spotting one person behind many accounts, and not showing creators ads on their own videos',
     'Legitimate interest, Art. 6(1)(f)',
   ],
   ['Watch history (only if you leave it enabled in Settings)', 'Hiding videos you already watched; “continue watching”', 'Art. 6(1)(b) / your settings'],
@@ -47,9 +62,10 @@ const PROCESSING = [
 
 const RETENTION = [
   ['Watch-statistics rows, then automatically deleted', '365 days'],
+  ['IP hashes on view-count rows, then removed (the view count stays)', '365 days'],
   ['Server access logs: IP addresses are truncated at the point of writing, and logs rotate', '~14 days'],
   ['Measurement sessions, which expire automatically', 'minutes'],
-  ['Account-related records: for as long as you have an account, then removed on request', 'until you ask'],
+  ['Account-related records, including viewer-reward and upload records with their IP hashes: for as long as you have an account, then removed on request', 'until you ask'],
 ];
 
 const RIGHTS = ['Access · Art. 15', 'Correction · Art. 16', 'Erasure · Art. 17', 'Restrict or object · Art. 18, 21', 'Portability · Art. 20'];
@@ -111,7 +127,7 @@ export default function Legal() {
 
         <header className="legal-head">
           <h1>How 3Speak handles your data</h1>
-          <p className="legal-updated">Last updated: 14 July 2026</p>
+          <p className="legal-updated">Last updated: 1 December 2026</p>
         </header>
 
         {/* The blockchain reality, up front. This is the single most important
@@ -161,9 +177,10 @@ export default function Legal() {
             </table>
           </div>
           <p className="legal-note">
-            We do <strong>not</strong> store your IP address in our application database, we run{' '}
-            <strong>no</strong> advertising, and we use <strong>no</strong> third-party analytics or
-            tracking pixels.
+            We do <strong>not</strong> store your IP address itself. Where we need to tell one viewer
+            or uploader from another, we keep a keyed hash of it instead, as listed above. We show ads
+            from our own ad system, not an ad network, and we use <strong>no</strong> tracking cookies,{' '}
+            <strong>no</strong> third-party analytics and <strong>no</strong> tracking pixels.
           </p>
         </section>
 

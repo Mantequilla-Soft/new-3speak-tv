@@ -6,7 +6,7 @@
     "advertising": "Jedną z nich są <b>reklamy</b>. Gdy są włączone, zewnętrzna firma reklamowa wczytuje na stronie własny kod i może zapisywać dane, nad którymi nie mamy kontroli. Dlatego jest to osobny wybór, nigdy niepołączony z niczym innym."
   },
   "noAds": {
-    "intro": "3Speak przechowuje twoje logowanie i wybrane przez ciebie ustawienia w przeglądarce — dzięki temu strona działa. Nie używamy <b>śledzących plików cookie, reklam ani analityki firm trzecich</b>. Jedyne, co oglądanie filmu może zapisać na twoim urządzeniu, to miejsce, w którym przerwano oglądanie — i to jest jedyny opcjonalny wybór poniżej.",
+    "intro": "3Speak przechowuje twoje logowanie i wybrane przez ciebie ustawienia w przeglądarce — dzięki temu strona działa. Nie używamy <b>śledzących plików cookie ani analityki firm trzecich</b>. Jedyne, co oglądanie filmu może zapisać na twoim urządzeniu, to miejsce, w którym przerwano oglądanie — i to jest jedyny opcjonalny wybór poniżej.",
     "optional": "Jedyna opcjonalna rzecz: możemy zapamiętywać, <b>w którym miejscu przerwano oglądanie każdego filmu</b>, aby odtwarzanie było wznawiane. Te dane nigdy nie opuszczają twojego urządzenia."
   },
   "details": {

@@ -6,7 +6,7 @@
     "advertising": "Een daarvan is <b>advertenties</b>. Als dit aanstaat, laadt een extern advertentiebedrijf zijn eigen code op de pagina en kan het dingen opslaan waar wij geen controle over hebben. Daarom is het een aparte keuze en wordt het nooit met iets anders gecombineerd."
   },
   "noAds": {
-    "intro": "3Speak bewaart je login en de instellingen die je kiest in je browser — daardoor werkt de site. We gebruiken <b>geen trackingcookies, geen advertenties en geen analytics van derden</b>. Het enige dat het kijken van een video op je apparaat kan opslaan, is waar je gebleven was — en dat is de enige optionele keuze hieronder.",
+    "intro": "3Speak bewaart je login en de instellingen die je kiest in je browser — daardoor werkt de site. We gebruiken <b>geen trackingcookies en geen analytics van derden</b>. Het enige dat het kijken van een video op je apparaat kan opslaan, is waar je gebleven was — en dat is de enige optionele keuze hieronder.",
     "optional": "Het enige optionele: we kunnen onthouden <b>waar je in elke video gebleven was</b>, zodat het afspelen daar verdergaat. Dit verlaat je apparaat nooit."
   },
   "details": {

@@ -6,7 +6,7 @@
     "advertising": "One of them is <b>advertising</b>. When it is on, an outside advertising company loads its own code on the page and can store things we do not control. That is why it is a separate choice and never bundled with anything else."
   },
   "noAds": {
-    "intro": "3Speak keeps your login and the settings you choose in your browser — that's what makes the site work. We use <b>no tracking cookies, no advertising and no third-party analytics</b>. The only thing watching a video can save to your device is where you left off — and that's the one optional choice below.",
+    "intro": "3Speak keeps your login and the settings you choose in your browser — that's what makes the site work. We use <b>no tracking cookies and no third-party analytics</b>. The only thing watching a video can save to your device is where you left off — and that's the one optional choice below.",
     "optional": "The one optional thing: we can remember <b>where you left off in each video</b> so playback resumes. It never leaves your device."
   },
   "details": {

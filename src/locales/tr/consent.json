@@ -6,7 +6,7 @@
     "advertising": "Bunlardan biri <b>reklamcılık</b>. Açık olduğunda, dışarıdan bir reklam şirketi sayfaya kendi kodunu yükler ve bizim kontrol etmediğimiz şeyleri depolayabilir. Bu yüzden ayrı bir seçimdir ve asla başka bir şeyle birlikte sunulmaz."
   },
   "noAds": {
-    "intro": "3Speak, oturumunu ve seçtiğin ayarları tarayıcında saklar; sitenin çalışmasını sağlayan budur. <b>İzleme çerezi, reklam ve üçüncü taraf analitiği kullanmıyoruz</b>. Video izlemenin cihazına kaydedebileceği tek şey nerede kaldığındır ve bu da aşağıdaki tek isteğe bağlı seçimdir.",
+    "intro": "3Speak, oturumunu ve seçtiğin ayarları tarayıcında saklar; sitenin çalışmasını sağlayan budur. <b>İzleme çerezi ve üçüncü taraf analitiği kullanmıyoruz</b>. Video izlemenin cihazına kaydedebileceği tek şey nerede kaldığındır ve bu da aşağıdaki tek isteğe bağlı seçimdir.",
     "optional": "Tek isteğe bağlı şey: oynatmanın kaldığı yerden devam etmesi için <b>her videoda nerede kaldığını</b> hatırlayabiliriz. Bu bilgi cihazından asla çıkmaz."
   },
   "details": {
