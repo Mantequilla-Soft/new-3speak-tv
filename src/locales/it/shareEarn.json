@@ -7,7 +7,7 @@
   "how": {
     "title": "Come funziona",
     "step1Title": "Scegli un video",
-    "step1": "I creator mettono HBD su un video per {{days}} giorni.",
+    "step1": "Chiunque può mettere HBD su un video per {{days}} giorni.",
     "step2Title": "Condividi il tuo link",
     "step2": "Copia il tuo link personale e pubblicalo ovunque.",
     "step3Title": "Guadagna HBD",
@@ -16,7 +16,7 @@
   "list": {
     "title": "Video da condividere",
     "empty": "Nessun video da condividere al momento",
-    "emptySub": "Torna presto. I creator possono finanziare la condivisione dei propri video.",
+    "emptySub": "Torna presto. Chiunque può finanziare la condivisione di qualsiasi video.",
     "loadFailed": "Impossibile caricare i video da condividere.",
     "pool": "Fondo di {{amount}} HBD",
     "ends": "Termina {{when}}",
@@ -60,7 +60,7 @@
     "min": "Almeno {{min}} HBD",
     "rule1": "Dura {{days}} giorni.",
     "rule2": "3Speak trattiene il {{fee}}% solo di quanto viene pagato.",
-    "rule3": "Gli HBD che nessuno guadagna tornano a te.",
+    "rule3": "Gli HBD che nessuno guadagna tornano ai finanziatori, in base a quanto ha messo ciascuno.",
     "send": "Finanzia con {{amount}} HBD",
     "topUp": "Aggiungi {{amount}} HBD",
     "topUpTitle": "Aggiungi altri HBD",
@@ -75,7 +75,16 @@
     "views": "Visualizzazioni",
     "sharers": "Chi condivide",
     "ends": "Termina",
-    "signNote": "Firmi un trasferimento di HBD a @{{account}} nel tuo wallet."
+    "signNote": "Firmi un trasferimento di HBD a @{{account}} nel tuo wallet.",
+    "introOther": "Chi condivide questo video guadagna HBD per visualizzazioni reali. @{{author}} ottiene più visibilità.",
+    "liveOther": "La condivisione è finanziata. Ora le persone possono condividere questo video.",
+    "rule4": "I finanziatori non guadagnano condividendo questo video e i loro nomi sono mostrati con il fondo.",
+    "refused": "Questo creator non accetta fondi di Condividi e guadagna da altri.",
+    "end": "Chiudi questo fondo",
+    "endTitle": "Chiudere questo fondo ora?",
+    "endBody": "Chi condivide tiene quanto guadagnato finora. Il resto torna ai finanziatori entro circa 15 minuti.",
+    "ended": "Il fondo si sta chiudendo. Chi condivide viene pagato e il resto torna ai finanziatori.",
+    "endFailed": "Impossibile chiudere il fondo."
   },
   "wallet": {
     "title": "Guadagni dalle condivisioni",
@@ -89,5 +98,16 @@
     "seeAll": "Vedi tutti",
     "hide": "Nascondi",
     "hideTitle": "Nascondi finché non arriva un nuovo video da condividere"
+  },
+  "fundedBy": "Finanziato da {{names}}",
+  "fundedByMore": "Finanziato da {{names}} +{{more}}",
+  "settings": {
+    "acceptOthers": "Consenti ad altri di finanziare Condividi e guadagna sui miei video",
+    "acceptOthersDesc": "Chiunque può mettere HBD sui tuoi video così le persone guadagnano condividendoli. Puoi chiudere un fondo del genere dal pannello Condividi e guadagna del video.",
+    "saved": "Impostazione salvata.",
+    "saveFailed": "Impossibile salvare l'impostazione."
+  },
+  "notif": {
+    "funded": "@{{user}} ha messo {{amount}} HBD sul tuo video per Condividi e guadagna"
   }
 }

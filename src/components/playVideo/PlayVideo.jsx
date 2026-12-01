@@ -92,8 +92,8 @@ import MadeFromThis from "../MadeFromThis/MadeFromThis";
 import StreamChapters from "../openpods/StreamChapters";
 import { audioVersionUpload, makeAudioVersion } from "../../lib/audioVersion";
 import JoinMembershipButton from '../memberships/JoinMembershipButton';
-import { useShareBounty, useShareEarnOpen } from '../../lib/shareBountyApi';
-import { shareLink, earnsFromSharing } from '../../utils/shareBounty';
+import { useShareBounty, useShareEarnOpen, useVideoBounty } from '../../lib/shareBountyApi';
+import { shareLink, earnsFromSharing, canFundShare } from '../../utils/shareBounty';
 import { rememberShareJoined } from '../../lib/shareJoined';
 import ShareEarnNote from '../ShareBounty/ShareEarnNote';
 import MountWhenOpened from '../common/LazyMount';
@@ -1277,6 +1277,11 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
   wideRef.current = wide;
   const isOwner = !!user && user.toLowerCase() === String(author || '').toLowerCase();
   const loggedInOnChain = authenticated && isLoggedIn();
+  // Anyone signed in with a Hive wallet may fund Share & earn on someone else's
+  // video, unless its creator refuses pools from others (the checker's video
+  // answer says so, and also says no when nobody may earn from the video).
+  const fundableByOthers = shareEarnOpen && loggedInOnChain && !isOwner && !isLive && !scheduled && !postIsOffChain;
+  const othersMayFund = useVideoBounty(author, permlink, fundableByOthers).data?.acceptsOthers === true;
   // The live chat's portal target, when Watch did not hand one in.
   const [chatSlotEl, setChatSlotEl] = useState(null);
   const sidePanelRef = useRef(null);
@@ -1625,8 +1630,10 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
       title: scheduled ? t('derived.teaser.titlePremiere') : t('derived.teaser.title'),
       onClick: () => navigate(`/embed-studio?from=story&teaser=${author}/${permlink}`),
     },
-    // Share & earn: put HBD on your own video so people earn by sharing it.
-    shareEarnOpen && isOwner && loggedInOnChain && !isLive && !scheduled && !postIsOffChain && {
+    // Share & earn: put HBD on this video so people earn by sharing it. The
+    // creator on their own video; anyone else when the creator accepts pools
+    // from others (default yes).
+    canFundShare({ open: shareEarnOpen, onChain: loggedInOnChain, isOwner, othersMayFund, isLive, scheduled, offChain: postIsOffChain }) && {
       id: 'fundShare',
       icon: 'payments',
       label: t('shareEarn.watch.shareAndEarn'),

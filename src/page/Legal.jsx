@@ -62,6 +62,11 @@ const PROCESSING = [
     'Paying sharers for the viewers they bring, counting each viewer once a day',
     'Legitimate interest, Art. 6(1)(f)',
   ],
+  [
+    <>Share &amp; earn pools: when you put HBD into a pool on a video, your Hive name and the amount are recorded with the pool and <strong>shown publicly</strong> as one of its funders (the transfer itself is public on Hive anyway). A creator's choice whether others may fund their videos is kept too</>,
+    'Running the pool: listing who funded it, sending what nobody earned back to each funder, and keeping funders from earning from their own pool',
+    'Contract, Art. 6(1)(b)',
+  ],
   ['Watch history (only if you leave it enabled in Settings)', 'Hiding videos you already watched; “continue watching”', 'Art. 6(1)(b) / your settings'],
   ['Topic tags you add to videos when voting', 'Community topic labelling (also written to the blockchain by you)', 'Art. 6(1)(f)'],
 ];

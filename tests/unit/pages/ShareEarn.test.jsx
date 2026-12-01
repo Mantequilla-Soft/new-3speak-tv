@@ -51,7 +51,7 @@ describe('the Share & earn page', () => {
     expect(screen.getByText('Pick a video')).toBeInTheDocument()
     expect(screen.getByText('Share your link')).toBeInTheDocument()
     expect(screen.getByText('Earn HBD')).toBeInTheDocument()
-    expect(await screen.findByText('Creators put HBD on a video for 7 days.')).toBeInTheDocument()
+    expect(await screen.findByText('Anyone can put HBD on a video for 7 days.')).toBeInTheDocument()
   })
 
   it('shows placeholder rows while the pools load', () => {
@@ -71,7 +71,7 @@ describe('the Share & earn page', () => {
   it('lists the pools and copies the signed-in account\'s personal link', async () => {
     useAppStore.setState({ user: 'alice', authenticated: true })
     answers['/share-bounties/sharer/'] = { success: true, totals: { pending: 0, paid: 0 }, active: [], paid: [] }
-    answers['/share-bounties'] = { success: true, bounties: [bounty(), bounty({ id: 'b2', permlink: 'my-short', title: 'My short', short: true, funded: 2 })] }
+    answers['/share-bounties'] = { success: true, bounties: [bounty({ funders: [{ name: 'carol', amount: 10 }, { name: 'badadib', amount: 2.5 }] }), bounty({ id: 'b2', permlink: 'my-short', title: 'My short', short: true, funded: 2 })] }
     const { user } = mount()
     // After the render: user-event puts its own clipboard in place on setup.
     clip = stubClipboard()
@@ -81,6 +81,7 @@ describe('the Share & earn page', () => {
     expect(within(row).getByText('Views: 340')).toBeInTheDocument()
     expect(within(row).getByText(/^Ends in 5 days$/)).toBeInTheDocument()
     expect(within(row).getByRole('link')).toHaveAttribute('href', '/watch?v=badadib/my-video')
+    expect(within(row).getByText('Funded by @carol, @badadib')).toBeInTheDocument()
 
     await user.click(within(row).getByRole('button', { name: 'Copy my link' }))
     expect(clip.writeText).toHaveBeenCalledWith(`${window.location.origin}/watch?v=badadib/my-video&s=alice`)
@@ -148,6 +149,11 @@ describe('the share sheet\'s pool line', () => {
     renderWithProviders(<ShareEarnNote bounty={bounty()} signedIn onNavigate={onNavigate} />)
     expect(screen.getByText(/12.5 HBD pool, ends in 5 days\. Views from your link count for you\./)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'How it works' })).toHaveAttribute('href', '/share-earn')
+  })
+
+  it('says who funded the pool, the first two and how many more', () => {
+    renderWithProviders(<ShareEarnNote bounty={bounty({ funders: ['carol', 'mallory', 'zed'] })} signedIn />)
+    expect(screen.getByText('Funded by @carol, @mallory +1')).toBeInTheDocument()
   })
 
   it('asks a signed-out viewer to sign in for their own link', async () => {

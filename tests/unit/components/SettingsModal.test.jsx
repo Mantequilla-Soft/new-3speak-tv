@@ -28,6 +28,11 @@ vi.mock('../../../src/lib/advertiseData', () => ({
   setViewerAdPrefs: (...a) => m.setViewerAdPrefs(...a),
   setListenerAdPrefs: (...a) => m.setListenerAdPrefs(...a),
 }))
+vi.mock('../../../src/lib/shareBountyApi', () => ({
+  useShareEarnOpen: () => m.shareEarnOpen === true,
+  fetchShareEarnPrefs: (...a) => m.fetchShareEarnPrefs(...a),
+  saveShareEarnPrefs: (...a) => m.saveShareEarnPrefs(...a),
+}))
 vi.mock('../../../src/utils/viewerRewards', () => ({ resetViewerRewards: () => m.resetViewerRewards() }))
 vi.mock('../../../src/utils/adSettings', () => ({ saveCreatorAdSettings: (...a) => m.saveCreatorAdSettings(...a) }))
 vi.mock('../../../src/utils/webPush', () => ({
@@ -80,6 +85,9 @@ const signIn = (user = 'listener') => act(() => useAppStore.setState({ user, aut
 beforeEach(() => {
   stubMatchMedia((q) => q === '(hover: hover)')
   Object.assign(m, {
+    shareEarnOpen: false,
+    fetchShareEarnPrefs: vi.fn(async () => ({ success: true, acceptOthers: true })),
+    saveShareEarnPrefs: vi.fn(async (u, v) => ({ success: true, acceptOthers: v })),
     adsFor: () => false,
     betaFor: () => false,
     cardMobile: false,
@@ -723,5 +731,43 @@ describe('settings: Ads & rewards', () => {
     await openRewards(user)
     act(() => useAppStore.setState({ user: null }))
     await waitFor(() => expect(screen.getByRole('tab', { name: 'General' })).toHaveAttribute('aria-selected', 'true'))
+  })
+})
+
+describe('settings: Share & earn on my videos', () => {
+  beforeEach(() => signIn('listener'))
+  const label = 'Let others fund Share & earn on my videos'
+
+  it('is hidden while Share & earn is switched off', async () => {
+    const { user } = mount()
+    await user.click(screen.getByRole('tab', { name: 'Connections' }))
+    expect(screen.queryByRole('switch', { name: label })).not.toBeInTheDocument()
+    expect(m.fetchShareEarnPrefs).not.toHaveBeenCalled()
+  })
+
+  it('reads the setting (on by default) and saves a change', async () => {
+    m.shareEarnOpen = true
+    const { user } = mount()
+    await user.click(screen.getByRole('tab', { name: 'Connections' }))
+    await waitFor(() => expect(sw(label)).toBeEnabled())
+    expect(sw(label)).toBeChecked()
+    expect(m.fetchShareEarnPrefs).toHaveBeenCalledWith('listener')
+    await user.click(sw(label))
+    expect(m.saveShareEarnPrefs).toHaveBeenCalledWith('listener', false)
+    await waitFor(() => expect(sw(label)).not.toBeChecked())
+    expect(toastMessages(toast.success)).toContain('Setting saved.')
+  })
+
+  it('shows a stored "no", and puts the switch back when a save fails', async () => {
+    m.shareEarnOpen = true
+    m.fetchShareEarnPrefs.mockResolvedValue({ success: true, acceptOthers: false })
+    m.saveShareEarnPrefs.mockRejectedValue(new Error('nope'))
+    const { user } = mount()
+    await user.click(screen.getByRole('tab', { name: 'Connections' }))
+    await waitFor(() => expect(sw(label)).toBeEnabled())
+    expect(sw(label)).not.toBeChecked()
+    await user.click(sw(label))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not save the setting.')
+    expect(sw(label)).not.toBeChecked()
   })
 })

@@ -87,14 +87,31 @@ export function shareForAny(author, permlinks) {
 
 /**
  * Whether sharing this video can earn the viewer anything: it has a running pool
- * and the viewer is not its creator (the checker never pays the author as a
- * sharer). Signed out counts as yes: signing in gets the personal link. The watch
- * page's share tile says "Share & earn" only then.
+ * and the viewer is neither its creator nor one of its funders (the checker pays
+ * neither as a sharer). Signed out counts as yes: signing in gets the personal
+ * link. The watch page's share tile says "Share & earn" only then.
  */
 export function earnsFromSharing(bounty, viewer, author) {
   if (!bounty) return false;
   const me = normaliseSharer(viewer);
-  return !me || me !== cleanAuthor(author);
+  if (!me) return true;
+  if (me === cleanAuthor(author)) return false;
+  const funders = Array.isArray(bounty.funders) && bounty.funders.length
+    ? bounty.funders.map((f) => cleanAuthor(typeof f === 'string' ? f : f && f.name))
+    : [cleanAuthor(bounty.funder)];
+  return !funders.includes(me);
+}
+
+/**
+ * Whether the watch page offers Share & earn funding (the More menu entry): Share &
+ * earn is switched on, the viewer is signed in with a Hive wallet, and the video
+ * is a published on-chain post (not live, not scheduled). The creator always may;
+ * anyone else only when the checker says the video takes pools from others
+ * (`othersMayFund`, the video answer's acceptsOthers).
+ */
+export function canFundShare({ open, onChain, isOwner, othersMayFund, isLive, scheduled, offChain }) {
+  if (!open || !onChain || isLive || scheduled || offChain) return false;
+  return !!isOwner || !!othersMayFund;
 }
 
 /**

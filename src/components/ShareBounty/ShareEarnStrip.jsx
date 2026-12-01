@@ -4,7 +4,7 @@ import { Trans, useTranslation } from 'react-i18next';
 import { Icon } from '../v2/ui';
 import HiveAvatar from '../HiveAvatar/HiveAvatar';
 import { useAppStore } from '../../lib/store';
-import { useShareBounties, useSharerEarnings } from '../../lib/shareBountyApi';
+import { useShareBounties, useSharerEarnings, fundedBy } from '../../lib/shareBountyApi';
 import { poolKey, pruneShareJoined, readShareJoined } from '../../lib/shareJoined';
 import { readHiddenPools, writeHiddenPools } from './shareStripHidden';
 import '../NewFromFollowing/NewFromFollowing.scss';
@@ -60,8 +60,11 @@ export default function ShareEarnStrip() {
     ...readShareJoined(user),
     ...((earnings.data && earnings.data.active) || []).map((a) => poolKey(a.author, a.permlink)),
   ]);
+  // Not the viewer's own videos, not pools they joined, and not pools they put
+  // money into (a funder earns nothing from sharing it).
   const pools = (list.bounties || []).filter((b) => String(b.author || '').toLowerCase().replace(/^@/, '') !== me
-    && !joined.has(poolKey(b.author, b.permlink)));
+    && !joined.has(poolKey(b.author, b.permlink))
+    && !fundedBy(b, me));
   if (!pools.length || pools.every((b) => hidden.has(poolId(b)))) return null;
 
   const hide = () => {

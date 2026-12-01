@@ -32,6 +32,8 @@
   color: var(--text);
   &__icon { flex: none; color: var(--accent); }
   &__link { color: var(--accent); font-weight: 700; text-decoration: none; &:hover { text-decoration: underline; } }
+  // "Funded by @a, @b": its own line under the pool sentence.
+  &__funders { display: block; margin-top: 4px; color: var(--muted); overflow-wrap: anywhere; }
 }
 
 .fund-share {
@@ -52,6 +54,11 @@
     gap: 8px;
   }
   &__form { display: flex; flex-direction: column; gap: 12px; }
+  &__funders { display: block; @include v2.text(body-sm); color: var(--muted); overflow-wrap: anywhere; }
+  // The creator's "End this pool": a quiet button under the pool, a confirm
+  // banner with Cancel / End once pressed.
+  &__end { align-self: flex-start; }
+  &__end-actions { display: inline-flex; flex-wrap: wrap; gap: 8px; }
   &__amount input { @include v2.mono(16, 700); }
   &__skel {
     display: block;

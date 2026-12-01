@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-// "Fund sharing" on your own video (src/components/ShareBounty/FundShareModal.jsx):
+// "Share & earn" funding on a video (src/components/ShareBounty/FundShareModal.jsx),
+// by its creator or by anyone else (owner, 2026-12-01):
 // the rules from the checker, an HBD transfer to its account with the EXACT memo
 // it gave, then a claim so the pool shows at once (or a "can take a few minutes"
 // when the checker has not seen it yet), and a running pool's status with a
@@ -16,6 +17,8 @@ const aioha = await import('../../../src/hive-api/aioha')
 const { default: axios } = await import('axios')
 const { toast } = await import('sonner')
 const { _resetShareBounties } = await import('../../../src/lib/shareBountyApi.js')
+const { useAppStore } = await import('../../../src/lib/store')
+const podcastProgress = await import('../../../src/lib/podcastProgress')
 const { default: FundShareModal } = await import('../../../src/components/ShareBounty/FundShareModal.jsx')
 
 const MEMO = 'share-bounty @badadib/my-video'
@@ -38,6 +41,7 @@ beforeEach(() => {
   })
   aioha.isLoggedIn.mockReturnValue(true)
   aioha.transferWithAioha.mockResolvedValue({ success: true })
+  useAppStore.setState({ authenticated: true, user: 'badadib' })
 })
 
 const mount = (props = {}) => renderWithProviders(
@@ -49,7 +53,9 @@ describe('funding sharing', () => {
     mount()
     expect(await screen.findByText('Runs for 7 days.')).toBeInTheDocument()
     expect(screen.getByText('3Speak keeps 10% only of what is paid out.')).toBeInTheDocument()
-    expect(screen.getByText('HBD nobody earns goes back to you.')).toBeInTheDocument()
+    expect(screen.getByText('HBD nobody earns goes back to the funders, by what each put in.')).toBeInTheDocument()
+    expect(screen.getByText('Funders do not earn from sharing this video, and their names are shown with the pool.')).toBeInTheDocument()
+    expect(screen.getByText('People who share your video earn HBD for real views. You get more reach.')).toBeInTheDocument()
     expect(screen.getByLabelText('Amount in HBD')).toHaveValue(1)
     expect(screen.getByRole('button', { name: 'Fund with 1 HBD' })).toBeEnabled()
     expect(screen.getByText('You sign one HBD transfer to @threespeakfund in your wallet.')).toBeInTheDocument()
@@ -117,5 +123,71 @@ describe('funding sharing', () => {
     mount()
     expect(await screen.findByText('Could not load the sharing details.')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Fund with 1 HBD' })).toBeDisabled()
+  })
+
+  it('someone else can fund the video: their own wording, the same memo', async () => {
+    useAppStore.setState({ authenticated: true, user: 'fan' })
+    video.acceptsOthers = true
+    const { user } = mount()
+    expect(await screen.findByText('People who share this video earn HBD for real views. @badadib gets more reach.')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Fund with 1 HBD' }))
+    expect(aioha.transferWithAioha).toHaveBeenCalledWith('threespeakfund', 1, 'HBD', MEMO)
+    expect(toastMessages(toast.success)).toContain('Sharing is funded. People can share this video now.')
+  })
+
+  it('a creator who refuses pools from others: nothing can be sent by anyone else', async () => {
+    useAppStore.setState({ authenticated: true, user: 'fan' })
+    video = { ...video, acceptsOthers: false, othersRefused: 'creator_declined' }
+    mount()
+    expect(await screen.findByText('This creator does not take Share & earn pools from others.')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Fund with 1 HBD' })).toBeDisabled()
+  })
+
+  it('the creator can still fund their own video when they refuse others', async () => {
+    video = { ...video, acceptsOthers: false, othersRefused: 'creator_declined' }
+    mount()
+    expect(await screen.findByText('Runs for 7 days.')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Fund with 1 HBD' })).toBeEnabled()
+  })
+
+  it('a running pool shows who funded it, biggest first', async () => {
+    video.bounty = { ...running, funders: [{ name: 'carol', amount: 3 }, { name: 'mallory', amount: 1 }, { name: 'zed', amount: 0.5 }, { name: 'badadib', amount: 0.5 }] }
+    mount()
+    expect(await screen.findByText('Funded by @carol, @mallory +2')).toBeInTheDocument()
+  })
+
+  it('the creator ends a pool someone else funded, after a confirm', async () => {
+    vi.spyOn(podcastProgress, 'sessionVouch').mockResolvedValue({ user: 'badadib', signature: 'sig', timestamp: 1 })
+    video.bounty = { ...running, funders: [{ name: 'mallory', amount: 5 }] }
+    const onClose = vi.fn()
+    const { user } = mount({ onClose })
+    await user.click(await screen.findByRole('button', { name: 'End this pool' }))
+    expect(screen.getByText('End this pool now?')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Cancel' }))
+    expect(screen.queryByText('End this pool now?')).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'End this pool' }))
+    const confirm = screen.getAllByRole('button', { name: 'End this pool' }).at(-1)
+    await user.click(confirm)
+    expect(claims.at(-1)).toEqual({ url: 'https://checker.3speak.tv/share-bounties/end', body: { permlink: 'my-video', user: 'badadib', signature: 'sig', timestamp: 1 } })
+    expect(toastMessages(toast.success)).toContain('The pool is ending. Sharers get paid and the rest goes back to the funders.')
+    expect(onClose).toHaveBeenCalled()
+  })
+
+  it('no End button on a pool only the creator funded, nor for anyone else', async () => {
+    video.bounty = { ...running, funders: [{ name: 'badadib', amount: 5 }] }
+    mount()
+    expect(await screen.findByText('Sharing is running')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'End this pool' })).not.toBeInTheDocument()
+  })
+
+  it('a failed end says so and keeps the sheet open', async () => {
+    vi.spyOn(podcastProgress, 'sessionVouch').mockResolvedValue(null)
+    video.bounty = { ...running, funders: [{ name: 'mallory', amount: 5 }] }
+    const onClose = vi.fn()
+    const { user } = mount({ onClose })
+    await user.click(await screen.findByRole('button', { name: 'End this pool' }))
+    await user.click(screen.getAllByRole('button', { name: 'End this pool' }).at(-1))
+    expect(toastMessages(toast.error)).toContain('Could not end the pool.')
+    expect(onClose).not.toHaveBeenCalled()
   })
 })

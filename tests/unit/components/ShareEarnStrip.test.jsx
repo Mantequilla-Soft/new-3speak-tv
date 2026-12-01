@@ -1,13 +1,14 @@
 // @vitest-environment jsdom
 // Share & earn as a Home card (components/ShareBounty/ShareEarnStrip): signed in
 // only, only while Share & earn is switched on, never counting the viewer's own
-// videos. "Hide" keeps it away until a NEW video gets a pool.
+// videos or pools they funded. "Hide" keeps it away until a NEW video gets a pool.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { screen, fireEvent } from '@testing-library/react'
 import { renderWithProviders } from './_render.jsx'
 
 const m = vi.hoisted(() => ({ list: null, enabledArg: [], earnings: {} }))
-vi.mock('../../../src/lib/shareBountyApi', () => ({
+vi.mock('../../../src/lib/shareBountyApi', async (importOriginal) => ({
+  ...(await importOriginal()),
   useShareBounties: (enabled) => { m.enabledArg.push(enabled); return m.list },
   useSharerEarnings: () => m.earnings,
 }))
@@ -65,6 +66,15 @@ describe('ShareEarnStrip', () => {
     expect(container.querySelector('.nff-summary')).toHaveTextContent('1 video pays HBD')
     unmount()
     m.list = listOf([pool('a', '@Fan')])
+    expect(card(renderWithProviders(<ShareEarnStrip />).container)).toBeNull()
+  })
+
+  it('leaves out pools the viewer put money into: a funder earns nothing from sharing them', () => {
+    m.list = listOf([{ ...pool('a'), funders: [{ name: 'Fan', amount: 1 }, { name: 'alice', amount: 2 }] }, pool('b', 'bob')])
+    const { container, unmount } = renderWithProviders(<ShareEarnStrip />)
+    expect(container.querySelector('.nff-summary')).toHaveTextContent('1 video pays HBD')
+    unmount()
+    m.list = listOf([{ ...pool('a'), funder: 'fan' }])
     expect(card(renderWithProviders(<ShareEarnStrip />).container)).toBeNull()
   })
 

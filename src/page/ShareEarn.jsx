@@ -9,6 +9,7 @@ import { fixVideoThumbnail, fallbackImg } from '../utils/fixThumbnails';
 import { formatNumber, formatTimeAgo } from '../i18n';
 import { copyShareLink } from '../components/ShareBounty/copyShareLink';
 import './ShareEarn.scss';
+import FundedBy from '../components/ShareBounty/FundedBy';
 
 const hbd = (n) => formatNumber(Number(n) || 0, { maximumFractionDigits: 3 });
 const watchPath = (b) => `${b.short ? '/shorts' : '/watch'}?v=${b.author}/${b.permlink}`;
@@ -59,6 +60,7 @@ function BountyRow({ b, me, openLoginModal }) {
             {b.endsAt && <span>{t('shareEarn.list.ends', { when: formatTimeAgo(b.endsAt) })}</span>}
             <span className="num">{t('shareEarn.list.views', { n: formatNumber(Number(b.views) || 0) })}</span>
           </span>
+          <FundedBy bounty={b} className="share-earn__funders" />
         </span>
       </Link>
       {link ? (

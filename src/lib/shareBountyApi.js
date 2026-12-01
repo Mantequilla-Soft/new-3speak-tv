@@ -2,6 +2,7 @@ import axios from 'axios';
 import { useEffect, useSyncExternalStore } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { CHECKER_URL } from '../utils/config';
+import { sessionVouch } from './podcastProgress';
 
 /**
  * Share & earn (share bounties) on the checker, routes/shareBounties.js there.
@@ -9,7 +10,15 @@ import { CHECKER_URL } from '../utils/config';
  *   GET  /share-bounties?limit=100                 the active pools, biggest first
  *   GET  /share-bounties/video/:author/:permlink   one video's pool, the memo to fund it
  *   GET  /share-bounties/sharer/:name              what a sharer earned and is earning
- *   POST /share-bounties/claim { author, permlink } after the creator's transfer
+ *   POST /share-bounties/claim { author, permlink } after a funding transfer
+ *   GET  /share-bounties/prefs/:account            the creator's setting { acceptOthers }
+ *   POST /share-bounties/prefs                     change it (session vouch)
+ *   POST /share-bounties/end   { permlink }        the creator ends a pool others funded
+ *
+ * Anyone can fund a pool on any video (owner, 2026-12-01). Every bounty carries
+ * `funders`: [{ name, amount }], biggest first; funders earn nothing from it. The
+ * video answer says `acceptsOthers`: false when the creator refuses pools from
+ * others, or nobody may earn from the video at all.
  *
  * The list is kept here for LIST_TTL_MS and shared by every caller: the
  * /share-earn page, the watch page's Share button and the badge on every video
@@ -40,6 +49,25 @@ export async function claimShareBounty(author, permlink) {
   const { data } = await axios.post(`${BASE}/claim`, { author, permlink }, { timeout: TIMEOUT_MS });
   return data;
 }
+
+/** A POST the checker trusts on the session vouch (the signed-in account itself). */
+async function vouched(path, user, body = {}) {
+  const v = await sessionVouch(user);
+  if (!v) throw new Error('not signed in');
+  const { data } = await axios.post(`${BASE}${path}`, { ...body, user, signature: v.signature, timestamp: v.timestamp }, { timeout: TIMEOUT_MS });
+  return data;
+}
+
+export async function fetchShareEarnPrefs(account) {
+  const { data } = await axios.get(`${BASE}/prefs/${enc(account)}`, { timeout: TIMEOUT_MS });
+  return data;
+}
+
+/** The creator's "let others fund Share & earn on my videos". */
+export const saveShareEarnPrefs = (user, acceptOthers) => vouched('/prefs', user, { acceptOthers: !!acceptOthers });
+
+/** The creator ends the pool on their own video (one someone else put money into). */
+export const endSharePool = (user, permlink) => vouched('/end', user, { permlink });
 
 /* ---------- The shared list ---------- */
 
@@ -152,6 +180,33 @@ export function useSharerEarnings(name, enabled = true) {
 }
 
 /* ---------- Small helpers for the screens ---------- */
+
+const clean = (n) => String(n || '').trim().toLowerCase().replace(/^@/, '');
+
+/** The names of everyone who funded a pool, biggest first (older answers: the opener only). */
+export function funderNames(bounty) {
+  if (!bounty) return [];
+  const list = Array.isArray(bounty.funders) ? bounty.funders : [];
+  const names = list.map((f) => clean(typeof f === 'string' ? f : f && f.name)).filter(Boolean);
+  if (names.length) return [...new Set(names)];
+  return bounty.funder ? [clean(bounty.funder)] : [];
+}
+
+/** Did this account put money into the pool? */
+export function fundedBy(bounty, name) {
+  const me = clean(name);
+  return !!me && funderNames(bounty).includes(me);
+}
+
+/**
+ * "Funded by @a, @b +3" as data: the first `show` names and how many more.
+ * `{ names: ['@a', '@b'], more: 3 }`, or null when nobody is known.
+ */
+export function fundersSummary(bounty, show = 2) {
+  const names = funderNames(bounty);
+  if (!names.length) return null;
+  return { names: names.slice(0, show).map((n) => `@${n}`), more: Math.max(0, names.length - show) };
+}
 
 /** Whole days left until `endsAt`, at least 0 (a pool ending in 3 hours has 1 day left). */
 export function daysLeft(endsAt, now = Date.now()) {

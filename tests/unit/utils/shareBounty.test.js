@@ -5,7 +5,7 @@
 // viewer) only when a link brought the viewer to that video.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import {
-  normaliseSharer, captureShare, captureShareFromSearch, shareFor, shareForAny, shareLink, shareStartFields, earnsFromSharing,
+  normaliseSharer, captureShare, captureShareFromSearch, shareFor, shareForAny, shareLink, shareStartFields, earnsFromSharing, canFundShare,
 } from '../../../src/utils/shareBounty.js'
 
 beforeEach(() => sessionStorage.clear())
@@ -116,5 +116,29 @@ describe('earnsFromSharing', () => {
   it('is no for its creator, however the name is written, and without a pool', () => {
     expect(earnsFromSharing(pool, 'BadAdib', '@badadib')).toBe(false)
     expect(earnsFromSharing(null, 'fan', 'badadib')).toBe(false)
+  })
+  it('is no for anyone who funded the pool, and yes for everybody else', () => {
+    const funded = { ...pool, funder: 'mallory', funders: [{ name: 'mallory', amount: 2 }, { name: 'Carol', amount: 1 }] }
+    expect(earnsFromSharing(funded, 'mallory', 'badadib')).toBe(false)
+    expect(earnsFromSharing(funded, '@carol', 'badadib')).toBe(false)
+    expect(earnsFromSharing(funded, 'fan', 'badadib')).toBe(true)
+    // An older answer without `funders`: the opener.
+    expect(earnsFromSharing({ ...pool, funder: 'mallory' }, 'mallory', 'badadib')).toBe(false)
+    expect(earnsFromSharing({ ...pool, funders: ['zed'] }, 'zed', 'badadib')).toBe(false)
+  })
+})
+
+describe('canFundShare', () => {
+  const base = { open: true, onChain: true, isOwner: false, othersMayFund: true, isLive: false, scheduled: false, offChain: false }
+  it('anyone signed in with a wallet may fund a published video that takes pools from others', () => {
+    expect(canFundShare(base)).toBe(true)
+  })
+  it('the creator always may, even when they refuse others', () => {
+    expect(canFundShare({ ...base, isOwner: true, othersMayFund: false })).toBe(true)
+  })
+  it('nobody else when the creator refuses, and nobody while switched off, signed out, live, scheduled or off chain', () => {
+    expect(canFundShare({ ...base, othersMayFund: false })).toBe(false)
+    for (const k of ['open', 'onChain']) expect(canFundShare({ ...base, isOwner: true, [k]: false })).toBe(false)
+    for (const k of ['isLive', 'scheduled', 'offChain']) expect(canFundShare({ ...base, isOwner: true, [k]: true })).toBe(false)
   })
 })

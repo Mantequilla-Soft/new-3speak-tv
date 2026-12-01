@@ -7,7 +7,7 @@
   "how": {
     "title": "How it works",
     "step1Title": "Pick a video",
-    "step1": "Creators put HBD on a video for {{days}} days.",
+    "step1": "Anyone can put HBD on a video for {{days}} days.",
     "step2Title": "Share your link",
     "step2": "Copy your personal link and post it anywhere.",
     "step3Title": "Earn HBD",
@@ -16,7 +16,7 @@
   "list": {
     "title": "Videos to share",
     "empty": "No videos to share right now",
-    "emptySub": "Check back soon. Creators can fund sharing on their own videos.",
+    "emptySub": "Check back soon. Anyone can fund sharing on any video.",
     "loadFailed": "Could not load the videos to share.",
     "pool": "{{amount}} HBD pool",
     "ends": "Ends {{when}}",
@@ -60,7 +60,7 @@
     "min": "At least {{min}} HBD",
     "rule1": "Runs for {{days}} days.",
     "rule2": "3Speak keeps {{fee}}% only of what is paid out.",
-    "rule3": "HBD nobody earns goes back to you.",
+    "rule3": "HBD nobody earns goes back to the funders, by what each put in.",
     "send": "Fund with {{amount}} HBD",
     "topUp": "Add {{amount}} HBD",
     "topUpTitle": "Add more HBD",
@@ -75,7 +75,16 @@
     "views": "Views",
     "sharers": "Sharers",
     "ends": "Ends",
-    "signNote": "You sign one HBD transfer to @{{account}} in your wallet."
+    "signNote": "You sign one HBD transfer to @{{account}} in your wallet.",
+    "introOther": "People who share this video earn HBD for real views. @{{author}} gets more reach.",
+    "liveOther": "Sharing is funded. People can share this video now.",
+    "rule4": "Funders do not earn from sharing this video, and their names are shown with the pool.",
+    "refused": "This creator does not take Share & earn pools from others.",
+    "end": "End this pool",
+    "endTitle": "End this pool now?",
+    "endBody": "Sharers keep what they earned so far. The rest goes back to the funders within about 15 minutes.",
+    "ended": "The pool is ending. Sharers get paid and the rest goes back to the funders.",
+    "endFailed": "Could not end the pool."
   },
   "wallet": {
     "title": "Share earnings",
@@ -88,5 +97,16 @@
     "seeAll": "See all",
     "hide": "Hide",
     "hideTitle": "Hide until a new video to share comes in"
+  },
+  "fundedBy": "Funded by {{names}}",
+  "fundedByMore": "Funded by {{names}} +{{more}}",
+  "settings": {
+    "acceptOthers": "Let others fund Share & earn on my videos",
+    "acceptOthersDesc": "Anyone can put HBD on your videos so people earn by sharing them. You can end such a pool from the video's Share & earn sheet.",
+    "saved": "Setting saved.",
+    "saveFailed": "Could not save the setting."
+  },
+  "notif": {
+    "funded": "@{{user}} put {{amount}} HBD on your video for Share & earn"
   }
 }

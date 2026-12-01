@@ -130,6 +130,7 @@
     }
   }
   &__meta { @include v2.text(meta); color: var(--muted); }
+  &__funders { @include v2.text(meta); color: var(--muted); overflow-wrap: anywhere; }
   &__facts {
     display: flex;
     flex-wrap: wrap;

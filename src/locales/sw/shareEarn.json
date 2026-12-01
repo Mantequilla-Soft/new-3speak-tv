@@ -7,7 +7,7 @@
   "how": {
     "title": "Inavyofanya kazi",
     "step1Title": "Chagua video",
-    "step1": "Watayarishi huweka HBD kwenye video kwa siku {{days}}.",
+    "step1": "Yeyote anaweza kuweka HBD kwenye video kwa siku {{days}}.",
     "step2Title": "Shiriki kiungo chako",
     "step2": "Nakili kiungo chako binafsi na ukichapishe popote.",
     "step3Title": "Pata HBD",
@@ -16,7 +16,7 @@
   "list": {
     "title": "Video za kushiriki",
     "empty": "Hakuna video za kushiriki kwa sasa",
-    "emptySub": "Rudi baadaye. Watayarishi wanaweza kufadhili kushiriki video zao wenyewe.",
+    "emptySub": "Rudi baadaye. Yeyote anaweza kufadhili kushiriki video yoyote.",
     "loadFailed": "Imeshindwa kupakia video za kushiriki.",
     "pool": "Mfuko wa HBD {{amount}}",
     "ends": "Inaisha {{when}}",
@@ -60,7 +60,7 @@
     "min": "Angalau HBD {{min}}",
     "rule1": "Inadumu siku {{days}}.",
     "rule2": "3Speak huchukua {{fee}}% tu ya kinacholipwa.",
-    "rule3": "HBD ambayo hakuna aliyeipata inarudi kwako.",
+    "rule3": "HBD ambayo hakuna aliyeipata inarudi kwa wafadhili, kulingana na kiasi alichoweka kila mmoja.",
     "send": "Fadhili kwa HBD {{amount}}",
     "topUp": "Ongeza HBD {{amount}}",
     "topUpTitle": "Ongeza HBD zaidi",
@@ -75,7 +75,16 @@
     "views": "Matazamo",
     "sharers": "Wanaoshiriki",
     "ends": "Inaisha",
-    "signNote": "Unatia saini uhamisho mmoja wa HBD kwenda @{{account}} kwenye pochi yako."
+    "signNote": "Unatia saini uhamisho mmoja wa HBD kwenda @{{account}} kwenye pochi yako.",
+    "introOther": "Wanaoshiriki video hii hupata HBD kwa matazamo halisi. @{{author}} anawafikia watu wengi zaidi.",
+    "liveOther": "Kushiriki kumefadhiliwa. Watu wanaweza kushiriki video hii sasa.",
+    "rule4": "Wafadhili hawapati mapato kwa kushiriki video hii, na majina yao yanaonyeshwa pamoja na mfuko.",
+    "refused": "Mtayarishi huyu hapokei mifuko ya Shiriki upate kutoka kwa wengine.",
+    "end": "Maliza mfuko huu",
+    "endTitle": "Maliza mfuko huu sasa?",
+    "endBody": "Wanaoshiriki wanabaki na walichopata hadi sasa. Kilichobaki kinarudi kwa wafadhili ndani ya takriban dakika 15.",
+    "ended": "Mfuko unamalizwa. Wanaoshiriki wanalipwa na kilichobaki kinarudi kwa wafadhili.",
+    "endFailed": "Imeshindikana kumaliza mfuko."
   },
   "wallet": {
     "title": "Mapato ya kushiriki",
@@ -88,5 +97,16 @@
     "seeAll": "Tazama zote",
     "hide": "Ficha",
     "hideTitle": "Ficha hadi video mpya ya kushiriki ifike"
+  },
+  "fundedBy": "Imefadhiliwa na {{names}}",
+  "fundedByMore": "Imefadhiliwa na {{names}} +{{more}}",
+  "settings": {
+    "acceptOthers": "Ruhusu wengine wafadhili Shiriki upate kwenye video zangu",
+    "acceptOthersDesc": "Yeyote anaweza kuweka HBD kwenye video zako ili watu wapate mapato kwa kuzishiriki. Unaweza kumaliza mfuko kama huo kutoka kwenye paneli ya Shiriki upate ya video.",
+    "saved": "Mpangilio umehifadhiwa.",
+    "saveFailed": "Imeshindikana kuhifadhi mpangilio."
+  },
+  "notif": {
+    "funded": "@{{user}} ameweka HBD {{amount}} kwenye video yako kwa Shiriki upate"
   }
 }

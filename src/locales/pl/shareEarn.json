@@ -7,7 +7,7 @@
   "how": {
     "title": "Jak to działa",
     "step1Title": "Wybierz film",
-    "step1": "Twórcy wpłacają HBD na film na {{days}} dni.",
+    "step1": "Każdy może wpłacić HBD na film na {{days}} dni.",
     "step2Title": "Udostępnij swój link",
     "step2": "Skopiuj swój osobisty link i opublikuj go gdziekolwiek.",
     "step3Title": "Zarabiaj HBD",
@@ -16,7 +16,7 @@
   "list": {
     "title": "Filmy do udostępnienia",
     "empty": "Teraz nie ma filmów do udostępnienia",
-    "emptySub": "Zajrzyj wkrótce. Twórcy mogą finansować udostępnianie własnych filmów.",
+    "emptySub": "Zajrzyj wkrótce. Każdy może sfinansować udostępnianie dowolnego filmu.",
     "loadFailed": "Nie udało się wczytać filmów do udostępnienia.",
     "pool": "Pula: {{amount}} HBD",
     "ends": "Kończy się {{when}}",
@@ -60,7 +60,7 @@
     "min": "Co najmniej {{min}} HBD",
     "rule1": "Trwa {{days}} dni.",
     "rule2": "3Speak zatrzymuje {{fee}}% tylko z tego, co zostanie wypłacone.",
-    "rule3": "HBD, którego nikt nie zarobi, wraca do Ciebie.",
+    "rule3": "HBD, którego nikt nie zarobi, wraca do fundatorów, według tego, ile każdy wpłacił.",
     "send": "Sfinansuj kwotą {{amount}} HBD",
     "topUp": "Dodaj {{amount}} HBD",
     "topUpTitle": "Dodaj więcej HBD",
@@ -75,7 +75,16 @@
     "views": "Wyświetlenia",
     "sharers": "Udostępniający",
     "ends": "Koniec",
-    "signNote": "Podpisujesz w portfelu jeden przelew HBD do @{{account}}."
+    "signNote": "Podpisujesz w portfelu jeden przelew HBD do @{{account}}.",
+    "introOther": "Osoby, które udostępniają ten film, zarabiają HBD za prawdziwe wyświetlenia. @{{author}} zyskuje większy zasięg.",
+    "liveOther": "Udostępnianie jest sfinansowane. Ludzie mogą już udostępniać ten film.",
+    "rule4": "Fundatorzy nie zarabiają na udostępnianiu tego filmu, a ich nazwy są widoczne przy puli.",
+    "refused": "Ten twórca nie przyjmuje pul Udostępniaj i zarabiaj od innych.",
+    "end": "Zakończ tę pulę",
+    "endTitle": "Zakończyć tę pulę teraz?",
+    "endBody": "Udostępniający zachowują to, co już zarobili. Reszta wraca do fundatorów w ciągu około 15 minut.",
+    "ended": "Pula się kończy. Udostępniający dostają wypłatę, a reszta wraca do fundatorów.",
+    "endFailed": "Nie udało się zakończyć puli."
   },
   "wallet": {
     "title": "Zarobki z udostępniania",
@@ -90,5 +99,16 @@
     "seeAll": "Zobacz wszystkie",
     "hide": "Ukryj",
     "hideTitle": "Ukryj, dopóki nie pojawi się nowy film do udostępnienia"
+  },
+  "fundedBy": "Sfinansowane przez: {{names}}",
+  "fundedByMore": "Sfinansowane przez: {{names}} +{{more}}",
+  "settings": {
+    "acceptOthers": "Pozwól innym finansować Udostępniaj i zarabiaj na moich filmach",
+    "acceptOthersDesc": "Każdy może wpłacić HBD na Twoje filmy, aby ludzie zarabiali na ich udostępnianiu. Taką pulę możesz zakończyć w panelu Udostępniaj i zarabiaj przy filmie.",
+    "saved": "Ustawienie zapisane.",
+    "saveFailed": "Nie udało się zapisać ustawienia."
+  },
+  "notif": {
+    "funded": "Nowa wpłata od @{{user}}: {{amount}} HBD na Twój film w Udostępniaj i zarabiaj"
   }
 }

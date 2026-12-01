@@ -7,7 +7,7 @@
   "how": {
     "title": "Cara kerjanya",
     "step1Title": "Pilih video",
-    "step1": "Kreator menaruh HBD pada video selama {{days}} hari.",
+    "step1": "Siapa pun bisa menaruh HBD pada video selama {{days}} hari.",
     "step2Title": "Bagikan tautanmu",
     "step2": "Salin tautan pribadimu dan unggah di mana saja.",
     "step3Title": "Dapatkan HBD",
@@ -16,7 +16,7 @@
   "list": {
     "title": "Video untuk dibagikan",
     "empty": "Belum ada video untuk dibagikan",
-    "emptySub": "Cek lagi nanti. Kreator bisa mendanai pembagian video mereka sendiri.",
+    "emptySub": "Cek lagi nanti. Siapa pun bisa mendanai pembagian video apa pun.",
     "loadFailed": "Tidak dapat memuat video untuk dibagikan.",
     "pool": "Dana {{amount}} HBD",
     "ends": "Berakhir {{when}}",
@@ -60,7 +60,7 @@
     "min": "Minimal {{min}} HBD",
     "rule1": "Berlangsung {{days}} hari.",
     "rule2": "3Speak mengambil {{fee}}% hanya dari yang dibayarkan.",
-    "rule3": "HBD yang tidak didapat siapa pun kembali kepadamu.",
+    "rule3": "HBD yang tidak didapat siapa pun kembali ke para pendana, sesuai yang dimasukkan masing-masing.",
     "send": "Danai dengan {{amount}} HBD",
     "topUp": "Tambah {{amount}} HBD",
     "topUpTitle": "Tambah HBD lagi",
@@ -75,7 +75,16 @@
     "views": "Tontonan",
     "sharers": "Pembagi",
     "ends": "Berakhir",
-    "signNote": "Kamu menandatangani satu transfer HBD ke @{{account}} di dompetmu."
+    "signNote": "Kamu menandatangani satu transfer HBD ke @{{account}} di dompetmu.",
+    "introOther": "Orang yang membagikan video ini mendapatkan HBD untuk tontonan nyata. Jangkauan @{{author}} jadi lebih luas.",
+    "liveOther": "Berbagi sudah didanai. Orang sekarang bisa membagikan video ini.",
+    "rule4": "Pendana tidak mendapatkan apa pun dari membagikan video ini, dan nama mereka ditampilkan bersama dana.",
+    "refused": "Kreator ini tidak menerima dana Bagikan & dapatkan dari orang lain.",
+    "end": "Akhiri dana ini",
+    "endTitle": "Akhiri dana ini sekarang?",
+    "endBody": "Pembagi tetap menyimpan apa yang sudah mereka dapatkan. Sisanya kembali ke para pendana dalam sekitar 15 menit.",
+    "ended": "Dana sedang diakhiri. Pembagi dibayar dan sisanya kembali ke para pendana.",
+    "endFailed": "Tidak bisa mengakhiri dana."
   },
   "wallet": {
     "title": "Penghasilan berbagi",
@@ -87,5 +96,16 @@
     "seeAll": "Lihat semua",
     "hide": "Sembunyikan",
     "hideTitle": "Sembunyikan sampai ada video baru untuk dibagikan"
+  },
+  "fundedBy": "Didanai oleh {{names}}",
+  "fundedByMore": "Didanai oleh {{names}} +{{more}}",
+  "settings": {
+    "acceptOthers": "Izinkan orang lain mendanai Bagikan & dapatkan di videoku",
+    "acceptOthersDesc": "Siapa pun bisa menaruh HBD pada videomu agar orang mendapatkan HBD dengan membagikannya. Kamu bisa mengakhiri dana seperti itu dari panel Bagikan & dapatkan di video.",
+    "saved": "Pengaturan disimpan.",
+    "saveFailed": "Tidak bisa menyimpan pengaturan."
+  },
+  "notif": {
+    "funded": "@{{user}} menaruh {{amount}} HBD pada videomu untuk Bagikan & dapatkan"
   }
 }

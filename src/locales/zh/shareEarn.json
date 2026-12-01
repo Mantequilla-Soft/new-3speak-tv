@@ -7,7 +7,7 @@
   "how": {
     "title": "如何运作",
     "step1Title": "选一个视频",
-    "step1": "创作者为视频放入 HBD，持续 {{days}} 天。",
+    "step1": "任何人都可以为视频放入 HBD，持续 {{days}} 天。",
     "step2Title": "分享你的链接",
     "step2": "复制你的专属链接，发到任何地方。",
     "step3Title": "赚取 HBD",
@@ -16,7 +16,7 @@
   "list": {
     "title": "可分享的视频",
     "empty": "现在没有可分享的视频",
-    "emptySub": "稍后再来看看。创作者可以为自己的视频出资分享。",
+    "emptySub": "稍后再来看看。任何人都可以为任意视频出资分享。",
     "loadFailed": "无法加载可分享的视频。",
     "pool": "{{amount}} HBD 奖池",
     "ends": "{{when}}结束",
@@ -60,7 +60,7 @@
     "min": "至少 {{min}} HBD",
     "rule1": "持续 {{days}} 天。",
     "rule2": "3Speak 只从发放的部分收取 {{fee}}%。",
-    "rule3": "没人赚到的 HBD 会退还给你。",
+    "rule3": "没人赚到的 HBD 会按各自投入的比例退还给出资者。",
     "send": "投入 {{amount}} HBD",
     "topUp": "追加 {{amount}} HBD",
     "topUpTitle": "追加 HBD",
@@ -75,7 +75,16 @@
     "views": "观看",
     "sharers": "分享者",
     "ends": "结束",
-    "signNote": "你将在钱包中签署一笔转给 @{{account}} 的 HBD 转账。"
+    "signNote": "你将在钱包中签署一笔转给 @{{account}} 的 HBD 转账。",
+    "introOther": "分享此视频的人按真实观看赚取 HBD。@{{author}} 的视频能触达更多人。",
+    "liveOther": "分享已获资助，大家现在可以分享此视频了。",
+    "rule4": "出资者不能通过分享此视频赚取收益，他们的名字会和奖池一起显示。",
+    "refused": "该创作者不接受他人设立的分享赚钱奖池。",
+    "end": "结束此奖池",
+    "endTitle": "现在结束此奖池？",
+    "endBody": "分享者保留目前已赚到的部分。剩余部分会在约 15 分钟内退还给出资者。",
+    "ended": "奖池正在结束。分享者将获得付款，剩余部分退还给出资者。",
+    "endFailed": "无法结束奖池。"
   },
   "wallet": {
     "title": "分享收益",
@@ -87,5 +96,16 @@
     "seeAll": "查看全部",
     "hide": "隐藏",
     "hideTitle": "隐藏，直到有新的可分享视频"
+  },
+  "fundedBy": "出资者：{{names}}",
+  "fundedByMore": "出资者：{{names}} +{{more}}",
+  "settings": {
+    "acceptOthers": "允许他人为我的视频出资分享赚钱",
+    "acceptOthersDesc": "任何人都可以为你的视频放入 HBD，让大家通过分享赚取收益。你可以在视频的分享赚钱面板中结束这类奖池。",
+    "saved": "设置已保存。",
+    "saveFailed": "无法保存设置。"
+  },
+  "notif": {
+    "funded": "@{{user}} 为你的视频放入了 {{amount}} HBD 用于分享赚钱"
   }
 }

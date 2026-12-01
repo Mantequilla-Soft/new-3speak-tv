@@ -5,6 +5,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import HiveAvatar from '../HiveAvatar/HiveAvatar';
 import { Icon } from '../v2/Icon';
 import { formatNotifTime } from '../../utils/notificationHelpers';
+import { formatNumber } from '../../i18n';
 import { respondToCollab } from '../../lib/collabs';
 import { toastIn } from '../../utils/toast';
 import TimelineRow, { RowMeta } from './TimelineRow';
@@ -22,6 +23,8 @@ const TYPES = {
   premiere: { icon: 'live_tv', tone: 'accent' },
   // A stream's clips are cut and ready to post as Shorts (H13); opens /clips.
   stream_clips: { icon: 'content_cut', tone: 'accent' },
+  // Someone else put HBD on one of your videos for Share & earn; opens the video.
+  share_funded: { icon: 'payments', tone: 'accent' },
 };
 
 function message(n, t) {
@@ -32,6 +35,9 @@ function message(n, t) {
     return n.role === 'host'
       ? t('streamClips.notif.host', { count: n.count || 1 })
       : t('streamClips.notif.clipper', { user: n.actor, count: n.count || 1 });
+  }
+  if (n.type === 'share_funded') {
+    return t('shareEarn.notif.funded', { user: n.actor, amount: formatNumber(Number(n.amount) || 0, { maximumFractionDigits: 3 }) });
   }
   return `@${n.actor}`;
 }

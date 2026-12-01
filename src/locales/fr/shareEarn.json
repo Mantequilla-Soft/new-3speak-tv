@@ -7,7 +7,7 @@
   "how": {
     "title": "Comment ça marche",
     "step1Title": "Choisissez une vidéo",
-    "step1": "Les créateurs mettent des HBD sur une vidéo pendant {{days}} jours.",
+    "step1": "Tout le monde peut mettre des HBD sur une vidéo pendant {{days}} jours.",
     "step2Title": "Partagez votre lien",
     "step2": "Copiez votre lien personnel et publiez-le partout.",
     "step3Title": "Gagnez des HBD",
@@ -16,7 +16,7 @@
   "list": {
     "title": "Vidéos à partager",
     "empty": "Aucune vidéo à partager pour le moment",
-    "emptySub": "Revenez bientôt. Les créateurs peuvent financer le partage de leurs propres vidéos.",
+    "emptySub": "Revenez bientôt. Tout le monde peut financer le partage de n'importe quelle vidéo.",
     "loadFailed": "Impossible de charger les vidéos à partager.",
     "pool": "Cagnotte de {{amount}} HBD",
     "ends": "Se termine {{when}}",
@@ -60,7 +60,7 @@
     "min": "Au moins {{min}} HBD",
     "rule1": "Dure {{days}} jours.",
     "rule2": "3Speak garde {{fee}}% uniquement de ce qui est versé.",
-    "rule3": "Les HBD que personne ne gagne vous reviennent.",
+    "rule3": "Les HBD que personne ne gagne reviennent aux financeurs, selon ce que chacun a mis.",
     "send": "Financer avec {{amount}} HBD",
     "topUp": "Ajouter {{amount}} HBD",
     "topUpTitle": "Ajouter des HBD",
@@ -75,7 +75,16 @@
     "views": "Vues",
     "sharers": "Partageurs",
     "ends": "Fin",
-    "signNote": "Vous signez un transfert de HBD vers @{{account}} dans votre portefeuille."
+    "signNote": "Vous signez un transfert de HBD vers @{{account}} dans votre portefeuille.",
+    "introOther": "Ceux qui partagent cette vidéo gagnent des HBD pour de vraies vues. @{{author}} gagne en visibilité.",
+    "liveOther": "Le partage est financé. Les gens peuvent partager cette vidéo dès maintenant.",
+    "rule4": "Les financeurs ne gagnent rien en partageant cette vidéo, et leurs noms sont affichés avec la cagnotte.",
+    "refused": "Ce créateur n'accepte pas les cagnottes Partager et gagner venant d'autres personnes.",
+    "end": "Clôturer cette cagnotte",
+    "endTitle": "Clôturer cette cagnotte maintenant ?",
+    "endBody": "Les partageurs gardent ce qu'ils ont gagné jusqu'ici. Le reste revient aux financeurs dans environ 15 minutes.",
+    "ended": "La cagnotte se clôture. Les partageurs sont payés et le reste revient aux financeurs.",
+    "endFailed": "Impossible de clôturer la cagnotte."
   },
   "wallet": {
     "title": "Gains de partage",
@@ -89,5 +98,16 @@
     "seeAll": "Tout voir",
     "hide": "Masquer",
     "hideTitle": "Masquer jusqu'à l'arrivée d'une nouvelle vidéo à partager"
+  },
+  "fundedBy": "Financé par {{names}}",
+  "fundedByMore": "Financé par {{names}} +{{more}}",
+  "settings": {
+    "acceptOthers": "Autoriser les autres à financer Partager et gagner sur mes vidéos",
+    "acceptOthersDesc": "Tout le monde peut mettre des HBD sur vos vidéos pour que les gens gagnent en les partageant. Vous pouvez clôturer une telle cagnotte depuis le panneau Partager et gagner de la vidéo.",
+    "saved": "Réglage enregistré.",
+    "saveFailed": "Impossible d'enregistrer le réglage."
+  },
+  "notif": {
+    "funded": "@{{user}} a mis {{amount}} HBD sur votre vidéo pour Partager et gagner"
   }
 }

@@ -6,7 +6,11 @@ import { Icon } from '../v2/Icon';
 import DialogShell, { SheetContext } from '../modal/DialogShell';
 import usePostThumb from '../modal/usePostThumb';
 import { transferWithAioha, isLoggedIn } from '../../hive-api/aioha';
-import { useVideoBounty, videoBountyKey, claimShareBounty, loadShareBounties } from '../../lib/shareBountyApi';
+import { useAppStore } from '../../lib/store';
+import {
+  useVideoBounty, videoBountyKey, claimShareBounty, loadShareBounties, endSharePool, funderNames,
+} from '../../lib/shareBountyApi';
+import FundedBy from './FundedBy';
 import { formatNumber, formatTimeAgo } from '../../i18n';
 import { toastIn } from '../../utils/toast';
 import './ShareBounty.scss';
@@ -24,10 +28,14 @@ const hbd = (n) => formatNumber(Number(n) || 0, { maximumFractionDigits: 3 });
 const isActive = (b) => !!b && (b.status ? b.status === 'active' : true) && (!b.endsAt || new Date(b.endsAt).getTime() > Date.now());
 
 /**
- * "Fund sharing" on the creator's own video (Share & earn): an HBD transfer to
- * 3Speak's account with the exact memo the checker gives for this video, then a
- * claim so the pool shows up at once. With a pool already running it shows its
- * status and the same form adds to it (the memo is the same).
+ * "Share & earn" funding on a video: an HBD transfer to 3Speak's account with the
+ * exact memo the checker gives for this video, then a claim so the pool shows up
+ * at once. With a pool already running it shows its status and who funded it, and
+ * the same form adds to it (the memo is the same).
+ *
+ * Anyone can fund any video (owner, 2026-12-01), unless its creator refuses pools
+ * from others (the checker's `acceptsOthers`). On their own video the creator can
+ * end a pool someone else funded: it settles from that moment like any other.
  *
  * The rules (days, fee, minimum) come from the checker's video endpoint, so the
  * sheet never promises anything the server does not apply.
@@ -41,12 +49,17 @@ export default function FundShareModal({ open, onClose, author, permlink, title,
   const [busy, setBusy] = useState(false);
   const [fresh, setFresh] = useState(null);
   const [pending, setPending] = useState(false);
+  const [confirmEnd, setConfirmEnd] = useState(false);
+  const [ending, setEnding] = useState(false);
+  const user = useAppStore((st) => st.user);
+  const me = String(user || '').toLowerCase();
+  const isOwner = !!me && me === String(author || '').toLowerCase().replace(/^@/, '');
 
   // Every open starts clean (state derived from a prop, adjusted during render).
   const [wasOpen, setWasOpen] = useState(open);
   if (open !== wasOpen) {
     setWasOpen(open);
-    if (open) { setTyped(null); setFresh(null); setPending(false); }
+    if (open) { setTyped(null); setFresh(null); setPending(false); setConfirmEnd(false); }
   }
 
   if (!open) return null;
@@ -65,7 +78,11 @@ export default function FundShareModal({ open, onClose, author, permlink, title,
   // Never fund while the checker has Share & earn switched off: nothing would
   // pick the transfer up.
   const switchedOn = data?.enabled === true;
-  const ready = !!(account && memo && switchedOn) && !info.isLoading;
+  // Someone else's video whose creator refuses pools from others: nothing to send.
+  const refused = !isOwner && data && data.acceptsOthers === false;
+  const ready = !!(account && memo && switchedOn) && !info.isLoading && !refused;
+  // The creator can end a pool that holds someone else's money.
+  const canEnd = isOwner && !!bounty && funderNames(bounty).some((n) => n !== me);
   const loadFailed = info.isError || (!info.isLoading && data && !(account && memo && switchedOn));
 
   const fund = async () => {
@@ -95,7 +112,7 @@ export default function FundShareModal({ open, onClose, author, permlink, title,
       setFresh(found);
       setPending(false);
       setTyped(null);
-      toast.success(t('shareEarn.fund.live'));
+      toast.success(isOwner ? t('shareEarn.fund.live') : t('shareEarn.fund.liveOther'));
     } else {
       setPending(true);
       toast.info(t('shareEarn.fund.pending'));
@@ -104,6 +121,23 @@ export default function FundShareModal({ open, onClose, author, permlink, title,
     loadShareBounties({ force: true });
     queryClient.invalidateQueries({ queryKey: videoBountyKey(author, permlink) });
     setBusy(false);
+  };
+
+  const endPool = async () => {
+    if (ending) return;
+    setEnding(true);
+    try {
+      await endSharePool(user, permlink);
+      toast.success(t('shareEarn.fund.ended'));
+      setConfirmEnd(false);
+      loadShareBounties({ force: true });
+      queryClient.invalidateQueries({ queryKey: videoBountyKey(author, permlink) });
+      onClose?.();
+    } catch {
+      toast.error(t('shareEarn.fund.endFailed'));
+    } finally {
+      setEnding(false);
+    }
   };
 
   const buttonText = busy
@@ -116,7 +150,7 @@ export default function FundShareModal({ open, onClose, author, permlink, title,
     <DialogShell
       open
       onClose={onClose}
-      busy={busy}
+      busy={busy || ending}
       side
       tone="accent"
       title={t('shareEarn.fund.title')}
@@ -132,7 +166,7 @@ export default function FundShareModal({ open, onClose, author, permlink, title,
             className="dlg-main"
             trailing="payments"
             onClick={fund}
-            disabled={busy || !ready || tooLow}
+            disabled={busy || ending || !ready || tooLow}
             loading={busy}
           >
             {buttonText}
@@ -146,6 +180,8 @@ export default function FundShareModal({ open, onClose, author, permlink, title,
         <div aria-busy="true" aria-label={t('common.status.loading')}>
           <span className="fund-share__skel" />
         </div>
+      ) : refused ? (
+        <Banner tone="info" icon="block" title={t('shareEarn.fund.refused')} />
       ) : loadFailed ? (
         <Banner tone="warn" title={t('shareEarn.fund.loadFailed')}
           action={<Button variant="secondary" size={32} onClick={() => info.refetch()}>{t('common.actions.retry')}</Button>} />
@@ -162,9 +198,25 @@ export default function FundShareModal({ open, onClose, author, permlink, title,
                 <StatTile label={t('shareEarn.fund.sharers')} value={formatNumber(Number(bounty.sharers) || 0)} />
                 <StatTile label={t('shareEarn.fund.ends')} value={bounty.endsAt ? formatTimeAgo(bounty.endsAt) : '–'} />
               </div>
+              <FundedBy bounty={bounty} className="fund-share__funders" />
+              {canEnd && (confirmEnd ? (
+                <Banner tone="warn" icon="stop_circle" title={t('shareEarn.fund.endTitle')}
+                  action={(
+                    <span className="fund-share__end-actions">
+                      <Button variant="secondary" size={32} onClick={() => setConfirmEnd(false)} disabled={ending}>{t('common.actions.cancel')}</Button>
+                      <Button variant="danger" size={32} onClick={endPool} loading={ending} disabled={ending}>{t('shareEarn.fund.end')}</Button>
+                    </span>
+                  )}>
+                  {t('shareEarn.fund.endBody')}
+                </Banner>
+              ) : (
+                <Button variant="secondary" size={36} icon="stop_circle" className="fund-share__end" onClick={() => setConfirmEnd(true)} disabled={busy}>
+                  {t('shareEarn.fund.end')}
+                </Button>
+              ))}
             </>
           ) : (
-            <p className="fund-share__intro">{t('shareEarn.fund.intro')}</p>
+            <p className="fund-share__intro">{isOwner ? t('shareEarn.fund.intro') : t('shareEarn.fund.introOther', { author })}</p>
           )}
 
           {pending && <Banner tone="info" icon="schedule" title={t('shareEarn.fund.pending')} />}
@@ -187,6 +239,7 @@ export default function FundShareModal({ open, onClose, author, permlink, title,
               <li><Icon name="schedule" size={18} />{t('shareEarn.fund.rule1', { days })}</li>
               <li><Icon name="payments" size={18} />{t('shareEarn.fund.rule2', { fee: formatNumber(feePct, { maximumFractionDigits: 1 }) })}</li>
               <li><Icon name="redeem" size={18} />{t('shareEarn.fund.rule3')}</li>
+              <li><Icon name="person" size={18} />{t('shareEarn.fund.rule4')}</li>
             </ul>
           </div>
         </>

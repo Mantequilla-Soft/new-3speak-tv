@@ -7,7 +7,7 @@
   "how": {
     "title": "Zo werkt het",
     "step1Title": "Kies een video",
-    "step1": "Makers zetten {{days}} dagen HBD op een video.",
+    "step1": "Iedereen kan {{days}} dagen HBD op een video zetten.",
     "step2Title": "Deel je link",
     "step2": "Kopieer je persoonlijke link en plaats hem overal.",
     "step3Title": "Verdien HBD",
@@ -16,7 +16,7 @@
   "list": {
     "title": "Video's om te delen",
     "empty": "Nu geen video's om te delen",
-    "emptySub": "Kom snel terug. Makers kunnen het delen van hun eigen video's financieren.",
+    "emptySub": "Kom snel terug. Iedereen kan het delen van elke video financieren.",
     "loadFailed": "De video's om te delen konden niet worden geladen.",
     "pool": "Pot van {{amount}} HBD",
     "ends": "Eindigt {{when}}",
@@ -60,7 +60,7 @@
     "min": "Minstens {{min}} HBD",
     "rule1": "Loopt {{days}} dagen.",
     "rule2": "3Speak houdt {{fee}}% alleen van wat wordt uitbetaald.",
-    "rule3": "HBD die niemand verdient, gaat terug naar jou.",
+    "rule3": "HBD die niemand verdient, gaat terug naar de financiers, naar wat ieder heeft ingelegd.",
     "send": "Financier met {{amount}} HBD",
     "topUp": "{{amount}} HBD toevoegen",
     "topUpTitle": "Meer HBD toevoegen",
@@ -75,7 +75,16 @@
     "views": "Weergaven",
     "sharers": "Delers",
     "ends": "Eindigt",
-    "signNote": "Je ondertekent één HBD-overboeking naar @{{account}} in je wallet."
+    "signNote": "Je ondertekent één HBD-overboeking naar @{{account}} in je wallet.",
+    "introOther": "Wie deze video deelt, verdient HBD voor echte weergaven. @{{author}} krijgt meer bereik.",
+    "liveOther": "Delen is gefinancierd. Mensen kunnen deze video nu delen.",
+    "rule4": "Financiers verdienen niet aan het delen van deze video, en hun namen staan bij de pot.",
+    "refused": "Deze maker neemt geen Delen-&-verdienen-potten van anderen aan.",
+    "end": "Deze pot beëindigen",
+    "endTitle": "Deze pot nu beëindigen?",
+    "endBody": "Delers houden wat ze tot nu toe hebben verdiend. De rest gaat binnen ongeveer 15 minuten terug naar de financiers.",
+    "ended": "De pot wordt beëindigd. Delers worden betaald en de rest gaat terug naar de financiers.",
+    "endFailed": "Kon de pot niet beëindigen."
   },
   "wallet": {
     "title": "Verdiensten met delen",
@@ -88,5 +97,16 @@
     "seeAll": "Alles bekijken",
     "hide": "Verbergen",
     "hideTitle": "Verbergen tot er een nieuwe video om te delen bijkomt"
+  },
+  "fundedBy": "Gefinancierd door {{names}}",
+  "fundedByMore": "Gefinancierd door {{names}} +{{more}}",
+  "settings": {
+    "acceptOthers": "Anderen Delen & verdienen laten financieren op mijn video's",
+    "acceptOthersDesc": "Iedereen kan HBD op je video's zetten, zodat mensen verdienen door ze te delen. Je kunt zo'n pot beëindigen via het Delen-&-verdienen-paneel van de video.",
+    "saved": "Instelling opgeslagen.",
+    "saveFailed": "Kon de instelling niet opslaan."
+  },
+  "notif": {
+    "funded": "@{{user}} heeft {{amount}} HBD op je video gezet voor Delen & verdienen"
   }
 }

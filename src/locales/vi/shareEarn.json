@@ -7,7 +7,7 @@
   "how": {
     "title": "Cách hoạt động",
     "step1Title": "Chọn một video",
-    "step1": "Nhà sáng tạo đặt HBD vào video trong {{days}} ngày.",
+    "step1": "Bất kỳ ai cũng có thể đặt HBD vào video trong {{days}} ngày.",
     "step2Title": "Chia sẻ liên kết của bạn",
     "step2": "Sao chép liên kết cá nhân và đăng ở bất cứ đâu.",
     "step3Title": "Kiếm HBD",
@@ -16,7 +16,7 @@
   "list": {
     "title": "Video để chia sẻ",
     "empty": "Hiện chưa có video để chia sẻ",
-    "emptySub": "Hãy quay lại sau. Nhà sáng tạo có thể tài trợ chia sẻ cho video của chính họ.",
+    "emptySub": "Hãy quay lại sau. Bất kỳ ai cũng có thể tài trợ chia sẻ cho bất kỳ video nào.",
     "loadFailed": "Không thể tải video để chia sẻ.",
     "pool": "Quỹ {{amount}} HBD",
     "ends": "Kết thúc {{when}}",
@@ -60,7 +60,7 @@
     "min": "Ít nhất {{min}} HBD",
     "rule1": "Kéo dài {{days}} ngày.",
     "rule2": "3Speak giữ {{fee}}% chỉ trên phần được chi trả.",
-    "rule3": "HBD không ai kiếm được sẽ trả lại cho bạn.",
+    "rule3": "HBD không ai kiếm được sẽ trả lại cho người tài trợ, theo phần mỗi người đã góp.",
     "send": "Tài trợ {{amount}} HBD",
     "topUp": "Thêm {{amount}} HBD",
     "topUpTitle": "Thêm HBD",
@@ -75,7 +75,16 @@
     "views": "Lượt xem",
     "sharers": "Người chia sẻ",
     "ends": "Kết thúc",
-    "signNote": "Bạn ký một lệnh chuyển HBD tới @{{account}} trong ví của mình."
+    "signNote": "Bạn ký một lệnh chuyển HBD tới @{{account}} trong ví của mình.",
+    "introOther": "Người chia sẻ video này kiếm HBD cho lượt xem thật. @{{author}} có thêm lượt tiếp cận.",
+    "liveOther": "Đã tài trợ chia sẻ. Mọi người có thể chia sẻ video này ngay.",
+    "rule4": "Người tài trợ không kiếm tiền từ việc chia sẻ video này, và tên của họ được hiển thị cùng quỹ.",
+    "refused": "Nhà sáng tạo này không nhận quỹ Chia sẻ & kiếm tiền từ người khác.",
+    "end": "Kết thúc quỹ này",
+    "endTitle": "Kết thúc quỹ này ngay?",
+    "endBody": "Người chia sẻ giữ phần đã kiếm được đến giờ. Phần còn lại trả về người tài trợ trong khoảng 15 phút.",
+    "ended": "Quỹ đang kết thúc. Người chia sẻ được trả tiền và phần còn lại trả về người tài trợ.",
+    "endFailed": "Không thể kết thúc quỹ."
   },
   "wallet": {
     "title": "Thu nhập chia sẻ",
@@ -87,5 +96,16 @@
     "seeAll": "Xem tất cả",
     "hide": "Ẩn",
     "hideTitle": "Ẩn cho đến khi có video mới để chia sẻ"
+  },
+  "fundedBy": "Tài trợ bởi {{names}}",
+  "fundedByMore": "Tài trợ bởi {{names}} +{{more}}",
+  "settings": {
+    "acceptOthers": "Cho phép người khác tài trợ Chia sẻ & kiếm tiền trên video của tôi",
+    "acceptOthersDesc": "Bất kỳ ai cũng có thể đặt HBD vào video của bạn để mọi người kiếm tiền khi chia sẻ. Bạn có thể kết thúc quỹ như vậy từ bảng Chia sẻ & kiếm tiền của video.",
+    "saved": "Đã lưu cài đặt.",
+    "saveFailed": "Không thể lưu cài đặt."
+  },
+  "notif": {
+    "funded": "@{{user}} đã đặt {{amount}} HBD vào video của bạn cho Chia sẻ & kiếm tiền"
   }
 }

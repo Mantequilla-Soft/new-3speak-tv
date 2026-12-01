@@ -7,7 +7,7 @@
   "how": {
     "title": "Nasıl çalışır",
     "step1Title": "Bir video seç",
-    "step1": "İçerik üreticileri bir videoya {{days}} gün için HBD koyar.",
+    "step1": "Herkes bir videoya {{days}} gün için HBD koyabilir.",
     "step2Title": "Bağlantını paylaş",
     "step2": "Kişisel bağlantını kopyala ve her yerde paylaş.",
     "step3Title": "HBD kazan",
@@ -16,7 +16,7 @@
   "list": {
     "title": "Paylaşılacak videolar",
     "empty": "Şu anda paylaşılacak video yok",
-    "emptySub": "Yakında tekrar bak. İçerik üreticileri kendi videolarının paylaşımını fonlayabilir.",
+    "emptySub": "Yakında tekrar bak. Herkes herhangi bir videonun paylaşımını fonlayabilir.",
     "loadFailed": "Paylaşılacak videolar yüklenemedi.",
     "pool": "{{amount}} HBD havuz",
     "ends": "{{when}} bitiyor",
@@ -60,7 +60,7 @@
     "min": "En az {{min}} HBD",
     "rule1": "{{days}} gün sürer.",
     "rule2": "3Speak yalnızca ödenen kısmın %{{fee}} kadarını alır.",
-    "rule3": "Kimsenin kazanmadığı HBD sana geri döner.",
+    "rule3": "Kimsenin kazanmadığı HBD, herkesin koyduğu miktara göre fonlayanlara geri döner.",
     "send": "{{amount}} HBD ile fonla",
     "topUp": "{{amount}} HBD ekle",
     "topUpTitle": "Daha fazla HBD ekle",
@@ -75,7 +75,16 @@
     "views": "İzlenme",
     "sharers": "Paylaşanlar",
     "ends": "Bitiş",
-    "signNote": "Cüzdanında @{{account}} hesabına tek bir HBD transferi imzalarsın."
+    "signNote": "Cüzdanında @{{account}} hesabına tek bir HBD transferi imzalarsın.",
+    "introOther": "Bu videoyu paylaşanlar gerçek izlenmeler için HBD kazanır. @{{author}} daha fazla kişiye ulaşır.",
+    "liveOther": "Paylaşım fonlandı. İnsanlar artık bu videoyu paylaşabilir.",
+    "rule4": "Fonlayanlar bu videoyu paylaşarak kazanmaz ve adları havuzla birlikte gösterilir.",
+    "refused": "Bu içerik üreticisi başkalarından Paylaş ve kazan havuzu kabul etmiyor.",
+    "end": "Bu havuzu bitir",
+    "endTitle": "Bu havuz şimdi bitirilsin mi?",
+    "endBody": "Paylaşanlar şimdiye kadar kazandıklarını korur. Kalanı yaklaşık 15 dakika içinde fonlayanlara geri döner.",
+    "ended": "Havuz bitiriliyor. Paylaşanlara ödeme yapılır ve kalanı fonlayanlara geri döner.",
+    "endFailed": "Havuz bitirilemedi."
   },
   "wallet": {
     "title": "Paylaşım kazançları",
@@ -88,5 +97,16 @@
     "seeAll": "Tümünü gör",
     "hide": "Gizle",
     "hideTitle": "Paylaşılacak yeni bir video gelene kadar gizle"
+  },
+  "fundedBy": "Fonlayan: {{names}}",
+  "fundedByMore": "Fonlayan: {{names}} +{{more}}",
+  "settings": {
+    "acceptOthers": "Başkaları videolarımda Paylaş ve kazan'ı fonlayabilsin",
+    "acceptOthersDesc": "Herkes videolarına HBD koyabilir, böylece insanlar onları paylaşarak kazanır. Böyle bir havuzu videonun Paylaş ve kazan panelinden bitirebilirsin.",
+    "saved": "Ayar kaydedildi.",
+    "saveFailed": "Ayar kaydedilemedi."
+  },
+  "notif": {
+    "funded": "@{{user}}, Paylaş ve kazan için videona {{amount}} HBD koydu"
   }
 }
