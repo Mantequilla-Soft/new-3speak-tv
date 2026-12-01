@@ -6,8 +6,8 @@
     "advertising": "L'un d'eux est la <b>publicité</b>. Lorsqu'elle est activée, une régie publicitaire externe charge son propre code sur la page et peut stocker des données que nous ne contrôlons pas. C'est pourquoi il s'agit d'un choix séparé, jamais associé à autre chose."
   },
   "noAds": {
-    "intro": "3Speak conserve votre connexion et les paramètres que vous choisissez dans votre navigateur — c'est ce qui fait fonctionner le site. Nous n'utilisons <b>aucun cookie de suivi et aucun outil d'analyse tiers</b>. La seule chose que regarder une vidéo peut enregistrer sur votre appareil, c'est l'endroit où vous vous êtes arrêté — et c'est le seul choix facultatif ci-dessous.",
-    "optional": "Le seul élément facultatif : nous pouvons mémoriser <b>où vous vous êtes arrêté dans chaque vidéo</b> pour reprendre la lecture. Cette information ne quitte jamais votre appareil."
+    "intro": "3Speak conserve votre connexion et les paramètres que vous choisissez dans votre navigateur — c'est ce qui fait fonctionner le site. Nous n'utilisons <b>aucun cookie de suivi et aucun outil d'analyse tiers</b>. Regarder des vidéos n'enregistre rien d'autre sur votre appareil, sauf si vous l'autorisez ci-dessous.",
+    "optional": "La partie facultative : nous pouvons retenir <b>l'endroit où vous vous êtes arrêté dans chaque vidéo</b>, pour reprendre la lecture, et <b>les publicités vues au cours des 15 dernières minutes</b>, pour que la même ne revienne pas sans cesse."
   },
   "details": {
     "essentialTitle": "Essentiel (toujours activé)",
@@ -21,14 +21,15 @@
     "optionalTitle": "Facultatif — à vous de choisir",
     "optional": {
       "playback": "La position de lecture de chaque vidéo, pour reprendre là où vous vous êtes arrêté",
+      "adsSeen": "Lesquelles de nos propres publicités vous avez vues au cours des 15 dernières minutes, pour que la même ne revienne pas sans cesse",
       "advertising": "Publicité : le code d'une régie publicitaire externe, et tout ce qu'elle stocke sur votre appareil pour compter et limiter les publicités qui vous sont affichées"
     },
-    "noteWithAds": "Si vous les laissez désactivés, les positions de lecture ne sont plus enregistrées, celles déjà stockées sont supprimées, et aucun code publicitaire n'est chargé. Vous pouvez changer d'avis à tout moment.",
-    "noteNoAds": "Choisir « Essentiel uniquement » arrête l'enregistrement des positions de lecture et supprime celles déjà stockées. Vous pouvez changer d'avis à tout moment — choisir « Accepter » le réactive immédiatement."
+    "noteWithAds": "Si vous les laissez désactivés, les positions de lecture et la liste des publicités ne sont plus enregistrées, celles déjà stockées sont supprimées, et aucun code publicitaire n'est chargé. Vous pouvez changer d'avis à tout moment.",
+    "noteNoAds": "Choisir « Essentiel uniquement » arrête l'enregistrement des positions de lecture et de la liste des publicités, et supprime celles déjà stockées. Vous pouvez changer d'avis à tout moment. Choisir « Accepter » le réactive immédiatement."
   },
   "toggles": {
-    "resumeTitle": "Reprendre la lecture",
-    "resumeDesc": "Mémoriser où vous vous êtes arrêté dans chaque vidéo. Reste sur votre appareil.",
+    "resumeTitle": "Reprendre la lecture, moins de publicités répétées",
+    "resumeDesc": "Mémoriser où vous vous êtes arrêté dans chaque vidéo, et lesquelles de nos publicités vous avez vues au cours des 15 dernières minutes.",
     "advertisingTitle": "Publicité",
     "advertisingDesc": "Autoriser une régie publicitaire externe à charger son code et à stocker ce dont elle a besoin."
   },

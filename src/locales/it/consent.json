@@ -6,8 +6,8 @@
     "advertising": "Una di queste è la <b>pubblicità</b>. Quando è attiva, un'azienda pubblicitaria esterna carica il proprio codice sulla pagina e può memorizzare dati che non controlliamo. Per questo è una scelta separata e non è mai abbinata ad altro."
   },
   "noAds": {
-    "intro": "3Speak conserva nel tuo browser il tuo accesso e le impostazioni che scegli — è ciò che fa funzionare il sito. Non usiamo <b>cookie di tracciamento né strumenti di analisi di terze parti</b>. L'unica cosa che guardare un video può salvare sul tuo dispositivo è il punto in cui ti sei fermato — ed è l'unica scelta facoltativa qui sotto.",
-    "optional": "L'unica cosa facoltativa: possiamo ricordare <b>il punto in cui ti sei fermato in ogni video</b>, così la riproduzione riprende da lì. Questa informazione non lascia mai il tuo dispositivo."
+    "intro": "3Speak conserva nel tuo browser il tuo accesso e le impostazioni che scegli — è ciò che fa funzionare il sito. Non usiamo <b>cookie di tracciamento né strumenti di analisi di terze parti</b>. Guardare i video non salva nient'altro sul tuo dispositivo, a meno che tu non lo consenta qui sotto.",
+    "optional": "La parte facoltativa: possiamo ricordare <b>il punto in cui ti sei fermato in ogni video</b>, così la riproduzione riprende, e <b>quali annunci hai visto negli ultimi 15 minuti</b>, così lo stesso annuncio non torna di continuo."
   },
   "details": {
     "essentialTitle": "Essenziali (sempre attivi)",
@@ -21,14 +21,15 @@
     "optionalTitle": "Facoltativi — a tua scelta",
     "optional": {
       "playback": "La posizione di riproduzione di ogni video, così puoi riprendere da dove ti eri fermato",
+      "adsSeen": "Quali dei nostri annunci hai visto negli ultimi 15 minuti, così lo stesso non torna di continuo",
       "advertising": "Pubblicità: il codice di un'azienda pubblicitaria esterna e tutto ciò che memorizza sul tuo dispositivo per contare e limitare gli annunci che ti vengono mostrati"
     },
-    "noteWithAds": "Se li lasci disattivati, le posizioni di riproduzione non vengono salvate, quelle già memorizzate vengono eliminate e nessun codice pubblicitario viene caricato. Puoi cambiare idea in qualsiasi momento.",
-    "noteNoAds": "Scegliendo “Solo essenziali” le posizioni di riproduzione non vengono più salvate e quelle già memorizzate vengono eliminate. Puoi cambiare idea in qualsiasi momento — scegliendo “Accetta” la funzione si riattiva subito."
+    "noteWithAds": "Se li lasci disattivati, le posizioni di riproduzione e l'elenco degli annunci non vengono salvati, quelli già memorizzati vengono eliminati e nessun codice pubblicitario viene caricato. Puoi cambiare idea in qualsiasi momento.",
+    "noteNoAds": "Scegliendo “Solo essenziali” le posizioni di riproduzione e l'elenco degli annunci non vengono più salvati e quelli già memorizzati vengono eliminati. Puoi cambiare idea in qualsiasi momento. Scegliendo “Accetta” la funzione si riattiva subito."
   },
   "toggles": {
-    "resumeTitle": "Riprendi la riproduzione",
-    "resumeDesc": "Ricorda il punto in cui ti sei fermato in ogni video. Resta sul tuo dispositivo.",
+    "resumeTitle": "Riprendi la riproduzione, meno annunci ripetuti",
+    "resumeDesc": "Ricorda il punto in cui ti sei fermato in ogni video e quali dei nostri annunci hai visto negli ultimi 15 minuti.",
     "advertisingTitle": "Pubblicità",
     "advertisingDesc": "Consenti a un'azienda pubblicitaria esterna di caricare il proprio codice e memorizzare ciò che le serve."
   },

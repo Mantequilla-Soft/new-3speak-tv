@@ -6,8 +6,8 @@
     "advertising": "Een daarvan is <b>advertenties</b>. Als dit aanstaat, laadt een extern advertentiebedrijf zijn eigen code op de pagina en kan het dingen opslaan waar wij geen controle over hebben. Daarom is het een aparte keuze en wordt het nooit met iets anders gecombineerd."
   },
   "noAds": {
-    "intro": "3Speak bewaart je login en de instellingen die je kiest in je browser — daardoor werkt de site. We gebruiken <b>geen trackingcookies en geen analytics van derden</b>. Het enige dat het kijken van een video op je apparaat kan opslaan, is waar je gebleven was — en dat is de enige optionele keuze hieronder.",
-    "optional": "Het enige optionele: we kunnen onthouden <b>waar je in elke video gebleven was</b>, zodat het afspelen daar verdergaat. Dit verlaat je apparaat nooit."
+    "intro": "3Speak bewaart je login en de instellingen die je kiest in je browser — daardoor werkt de site. We gebruiken <b>geen trackingcookies en geen analytics van derden</b>. Video's kijken slaat verder niets op je apparaat op, tenzij je het hieronder toestaat.",
+    "optional": "Het optionele deel: we kunnen onthouden <b>waar je in elke video gebleven was</b>, zodat het afspelen verdergaat, en <b>welke advertenties je de afgelopen 15 minuten zag</b>, zodat dezelfde niet steeds terugkomt."
   },
   "details": {
     "essentialTitle": "Essentieel (altijd aan)",
@@ -21,14 +21,15 @@
     "optionalTitle": "Optioneel — jouw keuze",
     "optional": {
       "playback": "Afspeelpositie per video, zodat je verder kunt waar je gebleven was",
+      "adsSeen": "Welke van onze eigen advertenties je de afgelopen 15 minuten zag, zodat dezelfde niet steeds terugkomt",
       "advertising": "Advertenties: de code van een extern advertentiebedrijf, en alles wat het op je apparaat opslaat om de advertenties die je te zien krijgt te tellen en te beperken"
     },
-    "noteWithAds": "Als je deze uit laat, worden afspeelposities niet meer opgeslagen en worden al opgeslagen posities verwijderd, en wordt er helemaal geen advertentiecode geladen. Je kunt op elk moment van gedachten veranderen.",
-    "noteNoAds": "Als je “Alleen essentieel” kiest, worden afspeelposities niet meer opgeslagen en worden al opgeslagen posities verwijderd. Je kunt op elk moment van gedachten veranderen — als je “Accepteren” kiest, staat het meteen weer aan."
+    "noteWithAds": "Als je deze uit laat, worden afspeelposities en de advertentielijst niet meer opgeslagen, wordt wat al is opgeslagen verwijderd en wordt er helemaal geen advertentiecode geladen. Je kunt op elk moment van gedachten veranderen.",
+    "noteNoAds": "Als je “Alleen essentieel” kiest, worden afspeelposities en de advertentielijst niet meer opgeslagen en wordt wat al is opgeslagen verwijderd. Je kunt op elk moment van gedachten veranderen. Als je “Accepteren” kiest, staat het meteen weer aan."
   },
   "toggles": {
-    "resumeTitle": "Afspelen hervatten",
-    "resumeDesc": "Onthoud waar je in elke video gebleven was. Blijft op je apparaat.",
+    "resumeTitle": "Afspelen hervatten, minder herhaalde advertenties",
+    "resumeDesc": "Onthoud waar je in elke video gebleven was, en welke van onze advertenties je de afgelopen 15 minuten zag.",
     "advertisingTitle": "Advertenties",
     "advertisingDesc": "Laat een extern advertentiebedrijf zijn code laden en opslaan wat het nodig heeft."
   },

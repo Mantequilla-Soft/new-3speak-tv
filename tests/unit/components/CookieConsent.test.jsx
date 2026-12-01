@@ -78,6 +78,8 @@ describe('the consent banner without third-party ads', () => {
     expect(screen.getByText('Essential (always on)')).toBeInTheDocument()
     expect(screen.getByText('Your login session')).toBeInTheDocument()
     expect(screen.getByText(/Playback position per video/)).toBeInTheDocument()
+    // The recently-seen ad list is optional storage too (2026-12-01).
+    expect(screen.getByText(/Which of our own ads you saw in the last 15 minutes/)).toBeInTheDocument()
     expect(screen.queryByText(/an outside advertising company's code/)).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Hide details' }))
     expect(screen.queryByText('Your login session')).not.toBeInTheDocument()

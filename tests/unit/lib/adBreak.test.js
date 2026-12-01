@@ -9,6 +9,7 @@ import {
   recentAdKeys,
   rememberAdSeen,
   rememberAdSeenFor,
+  clearRecentAds,
   adCapId,
   AD_COUNTDOWN_FROM,
   AD_BILLABLE_SECONDS,
@@ -47,6 +48,7 @@ async function midRoll(extra = {}, info = {}) {
 }
 
 beforeEach(() => {
+  clearRecentAds()
   localStorage.clear()
 })
 afterEach(() => vi.useRealTimers())
@@ -73,6 +75,35 @@ describe('recently seen ads', () => {
     expect(recentAdKeys().sort()).toEqual(['long', 'ticker-1', 'zero'])
     vi.advanceTimersByTime(2000)
     expect(recentAdKeys().sort()).toEqual(['long', 'zero'])
+  })
+
+  it('without storage consent the list still caps this tab, from memory', () => {
+    // The consent guard drops the write: model it as a setItem that stores nothing.
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => undefined)
+    rememberAdSeen('m1')
+    rememberAdSeenFor(5, 'm2')
+    expect(localStorage.getItem('3speak-ads-seen')).toBeNull()
+    expect(recentAdKeys().sort()).toEqual(['m1', 'm2'])
+  })
+
+  it('with storage it is saved for the next page too', () => {
+    rememberAdSeen('s1')
+    expect(Object.keys(JSON.parse(localStorage.getItem('3speak-ads-seen')))).toEqual(['s1'])
+  })
+
+  it('merges what an earlier page saved with this tab, keeping the latest time', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(Date.UTC(2026, 9, 22, 12))
+    localStorage.setItem('3speak-ads-seen', JSON.stringify({ old: Date.now() - 60000 }))
+    rememberAdSeen('new')
+    expect(recentAdKeys().sort()).toEqual(['new', 'old'])
+  })
+
+  it('clearRecentAds forgets memory and storage', () => {
+    rememberAdSeen('c1')
+    clearRecentAds()
+    expect(recentAdKeys()).toEqual([])
+    expect(localStorage.getItem('3speak-ads-seen')).toBeNull()
   })
 
   it('survives corrupt storage and storage that throws', () => {

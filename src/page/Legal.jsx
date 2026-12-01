@@ -188,11 +188,13 @@ export default function Legal() {
           <section className="legal-card" id="legal-browser">
             <h2>3. What we store in your browser</h2>
             <p>
-              We keep your login, the settings you choose (theme, volume, language, subtitles, feed
-              preferences) and, if you allow it, where you left off in each video, all in your
-              browser's local storage. None of this is advertising or tracking, and the video-resume
-              data never leaves your device. You control the optional part through the cookie banner
-              shown on your first visit. See the banner's “What exactly is stored?” for the full list.
+              We keep your login and the settings you choose (theme, volume, language, subtitles, feed
+              preferences) in your browser's local storage. If you allow it, we also keep where you
+              left off in each video, and which of our own ads you saw in the last 15 minutes so the
+              same ad doesn't keep coming back. None of this is tracking. The video-resume data never
+              leaves your device. The ad list is only sent along when an ad is picked, so you get a
+              different one. You control the optional part through the cookie banner shown on your
+              first visit. See the banner's “What exactly is stored?” for the full list.
             </p>
           </section>
 

@@ -6,8 +6,8 @@
     "advertising": "Salah satunya adalah <b>iklan</b>. Jika aktif, perusahaan periklanan pihak luar memuat kodenya sendiri di halaman ini dan dapat menyimpan hal-hal yang tidak kami kendalikan. Karena itu, ini menjadi pilihan terpisah dan tidak pernah digabung dengan hal lain."
   },
   "noAds": {
-    "intro": "3Speak menyimpan sesi login dan pengaturan yang kamu pilih di browsermu — itulah yang membuat situs ini berfungsi. Kami <b>tidak memakai cookie pelacak maupun analitik pihak ketiga</b>. Satu-satunya hal yang bisa disimpan ke perangkatmu saat menonton video adalah posisi terakhir tontonanmu — dan itulah satu pilihan opsional di bawah.",
-    "optional": "Satu hal opsional: kami bisa mengingat <b>posisi terakhir tontonanmu di setiap video</b> agar pemutaran bisa dilanjutkan. Data ini tidak pernah keluar dari perangkatmu."
+    "intro": "3Speak menyimpan sesi login dan pengaturan yang kamu pilih di browsermu — itulah yang membuat situs ini berfungsi. Kami <b>tidak memakai cookie pelacak maupun analitik pihak ketiga</b>. Menonton video tidak menyimpan apa pun lagi di perangkatmu, kecuali kamu mengizinkannya di bawah.",
+    "optional": "Bagian opsionalnya: kami bisa mengingat <b>posisi terakhir tontonanmu di setiap video</b>, agar pemutaran berlanjut, dan <b>iklan yang kamu lihat dalam 15 menit terakhir</b>, agar iklan yang sama tidak terus muncul."
   },
   "details": {
     "essentialTitle": "Wajib (selalu aktif)",
@@ -21,14 +21,15 @@
     "optionalTitle": "Opsional — pilihanmu",
     "optional": {
       "playback": "Posisi pemutaran per video, agar kamu bisa melanjutkan dari posisi terakhir",
+      "adsSeen": "Iklan kami yang kamu lihat dalam 15 menit terakhir, agar iklan yang sama tidak terus muncul",
       "advertising": "Iklan: kode dari perusahaan periklanan pihak luar, beserta apa pun yang disimpannya di perangkatmu untuk menghitung dan membatasi iklan yang ditampilkan kepadamu"
     },
-    "noteWithAds": "Jika keduanya dibiarkan nonaktif, posisi pemutaran tidak akan disimpan dan yang sudah tersimpan akan dihapus, serta tidak ada kode iklan yang dimuat sama sekali. Kamu bisa berubah pikiran kapan saja.",
-    "noteNoAds": "Memilih “Wajib saja” menghentikan penyimpanan posisi pemutaran dan menghapus yang sudah tersimpan. Kamu bisa berubah pikiran kapan saja — memilih “Terima” langsung mengaktifkannya kembali."
+    "noteWithAds": "Jika keduanya dibiarkan nonaktif, posisi pemutaran dan daftar iklan tidak akan disimpan, yang sudah tersimpan akan dihapus, dan tidak ada kode iklan yang dimuat sama sekali. Kamu bisa berubah pikiran kapan saja.",
+    "noteNoAds": "Memilih “Wajib saja” menghentikan penyimpanan posisi pemutaran dan daftar iklan, serta menghapus yang sudah tersimpan. Kamu bisa berubah pikiran kapan saja. Memilih “Terima” langsung mengaktifkannya kembali."
   },
   "toggles": {
-    "resumeTitle": "Lanjutkan pemutaran",
-    "resumeDesc": "Ingat posisi terakhir tontonanmu di setiap video. Tetap di perangkatmu.",
+    "resumeTitle": "Lanjutkan pemutaran, lebih sedikit iklan berulang",
+    "resumeDesc": "Ingat posisi terakhir tontonanmu di setiap video, dan iklan kami yang kamu lihat dalam 15 menit terakhir.",
     "advertisingTitle": "Iklan",
     "advertisingDesc": "Izinkan perusahaan periklanan pihak luar memuat kodenya dan menyimpan apa yang dibutuhkannya."
   },
