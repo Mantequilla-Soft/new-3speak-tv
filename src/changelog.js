@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.216',
+    category: 'general',
+    date: '2026-12-01',
+    summary: "The cookie banner now also asks before saving which ads you saw recently, so if you accepted it before, you'll see it once more.",
+  },
+  {
     version: '2.0.215',
     category: 'general',
     date: '2026-12-01',
