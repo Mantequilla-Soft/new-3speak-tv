@@ -65,7 +65,7 @@
       "row": "3Speak Pro 1日分、自分用またはギフトに"
     },
     "cosmetic": {
-      "row": "名前の色、バッジ、フレーム、テーマ"
+      "row": "名前の色、バッジ、アバターフレーム"
     },
     "streakfreeze": {
       "row": "ログインしなかった日をフリーズする"
@@ -98,17 +98,29 @@
     "gifted": "@{{user}} さんに{{name}}を贈りました。",
     "wear": "つける",
     "wearNamed": "{{name}}をつける",
+    "each": "各{{n}}ポイント",
+    "owned": "所持",
+    "wearing": "着用中",
+    "takeOffNamed": "{{name}}を外す",
+    "needMore": "あと{{n}}ポイント必要です。",
     "kinds": {
       "color": "名前の色",
       "badge": "バッジ",
       "frame": "アバターフレーム",
-      "theme": "プロフィールテーマ"
+      "frameAnimated": "アニメーションフレーム"
     },
     "where": {
-      "color": "ライブチャットでのあなたの名前。",
+      "color": "ライブ<b>チャット</b>でのあなたの名前。",
       "badge": "ライブチャットとプロフィールで名前の横に表示。",
       "frame": "プロフィールの写真のまわりに表示。",
-      "theme": "プロフィールページの色。"
+      "frameAnimated": "プロフィールとライブチャットであなたの写真の周りで動きます。"
+    },
+    "tryOn": {
+      "title": "試してみる",
+      "hint": "スタイルをタップすると自分に付けた様子を見られます。支払うまで購入はされません。",
+      "reset": "リセット",
+      "tryNamed": "{{name}}を試す",
+      "you": "あなた"
     }
   },
   "cosmetics": {
@@ -121,12 +133,58 @@
     "badge-star": "星",
     "badge-diamond": "ダイヤモンド",
     "badge-crown": "王冠",
+    "badge-rocket": "ロケット",
+    "badge-alien": "エイリアン",
+    "badge-robot": "ロボット",
+    "badge-unicorn": "ユニコーン",
+    "badge-ghost": "おばけ",
+    "badge-dragon": "ドラゴン",
+    "badge-lightning": "いなずま",
+    "badge-mic": "マイク",
+    "badge-clapper": "カチンコ",
+    "badge-headphones": "ヘッドホン",
+    "badge-pizza": "ピザ",
+    "badge-octopus": "タコ",
+    "badge-cat": "ネコ",
+    "badge-dog": "イヌ",
+    "badge-fox": "キツネ",
+    "badge-panda": "パンダ",
+    "badge-penguin": "ペンギン",
+    "badge-frog": "カエル",
+    "badge-owl": "フクロウ",
+    "badge-sloth": "ナマケモノ",
+    "badge-koala": "コアラ",
+    "badge-hamster": "ハムスター",
+    "badge-burger": "バーガー",
+    "badge-fries": "ポテト",
+    "badge-hotdog": "ホットドッグ",
+    "badge-taco": "タコス",
+    "badge-donut": "ドーナツ",
+    "badge-popcorn": "ポップコーン",
     "frame-gold": "ゴールドフレーム",
     "frame-neon": "ネオンフレーム",
     "frame-rainbow": "レインボーフレーム",
-    "theme-midnight": "ミッドナイト",
-    "theme-sunset": "サンセット",
-    "theme-forest": "フォレスト"
+    "frame-silver": "シルバーフレーム",
+    "frame-ruby": "ルビーフレーム",
+    "frame-emerald": "エメラルドフレーム",
+    "frame-neonpink": "ネオンピンクフレーム",
+    "frame-fire": "ファイアフレーム",
+    "frame-ice": "アイスフレーム",
+    "frame-dashed": "破線フレーム",
+    "frame-dotted": "点線フレーム",
+    "frame-threespeak": "3Speakフレーム",
+    "frame-anim-pulse": "パルス",
+    "frame-anim-sonar": "ソナー",
+    "frame-anim-glow": "グロー",
+    "frame-anim-heartbeat": "ハートビート",
+    "frame-anim-disco": "ディスコ",
+    "frame-anim-flicker": "フリッカー",
+    "frame-anim-beat": "3Speakビート",
+    "frame-anim-flames": "炎",
+    "frame-anim-glitch": "グリッチ",
+    "frame-anim-scanlines": "走査線",
+    "frame-anim-static": "砂嵐",
+    "frame-anim-tvoff": "テレビオフ"
   },
   "creator": {
     "publishslot": "今日もう1回公開",

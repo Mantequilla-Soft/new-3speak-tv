@@ -9,6 +9,9 @@
 
 .points-tile {
   &__head { display: flex; align-items: center; gap: 8px; }
+  // The shop and Send buttons (40 px) at the end of the head, kept off its height.
+  &__shop { margin: -4px 0; }
+  &__head &__send { margin-left: -4px; }
   &__row {
     flex: 1;
     min-width: 0;

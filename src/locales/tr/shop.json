@@ -65,7 +65,7 @@
       "row": "Kendin için ya da hediye olarak bir günlük 3Speak Pro"
     },
     "cosmetic": {
-      "row": "İsim renkleri, rozetler, çerçeveler ve temalar"
+      "row": "İsim renkleri, rozetler ve avatar çerçeveleri"
     },
     "streakfreeze": {
       "row": "Kaçırılan bir giriş gününü dondur"
@@ -98,17 +98,29 @@
     "gifted": "@{{user}} kullanıcısına {{name}} hediye ettin.",
     "wear": "Kullan",
     "wearNamed": "{{name}} kullan",
+    "each": "tanesi {{n}} puan",
+    "owned": "Sende",
+    "wearing": "Takılı",
+    "takeOffNamed": "{{name}} çıkar",
+    "needMore": "{{n}} puan daha gerekiyor.",
     "kinds": {
       "color": "İsim rengi",
       "badge": "Rozet",
       "frame": "Avatar çerçevesi",
-      "theme": "Profil teması"
+      "frameAnimated": "Hareketli çerçeve"
     },
     "where": {
-      "color": "Canlı sohbette adın.",
+      "color": "Canlı <b>sohbette</b> adın.",
       "badge": "Canlı sohbette ve profilinde adının yanında.",
       "frame": "Profilinde resminin çevresinde.",
-      "theme": "Profil sayfanın rengi."
+      "frameAnimated": "Profilinde ve canlı sohbette resminin etrafında hareket eder."
+    },
+    "tryOn": {
+      "title": "Dene",
+      "hint": "Üzerinde görmek için bir stile dokun. Ödeme yapana kadar hiçbir şey satın alınmaz.",
+      "reset": "Sıfırla",
+      "tryNamed": "{{name}} dene",
+      "you": "Sen"
     }
   },
   "cosmetics": {
@@ -121,12 +133,58 @@
     "badge-star": "Yıldız",
     "badge-diamond": "Elmas",
     "badge-crown": "Taç",
+    "badge-rocket": "Roket",
+    "badge-alien": "Uzaylı",
+    "badge-robot": "Robot",
+    "badge-unicorn": "Tek boynuzlu at",
+    "badge-ghost": "Hayalet",
+    "badge-dragon": "Ejderha",
+    "badge-lightning": "Şimşek",
+    "badge-mic": "Mikrofon",
+    "badge-clapper": "Klaket",
+    "badge-headphones": "Kulaklık",
+    "badge-pizza": "Pizza",
+    "badge-octopus": "Ahtapot",
+    "badge-cat": "Kedi",
+    "badge-dog": "Köpek",
+    "badge-fox": "Tilki",
+    "badge-panda": "Panda",
+    "badge-penguin": "Penguen",
+    "badge-frog": "Kurbağa",
+    "badge-owl": "Baykuş",
+    "badge-sloth": "Tembel hayvan",
+    "badge-koala": "Koala",
+    "badge-hamster": "Hamster",
+    "badge-burger": "Hamburger",
+    "badge-fries": "Patates kızartması",
+    "badge-hotdog": "Sosisli",
+    "badge-taco": "Tako",
+    "badge-donut": "Donut",
+    "badge-popcorn": "Patlamış mısır",
     "frame-gold": "Altın çerçeve",
     "frame-neon": "Neon çerçeve",
     "frame-rainbow": "Gökkuşağı çerçeve",
-    "theme-midnight": "Gece yarısı",
-    "theme-sunset": "Gün batımı",
-    "theme-forest": "Orman"
+    "frame-silver": "Gümüş çerçeve",
+    "frame-ruby": "Yakut çerçeve",
+    "frame-emerald": "Zümrüt çerçeve",
+    "frame-neonpink": "Neon pembe çerçeve",
+    "frame-fire": "Ateş çerçeve",
+    "frame-ice": "Buz çerçeve",
+    "frame-dashed": "Kesikli çerçeve",
+    "frame-dotted": "Noktalı çerçeve",
+    "frame-threespeak": "3Speak çerçeve",
+    "frame-anim-pulse": "Nabız",
+    "frame-anim-sonar": "Sonar",
+    "frame-anim-glow": "Parıltı",
+    "frame-anim-heartbeat": "Kalp atışı",
+    "frame-anim-disco": "Disko",
+    "frame-anim-flicker": "Titreşim",
+    "frame-anim-beat": "3Speak ritmi",
+    "frame-anim-flames": "Alevler",
+    "frame-anim-glitch": "Glitch",
+    "frame-anim-scanlines": "Tarama çizgileri",
+    "frame-anim-static": "Parazit",
+    "frame-anim-tvoff": "TV kapalı"
   },
   "creator": {
     "publishslot": "Bugün bir yayınlama daha",

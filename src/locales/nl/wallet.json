@@ -135,6 +135,7 @@
       "premiere": "Een première vanaf de start kijken",
       "playlist": "Een playlist afmaken",
       "first": "Je eerste video, Short, story, podcast en stream",
+      "upload": "Een video of Short publiceren",
       "storystreak": "7 dagen op rij een story",
       "challenge": "Een goedgekeurde inzending voor een Shorts-challenge",
       "challengewin": "De wekelijkse Shorts-challenge winnen: de goedgekeurde inzending met de meeste unieke kijktijd",
@@ -158,6 +159,7 @@
     },
     "rate": {
       "perMinute": "{{n}} per minuut",
+      "upload": "{{a}} per video, {{b}} per Short",
       "perWord": "{{n}} per woord",
       "upTo": "Tot {{n}}",
       "perDay": "{{n}} per dag",
@@ -210,6 +212,7 @@
         "stream": "Je eerste stream",
         "any": "Een eerste post"
       },
+      "upload": "Upload gepubliceerd",
       "reach": "Je video bereikte veel kijkers",
       "storystreak": "Story's 7 dagen op rij",
       "challenge": "Inzending voor Shorts-challenge goedgekeurd",

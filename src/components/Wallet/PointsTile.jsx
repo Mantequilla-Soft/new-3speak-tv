@@ -52,7 +52,8 @@ function TileTabs({ label, groups, value, onChange, children }) {
 export default function PointsTile({ info, own, onSend, onShowHistory, defaultOpen = false, loading = false }) {
   const { t } = useTranslation();
   const promoteQuote = usePointsPromoteQuote(!!info && !!own);
-  const shop = usePointsShop(!!info && !!own);
+  const [shopTry, setShopTry] = useState(0);
+  const shop = usePointsShop(!!info && !!own, shopTry);
   const awardsConfig = usePointsAwardsConfig(!!info);
   const [open, setOpen] = useState(defaultOpen);
   // Opened from a link (the points intro's "Open my points"): bring it into view.
@@ -130,8 +131,15 @@ export default function PointsTile({ info, own, onSend, onShowHistory, defaultOp
         {canOpen
           ? <button type="button" className="points-tile__row" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((o) => !o)}>{row}</button>
           : <div className="points-tile__row">{row}</div>}
+        {/* The shop, left of Send (owner 2026-12-01): always there on your own
+            wallet, even before (or without) the catalog; the window waits for it
+            and asks again when the first read failed. */}
+        {own && (
+          <IconButton icon="storefront" size={40} variant="ghost" label={t('shop.title')} className="points-tile__shop"
+            onClick={() => { setShopTab('pro'); if (!shop) setShopTry((n) => n + 1); }} />
+        )}
         {canSend && (
-          <IconButton icon="send" size={32} variant="ghost" label={t('wallet.points.send.title')} onClick={onSend} className="wallet-v2__coin-send" />
+          <IconButton icon="send" size={40} variant="ghost" label={t('wallet.points.send.title')} onClick={onSend} className="wallet-v2__coin-send points-tile__send" />
         )}
       </div>
       {canOpen && open && (
@@ -190,7 +198,7 @@ export default function PointsTile({ info, own, onSend, onShowHistory, defaultOp
           )}
         </section>
       )}
-      {own && shop && <ShopDialog open={!!shopTab} tab={shopTab || 'pro'} onClose={() => setShopTab(null)} shop={shop} balance={info.balance} />}
+      {own && <ShopDialog open={!!shopTab} tab={shopTab || 'pro'} onClose={() => setShopTab(null)} shop={shop} balance={info.balance} />}
     </div>
   );
 }

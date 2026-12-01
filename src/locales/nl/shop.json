@@ -65,7 +65,7 @@
       "row": "Een dag 3Speak Pro, voor jezelf of als cadeau"
     },
     "cosmetic": {
-      "row": "Naamkleuren, badges, randen en thema's"
+      "row": "Naamkleuren, badges en avatarranden"
     },
     "streakfreeze": {
       "row": "Bevries een gemiste inlogdag"
@@ -98,17 +98,29 @@
     "gifted": "Je gaf @{{user}} {{name}}.",
     "wear": "Dragen",
     "wearNamed": "{{name}} dragen",
+    "each": "{{n}} punten per stuk",
+    "owned": "In bezit",
+    "wearing": "Aan",
+    "takeOffNamed": "{{name}} afdoen",
+    "needMore": "Je hebt nog {{n}} punten nodig.",
     "kinds": {
       "color": "Naamkleur",
       "badge": "Badge",
       "frame": "Avatarrand",
-      "theme": "Profielthema"
+      "frameAnimated": "Geanimeerde rand"
     },
     "where": {
-      "color": "Je naam in de livechat.",
+      "color": "Je naam in de live<b>chat</b>.",
       "badge": "Naast je naam in de livechat en op je profiel.",
       "frame": "Rond je foto op je profiel.",
-      "theme": "De kleur van je profielpagina."
+      "frameAnimated": "Beweegt rond je foto op je profiel en in de livechat."
+    },
+    "tryOn": {
+      "title": "Pas het",
+      "hint": "Tik op een stijl om hem bij jou te zien. Er wordt niets gekocht tot je betaalt.",
+      "reset": "Herstellen",
+      "tryNamed": "{{name}} passen",
+      "you": "Jij"
     }
   },
   "cosmetics": {
@@ -121,12 +133,58 @@
     "badge-star": "Ster",
     "badge-diamond": "Diamant",
     "badge-crown": "Kroon",
+    "badge-rocket": "Raket",
+    "badge-alien": "Alien",
+    "badge-robot": "Robot",
+    "badge-unicorn": "Eenhoorn",
+    "badge-ghost": "Spook",
+    "badge-dragon": "Draak",
+    "badge-lightning": "Bliksem",
+    "badge-mic": "Microfoon",
+    "badge-clapper": "Klapbord",
+    "badge-headphones": "Koptelefoon",
+    "badge-pizza": "Pizza",
+    "badge-octopus": "Octopus",
+    "badge-cat": "Kat",
+    "badge-dog": "Hond",
+    "badge-fox": "Vos",
+    "badge-panda": "Panda",
+    "badge-penguin": "Pinguïn",
+    "badge-frog": "Kikker",
+    "badge-owl": "Uil",
+    "badge-sloth": "Luiaard",
+    "badge-koala": "Koala",
+    "badge-hamster": "Hamster",
+    "badge-burger": "Burger",
+    "badge-fries": "Friet",
+    "badge-hotdog": "Hotdog",
+    "badge-taco": "Taco",
+    "badge-donut": "Donut",
+    "badge-popcorn": "Popcorn",
     "frame-gold": "Gouden rand",
     "frame-neon": "Neonrand",
     "frame-rainbow": "Regenboogrand",
-    "theme-midnight": "Middernacht",
-    "theme-sunset": "Zonsondergang",
-    "theme-forest": "Bos"
+    "frame-silver": "Zilveren rand",
+    "frame-ruby": "Robijnen rand",
+    "frame-emerald": "Smaragden rand",
+    "frame-neonpink": "Neonroze rand",
+    "frame-fire": "Vuurrand",
+    "frame-ice": "IJsrand",
+    "frame-dashed": "Gestreepte rand",
+    "frame-dotted": "Gestippelde rand",
+    "frame-threespeak": "3Speak-rand",
+    "frame-anim-pulse": "Puls",
+    "frame-anim-sonar": "Sonar",
+    "frame-anim-glow": "Gloed",
+    "frame-anim-heartbeat": "Hartslag",
+    "frame-anim-disco": "Disco",
+    "frame-anim-flicker": "Flikkering",
+    "frame-anim-beat": "3Speak-beat",
+    "frame-anim-flames": "Vlammen",
+    "frame-anim-glitch": "Glitch",
+    "frame-anim-scanlines": "Scanlijnen",
+    "frame-anim-static": "Ruis",
+    "frame-anim-tvoff": "Tv uit"
   },
   "creator": {
     "publishslot": "Vandaag nog één keer publiceren",

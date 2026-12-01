@@ -134,6 +134,7 @@
       "premiere": "Xem buổi công chiếu ngay khi bắt đầu",
       "playlist": "Xem hết một danh sách phát",
       "first": "Video, Short, tin, podcast và buổi phát đầu tiên của bạn",
+      "upload": "Đăng video hoặc Short",
       "storystreak": "Đăng tin 7 ngày liên tiếp",
       "challenge": "Bài dự thi thử thách Shorts được duyệt",
       "challengewin": "Thắng thử thách Shorts hằng tuần: bài dự thi được duyệt có nhiều thời gian xem riêng biệt nhất",
@@ -157,6 +158,7 @@
     },
     "rate": {
       "perMinute": "{{n}} mỗi phút",
+      "upload": "{{a}} mỗi video, {{b}} mỗi Short",
       "perWord": "{{n}} mỗi từ",
       "upTo": "Tối đa {{n}}",
       "perDay": "{{n}} mỗi ngày",
@@ -209,6 +211,7 @@
         "stream": "Buổi phát đầu tiên của bạn",
         "any": "Bài đăng đầu tiên"
       },
+      "upload": "Đã đăng nội dung tải lên",
       "reach": "Video của bạn đã tiếp cận nhiều người xem",
       "storystreak": "Đăng tin 7 ngày liên tiếp",
       "challenge": "Bài dự thi thử thách Shorts đã được duyệt",

@@ -65,7 +65,7 @@
       "row": "Một ngày 3Speak Pro, cho bạn hoặc làm quà"
     },
     "cosmetic": {
-      "row": "Màu tên, huy hiệu, khung và giao diện"
+      "row": "Màu tên, huy hiệu và khung ảnh đại diện"
     },
     "streakfreeze": {
       "row": "Đóng băng một ngày lỡ đăng nhập"
@@ -98,17 +98,29 @@
     "gifted": "Bạn đã tặng @{{user}} {{name}}.",
     "wear": "Dùng",
     "wearNamed": "Dùng {{name}}",
+    "each": "{{n}} điểm mỗi món",
+    "owned": "Đã có",
+    "wearing": "Đang dùng",
+    "takeOffNamed": "Gỡ {{name}}",
+    "needMore": "Bạn cần thêm {{n}} điểm.",
     "kinds": {
       "color": "Màu tên",
       "badge": "Huy hiệu",
       "frame": "Khung ảnh đại diện",
-      "theme": "Giao diện hồ sơ"
+      "frameAnimated": "Khung động"
     },
     "where": {
-      "color": "Tên của bạn trong chat trực tiếp.",
+      "color": "Tên của bạn trong <b>chat</b> trực tiếp.",
       "badge": "Cạnh tên bạn trong chat trực tiếp và trên hồ sơ.",
       "frame": "Quanh ảnh của bạn trên hồ sơ.",
-      "theme": "Màu trang hồ sơ của bạn."
+      "frameAnimated": "Chuyển động quanh ảnh của bạn trên hồ sơ và trong chat trực tiếp."
+    },
+    "tryOn": {
+      "title": "Thử",
+      "hint": "Chạm vào một kiểu để xem nó trên bạn. Không có gì được mua cho đến khi bạn thanh toán.",
+      "reset": "Đặt lại",
+      "tryNamed": "Thử {{name}}",
+      "you": "Bạn"
     }
   },
   "cosmetics": {
@@ -121,12 +133,58 @@
     "badge-star": "Ngôi sao",
     "badge-diamond": "Kim cương",
     "badge-crown": "Vương miện",
+    "badge-rocket": "Tên lửa",
+    "badge-alien": "Người ngoài hành tinh",
+    "badge-robot": "Robot",
+    "badge-unicorn": "Kỳ lân",
+    "badge-ghost": "Bóng ma",
+    "badge-dragon": "Rồng",
+    "badge-lightning": "Tia chớp",
+    "badge-mic": "Micrô",
+    "badge-clapper": "Bảng clapper",
+    "badge-headphones": "Tai nghe",
+    "badge-pizza": "Pizza",
+    "badge-octopus": "Bạch tuộc",
+    "badge-cat": "Mèo",
+    "badge-dog": "Chó",
+    "badge-fox": "Cáo",
+    "badge-panda": "Gấu trúc",
+    "badge-penguin": "Chim cánh cụt",
+    "badge-frog": "Ếch",
+    "badge-owl": "Cú",
+    "badge-sloth": "Con lười",
+    "badge-koala": "Gấu koala",
+    "badge-hamster": "Chuột hamster",
+    "badge-burger": "Bánh burger",
+    "badge-fries": "Khoai tây chiên",
+    "badge-hotdog": "Xúc xích kẹp",
+    "badge-taco": "Taco",
+    "badge-donut": "Bánh donut",
+    "badge-popcorn": "Bỏng ngô",
     "frame-gold": "Khung vàng",
     "frame-neon": "Khung neon",
     "frame-rainbow": "Khung cầu vồng",
-    "theme-midnight": "Nửa đêm",
-    "theme-sunset": "Hoàng hôn",
-    "theme-forest": "Rừng xanh"
+    "frame-silver": "Khung bạc",
+    "frame-ruby": "Khung hồng ngọc",
+    "frame-emerald": "Khung ngọc lục bảo",
+    "frame-neonpink": "Khung hồng neon",
+    "frame-fire": "Khung lửa",
+    "frame-ice": "Khung băng",
+    "frame-dashed": "Khung nét đứt",
+    "frame-dotted": "Khung chấm",
+    "frame-threespeak": "Khung 3Speak",
+    "frame-anim-pulse": "Nhịp đập",
+    "frame-anim-sonar": "Sóng âm",
+    "frame-anim-glow": "Phát sáng",
+    "frame-anim-heartbeat": "Nhịp tim",
+    "frame-anim-disco": "Disco",
+    "frame-anim-flicker": "Chập chờn",
+    "frame-anim-beat": "Nhịp 3Speak",
+    "frame-anim-flames": "Lửa",
+    "frame-anim-glitch": "Nhiễu số",
+    "frame-anim-scanlines": "Vạch TV",
+    "frame-anim-static": "Nhiễu sóng",
+    "frame-anim-tvoff": "Tắt TV"
   },
   "creator": {
     "publishslot": "Thêm một lượt đăng hôm nay",

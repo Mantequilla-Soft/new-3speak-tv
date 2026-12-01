@@ -1,16 +1,99 @@
-// Cosmetics bought with 3Speak Points (lib/cosmetics.js): avatar frames and
-// profile themes, on the profile header and as swatches in the shop. Flat:
-// solid rings and tints, no gradients except the one the rainbow frame is.
+// Cosmetics bought with 3Speak Points (lib/cosmetics.js): avatar frames, on the
+// profile header and as swatches in the shop. Flat: solid rings, stacked rings
+// and dashed or dotted outlines, no gradients.
 
 .avatar-frame {
   border-radius: 50%;
   &.is-gold { box-shadow: 0 0 0 3px #f5b400; }
+  &.is-silver { box-shadow: 0 0 0 3px #c9ced8; }
+  &.is-ruby { box-shadow: 0 0 0 3px #ff3d4f; }
+  &.is-emerald { box-shadow: 0 0 0 3px #2fbf68; }
   &.is-neon { box-shadow: 0 0 0 3px #13c4d6, 0 0 0 6px rgba(19, 196, 214, 0.25); }
+  &.is-neonpink { box-shadow: 0 0 0 3px #ff5fa2, 0 0 0 6px rgba(255, 95, 162, 0.25); }
   &.is-rainbow { box-shadow: 0 0 0 2px #ff5fa2, 0 0 0 4px #f5b400, 0 0 0 6px #13c4d6; }
+  &.is-fire { box-shadow: 0 0 0 2px #ffd23f, 0 0 0 4px #ff8a1f, 0 0 0 6px #ff3d2e; }
+  &.is-ice { box-shadow: 0 0 0 2px #e6f8ff, 0 0 0 4px #7fd8f0, 0 0 0 6px #3d7bff; }
+  &.is-dashed { outline: 3px dashed #13c4d6; outline-offset: 2px; }
+  &.is-dotted { outline: 3px dotted #f5b400; outline-offset: 2px; }
+  // 3Speak's own colours: the red ring around a cyan one.
+  &.is-threespeak { box-shadow: 0 0 0 3px #13c4d6, 0 0 0 6px #ff5252; }
+
+  // Animated (frame-anim-*, 5,000 points): flat rings whose size or colour moves.
+  // Still for anyone who asked for less motion.
+  &.is-anim-pulse { box-shadow: 0 0 0 3px #ff5252, 0 0 0 3px rgba(255, 82, 82, 0.6); animation: avatar-frame-pulse 1.6s ease-out infinite; }
+  &.is-anim-sonar { box-shadow: 0 0 0 3px #13c4d6, 0 0 0 3px rgba(19, 196, 214, 0.7), 0 0 0 3px rgba(19, 196, 214, 0.4); animation: avatar-frame-sonar 2s ease-out infinite; }
+  &.is-anim-glow { box-shadow: 0 0 0 3px #13c4d6, 0 0 0 4px rgba(19, 196, 214, 0.15); animation: avatar-frame-glow 1.4s ease-in-out infinite alternate; }
+  &.is-anim-heartbeat { box-shadow: 0 0 0 3px #ff5fa2; animation: avatar-frame-heartbeat 1.3s ease-in-out infinite; }
+  &.is-anim-disco { box-shadow: 0 0 0 3px #f5b400; animation: avatar-frame-disco 2.5s step-end infinite; }
+  &.is-anim-flicker { box-shadow: 0 0 0 2px #ffd23f, 0 0 0 4px #ff8a1f, 0 0 0 6px #ff3d2e; animation: avatar-frame-flicker 0.9s linear infinite; }
+  &.is-anim-beat { box-shadow: 0 0 0 3px #13c4d6, 0 0 0 6px #ff5252; animation: avatar-frame-beat 1.2s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { animation: none !important; }
 }
 
-.profile-theme {
-  &.is-midnight { --theme-tint: #1d2a5b; }
-  &.is-sunset { --theme-tint: #c2491f; }
-  &.is-forest { --theme-tint: #1f6b3a; }
+@keyframes avatar-frame-pulse { 0% { box-shadow: 0 0 0 3px #ff5252, 0 0 0 3px rgba(255, 82, 82, 0.6); } 100% { box-shadow: 0 0 0 3px #ff5252, 0 0 0 11px rgba(255, 82, 82, 0); } }
+@keyframes avatar-frame-sonar { 0% { box-shadow: 0 0 0 3px #13c4d6, 0 0 0 3px rgba(19, 196, 214, 0.7), 0 0 0 3px rgba(19, 196, 214, 0.4); } 100% { box-shadow: 0 0 0 3px #13c4d6, 0 0 0 9px rgba(19, 196, 214, 0), 0 0 0 15px rgba(19, 196, 214, 0); } }
+@keyframes avatar-frame-glow { 0% { box-shadow: 0 0 0 3px #13c4d6, 0 0 0 4px rgba(19, 196, 214, 0.15); } 100% { box-shadow: 0 0 0 3px #13c4d6, 0 0 0 8px rgba(19, 196, 214, 0.45); } }
+@keyframes avatar-frame-heartbeat { 0% { box-shadow: 0 0 0 3px #ff5fa2; } 14% { box-shadow: 0 0 0 6px #ff5fa2; } 28% { box-shadow: 0 0 0 3px #ff5fa2; } 42% { box-shadow: 0 0 0 6px #ff5fa2; } 70% { box-shadow: 0 0 0 3px #ff5fa2; } 100% { box-shadow: 0 0 0 3px #ff5fa2; } }
+@keyframes avatar-frame-disco { 0% { box-shadow: 0 0 0 3px #f5b400; } 20% { box-shadow: 0 0 0 3px #ff5fa2; } 40% { box-shadow: 0 0 0 3px #13c4d6; } 60% { box-shadow: 0 0 0 3px #2fbf68; } 80% { box-shadow: 0 0 0 3px #9b7bff; } 100% { box-shadow: 0 0 0 3px #f5b400; } }
+@keyframes avatar-frame-flicker { 0% { box-shadow: 0 0 0 2px #ffd23f, 0 0 0 4px #ff8a1f, 0 0 0 6px #ff3d2e; } 25% { box-shadow: 0 0 0 2px #ff8a1f, 0 0 0 5px #ffd23f, 0 0 0 7px #ff3d2e; } 50% { box-shadow: 0 0 0 3px #ffd23f, 0 0 0 4px #ff3d2e, 0 0 0 6px #ff8a1f; } 75% { box-shadow: 0 0 0 2px #ff8a1f, 0 0 0 4px #ffd23f, 0 0 0 5px #ff3d2e; } 100% { box-shadow: 0 0 0 2px #ffd23f, 0 0 0 4px #ff8a1f, 0 0 0 6px #ff3d2e; } }
+@keyframes avatar-frame-beat { 0% { box-shadow: 0 0 0 3px #13c4d6, 0 0 0 6px #ff5252; } 50% { box-shadow: 0 0 0 3px #ff5252, 0 0 0 6px #13c4d6; } 100% { box-shadow: 0 0 0 3px #13c4d6, 0 0 0 6px #ff5252; } }
+
+// Animated frames that briefly take over the picture (owner 2026-12-01): a ring
+// plus a burst (0.8 to 2.2 s, every 5 or 6 s) drawn over the avatar by ::after,
+// sized in container units so it scales from the 36 px shop swatch to the
+// profile picture. Flat colours and blocks, no gradients. None of it runs for
+// anyone who asked for less motion.
+.avatar-frame {
+  &.is-anim-flames, &.is-anim-glitch, &.is-anim-scanlines, &.is-anim-static, &.is-anim-tvoff {
+    position: relative;
+    container-type: size;
+  }
+  &.is-anim-flames, &.is-anim-glitch, &.is-anim-scanlines, &.is-anim-static {
+    overflow: hidden;
+    &::after { content: ""; position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; opacity: 0; }
+  }
+  &.is-anim-flames {
+    box-shadow: 0 0 0 2px #ffd23f, 0 0 0 4px #ff8a1f, 0 0 0 6px #ff3d2e;
+    animation: avatar-fx-warm 6s linear infinite;
+    &::after {
+      content: "🔥🔥🔥"; width: 100%; top: auto; bottom: 0; text-align: center;
+      font-size: 50cqw; line-height: 1; letter-spacing: -16cqw; white-space: nowrap;
+      animation: avatar-fx-flames 6s ease-in-out infinite;
+    }
+  }
+  &.is-anim-glitch {
+    box-shadow: 0 0 0 3px #ff3df0, 0 0 0 6px #13c4d6;
+    animation: avatar-fx-glitch 6s steps(1, end) infinite;
+    &::after { width: 9cqw; height: 9cqh; box-shadow: 41cqw 19cqh 0 0 #9b7bff, 83cqw 6cqh 0 0 #ff3df0, 68cqw 12cqh 0 0 #ffffff, 74cqw 7cqh 0 0 #13c4d6, 4cqw 11cqh 0 0 #9b7bff, 53cqw 8cqh 0 0 #13c4d6, 11cqw 70cqh 0 0 #9b7bff, 7cqw 72cqh 0 0 #ff3df0, 28cqw 80cqh 0 0 #ff3df0, 73cqw 74cqh 0 0 #9b7bff, 6cqw 28cqh 0 0 #ff3df0, 71cqw 17cqh 0 0 #ffffff, 53cqw 18cqh 0 0 #ff3df0, 73cqw 39cqh 0 0 #13c4d6, 13cqw 74cqh 0 0 #13c4d6, 47cqw 12cqh 0 0 #ff3df0, 72cqw 7cqh 0 0 #13c4d6, 63cqw 87cqh 0 0 #9b7bff, 40cqw 59cqh 0 0 #9b7bff, 46cqw 38cqh 0 0 #13c4d6, 23cqw 89cqh 0 0 #13c4d6, 10cqw 73cqh 0 0 #ffffff, 67cqw 63cqh 0 0 #ffffff, 57cqw 36cqh 0 0 #ff3df0, 15cqw 65cqh 0 0 #9b7bff, 21cqw 43cqh 0 0 #13c4d6; animation: avatar-fx-blink 6s steps(1, end) infinite; }
+  }
+  &.is-anim-scanlines {
+    box-shadow: 0 0 0 3px #2fbf68;
+    animation: avatar-fx-crt 6s linear infinite;
+    &::after { width: 100%; height: 1.6cqh; box-shadow: 0 0cqh 0 0 rgba(255, 255, 255, 0.22), 0 6cqh 0 0 rgba(255, 255, 255, 0.22), 0 12cqh 0 0 rgba(255, 255, 255, 0.22), 0 18cqh 0 0 rgba(255, 255, 255, 0.22), 0 24cqh 0 0 rgba(255, 255, 255, 0.22), 0 30cqh 0 0 rgba(255, 255, 255, 0.22), 0 36cqh 0 0 rgba(255, 255, 255, 0.22), 0 42cqh 0 0 rgba(255, 255, 255, 0.22), 0 48cqh 0 0 rgba(255, 255, 255, 0.22), 0 54cqh 0 0 rgba(255, 255, 255, 0.22), 0 60cqh 0 0 rgba(255, 255, 255, 0.22), 0 66cqh 0 0 rgba(255, 255, 255, 0.22), 0 72cqh 0 0 rgba(255, 255, 255, 0.22), 0 78cqh 0 0 rgba(255, 255, 255, 0.22), 0 84cqh 0 0 rgba(255, 255, 255, 0.22), 0 90cqh 0 0 rgba(255, 255, 255, 0.22), 0 96cqh 0 0 rgba(255, 255, 255, 0.22), 0 102cqh 0 0 rgba(255, 255, 255, 0.22), 0 108cqh 0 0 rgba(255, 255, 255, 0.22), 0 114cqh 0 0 rgba(255, 255, 255, 0.22), 0 120cqh 0 0 rgba(255, 255, 255, 0.22), 0 126cqh 0 0 rgba(255, 255, 255, 0.22), 0 132cqh 0 0 rgba(255, 255, 255, 0.22), 0 3cqh 0 0 rgba(0, 0, 0, 0.5), 0 9cqh 0 0 rgba(0, 0, 0, 0.5), 0 15cqh 0 0 rgba(0, 0, 0, 0.5), 0 21cqh 0 0 rgba(0, 0, 0, 0.5), 0 27cqh 0 0 rgba(0, 0, 0, 0.5), 0 33cqh 0 0 rgba(0, 0, 0, 0.5), 0 39cqh 0 0 rgba(0, 0, 0, 0.5), 0 45cqh 0 0 rgba(0, 0, 0, 0.5), 0 51cqh 0 0 rgba(0, 0, 0, 0.5), 0 57cqh 0 0 rgba(0, 0, 0, 0.5), 0 63cqh 0 0 rgba(0, 0, 0, 0.5), 0 69cqh 0 0 rgba(0, 0, 0, 0.5), 0 75cqh 0 0 rgba(0, 0, 0, 0.5), 0 81cqh 0 0 rgba(0, 0, 0, 0.5), 0 87cqh 0 0 rgba(0, 0, 0, 0.5), 0 93cqh 0 0 rgba(0, 0, 0, 0.5), 0 99cqh 0 0 rgba(0, 0, 0, 0.5), 0 105cqh 0 0 rgba(0, 0, 0, 0.5), 0 111cqh 0 0 rgba(0, 0, 0, 0.5), 0 117cqh 0 0 rgba(0, 0, 0, 0.5), 0 123cqh 0 0 rgba(0, 0, 0, 0.5), 0 129cqh 0 0 rgba(0, 0, 0, 0.5), 0 135cqh 0 0 rgba(0, 0, 0, 0.5); animation: avatar-fx-roll 6s linear infinite; }
+    // A bright band rolling down, like a CRT refresh.
+    &::before { content: ""; position: absolute; left: 0; top: 0; z-index: 3; width: 100%; height: 18cqh; background: rgba(190, 255, 210, 0.28); pointer-events: none; opacity: 0; animation: avatar-fx-band 6s linear infinite; }
+  }
+  &.is-anim-static {
+    box-shadow: 0 0 0 3px #c9ced8;
+    animation: avatar-fx-grey 5s steps(1, end) infinite;
+    &::after { width: 9cqw; height: 9cqh; box-shadow: 62cqw 53cqh 0 0 #ffffff, 85cqw 9cqh 0 0 #6b6b6b, 43cqw 88cqh 0 0 #6b6b6b, 76cqw 63cqh 0 0 #ececec, 8cqw 11cqh 0 0 #6b6b6b, 60cqw 89cqh 0 0 #ffffff, 7cqw 89cqh 0 0 #6b6b6b, 82cqw 73cqh 0 0 #ececec, 36cqw 91cqh 0 0 #ececec, 85cqw 44cqh 0 0 #ffffff, 59cqw 45cqh 0 0 #bdbdbd, 78cqw 14cqh 0 0 #ececec, 7cqw 27cqh 0 0 #6b6b6b, 16cqw 31cqh 0 0 #ececec, 50cqw 63cqh 0 0 #ffffff, 21cqw 57cqh 0 0 #ececec, 70cqw 35cqh 0 0 #bdbdbd, 55cqw 70cqh 0 0 #6b6b6b, 90cqw 53cqh 0 0 #6b6b6b, 87cqw 48cqh 0 0 #bdbdbd, 19cqw 10cqh 0 0 #bdbdbd, 19cqw 29cqh 0 0 #bdbdbd, 1cqw 62cqh 0 0 #bdbdbd, 33cqw 36cqh 0 0 #ffffff, 18cqw 53cqh 0 0 #6b6b6b, 78cqw 72cqh 0 0 #6b6b6b, 16cqw 88cqh 0 0 #ffffff, 58cqw 87cqh 0 0 #ececec, 50cqw 51cqh 0 0 #ececec, 13cqw 61cqh 0 0 #ececec, 7cqw 24cqh 0 0 #ffffff, 26cqw 56cqh 0 0 #bdbdbd, 14cqw 43cqh 0 0 #ffffff, 13cqw 0cqh 0 0 #bdbdbd, 68cqw 12cqh 0 0 #6b6b6b, 78cqw 3cqh 0 0 #ffffff, 26cqw 78cqh 0 0 #ececec, 19cqw 81cqh 0 0 #6b6b6b, 44cqw 77cqh 0 0 #6b6b6b, 60cqw 15cqh 0 0 #ffffff, 62cqw 59cqh 0 0 #ececec, 61cqw 39cqh 0 0 #ffffff, 18cqw 13cqh 0 0 #6b6b6b, 33cqw 61cqh 0 0 #bdbdbd, 66cqw 2cqh 0 0 #bdbdbd, 67cqw 46cqh 0 0 #bdbdbd, 88cqw 69cqh 0 0 #ffffff, 67cqw 38cqh 0 0 #ffffff, 89cqw 33cqh 0 0 #6b6b6b, 21cqw 45cqh 0 0 #bdbdbd, 68cqw 69cqh 0 0 #6b6b6b, 81cqw 28cqh 0 0 #bdbdbd, 30cqw 51cqh 0 0 #bdbdbd, 25cqw 66cqh 0 0 #ececec, 45cqw 3cqh 0 0 #ffffff, 35cqw 60cqh 0 0 #6b6b6b, 24cqw 88cqh 0 0 #6b6b6b, 57cqw 92cqh 0 0 #6b6b6b, 46cqw 10cqh 0 0 #bdbdbd, 13cqw 29cqh 0 0 #ececec; animation: avatar-fx-static 5s steps(1, end) infinite; }
+  }
+  &.is-anim-tvoff {
+    box-shadow: 0 0 0 3px #ececec;
+    animation: avatar-fx-tvoff 5s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &::after, &::before { display: none; }
+  }
 }
+
+@keyframes avatar-fx-flames { 0% { opacity: 1; transform: translateY(140%); } 6% { transform: translate(0, 0) rotate(0); } 9% { transform: translate(-4cqw, -8%) rotate(-4deg); } 12% { transform: translate(4cqw, 0) rotate(4deg); } 15% { transform: translate(-4cqw, -8%) rotate(-4deg); } 18% { transform: translate(4cqw, 0) rotate(3deg); } 21% { transform: translate(-2cqw, -5%) rotate(-2deg); } 23% { transform: translate(0, 0) rotate(0); } 28% { opacity: 1; transform: translateY(140%); } 100% { opacity: 1; transform: translateY(140%); } }
+@keyframes avatar-fx-warm { 0%, 28%, 100% { filter: none; } 6%, 23% { filter: sepia(0.5) saturate(2) hue-rotate(-12deg); } 14% { filter: sepia(0.65) saturate(2.4) hue-rotate(-16deg); } }
+@keyframes avatar-fx-glitch { 0% { transform: none; filter: none; } 2% { transform: translate(-3%, 1%); filter: hue-rotate(90deg) saturate(2.5); } 4% { transform: translate(3%, -2%); filter: hue-rotate(-70deg) contrast(1.6); } 6% { transform: translate(-1%, 2%); filter: hue-rotate(160deg); } 8% { transform: translate(2%, 0); filter: saturate(3); } 10% { transform: none; filter: none; } 12% { transform: translate(-4%, 0); filter: hue-rotate(200deg) contrast(1.8); } 14% { transform: translate(2%, 2%); filter: hue-rotate(40deg) saturate(3); } 16% { transform: translate(0, -3%); filter: contrast(2) brightness(1.2); } 18% { transform: translate(3%, 1%); filter: hue-rotate(-120deg); } 20% { transform: translate(-2%, -1%); filter: saturate(2.5) hue-rotate(70deg); } 22% { transform: translate(1%, 0); filter: hue-rotate(180deg) contrast(1.5); } 25% { transform: none; filter: none; } 100% { transform: none; filter: none; } }
+@keyframes avatar-fx-blink { 0% { opacity: 0; transform: none; } 2% { opacity: 1; transform: none; } 4% { opacity: 0.2; transform: none; } 6% { opacity: 1; transform: translate(-12cqw, 6cqh); } 8% { opacity: 0.7; transform: translate(8cqw, -4cqh); } 10% { opacity: 0; transform: none; } 12% { opacity: 1; transform: translate(10cqw, 10cqh); } 14% { opacity: 0.4; transform: translate(-6cqw, -8cqh); } 16% { opacity: 1; transform: translate(4cqw, -12cqh); } 18% { opacity: 0.8; transform: translate(-10cqw, 4cqh); } 20% { opacity: 1; transform: translate(6cqw, 8cqh); } 22% { opacity: 0.5; transform: translate(-4cqw, -4cqh); } 25% { opacity: 0; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes avatar-fx-crt { 0%, 38%, 100% { filter: none; } 2%, 35% { filter: contrast(1.35) brightness(1.2) saturate(0.6); } 18% { filter: contrast(1.5) brightness(1.3) saturate(0.5); } }
+@keyframes avatar-fx-roll { 0% { opacity: 0; transform: translateY(-36cqh); } 2% { opacity: 1; transform: translateY(-36cqh); } 18% { opacity: 1; transform: translateY(0); } 18.01% { transform: translateY(-36cqh); } 35% { opacity: 1; transform: translateY(0); } 38% { opacity: 0; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
+@keyframes avatar-fx-band { 0% { opacity: 0; transform: translateY(-20cqh); } 2% { opacity: 1; transform: translateY(-20cqh); } 18% { transform: translateY(100cqh); } 18.01% { transform: translateY(-20cqh); } 35% { opacity: 1; transform: translateY(100cqh); } 36% { opacity: 0; } 100% { opacity: 0; transform: translateY(100cqh); } }
+@keyframes avatar-fx-grey { 0% { filter: none; } 2% { filter: grayscale(1) contrast(2.2) brightness(1.3); } 13% { filter: none; } 100% { filter: none; } }
+@keyframes avatar-fx-static { 0% { opacity: 0; } 2% { opacity: 1; transform: none; box-shadow: 62cqw 53cqh 0 0 #ffffff, 85cqw 9cqh 0 0 #6b6b6b, 43cqw 88cqh 0 0 #6b6b6b, 76cqw 63cqh 0 0 #ececec, 8cqw 11cqh 0 0 #6b6b6b, 60cqw 89cqh 0 0 #ffffff, 7cqw 89cqh 0 0 #6b6b6b, 82cqw 73cqh 0 0 #ececec, 36cqw 91cqh 0 0 #ececec, 85cqw 44cqh 0 0 #ffffff, 59cqw 45cqh 0 0 #bdbdbd, 78cqw 14cqh 0 0 #ececec, 7cqw 27cqh 0 0 #6b6b6b, 16cqw 31cqh 0 0 #ececec, 50cqw 63cqh 0 0 #ffffff, 21cqw 57cqh 0 0 #ececec, 70cqw 35cqh 0 0 #bdbdbd, 55cqw 70cqh 0 0 #6b6b6b, 90cqw 53cqh 0 0 #6b6b6b, 87cqw 48cqh 0 0 #bdbdbd, 19cqw 10cqh 0 0 #bdbdbd, 19cqw 29cqh 0 0 #bdbdbd, 1cqw 62cqh 0 0 #bdbdbd, 33cqw 36cqh 0 0 #ffffff, 18cqw 53cqh 0 0 #6b6b6b, 78cqw 72cqh 0 0 #6b6b6b, 16cqw 88cqh 0 0 #ffffff, 58cqw 87cqh 0 0 #ececec, 50cqw 51cqh 0 0 #ececec, 13cqw 61cqh 0 0 #ececec, 7cqw 24cqh 0 0 #ffffff, 26cqw 56cqh 0 0 #bdbdbd, 14cqw 43cqh 0 0 #ffffff, 13cqw 0cqh 0 0 #bdbdbd, 68cqw 12cqh 0 0 #6b6b6b, 78cqw 3cqh 0 0 #ffffff, 26cqw 78cqh 0 0 #ececec, 19cqw 81cqh 0 0 #6b6b6b, 44cqw 77cqh 0 0 #6b6b6b, 60cqw 15cqh 0 0 #ffffff, 62cqw 59cqh 0 0 #ececec, 61cqw 39cqh 0 0 #ffffff, 18cqw 13cqh 0 0 #6b6b6b, 33cqw 61cqh 0 0 #bdbdbd, 66cqw 2cqh 0 0 #bdbdbd, 67cqw 46cqh 0 0 #bdbdbd, 88cqw 69cqh 0 0 #ffffff, 67cqw 38cqh 0 0 #ffffff, 89cqw 33cqh 0 0 #6b6b6b, 21cqw 45cqh 0 0 #bdbdbd, 68cqw 69cqh 0 0 #6b6b6b, 81cqw 28cqh 0 0 #bdbdbd, 30cqw 51cqh 0 0 #bdbdbd, 25cqw 66cqh 0 0 #ececec, 45cqw 3cqh 0 0 #ffffff, 35cqw 60cqh 0 0 #6b6b6b, 24cqw 88cqh 0 0 #6b6b6b, 57cqw 92cqh 0 0 #6b6b6b, 46cqw 10cqh 0 0 #bdbdbd, 13cqw 29cqh 0 0 #ececec; } 5% { transform: translate(3cqw, -2cqh); box-shadow: 25cqw 43cqh 0 0 #9e9e9e, 61cqw 79cqh 0 0 #ffffff, 61cqw 83cqh 0 0 #d6d6d6, 82cqw 10cqh 0 0 #ffffff, 49cqw 91cqh 0 0 #9e9e9e, 61cqw 22cqh 0 0 #4d4d4d, 81cqw 42cqh 0 0 #ffffff, 92cqw 50cqh 0 0 #4d4d4d, 51cqw 10cqh 0 0 #9e9e9e, 21cqw 16cqh 0 0 #ffffff, 19cqw 75cqh 0 0 #4d4d4d, 83cqw 18cqh 0 0 #4d4d4d, 84cqw 44cqh 0 0 #9e9e9e, 70cqw 70cqh 0 0 #9e9e9e, 2cqw 1cqh 0 0 #ffffff, 67cqw 17cqh 0 0 #4d4d4d, 24cqw 27cqh 0 0 #ffffff, 32cqw 27cqh 0 0 #d6d6d6, 64cqw 30cqh 0 0 #d6d6d6, 33cqw 69cqh 0 0 #4d4d4d, 16cqw 7cqh 0 0 #d6d6d6, 58cqw 84cqh 0 0 #4d4d4d, 64cqw 16cqh 0 0 #9e9e9e, 67cqw 65cqh 0 0 #ffffff, 56cqw 23cqh 0 0 #ffffff, 19cqw 22cqh 0 0 #9e9e9e, 60cqw 79cqh 0 0 #ffffff, 71cqw 7cqh 0 0 #d6d6d6, 87cqw 66cqh 0 0 #4d4d4d, 13cqw 71cqh 0 0 #ffffff, 31cqw 24cqh 0 0 #d6d6d6, 5cqw 12cqh 0 0 #4d4d4d, 71cqw 3cqh 0 0 #ffffff, 56cqw 41cqh 0 0 #9e9e9e, 88cqw 35cqh 0 0 #4d4d4d, 65cqw 68cqh 0 0 #4d4d4d, 64cqw 31cqh 0 0 #d6d6d6, 71cqw 25cqh 0 0 #4d4d4d, 17cqw 53cqh 0 0 #ffffff, 50cqw 56cqh 0 0 #d6d6d6, 9cqw 85cqh 0 0 #9e9e9e, 54cqw 9cqh 0 0 #9e9e9e, 85cqw 38cqh 0 0 #ffffff, 19cqw 91cqh 0 0 #d6d6d6, 18cqw 32cqh 0 0 #9e9e9e, 59cqw 28cqh 0 0 #ffffff, 50cqw 62cqh 0 0 #9e9e9e, 85cqw 28cqh 0 0 #9e9e9e, 90cqw 55cqh 0 0 #4d4d4d, 43cqw 53cqh 0 0 #9e9e9e, 45cqw 40cqh 0 0 #ffffff, 92cqw 46cqh 0 0 #ffffff, 43cqw 70cqh 0 0 #4d4d4d, 56cqw 90cqh 0 0 #ffffff, 49cqw 42cqh 0 0 #d6d6d6, 65cqw 8cqh 0 0 #ffffff, 29cqw 13cqh 0 0 #ffffff, 33cqw 34cqh 0 0 #ffffff, 23cqw 34cqh 0 0 #9e9e9e, 54cqw 86cqh 0 0 #d6d6d6; } 8% { transform: translate(-2cqw, 3cqh); box-shadow: 62cqw 53cqh 0 0 #ffffff, 85cqw 9cqh 0 0 #6b6b6b, 43cqw 88cqh 0 0 #6b6b6b, 76cqw 63cqh 0 0 #ececec, 8cqw 11cqh 0 0 #6b6b6b, 60cqw 89cqh 0 0 #ffffff, 7cqw 89cqh 0 0 #6b6b6b, 82cqw 73cqh 0 0 #ececec, 36cqw 91cqh 0 0 #ececec, 85cqw 44cqh 0 0 #ffffff, 59cqw 45cqh 0 0 #bdbdbd, 78cqw 14cqh 0 0 #ececec, 7cqw 27cqh 0 0 #6b6b6b, 16cqw 31cqh 0 0 #ececec, 50cqw 63cqh 0 0 #ffffff, 21cqw 57cqh 0 0 #ececec, 70cqw 35cqh 0 0 #bdbdbd, 55cqw 70cqh 0 0 #6b6b6b, 90cqw 53cqh 0 0 #6b6b6b, 87cqw 48cqh 0 0 #bdbdbd, 19cqw 10cqh 0 0 #bdbdbd, 19cqw 29cqh 0 0 #bdbdbd, 1cqw 62cqh 0 0 #bdbdbd, 33cqw 36cqh 0 0 #ffffff, 18cqw 53cqh 0 0 #6b6b6b, 78cqw 72cqh 0 0 #6b6b6b, 16cqw 88cqh 0 0 #ffffff, 58cqw 87cqh 0 0 #ececec, 50cqw 51cqh 0 0 #ececec, 13cqw 61cqh 0 0 #ececec, 7cqw 24cqh 0 0 #ffffff, 26cqw 56cqh 0 0 #bdbdbd, 14cqw 43cqh 0 0 #ffffff, 13cqw 0cqh 0 0 #bdbdbd, 68cqw 12cqh 0 0 #6b6b6b, 78cqw 3cqh 0 0 #ffffff, 26cqw 78cqh 0 0 #ececec, 19cqw 81cqh 0 0 #6b6b6b, 44cqw 77cqh 0 0 #6b6b6b, 60cqw 15cqh 0 0 #ffffff, 62cqw 59cqh 0 0 #ececec, 61cqw 39cqh 0 0 #ffffff, 18cqw 13cqh 0 0 #6b6b6b, 33cqw 61cqh 0 0 #bdbdbd, 66cqw 2cqh 0 0 #bdbdbd, 67cqw 46cqh 0 0 #bdbdbd, 88cqw 69cqh 0 0 #ffffff, 67cqw 38cqh 0 0 #ffffff, 89cqw 33cqh 0 0 #6b6b6b, 21cqw 45cqh 0 0 #bdbdbd, 68cqw 69cqh 0 0 #6b6b6b, 81cqw 28cqh 0 0 #bdbdbd, 30cqw 51cqh 0 0 #bdbdbd, 25cqw 66cqh 0 0 #ececec, 45cqw 3cqh 0 0 #ffffff, 35cqw 60cqh 0 0 #6b6b6b, 24cqw 88cqh 0 0 #6b6b6b, 57cqw 92cqh 0 0 #6b6b6b, 46cqw 10cqh 0 0 #bdbdbd, 13cqw 29cqh 0 0 #ececec; } 11% { transform: translate(1cqw, 1cqh); box-shadow: 25cqw 43cqh 0 0 #9e9e9e, 61cqw 79cqh 0 0 #ffffff, 61cqw 83cqh 0 0 #d6d6d6, 82cqw 10cqh 0 0 #ffffff, 49cqw 91cqh 0 0 #9e9e9e, 61cqw 22cqh 0 0 #4d4d4d, 81cqw 42cqh 0 0 #ffffff, 92cqw 50cqh 0 0 #4d4d4d, 51cqw 10cqh 0 0 #9e9e9e, 21cqw 16cqh 0 0 #ffffff, 19cqw 75cqh 0 0 #4d4d4d, 83cqw 18cqh 0 0 #4d4d4d, 84cqw 44cqh 0 0 #9e9e9e, 70cqw 70cqh 0 0 #9e9e9e, 2cqw 1cqh 0 0 #ffffff, 67cqw 17cqh 0 0 #4d4d4d, 24cqw 27cqh 0 0 #ffffff, 32cqw 27cqh 0 0 #d6d6d6, 64cqw 30cqh 0 0 #d6d6d6, 33cqw 69cqh 0 0 #4d4d4d, 16cqw 7cqh 0 0 #d6d6d6, 58cqw 84cqh 0 0 #4d4d4d, 64cqw 16cqh 0 0 #9e9e9e, 67cqw 65cqh 0 0 #ffffff, 56cqw 23cqh 0 0 #ffffff, 19cqw 22cqh 0 0 #9e9e9e, 60cqw 79cqh 0 0 #ffffff, 71cqw 7cqh 0 0 #d6d6d6, 87cqw 66cqh 0 0 #4d4d4d, 13cqw 71cqh 0 0 #ffffff, 31cqw 24cqh 0 0 #d6d6d6, 5cqw 12cqh 0 0 #4d4d4d, 71cqw 3cqh 0 0 #ffffff, 56cqw 41cqh 0 0 #9e9e9e, 88cqw 35cqh 0 0 #4d4d4d, 65cqw 68cqh 0 0 #4d4d4d, 64cqw 31cqh 0 0 #d6d6d6, 71cqw 25cqh 0 0 #4d4d4d, 17cqw 53cqh 0 0 #ffffff, 50cqw 56cqh 0 0 #d6d6d6, 9cqw 85cqh 0 0 #9e9e9e, 54cqw 9cqh 0 0 #9e9e9e, 85cqw 38cqh 0 0 #ffffff, 19cqw 91cqh 0 0 #d6d6d6, 18cqw 32cqh 0 0 #9e9e9e, 59cqw 28cqh 0 0 #ffffff, 50cqw 62cqh 0 0 #9e9e9e, 85cqw 28cqh 0 0 #9e9e9e, 90cqw 55cqh 0 0 #4d4d4d, 43cqw 53cqh 0 0 #9e9e9e, 45cqw 40cqh 0 0 #ffffff, 92cqw 46cqh 0 0 #ffffff, 43cqw 70cqh 0 0 #4d4d4d, 56cqw 90cqh 0 0 #ffffff, 49cqw 42cqh 0 0 #d6d6d6, 65cqw 8cqh 0 0 #ffffff, 29cqw 13cqh 0 0 #ffffff, 33cqw 34cqh 0 0 #ffffff, 23cqw 34cqh 0 0 #9e9e9e, 54cqw 86cqh 0 0 #d6d6d6; } 13% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes avatar-fx-tvoff { 0%, 100% { transform: none; filter: none; } 4% { transform: scale(1.08, 0.06); filter: brightness(2.6); } 7% { transform: scale(0.04, 0.04); filter: brightness(3); } 10% { transform: scale(0.04, 0.04); filter: brightness(3); } 14% { transform: none; filter: none; } }

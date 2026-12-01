@@ -65,7 +65,7 @@
       "row": "3Speak Pro 하루, 나를 위해 또는 선물로"
     },
     "cosmetic": {
-      "row": "이름 색상, 배지, 프레임, 테마"
+      "row": "이름 색상, 배지, 아바타 테두리"
     },
     "streakfreeze": {
       "row": "놓친 로그인 날 얼리기"
@@ -98,17 +98,29 @@
     "gifted": "@{{user}}님에게 {{name}}을(를) 선물했어요.",
     "wear": "착용",
     "wearNamed": "{{name}} 착용",
+    "each": "개당 {{n}}포인트",
+    "owned": "보유",
+    "wearing": "착용 중",
+    "takeOffNamed": "{{name}} 해제",
+    "needMore": "{{n}}포인트가 더 필요해요.",
     "kinds": {
       "color": "이름 색상",
       "badge": "배지",
       "frame": "아바타 프레임",
-      "theme": "프로필 테마"
+      "frameAnimated": "움직이는 테두리"
     },
     "where": {
-      "color": "라이브 채팅에서 내 이름.",
+      "color": "라이브 <b>채팅</b>에서 내 이름.",
       "badge": "라이브 채팅과 내 프로필에서 이름 옆에.",
       "frame": "내 프로필 사진 둘레에.",
-      "theme": "내 프로필 페이지의 색상."
+      "frameAnimated": "프로필과 라이브 채팅에서 내 사진 주위로 움직여요."
+    },
+    "tryOn": {
+      "title": "미리 보기",
+      "hint": "스타일을 탭하면 내 모습에 적용해 볼 수 있어요. 결제하기 전에는 구매되지 않아요.",
+      "reset": "초기화",
+      "tryNamed": "{{name}} 미리 보기",
+      "you": "나"
     }
   },
   "cosmetics": {
@@ -121,12 +133,58 @@
     "badge-star": "별",
     "badge-diamond": "다이아몬드",
     "badge-crown": "왕관",
+    "badge-rocket": "로켓",
+    "badge-alien": "외계인",
+    "badge-robot": "로봇",
+    "badge-unicorn": "유니콘",
+    "badge-ghost": "유령",
+    "badge-dragon": "드래곤",
+    "badge-lightning": "번개",
+    "badge-mic": "마이크",
+    "badge-clapper": "슬레이트",
+    "badge-headphones": "헤드폰",
+    "badge-pizza": "피자",
+    "badge-octopus": "문어",
+    "badge-cat": "고양이",
+    "badge-dog": "강아지",
+    "badge-fox": "여우",
+    "badge-panda": "판다",
+    "badge-penguin": "펭귄",
+    "badge-frog": "개구리",
+    "badge-owl": "부엉이",
+    "badge-sloth": "나무늘보",
+    "badge-koala": "코알라",
+    "badge-hamster": "햄스터",
+    "badge-burger": "버거",
+    "badge-fries": "감자튀김",
+    "badge-hotdog": "핫도그",
+    "badge-taco": "타코",
+    "badge-donut": "도넛",
+    "badge-popcorn": "팝콘",
     "frame-gold": "골드 프레임",
     "frame-neon": "네온 프레임",
     "frame-rainbow": "무지개 프레임",
-    "theme-midnight": "한밤",
-    "theme-sunset": "노을",
-    "theme-forest": "숲"
+    "frame-silver": "실버 테두리",
+    "frame-ruby": "루비 테두리",
+    "frame-emerald": "에메랄드 테두리",
+    "frame-neonpink": "네온 핑크 테두리",
+    "frame-fire": "불꽃 테두리",
+    "frame-ice": "얼음 테두리",
+    "frame-dashed": "점선 테두리",
+    "frame-dotted": "도트 테두리",
+    "frame-threespeak": "3Speak 테두리",
+    "frame-anim-pulse": "펄스",
+    "frame-anim-sonar": "소나",
+    "frame-anim-glow": "글로우",
+    "frame-anim-heartbeat": "하트비트",
+    "frame-anim-disco": "디스코",
+    "frame-anim-flicker": "깜빡임",
+    "frame-anim-beat": "3Speak 비트",
+    "frame-anim-flames": "불꽃",
+    "frame-anim-glitch": "글리치",
+    "frame-anim-scanlines": "주사선",
+    "frame-anim-static": "노이즈",
+    "frame-anim-tvoff": "TV 꺼짐"
   },
   "creator": {
     "publishslot": "오늘 한 번 더 게시",

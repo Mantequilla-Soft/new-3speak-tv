@@ -26,6 +26,52 @@
 .shop-gift { display: flex; flex-direction: column; gap: 10px; }
 
 .shop-group { display: flex; flex-direction: column; gap: 6px; .v2-meta { margin: 0; } }
+.shop-group__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.shop-group__each { font-size: 12px; font-weight: 700; color: var(--muted); }
+.shop-group__action { margin-top: 4px; display: flex; flex-direction: column; gap: 6px; .v2-meta { text-align: center; } }
+
+// Badges and frames (StylePanel GRID_KINDS): tiles of a swatch, the name, and
+// Buy or the Wear switch under it.
+.shop-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  // Four across on a phone, six in the wide desktop window (owner 2026-12-01).
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  @media (min-width: 768px) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  gap: 8px;
+  &__cell {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    min-width: 0;
+    padding: 8px;
+    border-radius: var(--r-lg, 12px);
+    background: var(--surface-2, rgba(127, 127, 127, 0.12));
+    .shop-wear { justify-content: center; }
+  }
+  // Owned / Wearing: a small chip in the tile's corner, so it never makes a row taller.
+  &__cell { position: relative; }
+  &__owned {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--bg);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  &__owned.is-on { background: var(--accent); color: var(--on-accent, #fff); }
+  .shop-swatch { width: 36px; height: 36px; }
+  .shop-swatch.is-badge { font-size: 28px; line-height: 36px; }
+  .shop-list__name { flex: none; width: 100%; font-size: 12px; line-height: 1.2; text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; hyphens: auto; }
+}
 
 .shop-list {
   margin: 0;
@@ -45,7 +91,69 @@
   border-radius: 50%;
   background: var(--surface-2, rgba(127, 127, 127, 0.2));
   &.is-badge { background: none; font-size: 20px; line-height: 24px; text-align: center; }
-  &.profile-theme { border-radius: 6px; background: var(--theme-tint); }
+}
+
+// "Try it on" (StylePanel TryOnPreview): the profile header in small.
+.shop-tryon {
+  // Stays in view while the styles scroll under it (owner 2026-12-01). Sticky
+  // keeps clear of the dialog body's top padding, so a negative top of that
+  // padding pins it to the very edge (nothing peeks through above); the soft
+  // line under it shows what is passing beneath.
+  position: sticky;
+  top: -6px;
+  z-index: 3;
+  box-shadow: 0 10px 14px -10px rgba(0, 0, 0, 0.45);
+  @include v2.mobile { top: -32px; }
+  overflow: hidden;
+  border-radius: var(--r-lg, 12px);
+  background: var(--surface-2, rgba(127, 127, 127, 0.12));
+  &__cover {
+    height: 44px;
+    background: color-mix(in srgb, var(--text) 8%, transparent);
+    position: relative;
+  }
+  &__body { display: flex; align-items: center; gap: 10px; padding: 0 12px; margin-top: -20px; position: relative; }
+  &__avatar {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--surface-2, rgba(127, 127, 127, 0.2));
+    img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+  }
+  &__name { min-width: 0; margin-top: 20px; font-weight: 700; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  &__face { position: relative; flex: none; line-height: 0; }
+  // A block, not an inline span: frames ring its box, and the animated ones size
+  // their burst against it (container units do nothing on an inline box).
+  &__face &__avatar { display: block; }
+  .shop-tryon__badge.avatar-badge { font-size: 13px; }
+  &__reset { margin: 20px 0 0 auto; flex: none; }
+  &__hint { margin: 0; padding: 8px 12px 12px; }
+}
+
+// A style's swatch and name: tapping it tries it on.
+.shop-tryon-pick {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 8px;
+  margin-left: -8px;
+  border: 0;
+  border-radius: var(--r-md, 8px);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  &:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
+  &.is-shown { background: color-mix(in srgb, var(--text) 10%, transparent); }
+  // A grid tile: the swatch over the name, centred.
+  // The tile grows, so Buy and Wear line up along each row however the names wrap.
+  &.is-tile { flex: 1; flex-direction: column; justify-content: flex-start; gap: 6px; min-height: 0; margin: 0; padding: 6px 2px; }
+  &.is-tile.is-shown { box-shadow: inset 0 0 0 2px var(--text); }
 }
 
 .shop-wear { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }

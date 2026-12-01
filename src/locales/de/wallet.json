@@ -135,6 +135,7 @@
       "premiere": "Eine Premiere zum Start ansehen",
       "playlist": "Eine Playlist abschließen",
       "first": "Dein erstes Video, Short, Podcast, Stream und deine erste Story",
+      "upload": "Ein Video oder Short veröffentlichen",
       "storystreak": "7 Tage in Folge eine Story",
       "challenge": "Ein angenommener Beitrag zur Shorts-Challenge",
       "challengewin": "Die wöchentliche Shorts-Challenge gewinnen: der angenommene Beitrag mit der meisten eindeutigen Wiedergabezeit",
@@ -158,6 +159,7 @@
     },
     "rate": {
       "perMinute": "{{n}} pro Minute",
+      "upload": "{{a}} pro Video, {{b}} pro Short",
       "perWord": "{{n}} pro Wort",
       "upTo": "Bis zu {{n}}",
       "perDay": "{{n}} pro Tag",
@@ -210,6 +212,7 @@
         "stream": "Dein erster Stream",
         "any": "Ein erster Beitrag"
       },
+      "upload": "Upload veröffentlicht",
       "reach": "Dein Video hat viele Zuschauer erreicht",
       "storystreak": "Storys 7 Tage in Folge",
       "challenge": "Beitrag zur Shorts-Challenge angenommen",

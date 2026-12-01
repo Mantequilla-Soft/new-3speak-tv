@@ -134,6 +134,7 @@
       "premiere": "在首映开始时观看",
       "playlist": "看完一个播放列表",
       "first": "你的第一个视频、短视频、快拍、播客和直播",
+      "upload": "发布视频或 Short",
       "storystreak": "连续 7 天发布快拍",
       "challenge": "短视频挑战作品获得通过",
       "challengewin": "赢得每周短视频挑战：独立观看时长最多的已通过作品",
@@ -157,6 +158,7 @@
     },
     "rate": {
       "perMinute": "每分钟 {{n}}",
+      "upload": "视频 {{a}}，Short {{b}}",
       "perWord": "每个词 {{n}}",
       "upTo": "最多 {{n}}",
       "perDay": "每天 {{n}}",
@@ -209,6 +211,7 @@
         "stream": "你的第一场直播",
         "any": "首次发布"
       },
+      "upload": "已发布上传内容",
       "reach": "你的视频获得了很多观看",
       "storystreak": "连续 7 天发布快拍",
       "challenge": "短视频挑战作品已通过",

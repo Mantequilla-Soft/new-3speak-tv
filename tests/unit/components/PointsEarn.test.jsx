@@ -133,6 +133,14 @@ describe('earn explainer', () => {
     expect(withMembers.find((r) => r.key === 'members')).toMatchObject({ rate: 'The price you set' })
   })
 
+  it('publishing pays per video and per Short, first in Creating', () => {
+    const t = i18n.t.bind(i18n)
+    const rows = buildEarnGroups(t, {}, { kinds: { upload: { amounts: { video: 50, short: 25 }, perDay: 10 }, first: 500 } })
+      .find((g) => g.id === 'creating').rows
+    expect(rows[0]).toMatchObject({ key: 'upload', label: 'Publishing a video or Short', rate: '50 a video, 25 a Short' })
+    expect(rows[1].key).toBe('first')
+  })
+
   it('quest titles: the named key, the id, else generic', () => {
     const t = i18n.t.bind(i18n)
     expect(questTitle(t, i18n, { id: 'x', titleKey: 'wallet.points.quests.tag5' })).toBe('Tag 5 videos')

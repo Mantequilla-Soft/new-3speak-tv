@@ -37,6 +37,8 @@ export const POINTS_KIND = {
   premiere: { icon: 'theaters', key: 'premiere', ref: 'post' },
   playlist: { icon: 'playlist_play', key: 'playlist', ref: 'playlist' },
   first: { icon: 'stars', key: 'first' },
+  // A published video or Short (owner 2026-12-01: 50 / 25); ref = the post.
+  upload: { icon: 'upload', key: 'upload', ref: 'post' },
   reach: { icon: 'trending_up', key: 'reach', ref: 'post' },
   storystreak: { icon: 'auto_stories', key: 'storystreak' },
   challenge: { icon: 'trophy', key: 'challenge', ref: 'post' },
@@ -254,16 +256,17 @@ async function fetchPointsJson(path, signal) {
 const asIs = (b) => b;
 
 // `select` must be stable (a module-level function).
-function usePointsJson(path, select = asIs) {
+function usePointsJson(path, select = asIs, attempt = 0) {
   const [state, setState] = useState({ path: null, data: null });
   useEffect(() => {
     if (!path) return undefined;
     let gone = false;
     fetchPointsJson(path).then((body) => {
-      if (!gone) setState({ path, data: body ? select(body) : null });
+      // A failed retry keeps what an earlier read found.
+      if (!gone) setState((cur) => (body || cur.path !== path ? { path, data: body ? select(body) : null } : cur));
     });
     return () => { gone = true; };
-  }, [path, select]);
+  }, [path, select, attempt]);
   return path && state.path === path ? state.data : null;
 }
 
@@ -280,8 +283,10 @@ export function usePointsAwardsConfig(enabled = true) {
  * { enabled, price?, min?, ... } }, stickers, cosmetics, supporterMin }`, or
  * null without it (an older server). `enabled` false skips it.
  */
-export function usePointsShop(enabled = true) {
-  return usePointsJson(enabled ? '/points/shop' : null);
+export function usePointsShop(enabled = true, attempt = 0) {
+  // `attempt`: bump it to read the catalog again (the shop button does when
+  // the first read failed, so the button never depends on it).
+  return usePointsJson(enabled ? '/points/shop' : null, asIs, attempt);
 }
 
 /** `{ active, until }` from a /points/events body while double points run, else null. */

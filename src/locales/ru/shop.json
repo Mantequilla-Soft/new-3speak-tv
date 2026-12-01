@@ -65,7 +65,7 @@
       "row": "День 3Speak Pro, для себя или в подарок"
     },
     "cosmetic": {
-      "row": "Цвета имени, значки, рамки и темы"
+      "row": "Цвета имени, значки и рамки аватара"
     },
     "streakfreeze": {
       "row": "Заморозить пропущенный день входа"
@@ -98,17 +98,29 @@
     "gifted": "Вы подарили @{{user}}: {{name}}.",
     "wear": "Надеть",
     "wearNamed": "Надеть: {{name}}",
+    "each": "по {{n}} баллов",
+    "owned": "Есть",
+    "wearing": "Надето",
+    "takeOffNamed": "Снять {{name}}",
+    "needMore": "Не хватает {{n}} баллов.",
     "kinds": {
       "color": "Цвет имени",
       "badge": "Значок",
       "frame": "Рамка аватара",
-      "theme": "Тема профиля"
+      "frameAnimated": "Анимированная рамка"
     },
     "where": {
-      "color": "Ваше имя в чате стрима.",
+      "color": "Ваше имя в <b>чате</b> стрима.",
       "badge": "Рядом с вашим именем в чате стрима и в профиле.",
       "frame": "Вокруг вашего фото в профиле.",
-      "theme": "Цвет страницы вашего профиля."
+      "frameAnimated": "Движется вокруг вашего фото в профиле и в чате стрима."
+    },
+    "tryOn": {
+      "title": "Примерить",
+      "hint": "Нажмите на стиль, чтобы увидеть его на себе. Ничего не покупается, пока вы не заплатите.",
+      "reset": "Сбросить",
+      "tryNamed": "Примерить {{name}}",
+      "you": "Вы"
     }
   },
   "cosmetics": {
@@ -121,12 +133,58 @@
     "badge-star": "Звезда",
     "badge-diamond": "Бриллиант",
     "badge-crown": "Корона",
+    "badge-rocket": "Ракета",
+    "badge-alien": "Пришелец",
+    "badge-robot": "Робот",
+    "badge-unicorn": "Единорог",
+    "badge-ghost": "Призрак",
+    "badge-dragon": "Дракон",
+    "badge-lightning": "Молния",
+    "badge-mic": "Микрофон",
+    "badge-clapper": "Хлопушка",
+    "badge-headphones": "Наушники",
+    "badge-pizza": "Пицца",
+    "badge-octopus": "Осьминог",
+    "badge-cat": "Кот",
+    "badge-dog": "Собака",
+    "badge-fox": "Лиса",
+    "badge-panda": "Панда",
+    "badge-penguin": "Пингвин",
+    "badge-frog": "Лягушка",
+    "badge-owl": "Сова",
+    "badge-sloth": "Ленивец",
+    "badge-koala": "Коала",
+    "badge-hamster": "Хомяк",
+    "badge-burger": "Бургер",
+    "badge-fries": "Картошка фри",
+    "badge-hotdog": "Хот-дог",
+    "badge-taco": "Тако",
+    "badge-donut": "Пончик",
+    "badge-popcorn": "Попкорн",
     "frame-gold": "Золотая рамка",
     "frame-neon": "Неоновая рамка",
     "frame-rainbow": "Радужная рамка",
-    "theme-midnight": "Полночь",
-    "theme-sunset": "Закат",
-    "theme-forest": "Лес"
+    "frame-silver": "Серебряная рамка",
+    "frame-ruby": "Рубиновая рамка",
+    "frame-emerald": "Изумрудная рамка",
+    "frame-neonpink": "Неоново-розовая рамка",
+    "frame-fire": "Огненная рамка",
+    "frame-ice": "Ледяная рамка",
+    "frame-dashed": "Штриховая рамка",
+    "frame-dotted": "Точечная рамка",
+    "frame-threespeak": "Рамка 3Speak",
+    "frame-anim-pulse": "Пульс",
+    "frame-anim-sonar": "Сонар",
+    "frame-anim-glow": "Сияние",
+    "frame-anim-heartbeat": "Сердцебиение",
+    "frame-anim-disco": "Диско",
+    "frame-anim-flicker": "Мерцание",
+    "frame-anim-beat": "Ритм 3Speak",
+    "frame-anim-flames": "Пламя",
+    "frame-anim-glitch": "Глитч",
+    "frame-anim-scanlines": "Строки ТВ",
+    "frame-anim-static": "Помехи",
+    "frame-anim-tvoff": "ТВ выкл."
   },
   "creator": {
     "publishslot": "Ещё одна публикация сегодня",

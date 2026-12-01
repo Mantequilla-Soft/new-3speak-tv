@@ -65,7 +65,7 @@
       "row": "Siku moja ya 3Speak Pro, kwako au kama zawadi"
     },
     "cosmetic": {
-      "row": "Rangi za jina, beji, fremu na mandhari"
+      "row": "Rangi za jina, beji na fremu za avatar"
     },
     "streakfreeze": {
       "row": "Gandisha siku ya kuingia uliyoikosa"
@@ -98,17 +98,29 @@
     "gifted": "Umempa @{{user}} {{name}}.",
     "wear": "Vaa",
     "wearNamed": "Vaa {{name}}",
+    "each": "pointi {{n}} kila moja",
+    "owned": "Unacho",
+    "wearing": "Umevaa",
+    "takeOffNamed": "Vua {{name}}",
+    "needMore": "Unahitaji pointi {{n}} zaidi.",
     "kinds": {
       "color": "Rangi ya jina",
       "badge": "Beji",
       "frame": "Fremu ya picha",
-      "theme": "Mandhari ya wasifu"
+      "frameAnimated": "Fremu inayosonga"
     },
     "where": {
-      "color": "Jina lako kwenye chati mubashara.",
+      "color": "Jina lako kwenye <b>chati</b> mubashara.",
       "badge": "Kando ya jina lako kwenye chati mubashara na kwenye wasifu wako.",
       "frame": "Kuzunguka picha yako kwenye wasifu wako.",
-      "theme": "Rangi ya ukurasa wa wasifu wako."
+      "frameAnimated": "Inasonga kuzunguka picha yako kwenye wasifu na kwenye chati mubashara."
+    },
+    "tryOn": {
+      "title": "Jaribu",
+      "hint": "Gusa mtindo uone unavyoonekana kwako. Hakuna kinachonunuliwa hadi ulipe.",
+      "reset": "Weka upya",
+      "tryNamed": "Jaribu {{name}}",
+      "you": "Wewe"
     }
   },
   "cosmetics": {
@@ -121,12 +133,58 @@
     "badge-star": "Nyota",
     "badge-diamond": "Almasi",
     "badge-crown": "Taji",
+    "badge-rocket": "Roketi",
+    "badge-alien": "Kiumbe wa anga",
+    "badge-robot": "Roboti",
+    "badge-unicorn": "Nyati wa pembe moja",
+    "badge-ghost": "Mzimu",
+    "badge-dragon": "Joka",
+    "badge-lightning": "Radi",
+    "badge-mic": "Kipaza sauti",
+    "badge-clapper": "Ubao wa filamu",
+    "badge-headphones": "Vipokea sauti",
+    "badge-pizza": "Piza",
+    "badge-octopus": "Pweza",
+    "badge-cat": "Paka",
+    "badge-dog": "Mbwa",
+    "badge-fox": "Mbweha",
+    "badge-panda": "Panda",
+    "badge-penguin": "Pengwini",
+    "badge-frog": "Chura",
+    "badge-owl": "Bundi",
+    "badge-sloth": "Kobe-mvivu",
+    "badge-koala": "Koala",
+    "badge-hamster": "Hamsta",
+    "badge-burger": "Baga",
+    "badge-fries": "Chipsi",
+    "badge-hotdog": "Hot dog",
+    "badge-taco": "Taco",
+    "badge-donut": "Donati",
+    "badge-popcorn": "Bisi",
     "frame-gold": "Fremu ya dhahabu",
     "frame-neon": "Fremu ya neoni",
     "frame-rainbow": "Fremu ya upinde wa mvua",
-    "theme-midnight": "Usiku wa manane",
-    "theme-sunset": "Machweo",
-    "theme-forest": "Msitu"
+    "frame-silver": "Fremu ya fedha",
+    "frame-ruby": "Fremu ya rubi",
+    "frame-emerald": "Fremu ya zumaridi",
+    "frame-neonpink": "Fremu ya waridi neon",
+    "frame-fire": "Fremu ya moto",
+    "frame-ice": "Fremu ya barafu",
+    "frame-dashed": "Fremu ya mistari",
+    "frame-dotted": "Fremu ya nukta",
+    "frame-threespeak": "Fremu ya 3Speak",
+    "frame-anim-pulse": "Mapigo",
+    "frame-anim-sonar": "Sonari",
+    "frame-anim-glow": "Mng'ao",
+    "frame-anim-heartbeat": "Mapigo ya moyo",
+    "frame-anim-disco": "Disko",
+    "frame-anim-flicker": "Kumetameta",
+    "frame-anim-beat": "Mdundo wa 3Speak",
+    "frame-anim-flames": "Miale ya moto",
+    "frame-anim-glitch": "Hitilafu",
+    "frame-anim-scanlines": "Mistari ya TV",
+    "frame-anim-static": "Kelele za TV",
+    "frame-anim-tvoff": "TV imezimwa"
   },
   "creator": {
     "publishslot": "Chapisho moja zaidi leo",

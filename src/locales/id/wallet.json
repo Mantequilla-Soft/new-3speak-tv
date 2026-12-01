@@ -134,6 +134,7 @@
       "premiere": "Menonton tayang perdana saat dimulai",
       "playlist": "Menyelesaikan playlist",
       "first": "Video, Short, story, podcast, dan siaran pertamamu",
+      "upload": "Menerbitkan video atau Short",
       "storystreak": "Story 7 hari berturut-turut",
       "challenge": "Entri tantangan Shorts yang disetujui",
       "challengewin": "Memenangkan tantangan Shorts mingguan: entri disetujui dengan waktu tonton unik terbanyak",
@@ -157,6 +158,7 @@
     },
     "rate": {
       "perMinute": "{{n}} per menit",
+      "upload": "{{a}} per video, {{b}} per Short",
       "perWord": "{{n}} per kata",
       "upTo": "Hingga {{n}}",
       "perDay": "{{n}} per hari",
@@ -209,6 +211,7 @@
         "stream": "Siaran pertamamu",
         "any": "Postingan pertama"
       },
+      "upload": "Unggahan diterbitkan",
       "reach": "Videomu menjangkau banyak penonton",
       "storystreak": "Story 7 hari berturut-turut",
       "challenge": "Entri tantangan Shorts disetujui",

@@ -136,6 +136,7 @@
       "premiere": "Guardare una prima visione dall'inizio",
       "playlist": "Completare una playlist",
       "first": "Il tuo primo video, Short, storia, podcast e diretta",
+      "upload": "Pubblicare un video o uno Short",
       "storystreak": "Una storia 7 giorni di fila",
       "challenge": "Una partecipazione approvata a una sfida Shorts",
       "challengewin": "Vincere la sfida Shorts settimanale: la partecipazione approvata con più tempo di visione unico",
@@ -159,6 +160,7 @@
     },
     "rate": {
       "perMinute": "{{n}} al minuto",
+      "upload": "{{a}} a video, {{b}} a Short",
       "perWord": "{{n}} a parola",
       "upTo": "Fino a {{n}}",
       "perDay": "{{n}} al giorno",
@@ -211,6 +213,7 @@
         "stream": "La tua prima diretta",
         "any": "Un primo post"
       },
+      "upload": "Caricamento pubblicato",
       "reach": "Il tuo video ha raggiunto molti spettatori",
       "storystreak": "Storie 7 giorni di fila",
       "challenge": "Partecipazione alla sfida Shorts approvata",
