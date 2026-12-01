@@ -5,7 +5,8 @@
  * The 365-day promises in RETENTION are kept by the player's retention.js (daily
  * job). "Our own ad system, not an ad network" holds while ENABLE_THIRDPARTY_ADS is
  * off: turning it on means rewriting that sentence (the cookie banner already
- * switches by itself). Share & earn's view rows get their own line at its launch.
+ * switches by itself). Share & earn's view rows (player shareViews.js, 120-day
+ * expiry) have their own lines in PROCESSING and RETENTION.
  *
  * Deliberately NOT a formal/binding privacy policy or Impressum. 3Speak is framed as
  * a decentralised collective with no single operating company, so this page names no
@@ -56,6 +57,11 @@ const PROCESSING = [
     'Spotting one person behind many accounts, and not showing creators ads on their own videos',
     'Legitimate interest, Art. 6(1)(f)',
   ],
+  [
+    <>Share &amp; earn: when you watch a video opened from someone's share link, the sharer's name, the video, the day, your browser type and a <strong>keyed hash</strong> of your IP (or of your login, if signed in), never the IP itself</>,
+    'Paying sharers for the viewers they bring, counting each viewer once a day',
+    'Legitimate interest, Art. 6(1)(f)',
+  ],
   ['Watch history (only if you leave it enabled in Settings)', 'Hiding videos you already watched; “continue watching”', 'Art. 6(1)(b) / your settings'],
   ['Topic tags you add to videos when voting', 'Community topic labelling (also written to the blockchain by you)', 'Art. 6(1)(f)'],
 ];
@@ -63,6 +69,7 @@ const PROCESSING = [
 const RETENTION = [
   ['Watch-statistics rows, then automatically deleted', '365 days'],
   ['IP hashes on view-count rows, then removed (the view count stays)', '365 days'],
+  ['Share & earn view rows, then automatically deleted', '120 days'],
   ['Server access logs: IP addresses are truncated at the point of writing, and logs rotate', '~14 days'],
   ['Measurement sessions, which expire automatically', 'minutes'],
   ['Account-related records, including viewer-reward and upload records with their IP hashes: for as long as you have an account, then removed on request', 'until you ask'],
