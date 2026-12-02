@@ -18,6 +18,18 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.225',
+    category: 'account',
+    date: '2026-12-02',
+    summary: 'Accounts with reputation above 60 now get a reminder when their witness votes go unused or to inactive witnesses.',
+  },
+  {
+    version: '2.0.224',
+    category: 'account',
+    date: '2026-12-02',
+    summary: 'New Witness voting page under Community: your votes, active witnesses and inactive votes in tabs, with one-tap removal of inactive votes.',
+  },
+  {
     version: '2.0.222',
     category: 'profile',
     date: '2026-12-01',
