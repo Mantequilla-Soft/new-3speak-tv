@@ -27,7 +27,9 @@
       "boosts_given": "Boosts given",
       "boost_amount_given": "Amount given",
       "story_uploads": "Stories",
-      "story_streak": "Story streak"
+      "story_streak": "Story streak",
+      "points_balance": "Points balance",
+      "points_earned": "Points earned"
     },
     "metricsInSentence": {
       "video_uploads": "videos",
@@ -44,7 +46,9 @@
       "boosts_given": "boosts given",
       "boost_amount_given": "amount given",
       "story_uploads": "stories",
-      "story_streak": "story streak"
+      "story_streak": "story streak",
+      "points_balance": "points",
+      "points_earned": "points"
     },
     "blurbs": {
       "video_uploads": "Videos uploaded",
@@ -61,7 +65,9 @@
       "boosts_given": "Boosts they sent to other streamers",
       "boost_amount_given": "Summed amount of boosts they gave",
       "story_uploads": "Stories posted",
-      "story_streak": "Most days in a row with a story"
+      "story_streak": "Most days in a row with a story",
+      "points_balance": "Points held right now, the same in every time range",
+      "points_earned": "Points earned in this time range, not counting points sent to them"
     },
     "blurbsInSentence": {
       "video_uploads": "videos uploaded",
@@ -78,12 +84,15 @@
       "boosts_given": "boosts they sent to other streamers",
       "boost_amount_given": "summed amount of boosts they gave",
       "story_uploads": "stories posted",
-      "story_streak": "most days in a row with a story"
+      "story_streak": "most days in a row with a story",
+      "points_balance": "points held right now, the same in every time range",
+      "points_earned": "points earned in this time range, not counting points sent to them"
     },
     "groups": {
       "video": "Video",
       "streaming": "Streaming",
-      "stories": "Stories"
+      "stories": "Stories",
+      "points": "Points"
     },
     "badgeNouns": {
       "video_uploads": "Videos",

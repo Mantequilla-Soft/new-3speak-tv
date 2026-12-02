@@ -36,6 +36,11 @@ export const METRICS = [
   // story inside the window.
   { id: 'story_uploads', labelKey: 'misc.leaderboard.metrics.story_uploads', unit: 'count', group: 'Stories', blurbKey: 'misc.leaderboard.blurbs.story_uploads' },
   { id: 'story_streak', labelKey: 'misc.leaderboard.metrics.story_streak', unit: 'count', group: 'Stories', blurbKey: 'misc.leaderboard.blurbs.story_streak' },
+  // 3Speak Points (owner 2026-12-02), from the points server, not the rollup:
+  // the balance is what an account holds now (the same in every time range),
+  // earned is what it earned inside the range (points sent to it do not count).
+  { id: 'points_balance', labelKey: 'misc.leaderboard.metrics.points_balance', unit: 'points', group: 'Points', blurbKey: 'misc.leaderboard.blurbs.points_balance' },
+  { id: 'points_earned', labelKey: 'misc.leaderboard.metrics.points_earned', unit: 'points', group: 'Points', blurbKey: 'misc.leaderboard.blurbs.points_earned' },
 ];
 
 // The board picker: a type first (chips), then the measure inside it (a small
@@ -70,6 +75,13 @@ export const BOARD_TYPES = [
   {
     id: 'tags', labelKey: 'misc.leaderboard.metrics.tags_given',
     metrics: [{ id: 'tags_given', kind: 'count', labelKey: 'misc.leaderboard.metrics.tags_given' }],
+  },
+  {
+    id: 'points', labelKey: 'misc.leaderboard.groups.points',
+    metrics: [
+      { id: 'points_balance', kind: 'balance', labelKey: 'misc.leaderboard.metrics.points_balance' },
+      { id: 'points_earned', kind: 'earned', labelKey: 'misc.leaderboard.metrics.points_earned' },
+    ],
   },
   {
     id: 'streams', labelKey: 'misc.leaderboard.metrics.streams', deepLinkOnly: true,

@@ -40,6 +40,7 @@ const GROUPS = [
   { id: 'Video', labelKey: 'misc.leaderboard.groups.video' },
   { id: 'Streaming', labelKey: 'misc.leaderboard.groups.streaming' },
   { id: 'Stories', labelKey: 'misc.leaderboard.groups.stories' },
+  { id: 'Points', labelKey: 'misc.leaderboard.groups.points' },
 ];
 
 // Arriving from a profile badge (?user=), the board keeps loading pages until it

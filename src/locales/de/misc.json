@@ -27,7 +27,9 @@
       "boosts_given": "Vergebene Boosts",
       "boost_amount_given": "Vergebener Betrag",
       "story_uploads": "Storys",
-      "story_streak": "Story-Serie"
+      "story_streak": "Story-Serie",
+      "points_balance": "Punktestand",
+      "points_earned": "Verdiente Punkte"
     },
     "metricsInSentence": {
       "video_uploads": "Videos",
@@ -44,7 +46,9 @@
       "boosts_given": "Vergebene Boosts",
       "boost_amount_given": "Vergebener Betrag",
       "story_uploads": "Storys",
-      "story_streak": "Story-Serie"
+      "story_streak": "Story-Serie",
+      "points_balance": "Punkte",
+      "points_earned": "Punkte"
     },
     "blurbs": {
       "video_uploads": "Hochgeladene Videos",
@@ -61,7 +65,9 @@
       "boosts_given": "Boosts, die sie an andere Streamer gesendet haben",
       "boost_amount_given": "Summe der vergebenen Boosts",
       "story_uploads": "Gepostete Storys",
-      "story_streak": "Die meisten Tage am Stück mit einer Story"
+      "story_streak": "Die meisten Tage am Stück mit einer Story",
+      "points_balance": "Punkte, die sie gerade haben, in jedem Zeitraum gleich",
+      "points_earned": "In diesem Zeitraum verdiente Punkte, ohne an sie gesendete Punkte"
     },
     "blurbsInSentence": {
       "video_uploads": "Hochgeladene Videos",
@@ -78,12 +84,15 @@
       "boosts_given": "Boosts, die sie an andere Streamer gesendet haben",
       "boost_amount_given": "Summe der vergebenen Boosts",
       "story_uploads": "gepostete Storys",
-      "story_streak": "die meisten Tage am Stück mit einer Story"
+      "story_streak": "die meisten Tage am Stück mit einer Story",
+      "points_balance": "Punkte, die sie gerade haben, in jedem Zeitraum gleich",
+      "points_earned": "In diesem Zeitraum verdiente Punkte, ohne an sie gesendete Punkte"
     },
     "groups": {
       "video": "Video",
       "streaming": "Streaming",
-      "stories": "Storys"
+      "stories": "Storys",
+      "points": "Punkte"
     },
     "badgeNouns": {
       "video_uploads": "Videos",

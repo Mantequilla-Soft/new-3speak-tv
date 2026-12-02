@@ -27,7 +27,9 @@
       "boosts_given": "Boost diberikan",
       "boost_amount_given": "Jumlah diberikan",
       "story_uploads": "Story",
-      "story_streak": "Streak story"
+      "story_streak": "Streak story",
+      "points_balance": "Saldo poin",
+      "points_earned": "Poin diperoleh"
     },
     "metricsInSentence": {
       "video_uploads": "video",
@@ -44,7 +46,9 @@
       "boosts_given": "boost diberikan",
       "boost_amount_given": "jumlah diberikan",
       "story_uploads": "story",
-      "story_streak": "streak story"
+      "story_streak": "streak story",
+      "points_balance": "poin",
+      "points_earned": "poin"
     },
     "blurbs": {
       "video_uploads": "Video diunggah",
@@ -61,7 +65,9 @@
       "boosts_given": "Boost yang mereka kirim ke streamer lain",
       "boost_amount_given": "Total jumlah boost yang mereka berikan",
       "story_uploads": "Story yang diposting",
-      "story_streak": "Hari berturut-turut terbanyak dengan story"
+      "story_streak": "Hari berturut-turut terbanyak dengan story",
+      "points_balance": "Poin yang dimiliki saat ini, sama di setiap rentang waktu",
+      "points_earned": "Poin yang diperoleh dalam rentang waktu ini, tanpa poin yang dikirim kepada mereka"
     },
     "blurbsInSentence": {
       "video_uploads": "video diunggah",
@@ -78,12 +84,15 @@
       "boosts_given": "boost yang mereka kirim ke streamer lain",
       "boost_amount_given": "total jumlah boost yang mereka berikan",
       "story_uploads": "story yang diposting",
-      "story_streak": "hari berturut-turut terbanyak dengan story"
+      "story_streak": "hari berturut-turut terbanyak dengan story",
+      "points_balance": "poin yang dimiliki saat ini, sama di setiap rentang waktu",
+      "points_earned": "poin yang diperoleh dalam rentang waktu ini, tanpa poin yang dikirim kepada mereka"
     },
     "groups": {
       "video": "Video",
       "streaming": "Streaming",
-      "stories": "Story"
+      "stories": "Story",
+      "points": "Poin"
     },
     "badgeNouns": {
       "video_uploads": "Video",

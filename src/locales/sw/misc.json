@@ -27,7 +27,9 @@
       "boosts_given": "Boosts zilizotolewa",
       "boost_amount_given": "Kiasi kilichotolewa",
       "story_uploads": "Hadithi",
-      "story_streak": "Mfululizo wa hadithi"
+      "story_streak": "Mfululizo wa hadithi",
+      "points_balance": "Salio la pointi",
+      "points_earned": "Pointi zilizopatikana"
     },
     "metricsInSentence": {
       "video_uploads": "video",
@@ -44,7 +46,9 @@
       "boosts_given": "boosts zilizotolewa",
       "boost_amount_given": "kiasi kilichotolewa",
       "story_uploads": "hadithi",
-      "story_streak": "mfululizo wa hadithi"
+      "story_streak": "mfululizo wa hadithi",
+      "points_balance": "pointi",
+      "points_earned": "pointi"
     },
     "blurbs": {
       "video_uploads": "Video zilizopakiwa",
@@ -61,7 +65,9 @@
       "boosts_given": "Boosts walizotuma kwa watiririshaji wengine",
       "boost_amount_given": "Jumla ya kiasi cha boosts walizotoa",
       "story_uploads": "Hadithi zilizochapishwa",
-      "story_streak": "Siku nyingi zaidi mfululizo zenye hadithi"
+      "story_streak": "Siku nyingi zaidi mfululizo zenye hadithi",
+      "points_balance": "Pointi walizonazo sasa hivi, sawa katika kila kipindi",
+      "points_earned": "Pointi zilizopatikana katika kipindi hiki, bila kuhesabu pointi walizotumiwa"
     },
     "blurbsInSentence": {
       "video_uploads": "video zilizopakiwa",
@@ -78,12 +84,15 @@
       "boosts_given": "boosts walizotuma kwa watiririshaji wengine",
       "boost_amount_given": "jumla ya kiasi cha boosts walizotoa",
       "story_uploads": "hadithi zilizochapishwa",
-      "story_streak": "siku nyingi zaidi mfululizo zenye hadithi"
+      "story_streak": "siku nyingi zaidi mfululizo zenye hadithi",
+      "points_balance": "pointi walizonazo sasa hivi, sawa katika kila kipindi",
+      "points_earned": "pointi zilizopatikana katika kipindi hiki, bila kuhesabu pointi walizotumiwa"
     },
     "groups": {
       "video": "Video",
       "streaming": "Utiririshaji",
-      "stories": "Hadithi"
+      "stories": "Hadithi",
+      "points": "Pointi"
     },
     "badgeNouns": {
       "video_uploads": "Video",

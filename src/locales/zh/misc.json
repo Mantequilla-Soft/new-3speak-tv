@@ -27,7 +27,9 @@
       "boosts_given": "送出的助力",
       "boost_amount_given": "送出的金额",
       "story_uploads": "快拍",
-      "story_streak": "快拍连续天数"
+      "story_streak": "快拍连续天数",
+      "points_balance": "积分余额",
+      "points_earned": "获得的积分"
     },
     "metricsInSentence": {
       "video_uploads": "视频",
@@ -44,7 +46,9 @@
       "boosts_given": "送出的助力",
       "boost_amount_given": "送出的金额",
       "story_uploads": "快拍",
-      "story_streak": "快拍连续天数"
+      "story_streak": "快拍连续天数",
+      "points_balance": "积分",
+      "points_earned": "积分"
     },
     "blurbs": {
       "video_uploads": "上传的视频",
@@ -61,7 +65,9 @@
       "boosts_given": "送给其他主播的助力",
       "boost_amount_given": "送出的助力总金额",
       "story_uploads": "发布的快拍",
-      "story_streak": "连续发布快拍的最多天数"
+      "story_streak": "连续发布快拍的最多天数",
+      "points_balance": "当前持有的积分，各时间范围相同",
+      "points_earned": "本时间范围内获得的积分，不含别人转来的积分"
     },
     "blurbsInSentence": {
       "video_uploads": "上传的视频",
@@ -78,12 +84,15 @@
       "boosts_given": "送给其他主播的助力",
       "boost_amount_given": "送出的助力总金额",
       "story_uploads": "发布的快拍",
-      "story_streak": "连续发布快拍的最多天数"
+      "story_streak": "连续发布快拍的最多天数",
+      "points_balance": "当前持有的积分，各时间范围相同",
+      "points_earned": "本时间范围内获得的积分，不含别人转来的积分"
     },
     "groups": {
       "video": "视频",
       "streaming": "直播",
-      "stories": "快拍"
+      "stories": "快拍",
+      "points": "积分"
     },
     "badgeNouns": {
       "video_uploads": "视频",

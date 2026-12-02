@@ -27,7 +27,9 @@
       "boosts_given": "보낸 부스트",
       "boost_amount_given": "보낸 금액",
       "story_uploads": "스토리",
-      "story_streak": "연속 스토리"
+      "story_streak": "연속 스토리",
+      "points_balance": "포인트 잔액",
+      "points_earned": "획득 포인트"
     },
     "metricsInSentence": {
       "video_uploads": "동영상",
@@ -44,7 +46,9 @@
       "boosts_given": "보낸 부스트",
       "boost_amount_given": "보낸 금액",
       "story_uploads": "스토리",
-      "story_streak": "연속 스토리"
+      "story_streak": "연속 스토리",
+      "points_balance": "포인트",
+      "points_earned": "포인트"
     },
     "blurbs": {
       "video_uploads": "업로드한 동영상",
@@ -61,7 +65,9 @@
       "boosts_given": "다른 스트리머에게 보낸 부스트",
       "boost_amount_given": "보낸 부스트 합계 금액",
       "story_uploads": "올린 스토리",
-      "story_streak": "스토리를 올린 최장 연속 일수"
+      "story_streak": "스토리를 올린 최장 연속 일수",
+      "points_balance": "지금 보유한 포인트(모든 기간에서 동일)",
+      "points_earned": "이 기간에 획득한 포인트(다른 사람이 보낸 포인트 제외)"
     },
     "blurbsInSentence": {
       "video_uploads": "업로드한 동영상",
@@ -78,12 +84,15 @@
       "boosts_given": "다른 스트리머에게 보낸 부스트",
       "boost_amount_given": "보낸 부스트 합계 금액",
       "story_uploads": "올린 스토리",
-      "story_streak": "스토리를 올린 최장 연속 일수"
+      "story_streak": "스토리를 올린 최장 연속 일수",
+      "points_balance": "지금 보유한 포인트(모든 기간에서 동일)",
+      "points_earned": "이 기간에 획득한 포인트(다른 사람이 보낸 포인트 제외)"
     },
     "groups": {
       "video": "동영상",
       "streaming": "스트리밍",
-      "stories": "스토리"
+      "stories": "스토리",
+      "points": "포인트"
     },
     "badgeNouns": {
       "video_uploads": "동영상",

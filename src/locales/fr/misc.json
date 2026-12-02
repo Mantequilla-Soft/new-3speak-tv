@@ -27,7 +27,9 @@
       "boosts_given": "Boosts donnés",
       "boost_amount_given": "Montant donné",
       "story_uploads": "Stories",
-      "story_streak": "Série de stories"
+      "story_streak": "Série de stories",
+      "points_balance": "Solde de points",
+      "points_earned": "Points gagnés"
     },
     "metricsInSentence": {
       "video_uploads": "vidéos",
@@ -44,7 +46,9 @@
       "boosts_given": "boosts donnés",
       "boost_amount_given": "montant donné",
       "story_uploads": "stories",
-      "story_streak": "série de stories"
+      "story_streak": "série de stories",
+      "points_balance": "points",
+      "points_earned": "points"
     },
     "blurbs": {
       "video_uploads": "Vidéos mises en ligne",
@@ -61,7 +65,9 @@
       "boosts_given": "Boosts envoyés à d'autres streamers",
       "boost_amount_given": "Montant cumulé des boosts donnés",
       "story_uploads": "Stories publiées",
-      "story_streak": "Le plus de jours d’affilée avec une story"
+      "story_streak": "Le plus de jours d’affilée avec une story",
+      "points_balance": "Points détenus en ce moment, identiques sur chaque période",
+      "points_earned": "Points gagnés sur cette période, sans compter les points qu’on leur a envoyés"
     },
     "blurbsInSentence": {
       "video_uploads": "vidéos mises en ligne",
@@ -78,12 +84,15 @@
       "boosts_given": "boosts envoyés à d'autres streamers",
       "boost_amount_given": "montant cumulé des boosts donnés",
       "story_uploads": "stories publiées",
-      "story_streak": "le plus de jours d’affilée avec une story"
+      "story_streak": "le plus de jours d’affilée avec une story",
+      "points_balance": "points détenus en ce moment, identiques sur chaque période",
+      "points_earned": "points gagnés sur cette période, sans compter les points qu’on leur a envoyés"
     },
     "groups": {
       "video": "Vidéo",
       "streaming": "Live",
-      "stories": "Stories"
+      "stories": "Stories",
+      "points": "Points"
     },
     "badgeNouns": {
       "video_uploads": "Vidéos",

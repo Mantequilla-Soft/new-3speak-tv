@@ -27,7 +27,9 @@
       "boosts_given": "Verilen boost'lar",
       "boost_amount_given": "Verilen miktar",
       "story_uploads": "Hikâyeler",
-      "story_streak": "Hikâye serisi"
+      "story_streak": "Hikâye serisi",
+      "points_balance": "Puan bakiyesi",
+      "points_earned": "Kazanılan puanlar"
     },
     "metricsInSentence": {
       "video_uploads": "video",
@@ -44,7 +46,9 @@
       "boosts_given": "verilen boost",
       "boost_amount_given": "verilen miktar",
       "story_uploads": "hikâye",
-      "story_streak": "hikâye serisi"
+      "story_streak": "hikâye serisi",
+      "points_balance": "puan",
+      "points_earned": "puan"
     },
     "blurbs": {
       "video_uploads": "Yüklenen videolar",
@@ -61,7 +65,9 @@
       "boosts_given": "Diğer yayıncılara gönderdikleri boost'lar",
       "boost_amount_given": "Verdikleri boost'ların toplam miktarı",
       "story_uploads": "Paylaşılan hikâyeler",
-      "story_streak": "Art arda en çok hikâyeli gün"
+      "story_streak": "Art arda en çok hikâyeli gün",
+      "points_balance": "Şu anda sahip olunan puanlar, her zaman aralığında aynı",
+      "points_earned": "Bu zaman aralığında kazanılan puanlar, gönderilen puanlar sayılmaz"
     },
     "blurbsInSentence": {
       "video_uploads": "yüklenen videolar",
@@ -78,12 +84,15 @@
       "boosts_given": "diğer yayıncılara gönderdikleri boost'lar",
       "boost_amount_given": "verdikleri boost'ların toplam miktarı",
       "story_uploads": "paylaşılan hikâye",
-      "story_streak": "art arda en çok hikâyeli gün"
+      "story_streak": "art arda en çok hikâyeli gün",
+      "points_balance": "şu anda sahip olunan puanlar, her zaman aralığında aynı",
+      "points_earned": "bu zaman aralığında kazanılan puanlar, gönderilen puanlar sayılmaz"
     },
     "groups": {
       "video": "Video",
       "streaming": "Yayın",
-      "stories": "Hikâyeler"
+      "stories": "Hikâyeler",
+      "points": "Puanlar"
     },
     "badgeNouns": {
       "video_uploads": "Videolar",

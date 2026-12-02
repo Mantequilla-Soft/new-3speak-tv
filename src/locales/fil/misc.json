@@ -27,7 +27,9 @@
       "boosts_given": "Ibinigay na boosts",
       "boost_amount_given": "Halagang ibinigay",
       "story_uploads": "Mga story",
-      "story_streak": "Story streak"
+      "story_streak": "Story streak",
+      "points_balance": "Balanse ng points",
+      "points_earned": "Nakuhang points"
     },
     "metricsInSentence": {
       "video_uploads": "video",
@@ -44,7 +46,9 @@
       "boosts_given": "ibinigay na boosts",
       "boost_amount_given": "halagang ibinigay",
       "story_uploads": "mga story",
-      "story_streak": "story streak"
+      "story_streak": "story streak",
+      "points_balance": "points",
+      "points_earned": "points"
     },
     "blurbs": {
       "video_uploads": "Mga video na in-upload",
@@ -61,7 +65,9 @@
       "boosts_given": "Mga boost na ipinadala nila sa ibang streamer",
       "boost_amount_given": "Kabuuang halaga ng mga boost na ibinigay nila",
       "story_uploads": "Mga na-post na story",
-      "story_streak": "Pinakamaraming sunod-sunod na araw na may story"
+      "story_streak": "Pinakamaraming sunod-sunod na araw na may story",
+      "points_balance": "Points na hawak nila ngayon, pareho sa bawat saklaw ng oras",
+      "points_earned": "Points na nakuha sa saklaw ng oras na ito, hindi kasama ang points na ipinadala sa kanila"
     },
     "blurbsInSentence": {
       "video_uploads": "mga video na in-upload",
@@ -78,12 +84,15 @@
       "boosts_given": "mga boost na ipinadala nila sa ibang streamer",
       "boost_amount_given": "kabuuang halaga ng mga boost na ibinigay nila",
       "story_uploads": "mga na-post na story",
-      "story_streak": "pinakamaraming sunod-sunod na araw na may story"
+      "story_streak": "pinakamaraming sunod-sunod na araw na may story",
+      "points_balance": "points na hawak nila ngayon, pareho sa bawat saklaw ng oras",
+      "points_earned": "points na nakuha sa saklaw ng oras na ito, hindi kasama ang points na ipinadala sa kanila"
     },
     "groups": {
       "video": "Video",
       "streaming": "Streaming",
-      "stories": "Mga story"
+      "stories": "Mga story",
+      "points": "Points"
     },
     "badgeNouns": {
       "video_uploads": "Videos",

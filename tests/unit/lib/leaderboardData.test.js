@@ -27,6 +27,7 @@ describe('requests', () => {
     vi.stubGlobal('fetch', f)
     await fetchLeaderboard()
     await fetchLeaderboard({ window: '30d', metric: 'streams', limit: 10, page: 2 })
+    await fetchLeaderboard({ window: 'all', metric: 'points_earned' })
     await fetchUserLeaderboardStats('a b')
     await fetchTopics()
     await fetchTopicLeaderboard({ topic: 'music & art' })
@@ -34,6 +35,7 @@ describe('requests', () => {
     expect(f.mock.calls.map((c) => c[0])).toEqual([
       `${C}/leaderboard?window=7d&metric=video_watch_secs&limit=50&page=1`,
       `${C}/leaderboard?window=30d&metric=streams&limit=10&page=2`,
+      `${C}/leaderboard?window=all&metric=points_earned&limit=50&page=1`,
       `${C}/leaderboard/user/a%20b?window=7d`,
       `${C}/leaderboard/topics`,
       `${C}/leaderboard/topic?topic=music%20%26%20art&window=7d&metric=video_watch_secs&limit=50&page=1`,
@@ -59,6 +61,14 @@ describe('metrics', () => {
   it('an unknown metric falls back to the first one', () => {
     expect(metricById('streams').id).toBe('streams')
     expect(metricById('nope')).toBe(METRICS[0])
+  })
+
+  it('the two points boards (owner 2026-12-02) sit in their own group, without topic boards', () => {
+    const points = METRICS.filter((m) => m.group === 'Points').map((m) => m.id)
+    expect(points).toEqual(['points_balance', 'points_earned'])
+    expect(points.some(metricSupportsTopics)).toBe(false)
+    expect(BOARD_TYPES.find((bt) => bt.id === 'points').metrics.map((m) => m.id)).toEqual(points)
+    expect(metricById('points_earned').unit).toBe('points')
   })
 
   it('every metric is reachable from a board type', () => {
@@ -120,5 +130,10 @@ describe('formatting', () => {
   it('formatMetric picks the duration format only for durations', () => {
     expect(formatMetric(90, 'duration')).toBe('1m 30s')
     expect(formatMetric(1234, 'count')).not.toBe('20m 34s')
+  })
+
+  it('formatMetric shows points as a plain number', () => {
+    expect(formatMetric(12345, 'points')).toBe(formatMetric(12345, 'count'))
+    expect(formatMetric(12345, 'points')).not.toMatch(/[hms]$/)
   })
 })

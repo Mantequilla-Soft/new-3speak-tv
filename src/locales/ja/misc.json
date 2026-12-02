@@ -27,7 +27,9 @@
       "boosts_given": "送ったブースト",
       "boost_amount_given": "送った金額",
       "story_uploads": "ストーリー",
-      "story_streak": "連続ストーリー"
+      "story_streak": "連続ストーリー",
+      "points_balance": "ポイント残高",
+      "points_earned": "獲得ポイント"
     },
     "metricsInSentence": {
       "video_uploads": "動画",
@@ -44,7 +46,9 @@
       "boosts_given": "送ったブースト",
       "boost_amount_given": "送った金額",
       "story_uploads": "ストーリー",
-      "story_streak": "連続ストーリー"
+      "story_streak": "連続ストーリー",
+      "points_balance": "ポイント",
+      "points_earned": "ポイント"
     },
     "blurbs": {
       "video_uploads": "アップロードした動画",
@@ -61,7 +65,9 @@
       "boosts_given": "ほかの配信者に送ったブースト",
       "boost_amount_given": "送ったブーストの合計金額",
       "story_uploads": "投稿したストーリー",
-      "story_streak": "ストーリーを投稿した最長連続日数"
+      "story_streak": "ストーリーを投稿した最長連続日数",
+      "points_balance": "現在の保有ポイント（どの期間でも同じ）",
+      "points_earned": "この期間に獲得したポイント（送られてきたポイントは含まない）"
     },
     "blurbsInSentence": {
       "video_uploads": "アップロードした動画",
@@ -78,12 +84,15 @@
       "boosts_given": "ほかの配信者に送ったブースト",
       "boost_amount_given": "送ったブーストの合計金額",
       "story_uploads": "投稿したストーリー",
-      "story_streak": "ストーリーを投稿した最長連続日数"
+      "story_streak": "ストーリーを投稿した最長連続日数",
+      "points_balance": "現在の保有ポイント（どの期間でも同じ）",
+      "points_earned": "この期間に獲得したポイント（送られてきたポイントは含まない）"
     },
     "groups": {
       "video": "動画",
       "streaming": "配信",
-      "stories": "ストーリー"
+      "stories": "ストーリー",
+      "points": "ポイント"
     },
     "badgeNouns": {
       "video_uploads": "動画",
