@@ -18,15 +18,14 @@ export const MIN_REPUTATION = 60;
 // After a close it waits 14 days per account, unless things got worse since:
 // more votes on inactive witnesses, or more unused votes (owner 2026-12-02).
 const SNOOZE_MS = 14 * 24 * 60 * 60 * 1000;
-const ASKED_KEY = '3speak_witness_prompt_asked';
+const ASKED_KEY = '3speak_witness_prompt_closed';
 
 const loadAsked = () => {
   try { return JSON.parse(localStorage.getItem(ASKED_KEY) || '{}') || {}; } catch { return {}; }
 };
-/** { at, inactive, unused } of the last close; an older bare timestamp has no counts. */
+/** { at, inactive, unused } of the last close. */
 const lastAsked = (user) => {
   const v = loadAsked()[user];
-  if (typeof v === 'number') return { at: v, inactive: 0, unused: 0 };
   return v && typeof v === 'object' ? { at: Number(v.at) || 0, inactive: Number(v.inactive) || 0, unused: Number(v.unused) || 0 } : null;
 };
 const markAsked = (user, { inactive, unused }) => {

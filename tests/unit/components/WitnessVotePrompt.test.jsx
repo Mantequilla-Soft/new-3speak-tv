@@ -28,7 +28,7 @@ vi.mock('../../../src/utils/reputation', () => ({ getUserReputation: vi.fn(async
 
 const { default: WitnessVotePrompt } = await import('../../../src/components/WitnessVotePrompt/WitnessVotePrompt.jsx')
 
-const ASKED_KEY = '3speak_witness_prompt_asked'
+const ASKED_KEY = '3speak_witness_prompt_closed'
 const names = (n) => Array.from({ length: n }, (_, i) => `w${i}`)
 const dialog = () => screen.queryByRole('dialog', { name: 'Your witness votes' })
 
