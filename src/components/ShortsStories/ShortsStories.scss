@@ -301,12 +301,13 @@
   .stories-skeleton-row { gap: 10px; padding: 0; }
 
   // The count, streak and add badges hang 4px past the tile (plus their 2px
-  // ground border); the scroller clips at its padding box, so it gets 6px of
-  // room on the sides and below, taken back by a negative margin: the tiles and
-  // the spacing around the row stay where they were.
+  // ground border), the Pro mark or a worn badge past its top corner; the
+  // scroller clips at its padding box, so it gets 6px of room on every side,
+  // taken back by a negative margin: the tiles and the spacing around the row
+  // stay where they were.
   .stories-scroll-container {
-    padding: 0 6px 6px;
-    margin: 0 -6px -6px;
+    padding: 6px;
+    margin: -6px;
   }
 
   .story-item {
@@ -338,11 +339,13 @@
       &::before { inset: 0; padding: 2px; }
     }
 
+    // Not clipped: the Pro mark or a worn badge hangs past its corner. The
+    // picture is rounded by itself (.story-avatar) inside the 3px ground ring.
     .hive-avatar {
       border: 3px solid var(--bg);
       border-radius: var(--story-r);
       background: var(--avatar);
-      overflow: hidden;
+      background-clip: padding-box;
     }
 
     .story-avatar { border-radius: calc(var(--story-r) - 3px); }
