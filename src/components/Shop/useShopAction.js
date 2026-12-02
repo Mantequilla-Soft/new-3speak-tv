@@ -23,7 +23,7 @@ export function useShopAction() {
     if (!buyer.ready) { setError(t('ads.promote.loginRequired')); return null; }
     setBusy(item);
     try {
-      const out = await buyer.buy(item, fields, { onPending: () => toast.message(t('wallet.points.send.pending')) });
+      const out = await buyer.buy(item, fields);
       if (!out.ok) {
         const why = shopFailText(t, out);
         if (why) setError(why);

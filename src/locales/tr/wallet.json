@@ -314,6 +314,7 @@
       "pending": "Puanların gönderiliyor. Onaylanır onaylanmaz ulaşır.",
       "done": "@{{user}} hesabına {{n}} puan gönderildi.",
       "failed": "Puanlar gönderilemedi. Tekrar dene."
-    }
+    },
+    "slow": "Bu bir dakikaya kadar sürebilir."
   }
 }

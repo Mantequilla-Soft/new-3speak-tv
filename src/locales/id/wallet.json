@@ -313,6 +313,7 @@
       "pending": "Poinmu sedang dikirim. Poin sampai begitu dikonfirmasi.",
       "done": "{{n}} poin terkirim ke @{{user}}.",
       "failed": "Poin tidak bisa dikirim. Coba lagi."
-    }
+    },
+    "slow": "Ini bisa memakan waktu hingga satu menit."
   }
 }

@@ -227,7 +227,6 @@ export default function PromoteModal({ open, onClose, author, permlink, promoted
         path: '/points/promote',
         body: { author, permlink, days },
         sign: walletSigner((ops) => broadcastWithAioha(ops, 'posting')),
-        onPending: () => toast.message(t('ads.promote.pointsPending')),
       });
 
       if (!outcome.ok) {

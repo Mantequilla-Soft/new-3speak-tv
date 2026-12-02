@@ -314,6 +314,7 @@
       "pending": "Pointi zako zinatumwa. Zitafika mara tu zitakapothibitishwa.",
       "done": "Umetuma pointi {{n}} kwa @{{user}}.",
       "failed": "Pointi hazikuweza kutumwa. Jaribu tena."
-    }
+    },
+    "slow": "Hii inaweza kuchukua hadi dakika moja."
   }
 }

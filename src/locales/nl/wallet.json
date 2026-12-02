@@ -314,6 +314,7 @@
       "pending": "Je punten worden verstuurd. Ze komen aan zodra het bevestigd is.",
       "done": "{{n}} punten naar @{{user}} gestuurd.",
       "failed": "De punten konden niet worden verstuurd. Probeer het opnieuw."
-    }
+    },
+    "slow": "Dit kan tot een minuut duren."
   }
 }
