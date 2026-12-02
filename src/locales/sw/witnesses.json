@@ -1,0 +1,74 @@
+{
+  "title": "Kupigia kura witness",
+  "menuEntry": "Kupigia kura witness",
+  "sub": "Witness ndio wanaoendesha Hive. Wapigie kura hadi 30 wanaosasisha node, toleo na price feed yao.",
+  "loadFailed": "Imeshindwa kupakia witness.",
+  "signedOut": {
+    "title": "Ingia ili upige kura",
+    "body": "Unaweza kuwatazama witness sasa. Kupiga kura kunahitaji akaunti yako ya Hive.",
+    "action": "Ingia"
+  },
+  "tabs": {
+    "label": "Orodha za witness",
+    "mine": "Kura zako",
+    "inactive": "Kura zisizofanya kazi",
+    "active": "Witness wanaofanya kazi"
+  },
+  "proxy": {
+    "title": "Kura zako za witness zinamfuata @{{proxy}}",
+    "body": "Proxy ikiwa imewekwa, Hive huhesabu kura zake badala ya zako. Acha kutumia proxy ili upige kura mwenyewe.",
+    "action": "Acha kutumia proxy"
+  },
+  "mine": {
+    "removeInactive_one": "Ondoa kura {{count}} isiyofanya kazi",
+    "removeInactive_other": "Ondoa kura {{count}} zisizofanya kazi",
+    "empty": "Bado hujampigia kura witness yeyote.",
+    "emptyPick": "Chagua hadi {{max}} kwenye Witness wanaofanya kazi."
+  },
+  "active": {
+    "search": "Tafuta witness",
+    "noMatch": "Hakuna witness anayefanya kazi anayelingana."
+  },
+  "inactiveList": {
+    "empty": "Hakuna kura yako kwa witness asiyefanya kazi.",
+    "intro": "Witness hawa wamejizima au hawajatengeneza block kwa siku 30. Kura kwao haisaidii Hive."
+  },
+  "row": {
+    "position": "Nafasi {{n}}",
+    "top20": "20 bora",
+    "inactive": "Hafanyi kazi",
+    "voted": "Umepigia kura",
+    "versionHint": "Toleo la Hive analoendesha witness huyu",
+    "feed": "Price feed {{when}}",
+    "noFeed": "Hakuna price feed",
+    "price": "${{price}}",
+    "votes": "Kura za HP milioni {{mhp}}",
+    "vote": "Piga kura",
+    "unvote": "Ondoa kura",
+    "full": "Tayari unatumia kura zote {{max}}. Ondoa moja kwanza.",
+    "runBy": "Inaendeshwa na @{{owner}}",
+    "more": "Zaidi",
+    "less": "Kidogo",
+    "post": "Chapisho la witness"
+  },
+  "toast": {
+    "voted": "Umempigia kura @{{name}}.",
+    "unvoted": "Kura kwa @{{name}} imeondolewa.",
+    "removedInactive_one": "Kura {{count}} kwa witness asiyefanya kazi imeondolewa.",
+    "removedInactive_other": "Kura {{count}} kwa witness wasiofanya kazi zimeondolewa.",
+    "proxyCleared": "Proxy imeondolewa. Kura zako zinahesabiwa tena.",
+    "failed": "Imeshindwa kutuma kura. {{error}}"
+  },
+  "note": "Hafanyi kazi maana yake witness amejizima au hajatengeneza block kwa siku 30. Nafasi inahesabu witness wanaofanya kazi tu. Price feed ya zaidi ya siku moja inaonekana nzito zaidi, ya zaidi ya wiki moja kwa rangi nyekundu.",
+  "prompt": {
+    "title": "Kura zako za witness",
+    "inactive_one": "Kura {{count}} kati ya kura zako za witness inaenda kwa witness asiye hai.",
+    "inactive_other": "Kura {{count}} kati ya kura zako za witness zinaenda kwa witness wasio hai.",
+    "unused": "Unatumia kura {{used}} kati ya {{max}} za witness.",
+    "what": "Witness ndio wanaoendesha Hive. Wanaendesha seva zinazotengeneza blocks, wanakagua kila muamala na kuweka mambo kama riba ya HBD.",
+    "why": "Hakuna kampuni inayowachagua. Wenye Hive Power huwapigia kura, na hilo ndilo linaloifanya Hive iwe ya kugatuliwa. Kura kwa witness asiye hai, au kura isiyotumika, inawaachia wengine uamuzi huo.",
+    "everyVote": "Kila kura ina maana.",
+    "later": "Si sasa",
+    "check": "Angalia kura zangu"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "title": "Witness voting",
+  "menuEntry": "Witness voting",
+  "sub": "Witnesses run Hive. Vote for up to 30 who keep their node, version and price feed up to date.",
+  "loadFailed": "Could not load the witnesses.",
+  "signedOut": {
+    "title": "Log in to vote",
+    "body": "You can browse the witnesses now. Voting needs your Hive account.",
+    "action": "Log in"
+  },
+  "tabs": {
+    "label": "Witness lists",
+    "mine": "Your votes",
+    "inactive": "Inactive votes",
+    "active": "Active witnesses"
+  },
+  "proxy": {
+    "title": "Your witness votes follow @{{proxy}}",
+    "body": "While a proxy is set, Hive counts their votes instead of yours. Stop using the proxy to vote yourself.",
+    "action": "Stop using proxy"
+  },
+  "mine": {
+    "removeInactive_one": "Remove {{count}} inactive vote",
+    "removeInactive_other": "Remove {{count}} inactive votes",
+    "empty": "You have not voted for any witness yet.",
+    "emptyPick": "Pick up to {{max}} under Active witnesses."
+  },
+  "active": {
+    "search": "Find a witness",
+    "noMatch": "No active witness matches."
+  },
+  "inactiveList": {
+    "empty": "None of your votes are on inactive witnesses.",
+    "intro": "These witnesses switched off or have not made a block in 30 days. A vote on them does nothing for Hive."
+  },
+  "row": {
+    "position": "Position {{n}}",
+    "top20": "Top 20",
+    "inactive": "Inactive",
+    "voted": "Voted",
+    "versionHint": "Hive version this witness runs",
+    "feed": "Price feed {{when}}",
+    "noFeed": "No price feed",
+    "price": "${{price}}",
+    "votes": "{{mhp}}M HP of votes",
+    "vote": "Vote",
+    "unvote": "Remove vote",
+    "full": "You already use all {{max}} votes. Remove one first.",
+    "runBy": "Run by @{{owner}}",
+    "more": "More",
+    "less": "Less",
+    "post": "Witness post"
+  },
+  "toast": {
+    "voted": "You voted for @{{name}}.",
+    "unvoted": "Vote for @{{name}} removed.",
+    "removedInactive_one": "Removed {{count}} vote on an inactive witness.",
+    "removedInactive_other": "Removed {{count}} votes on inactive witnesses.",
+    "proxyCleared": "Proxy removed. Your own votes count again.",
+    "failed": "Could not send the vote. {{error}}"
+  },
+  "note": "Inactive means the witness switched itself off or has not made a block in 30 days. Position counts active witnesses only. A price feed older than a day shows darker, older than a week in red.",
+  "prompt": {
+    "title": "Your witness votes",
+    "inactive_one": "{{count}} of your witness votes goes to an inactive witness.",
+    "inactive_other": "{{count}} of your witness votes go to inactive witnesses.",
+    "unused": "You use {{used}} of your {{max}} witness votes.",
+    "what": "Witnesses run Hive. They keep the servers that make the blocks, check every transaction and set things like the HBD interest rate.",
+    "why": "No company picks them. Hive Power holders vote for them, and that is what keeps Hive decentralized. A vote on an inactive witness, or a vote left unused, leaves that choice to others.",
+    "everyVote": "Every vote counts.",
+    "later": "Not now",
+    "check": "Check my votes"
+  }
+}

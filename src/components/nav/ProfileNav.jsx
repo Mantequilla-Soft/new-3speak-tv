@@ -222,6 +222,8 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
     { key: 'challenge', to: '/challenge', icon: 'emoji_events', label: t('challenges.menuEntry') },
     // Share & earn: videos with a pool to share and what your links earned.
     !isIncubating && shareEarnOpen && { key: 'share-earn', to: '/share-earn', icon: 'payments', label: t('shareEarn.menuEntry') },
+    // Witness votes: an active-key op, so not for accounts that are not on Hive yet.
+    !isIncubating && { key: 'witnesses', to: '/witnesses', icon: 'how_to_vote', label: t('witnesses.menuEntry') },
   ].filter(Boolean);
   const helpItems = [
     { key: 'about', to: '/about', icon: 'info', label: t('nav.aboutLink') },

@@ -1,0 +1,42 @@
+@use "../../styles/v2" as v2;
+
+/* "Every vote counts": what is off with the account's votes, then the short
+   explainer, then Not now | Check my votes (as the social links prompt). */
+.witness-prompt__status {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+
+  > li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--cyan-tint);
+    color: var(--text);
+    @include v2.text(body);
+
+    .material-symbols-rounded, svg { color: var(--cyan); flex: none; }
+  }
+}
+
+.witness-prompt__lede {
+  margin: 0 0 8px;
+  @include v2.text(body);
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.witness-prompt__count {
+  margin: 4px 0 0;
+  @include v2.text(body);
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+@include v2.tablet-up {
+  .witness-prompt .v2-dialog__foot .witness-prompt__main.v2-btn { flex: 1; }
+}

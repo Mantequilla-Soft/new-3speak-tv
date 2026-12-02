@@ -48,5 +48,6 @@ export const AREA_INFO = {
   translator: 'This translation editor (/translate). Only translators see it.',
   upload: 'Uploading a video: choosing or recording a file, details (title, tags, community, rewards), thumbnail, progress, publishing, drafts and scheduling.',
   wallet: 'The wallet (/wallet/<user>): balances, transfers, the transaction history, and 3Speak Pro.',
+  witnesses: 'Witness voting (/witnesses, profile menu > Community): the list of active Hive witnesses with their position, version and price-feed age, your own witness votes, Vote / Remove vote, removing votes on inactive witnesses, the proxy notice, and the "Your witness votes" popup (accounts with reputation above 60 whose votes go to inactive witnesses or are not all used: what witnesses are and why votes matter).',
   watch: 'The video watch page: title, description, AI summary and translate buttons, gated videos, reactions, watch-later, and editing your own video.',
 };

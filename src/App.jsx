@@ -89,6 +89,7 @@ const Groups = lazyRoute(() => import("./page/Groups"), "./page/Groups");
 const BadgePage = lazyRoute(() => import("./components/Badges/BadgePage"), "./components/Badges/BadgePage");
 const Discover = lazyRoute(() => import("./page/Discover"), "./page/Discover");
 const ShareEarn = lazyRoute(() => import("./page/ShareEarn"), "./page/ShareEarn");
+const Witnesses = lazyRoute(() => import("./page/Witnesses"), "./page/Witnesses");
 const DraftStudio = lazyRoute(() => import("./components/studio/DraftStudio"), "./components/studio/DraftStudio");
 const EditScheduledPost = lazyRoute(() => import("./page/EditScheduledPost"), "./page/EditScheduledPost");
 const EditVideo = lazyRoute(() => import("./page/EditVideo"), "./page/EditVideo");
@@ -235,6 +236,7 @@ const BacklogPrompt = lazy(() => import("./components/Incubation/BacklogPrompt")
 const IncubationWelcome = lazy(() => import("./components/Incubation/IncubationWelcome"));
 const IncubationTips = lazy(() => import("./components/Incubation/IncubationTips"));
 const HandleTakenPrompt = lazy(() => import("./components/Incubation/HandleTakenPrompt"));
+const WitnessVotePrompt = lazy(() => import("./components/WitnessVotePrompt/WitnessVotePrompt"));
 
 // Every toast from this module is headed "Sign in"; the message becomes the
 // line under it. See utils/toast.js.
@@ -899,6 +901,7 @@ function App() {
               <Route path="/discover" element={<Discover />} />
               {/* Share & earn: videos with a pool to share, your links and earnings. */}
               <Route path="/share-earn" element={<ShareEarn openLoginModal={openLoginModal} />} />
+              <Route path="/witnesses" element={<Witnesses openLoginModal={openLoginModal} />} />
               <Route path="/audio" element={<Audio />} />
               <Route path="/audio/:author/:permlink" element={<AudioPost />} />
               <Route path="/downloads" element={<Downloads />} />
@@ -1040,6 +1043,8 @@ function App() {
         <ViewerRewardsPrompt />
         {/* No linked social profiles yet: link YouTube and the others, once. */}
         <SocialLinksPrompt />
+        {/* Rep above 60 with votes on inactive witnesses or fewer than 30: check them. */}
+        <LazyBoundary name="witness vote prompt"><WitnessVotePrompt /></LazyBoundary>
         {/* Offers an incubating user their own Hive account once BOTH
             butrauth (may they) and our own signal (have they earned it)
             agree. Shares the one-prompt-at-a-time gate with the others. */}

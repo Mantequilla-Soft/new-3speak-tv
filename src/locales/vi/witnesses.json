@@ -1,0 +1,71 @@
+{
+  "title": "Bỏ phiếu witness",
+  "menuEntry": "Bỏ phiếu witness",
+  "sub": "Các witness vận hành Hive. Bỏ phiếu cho tối đa 30 người giữ node, phiên bản và feed giá luôn cập nhật.",
+  "loadFailed": "Không tải được danh sách witness.",
+  "signedOut": {
+    "title": "Đăng nhập để bỏ phiếu",
+    "body": "Bạn có thể xem các witness ngay. Để bỏ phiếu cần tài khoản Hive.",
+    "action": "Đăng nhập"
+  },
+  "tabs": {
+    "label": "Danh sách witness",
+    "mine": "Phiếu của bạn",
+    "inactive": "Phiếu không hoạt động",
+    "active": "Witness đang hoạt động"
+  },
+  "proxy": {
+    "title": "Phiếu witness của bạn đang theo @{{proxy}}",
+    "body": "Khi đặt proxy, Hive tính phiếu của họ thay cho bạn. Ngừng dùng proxy để tự bỏ phiếu.",
+    "action": "Ngừng dùng proxy"
+  },
+  "mine": {
+    "removeInactive_other": "Gỡ {{count}} phiếu không hoạt động",
+    "empty": "Bạn chưa bỏ phiếu cho witness nào.",
+    "emptyPick": "Chọn tối đa {{max}} trong mục Witness đang hoạt động."
+  },
+  "active": {
+    "search": "Tìm witness",
+    "noMatch": "Không có witness hoạt động nào khớp."
+  },
+  "inactiveList": {
+    "empty": "Không có phiếu nào của bạn dành cho witness không hoạt động.",
+    "intro": "Các witness này đã tự tắt hoặc 30 ngày chưa tạo khối. Phiếu cho họ không giúp gì cho Hive."
+  },
+  "row": {
+    "position": "Vị trí {{n}}",
+    "top20": "Top 20",
+    "inactive": "Không hoạt động",
+    "voted": "Đã bỏ phiếu",
+    "versionHint": "Phiên bản Hive witness này đang chạy",
+    "feed": "Feed giá {{when}}",
+    "noFeed": "Không có feed giá",
+    "price": "${{price}}",
+    "votes": "{{mhp}} triệu HP phiếu",
+    "vote": "Bỏ phiếu",
+    "unvote": "Gỡ phiếu",
+    "full": "Bạn đã dùng hết {{max}} phiếu. Hãy gỡ một phiếu trước.",
+    "runBy": "Do @{{owner}} vận hành",
+    "more": "Xem thêm",
+    "less": "Thu gọn",
+    "post": "Bài viết witness"
+  },
+  "toast": {
+    "voted": "Bạn đã bỏ phiếu cho @{{name}}.",
+    "unvoted": "Đã gỡ phiếu cho @{{name}}.",
+    "removedInactive_other": "Đã gỡ {{count}} phiếu cho witness không hoạt động.",
+    "proxyCleared": "Đã gỡ proxy. Phiếu của bạn được tính lại.",
+    "failed": "Không gửi được phiếu. {{error}}"
+  },
+  "note": "Không hoạt động nghĩa là witness đã tự tắt hoặc 30 ngày chưa tạo khối. Vị trí chỉ tính witness đang hoạt động. Feed giá cũ hơn một ngày hiển thị đậm hơn, cũ hơn một tuần hiển thị màu đỏ.",
+  "prompt": {
+    "title": "Phiếu witness của bạn",
+    "inactive_other": "{{count}} phiếu witness của bạn đang dành cho witness không còn hoạt động.",
+    "unused": "Bạn đang dùng {{used}} trong {{max}} phiếu witness.",
+    "what": "Witness vận hành Hive. Họ chạy các máy chủ tạo khối, kiểm tra mọi giao dịch và đặt những thông số như lãi suất HBD.",
+    "why": "Không công ty nào chọn họ. Người nắm Hive Power bỏ phiếu cho họ, và chính điều đó giữ cho Hive phi tập trung. Một phiếu cho witness không hoạt động, hay một phiếu bỏ trống, là để người khác chọn thay bạn.",
+    "everyVote": "Mỗi phiếu đều có giá trị.",
+    "later": "Để sau",
+    "check": "Xem phiếu của tôi"
+  }
+}
