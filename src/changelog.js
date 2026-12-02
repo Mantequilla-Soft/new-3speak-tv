@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.228',
+    category: 'leaderboard',
+    date: '2026-12-02',
+    summary: 'New Points boards on the Leaderboard: who holds the most points, and who earned the most in the chosen time range.',
+  },
+  {
     version: '2.0.227',
     category: 'account',
     date: '2026-12-02',
