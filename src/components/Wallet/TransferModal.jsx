@@ -81,7 +81,6 @@ function TransferModal({showModal, selectedCoin, balances, recent = [], prices, 
             const outcome = await sendPoints({
                 user, to: name, amount: n,
                 sign: (ops) => broadcastWithAioha(ops, 'posting'),
-                onPending: () => toast.message(t('wallet.points.send.pending')),
             });
             if (!outcome.ok) {
                 if (outcome.code === 'sign' && /cancel|reject|denied/i.test(outcome.message || '')) return;

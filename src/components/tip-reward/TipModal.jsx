@@ -344,7 +344,6 @@ const TipModal = ({ recipient, permlink, memoLink, onClose, variant, boost = fal
         // The tip names the post it was for (its author is the receiver).
         post: permlink && /^[a-z0-9-]{1,255}$/.test(permlink) ? `${recipient}/${permlink}` : undefined,
         sign: (ops) => broadcastWithAioha(ops, KeyTypes.Posting),
-        onPending: () => toast.message(t('wallet.points.send.pending')),
       });
       if (!outcome.ok) {
         if (outcome.code === 'sign' && /cancel|reject|denied/i.test(outcome.message || '')) return;

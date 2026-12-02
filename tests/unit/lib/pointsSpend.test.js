@@ -9,8 +9,11 @@ vi.mock('../../../src/lib/podcastProgress', () => ({ sessionVouch: (...a) => vou
 // A wallet sign-in (hive-api/aioha establishWalletSession), when no vouch could be had.
 const wallet = vi.hoisted(() => ({ signIn: vi.fn(async () => false) }))
 vi.mock('../../../src/hive-api/aioha', () => ({ establishWalletSession: (...a) => wallet.signIn(...a) }))
+// The "can take up to a minute" note on the slow path (owner 2026-12-02).
+const toasts = vi.hoisted(() => ({ message: vi.fn(), dismiss: vi.fn() }))
+vi.mock('../../../src/utils/toast', () => ({ toastIn: () => toasts }))
 
-import { spendPoints, spendPointsAs, walletSigner } from '../../../src/lib/pointsSpend.js'
+import { spendPoints, spendPointsAs, walletSigner, SLOW_SPEND_MS } from '../../../src/lib/pointsSpend.js'
 
 const API = 'https://live.example'
 const answer = (status, body) => ({ ok: status >= 200 && status < 300, status, json: async () => body })
@@ -109,6 +112,70 @@ describe('spendPoints', () => {
     expect(await spend()).toEqual({ ok: false, code: 'insufficient', message: 'Not enough points.' })
     fetchQueue({ ok: false, status: 503, json: async () => { throw new Error('not json') } })
     expect(await spend()).toEqual({ ok: false, code: undefined, message: 'Failed (503)' })
+  })
+})
+
+describe('the slow path (onSlow)', () => {
+  afterEach(() => { vi.useRealTimers() })
+  // A fetch that answers after `ms` (fake timers).
+  const lateAnswer = (ms, res) => new Promise((r) => setTimeout(() => r(res), ms))
+
+  it('a quick answer is not slow', async () => {
+    fetchQueue(answer(201, { balance: 1 }))
+    const onSlow = vi.fn()
+    await spend({ onSlow })
+    expect(onSlow).not.toHaveBeenCalled()
+  })
+
+  it('a request unanswered after SLOW_SPEND_MS is slow, once', async () => {
+    vi.useFakeTimers()
+    vi.stubGlobal('fetch', vi.fn(() => lateAnswer(SLOW_SPEND_MS + 5000, answer(201, { balance: 1 }))))
+    const onSlow = vi.fn()
+    const p = spend({ onSlow })
+    await vi.advanceTimersByTimeAsync(SLOW_SPEND_MS - 1)
+    expect(onSlow).not.toHaveBeenCalled()
+    await vi.advanceTimersByTimeAsync(6000)
+    await expect(p).resolves.toEqual({ ok: true, body: { balance: 1 } })
+    expect(onSlow).toHaveBeenCalledTimes(1)
+  })
+
+  it('the time the wallet takes to sign does not count', async () => {
+    vi.useFakeTimers()
+    const op = ['custom_json', { id: 'magi', json: '{}' }]
+    fetchQueue(answer(428, { code: 'sign', op }), answer(201, { ok: 1 }))
+    const sign = () => lateAnswer(SLOW_SPEND_MS * 4, 'tx1')
+    const onSlow = vi.fn()
+    const p = spend({ sign, onSlow })
+    await vi.advanceTimersByTimeAsync(SLOW_SPEND_MS * 5)
+    await p
+    expect(onSlow).not.toHaveBeenCalled()
+  })
+
+  it('a 202 (the burn waits for Magi) is slow at once', async () => {
+    fetchQueue(answer(202, { pending: true, spendId: 'sp1' }), answer(200, { status: 'ok' }))
+    const onSlow = vi.fn()
+    const onPending = vi.fn()
+    await spend({ onSlow, onPending })
+    expect(onSlow).toHaveBeenCalledTimes(1)
+    expect(onPending).toHaveBeenCalledTimes(1)
+  })
+
+  it('spendPointsAs shows "This can take up to a minute." while slow and takes it away when done', async () => {
+    toasts.message.mockClear(); toasts.dismiss.mockClear()
+    fetchQueue(answer(202, { pending: true, spendId: 'sp1' }), answer(200, { status: 'ok' }))
+    const out = await spendPointsAs({ user: 'badadib', path: '/points/transfer', body: { to: 'tibfox', amount: 5 } })
+    expect(out.ok).toBe(true)
+    expect(toasts.message).toHaveBeenCalledTimes(1)
+    expect(toasts.message.mock.calls[0][0]).toBe('This can take up to a minute.')
+    expect(toasts.dismiss).toHaveBeenCalledWith(toasts.message.mock.calls[0][1].id)
+  })
+
+  it('spendPointsAs shows nothing for a quick spend', async () => {
+    toasts.message.mockClear(); toasts.dismiss.mockClear()
+    fetchQueue(answer(201, { balance: 3 }))
+    await spendPointsAs({ user: 'badadib', path: '/points/transfer', body: { to: 'tibfox', amount: 5 } })
+    expect(toasts.message).not.toHaveBeenCalled()
+    expect(toasts.dismiss).not.toHaveBeenCalled()
   })
 })
 

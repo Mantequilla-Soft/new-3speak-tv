@@ -22,6 +22,15 @@
  */
 
 import { pointsApiBase, pointsAuthHeaders } from '../utils/pointsApi';
+import { toastIn } from '../utils/toast';
+import { t } from '../i18n';
+
+const toast = toastIn('Wallet');
+
+/** A spend still unanswered after this is on the slow path (Magi confirms it
+ *  first, up to a minute): the fast path answers well within it. */
+export const SLOW_SPEND_MS = 2500;
+const SLOW_TOAST_ID = 'points-spend-slow';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -53,16 +62,32 @@ export function walletSigner(broadcast) {
  * @param {() => object} opts.headers  e.g. the session vouch (pointsAuthHeaders)
  * @param {(ops: any[]) => Promise<string>} [opts.sign]  signs and broadcasts, resolves the txid
  * @param {() => void} [opts.onPending]  the burn waits for Magi
+ * @param {() => void} [opts.onSlow]  once: a request has gone SLOW_SPEND_MS
+ *                                    unanswered, or the burn waits for Magi
  * @param {number} [opts.timeoutMs]  how long to follow a pending spend (10 minutes)
  * @param {number} [opts.pollMs]     between two looks (3 s)
  */
 export async function spendPoints(opts) {
   const headers = () => (typeof opts.headers === 'function' ? opts.headers() : opts.headers) || {};
-  const post = (body) => fetch(opts.url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...headers() },
-    body: JSON.stringify(body),
-  });
+  let slow = false;
+  const markSlow = () => {
+    if (slow) return;
+    slow = true;
+    opts.onSlow?.();
+  };
+  // Only the requests count, not the time the wallet takes to sign.
+  const post = async (body) => {
+    const timer = setTimeout(markSlow, SLOW_SPEND_MS);
+    try {
+      return await fetch(opts.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...headers() },
+        body: JSON.stringify(body),
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+  };
   const read = (res) => res.json().catch(() => ({}));
   const text = (v, fallback) => (typeof v === 'string' && v ? v : fallback);
 
@@ -93,6 +118,7 @@ export async function spendPoints(opts) {
   }
 
   if (res.status === 202 && json?.pending && typeof json.spendId === 'string') {
+    markSlow();
     opts.onPending?.();
     const deadline = Date.now() + (opts.timeoutMs ?? 10 * 60_000);
     while (Date.now() < deadline) {
@@ -128,12 +154,23 @@ export async function spendPointsAs({ user, path, body, sign, onPending }) {
   const auth = await pointsAuthHeaders(user, { signIn: true });
   if (!auth) return { ok: false, code: 'session' };
   const api = pointsApiBase();
-  return spendPoints({
-    apiBaseUrl: api,
-    url: `${api}${path}`,
-    body,
-    headers: () => auth,
-    sign,
-    onPending,
-  });
+  // Owner 2026-12-02: on the slow path (Magi confirms first) say it can take
+  // up to a minute, until the spend is through.
+  let shown = false;
+  try {
+    return await spendPoints({
+      apiBaseUrl: api,
+      url: `${api}${path}`,
+      body,
+      headers: () => auth,
+      sign,
+      onPending,
+      onSlow: () => {
+        shown = true;
+        toast.message(t('wallet.points.slow'), { id: SLOW_TOAST_ID, duration: Infinity });
+      },
+    });
+  } finally {
+    if (shown) toast.dismiss(SLOW_TOAST_ID);
+  }
 }

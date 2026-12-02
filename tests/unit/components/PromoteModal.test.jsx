@@ -39,7 +39,7 @@ beforeEach(() => {
   m.vouch = vi.fn(async (user) => ({ user, signature: 'SIG', timestamp: 7 }))
   m.points = null
   m.broadcast = vi.fn()
-  m.toast = { error: vi.fn(), success: vi.fn(), info: vi.fn(), message: vi.fn() }
+  m.toast = { error: vi.fn(), success: vi.fn(), info: vi.fn(), message: vi.fn(), dismiss: vi.fn() }
 })
 
 describe('promoting a video', () => {
@@ -217,9 +217,10 @@ describe('promoting with 3Speak Points', () => {
       posts.push(json(202, { pending: true, spendId: 's1' }))
       spends.push(json(200, { status: 'sent' }), json(200, { status: 'ok', promotedUntil: until }))
       await user.click(screen.getByRole('button', { name: /Promote for/ }))
-      await waitFor(() => expect(m.toast.message).toHaveBeenCalledWith('Spending your points. This can take a minute.'))
+      await waitFor(() => expect(m.toast.message).toHaveBeenCalledWith('This can take up to a minute.', expect.objectContaining({ id: 'points-spend-slow' })))
       await vi.advanceTimersByTimeAsync(7000)
       await waitFor(() => expect(onPromoted).toHaveBeenCalledWith(until))
+      expect(m.toast.dismiss).toHaveBeenCalledWith('points-spend-slow')
     } finally {
       vi.useRealTimers()
     }

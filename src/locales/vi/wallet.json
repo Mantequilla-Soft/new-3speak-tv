@@ -313,6 +313,7 @@
       "pending": "Đang gửi điểm của bạn. Điểm sẽ đến ngay khi được xác nhận.",
       "done": "Đã gửi {{n}} điểm cho @{{user}}.",
       "failed": "Không gửi được điểm. Hãy thử lại."
-    }
+    },
+    "slow": "Việc này có thể mất tới một phút."
   }
 }

@@ -314,6 +314,7 @@
       "pending": "Deine Punkte werden gesendet. Sie kommen an, sobald es bestätigt ist.",
       "done": "{{n}} Punkte an @{{user}} gesendet.",
       "failed": "Die Punkte konnten nicht gesendet werden. Versuch es noch einmal."
-    }
+    },
+    "slow": "Das kann bis zu einer Minute dauern."
   }
 }
