@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // Witness voting (src/page/Witnesses.jsx) from stand-in Hive node answers.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { screen, fireEvent, waitFor } from '@testing-library/react'
+import { act, screen, fireEvent, waitFor } from '@testing-library/react'
 import { renderWithProviders } from '../components/_render.jsx'
 
 const call = vi.fn()
@@ -11,7 +11,7 @@ vi.mock('../../../src/hive-api/aioha', () => ({ broadcastWithAioha: (...a) => br
 vi.mock('../../../src/utils/avatarCache', () => ({ useAvatarUrl: (n) => `/img/u/${n}/avatar/small` }))
 let me = 'fan'
 vi.mock('../../../src/lib/store', () => ({ useAppStore: (sel) => sel({ user: me }) }))
-const { default: Witnesses, isInactiveWitness, feedTone, witnessProfile } = await import('../../../src/page/Witnesses.jsx')
+const { default: Witnesses, isInactiveWitness, feedTone, witnessProfile, applyPending } = await import('../../../src/page/Witnesses.jsx')
 
 const HEAD = 100_000_000
 const NULL_KEY = 'STM1111111111111111111111111111111114T1Anm'
@@ -63,6 +63,19 @@ describe('witness helpers', () => {
     // owner = the account itself says nothing new
     expect(witnessProfile({ name: 'a', posting_json_metadata: '{"profile":{"witness_owner":"a"}}' }).owner).toBe('')
   })
+  it('lets signed votes win over the node until it agrees or 3 minutes pass', () => {
+    const t = 1_000_000
+    const pending = new Map([['off', { approve: false, until: t + 1000 }], ['alpha', { approve: true, until: t + 1000 }]])
+    expect(applyPending(['beta', 'off'], pending, t)).toEqual(['beta', 'alpha'])
+    expect(pending.size).toBe(2)
+    // the node caught up on one: that one is no longer pending
+    expect(applyPending(['alpha', 'beta', 'off'], pending, t)).toEqual(['alpha', 'beta'])
+    expect([...pending.keys()]).toEqual(['off'])
+    // too old: the node's answer wins again
+    expect(applyPending(['beta', 'off'], pending, t + 2000)).toEqual(['beta', 'off'])
+    expect(pending.size).toBe(0)
+  })
+
   it('grades the price feed age', () => {
     const t0 = Date.UTC(2026, 0, 10)
     expect(feedTone(new Date(t0 - 3600e3), t0)).toBe('ok')
@@ -138,6 +151,26 @@ describe('Witnesses page', () => {
       ['account_witness_vote', { account: 'fan', witness: 'gone', approve: false }],
     ])
     expect(await screen.findByText('None of your votes are on inactive witnesses.')).toBeInTheDocument()
+  })
+
+  it('keeps signed removals on screen while the node still shows the old votes', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    try {
+      answer()   // the node keeps answering with the votes from before
+      broadcast.mockResolvedValue({ success: true })
+      render()
+      fireEvent.click(await screen.findByRole('tab', { name: /^Inactive votes/ }))
+      fireEvent.click(screen.getByRole('button', { name: 'Remove 2 inactive votes' }))
+      expect(await screen.findByText('None of your votes are on inactive witnesses.')).toBeInTheDocument()
+      const before = call.mock.calls.length
+      await act(async () => { vi.advanceTimersByTime(6500) })
+      await waitFor(() => expect(call.mock.calls.length).toBeGreaterThan(before))
+      await act(async () => {})
+      expect(screen.getByText('None of your votes are on inactive witnesses.')).toBeInTheDocument()
+      expect(screen.getByRole('tab', { name: /^Your votes/ })).toHaveTextContent('1/30')
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('votes for an active witness', async () => {

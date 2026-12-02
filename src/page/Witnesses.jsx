@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Banner, Button, EmptyState, Segmented, StatusPill } from '../components/v2/ui';
@@ -17,6 +17,8 @@ const toast = toastIn('Witnesses');
 const TABS = ['mine', 'inactive', 'active'];
 // All active witnesses sit far inside the top 250 by votes (about 80 of the top 130 today).
 const FETCH_LIMIT = 250;
+// A signed vote the node does not show yet is kept on screen this long at most.
+const PENDING_MS = 3 * 60 * 1000;
 // Feed age tones: under a day is fine, under a week is late, older is stale.
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -109,6 +111,24 @@ function About({ text }) {
 const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
 
 /**
+ * Votes the wallet signed that the node may not show yet (owner 2026-12-02: a
+ * reload a few seconds after "Remove 2 inactive votes" brought them back).
+ * `pending` maps a witness to the state we signed; it wins over the node's
+ * answer until the node agrees or PENDING_MS has passed.
+ */
+export function applyPending(votes, pending, now = Date.now()) {
+  const has = new Set(votes);
+  const drop = new Set();
+  const add = [];
+  for (const [name, p] of pending) {
+    if (has.has(name) === p.approve || now > p.until) { pending.delete(name); continue; }
+    if (p.approve) add.push(name); else drop.add(name);
+  }
+  // The node's order, minus what was unvoted, plus what was voted.
+  return [...votes.filter((v) => !drop.has(v)), ...add.sort()];
+}
+
+/**
  * Everything the page needs in one go: the top witnesses by vote, the chain's
  * head block (for "inactive"), HP per vest (to show votes in HP), and, when
  * signed in, the account's witness votes and proxy. Voted witnesses outside the
@@ -116,6 +136,7 @@ const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
  */
 function useWitnessData(me) {
   const [state, setState] = useState({ loading: true, error: null, witnesses: [], head: 0, hpPerVest: 0, votes: [], proxy: '' });
+  const pending = useRef(new Map());
 
   const load = useCallback(async () => {
     try {
@@ -126,7 +147,7 @@ function useWitnessData(me) {
         me ? client.call('condenser_api', 'get_accounts', [[me]]) : Promise.resolve([]),
       ]);
       const account = accounts?.[0];
-      const votes = account?.witness_votes || [];
+      const votes = applyPending(account?.witness_votes || [], pending.current);
       const known = new Set(list.map((w) => w.owner));
       const missing = votes.filter((v) => !known.has(v));
       const extra = (await Promise.all(missing.map((name) => client.call('condenser_api', 'get_witness_by_account', [name]).catch(() => null))))
@@ -140,7 +161,13 @@ function useWitnessData(me) {
   }, [me]);
 
   useEffect(() => { setState((s) => ({ ...s, loading: true })); load(); }, [load]);
-  return { ...state, reload: load, setVotes: (fn) => setState((s) => ({ ...s, votes: fn(s.votes) })) };
+  // Signed: show it at once and keep showing it while the node catches up.
+  const signed = useCallback((names, approve) => {
+    const until = Date.now() + PENDING_MS;
+    names.forEach((name) => pending.current.set(name, { approve, until }));
+    setState((s) => ({ ...s, votes: applyPending(s.votes, new Map(names.map((n) => [n, { approve, until }]))) }));
+  }, []);
+  return { ...state, reload: load, signed };
 }
 
 export default function Witnesses({ openLoginModal }) {
@@ -187,15 +214,16 @@ export default function Witnesses({ openLoginModal }) {
   const full = data.votes.length >= MAX_WITNESS_VOTES;
   const proxied = !!data.proxy;
 
-  // The chain needs a block or two before the API shows a new vote.
-  const settle = () => setTimeout(() => data.reload(), 4000);
+  // The node needs a block or more before it shows a new vote; what was signed
+  // stays on screen meanwhile (applyPending), these reloads only confirm it.
+  const settle = () => { setTimeout(() => data.reload(), 6000); setTimeout(() => data.reload(), 30000); };
 
   const vote = async (name, approve) => {
     if (!me) { openLoginModal?.('login'); return; }
     setBusy(name);
     try {
       await broadcastWithAioha([['account_witness_vote', { account: me, witness: name, approve }]], KeyTypes.Active);
-      data.setVotes((v) => (approve ? [...v, name].sort() : v.filter((x) => x !== name)));
+      data.signed([name], approve);
       toast.success(approve ? t('witnesses.toast.voted', { name }) : t('witnesses.toast.unvoted', { name }));
       settle();
     } catch (err) {
@@ -212,7 +240,7 @@ export default function Witnesses({ openLoginModal }) {
     setBusy('inactive');
     try {
       await broadcastWithAioha(names.map((name) => ['account_witness_vote', { account: me, witness: name, approve: false }]), KeyTypes.Active);
-      data.setVotes((v) => v.filter((x) => !names.includes(x)));
+      data.signed(names, false);
       toast.success(t('witnesses.toast.removedInactive', { count: names.length }));
       settle();
     } catch (err) {
