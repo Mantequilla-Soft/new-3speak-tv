@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.229',
+    category: 'watch',
+    date: '2026-12-02',
+    summary: 'Hype now has its own button next to Reblog on the watch page, and the More menu opens upwards when there is no room below it.',
+  },
+  {
     version: '2.0.228',
     category: 'leaderboard',
     date: '2026-12-02',
