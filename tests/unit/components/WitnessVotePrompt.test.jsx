@@ -39,8 +39,11 @@ async function mountAndWait(route = '/') {
   return view
 }
 
+const decideCookies = () => localStorage.setItem('3speak_cookie_consent', JSON.stringify({ version: 3, essential: true, functional: true, advertising: false, decidedAt: new Date().toISOString() }))
+
 beforeEach(() => {
   localStorage.clear()
+  decideCookies()
   call.mockClear()
   rep = 65
   account = { name: 'badadib', proxy: '', witness_votes: names(30) }
@@ -120,6 +123,19 @@ describe('who is asked', () => {
     setPromptActive('other', true)
     await mountAndWait()
     expect(dialog()).toBeNull()
+  })
+
+  it('waits while the cookie banner is unanswered, then shows', async () => {
+    account.witness_votes = []
+    localStorage.removeItem('3speak_cookie_consent')
+    await mountAndWait()
+    expect(dialog()).toBeNull()
+    expect(call).not.toHaveBeenCalled()
+    decideCookies()
+    await act(async () => { vi.advanceTimersByTime(2600) })
+    await act(async () => {})
+    await act(async () => {})
+    expect(dialog()).toBeInTheDocument()
   })
 })
 

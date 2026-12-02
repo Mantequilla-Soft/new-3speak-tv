@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../../lib/store';
 import { getHiveClient } from '../../utils/hiveNode';
 import { getUserReputation } from '../../utils/reputation';
+import { hasDecided } from '../../lib/consent';
 import { usePromptsActive, setPromptActive } from '../../utils/welcomeGate';
 import { isInactiveWitness, MAX_WITNESS_VOTES } from '../../utils/witnesses';
 import { Button, Dialog } from '../v2/ui';
@@ -65,7 +66,10 @@ export default function WitnessVotePrompt() {
     if (!authenticated || !user || incubationHandle || onWitnesses || promptsActive || status) return undefined;
     if (recentlyAsked(user)) return undefined;
     let alive = true;
-    const timer = setTimeout(async () => {
+    let timer;
+    const run = async () => {
+      // Never on top of the cookie banner: wait until it is answered.
+      if (!hasDecided()) { timer = setTimeout(run, 2500); return; }
       try {
         const rep = await getUserReputation(user);
         if (!alive || !(rep > MIN_REPUTATION)) return;
@@ -74,7 +78,8 @@ export default function WitnessVotePrompt() {
         setPromptActive('witnessVotes', true);
         setStatus(found);
       } catch { /* node trouble: ask another time */ }
-    }, 2500);
+    };
+    timer = setTimeout(run, 2500);
     return () => { alive = false; clearTimeout(timer); };
   }, [authenticated, user, incubationHandle, onWitnesses, promptsActive, status]);
 
