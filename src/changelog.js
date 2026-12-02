@@ -18,6 +18,18 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.227',
+    category: 'account',
+    date: '2026-12-02',
+    summary: 'Sending or spending points now tells you when it can take up to a minute to go through.',
+  },
+  {
+    version: '2.0.226',
+    category: 'stories',
+    date: '2026-12-02',
+    summary: 'The Pro mark and worn badges on the Home stories row are no longer cut off at the corner.',
+  },
+  {
     version: '2.0.225',
     category: 'account',
     date: '2026-12-02',
