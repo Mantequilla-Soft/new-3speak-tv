@@ -2,7 +2,8 @@
 // "Your witness votes ... Every vote counts." (components/WitnessVotePrompt), owner 2026-12-02: an
 // account with Hive reputation above 60 whose witness votes go to inactive
 // witnesses, or that uses fewer than 30, is asked to check them. It explains
-// what witnesses are, links to /witnesses and asks again at most once a month.
+// what witnesses are, links to /witnesses and after a close waits 14 days, unless more votes
+// went to inactive witnesses or unused since. Only a button closes it.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act, screen, fireEvent } from '@testing-library/react'
 import { renderWithProviders, useFakeClock } from './_render.jsx'
@@ -156,19 +157,58 @@ describe('the buttons', () => {
     expect(screen.getByTestId('location')).toHaveTextContent('/witnesses?tab=active')
   })
 
-  it('"Not now" closes it and it stays away for 30 days', async () => {
-    account.witness_votes = []
+  it('"Not now" closes it and it stays away for 14 days while nothing gets worse', async () => {
+    account.witness_votes = names(20)
+    witnesses = names(20).map(live)
     const view = await mountAndWait()
     fireEvent.click(screen.getByRole('button', { name: 'Not now' }))
     expect(dialog()).toBeNull()
-    expect(JSON.parse(localStorage.getItem(ASKED_KEY)).badadib).toBeGreaterThan(0)
+    expect(JSON.parse(localStorage.getItem(ASKED_KEY)).badadib).toMatchObject({ inactive: 0, unused: 10 })
     view.unmount()
 
-    await mountAndWait()
+    const again = await mountAndWait()
     expect(dialog()).toBeNull()
+    again.unmount()
 
-    localStorage.setItem(ASKED_KEY, JSON.stringify({ badadib: Date.now() - 31 * 24 * 60 * 60 * 1000 }))
+    const DAY = 24 * 60 * 60 * 1000
+    localStorage.setItem(ASKED_KEY, JSON.stringify({ badadib: { at: Date.now() - 13 * DAY, inactive: 0, unused: 10 } }))
+    const day13 = await mountAndWait()
+    expect(dialog()).toBeNull()
+    day13.unmount()
+
+    localStorage.setItem(ASKED_KEY, JSON.stringify({ badadib: { at: Date.now() - 15 * DAY, inactive: 0, unused: 10 } }))
     await mountAndWait()
     expect(dialog()).toBeInTheDocument()
+  })
+
+  it('asks again inside the 14 days when more votes go to inactive witnesses', async () => {
+    witnesses[0] = { ...live('w0'), signing_key: NULL_KEY }
+    localStorage.setItem(ASKED_KEY, JSON.stringify({ badadib: { at: Date.now() - 60000, inactive: 0, unused: 0 } }))
+    await mountAndWait()
+    expect(screen.getByText('1 of your witness votes goes to an inactive witness.')).toBeInTheDocument()
+  })
+
+  it('asks again inside the 14 days when more votes are unused, not when fewer', async () => {
+    account.witness_votes = names(25)
+    witnesses = names(25).map(live)
+    localStorage.setItem(ASKED_KEY, JSON.stringify({ badadib: { at: Date.now() - 60000, inactive: 0, unused: 8 } }))
+    const fewer = await mountAndWait()
+    expect(dialog()).toBeNull()
+    fewer.unmount()
+
+    localStorage.setItem(ASKED_KEY, JSON.stringify({ badadib: { at: Date.now() - 60000, inactive: 0, unused: 2 } }))
+    await mountAndWait()
+    expect(screen.getByText('You use 25 of your 30 witness votes.')).toBeInTheDocument()
+  })
+
+  it('a click beside it does not close it; only a button does', async () => {
+    account.witness_votes = []
+    await mountAndWait()
+    fireEvent.mouseDown(document.querySelector('.v2-dialog'))
+    expect(dialog()).toBeInTheDocument()
+    expect(localStorage.getItem(ASKED_KEY)).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+    expect(dialog()).toBeNull()
+    expect(localStorage.getItem(ASKED_KEY)).not.toBeNull()
   })
 })

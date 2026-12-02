@@ -15,17 +15,29 @@ import './WitnessVotePrompt.scss';
 // votes are not all working (votes on inactive witnesses, or fewer than 30)
 // is asked to check them on /witnesses.
 export const MIN_REPUTATION = 60;
-// Asked at most once a month per account, however it was closed.
-const SNOOZE_MS = 30 * 24 * 60 * 60 * 1000;
+// After a close it waits 14 days per account, unless things got worse since:
+// more votes on inactive witnesses, or more unused votes (owner 2026-12-02).
+const SNOOZE_MS = 14 * 24 * 60 * 60 * 1000;
 const ASKED_KEY = '3speak_witness_prompt_asked';
 
 const loadAsked = () => {
   try { return JSON.parse(localStorage.getItem(ASKED_KEY) || '{}') || {}; } catch { return {}; }
 };
-const recentlyAsked = (user) => Date.now() - (Number(loadAsked()[user]) || 0) < SNOOZE_MS;
-const markAsked = (user) => {
-  try { localStorage.setItem(ASKED_KEY, JSON.stringify({ ...loadAsked(), [user]: Date.now() })); } catch { /* ignore */ }
+/** { at, inactive, unused } of the last close; an older bare timestamp has no counts. */
+const lastAsked = (user) => {
+  const v = loadAsked()[user];
+  if (typeof v === 'number') return { at: v, inactive: 0, unused: 0 };
+  return v && typeof v === 'object' ? { at: Number(v.at) || 0, inactive: Number(v.inactive) || 0, unused: Number(v.unused) || 0 } : null;
 };
+const markAsked = (user, { inactive, unused }) => {
+  try { localStorage.setItem(ASKED_KEY, JSON.stringify({ ...loadAsked(), [user]: { at: Date.now(), inactive, unused } })); } catch { /* ignore */ }
+};
+/** Ask now? Never asked, the 14 days are over, or more is off than at the last close. */
+export function shouldAsk(last, found, now = Date.now()) {
+  if (!found) return false;
+  if (!last || now - last.at >= SNOOZE_MS) return true;
+  return found.inactive > last.inactive || found.unused > last.unused;
+}
 
 /**
  * What is not working in this account's witness votes, or null when nothing is
@@ -64,7 +76,6 @@ export default function WitnessVotePrompt() {
 
   useEffect(() => {
     if (!authenticated || !user || incubationHandle || onWitnesses || promptsActive || status) return undefined;
-    if (recentlyAsked(user)) return undefined;
     let alive = true;
     let timer;
     const run = async () => {
@@ -74,7 +85,7 @@ export default function WitnessVotePrompt() {
         const rep = await getUserReputation(user);
         if (!alive || !(rep > MIN_REPUTATION)) return;
         const found = await checkWitnessVotes(user);
-        if (!alive || !found) return;
+        if (!alive || !shouldAsk(lastAsked(user), found)) return;
         setPromptActive('witnessVotes', true);
         setStatus(found);
       } catch { /* node trouble: ask another time */ }
@@ -88,7 +99,7 @@ export default function WitnessVotePrompt() {
   if (!status) return null;
 
   const close = () => {
-    markAsked(user);
+    markAsked(user, status);
     setStatus(null);
     setPromptActive('witnessVotes', false);
   };
@@ -105,6 +116,8 @@ export default function WitnessVotePrompt() {
       closeLabel={t('common.actions.close')}
       width={480}
       tone="cyan"
+      // Closed only on purpose: a button, the X or Escape, never a click beside it.
+      backdropClose={false}
       className="witness-prompt"
       footer={(
         <>
