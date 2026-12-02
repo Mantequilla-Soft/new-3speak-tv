@@ -46,7 +46,14 @@
     "more": "Meer",
     "startAt": "Start bij",
     "toFollowers_one": "Naar je {{n}} volger",
-    "toFollowers_other": "Naar je {{n}} volgers"
+    "toFollowers_other": "Naar je {{n}} volgers",
+    "earn": {
+      "yes": "Verdient met je link",
+      "yesWhy": "Weergaven van mensen die je link op 3Speak openen tellen voor jou.",
+      "no": "Verdient niets",
+      "noWhy": "Een reblog of een link in een Hive-post toont de video ingesloten, en ingesloten weergaven tellen niet.",
+      "embed": "Ingesloten weergaven tellen niet voor Delen & verdienen. Deel je link via het tabblad Delen om te verdienen."
+    }
   },
   "gate": {
     "connectTitle": "Verbinden met 3Speak Chat",

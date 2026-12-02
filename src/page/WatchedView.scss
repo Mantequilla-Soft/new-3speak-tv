@@ -217,6 +217,25 @@
     }
   }
 
+  // Loading rows (WatchedRowsSkeleton): the thumbnail keeps its stripes, the
+  // two text lines are empty bars.
+  .watched-skeleton {
+    pointer-events: none;
+
+    .watched-row__text { gap: 8px; }
+    .watched-skel-line {
+      display: block;
+      width: 40%;
+      height: 10px;
+      border-radius: 6px;
+      @include v2.thumb-placeholder(6px);
+
+      &--title { width: 80%; height: 14px; }
+      &--label { width: 60px; }
+      &--value { width: 90px; height: 22px; margin-top: 6px; }
+    }
+  }
+
   // Loading, empty and failed
   .loading-more {
     display: flex;

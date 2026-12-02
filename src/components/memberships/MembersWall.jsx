@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { EmptyState } from '../v2/ui';
 import { Icon } from '../v2/Icon';
 import AccountImg from '../HiveAvatar/AccountImg';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import { formatDate } from '../../i18n';
 import { useMembersWall, useMembershipSettings } from '../../hooks/useMemberships';
 import MemberBadge from './MemberBadge';
@@ -35,7 +36,7 @@ export default function MembersWall({ channel }) {
               <Link to={`/@${m.member}`} className="members-wall__item">
                 <AccountImg account={m.member} alt="" loading="lazy" />
                 <span className="members-wall__who">
-                  <b className="member-name" style={{ '--member-color': settings.color }}>{m.member}</b>
+                  <b className="member-name" style={{ '--member-color': settings.color }}>{m.member}<PremiumBadge username={m.member} size={11} /></b>
                   <MemberBadge look={look(m)} channel={channel} />
                   {m.since && <span>{t('memberships.wall.since', { date: formatDate(m.since) })}</span>}
                 </span>

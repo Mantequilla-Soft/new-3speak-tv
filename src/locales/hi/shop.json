@@ -65,7 +65,7 @@
       "row": "3Speak Pro का एक दिन, अपने लिए या गिफ़्ट के तौर पर"
     },
     "cosmetic": {
-      "row": "नाम के रंग, बैज, फ़्रेम और थीम"
+      "row": "नाम के रंग, बैज और अवतार फ़्रेम"
     },
     "streakfreeze": {
       "row": "छूटे हुए साइन इन दिन को फ़्रीज़ करें"
@@ -98,17 +98,29 @@
     "gifted": "आपने @{{user}} को {{name}} दिया।",
     "wear": "लगाएँ",
     "wearNamed": "{{name}} लगाएँ",
+    "each": "हर एक {{n}} पॉइंट",
+    "owned": "आपका",
+    "wearing": "पहना है",
+    "takeOffNamed": "{{name}} हटाएँ",
+    "needMore": "आपको {{n}} और पॉइंट चाहिए।",
     "kinds": {
       "color": "नाम का रंग",
       "badge": "बैज",
       "frame": "अवतार फ़्रेम",
-      "theme": "प्रोफ़ाइल थीम"
+      "frameAnimated": "एनिमेटेड फ़्रेम"
     },
     "where": {
-      "color": "लाइव चैट में आपका नाम।",
+      "color": "लाइव <b>चैट</b> में आपका नाम।",
       "badge": "लाइव चैट में और आपकी प्रोफ़ाइल पर आपके नाम के पास।",
       "frame": "आपकी प्रोफ़ाइल पर आपकी तस्वीर के चारों ओर।",
-      "theme": "आपके प्रोफ़ाइल पेज का रंग।"
+      "frameAnimated": "आपकी प्रोफ़ाइल और लाइव चैट में आपकी तस्वीर के चारों ओर चलता है।"
+    },
+    "tryOn": {
+      "title": "आज़माएँ",
+      "hint": "किसी स्टाइल पर टैप करके देखें कि वह आप पर कैसा लगता है। भुगतान करने तक कुछ भी नहीं खरीदा जाता।",
+      "reset": "रीसेट करें",
+      "tryNamed": "{{name}} आज़माएँ",
+      "you": "आप"
     }
   },
   "cosmetics": {
@@ -121,12 +133,58 @@
     "badge-star": "तारा",
     "badge-diamond": "हीरा",
     "badge-crown": "ताज",
+    "badge-rocket": "रॉकेट",
+    "badge-alien": "एलियन",
+    "badge-robot": "रोबोट",
+    "badge-unicorn": "यूनिकॉर्न",
+    "badge-ghost": "भूत",
+    "badge-dragon": "ड्रैगन",
+    "badge-lightning": "बिजली",
+    "badge-mic": "माइक्रोफ़ोन",
+    "badge-clapper": "क्लैपरबोर्ड",
+    "badge-headphones": "हेडफ़ोन",
+    "badge-pizza": "पिज़्ज़ा",
+    "badge-octopus": "ऑक्टोपस",
+    "badge-cat": "बिल्ली",
+    "badge-dog": "कुत्ता",
+    "badge-fox": "लोमड़ी",
+    "badge-panda": "पांडा",
+    "badge-penguin": "पेंगुइन",
+    "badge-frog": "मेंढक",
+    "badge-owl": "उल्लू",
+    "badge-sloth": "स्लॉथ",
+    "badge-koala": "कोआला",
+    "badge-hamster": "हैम्स्टर",
+    "badge-burger": "बर्गर",
+    "badge-fries": "फ्राइज़",
+    "badge-hotdog": "हॉट डॉग",
+    "badge-taco": "टाको",
+    "badge-donut": "डोनट",
+    "badge-popcorn": "पॉपकॉर्न",
     "frame-gold": "सुनहरा फ़्रेम",
     "frame-neon": "नियॉन फ़्रेम",
     "frame-rainbow": "इंद्रधनुष फ़्रेम",
-    "theme-midnight": "आधी रात",
-    "theme-sunset": "सूर्यास्त",
-    "theme-forest": "जंगल"
+    "frame-silver": "सिल्वर फ़्रेम",
+    "frame-ruby": "रूबी फ़्रेम",
+    "frame-emerald": "एमरल्ड फ़्रेम",
+    "frame-neonpink": "नियॉन पिंक फ़्रेम",
+    "frame-fire": "फ़ायर फ़्रेम",
+    "frame-ice": "आइस फ़्रेम",
+    "frame-dashed": "डैश फ़्रेम",
+    "frame-dotted": "डॉट फ़्रेम",
+    "frame-threespeak": "3Speak फ़्रेम",
+    "frame-anim-pulse": "पल्स",
+    "frame-anim-sonar": "सोनार",
+    "frame-anim-glow": "ग्लो",
+    "frame-anim-heartbeat": "धड़कन",
+    "frame-anim-disco": "डिस्को",
+    "frame-anim-flicker": "टिमटिमाहट",
+    "frame-anim-beat": "3Speak बीट",
+    "frame-anim-flames": "लपटें",
+    "frame-anim-glitch": "ग्लिच",
+    "frame-anim-scanlines": "टीवी लाइनें",
+    "frame-anim-static": "टीवी झिलमिल",
+    "frame-anim-tvoff": "टीवी बंद"
   },
   "creator": {
     "publishslot": "आज एक और पब्लिश",

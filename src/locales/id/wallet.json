@@ -112,7 +112,6 @@
     "title": "Poin channel",
     "subAll": "Didapat di 3Speak, dipakai untuk prediksi dan boost di siaran langsung.",
     "keptUntil": "Berlaku hingga {{date}}. Tonton, chat, atau streaming agar poinmu tetap ada.",
-    "startsAt_other": "Semua orang mulai dengan {{n}} poin.",
     "earnTitle": "Cara mendapatkan poin",
     "earn": {
       "watch": "Menonton siaran",
@@ -135,6 +134,7 @@
       "premiere": "Menonton tayang perdana saat dimulai",
       "playlist": "Menyelesaikan playlist",
       "first": "Video, Short, story, podcast, dan siaran pertamamu",
+      "upload": "Menerbitkan video atau Short",
       "storystreak": "Story 7 hari berturut-turut",
       "challenge": "Entri tantangan Shorts yang disetujui",
       "challengewin": "Memenangkan tantangan Shorts mingguan: entri disetujui dengan waktu tonton unik terbanyak",
@@ -158,6 +158,7 @@
     },
     "rate": {
       "perMinute": "{{n}} per menit",
+      "upload": "{{a}} per video, {{b}} per Short",
       "perWord": "{{n}} per kata",
       "upTo": "Hingga {{n}}",
       "perDay": "{{n}} per hari",
@@ -210,6 +211,7 @@
         "stream": "Siaran pertamamu",
         "any": "Postingan pertama"
       },
+      "upload": "Unggahan diterbitkan",
       "reach": "Videomu menjangkau banyak penonton",
       "storystreak": "Story 7 hari berturut-turut",
       "challenge": "Entri tantangan Shorts disetujui",

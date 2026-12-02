@@ -44,7 +44,14 @@
     "chat": "聊天",
     "more": "更多",
     "startAt": "开始时间",
-    "toFollowers_other": "发给你的 {{n}} 位粉丝"
+    "toFollowers_other": "发给你的 {{n}} 位粉丝",
+    "earn": {
+      "yes": "用你的链接赚钱",
+      "yesWhy": "通过你的链接在 3Speak 打开视频的人，其观看都算你的。",
+      "no": "不赚钱",
+      "noWhy": "转发或 Hive 帖子里的链接会以嵌入方式显示视频，嵌入观看不计入。",
+      "embed": "嵌入观看不计入分享赚钱。想赚钱，请在“分享”标签中分享你的链接。"
+    }
   },
   "gate": {
     "connectTitle": "连接 3Speak 聊天",

@@ -52,6 +52,13 @@ describe('checker notifications', () => {
     expect(screen.getByTestId('location').textContent).toBe('/clips')
   })
 
+  it('someone funded Share & earn on your video: who and how much, and it opens the video', async () => {
+    const funded = { _checker: true, _viewer: 'badadib', id: 'share-funded:tx1', type: 'share_funded', actor: 'mallory', author: 'badadib', permlink: 'p3', amount: 2.5, title: 'My post', url: '/watch?v=badadib/p3', at, seen: false }
+    const { user } = renderWithProviders(<StoryNotifications stories={[funded]} />)
+    await user.click(screen.getByText('@mallory put 2.5 HBD on your video for Share & earn'))
+    expect(screen.getByTestId('location').textContent).toBe('/watch?v=badadib/p3')
+  })
+
   it('a started premiere you asked about opens the video, marked live', async () => {
     const premiere = { _checker: true, _viewer: 'fan', id: 'premiere:badadib/p2', type: 'premiere', actor: 'badadib', author: 'badadib', permlink: 'p2', title: 'Launch day', url: '/watch?v=badadib/p2', at, live: true, seen: false }
     const { user } = renderWithProviders(<StoryNotifications stories={[premiere]} />)

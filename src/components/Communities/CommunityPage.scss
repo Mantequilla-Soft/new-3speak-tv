@@ -35,6 +35,10 @@
     b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   }
 
+  // While get_community is out: a label and a value line in each tile.
+  .community-kpi-skel__label { width: 60%; }
+  .community-kpi-skel__value { width: 50%; height: 24px; margin-top: 6px; border-radius: var(--r-sm); }
+
   // --- Tabs, time window, Surf / Upload (40b) --------------------------------
   .community-toolbar {
     display: flex;
@@ -219,6 +223,15 @@
 
       &:hover { background: var(--bg-hover); color: var(--text); }
     }
+  }
+
+  // The About card while it loads (aboutSkeleton).
+  .community-card-skel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    .community-card-skel__title { width: 40%; height: 16px; margin-bottom: 4px; }
+    .community-card-skel__short { width: 65%; }
   }
 
   .community-about-line {

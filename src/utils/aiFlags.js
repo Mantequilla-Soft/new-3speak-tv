@@ -122,12 +122,15 @@ export function useAiFlags(keys) {
  * The shorts swipe feed's version of the "Hide AI-generated" filter. Its list is
  * index-addressed, so a short cannot vanish mid-swipe the way a card can; the
  * page awaits this BEFORE a page of shorts goes in. Costs nothing with the
- * setting off. Like dropWatchedShorts, never empties a first page.
+ * setting off. Like dropWatchedShorts, never empties a first page. The
+ * viewer's OWN shorts always stay: the setting is about other people's content.
  */
-export async function dropAiShorts(list, { allowEmpty = false, hide = false } = {}) {
+export async function dropAiShorts(list, { allowEmpty = false, hide = false, viewer = null } = {}) {
   if (!hide || !Array.isArray(list) || !list.length) return list;
+  const me = String(viewer || '').toLowerCase();
+  const isOwn = (v) => !!me && [v?.author, v?.user?.username].some((a) => String(a || '').toLowerCase() === me);
   const keysOf = (v) => [aiKey(v?.author, v?.permlink), aiKey(v?.author, v?.hivePermlink), aiKey(v?.user?.username, v?.hivePermlink)];
-  await loadAiFlags(list.flatMap(keysOf).filter(Boolean));
-  const next = list.filter((v) => !keysOf(v).some((k) => k && flags.get(k) === true));
+  await loadAiFlags(list.filter((v) => !isOwn(v)).flatMap(keysOf).filter(Boolean));
+  const next = list.filter((v) => isOwn(v) || !keysOf(v).some((k) => k && flags.get(k) === true));
   return (next.length || allowEmpty) ? next : list;
 }

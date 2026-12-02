@@ -13,7 +13,7 @@ const USER_SHORTS = `${CHECKER}/shorts`
 
 // A fake Hive (by RPC method) and a fake checker (by URL), both editable per test.
 const hive = vi.hoisted(() => ({ posts: {}, replies: {}, votes: {}, other: {}, error: null, rejectPosts: new Set() }))
-const checker = vi.hoisted(() => ({ feed: {}, user: {}, video: {}, failUser: false, failVideo: false }))
+const checker = vi.hoisted(() => ({ feed: {}, user: {}, video: {}, details: {}, failUser: false, failVideo: false, failDetails: false }))
 const settings = vi.hoisted(() => ({ state: {} }))
 const seen = vi.hoisted(() => ({ get: [], post: [] }))
 const player = vi.hoisted(() => ({ url: 'https://player.test' }))
@@ -40,6 +40,12 @@ vi.mock('axios', () => ({
     },
     get: async (url) => {
       seen.get.push(url)
+      if (url.startsWith(`${CHECKER}/videodetails/`)) {
+        if (checker.failDetails) throw new Error('checker down')
+        const d = checker.details[decodeURIComponent(url.slice(`${CHECKER}/videodetails/`.length))]
+        if (!d) throw Object.assign(new Error('Request failed with status code 404'), { response: { status: 404 } })
+        return { data: d }
+      }
       if (url.startsWith(`${CHECKER}/api/video/`)) {
         if (checker.failVideo) throw new Error('checker down')
         return { data: checker.video[url.slice(`${CHECKER}/api/video/`.length)] ?? { success: false } }
@@ -87,7 +93,7 @@ const shortMeta = (o = {}) => meta({ video: { platform: '3speak', ...o } })
 
 beforeEach(async () => {
   Object.assign(hive, { posts: {}, replies: {}, votes: {}, other: {}, error: null, rejectPosts: new Set() })
-  Object.assign(checker, { feed: {}, user: {}, video: {}, failUser: false, failVideo: false })
+  Object.assign(checker, { feed: {}, user: {}, video: {}, details: {}, failUser: false, failVideo: false, failDetails: false })
   settings.state = { showNsfw: false, interests: [], shortsFeedMode: 'discover', user: null, hideWatched: true }
   seen.get = []
   seen.post = []
@@ -269,6 +275,49 @@ describe('finding a short', () => {
   it('by player permlink: stops at a broken feed page', async () => {
     checker.feed[1] = {}
     await expect(api.findShortByPermlink('zzz')).resolves.toBeNull()
+  })
+
+  it('for a link: the shorts already loaded first, without a request', async () => {
+    checker.feed[1] = { shorts: [listed()] }
+    await api.fetchShortsList()
+    const before = seen.get.length
+    await expect(api.findShortForLink('bob', 'abcd1234')).resolves.toMatchObject({ embed_url: '@bob/my-short' })
+    await expect(api.findShortForLink('bob', 'my-short')).resolves.toMatchObject({ permlink: 'abcd1234' })
+    expect(seen.get.length).toBe(before)
+  })
+
+  it('for a link: then ONE checker lookup, never the feed pages', async () => {
+    checker.details['bob/abcd1234'] = {
+      owner: 'bob', permlink: 'abcd1234', embed_url: '@bob/my-short', thumbnail_url: 'https://img.test/t.jpg', views: 7,
+      createdAt: '2026-11-02T00:00:00.000Z', embed_title: 'Hi', story: true, story_expires_at: '2026-11-03T00:00:00.000Z', hive_tags: ['a'],
+    }
+    await expect(api.findShortForLink('bob', 'abcd1234')).resolves.toEqual({
+      owner: 'bob', permlink: 'abcd1234', embed_url: '@bob/my-short', thumbnail_url: 'https://img.test/t.jpg', views: 7,
+      createdAt: '2026-11-02T00:00:00.000Z', embed_title: 'Hi', story: true, story_expires_at: '2026-11-03T00:00:00.000Z', hive_tags: ['a'],
+    })
+    expect(seen.get).toEqual([`${CHECKER}/videodetails/bob/abcd1234`])
+  })
+
+  it('for a link: an upload without an owner goes by its Hive author; the defaults', async () => {
+    checker.details['dmann/0heh0lui'] = { owner: null, hive_author: 'dmann', permlink: '0heh0lui', embed_url: '@dmann/cauliflower', hive_title: 'Cauliflower' }
+    const found = await api.findShortForLink('dmann', '0heh0lui')
+    expect(found).toMatchObject({ owner: 'dmann', permlink: '0heh0lui', thumbnail_url: '', views: 0, embed_title: 'Cauliflower', story: false, story_expires_at: null, hive_tags: undefined })
+    expect(typeof found.createdAt).toBe('string')
+    checker.details['eve/x'] = { permlink: 'x', embed_url: '@eve/x' }
+    await expect(api.findShortForLink('eve', 'x')).resolves.toMatchObject({ owner: 'eve', embed_title: '' })
+  })
+
+  it('for a link: the feed scans only when the checker does not know it, or is down', async () => {
+    checker.feed[1] = { shorts: [listed({ permlink: 'zz9', embed_url: '@bob/other' })], totalPages: 1 }
+    await expect(api.findShortForLink('bob', 'zz9')).resolves.toMatchObject({ embed_url: '@bob/other' })
+    expect(seen.get[0]).toBe(`${CHECKER}/videodetails/bob/zz9`)
+    expect(seen.get.some((u) => u.startsWith(SHORTS))).toBe(true)
+    checker.failDetails = true
+    checker.user.bob = { shorts: [listed({ permlink: 'q1', embed_url: '@bob/hive-post' })] }
+    await expect(api.findShortForLink('bob', 'hive-post')).resolves.toMatchObject({ permlink: 'q1' })
+    checker.failDetails = false
+    checker.details['bob/half'] = { permlink: 'half' } // no embed_url: not usable
+    await expect(api.findShortForLink('bob', 'half')).resolves.toBeNull()
   })
 
   it('never pages the feed more than ten times', async () => {

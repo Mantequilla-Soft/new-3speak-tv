@@ -440,6 +440,9 @@ $glass-hover: color-mix(in srgb, var(--on-media) 22%, transparent);
     margin-bottom: 4px;
   }
 
+  // The face sits in a span now (for its corner mark); keep the gap under it.
+  .reaction-item-avatar-host { margin-bottom: 4px; .reaction-item-avatar { margin-bottom: 0; } }
+
   .reaction-item-name {
     font-size: 10px;
     font-weight: 700;

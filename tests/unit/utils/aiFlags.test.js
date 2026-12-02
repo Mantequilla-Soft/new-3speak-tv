@@ -104,6 +104,12 @@ describe('dropAiShorts', () => {
     expect(await m.dropAiShorts(list, { hide: true })).toEqual([s('d', 'clean')])
   })
 
+  it("keeps the viewer's own flagged shorts", async () => {
+    const m = await load(['me/mine', 'a/x'])
+    const list = [s('Me', 'mine'), s('a', 'x'), s('d', 'clean')]
+    expect(await m.dropAiShorts(list, { hide: true, viewer: 'me' })).toEqual([s('Me', 'mine'), s('d', 'clean')])
+  })
+
   it('never empties a first page, but may empty a later one', async () => {
     const m = await load(['a/x'])
     const list = [s('a', 'x')]

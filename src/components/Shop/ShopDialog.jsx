@@ -39,13 +39,14 @@ export default function ShopDialog({ open, onClose, tab = 'pro', shop, balance =
 
   return (
     <Dialog open={open} onClose={onClose} title={t('shop.title')} sub={t('shop.balance', { n: formatNumber(balance) })}
-      closeLabel={t('common.actions.close')} width={520} className="shop-dlg">
+      closeLabel={t('common.actions.close')} width={720} className="shop-dlg">
       {tabs.length > 1 && (
         <Segmented scroll label={t('shop.title')} value={active} onChange={setCur}
           options={tabs.map((k) => ({ value: k, label: t(`shop.tabs.${k}`) }))} />
       )}
       <div className="shop-dlg__body">
-        {Panel ? <Panel shop={shop} balance={balance} prefill={prefill} /> : <p className="v2-meta">{t('shop.nothing')}</p>}
+        {!shop ? <p className="v2-meta" role="status">{t('shop.loading')}</p>
+          : Panel ? <Panel shop={shop} balance={balance} prefill={prefill} /> : <p className="v2-meta">{t('shop.nothing')}</p>}
       </div>
     </Dialog>
   );

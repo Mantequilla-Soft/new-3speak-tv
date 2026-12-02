@@ -425,6 +425,19 @@
   margin-top: 8px;
 }
 
+// While the room loads (WatchStream's loading return): boxes sized like the
+// strip, the player, the title and the chat panel.
+.ws-skeleton {
+  %ws-skel { @include v2.thumb-placeholder; }
+  &__strip { @extend %ws-skel; min-height: 44px; border-radius: var(--r-lg); }
+  &__player { @extend %ws-skel; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-2xl); }
+  &__title { @extend %ws-skel; height: 24px; width: 70%; border-radius: var(--r-sm); }
+  &__meta { width: 30%; margin-top: 8px; }
+  &__author { display: flex; align-items: center; gap: 10px; margin-top: 16px; > .is-line { width: 140px; } }
+  &__avatar { @extend %ws-skel; width: 40px; height: 40px; border-radius: 50%; flex: none; }
+  &__chat { @extend %ws-skel; height: 100%; min-height: 480px; border-radius: var(--r-2xl); }
+}
+
 @include v2.below-wide {
   .ws-grid { grid-template-columns: minmax(0, 1fr) 340px; }
 }

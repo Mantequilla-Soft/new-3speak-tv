@@ -18,7 +18,9 @@ import ReportModal, { isReported } from '../modal/ReportModal';
 import useGalaxyFits from '../../hooks/useGalaxyFits';
 import { getHidden, hideCreator, unhideCreator, refreshRailsAfterHide } from '../../utils/userFilters';
 import Follower from './Follower';
-import PlaylistCard from '../Cards/PlaylistCard';
+import PlaylistCard, { PlaylistCardSkeleton } from '../Cards/PlaylistCard';
+import CardSkeleton from '../Cards/CardSkeleton';
+import ProfileSkeleton from './ProfileSkeleton';
 import ChannelSeries from '../Episodes/ChannelSeries';
 import { useUserPlaylists } from '../../hooks/useUserPlaylists';
 import { useAppStore } from '../../lib/store';
@@ -553,7 +555,7 @@ const {
   };
 
   if (userExists === null && !isOwnProfile) {
-    return <div className="profile-page-container"><BarLoader /></div>;
+    return <ProfileSkeleton />;
   }
 
   if (userExists === false) {
@@ -740,6 +742,8 @@ const {
       playlists={playlists}
       snapCount={snapCount}
       onOpenTab={selectTab}
+      videosLoading={isLoading}
+      shortsLoading={isShortsLoading}
       getContentForVideo={getContentForVideo}
       isWatched={isWatched}
       getViewCount={getViewCount}
@@ -750,7 +754,7 @@ const {
       <ProfileLiveNow user={user} />
       <UpcomingPremieres owner={user} />
       {isLoading ? (
-        <BarLoader />
+        <CardSkeleton count={6} />
       ) : videos?.length === 0 ? (
         <ProfileEmptyState kind="video" isOwnProfile={isOwnProfile} username={user} />
       ) : (
@@ -759,7 +763,7 @@ const {
     </>
   ) : show === "shorts" ? (
     isShortsLoading ? (
-      <BarLoader />
+      <CardSkeleton count={8} shorts />
     ) : shortsVideos.length === 0 ? (
       <ProfileEmptyState kind="shorts" isOwnProfile={isOwnProfile} username={user} />
     ) : (
@@ -804,7 +808,7 @@ const {
         </div>
       )}
       {playlistsLoading ? (
-        <BarLoader />
+        <PlaylistCardSkeleton />
       ) : playlists.length === 0 ? (
         <ProfileEmptyState
           kind="playlists"

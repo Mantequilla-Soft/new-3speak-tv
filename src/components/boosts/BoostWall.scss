@@ -39,6 +39,8 @@
     white-space: nowrap;
   }
   a.boost-wall__name:hover { text-decoration: underline; }
+  // The badge or Pro mark right after the name (outside it, so the ellipsis never hides it).
+  &__head .hh-premium-badge { margin-left: -4px; align-self: center; }
   &__amount { margin-left: auto; font-size: 13px; white-space: nowrap; }
   &__msg { margin: 0; font-size: 13px; color: var(--text); overflow-wrap: anywhere; }
   &__meta {

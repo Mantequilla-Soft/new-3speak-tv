@@ -16,6 +16,7 @@ import ChatComposerTools from './ChatComposerTools'
 import EmojiTextInput from './EmojiTextInput'
 import ChatLinkCard from './ChatLinkCard'
 import ChatImageLightbox from './ChatImageLightbox'
+import PremiumBadge from '../PremiumBadge/PremiumBadge'
 import { parseChatLink, timeAgo } from './chatLinks'
 import { useChat } from '../../context/ChatContext'
 import { useServerUnread } from '../../hooks/useServerUnread'
@@ -718,7 +719,8 @@ function ConversationList() {
                 <ConvAvatar conv={conv} title={title} className="chat-conv-avatar" />
                 <div className="chat-conv-meta">
                   <div className="chat-conv-top">
-                    <span className="chat-conv-name">{isDm ? `@${title}` : title}</span>
+                    {/* `peer` is the account name (a warm-up peer is `~<id>`, which has no mark). */}
+                    <span className="chat-conv-name">{isDm ? <>@{title}<PremiumBadge username={conv.peer} size={12} /></> : title}</span>
                     {when && <span className="chat-conv-age">{when}</span>}
                   </div>
                   {conv.lastMessage && (
@@ -1004,7 +1006,7 @@ function Thread({ conv, headerActions = null }) {
             label={t('chat.thread.back')}
           />
           <ConvAvatar conv={conv} title={title} className="chat-thread-avatar" />
-          <span className="chat-thread-title">{isDm ? `@${title}` : title}</span>
+          <span className="chat-thread-title">{isDm ? <>@{title}<PremiumBadge username={conv.peer} size={12} /></> : title}</span>
           {!isDm && <LeaveButton conv={conv} />}
           {headerActions}
         </div>
@@ -1050,7 +1052,7 @@ function Thread({ conv, headerActions = null }) {
               <div className="chat-msg-main">
                 {room && (
                   <div className="chat-msg-head">
-                    <b className="chat-msg-sender">@{m.sender}</b>
+                    <b className="chat-msg-sender">@{m.sender}<PremiumBadge username={m.sender} size={11} /></b>
                     {time}
                   </div>
                 )}

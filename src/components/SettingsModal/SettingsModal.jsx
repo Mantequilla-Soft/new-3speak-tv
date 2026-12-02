@@ -29,12 +29,14 @@ import LanguagePicker from '../LanguagePicker/LanguagePicker';
 import useDialog from '../../hooks/useDialog';
 import AddSocialLink_modal from '../modal/AddSocialLink_modal';
 import AccountImg from '../HiveAvatar/AccountImg';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import { parseSupportLink, readSupportLinks, saveSupportLinks, SUPPORT_LINK_MAX, SUPPORT_SITE_NAMES } from '../../lib/supportLinks';
 import { Banner, Button, Icon, IconButton, Segmented, SettingRow, Toggle } from '../v2/ui';
 import { cx } from '../v2/helpers';
 import './SettingsModal.scss';
 import useCardSize, { useIsCardSizeMobile } from '../../hooks/useCardSize';
 import { useDataSaver } from '../../lib/dataSaver';
+import { useShareEarnOpen, fetchShareEarnPrefs, saveShareEarnPrefs } from '../../lib/shareBountyApi';
 
 // Every toast from this module is headed "Settings"; the message becomes the
 // line under it. See utils/toast.js.
@@ -729,6 +731,67 @@ const ADVERTISER_REFERRAL_PCT = 2;
  * referral earns. Only link and invite referrals are paid (the signup screens no
  * longer ask "who referred you?"), so this link is the way to be credited.
  */
+/**
+ * Share & earn on the creator's videos: anyone may put HBD on them so people earn
+ * by sharing them (owner, 2026-12-01: on by default). Off, the checker sends a
+ * transfer from anyone but the creator back. Pools already running stay; the
+ * creator can end one from its funding sheet. Shown only while Share & earn is on.
+ */
+function ShareEarnSection() {
+  const { t } = useTranslation();
+  const user = useAppStore((s) => s.user);
+  const open = useShareEarnOpen();
+  const [acceptOthers, setAcceptOthers] = useState(true);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    if (!user || !open) return undefined;
+    let alive = true;
+    setLoading(true);
+    fetchShareEarnPrefs(user)
+      .then((r) => { if (alive) setAcceptOthers(r?.acceptOthers !== false); })
+      .catch(() => { /* unreadable: show the default */ })
+      .finally(() => { if (alive) setLoading(false); });
+    return () => { alive = false; };
+  }, [user, open]);
+
+  if (!user || !open) return null;
+
+  async function onToggle(next) {
+    if (saving) return;
+    const previous = acceptOthers;
+    setAcceptOthers(next);
+    setSaving(true);
+    setError(null);
+    try {
+      const r = await saveShareEarnPrefs(user, next);
+      setAcceptOthers(r?.acceptOthers !== false);
+      toast.success(t('shareEarn.settings.saved'));
+    } catch {
+      setAcceptOthers(previous);
+      setError(t('shareEarn.settings.saveFailed'));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <Section title={t('shareEarn.title')}>
+      <Row
+        variant="well"
+        title={t('shareEarn.settings.acceptOthers')}
+        desc={t('shareEarn.settings.acceptOthersDesc')}
+        checked={acceptOthers}
+        onChange={onToggle}
+        disabled={loading || saving}
+      />
+      <Status error={error}>{loading ? t('common.status.loading') : null}</Status>
+    </Section>
+  );
+}
+
 function ReferralSection() {
   const { t } = useTranslation();
   const user = useAppStore((s) => s.user);
@@ -1379,12 +1442,14 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
         {settingsUser && <AddSocialLink_modal isOpen inline hiveUsername={settingsUser} onClose={() => {}} onNavigate={onClose} />}
         <SupportLinksSection />
         <LightningReceiveSection />
+        {!rewardsVisible && <ShareEarnSection />}
         {!rewardsVisible && <ReferralSection />}
       </>
     ),
     rewards: (
       <>
         <AdsSection />
+        <ShareEarnSection />
         <ViewerRewardsSection>
           <PostingAuthoritySection variant="row" />
         </ViewerRewardsSection>
@@ -1467,7 +1532,7 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
                 <Link to={`/p/${encodeURIComponent(settingsUser)}`} className="settings-account" onClick={onClose}>
                   <span className="v2-avatar settings-account-avatar"><AccountImg account={settingsUser} alt="" /></span>
                   <span className="settings-account-text">
-                    <b>{profileName}</b>
+                    <b>{profileName}<PremiumBadge username={settingsUser} size={13} /></b>
                     <span>@{settingsUser}{walletName ? ` · ${walletName}` : ''}</span>
                   </span>
                   <Icon name="chevron_right" size={20} className="settings-account-chev" />

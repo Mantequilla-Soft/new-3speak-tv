@@ -1,0 +1,74 @@
+{
+  "title": "Witness-stemmen",
+  "menuEntry": "Witness-stemmen",
+  "sub": "Witnesses houden Hive draaiend. Stem op maximaal 30 die hun node, versie en prijsfeed bijhouden.",
+  "loadFailed": "De witnesses konden niet worden geladen.",
+  "signedOut": {
+    "title": "Log in om te stemmen",
+    "body": "Je kunt de witnesses al bekijken. Om te stemmen heb je je Hive-account nodig.",
+    "action": "Inloggen"
+  },
+  "tabs": {
+    "label": "Witness-lijsten",
+    "mine": "Jouw stemmen",
+    "inactive": "Inactieve stemmen",
+    "active": "Actieve witnesses"
+  },
+  "proxy": {
+    "title": "Je witness-stemmen volgen @{{proxy}}",
+    "body": "Zolang er een proxy is ingesteld, telt Hive diens stemmen in plaats van de jouwe. Stop met de proxy om zelf te stemmen.",
+    "action": "Stop met proxy"
+  },
+  "mine": {
+    "removeInactive_one": "{{count}} inactieve stem verwijderen",
+    "removeInactive_other": "{{count}} inactieve stemmen verwijderen",
+    "empty": "Je hebt nog op geen enkele witness gestemd.",
+    "emptyPick": "Kies er maximaal {{max}} onder Actieve witnesses."
+  },
+  "active": {
+    "search": "Zoek een witness",
+    "noMatch": "Geen actieve witness gevonden."
+  },
+  "inactiveList": {
+    "empty": "Geen van je stemmen staat op een inactieve witness.",
+    "intro": "Deze witnesses hebben zichzelf uitgeschakeld of al 30 dagen geen blok gemaakt. Een stem op hen helpt Hive niet."
+  },
+  "row": {
+    "position": "Positie {{n}}",
+    "top20": "Top 20",
+    "inactive": "Inactief",
+    "voted": "Gestemd",
+    "versionHint": "Hive-versie die deze witness draait",
+    "feed": "Prijsfeed {{when}}",
+    "noFeed": "Geen prijsfeed",
+    "price": "${{price}}",
+    "votes": "{{mhp}} mln HP aan stemmen",
+    "vote": "Stemmen",
+    "unvote": "Stem intrekken",
+    "full": "Je gebruikt al alle {{max}} stemmen. Trek er eerst een in.",
+    "runBy": "Beheerd door @{{owner}}",
+    "more": "Meer",
+    "less": "Minder",
+    "post": "Witness-bericht"
+  },
+  "toast": {
+    "voted": "Je hebt op @{{name}} gestemd.",
+    "unvoted": "Stem op @{{name}} ingetrokken.",
+    "removedInactive_one": "{{count}} stem op een inactieve witness verwijderd.",
+    "removedInactive_other": "{{count}} stemmen op inactieve witnesses verwijderd.",
+    "proxyCleared": "Proxy verwijderd. Je eigen stemmen tellen weer.",
+    "failed": "De stem kon niet worden verzonden. {{error}}"
+  },
+  "note": "Inactief betekent dat de witness zichzelf heeft uitgeschakeld of al 30 dagen geen blok heeft gemaakt. De positie telt alleen actieve witnesses. Een prijsfeed ouder dan een dag wordt donkerder getoond, ouder dan een week in rood.",
+  "prompt": {
+    "title": "Je witness-stemmen",
+    "inactive_one": "{{count}} van je witness-stemmen gaat naar een inactieve witness.",
+    "inactive_other": "{{count}} van je witness-stemmen gaan naar inactieve witnesses.",
+    "unused": "Je gebruikt {{used}} van je {{max}} witness-stemmen.",
+    "what": "Witnesses laten Hive draaien. Ze houden de servers draaiende die de blokken maken, controleren elke transactie en bepalen zaken als de HBD-rente.",
+    "why": "Geen bedrijf kiest ze. Wie Hive Power heeft stemt op ze, en dat houdt Hive gedecentraliseerd. Een stem op een inactieve witness, of een ongebruikte stem, laat die keuze aan anderen.",
+    "everyVote": "Elke stem telt.",
+    "later": "Nu niet",
+    "check": "Mijn stemmen bekijken"
+  }
+}

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Button, Icon } from '../v2/ui';
 import { cx } from '../v2/helpers';
 import AccountImg from '../HiveAvatar/AccountImg';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import { useBoostWall } from '../../lib/boosts';
 import { formatSupportTotal, formatHbd, formatSats } from '../../lib/supports';
 import { formatTimeAgo, formatNumber } from '../../i18n';
@@ -46,7 +47,7 @@ export default function BoostWall({ author, permlink, onBoost, className }) {
               <div className="boost-wall__body">
                 <div className="boost-wall__head">
                   {b.tipper
-                    ? <Link to={`/@${b.tipper}`} className="boost-wall__name">@{b.tipper}</Link>
+                    ? <><Link to={`/@${b.tipper}`} className="boost-wall__name">@{b.tipper}</Link><PremiumBadge username={b.tipper} size={11} /></>
                     : <span className="boost-wall__name">{t('boosts.wall.lightning')}</span>}
                   <span className="money boost-wall__amount">{amountOf(b)}</span>
                 </div>

@@ -11,6 +11,7 @@ import { useAvatarUrl } from '../../utils/avatarCache';
 import { useTranslation } from 'react-i18next';
 import { formatNumber } from '../../i18n';
 import { Icon } from '../v2/Icon';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 
 const fmtNum = (n) => (typeof n === 'number' ? formatNumber(n) : '—');
 
@@ -117,7 +118,8 @@ function CreatorChip({ c, rank }) {
       <span className="community-creator-avatar">
         <img src={avatar} alt="" loading="lazy" />
       </span>
-      <b className="community-creator-name">{c.name}</b>
+      {/* The person's badge (points shop) or Pro mark, after the name. */}
+      <b className="community-creator-name">{c.name}<PremiumBadge username={c.name} size={11} /></b>
       <span className="community-creator-stat">{t('communities.page.creatorViews', { views: fmtNum(c.views) })} · {fmtNum(c.videos)}</span>
     </Link>
   );
@@ -185,7 +187,7 @@ function TeamMember({ name, role, title }) {
     <Link className="community-team-member" to={`/@${name}`}>
       <img src={avatar} alt="" loading="lazy" />
       <span className="community-team-text">
-        <b className="community-team-name">{name}</b>
+        <b className="community-team-name">{name}<PremiumBadge username={name} size={11} /></b>
         {/* A custom title the mods gave this person ("Founder"), when there is one. */}
         {title && title !== roleLabel ? <span className="community-team-title">{title}</span> : null}
       </span>

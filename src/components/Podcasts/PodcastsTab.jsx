@@ -30,6 +30,7 @@ import ContinueListening, { useContinueListening } from './ContinueListening';
 import useOnline from '../../hooks/useOnline';
 import { openEmbedCode } from '../Embed/EmbedCodeModal';
 import { EpisodeTile, EpisodeRow } from './EpisodeTile';
+import { PodRailSkeleton, PodCardsSkeleton, PodResultsSkeleton, PodLatestSkeleton, PodShowSkeleton } from './PodSkeletons';
 import './PodcastsTab.scss';
 
 // ─── Filters: date range and listening state ──────────────────────────────────
@@ -342,7 +343,7 @@ function TrendsSection({ user, subscriptions, onFollowed, config }) {
   );
   const status = (q, kind) => (
     <>
-      {q.isLoading && <p className="pod-empty">{t('common.status.loading')}</p>}
+      {q.isLoading && (kind === 'trending' ? <PodCardsSkeleton count={5} /> : <PodResultsSkeleton count={CHARTS_SHOWN} />)}
       {q.isError && <p className="pod-empty">{t(`audio.podcasts.${kind}.failed`)}</p>}
       {!q.isLoading && !q.isError && (q.data || []).length === 0 && <p className="pod-empty">{t(`audio.podcasts.${kind}.none`)}</p>}
     </>
@@ -742,7 +743,7 @@ function ShowView({ feedId, user, subscription, onBack, onOpenEpisode, onOpenDow
     toastIn('Podcasts').success(on ? t('audio.podcasts.autoQueue.onDone') : t('audio.podcasts.autoQueue.offDone'));
   };
 
-  if (isLoading) return <div className="pod-empty">{t('common.status.loading')}</div>;
+  if (isLoading) return <PodShowSkeleton />;
   if (error || !feed) {
     return (
       <div className="pod-show">
@@ -1061,12 +1062,12 @@ export default function PodcastsTab({ view: viewProp, hideNav = false }) {
   const authenticated = useAppStore((s) => s.authenticated);
   const user = useAppStore((s) => s.user);
   const me = authenticated ? user : null;
-  const { data: config } = usePodcastConfig();
-  const { data: subscriptions = [], isSuccess: subsLoaded } = usePodcastSubscriptions(me);
-  const { data: continueItems = [] } = useContinueListening(me);
+  const { data: config, isLoading: configLoading } = usePodcastConfig();
+  const { data: subscriptions = [], isSuccess: subsLoaded, isLoading: subsLoading } = usePodcastSubscriptions(me);
+  const { data: continueItems = [], isLoading: continueLoading } = useContinueListening(me);
   const view = VIEWS.includes(viewProp) ? viewProp : viewOf(params.get('view'), me);
   const online = useOnline();
-  const { data: discover } = usePodcastDiscover();
+  const { data: discover, isLoading: discoverLoading } = usePodcastDiscover();
   const latest = usePodcastLatest(me);
   const invalidate = useInvalidatePodcasts();
   const [latestDays, setLatestDays] = useState(0);
@@ -1170,7 +1171,7 @@ export default function PodcastsTab({ view: viewProp, hideNav = false }) {
           {!me && <DownloadsSection onOpenEpisode={openEpisode} />}
           {/* Half-heard episodes and tracks first: the quickest way back in. */}
           {me && online && <ContinueListening user={me} />}
-          {me && subsLoaded && subscriptions.length === 0 && !continueItems.length && (
+          {me && subsLoaded && subscriptions.length === 0 && !continueItems.length && !continueLoading && (
             <div className="pod-mine-empty">
               <Icon name="podcasts" size={40} />
               <p>{t('audio.podcasts.views.mineEmpty')}</p>
@@ -1182,6 +1183,7 @@ export default function PodcastsTab({ view: viewProp, hideNav = false }) {
           )}
           {/* Offline only the saved episodes play: they come first. */}
           {me && !online && <DownloadsSection onOpenEpisode={openEpisode} />}
+          {me && subsLoading && <PodRailSkeleton eyebrow five={false} count={6} />}
           <ShowRail
             tone="eyebrow"
             five={false}
@@ -1194,6 +1196,7 @@ export default function PodcastsTab({ view: viewProp, hideNav = false }) {
           {/* What is saved in this browser, before the long list of the latest (24b). */}
           {me && online && <DownloadsSection onOpenEpisode={openEpisode} />}
 
+          {me && latest.isLoading && <PodLatestSkeleton count={4} />}
           {episodes.length > 0 && (
             <section className="pod-section">
               <div className="pod-section-head pod-section-head--filters">
@@ -1234,6 +1237,12 @@ export default function PodcastsTab({ view: viewProp, hideNav = false }) {
           subscriptions={subscriptions}
           onFollowed={followed}
         >
+          {view === 'discover' && discoverLoading && (
+            <>
+              <PodRailSkeleton count={5} />
+              <PodRailSkeleton count={5} />
+            </>
+          )}
           {view === 'discover' && (
             <>
               <ShowRail title={t('audio.podcasts.topTitle')} feeds={discover?.top} onOpen={openShow} ranked artFor={artFor} />
@@ -1244,6 +1253,13 @@ export default function PodcastsTab({ view: viewProp, hideNav = false }) {
                 artFor={artFor}
                 noteFor={(f) => (f.last_followed_at ? t('audio.podcasts.followedOn', { date: fmtDate(f.last_followed_at) }) : f.author)}
               />
+            </>
+          )}
+          {/* Which lists Trends has comes with the config: a rail and a chart meanwhile. */}
+          {view === 'trends' && configLoading && (
+            <>
+              <PodRailSkeleton count={5} />
+              <section className="pod-section"><PodResultsSkeleton count={CHARTS_SHOWN} /></section>
             </>
           )}
           {view === 'trends' && (config?.charts || config?.trending) && (

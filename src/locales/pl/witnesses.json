@@ -1,0 +1,80 @@
+{
+  "title": "Głosowanie na witnessów",
+  "menuEntry": "Głosowanie na witnessów",
+  "sub": "Witnessi utrzymują Hive. Zagłosuj na maksymalnie 30, którzy dbają o aktualny węzeł, wersję i feed ceny.",
+  "loadFailed": "Nie udało się wczytać witnessów.",
+  "signedOut": {
+    "title": "Zaloguj się, aby głosować",
+    "body": "Możesz już przeglądać witnessów. Do głosowania potrzebujesz konta Hive.",
+    "action": "Zaloguj się"
+  },
+  "tabs": {
+    "label": "Listy witnessów",
+    "mine": "Twoje głosy",
+    "inactive": "Nieaktywne głosy",
+    "active": "Aktywni witnessi"
+  },
+  "proxy": {
+    "title": "Twoje głosy na witnessów podążają za @{{proxy}}",
+    "body": "Dopóki ustawiony jest proxy, Hive liczy jego głosy zamiast twoich. Wyłącz proxy, aby głosować samodzielnie.",
+    "action": "Wyłącz proxy"
+  },
+  "mine": {
+    "removeInactive_one": "Usuń {{count}} nieaktywny głos",
+    "removeInactive_few": "Usuń {{count}} nieaktywne głosy",
+    "removeInactive_many": "Usuń {{count}} nieaktywnych głosów",
+    "removeInactive_other": "Usuń {{count}} nieaktywnego głosu",
+    "empty": "Nie głosujesz jeszcze na żadnego witnessa.",
+    "emptyPick": "Wybierz maksymalnie {{max}} w zakładce Aktywni witnessi."
+  },
+  "active": {
+    "search": "Znajdź witnessa",
+    "noMatch": "Żaden aktywny witness nie pasuje."
+  },
+  "inactiveList": {
+    "empty": "Żaden z twoich głosów nie trafia do nieaktywnego witnessa.",
+    "intro": "Ci witnessi wyłączyli się lub nie wyprodukowali bloku od 30 dni. Głos na nich nic nie daje Hive."
+  },
+  "row": {
+    "position": "Pozycja {{n}}",
+    "top20": "Top 20",
+    "inactive": "Nieaktywny",
+    "voted": "Zagłosowano",
+    "versionHint": "Wersja Hive, której używa ten witness",
+    "feed": "Feed ceny {{when}}",
+    "noFeed": "Brak feedu ceny",
+    "price": "${{price}}",
+    "votes": "{{mhp}} mln HP głosów",
+    "vote": "Głosuj",
+    "unvote": "Usuń głos",
+    "full": "Używasz już wszystkich {{max}} głosów. Najpierw usuń jeden.",
+    "runBy": "Prowadzi @{{owner}}",
+    "more": "Więcej",
+    "less": "Mniej",
+    "post": "Wpis witnessa"
+  },
+  "toast": {
+    "voted": "Zagłosowano na @{{name}}.",
+    "unvoted": "Usunięto głos na @{{name}}.",
+    "removedInactive_one": "Usunięto {{count}} głos na nieaktywnego witnessa.",
+    "removedInactive_few": "Usunięto {{count}} głosy na nieaktywnych witnessów.",
+    "removedInactive_many": "Usunięto {{count}} głosów na nieaktywnych witnessów.",
+    "removedInactive_other": "Usunięto {{count}} głosu na nieaktywnych witnessów.",
+    "proxyCleared": "Proxy usunięty. Twoje głosy znów się liczą.",
+    "failed": "Nie udało się wysłać głosu. {{error}}"
+  },
+  "note": "Nieaktywny oznacza, że witness się wyłączył lub nie wyprodukował bloku od 30 dni. Pozycja liczy tylko aktywnych witnessów. Feed ceny starszy niż dzień jest ciemniejszy, starszy niż tydzień czerwony.",
+  "prompt": {
+    "title": "Twoje głosy na witnessów",
+    "inactive_one": "{{count}} Twój głos trafia do nieaktywnego witnessa.",
+    "inactive_few": "{{count}} Twoje głosy trafiają do nieaktywnych witnessów.",
+    "inactive_many": "{{count}} Twoich głosów trafia do nieaktywnych witnessów.",
+    "inactive_other": "{{count}} Twojego głosu trafia do nieaktywnych witnessów.",
+    "unused": "Używasz {{used}} z {{max}} głosów na witnessów.",
+    "what": "Witnessi utrzymują Hive. Prowadzą serwery, które tworzą bloki, sprawdzają każdą transakcję i ustalają rzeczy takie jak oprocentowanie HBD.",
+    "why": "Żadna firma ich nie wybiera. Głosują na nich posiadacze Hive Power i to właśnie utrzymuje Hive zdecentralizowanym. Głos na nieaktywnego witnessa albo niewykorzystany głos zostawia ten wybór innym.",
+    "everyVote": "Każdy głos się liczy.",
+    "later": "Nie teraz",
+    "check": "Sprawdź moje głosy"
+  }
+}

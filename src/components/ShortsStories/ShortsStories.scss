@@ -249,6 +249,18 @@
       padding: 2px;
       box-sizing: border-box;
       svg { width: 100%; height: 100%; }
+
+      // A worn points-shop badge (PremiumBadge): a touch bigger, centred, on the
+      // neutral disc, so the emoji is not cropped by the Pro mark's 16px box.
+      &.is-cosmetic {
+        width: 19px;
+        height: 19px;
+        padding: 0;
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        background: var(--surface-2);
+      }
     }
   }
 

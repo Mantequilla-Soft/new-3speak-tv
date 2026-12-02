@@ -1,0 +1,69 @@
+@use "../../styles/v2" as v2;
+
+// Share & earn bits outside its page: the line in the share sheet, the watch
+// dock's Share & earn tile, and the funding sheet (FundShareModal).
+
+// The watch dock's "Share & earn" tile (PlayVideo): the label may take two short
+// lines, so it reads whole in a 60-64px tile. Tinted like the vote tile, icon and
+// label in the text colour (WatchDock is-primary, owner 2026-12-01).
+.wv2-dock .wv2-dock__shareEarn {
+  > span:last-child {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.1;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+}
+
+// The share sheet's pool line: an accent tint, like money everywhere.
+.share-earn-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  @include v2.tint(accent, 10%);
+  @include v2.text(body-sm);
+  color: var(--text);
+  &__icon { flex: none; color: var(--accent); }
+  &__link { color: var(--accent); font-weight: 700; text-decoration: none; &:hover { text-decoration: underline; } }
+  // "Funded by @a, @b": its own line under the pool sentence.
+  &__funders { display: block; margin-top: 4px; color: var(--muted); overflow-wrap: anywhere; }
+}
+
+.fund-share {
+  &__intro { margin: 0; @include v2.text(body-sm); color: var(--muted); }
+  &__rules {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    li { display: flex; align-items: flex-start; gap: 8px; @include v2.text(body-sm); color: var(--text); }
+    .material-symbols-rounded { flex: none; color: var(--accent); }
+  }
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  &__form { display: flex; flex-direction: column; gap: 12px; }
+  &__funders { display: block; @include v2.text(body-sm); color: var(--muted); overflow-wrap: anywhere; }
+  // The creator's "End this pool": a quiet button under the pool, a confirm
+  // banner with Cancel / End once pressed.
+  &__end { align-self: flex-start; }
+  &__end-actions { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+  &__amount input { @include v2.mono(16, 700); }
+  &__skel {
+    display: block;
+    height: 64px;
+    border-radius: var(--r-md);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+  }
+}

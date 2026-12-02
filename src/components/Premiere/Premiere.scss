@@ -193,6 +193,8 @@
   gap: 6px;
   margin-top: 8px;
   &__faces { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  // A seat holds the face and its corner mark (AvatarBadge).
+  &__seat { position: relative; display: block; line-height: 0; }
   &__face { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; display: block; }
 }
 .premiere-front__buy { display: inline-flex; flex-direction: column; gap: 4px; margin-top: 8px; }

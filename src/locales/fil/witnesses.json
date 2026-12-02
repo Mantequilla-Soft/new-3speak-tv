@@ -1,0 +1,74 @@
+{
+  "title": "Pagboto sa witness",
+  "menuEntry": "Pagboto sa witness",
+  "sub": "Ang mga witness ang nagpapatakbo ng Hive. Bumoto ng hanggang 30 na laging updated ang node, bersyon at price feed.",
+  "loadFailed": "Hindi ma-load ang mga witness.",
+  "signedOut": {
+    "title": "Mag-log in para bumoto",
+    "body": "Puwede mo nang tingnan ang mga witness. Kailangan ang Hive account mo para bumoto.",
+    "action": "Mag-log in"
+  },
+  "tabs": {
+    "label": "Mga listahan ng witness",
+    "mine": "Mga boto mo",
+    "inactive": "Hindi aktibong boto",
+    "active": "Mga aktibong witness"
+  },
+  "proxy": {
+    "title": "Sinusundan ng mga witness vote mo si @{{proxy}}",
+    "body": "Habang may proxy, ang mga boto niya ang binibilang ng Hive sa halip na sa iyo. Itigil ang proxy para ikaw mismo ang bumoto.",
+    "action": "Itigil ang proxy"
+  },
+  "mine": {
+    "removeInactive_one": "Alisin ang {{count}} hindi aktibong boto",
+    "removeInactive_other": "Alisin ang {{count}} hindi aktibong boto",
+    "empty": "Wala ka pang binobotong witness.",
+    "emptyPick": "Pumili ng hanggang {{max}} sa Mga aktibong witness."
+  },
+  "active": {
+    "search": "Maghanap ng witness",
+    "noMatch": "Walang tugmang aktibong witness."
+  },
+  "inactiveList": {
+    "empty": "Wala sa mga boto mo ang nasa hindi aktibong witness.",
+    "intro": "Pinatay ng mga witness na ito ang sarili o walang ginawang block sa loob ng 30 araw. Walang naitutulong sa Hive ang boto sa kanila."
+  },
+  "row": {
+    "position": "Posisyon {{n}}",
+    "top20": "Top 20",
+    "inactive": "Hindi aktibo",
+    "voted": "Nabotohan",
+    "versionHint": "Bersyon ng Hive na pinapatakbo ng witness na ito",
+    "feed": "Price feed {{when}}",
+    "noFeed": "Walang price feed",
+    "price": "${{price}}",
+    "votes": "{{mhp}}M HP na boto",
+    "vote": "Bumoto",
+    "unvote": "Alisin ang boto",
+    "full": "Gamit mo na ang lahat ng {{max}} boto. Mag-alis muna ng isa.",
+    "runBy": "Pinapatakbo ni @{{owner}}",
+    "more": "Higit pa",
+    "less": "Mas kaunti",
+    "post": "Post ng witness"
+  },
+  "toast": {
+    "voted": "Bumoto ka para kay @{{name}}.",
+    "unvoted": "Inalis ang boto para kay @{{name}}.",
+    "removedInactive_one": "Inalis ang {{count}} boto sa hindi aktibong witness.",
+    "removedInactive_other": "Inalis ang {{count}} boto sa mga hindi aktibong witness.",
+    "proxyCleared": "Inalis ang proxy. Binibilang na ulit ang sarili mong mga boto.",
+    "failed": "Hindi naipadala ang boto. {{error}}"
+  },
+  "note": "Ang hindi aktibo ay witness na pinatay ang sarili o walang ginawang block sa loob ng 30 araw. Aktibong witness lang ang binibilang sa posisyon. Mas madilim ang price feed na lampas isang araw, at pula kung lampas isang linggo.",
+  "prompt": {
+    "title": "Ang iyong mga witness vote",
+    "inactive_one": "{{count}} sa iyong mga witness vote ay napupunta sa isang hindi aktibong witness.",
+    "inactive_other": "{{count}} sa iyong mga witness vote ay napupunta sa mga hindi aktibong witness.",
+    "unused": "Gamit mo ang {{used}} sa iyong {{max}} witness vote.",
+    "what": "Ang mga witness ang nagpapatakbo ng Hive. Sila ang may hawak ng mga server na gumagawa ng mga block, sumusuri sa bawat transaksyon at nagtatakda ng mga bagay tulad ng HBD interest rate.",
+    "why": "Walang kumpanyang pumipili sa kanila. Ang mga may Hive Power ang bumoboto sa kanila, at iyon ang nagpapanatiling desentralisado ng Hive. Ang boto sa hindi aktibong witness, o botong hindi ginamit, ay nag-iiwan ng pagpiling iyon sa iba.",
+    "everyVote": "Mahalaga ang bawat boto.",
+    "later": "Hindi ngayon",
+    "check": "Tingnan ang aking mga boto"
+  }
+}

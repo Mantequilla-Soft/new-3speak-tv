@@ -103,9 +103,10 @@ export default function WatchDock({ tiles, moreTiles = [], moreRows = [], wide, 
             active={item.active}
             tone={item.tone}
             fill={item.fill}
-            // The primary tile (vote) wears the accent tint at rest (02);
+            // The primary tiles (vote, Share & earn) wear the accent tint at rest
+            // (02), icon and label in the text colour (owner 2026-12-01);
             // aria-pressed still says whether it is on.
-            className={cx(`wv2-dock__${item.id}`, item.primary && 'is-on is-accent', item.primary && item.active && 'is-voted')}
+            className={cx(`wv2-dock__${item.id}`, item.primary && 'is-on is-accent is-primary', item.primary && item.active && 'is-voted')}
             {...actionProps(item, (e) => item.onClick?.(e, close))}
           />
         ))}

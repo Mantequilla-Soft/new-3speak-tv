@@ -63,6 +63,9 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+
+    // The Pro mark after a name shows its tooltip.
+    .hh-premium-badge { overflow: visible; }
   }
 }
 

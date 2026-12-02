@@ -48,7 +48,14 @@
     "startAt": "Commencer à",
     "toFollowers_one": "À votre {{n}} abonné",
     "toFollowers_many": "À vos {{n}} abonnés",
-    "toFollowers_other": "À vos {{n}} abonnés"
+    "toFollowers_other": "À vos {{n}} abonnés",
+    "earn": {
+      "yes": "Rapporte avec ton lien",
+      "yesWhy": "Les vues des personnes qui ouvrent ton lien sur 3Speak comptent pour toi.",
+      "no": "Ne rapporte rien",
+      "noWhy": "Un reblog ou un lien dans un post Hive affiche la vidéo intégrée, et les vues intégrées ne comptent pas.",
+      "embed": "Les vues intégrées ne comptent pas pour Partager et gagner. Pour gagner, partage ton lien depuis l'onglet Partager."
+    }
   },
   "gate": {
     "connectTitle": "Se connecter au chat 3Speak",

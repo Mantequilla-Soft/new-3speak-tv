@@ -107,6 +107,11 @@ const fetchVouch = (user) => fetchSessionVouch('progress', user, { named: true }
 /** Whose session the last good vouch was for (the signed-in listener), or null. */
 export const lastVouchUser = () => vouch?.user || null;
 
+/** Forget a failed vouch for `user` (the wallet just signed in), so the next ask tries again. */
+export function forgetFailedVouch(user) {
+  if (vouchFailed?.user === user) vouchFailed = null;
+}
+
 export async function sessionVouch(user) {
   if (!user) return null;
   if (vouch && vouch.user === user && Date.now() - vouch.timestamp < VOUCH_REUSE_MS) return vouch;

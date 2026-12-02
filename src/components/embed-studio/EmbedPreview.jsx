@@ -17,6 +17,7 @@ import UploadGate from "../ads/UploadGate";
 import { fetchUploadGateAd, confirmUploadGatePost, gateSessionId } from "../../lib/uploadGate";
 import { useTranslation, Trans } from "react-i18next";
 import AccountImg from "../HiveAvatar/AccountImg";
+import PremiumBadge from "../PremiumBadge/PremiumBadge";
 import { timelineMeta, applyTimelineToDescription } from "../../utils/videoTimeline";
 import { getFollowers } from "../../hive-api/api";
 import { useStoryStreak, STREAK_MIN } from "../../lib/stories";
@@ -27,7 +28,12 @@ import { useAppStore } from "../../lib/store";
 import { toastIn } from "../../utils/toast";
 import usePublishQuota from "../../hooks/usePublishQuota";
 import PublishLimitNote from "../PublishLimit/PublishLimitNote";
+import MountWhenOpened from "../common/LazyMount";
+import { useShareEarnOpen } from "../../lib/shareBountyApi";
+import { isLoggedIn } from "../../hive-api/aioha";
 import { isPublishBlocked, loadPublishQuota, publishLimitMessage, refreshPublishQuota } from "../../lib/publishQuota";
+
+const FundShareModal = React.lazy(() => import("../ShareBounty/FundShareModal"));
 
 // Every toast from this module is headed "Upload"; the message becomes the
 // line under it. See utils/toast.js.
@@ -152,6 +158,13 @@ function EmbedPreview() {
   };
 
   const [promoteOpen, setPromoteOpen] = React.useState(false);
+  // Share & earn straight from the finished screen (same sheet as the watch page's
+  // More menu). Only for a video that is on Hive now: a scheduled one has no
+  // publishedPermlink yet, an off-chain (incubation) one has no Hive post, and the
+  // HBD transfer needs a Hive wallet login.
+  const [fundShareOpen, setFundShareOpen] = React.useState(false);
+  const shareEarnOpen = useShareEarnOpen();
+  const canFundShare = shareEarnOpen && completed && !fromStories && !!publishedPermlink && !!user && !incubationHandle && isLoggedIn();
   const [publishing, setPublishing] = React.useState(false);
   const publishingRef = React.useRef(false);
 
@@ -249,7 +262,7 @@ function EmbedPreview() {
       value: (
         <span className="ep-setting__value--community">
           <AccountImg account={collaborator.account} alt="" />
-          @{collaborator.account} · <span className="num">{collaborator.split}%</span>
+          @{collaborator.account}<PremiumBadge username={collaborator.account} size={11} /> · <span className="num">{collaborator.split}%</span>
         </span>
       ),
     },
@@ -777,6 +790,11 @@ function EmbedPreview() {
                   {t("upload.done.promote")}
                 </Button>
               )}
+              {canFundShare && (
+                <Button variant="secondary" size={48} trailing="payments" className="is-next fund-share-btn" title={t("shareEarn.fund.actionTitle")} onClick={() => setFundShareOpen(true)}>
+                  {t("shareEarn.watch.shareAndEarn")}
+                </Button>
+              )}
               <Button
                 variant="inverse"
                 size={48}
@@ -806,6 +824,15 @@ function EmbedPreview() {
         permlink={publishedPermlink}
         promotedUntil={null}
       />
+      <MountWhenOpened when={fundShareOpen} name="fund-share">
+        <FundShareModal
+          open={fundShareOpen}
+          onClose={() => setFundShareOpen(false)}
+          author={user}
+          permlink={publishedPermlink}
+          title={title}
+        />
+      </MountWhenOpened>
     </>
   );
 }

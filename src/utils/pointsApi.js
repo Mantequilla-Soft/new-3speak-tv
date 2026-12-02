@@ -29,17 +29,30 @@ let vouchModule = null;
 const loadVouch = () => (vouchModule ??= import('../lib/podcastProgress')
   .catch((err) => { vouchModule = null; throw err; }));
 
+const loadWallet = () => import('../hive-api/aioha');
+
 /**
  * The headers that say who `user` is to the points server (the checker's
  * utils/pointsAuth.js), or null when the session can't be proven (signed out,
- * another account, our API down). Never asks the wallet.
+ * another account, our API down). Never asks the wallet, unless `signIn`: then,
+ * with no session our API can prove for `user` (a wallet login whose sign-in
+ * cookie expired, or belongs to the account used before a switch), the wallet
+ * signs in once (establishWalletSession) and the vouch is asked for again. Only
+ * for something the user started, like sending or spending points.
  */
-export async function pointsAuthHeaders(user) {
+export async function pointsAuthHeaders(user, { signIn = false } = {}) {
   if (!user) return null;
   let v;
   try {
-    const { sessionVouch } = await loadVouch();
-    v = await sessionVouch(user);
+    const vouchApi = await loadVouch();
+    v = await vouchApi.sessionVouch(user);
+    if (!v?.signature && signIn) {
+      const { establishWalletSession } = await loadWallet();
+      if (await establishWalletSession(user)) {
+        vouchApi.forgetFailedVouch?.(user);
+        v = await vouchApi.sessionVouch(user);
+      }
+    }
   } catch {
     return null; // the chunk did not load (offline): no vouch this time
   }
@@ -56,8 +69,8 @@ export async function pointsAuthHeaders(user) {
  * or throws an Error with the server's message (`code`, `status` on it; code
  * 'session' when no vouch could be had).
  */
-export async function pointsAuthedFetch({ user, path, method = 'GET', body }) {
-  const auth = await pointsAuthHeaders(user);
+export async function pointsAuthedFetch({ user, path, method = 'GET', body, signIn = false }) {
+  const auth = await pointsAuthHeaders(user, { signIn });
   if (!auth) throw Object.assign(new Error('session'), { code: 'session' });
   const res = await fetch(`${pointsApiBase()}${path}`, {
     method,

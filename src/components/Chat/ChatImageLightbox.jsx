@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '../v2/Icon'
 import { timeAgo } from './chatLinks'
+import PremiumBadge from '../PremiumBadge/PremiumBadge'
 
 /**
  * Full-screen viewer for a chat image (19e): who sent it and when on the left
@@ -29,7 +30,7 @@ export default function ChatImageLightbox({ url, sender, createdAt, items = [], 
           <div className="chat-lightbox-who">
             <img src={`/img/u/${sender}/avatar/small`} alt="" onError={(e) => { e.currentTarget.style.visibility = 'hidden' }} />
             <div>
-              <b>@{sender}</b>
+              <b>@{sender}<PremiumBadge username={sender} size={12} /></b>
               {createdAt && <span title={new Date(createdAt).toLocaleString()}>{timeAgo(createdAt)}</span>}
             </div>
           </div>

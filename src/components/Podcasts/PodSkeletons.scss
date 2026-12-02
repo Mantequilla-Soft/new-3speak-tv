@@ -1,0 +1,59 @@
+@use "../../styles/v2" as v2;
+
+// Loading placeholders of the podcast app (PodSkeletons.jsx). The layout comes
+// from the real classes (.pod-rail, .pod-tile, .pod-row, .pod-showhead...);
+// this only sizes the empty boxes. Stripes until the dither driver takes over.
+
+.pod-skel {
+  pointer-events: none;
+  .pod-card:hover .pod-card-art { outline: 0; }
+}
+.pod-skel-card { cursor: default; }
+
+// Stacked text lines: the gap stands in for the line height of the real text.
+.pod-skel-stack { display: flex; flex-direction: column; gap: 8px; }
+.pod-skel-card.pod-card { gap: 6px; }
+.pod-skel-card .pod-card-art { margin-bottom: 2px; }
+
+.pod-skel-w95 { width: 95%; }
+.pod-skel-w80 { width: 80%; }
+.pod-skel-w60 { width: 60%; }
+.pod-skel-w40 { width: 40%; }
+
+// A heading's line, with the room the heading takes (.pod-app-title: 18px, 1.3, 10px under).
+.pod-skel-title.is-line { width: 180px; max-width: 60%; height: 16px; margin: 4px 0 14px; }
+// An eyebrow heading (.pod-app-title.is-eyebrow: 12px caps).
+.pod-skel-eyebrow { width: 120px; margin: 2px 0 12px; }
+
+// The big title of a show or an episode head.
+.pod-skel-heading { width: 70%; height: 28px; border-radius: var(--r-sm); @include v2.mobile { height: 24px; } }
+.pod-skel-heading--big { height: 40px; @include v2.mobile { height: 30px; } }
+
+.pod-skel-bar.is-line { height: 4px; border-radius: 2px; }
+.pod-skel-btn { width: 36px; height: 36px; flex: none; }
+.pod-skel-btn44 { width: 44px; height: 44px; }
+.pod-skel-btn48 { width: 48px; height: 48px; flex: none; }
+.pod-skel-play { width: 150px; height: 48px; }
+.pod-skel-rank { width: 28px; height: 28px; flex: none; border-radius: var(--r-sm); }
+.pod-skel-art40 { width: 40px; height: 40px; flex: none; }
+.pod-skel-back { width: 120px; height: 20px; margin: 8px 0 20px; }
+.pod-skel-date { width: 90px; }
+.pod-skel-chip { width: 56px; height: 20px; border-radius: 7px; }
+.pod-skel-summary { display: flex; flex-direction: column; gap: 7px; padding: 2px 0; }
+
+// The play button and dock tiles of .pod-show-actions (64 tall, 56 on a phone).
+.pod-show-actions {
+  .pod-skel-solid { width: 128px; height: 64px; border-radius: var(--r-xl); }
+  .pod-skel-dock { width: 64px; height: 64px; border-radius: var(--r-xl); }
+  @include v2.mobile {
+    .pod-skel-solid { grid-column: 1 / -1; width: auto; height: 56px; }
+    .pod-skel-dock { width: auto; }
+  }
+}
+
+// A chapter row (.pod-mark-play is 40 tall with 8px sides).
+.pod-skel-mark { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 8px; }
+.pod-skel-time { width: 40px; flex: none; }
+.pod-skel-mark .is-line:not(.pod-skel-time) { flex: none; }
+
+.pod-skel-lines { display: flex; flex-direction: column; gap: 10px; max-width: 760px; padding: 4px 0; }

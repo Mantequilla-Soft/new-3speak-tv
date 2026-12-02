@@ -119,12 +119,13 @@ export async function spendPoints(opts) {
 
 /**
  * spendPoints() on the points server's route `path` as `user`, with the
- * session vouch (no wallet prompt to prove who it is; the wallet only signs a
- * 428). Resolves spendPoints()'s outcome, or { ok: false, code: 'session' }
- * when the session can't be proven.
+ * session vouch (the wallet only signs a 428, or signs in once when this
+ * browser holds no session for `user`, pointsAuthHeaders signIn). Resolves
+ * spendPoints()'s outcome, or { ok: false, code: 'session' } when the session
+ * can't be proven.
  */
 export async function spendPointsAs({ user, path, body, sign, onPending }) {
-  const auth = await pointsAuthHeaders(user);
+  const auth = await pointsAuthHeaders(user, { signIn: true });
   if (!auth) return { ok: false, code: 'session' };
   const api = pointsApiBase();
   return spendPoints({

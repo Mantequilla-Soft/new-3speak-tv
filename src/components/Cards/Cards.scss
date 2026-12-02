@@ -421,6 +421,8 @@ html[data-card-size="large"] .card-container .card {
   &.card-vod-badge { --pill-tone: var(--on-media); }
   // Paid promotion: accent words on the scrim, like NEW
   &.card-promoted-badge { --pill-tone: var(--accent); }
+  // Share & earn (HBD to share): money, so accent words on the scrim too
+  &.card-share-badge { --pill-tone: var(--accent); }
   // A page-wide label (49c "FIRST"): solid cyan
   &.card-page-badge { background: var(--cyan); color: var(--bg); text-transform: uppercase; }
 }
@@ -773,6 +775,7 @@ html[data-card-size="large"] .card-container .card {
     border-radius: 16px;
     flex-shrink: 0;
     @include v2.thumb-placeholder;
+    &--short { aspect-ratio: 9 / 16; }
   }
   .card-skeleton-body {
     display: flex;

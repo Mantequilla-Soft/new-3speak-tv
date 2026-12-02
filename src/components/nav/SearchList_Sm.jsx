@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { Icon } from '../v2/Icon';
 import { HIVE_API_NODES } from '../../utils/config';
 import AccountImg from '../HiveAvatar/AccountImg';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 
 const client = getHiveClient();
 
@@ -186,7 +187,7 @@ function SearchList_Sm({searchTerm, setSearchTerm, handleNav, setIsDropdownOpens
                     <div className='wrap'
                       onClick={()=>{handleNavigate(username); handleNav()}}
                     >
-                       <AccountImg account={username} alt="" /><span>{username}</span>
+                       <AccountImg account={username} alt="" /><span>{username}</span><PremiumBadge username={username} size={11} />
                     </div>
                   </li>
                 ))}

@@ -181,12 +181,24 @@ function Row({ entry, metric, isMe, focused, follow }) {
 // the checker reports that as zeros with a null rank.
 function MyStanding({ user, window, metric }) {
   const { t } = useTranslation();
-  const { data } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ['leaderboard-me', user, window],
     queryFn: () => fetchUserLeaderboardStats(user, window),
     enabled: !!user,
     staleTime: 5 * 60 * 1000,
   });
+  // While it loads: the row's frame with the rank, avatar, name and value as
+  // empty boxes (utils/ditherSkeleton.js animates them).
+  if (user && !data && isLoading) {
+    return (
+      <div className="lb-me lb-me-skel" aria-busy="true" aria-label={t('common.status.loading')}>
+        <span className="lb-me-skel__rank" />
+        <span className="lb-me-skel__avatar" />
+        <span className="lb-me-text"><span className="v2-skeleton is-line lb-me-skel__name" /></span>
+        <span className="v2-skeleton is-line lb-me-skel__value" />
+      </div>
+    );
+  }
   if (!user || !data) return null;
 
   const rank = data.ranks?.[metric.id];

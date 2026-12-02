@@ -559,6 +559,12 @@
   &.is-cyan { color: var(--cyan); font-weight: 700; }
 }
 
+// Top creators while the board loads (TopCreators).
+.discover-panel__skel-n { @include v2.thumb-placeholder; flex: none; width: 28px; height: 28px; border-radius: var(--r-sm); }
+.discover-panel__skel-pic { @include v2.thumb-placeholder; flex: none; width: 36px; height: 36px; border-radius: var(--r-md); }
+.discover-panel__skel-name { flex: 1; max-width: 120px; }
+.discover-panel__skel-value { flex: none; width: 40px; margin-left: auto; }
+
 // A community (21a aside and the Groups tab): 48 picture, name, Join.
 .discover-community {
   display: flex;

@@ -1,0 +1,71 @@
+{
+  "title": "Voting witness",
+  "menuEntry": "Voting witness",
+  "sub": "Witness menjalankan Hive. Pilih hingga 30 yang menjaga node, versi, dan feed harganya tetap terbaru.",
+  "loadFailed": "Gagal memuat witness.",
+  "signedOut": {
+    "title": "Masuk untuk memilih",
+    "body": "Kamu sudah bisa melihat daftar witness. Untuk memilih, kamu perlu akun Hive.",
+    "action": "Masuk"
+  },
+  "tabs": {
+    "label": "Daftar witness",
+    "mine": "Suaramu",
+    "inactive": "Suara tidak aktif",
+    "active": "Witness aktif"
+  },
+  "proxy": {
+    "title": "Suara witness-mu mengikuti @{{proxy}}",
+    "body": "Selama proxy terpasang, Hive menghitung suaranya, bukan suaramu. Berhenti memakai proxy untuk memilih sendiri.",
+    "action": "Berhenti memakai proxy"
+  },
+  "mine": {
+    "removeInactive_other": "Hapus {{count}} suara tidak aktif",
+    "empty": "Kamu belum memilih witness mana pun.",
+    "emptyPick": "Pilih hingga {{max}} di Witness aktif."
+  },
+  "active": {
+    "search": "Cari witness",
+    "noMatch": "Tidak ada witness aktif yang cocok."
+  },
+  "inactiveList": {
+    "empty": "Tidak ada suaramu di witness tidak aktif.",
+    "intro": "Witness ini sudah mati atau belum membuat blok selama 30 hari. Suara untuk mereka tidak berguna bagi Hive."
+  },
+  "row": {
+    "position": "Posisi {{n}}",
+    "top20": "20 teratas",
+    "inactive": "Tidak aktif",
+    "voted": "Dipilih",
+    "versionHint": "Versi Hive yang dijalankan witness ini",
+    "feed": "Feed harga {{when}}",
+    "noFeed": "Tidak ada feed harga",
+    "price": "${{price}}",
+    "votes": "{{mhp}} juta HP suara",
+    "vote": "Pilih",
+    "unvote": "Hapus suara",
+    "full": "Kamu sudah memakai semua {{max}} suara. Hapus satu dulu.",
+    "runBy": "Dikelola @{{owner}}",
+    "more": "Selengkapnya",
+    "less": "Lebih sedikit",
+    "post": "Postingan witness"
+  },
+  "toast": {
+    "voted": "Kamu memilih @{{name}}.",
+    "unvoted": "Suara untuk @{{name}} dihapus.",
+    "removedInactive_other": "{{count}} suara di witness tidak aktif dihapus.",
+    "proxyCleared": "Proxy dihapus. Suaramu sendiri dihitung lagi.",
+    "failed": "Gagal mengirim suara. {{error}}"
+  },
+  "note": "Tidak aktif berarti witness mematikan dirinya atau belum membuat blok selama 30 hari. Posisi hanya menghitung witness aktif. Feed harga yang lebih dari sehari tampil lebih gelap, lebih dari seminggu berwarna merah.",
+  "prompt": {
+    "title": "Suara witness kamu",
+    "inactive_other": "{{count}} suara witness kamu jatuh ke witness yang tidak aktif.",
+    "unused": "Kamu memakai {{used}} dari {{max}} suara witness.",
+    "what": "Witness menjalankan Hive. Mereka mengelola server yang membuat blok, memeriksa setiap transaksi, dan menetapkan hal seperti suku bunga HBD.",
+    "why": "Tidak ada perusahaan yang memilih mereka. Pemegang Hive Power yang memilih mereka, dan itulah yang membuat Hive tetap terdesentralisasi. Suara untuk witness yang tidak aktif, atau suara yang tidak dipakai, menyerahkan pilihan itu kepada orang lain.",
+    "everyVote": "Setiap suara berarti.",
+    "later": "Nanti saja",
+    "check": "Periksa suara saya"
+  }
+}

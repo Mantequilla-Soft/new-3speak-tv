@@ -46,7 +46,14 @@
     "more": "Diğer",
     "startAt": "Başlangıç",
     "toFollowers_one": "{{n}} takipçine",
-    "toFollowers_other": "{{n}} takipçine"
+    "toFollowers_other": "{{n}} takipçine",
+    "earn": {
+      "yes": "Bağlantınla kazandırır",
+      "yesWhy": "Bağlantını 3Speak'te açan kişilerin izlenmeleri senin için sayılır.",
+      "no": "Kazandırmaz",
+      "noWhy": "Bir reblog veya Hive gönderisindeki bir bağlantı videoyu gömülü gösterir ve gömülü izlenmeler sayılmaz.",
+      "embed": "Gömülü izlenmeler Paylaş ve kazan için sayılmaz. Kazanmak için bağlantını Paylaş sekmesinden paylaş."
+    }
   },
   "gate": {
     "connectTitle": "3Speak Sohbet'e bağlan",

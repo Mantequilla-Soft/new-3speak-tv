@@ -70,12 +70,27 @@ beforeEach(() => {
 })
 
 describe('a grid of video cards', () => {
-  it('says it is loading before the first videos arrive, and shows an error', () => {
+  it('holds the grid with card skeletons before the first videos arrive, and shows an error', () => {
     const { unmount } = mount({ loading: true })
-    expect(screen.getByText('Loading...')).toBeInTheDocument()
+    const skel = screen.getByLabelText('Loading…')
+    expect(skel).toHaveAttribute('aria-busy', 'true')
+    expect(skel).toHaveClass('card-container')
+    expect(skel.querySelectorAll('.card--skeleton').length).toBeGreaterThan(0)
     unmount()
     mount({ error: 'feed down' })
     expect(screen.getByText('Error: feed down')).toBeInTheDocument()
+  })
+
+  it('a Shorts grid loads as 9:16 skeletons in the Shorts grid, and the cards replace them', () => {
+    const { unmount } = mount({ loading: true, shortsGrid: true })
+    const skel = screen.getByLabelText('Loading…')
+    expect(skel).toHaveClass('card-container', 'card-container--shorts')
+    expect(skel.querySelectorAll('.card-skeleton-thumb--short').length).toBeGreaterThan(0)
+    unmount()
+    // Still fetching the next page, but with cards to show: no skeletons.
+    mount({ videos: [video('badadib', 'short-one')], loading: true, shortsGrid: true })
+    expect(screen.queryByLabelText('Loading…')).not.toBeInTheDocument()
+    expect(document.querySelector('.card--skeleton')).not.toBeInTheDocument()
   })
 
   it('links each card to its video page with title, length, creator and counts', () => {
@@ -215,6 +230,13 @@ describe('a grid of video cards', () => {
     mount({ videos: [video('badadib', 'robot'), video('badadib', 'human')] })
     expect(within(card('Title robot')).getByText('AI')).toBeInTheDocument()
     expect(within(card('Title human')).queryByText('AI')).not.toBeInTheDocument()
+  })
+
+  it('never hides the viewer their OWN AI-flagged videos', () => {
+    m.ai = new Set(['badadib/robot', 'viewer/mine'])
+    mount({ videos: [video('badadib', 'robot'), video('viewer', 'mine')] })
+    expect(screen.queryByRole('heading', { name: 'Title robot' })).not.toBeInTheDocument()
+    expect(within(card('Title mine')).getByText('AI')).toBeInTheDocument()
   })
 
   it('drops watched videos only for a feed that asks for it', () => {
@@ -364,5 +386,27 @@ describe('where a card was found (creator stats reach)', () => {
     const { user } = renderWithProviders(<Card3 videos={[video('badadib', 'room', { _liveStream: true, roomName: 'room' })]} />)
     await user.click(card('Title room'))
     expect(sessionStorage.getItem('3speak_open_src')).toBeNull()
+  })
+})
+
+// Share & earn: a video with a pool wears a "… HBD to share" pill. Read from the
+// one shared list (lib/shareBountyApi.js), so a whole grid makes one request.
+describe('the Share & earn badge', () => {
+  it('marks videos with an active pool, and only those, from one list request', async () => {
+    const { _resetShareBounties } = await import('../../../src/lib/shareBountyApi.js')
+    _resetShareBounties()
+    const ends = new Date(Date.now() + 3 * 86400000).toISOString()
+    axios.get.mockImplementation(async (url) => (String(url).endsWith('/share-bounties')
+      ? { data: { success: true, bounties: [
+        { author: 'badadib', permlink: 'pooled', funded: 2, endsAt: ends, status: 'active' },
+        { author: 'badadib', permlink: 'ended', funded: 9, endsAt: new Date(Date.now() - 1000).toISOString(), status: 'active' },
+      ] } }
+      : { data: {} }))
+    mount({ videos: [video('badadib', 'pooled'), video('badadib', 'plain'), video('badadib', 'ended')] })
+    expect(await within(card('Title pooled')).findByText('2 HBD to share')).toBeInTheDocument()
+    expect(within(card('Title plain')).queryByText(/HBD to share/)).toBeNull()
+    expect(within(card('Title ended')).queryByText(/HBD to share/)).toBeNull()
+    expect(axios.get.mock.calls.filter(([u]) => String(u).endsWith('/share-bounties'))).toHaveLength(1)
+    _resetShareBounties()
   })
 })

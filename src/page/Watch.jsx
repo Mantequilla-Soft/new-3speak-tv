@@ -60,6 +60,7 @@ import { fetchScheduledPost, getScheduledEmbedRef } from '../utils/scheduledPost
 import EditScheduledModal from '../components/modal/EditScheduledModal';
 import { getHiveRenderer } from '../lib/hiveRenderer';
 import { reportOpen } from '../lib/cardReach';
+import { captureShare } from '../utils/shareBounty';
 import { readTheater, saveTheater } from '../lib/playerKeys';
 import usePremiere from '../hooks/usePremiere';
 import PremiereCountdown from '../components/Premiere/PremiereCountdown';
@@ -230,6 +231,13 @@ function Watch({ v2 = false, routeV = null }) {
   useEffect(() => {
     if (!scheduled && v && author !== 'unknown') reportOpen(author, permlink);
   }, [author, permlink, scheduled, v]);
+
+  // A Share & earn link (&s=sharer): kept for this video in this tab, so the watch
+  // session (useWatchDuration) can say whose link brought the viewer.
+  const shareParam = searchParams.get('s');
+  useEffect(() => {
+    if (!scheduled && shareParam) captureShare(author, permlink, shareParam);
+  }, [author, permlink, scheduled, shareParam]);
 
   useEffect(() => {
     if (!scheduled || !author || !permlink || author === 'unknown') {

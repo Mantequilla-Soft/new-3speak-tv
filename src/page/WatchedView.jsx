@@ -1,7 +1,7 @@
 import { useState, useCallback, useMemo } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import BarLoader from '../components/Loader/BarLoader';
+import WatchedRowsSkeleton from './WatchedRowsSkeleton';
 import { Button, IconButton, EmptyState, Toggle } from '../components/v2/ui';
 import { useAppStore } from '../lib/store';
 import { deleteWatchHistoryEntry } from '../utils/watchHistory';
@@ -261,7 +261,7 @@ function WatchedView() {
       {/* Content */}
       <div className="watched-content">
         {isLoading ? (
-          <div className="loading-more"><BarLoader /></div>
+          <WatchedRowsSkeleton short={activeTab === 'shorts'} />
         ) : isError ? (
           <div className="empty-wrap">
             <div className="v2-failure" role="alert"><b>{t('misc.watched.loadFailed')}</b></div>

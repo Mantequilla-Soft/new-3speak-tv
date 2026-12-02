@@ -469,6 +469,19 @@
   .audio-tile-skeleton__cover { aspect-ratio: 1; border-radius: var(--r-2xl); }
   .audio-tile-skeleton__short { width: 60%; }
 }
+// "Albums & playlists" and the creators row while they load (page/Audio.jsx).
+.audio-skel {
+  pointer-events: none;
+  .audio-author-badge { cursor: default; }
+  .audio-skel__title.is-line { width: 180px; max-width: 60%; height: 16px; margin: 4px 0 16px; }
+  .audio-skel__cover { aspect-ratio: 1; border-radius: var(--r-lg); }
+  .audio-skel__kind { width: 40%; margin: 10px 4px 0; }
+  .audio-skel__name { width: 70%; margin: 8px 4px 2px; }
+  .audio-skel__avatar { width: 40px; height: 40px; flex: none; border-radius: 50%; }
+  .audio-skel__info { gap: 6px; }
+  .audio-skel__who { width: 96px; }
+  .audio-skel__count { width: 56px; }
+}
 
 // ─── The playlist tile (28e): a 2 by 2 collage, the name, the count; Add all
 // and Add new on the cover with a mouse (36b) ────────────────────────────────

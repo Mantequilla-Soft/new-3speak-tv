@@ -65,7 +65,7 @@
       "row": "Satu hari 3Speak Pro, untukmu atau sebagai hadiah"
     },
     "cosmetic": {
-      "row": "Warna nama, lencana, bingkai, dan tema"
+      "row": "Warna nama, lencana, dan bingkai avatar"
     },
     "streakfreeze": {
       "row": "Bekukan hari masuk yang terlewat"
@@ -98,17 +98,29 @@
     "gifted": "Kamu memberi @{{user}} {{name}}.",
     "wear": "Pakai",
     "wearNamed": "Pakai {{name}}",
+    "each": "{{n}} poin per item",
+    "owned": "Dimiliki",
+    "wearing": "Dipakai",
+    "takeOffNamed": "Lepas {{name}}",
+    "needMore": "Kamu butuh {{n}} poin lagi.",
     "kinds": {
       "color": "Warna nama",
       "badge": "Lencana",
       "frame": "Bingkai avatar",
-      "theme": "Tema profil"
+      "frameAnimated": "Bingkai animasi"
     },
     "where": {
-      "color": "Namamu di chat siaran langsung.",
+      "color": "Namamu di <b>chat</b> siaran langsung.",
       "badge": "Di samping namamu di chat siaran langsung dan di profilmu.",
       "frame": "Di sekeliling fotomu di profilmu.",
-      "theme": "Warna halaman profilmu."
+      "frameAnimated": "Bergerak di sekitar fotomu di profil dan di chat siaran langsung."
+    },
+    "tryOn": {
+      "title": "Coba",
+      "hint": "Ketuk gaya untuk melihatnya padamu. Tidak ada yang dibeli sampai kamu membayar.",
+      "reset": "Atur ulang",
+      "tryNamed": "Coba {{name}}",
+      "you": "Kamu"
     }
   },
   "cosmetics": {
@@ -121,12 +133,58 @@
     "badge-star": "Bintang",
     "badge-diamond": "Berlian",
     "badge-crown": "Mahkota",
+    "badge-rocket": "Roket",
+    "badge-alien": "Alien",
+    "badge-robot": "Robot",
+    "badge-unicorn": "Unicorn",
+    "badge-ghost": "Hantu",
+    "badge-dragon": "Naga",
+    "badge-lightning": "Petir",
+    "badge-mic": "Mikrofon",
+    "badge-clapper": "Papan klep",
+    "badge-headphones": "Headphone",
+    "badge-pizza": "Pizza",
+    "badge-octopus": "Gurita",
+    "badge-cat": "Kucing",
+    "badge-dog": "Anjing",
+    "badge-fox": "Rubah",
+    "badge-panda": "Panda",
+    "badge-penguin": "Penguin",
+    "badge-frog": "Katak",
+    "badge-owl": "Burung hantu",
+    "badge-sloth": "Kungkang",
+    "badge-koala": "Koala",
+    "badge-hamster": "Hamster",
+    "badge-burger": "Burger",
+    "badge-fries": "Kentang goreng",
+    "badge-hotdog": "Hot dog",
+    "badge-taco": "Taco",
+    "badge-donut": "Donat",
+    "badge-popcorn": "Popcorn",
     "frame-gold": "Bingkai emas",
     "frame-neon": "Bingkai neon",
     "frame-rainbow": "Bingkai pelangi",
-    "theme-midnight": "Tengah malam",
-    "theme-sunset": "Senja",
-    "theme-forest": "Hutan"
+    "frame-silver": "Bingkai perak",
+    "frame-ruby": "Bingkai rubi",
+    "frame-emerald": "Bingkai zamrud",
+    "frame-neonpink": "Bingkai merah muda neon",
+    "frame-fire": "Bingkai api",
+    "frame-ice": "Bingkai es",
+    "frame-dashed": "Bingkai garis putus",
+    "frame-dotted": "Bingkai titik-titik",
+    "frame-threespeak": "Bingkai 3Speak",
+    "frame-anim-pulse": "Denyut",
+    "frame-anim-sonar": "Sonar",
+    "frame-anim-glow": "Cahaya",
+    "frame-anim-heartbeat": "Detak jantung",
+    "frame-anim-disco": "Disko",
+    "frame-anim-flicker": "Kedip",
+    "frame-anim-beat": "Irama 3Speak",
+    "frame-anim-flames": "Api",
+    "frame-anim-glitch": "Glitch",
+    "frame-anim-scanlines": "Garis TV",
+    "frame-anim-static": "Semut TV",
+    "frame-anim-tvoff": "TV mati"
   },
   "creator": {
     "publishslot": "Satu publikasi lagi hari ini",

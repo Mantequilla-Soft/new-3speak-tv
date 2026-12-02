@@ -16,6 +16,7 @@ import { formatNumber } from "../../i18n";
 import { holdForHero, releaseHero } from "../../lib/heroPriority";
 import { getPlayerUrl } from "../../utils/playerUrl";
 import { useDataSaver } from "../../lib/dataSaver";
+import PremiumBadge from "../PremiumBadge/PremiumBadge";
 import "./HomeHero.scss";
 
 // Opened from the hero's Save / Share buttons only: not part of the first download.
@@ -579,7 +580,8 @@ export default function HomeHero({ videos = [], pending = false }) {
           <button type="button" className="home-hero__avatar" onClick={openCreator} aria-label={`@${author}`}>
             <HiveAvatar username={author} size="small" alt="" />
           </button>
-          <button type="button" className="home-hero__name" onClick={openCreator}>{author}</button>
+          {/* The round avatar clips its corner chip; the mark sits after the name. */}
+          <button type="button" className="home-hero__name" onClick={openCreator}>{author}<PremiumBadge username={author} size={12} /></button>
           {followersLabel && <span className="home-hero__followers">· {followersLabel}</span>}
         </div>
 

@@ -65,7 +65,7 @@
       "row": "Isang araw ng 3Speak Pro, para sa iyo o bilang regalo"
     },
     "cosmetic": {
-      "row": "Kulay ng pangalan, badge, frame at theme"
+      "row": "Kulay ng pangalan, badge at avatar frame"
     },
     "streakfreeze": {
       "row": "I-freeze ang isang araw na hindi ka nag-sign in"
@@ -98,17 +98,29 @@
     "gifted": "Binigyan mo si @{{user}} ng {{name}}.",
     "wear": "Gamitin",
     "wearNamed": "Gamitin ang {{name}}",
+    "each": "{{n}} points bawat isa",
+    "owned": "Sa iyo",
+    "wearing": "Suot",
+    "takeOffNamed": "Tanggalin ang {{name}}",
+    "needMore": "Kailangan mo pa ng {{n}} points.",
     "kinds": {
       "color": "Kulay ng pangalan",
       "badge": "Badge",
       "frame": "Avatar frame",
-      "theme": "Profile theme"
+      "frameAnimated": "Animated na frame"
     },
     "where": {
-      "color": "Ang pangalan mo sa live chat.",
+      "color": "Ang pangalan mo sa live <b>chat</b>.",
       "badge": "Katabi ng pangalan mo sa live chat at sa profile mo.",
       "frame": "Sa paligid ng picture mo sa profile mo.",
-      "theme": "Ang kulay ng profile page mo."
+      "frameAnimated": "Gumagalaw sa paligid ng larawan mo sa profile at sa live chat."
+    },
+    "tryOn": {
+      "title": "Subukan",
+      "hint": "I-tap ang isang style para makita ito sa iyo. Walang nabibili hangga't hindi ka nagbabayad.",
+      "reset": "I-reset",
+      "tryNamed": "Subukan ang {{name}}",
+      "you": "Ikaw"
     }
   },
   "cosmetics": {
@@ -121,12 +133,58 @@
     "badge-star": "Bituin",
     "badge-diamond": "Diyamante",
     "badge-crown": "Korona",
+    "badge-rocket": "Rocket",
+    "badge-alien": "Alien",
+    "badge-robot": "Robot",
+    "badge-unicorn": "Unicorn",
+    "badge-ghost": "Multo",
+    "badge-dragon": "Dragon",
+    "badge-lightning": "Kidlat",
+    "badge-mic": "Mikropono",
+    "badge-clapper": "Clapperboard",
+    "badge-headphones": "Headphones",
+    "badge-pizza": "Pizza",
+    "badge-octopus": "Pugita",
+    "badge-cat": "Pusa",
+    "badge-dog": "Aso",
+    "badge-fox": "Fox",
+    "badge-panda": "Panda",
+    "badge-penguin": "Penguin",
+    "badge-frog": "Palaka",
+    "badge-owl": "Kuwago",
+    "badge-sloth": "Sloth",
+    "badge-koala": "Koala",
+    "badge-hamster": "Hamster",
+    "badge-burger": "Burger",
+    "badge-fries": "Fries",
+    "badge-hotdog": "Hotdog",
+    "badge-taco": "Taco",
+    "badge-donut": "Donut",
+    "badge-popcorn": "Popcorn",
     "frame-gold": "Gintong frame",
     "frame-neon": "Neon frame",
     "frame-rainbow": "Rainbow frame",
-    "theme-midnight": "Hatinggabi",
-    "theme-sunset": "Paglubog ng araw",
-    "theme-forest": "Gubat"
+    "frame-silver": "Pilak na frame",
+    "frame-ruby": "Rubi na frame",
+    "frame-emerald": "Esmeraldang frame",
+    "frame-neonpink": "Neon pink na frame",
+    "frame-fire": "Apoy na frame",
+    "frame-ice": "Yelong frame",
+    "frame-dashed": "Dashed na frame",
+    "frame-dotted": "Dotted na frame",
+    "frame-threespeak": "3Speak frame",
+    "frame-anim-pulse": "Pulso",
+    "frame-anim-sonar": "Sonar",
+    "frame-anim-glow": "Liwanag",
+    "frame-anim-heartbeat": "Tibok",
+    "frame-anim-disco": "Disco",
+    "frame-anim-flicker": "Kislap",
+    "frame-anim-beat": "3Speak beat",
+    "frame-anim-flames": "Apoy",
+    "frame-anim-glitch": "Glitch",
+    "frame-anim-scanlines": "Scanlines",
+    "frame-anim-static": "TV static",
+    "frame-anim-tvoff": "TV off"
   },
   "creator": {
     "publishslot": "Isa pang publish ngayong araw",

@@ -50,6 +50,21 @@ async function mount(props = {}) {
   return { ...r, onSaved, onCancelled }
 }
 
+describe('while the post loads', () => {
+  it('shows the form as a skeleton, then the form', async () => {
+    let answer
+    m.get = vi.fn(() => new Promise((r) => { answer = r }))
+    const { container } = renderWithProviders(<ScheduledPostEditor permlink="my-video-42" />)
+    const skel = await screen.findByLabelText('Loading…')
+    expect(skel).toHaveAttribute('aria-busy', 'true')
+    expect(skel.querySelectorAll('.esp-skel__box').length).toBeGreaterThan(3)
+    expect(screen.queryByRole('button', { name: 'Save changes' })).toBeNull()
+    answer({ data: { scheduled_posts: [SCHEDULED] } })
+    await screen.findByRole('button', { name: 'Save changes' })
+    expect(container.querySelector('.esp-skel')).toBeNull()
+  })
+})
+
 describe('saving changes', () => {
   it('the premiere listing shows as it is and is saved with the rest', async () => {
     m.get = vi.fn(async () => ({ data: { scheduled_posts: [{ ...SCHEDULED, premiere: true }] } }))

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import AccountImg from '../HiveAvatar/AccountImg';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import { formatNumber } from '../../i18n';
 import { pointsApiBase } from '../../utils/pointsApi';
 import './Supporters.scss';
@@ -35,6 +36,7 @@ export default function PointsSupporters({ channel }) {
             <span className="sp-points__rank num">{i + 1}</span>
             <AccountImg account={s.user} className="sp-points__avatar" />
             <Link to={`/@${s.user}`}>@{s.user}</Link>
+            <PremiumBadge username={s.user} size={12} />
             {data.badges?.includes(s.user) && <span className="sp-points__badge" title={t('shop.supporters.badge')}>{t('shop.supporters.badgeShort')}</span>}
             <span className="sp-points__n num">{formatNumber(s.points)}</span>
           </li>
@@ -71,6 +73,7 @@ export function PointsSupportersBoard() {
             <span className="sp-points__rank num">{i + 1}</span>
             <AccountImg account={s.user} className="sp-points__avatar" />
             <Link to={`/@${s.user}`}>@{s.user}</Link>
+            <PremiumBadge username={s.user} size={12} />
             <span className="v2-meta">{t('shop.supporters.channels', { n: formatNumber(s.channels) })}</span>
             <span className="sp-points__n num">{formatNumber(s.points)}</span>
           </li>

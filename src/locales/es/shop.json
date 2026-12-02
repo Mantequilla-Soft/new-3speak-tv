@@ -65,7 +65,7 @@
       "row": "Un día de 3Speak Pro, para ti o para regalar"
     },
     "cosmetic": {
-      "row": "Colores de nombre, insignias, marcos y temas"
+      "row": "Colores de nombre, insignias y marcos de avatar"
     },
     "streakfreeze": {
       "row": "Congelar un día sin iniciar sesión"
@@ -98,17 +98,29 @@
     "gifted": "Le regalaste {{name}} a @{{user}}.",
     "wear": "Usar",
     "wearNamed": "Usar {{name}}",
+    "each": "{{n}} puntos cada uno",
+    "owned": "Tuyo",
+    "wearing": "Puesto",
+    "takeOffNamed": "Quitar {{name}}",
+    "needMore": "Te faltan {{n}} puntos.",
     "kinds": {
       "color": "Color de nombre",
       "badge": "Insignia",
       "frame": "Marco de avatar",
-      "theme": "Tema de perfil"
+      "frameAnimated": "Marco animado"
     },
     "where": {
-      "color": "Tu nombre en el chat en directo.",
+      "color": "Tu nombre en el <b>chat</b> en directo.",
       "badge": "Junto a tu nombre en el chat en directo y en tu perfil.",
       "frame": "Alrededor de tu foto en tu perfil.",
-      "theme": "El color de tu página de perfil."
+      "frameAnimated": "Se mueve alrededor de tu foto en tu perfil y en el chat en directo."
+    },
+    "tryOn": {
+      "title": "Pruébalo",
+      "hint": "Toca un estilo para verlo en ti. No se compra nada hasta que pagues.",
+      "reset": "Restablecer",
+      "tryNamed": "Probar {{name}}",
+      "you": "Tú"
     }
   },
   "cosmetics": {
@@ -121,12 +133,58 @@
     "badge-star": "Estrella",
     "badge-diamond": "Diamante",
     "badge-crown": "Corona",
+    "badge-rocket": "Cohete",
+    "badge-alien": "Alienígena",
+    "badge-robot": "Robot",
+    "badge-unicorn": "Unicornio",
+    "badge-ghost": "Fantasma",
+    "badge-dragon": "Dragón",
+    "badge-lightning": "Rayo",
+    "badge-mic": "Micrófono",
+    "badge-clapper": "Claqueta",
+    "badge-headphones": "Auriculares",
+    "badge-pizza": "Pizza",
+    "badge-octopus": "Pulpo",
+    "badge-cat": "Gato",
+    "badge-dog": "Perro",
+    "badge-fox": "Zorro",
+    "badge-panda": "Panda",
+    "badge-penguin": "Pingüino",
+    "badge-frog": "Rana",
+    "badge-owl": "Búho",
+    "badge-sloth": "Perezoso",
+    "badge-koala": "Koala",
+    "badge-hamster": "Hámster",
+    "badge-burger": "Hamburguesa",
+    "badge-fries": "Papas fritas",
+    "badge-hotdog": "Perrito caliente",
+    "badge-taco": "Taco",
+    "badge-donut": "Dona",
+    "badge-popcorn": "Palomitas",
     "frame-gold": "Marco dorado",
     "frame-neon": "Marco neón",
     "frame-rainbow": "Marco arcoíris",
-    "theme-midnight": "Medianoche",
-    "theme-sunset": "Atardecer",
-    "theme-forest": "Bosque"
+    "frame-silver": "Marco plateado",
+    "frame-ruby": "Marco rubí",
+    "frame-emerald": "Marco esmeralda",
+    "frame-neonpink": "Marco rosa neón",
+    "frame-fire": "Marco de fuego",
+    "frame-ice": "Marco de hielo",
+    "frame-dashed": "Marco discontinuo",
+    "frame-dotted": "Marco punteado",
+    "frame-threespeak": "Marco 3Speak",
+    "frame-anim-pulse": "Pulso",
+    "frame-anim-sonar": "Sonar",
+    "frame-anim-glow": "Brillo",
+    "frame-anim-heartbeat": "Latido",
+    "frame-anim-disco": "Disco",
+    "frame-anim-flicker": "Parpadeo",
+    "frame-anim-beat": "Ritmo 3Speak",
+    "frame-anim-flames": "Llamas",
+    "frame-anim-glitch": "Fallo digital",
+    "frame-anim-scanlines": "Líneas de TV",
+    "frame-anim-static": "Estática",
+    "frame-anim-tvoff": "TV apagada"
   },
   "creator": {
     "publishslot": "Una publicación más hoy",

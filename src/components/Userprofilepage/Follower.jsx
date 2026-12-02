@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { formatNumber } from '../../i18n';
 import { Button, Segmented } from '../v2/ui';
 import { Icon } from '../v2/Icon';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import './Follower.scss';
 
 const PAGE = 100;
@@ -155,8 +156,20 @@ function Follower({ count = {}, username }) {
       />
 
       {isLoading ? (
-        <div className="follower-loading" role="status" aria-label={t('common.status.loading')}>
-          <Icon name="progress_activity" size={28} className="v2-spin" />
+        // The eyebrow and a page of rows, their boxes empty (avatar, two lines).
+        <div className="follower-skeleton" aria-busy="true" aria-label={t('common.status.loading')}>
+          <div className="follower-skel-eyebrow" aria-hidden="true" />
+          <div className="users-grid" aria-hidden="true">
+            {Array.from({ length: 12 }, (_, i) => (
+              <div className="user-card user-card--skeleton" key={i}>
+                <span className="user-avatar" />
+                <span className="user-text">
+                  <span className="follower-skel-line follower-skel-line--name" />
+                  <span className="follower-skel-line" />
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       ) : users.length === 0 ? (
         <p className="follower-empty">
@@ -187,7 +200,7 @@ function Follower({ count = {}, username }) {
                   }}
                 />
                 <span className="user-text">
-                  <span className="user-name">@{u}</span>
+                  <span className="user-name">@{u}<PremiumBadge username={u} size={11} /></span>
                   {details[u] ? (
                     <span className="user-stats">
                       {typeof details[u].followers === 'number'

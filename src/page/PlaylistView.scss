@@ -326,6 +326,64 @@
   }
 }
 
+// ── Loading (PvPageSkeleton, PvRowsSkeleton, PvTilesSkeleton) ──────────────
+// The real boxes left empty (the cover, the number well, the thumbnail keep
+// their own backgrounds) and bars on the striped placeholder for the text.
+.pv-page-skeleton,
+.pv-rows-skeleton,
+.pv-tiles-skeleton {
+  pointer-events: none;
+
+  .pv-skel-line,
+  .pv-skel-pill,
+  .pv-skel-title,
+  .pv-skel-play,
+  .pv-skel-tile,
+  .pv-skel-filters,
+  .pv-skel-cover {
+    display: block;
+    border-radius: 6px;
+    @include v2.thumb-placeholder(6px);
+  }
+  .pv-skel-line {
+    width: 40%;
+    height: 10px;
+    &--title { width: 80%; height: 14px; margin-bottom: 8px; }
+    &--short { width: 50%; }
+    &--owner { width: 120px; height: 12px; }
+  }
+}
+
+.pv-page-skeleton {
+  .pv-skel-pill { width: 120px; height: 20px; border-radius: var(--r-sm); }
+  .pv-skel-title {
+    width: 70%;
+    height: 40px;
+    border-radius: var(--r-md);
+    @include v2.mobile { height: 28px; }
+  }
+  .pv-owner-avatar { display: block; }
+  .pv-skel-play {
+    flex: 1;
+    height: 64px;
+    border-radius: var(--r-xl);
+    @include v2.mobile { height: 56px; border-radius: var(--r-lg); }
+  }
+  .pv-skel-tile {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--r-xl);
+    @include v2.mobile { height: 56px; }
+  }
+  .pv-skel-filters { width: min(280px, 100%); height: 36px; border-radius: var(--r-lg); }
+}
+
+.pv-tiles-skeleton {
+  .pv-skel-cover { flex: none; width: 64px; height: 64px; border-radius: var(--r-md); }
+  .pv-skel-head { flex: 1; min-width: 0; padding-top: 6px; }
+}
+
 // Reorder rows: a grip column in front, and the link spans thumb + info.
 .video-item.pv-row {
   grid-template-columns: 22px 36px minmax(0, 1fr) auto;

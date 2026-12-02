@@ -37,6 +37,11 @@
  *       first visit, owner 2026-11-16; components/ResumeLastPage.jsx)
  *     • "Pick up where you left off?" answered (3speak_start_prompt), so that
  *       popup does not come back
+ *     • Share & earn on Home (owner 2026-12-01): the pools whose card you hid
+ *       (3speak_share_strip_hidden:<you>) and the pools you joined by copying or
+ *       sharing your own link (3speak_share_joined:<you>, lib/shareJoined.js), so
+ *       the card does not keep offering what you already did. Your own actions in
+ *       a feature you use, capped, and pruned when a pool ends
  *     • This consent choice itself — we cannot remember "no" without storing "no"
  *
  *   FUNCTIONAL (optional — this is what the banner is actually for):
@@ -45,6 +50,11 @@
  *       video ever watched: a de-facto watch history sitting in your browser. It
  *       stays on your device and is never sent to us, but you did not ask for it
  *       by name, so it is offered as a choice rather than assumed.
+ *     • `3speak-ads-seen` — which of 3Speak's own ads you were shown in the last 15
+ *       minutes (opaque ad keys + times, written by lib/adBreak.js), so the same ad
+ *       does not keep coming back for a signed-out viewer. Ad-related storage is not
+ *       "strictly necessary", so it sits here (owner, 2026-12-01). Without consent
+ *       adBreak keeps the list in memory for the open tab only.
  *
  *   ADVERTISING (optional, and only exists at all when third-party ads are
  *   switched on via VITE_ENABLE_THIRDPARTY_ADS):
@@ -69,10 +79,23 @@ const KEY = '3speak_cookie_consent';
 // Bump to re-ask everyone. Tied to the ads flag on purpose: switching third-party
 // ads on introduces a category nobody has seen, and carrying forward an old "Accept"
 // would count as consent to something that did not exist when it was given.
-const VERSION = ENABLE_THIRDPARTY_ADS ? 2 : 1;
+//
+// 2026-12-01: the functional choice grew to cover the ad list (`3speak-ads-seen`).
+// An "Accept" given before did not agree to that, so those records are asked again.
+// An "Essential only" given before still says no to all of it, so it carries over
+// (PREVIOUS_VERSION below). Never reuse a number: 1 and 2 are the old schemas.
+const VERSION = ENABLE_THIRDPARTY_ADS ? 4 : 3;
+const PREVIOUS_VERSION = ENABLE_THIRDPARTY_ADS ? 2 : 1;
 
 // Written by the @mantequilla-soft/3speak-player SDK, one per video watched.
 const RESUME_KEY_PREFIX = '3speak_pos_';
+// Written by lib/adBreak.js: 3Speak's own ads shown in the last 15 minutes.
+export const ADS_SEEN_KEY = '3speak-ads-seen';
+
+/** Is this a key the functional (optional) choice covers? */
+function isFunctionalKey(k) {
+  return typeof k === 'string' && (k.startsWith(RESUME_KEY_PREFIX) || k === ADS_SEEN_KEY);
+}
 
 const DEFAULTS = { essential: true, functional: false, advertising: false };
 
@@ -81,8 +104,11 @@ function read() {
     const raw = localStorage.getItem(KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    if (parsed?.version !== VERSION) return null; // stale schema → ask again
-    return parsed;
+    if (parsed?.version === VERSION) return parsed;
+    // A decline from the previous schema still declines everything the choice now
+    // covers, so it stands. An old Accept did not cover the ad list: ask again.
+    if (parsed?.version === PREVIOUS_VERSION && parsed.functional === false) return parsed;
+    return null; // stale schema → ask again
   } catch {
     return null;
   }
@@ -138,7 +164,7 @@ export function purgeFunctionalStorage() {
     const doomed = [];
     for (let i = 0; i < localStorage.length; i += 1) {
       const k = localStorage.key(i);
-      if (k && k.startsWith(RESUME_KEY_PREFIX)) doomed.push(k);
+      if (isFunctionalKey(k)) doomed.push(k);
     }
     doomed.forEach((k) => localStorage.removeItem(k));
     return doomed.length;
@@ -165,7 +191,8 @@ export function purgeFunctionalStorage() {
  * which is exactly what prior-consent (ePrivacy) requires.
  *
  * Patches Storage.prototype so it also covers sessionStorage; harmless, since the
- * guarded prefix is only ever used in localStorage. Only our prefix is touched —
+ * guarded keys are only ever used in localStorage. Only the functional keys (the
+ * resume prefix and the ad list) are touched:
  * every other key passes straight through untouched.
  */
 let storageGuardInstalled = false;
@@ -176,7 +203,7 @@ export function installStorageGuard() {
     if (!proto || proto.__consentGuarded) { storageGuardInstalled = true; return; }
     const originalSetItem = proto.setItem;
     proto.setItem = function guardedSetItem(key, value) {
-      if (typeof key === 'string' && key.startsWith(RESUME_KEY_PREFIX) && !hasConsent('functional')) {
+      if (isFunctionalKey(key) && !hasConsent('functional')) {
         return undefined; // functional storage not consented → silently drop the write
       }
       return originalSetItem.call(this, key, value);

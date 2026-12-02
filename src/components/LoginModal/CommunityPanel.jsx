@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import AccountImg from '../HiveAvatar/AccountImg';
+import AvatarBadge from '../HiveAvatar/AvatarBadge';
 import { fetchLeaderboard } from '../../lib/leaderboardData';
 import { cx } from '../v2/helpers';
 import mark from '../../assets/image/3S_mark.svg';
@@ -33,6 +34,7 @@ export default function CommunityPanel() {
         {RINGS.map((ring, i) => (
           <span key={i} className={cx('login-community__face', `is-${ring}`)}>
             {names[i] && <AccountImg account={names[i]} alt="" loading="lazy" />}
+            {names[i] && <AvatarBadge username={names[i]} size={12} focusable={false} />}
           </span>
         ))}
       </div>

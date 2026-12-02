@@ -1,0 +1,74 @@
+{
+  "title": "Witness-Abstimmung",
+  "menuEntry": "Witness-Abstimmung",
+  "sub": "Witnesses betreiben Hive. Stimme für bis zu 30, die Node, Version und Preis-Feed aktuell halten.",
+  "loadFailed": "Die Witnesses konnten nicht geladen werden.",
+  "signedOut": {
+    "title": "Zum Abstimmen anmelden",
+    "body": "Du kannst die Witnesses schon ansehen. Zum Abstimmen brauchst du dein Hive-Konto.",
+    "action": "Anmelden"
+  },
+  "tabs": {
+    "label": "Witness-Listen",
+    "mine": "Deine Stimmen",
+    "inactive": "Inaktive Stimmen",
+    "active": "Aktive Witnesses"
+  },
+  "proxy": {
+    "title": "Deine Witness-Stimmen folgen @{{proxy}}",
+    "body": "Solange ein Proxy gesetzt ist, zählt Hive dessen Stimmen statt deiner. Entferne den Proxy, um selbst abzustimmen.",
+    "action": "Proxy entfernen"
+  },
+  "mine": {
+    "removeInactive_one": "{{count}} inaktive Stimme entfernen",
+    "removeInactive_other": "{{count}} inaktive Stimmen entfernen",
+    "empty": "Du hast noch für keinen Witness gestimmt.",
+    "emptyPick": "Wähle bis zu {{max}} unter „Aktive Witnesses“."
+  },
+  "active": {
+    "search": "Witness suchen",
+    "noMatch": "Kein aktiver Witness passt."
+  },
+  "inactiveList": {
+    "empty": "Keine deiner Stimmen liegt bei einem inaktiven Witness.",
+    "intro": "Diese Witnesses haben sich abgeschaltet oder seit 30 Tagen keinen Block erzeugt. Eine Stimme für sie bringt Hive nichts."
+  },
+  "row": {
+    "position": "Position {{n}}",
+    "top20": "Top 20",
+    "inactive": "Inaktiv",
+    "voted": "Gestimmt",
+    "versionHint": "Hive-Version, die dieser Witness betreibt",
+    "feed": "Preis-Feed {{when}}",
+    "noFeed": "Kein Preis-Feed",
+    "price": "${{price}}",
+    "votes": "{{mhp}} Mio. HP an Stimmen",
+    "vote": "Abstimmen",
+    "unvote": "Stimme entfernen",
+    "full": "Du nutzt bereits alle {{max}} Stimmen. Entferne zuerst eine.",
+    "runBy": "Betrieben von @{{owner}}",
+    "more": "Mehr",
+    "less": "Weniger",
+    "post": "Witness-Beitrag"
+  },
+  "toast": {
+    "voted": "Du hast für @{{name}} gestimmt.",
+    "unvoted": "Stimme für @{{name}} entfernt.",
+    "removedInactive_one": "{{count}} Stimme bei einem inaktiven Witness entfernt.",
+    "removedInactive_other": "{{count}} Stimmen bei inaktiven Witnesses entfernt.",
+    "proxyCleared": "Proxy entfernt. Deine eigenen Stimmen zählen wieder.",
+    "failed": "Die Stimme konnte nicht gesendet werden. {{error}}"
+  },
+  "note": "Inaktiv heißt: Der Witness hat sich abgeschaltet oder seit 30 Tagen keinen Block erzeugt. Die Position zählt nur aktive Witnesses. Ein Preis-Feed, der älter als ein Tag ist, wird dunkler angezeigt, älter als eine Woche rot.",
+  "prompt": {
+    "title": "Deine Witness-Stimmen",
+    "inactive_one": "{{count}} deiner Witness-Stimmen geht an einen inaktiven Witness.",
+    "inactive_other": "{{count}} deiner Witness-Stimmen gehen an inaktive Witnesses.",
+    "unused": "Du nutzt {{used}} von {{max}} Witness-Stimmen.",
+    "what": "Witnesses betreiben Hive. Sie halten die Server am Laufen, die die Blöcke erzeugen, prüfen jede Transaktion und legen Dinge wie den HBD-Zinssatz fest.",
+    "why": "Keine Firma bestimmt sie. Wer Hive Power hält, wählt sie, und genau das hält Hive dezentral. Eine Stimme für einen inaktiven Witness oder eine ungenutzte Stimme überlässt diese Wahl anderen.",
+    "everyVote": "Jede Stimme zählt.",
+    "later": "Später",
+    "check": "Meine Stimmen prüfen"
+  }
+}

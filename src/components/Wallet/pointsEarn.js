@@ -101,6 +101,10 @@ export function buildEarnGroups(t, earn = {}, cfg = null) {
   add('watching', 'playlist', each('playlist'));
 
   // Creating
+  {
+    const u = c('upload').amounts || {};
+    add('creating', 'upload', u.video > 0 && u.short > 0 ? t('wallet.points.rate.upload', { a: n(u.video), b: n(u.short) }) : null);
+  }
   add('creating', 'first', each('first'));
   add('creating', 'storystreak', each('storystreak'));
   add('creating', 'challenge', each('challenge'));

@@ -38,3 +38,17 @@
     &:hover { background: var(--surface-2); }
   }
 }
+
+// Loading (ProfileStatsSkeleton): empty chips the height of a stat chip.
+.profile-stats--skeleton .profile-stat-skel {
+  display: block;
+  width: 88px;
+  height: 32px;
+  border-radius: var(--r-md);
+  @include v2.thumb-placeholder(6px);
+
+  &:nth-child(2) { width: 72px; }
+  &:nth-child(3) { width: 104px; }
+
+  @include v2.mobile { height: 26px; }
+}

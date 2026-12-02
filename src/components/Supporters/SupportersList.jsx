@@ -5,8 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { Icon } from '../v2/Icon';
 import { Button, IconButton, Segmented } from '../v2/ui';
 import AccountImg from '../HiveAvatar/AccountImg';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import TimeAgo from '../TimeAgo/TimeAgo';
-import BarLoader from '../Loader/BarLoader';
 import { fetchSupports, fetchSupportsGiven, supportItemLink, formatHbd, formatSats, formatSupportTotal, useSupported } from '../../lib/supports';
 import { setSupportHidden } from '../../lib/supportsHide';
 import { toastIn } from '../../utils/toast';
@@ -110,7 +110,7 @@ function SupportCard({ item, person, canHide }) {
       )}
       <div className="sp-card-body">
         {person ? (
-          <Link to={`/@${person}`} className="sp-card-name">@{person}</Link>
+          <Link to={`/@${person}`} className="sp-card-name">@{person}<PremiumBadge username={person} size={11} /></Link>
         ) : (
           <span className="sp-card-name">{t('profile.supports.lightningSupporter')}</span>
         )}
@@ -156,7 +156,7 @@ function SupportsSummary({ user }) {
           <Link key={s.author} to={`/@${s.author}`} className="sp-who-row">
             <span className={`sp-who-av ${i % 2 ? 'is-cyan' : 'is-accent'}`}><AccountImg account={s.author} alt="" loading="lazy" /></span>
             <span className="sp-who-text">
-              <b>@{s.author}</b>
+              <b>@{s.author}<PremiumBadge username={s.author} size={11} /></b>
               <span>{t('profile.supports.tipped', { count: s.count || 1 })} · {formatSupportTotal(s.hbd_total, s.sats_total)}</span>
             </span>
           </Link>
@@ -210,7 +210,21 @@ export default function SupportersList({ user, isOwnProfile }) {
   const items = (active.data?.pages || []).flatMap((p) => p?.items || []);
   let body;
   if (active.isLoading) {
-    body = <BarLoader />;
+    // Tip rows with their boxes empty: avatar, name and what, amount.
+    body = (
+      <div className="sp-grid sp-grid--skeleton" aria-busy="true" aria-label={t('common.status.loading')}>
+        {Array.from({ length: 5 }, (_, i) => (
+          <div className="sp-card sp-card--skeleton" key={i} aria-hidden="true">
+            <span className="sp-card-av" />
+            <div className="sp-card-body">
+              <span className="sp-skel-line sp-skel-line--name" />
+              <span className="sp-skel-line" />
+            </div>
+            <span className="sp-skel-pill" />
+          </div>
+        ))}
+      </div>
+    );
   } else if (active.isError) {
     body = (
       <div className="sp-list-empty">

@@ -6,8 +6,8 @@
     "advertising": "Eines davon ist <b>Werbung</b>. Wenn sie eingeschaltet ist, lädt ein externes Werbeunternehmen seinen eigenen Code auf der Seite und kann Daten speichern, die wir nicht kontrollieren. Deshalb ist das eine eigene Entscheidung und wird nie mit etwas anderem gebündelt."
   },
   "noAds": {
-    "intro": "3Speak speichert deine Anmeldung und die von dir gewählten Einstellungen in deinem Browser – erst dadurch funktioniert die Seite. Wir verwenden <b>keine Tracking-Cookies, keine Werbung und keine Analyse-Tools von Drittanbietern</b>. Das Einzige, was das Ansehen eines Videos auf deinem Gerät speichern kann, ist die Stelle, an der du aufgehört hast – und das ist die eine optionale Wahl unten.",
-    "optional": "Die eine optionale Sache: Wir können uns merken, <b>wo du in jedem Video aufgehört hast</b>, damit die Wiedergabe dort weitergeht. Diese Daten verlassen nie dein Gerät."
+    "intro": "3Speak speichert deine Anmeldung und die von dir gewählten Einstellungen in deinem Browser – erst dadurch funktioniert die Seite. Wir verwenden <b>keine Tracking-Cookies und keine Analyse-Tools von Drittanbietern</b>. Beim Ansehen von Videos wird sonst nichts auf deinem Gerät gespeichert, außer du erlaubst es unten.",
+    "optional": "Optional ist nur das: Wir können uns <b>merken, wo du in jedem Video aufgehört hast</b>, damit die Wiedergabe dort weitergeht, und <b>welche Werbung du in den letzten 15 Minuten gesehen hast</b>, damit nicht ständig dieselbe kommt."
   },
   "details": {
     "essentialTitle": "Notwendig (immer aktiv)",
@@ -21,14 +21,15 @@
     "optionalTitle": "Optional – deine Wahl",
     "optional": {
       "playback": "Wiedergabeposition pro Video, damit du dort weitermachen kannst, wo du aufgehört hast",
+      "adsSeen": "Welche unserer eigenen Werbungen du in den letzten 15 Minuten gesehen hast, damit nicht ständig dieselbe kommt",
       "advertising": "Werbung: der Code eines externen Werbeunternehmens und alles, was es auf deinem Gerät speichert, um die dir angezeigten Anzeigen zu zählen und zu begrenzen"
     },
-    "noteWithAds": "Wenn du diese Optionen ausgeschaltet lässt, werden keine Wiedergabepositionen mehr gespeichert, bereits gespeicherte werden gelöscht, und es wird überhaupt kein Werbecode geladen. Du kannst deine Meinung jederzeit ändern.",
-    "noteNoAds": "Mit „Nur notwendige“ werden keine Wiedergabepositionen mehr gespeichert und bereits gespeicherte gelöscht. Du kannst deine Meinung jederzeit ändern – mit „Annehmen“ wird es sofort wieder eingeschaltet."
+    "noteWithAds": "Wenn du diese Optionen ausgeschaltet lässt, werden keine Wiedergabepositionen und keine Werbeliste mehr gespeichert, bereits gespeicherte werden gelöscht, und es wird überhaupt kein Werbecode geladen. Du kannst deine Meinung jederzeit ändern.",
+    "noteNoAds": "Mit „Nur notwendige“ werden keine Wiedergabepositionen und keine Werbeliste mehr gespeichert, und bereits gespeicherte werden gelöscht. Du kannst deine Meinung jederzeit ändern. Mit „Annehmen“ wird es sofort wieder eingeschaltet."
   },
   "toggles": {
-    "resumeTitle": "Wiedergabe fortsetzen",
-    "resumeDesc": "Merkt sich, wo du in jedem Video aufgehört hast. Bleibt auf deinem Gerät.",
+    "resumeTitle": "Wiedergabe fortsetzen, weniger Werbewiederholungen",
+    "resumeDesc": "Merkt sich, wo du in jedem Video aufgehört hast und welche unserer Werbungen du in den letzten 15 Minuten gesehen hast.",
     "advertisingTitle": "Werbung",
     "advertisingDesc": "Erlaubt einem externen Werbeunternehmen, seinen Code zu laden und zu speichern, was es braucht."
   },

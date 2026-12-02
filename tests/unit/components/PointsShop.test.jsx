@@ -52,6 +52,7 @@ const SHOP = {
 }
 
 let buys, puts, calls, heads, balance
+let shopDown = 0
 const json = (body, ok = true, status = 200) => ({ ok, status, json: async () => body })
 beforeEach(() => {
   m.user = 'badadib'
@@ -71,7 +72,7 @@ beforeEach(() => {
       if (body.item === 'spotlight' && body.bid < 20000) return json({ message: 'Bid at least 20,000 points.', code: 'too_low' }, false, 409)
       return json({ order: { id: 'so-1', item: body.item, status: 'done', price: 1 }, balance: balance - 1 }, true, 201)
     }
-    if (url.endsWith('/points/shop')) return json(SHOP)
+    if (url.endsWith('/points/shop')) return shopDown > 0 ? (shopDown -= 1, json({}, false, 503)) : json(SHOP)
     if (/\/users\/[a-z]+\/points$/.test(url)) return json({ account: m.user, balance, start: 1000, ttlDays: 90, earn: {}, boostMin: 2500 })
     if (url.endsWith('/users/badadib/cosmetics')) return json({ owned: ['color-gold'], equipped: {}, stickers: [] })
     if (url.endsWith('/points/cosmetics')) { puts.push(JSON.parse(init.body)); return json({ owned: ['color-gold'], equipped: { color: 'color-gold' }, stickers: [] }) }
@@ -112,6 +113,28 @@ describe('the spend list with the shop', () => {
     expect(buildSpendRows(t, { balance: 1 }).map((r) => r.key)).toEqual(['predict'])
   })
 
+  it('the shop button sits left of Send in the tile head and opens the shop; only on your own wallet', async () => {
+    const { unmount } = renderWithProviders(<PointsTile info={info()} own onSend={vi.fn()} />)
+    const shopBtn = await screen.findByRole('button', { name: 'Points shop' })
+    const sendBtn = screen.getByRole('button', { name: 'Send points' })
+    expect(shopBtn.compareDocumentPosition(sendBtn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    fireEvent.click(shopBtn)
+    expect(await screen.findByRole('dialog')).toBeTruthy()
+    unmount()
+    renderWithProviders(<PointsTile info={info()} own={false} />)
+    expect(screen.queryByRole('button', { name: 'Points shop' })).toBeNull()
+  })
+
+  it('the shop button is there even when the catalog did not load; the window waits and reads it again', async () => {
+    shopDown = 1
+    renderWithProviders(<PointsTile info={info()} own onSend={vi.fn()} />)
+    await waitFor(() => expect(calls.filter((u) => u.endsWith('/points/shop'))).toHaveLength(1))
+    fireEvent.click(await screen.findByRole('button', { name: 'Points shop' }))
+    const dlg = await screen.findByRole('dialog')
+    expect(within(dlg).getByRole('tab', { name: 'Pro' })).toBeTruthy()
+    expect(calls.filter((u) => u.endsWith('/points/shop'))).toHaveLength(2)
+  })
+
   it('a shop row opens the shop window on its tab', async () => {
     renderWithProviders(<PointsTile info={info()} own onSend={vi.fn()} />)
     await waitFor(() => expect(calls.some((u) => u.endsWith('/points/shop'))).toBe(true))
@@ -146,13 +169,75 @@ describe('the shop window', () => {
     expect(buys[1].body).toEqual({ item: 'proday', to: 'alice' })
   })
 
-  it('Style: wear what you own, buy what you do not', async () => {
+  it('Style: no buttons on the tiles; one at the end of a group for what was picked', async () => {
     open('style')
-    const wear = await screen.findByRole('switch', { name: 'Wear Gold' })
-    fireEvent.click(wear)
+    const colours = await screen.findByRole('region', { name: 'Name colour' })
+    await within(colours).findByText('Owned')
+    expect(within(colours).queryByRole('button', { name: /^Buy|^Wear/ })).toBeNull()
+    // Owned: picking it offers Wear.
+    fireEvent.click(within(colours).getByRole('button', { name: 'Try on Gold' }))
+    fireEvent.click(within(colours).getByRole('button', { name: 'Wear Gold' }))
     await waitFor(() => expect(puts).toEqual([{ color: 'color-gold' }]))
-    fireEvent.click(screen.getByRole('button', { name: 'Buy Star for 3,000 points' }))
+    expect(within(colours).getByText('Wearing')).toBeTruthy()
+    // Not owned: picking it offers Buy, in the group it belongs to.
+    const badges = screen.getByRole('region', { name: 'Badge' })
+    expect(within(badges).queryByRole('button', { name: /^Buy/ })).toBeNull()
+    fireEvent.click(within(badges).getByRole('button', { name: 'Try on Star' }))
+    fireEvent.click(within(badges).getByRole('button', { name: 'Buy Star for 3,000 points' }))
     await waitFor(() => expect(buys[0].body).toEqual({ item: 'cosmetic', id: 'badge-star' }))
+  })
+
+  it('Style: every group is a grid under one "points each"; animated frames are their own group', async () => {
+    SHOP.items.cosmetic.items['badge-rocket'] = { kind: 'badge', price: 3000 }
+    SHOP.items.cosmetic.items['frame-fire'] = { kind: 'frame', price: 4000 }
+    SHOP.items.cosmetic.items['frame-anim-disco'] = { kind: 'frame', price: 5000 }
+    SHOP.items.cosmetic.items['theme-midnight'] = { kind: 'theme', price: 10000 }
+    try {
+      open('style')
+      const badges = await screen.findByRole('region', { name: 'Badge' })
+      expect(within(badges).getByText('3,000 points each')).toBeTruthy()
+      expect(badges.querySelector('.shop-grid')).toBeTruthy()
+      fireEvent.click(within(badges).getByRole('button', { name: 'Try on Rocket' }))
+      fireEvent.click(within(badges).getByRole('button', { name: 'Buy Rocket for 3,000 points' }))
+      await waitFor(() => expect(buys[0].body).toEqual({ item: 'cosmetic', id: 'badge-rocket' }))
+      const frames = screen.getByRole('region', { name: 'Avatar frame' })
+      expect(within(frames).getByText('4,000 points each')).toBeTruthy()
+      expect(within(frames).getByRole('button', { name: 'Try on Fire frame' })).toBeTruthy()
+      const animated = screen.getByRole('region', { name: 'Animated frame' })
+      expect(within(animated).getByText('5,000 points each')).toBeTruthy()
+      expect(within(animated).getByRole('button', { name: 'Try on Disco' })).toBeTruthy()
+      expect(within(frames).queryByRole('button', { name: 'Try on Disco' })).toBeNull()
+      expect(screen.getByRole('region', { name: 'Name colour' }).querySelector('.shop-grid')).toBeTruthy()
+      // A kind the site no longer draws (profile themes) is not offered.
+      expect(screen.queryByText('Midnight')).toBeNull()
+    } finally {
+      delete SHOP.items.cosmetic.items['badge-rocket']
+      delete SHOP.items.cosmetic.items['frame-fire']
+      delete SHOP.items.cosmetic.items['frame-anim-disco']
+      delete SHOP.items.cosmetic.items['theme-midnight']
+    }
+  })
+
+  it('Style: try a style on without buying it, take it off, reset', async () => {
+    open('style')
+    const preview = await screen.findByRole('region', { name: 'Try it on' })
+    await screen.findByText('Owned')
+    expect(within(preview).getByText('@badadib')).toBeTruthy()
+    const star = screen.getByRole('button', { name: 'Try on Star' })
+    expect(star.getAttribute('aria-pressed')).toBe('false')
+    fireEvent.click(star)
+    expect(star.getAttribute('aria-pressed')).toBe('true')
+    expect(within(preview).getByText('⭐')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Try on Gold' }))
+    expect(within(preview).getByText('@badadib').style.color).toBe('rgb(245, 180, 0)')
+    fireEvent.click(star)
+    expect(within(preview).queryByText('⭐')).toBeNull()
+    fireEvent.click(within(preview).getByRole('button', { name: 'Reset' }))
+    expect(within(preview).getByText('@badadib').style.color).toBe('')
+    expect(within(preview).queryByRole('button', { name: 'Reset' })).toBeNull()
+    // Trying on never buys or wears anything.
+    expect(buys).toEqual([])
+    expect(puts).toEqual([])
   })
 
   it('Creator: one more publish of the kind picked', async () => {

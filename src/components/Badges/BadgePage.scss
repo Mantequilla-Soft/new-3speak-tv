@@ -103,4 +103,13 @@
     .badge-recipient-name { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .badge-recipient-count { flex: none; font-size: 11px; font-weight: 500; color: var(--muted); }
   }
+
+  // The holders while they load (RecipientList).
+  .badge-recipients-skel {
+    .badge-recipient { cursor: default; &:hover { background: transparent; } }
+    .badge-recipients-skel__summary { display: block; width: 220px; max-width: 60%; margin-bottom: 14px; }
+    .badge-recipients-skel__avatar { @include v2.thumb-placeholder; flex: none; width: 28px; height: 28px; border-radius: var(--r-sm); }
+    .badge-recipients-skel__name { flex: 1; max-width: 140px; }
+    .badge-recipients-skel__count { flex: none; width: 48px; margin-left: auto; }
+  }
 }

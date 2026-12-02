@@ -5,6 +5,7 @@ import { resolveVideoMeta } from '../lib/videoMetaCache';
 import { viewerRewardsName } from '../utils/viewerRewards';
 import { fetchWatchToken } from '../lib/advertiseData';
 import { currentHandle } from '../lib/incubation';
+import { shareStartFields } from '../utils/shareBounty';
 
 /**
  * Drives the snapievideoplayer watch-duration heartbeat against the player
@@ -142,6 +143,18 @@ export default function useWatchDuration({ api, author, permlink, playerState, e
        * deployed and seen working before the switch is flipped. */
       const rewardName = await viewerRewardsName();
       const watchToken = rewardName ? await fetchWatchToken(owner, vPermlink) : null;
+      /* Share & earn: the sharer whose link opened this video (utils/shareBounty.js),
+       * kept under the URL's author/permlink, so it is looked up with those and not
+       * with the asset pair above. A signed-in viewer who is not the sharer also
+       * proves who they are (so they count once a day on any device); the token is the same
+       * one as above when it was already fetched, and is fetched for this alone
+       * otherwise. Independent of the rewards opt-in, which `viewer` stays tied to. */
+      const shareFields = await shareStartFields({
+        author,
+        permlinks: permlink,
+        viewer: useAppStore.getState().user,
+        getToken: () => (watchToken ? watchToken : fetchWatchToken(owner, vPermlink)),
+      });
       // A video lives in exactly one collection — try embed (also matches
       // hive_permlink) then legacy; whichever owns it opens the session.
       for (const type of ['embed', 'legacy']) {
@@ -163,7 +176,10 @@ export default function useWatchDuration({ api, author, permlink, playerState, e
                 // ad-rewards opt-in: this feeds the watch-time goal on their own
                 // onboarding checklist, which their profile shows them, and it
                 // is never written to the payout ledger.
-                incubationViewer: currentHandle() }),
+                incubationViewer: currentHandle(),
+                // Share & earn, only when a share link brought this viewer here.
+                share: shareFields.share || undefined,
+                shareViewerToken: shareFields.shareViewerToken || undefined }),
           });
           if (!res.ok) continue;                       // 404 for the wrong collection → try the next
           const data = await res.json().catch(() => null);

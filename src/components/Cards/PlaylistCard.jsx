@@ -27,11 +27,32 @@ function PlaylistArt({ src, name, audio, children }) {
   );
 }
 
+// Loading stand-ins in the playlist grid: the stacked cover, a title line and
+// the muted line, so the cards replace them without the grid moving.
+// `leading` (Watch Later, Watched) is real already and stays in front.
+export function PlaylistCardSkeleton({ count = 6, leading = null }) {
+  const { t } = useTranslation();
+  return (
+    <div className="playlist-card-container plc-skeleton" aria-busy="true" aria-label={t('common.status.loading')}>
+      {leading}
+      {Array.from({ length: count }, (_, i) => (
+        <div className="playlist-card plc plc--skeleton" key={i} aria-hidden="true">
+          <div className="plc-stack">
+            <div className="plc-art" />
+          </div>
+          <div className="plc-skel-line plc-skel-line--title" />
+          <div className="plc-skel-line plc-skel-line--sub" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 // `leading`: cards drawn first in the same grid (Watch Later and Watched on
 // your own Playlists tab, 28d).
 function PlaylistCard({ playlists = [], loading = false, error = null, showPrivacyBadge = false, leading = null }) {
   const { t } = useTranslation();
-  if (loading && playlists.length === 0) return <div>{t('cards.playlist.loading')}</div>;
+  if (loading && playlists.length === 0) return <PlaylistCardSkeleton leading={leading} />;
   if (error) return <div>{t('cards.error', { error })}</div>;
   if (playlists.length === 0 && !leading) return null;
 

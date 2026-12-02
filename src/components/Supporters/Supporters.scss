@@ -74,6 +74,25 @@
   gap: 1px;
 }
 
+// Loading rows (SupportersList while a page loads): empty boxes on the stripes.
+.sp-card--skeleton {
+  pointer-events: none;
+
+  .sp-card-body { gap: 8px; }
+  .sp-skel-line,
+  .sp-skel-pill {
+    display: block;
+    border-radius: 6px;
+    @include v2.thumb-placeholder(6px);
+  }
+  .sp-skel-line {
+    height: 10px;
+    width: min(220px, 70%);
+    &--name { height: 12px; width: min(120px, 45%); }
+  }
+  .sp-skel-pill { flex: none; width: 56px; height: 24px; border-radius: var(--r-sm); }
+}
+
 .sp-card-name {
   @include v2.text(body-sm);
   font-weight: 700;
@@ -224,7 +243,8 @@
   min-width: 0;
 
   b { @include v2.text(body-sm); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  span { @include v2.mono(11, 400); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  // Direct children only: the mono font would break the Pro mark's icon in the name.
+  > span { @include v2.mono(11, 400); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
 
 // Top supporters in 3Speak Points this month (PointsSupporters.jsx).
@@ -236,5 +256,7 @@
   &__rank { width: 20px; text-align: right; color: var(--muted); font-weight: 700; }
   &__badge { font-size: 11px; font-weight: 700; color: var(--cyan); border: 1px solid var(--cyan); border-radius: 999px; padding: 0 6px; }
   &__n { margin-left: auto; color: var(--cyan); font-weight: 700; }
+  // The badge or Pro mark hugs the name before it.
+  .hh-premium-badge { margin-left: -6px; }
 }
 .sp-points--board { margin-top: 32px; .v2-meta { margin: 4px 0 0; } }

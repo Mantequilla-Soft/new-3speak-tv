@@ -18,6 +18,102 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.225',
+    category: 'account',
+    date: '2026-12-02',
+    summary: 'Accounts with reputation above 60 now get a reminder when their witness votes go unused or to inactive witnesses.',
+  },
+  {
+    version: '2.0.224',
+    category: 'account',
+    date: '2026-12-02',
+    summary: 'New Witness voting page under Community: your votes, active witnesses and inactive votes in tabs, with one-tap removal of inactive votes.',
+  },
+  {
+    version: '2.0.222',
+    category: 'profile',
+    date: '2026-12-01',
+    summary: 'The badge you wear now shows on your avatar everywhere on 3Speak, in place of the Pro mark.',
+  },
+  {
+    version: '2.0.221',
+    category: 'upload',
+    date: '2026-12-01',
+    summary: 'Publishing a video now earns 50 points, a Short 25.',
+  },
+  {
+    version: '2.0.220',
+    category: 'profile',
+    date: '2026-12-01',
+    summary: 'More badges, animated avatar frames and a try-it-on preview in the points shop.',
+  },
+  {
+    version: '2.0.219',
+    category: 'account',
+    date: '2026-12-01',
+    summary: 'Sending points with Keychain no longer fails with a sign-in error; Keychain asks you to sign in once instead.',
+  },
+  {
+    version: '2.0.218',
+    category: 'sharing',
+    date: '2026-12-01',
+    summary: 'Anyone can now put HBD on a video with "Share & earn" in its More menu, so the people who share it bring it more viewers.',
+  },
+  {
+    version: '2.0.217',
+    category: 'sharing',
+    date: '2026-12-01',
+    summary: 'New Share & earn page (/share-earn): share videos that have an HBD pool with your own link and earn HBD for the real views you bring.',
+  },
+  {
+    version: '2.0.216',
+    category: 'general',
+    date: '2026-12-01',
+    summary: "The cookie banner now also asks before saving which ads you saw recently, so if you accepted it before, you'll see it once more.",
+  },
+  {
+    version: '2.0.215',
+    category: 'general',
+    date: '2026-12-01',
+    summary: 'The data page now lists every keyed IP hash we keep and when it goes, and no longer says 3Speak has no ads.',
+  },
+  {
+    version: '2.0.214',
+    category: 'profile',
+    date: '2026-11-30',
+    summary: 'Your own AI-flagged videos and Shorts now always show for you, even with "Hide AI-generated" turned on.',
+  },
+  {
+    version: '2.0.213',
+    category: 'general',
+    date: '2026-11-29',
+    summary: 'More pages now show loading placeholders instead of a spinner, including podcasts, profiles, playlists, live and the watch page.',
+  },
+  {
+    version: '2.0.212',
+    category: 'general',
+    date: '2026-11-29',
+    summary: 'Covers and thumbnails now show the same dither pattern while their image loads.',
+  },
+  {
+    version: '2.0.211',
+    category: 'general',
+    date: '2026-11-29',
+    summary: 'Loading placeholders now fill with a flickering ░▒▓ dither pattern while content loads.',
+  },
+  {
+    version: '2.0.210',
+    category: 'shorts',
+    date: '2026-11-29',
+    summary: 'Tap the 3Speak logo on the Shorts loading screen to go straight to the home screen.',
+  },
+  {
+    version: '2.0.209',
+    category: 'shorts',
+    date: '2026-11-29',
+    summary: 'Reopening the app on Shorts is much faster: the short you were watching now loads with one quick lookup.',
+  },
+  {
     version: '2.0.207',
     category: 'notifications',
     date: '2026-11-28',

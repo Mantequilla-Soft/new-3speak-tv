@@ -12,7 +12,8 @@ import WalletPending, { pendingCount } from '../components/Wallet/WalletPending'
 import PointsTile from '../components/Wallet/PointsTile';
 import PointsQuests from '../components/Wallet/PointsQuests';
 import PointsDoubleBanner from '../components/Wallet/PointsDouble';
-import { usePointsAwardsConfig, usePointsInfo } from '../components/Wallet/channelPoints';
+import ShareEarningsTile from '../components/Wallet/ShareEarningsTile';
+import { usePointsAwardsConfig, usePointsInfoStatus } from '../components/Wallet/channelPoints';
 import { loadWalletState } from '../lib/walletOps';
 import { toastIn } from '../utils/toast';
 import { ENABLE_SUBS } from '../utils/config';
@@ -56,6 +57,9 @@ function Wallet() {
   const [claiming, setClaiming] = useState(false);
   const [txns, setTxns] = useState(null);
   const [rc, setRc] = useState(null);
+  // The account whose RC read finished (with or without an answer): until then
+  // the RC card shows a skeleton.
+  const [rcDoneFor, setRcDoneFor] = useState(null);
   // Power, savings, conversions and delegations (lib/walletOps.js), and which
   // of their sheets is open (WalletOpModal `mode`), or null.
   const [opState, setOpState] = useState(null);
@@ -114,13 +118,14 @@ function Wallet() {
     let alive = true;
     (async () => {
       const status = await getRcStatus(user);
+      if (alive && !status) setRcDoneFor(user);
       if (!alive || !status) return;
       let posts = null;
       try {
         const cost = await estimatePostRcCost();
         if (cost > 0) posts = Math.floor(status.currentMana / cost);
       } catch { /* the percentage alone is enough */ }
-      if (alive) setRc({ pct: Math.max(0, Math.min(100, status.percentage)), posts });
+      if (alive) { setRc({ pct: Math.max(0, Math.min(100, status.percentage)), posts }); setRcDoneFor(user); }
     })();
     return () => { alive = false; };
   }, [user]);
@@ -238,7 +243,7 @@ function Wallet() {
 
   // Channel points: the balance card on the side, the movements in Activity
   // (its Points filter), which the card's button opens.
-  const pointsInfo = usePointsInfo(user);
+  const { info: pointsInfo, loading: pointsLoading } = usePointsInfoStatus(user);
   const [activityFilter, setActivityFilter] = useState('all');
   const showPointsHistory = () => { setActivityFilter('points'); scrollTo('wallet-activity'); };
   // Points in Send and Receive once the points server sends points between
@@ -361,7 +366,7 @@ function Wallet() {
                   <span className="wallet-v2__sym">{c.icon ? <Icon name={c.icon} size={18} /> : c.sym}</span>
                   <div className="wallet-v2__coin-name">
                     <b>{c.name}</b>
-                    <span className="wallet-v2__coin-amt is-narrow num">{isLoading ? '…' : c.amount}</span>
+                    <span className="wallet-v2__coin-amt is-narrow num">{isLoading ? <span className="v2-skeleton is-line" aria-hidden /> : c.amount}</span>
                   </div>
                   {own && c.send && (
                     <IconButton icon="send" size={32} variant="ghost" label={`${t('wallet.transfer')} ${c.name}`} onClick={() => handleTransfer(c.send)} className="wallet-v2__coin-send" />
@@ -372,7 +377,7 @@ function Wallet() {
               </div>
             ))}
             <PointsTile info={pointsInfo} own={own} onSend={pointsSend ? () => handleTransfer('POINTS') : null} onShowHistory={showPointsHistory}
-              defaultOpen={searchParams.get('points') === 'open'} />
+              defaultOpen={searchParams.get('points') === 'open'} loading={pointsLoading} />
           </section>
 
           <section className="wallet-v2__ops" aria-label={t('walletOps.actions.aria')}>
@@ -407,8 +412,22 @@ function Wallet() {
                       style={{ height: barMax > 0 && v > 0 ? `${Math.max(8, (v / barMax) * 100)}%` : undefined }} />
                   ))}
                 </div>
-                <div className="wallet-v2__card-sub">{txns ? t('wallet.earnings.sub') : t('common.status.loading')}</div>
+                {txns
+                  ? <div className="wallet-v2__card-sub">{t('wallet.earnings.sub')}</div>
+                  : <div className="wallet-v2__card-sub" aria-busy="true" aria-label={t('common.status.loading')}><span className="v2-skeleton is-line" /></div>}
               </div>
+              {/* Share & earn: what your share links earned, opens /share-earn. */}
+              {own && <ShareEarningsTile user={user} />}
+              {!rc && user && !IS_VSC_TESTNET && rcDoneFor !== user && (
+                <div className="wallet-v2__card wallet-v2__card-skel" aria-busy="true" aria-label={t('common.status.loading')}>
+                  <div className="wallet-v2__card-head">
+                    <span className="v2-skeleton is-line wallet-v2__card-skel-title" />
+                    <span className="v2-skeleton is-line wallet-v2__card-skel-pct" />
+                  </div>
+                  <div className="v2-skeleton wallet-v2__card-skel-bar" />
+                  <div className="wallet-v2__card-sub"><span className="v2-skeleton is-line" /></div>
+                </div>
+              )}
               {rc && (
                 <div className="wallet-v2__card">
                   <div className="wallet-v2__card-head">

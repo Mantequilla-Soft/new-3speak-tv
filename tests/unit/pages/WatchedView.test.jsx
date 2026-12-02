@@ -51,6 +51,14 @@ const openAudio = async (user) => {
 }
 
 describe('WatchedView, Audio tab', () => {
+  it('shows skeleton rows in the list card while the history loads', async () => {
+    fetchSpy.mockImplementation(() => new Promise(() => {}))
+    renderWithProviders(<WatchedView />, { route: '/watched/badadib', path: '/watched/:username' })
+    const skel = await screen.findByLabelText('Loading…')
+    expect(skel).toHaveAttribute('aria-busy', 'true')
+    expect(skel.querySelectorAll('ul.watched-list .watched-row .watched-row__thumb').length).toBeGreaterThan(0)
+  })
+
   it('counts the listens in the tab', async () => {
     renderWithProviders(<WatchedView />, { route: '/watched/badadib', path: '/watched/:username' })
     expect(await screen.findByRole('tab', { name: /Audio.*2/ })).toBeTruthy()

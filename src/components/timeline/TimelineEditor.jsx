@@ -5,6 +5,7 @@ import TimelineToasters from '../playVideo/TimelineToasters';
 import DialogShell from '../modal/DialogShell';
 import { Button, Icon, Segmented } from '../v2/ui';
 import AccountImg from '../HiveAvatar/AccountImg';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import { fetchLinkMeta, parseOne } from '../Chat/chatLinks';
 import { CHECKER_URL } from '../../utils/config';
 import { fixVideoThumbnail, fallbackImg } from '../../utils/fixThumbnails';
@@ -108,7 +109,7 @@ function LinkSummary({ link }) {
       <span className="tle-link-sum">
         <AccountImg className="tle-link-sum__avatar" account={link.account} alt="" />
         <span className="tle-link-sum__text">
-          <span className="tle-link-sum__title">@{link.account}</span>
+          <span className="tle-link-sum__title">@{link.account}<PremiumBadge username={link.account} size={11} /></span>
           <span className="tle-link-sum__sub">{t('watch.timeline.profile')}</span>
         </span>
       </span>
@@ -385,7 +386,7 @@ function LinkSheet({ initial, defaultAt, duration, onSave, onClose, count = null
                   >
                     <AccountImg className="tle-link-sum__avatar" account={r.username} alt="" loading="lazy" />
                     <span className="tle-link-sum__text">
-                      <span className="tle-link-sum__title">{r.display_name || r.username}</span>
+                      <span className="tle-link-sum__title">{r.display_name || r.username}<PremiumBadge username={r.username} size={11} /></span>
                       <span className="tle-link-sum__sub">@{r.username}</span>
                     </span>
                   </button>

@@ -46,7 +46,14 @@
     "more": "Mehr",
     "startAt": "Start bei",
     "toFollowers_one": "An deinen {{n}} Follower",
-    "toFollowers_other": "An deine {{n}} Follower"
+    "toFollowers_other": "An deine {{n}} Follower",
+    "earn": {
+      "yes": "Verdient mit deinem Link",
+      "yesWhy": "Aufrufe von Leuten, die deinen Link auf 3Speak öffnen, zählen für dich.",
+      "no": "Verdient nichts",
+      "noWhy": "Ein Reblog oder ein Link in einem Hive-Post zeigt das Video eingebettet, und eingebettete Aufrufe zählen nicht.",
+      "embed": "Eingebettete Aufrufe zählen nicht für Teilen & verdienen. Teile zum Verdienen deinen Link im Tab Teilen."
+    }
   },
   "gate": {
     "connectTitle": "Mit dem 3Speak-Chat verbinden",

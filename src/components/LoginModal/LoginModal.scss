@@ -133,14 +133,16 @@
 }
 
 .login-community__face {
+  // Not clipped, so the corner mark (AvatarBadge) can sit on the ring; the
+  // picture rounds itself instead.
+  position: relative;
   aspect-ratio: 1;
   border-radius: 50%;
-  overflow: hidden;
   background: color-mix(in srgb, var(--on-media) 18%, var(--media-black));
   border: 2px solid var(--on-media);
   &.is-accent { border-color: var(--accent); }
   &.is-muted { border-color: color-mix(in srgb, var(--on-media) 64%, var(--media-black)); }
-  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 }
 
 .login-community__tagline {

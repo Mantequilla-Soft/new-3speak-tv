@@ -1,0 +1,71 @@
+{
+  "title": "见证人投票",
+  "menuEntry": "见证人投票",
+  "sub": "见证人维持 Hive 运行。投票给最多 30 位保持节点、版本和价格喂价最新的见证人。",
+  "loadFailed": "无法加载见证人。",
+  "signedOut": {
+    "title": "登录后投票",
+    "body": "你现在就可以浏览见证人。投票需要你的 Hive 账户。",
+    "action": "登录"
+  },
+  "tabs": {
+    "label": "见证人列表",
+    "mine": "你的投票",
+    "inactive": "不活跃投票",
+    "active": "活跃见证人"
+  },
+  "proxy": {
+    "title": "你的见证人投票跟随 @{{proxy}}",
+    "body": "设置代理期间，Hive 统计的是代理的投票而不是你的。停用代理即可自己投票。",
+    "action": "停用代理"
+  },
+  "mine": {
+    "removeInactive_other": "取消 {{count}} 张不活跃投票",
+    "empty": "你还没有给任何见证人投票。",
+    "emptyPick": "在“活跃见证人”中最多选择 {{max}} 位。"
+  },
+  "active": {
+    "search": "查找见证人",
+    "noMatch": "没有匹配的活跃见证人。"
+  },
+  "inactiveList": {
+    "empty": "你没有投给不活跃见证人的票。",
+    "intro": "这些见证人已自行关闭，或 30 天内没有出块。给他们投票对 Hive 没有帮助。"
+  },
+  "row": {
+    "position": "第 {{n}} 名",
+    "top20": "前 20",
+    "inactive": "不活跃",
+    "voted": "已投票",
+    "versionHint": "该见证人运行的 Hive 版本",
+    "feed": "价格喂价：{{when}}",
+    "noFeed": "无价格喂价",
+    "price": "${{price}}",
+    "votes": "{{mhp}}M HP 票数",
+    "vote": "投票",
+    "unvote": "取消投票",
+    "full": "你已用完全部 {{max}} 票。请先取消一票。",
+    "runBy": "由 @{{owner}} 运营",
+    "more": "更多",
+    "less": "收起",
+    "post": "见证人帖子"
+  },
+  "toast": {
+    "voted": "你已投票给 @{{name}}。",
+    "unvoted": "已取消对 @{{name}} 的投票。",
+    "removedInactive_other": "已取消 {{count}} 张投给不活跃见证人的票。",
+    "proxyCleared": "已停用代理。你自己的投票重新计入。",
+    "failed": "无法发送投票。{{error}}"
+  },
+  "note": "不活跃指见证人已自行关闭，或 30 天内没有出块。排名只计算活跃见证人。超过一天的价格喂价显示为深色，超过一周显示为红色。",
+  "prompt": {
+    "title": "你的见证人投票",
+    "inactive_other": "你有 {{count}} 张见证人票投给了不活跃的见证人。",
+    "unused": "你用了 {{max}} 张见证人票中的 {{used}} 张。",
+    "what": "见证人让 Hive 运转。他们运行出块的服务器，检查每一笔交易，并设定 HBD 利率等参数。",
+    "why": "没有任何公司来选他们。由持有 Hive Power 的人投票选出，这正是 Hive 保持去中心化的原因。投给不活跃见证人的票，或没用上的票，等于把这个选择交给别人。",
+    "everyVote": "每一票都很重要。",
+    "later": "以后再说",
+    "check": "查看我的投票"
+  }
+}

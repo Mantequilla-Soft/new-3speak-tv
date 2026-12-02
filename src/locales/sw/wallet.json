@@ -113,8 +113,6 @@
     "title": "Pointi za chaneli",
     "subAll": "Hupatikana kwenye 3Speak, hutumika kwa utabiri na boost kwenye mitiririko mubashara.",
     "keptUntil": "Zinahifadhiwa hadi {{date}}. Tazama, chati au tiririsha ili uzibakize.",
-    "startsAt_one": "Kila mtu anaanza na pointi {{n}}.",
-    "startsAt_other": "Kila mtu anaanza na pointi {{n}}.",
     "earnTitle": "Jinsi ya kupata pointi",
     "earn": {
       "watch": "Kutazama mtiririko",
@@ -137,6 +135,7 @@
       "premiere": "Kutazama onyesho la kwanza linapoanza",
       "playlist": "Kumaliza orodha ya kucheza",
       "first": "Video, Short, hadithi, podikasti na mtiririko wako wa kwanza",
+      "upload": "Kuchapisha video au Short",
       "storystreak": "Hadithi kwa siku 7 mfululizo",
       "challenge": "Ushiriki ulioidhinishwa kwenye changamoto ya Shorts",
       "challengewin": "Kushinda shindano la Shorts la wiki: ingizo lililoidhinishwa lenye muda mwingi zaidi wa kutazamwa wa kipekee",
@@ -160,6 +159,7 @@
     },
     "rate": {
       "perMinute": "{{n}} kwa dakika",
+      "upload": "{{a}} kwa video, {{b}} kwa Short",
       "perWord": "{{n}} kwa neno",
       "upTo": "Hadi {{n}}",
       "perDay": "{{n}} kwa siku",
@@ -212,6 +212,7 @@
         "stream": "Mtiririko wako wa kwanza",
         "any": "Chapisho la kwanza"
       },
+      "upload": "Upakiaji umechapishwa",
       "reach": "Video yako iliwafikia watazamaji wengi",
       "storystreak": "Hadithi kwa siku 7 mfululizo",
       "challenge": "Ushiriki wa changamoto ya Shorts umeidhinishwa",

@@ -14,6 +14,7 @@ import { Button, IconButton, Segmented, Chip, Field, Banner, EmptyState, Avatar,
 import { cx } from '../v2/helpers';
 import DialogShell, { SheetContext } from '../modal/DialogShell';
 import usePostThumb from '../modal/usePostThumb';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import logo from '../../assets/image/3S_logo.svg';
 import { transferWithAioha, broadcastWithAioha, KeyTypes, isLoggedIn } from '../../hive-api/aioha';
 import { useQueryClient } from '@tanstack/react-query';
@@ -643,7 +644,7 @@ const TipModal = ({ recipient, permlink, memoLink, onClose, variant, boost = fal
               <div className="tip-page__head">
                 <Avatar src={`/img/u/${recipient}/avatar/small`} name={recipient} size={52} ring="cyan" />
                 <div className="tip-page__titles">
-                  <h2>{t('engagement.tip.pageTitle', { recipient })}</h2>
+                  <h2>{t('engagement.tip.pageTitle', { recipient })}<PremiumBadge username={recipient} size={13} /></h2>
                   <p>{t('engagement.tip.pageSub')}</p>
                 </div>
                 <IconButton icon="close" label={t('common.actions.close')} size={36} variant="ghost" round onClick={handleClose} className="tip-page__close" />
@@ -674,7 +675,7 @@ const TipModal = ({ recipient, permlink, memoLink, onClose, variant, boost = fal
         <SheetContext
           className="tip-v2__ctx"
           avatar={<Avatar src={`/img/u/${recipient}/avatar/small`} name={recipient} size={44} ring="cyan" />}
-          title={`@${recipient}`}
+          title={<>@{recipient}<PremiumBadge username={recipient} size={12} /></>}
           meta={post.title ? t('engagement.tip.forTitle', { title: post.title }) : undefined}
         />
       )}

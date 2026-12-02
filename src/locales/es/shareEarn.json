@@ -1,0 +1,115 @@
+{
+  "title": "Comparte y gana",
+  "menuEntry": "Comparte y gana",
+  "sub": "Comparte videos con un fondo y gana HBD por vistas reales.",
+  "hbd": "{{amount}} HBD",
+  "copied": "Enlace copiado. Compártelo donde quieras.",
+  "how": {
+    "title": "Cómo funciona",
+    "step1Title": "Elige un video",
+    "step1": "Cualquiera puede poner HBD en un video durante {{days}} días.",
+    "step2Title": "Comparte tu enlace",
+    "step2": "Copia tu enlace personal y publícalo donde quieras.",
+    "step3Title": "Gana HBD",
+    "step3": "Cuentan las vistas de 30 segundos o más. Al final el fondo se reparte según las vistas."
+  },
+  "list": {
+    "title": "Videos para compartir",
+    "empty": "Ahora no hay videos para compartir",
+    "emptySub": "Vuelve pronto. Cualquiera puede financiar el compartir en cualquier video.",
+    "loadFailed": "No se pudieron cargar los videos para compartir.",
+    "pool": "Fondo de {{amount}} HBD",
+    "ends": "Termina {{when}}",
+    "views": "Vistas: {{n}}",
+    "copy": "Copiar mi enlace",
+    "signIn": "Inicia sesión para compartir"
+  },
+  "signedOut": {
+    "title": "Inicia sesión para obtener tus enlaces",
+    "body": "Tu enlace personal está ligado a tu cuenta de Hive, así las vistas cuentan para ti.",
+    "action": "Iniciar sesión"
+  },
+  "earnings": {
+    "title": "Tus ganancias por compartir",
+    "pending": "Pendiente",
+    "paid": "Pagado",
+    "active": "En curso",
+    "paidList": "Pagados",
+    "myViews": "Tus vistas: {{n}}",
+    "estimate": "Unos {{amount}} HBD",
+    "paidAt": "Pagado {{when}}",
+    "empty": "Aún nada. Copia un enlace de arriba para empezar a ganar.",
+    "loadFailed": "No se pudieron cargar tus ganancias por compartir."
+  },
+  "card": {
+    "badge": "{{amount}} HBD por compartir",
+    "badgeTitle": "Comparte este video y gana HBD"
+  },
+  "watch": {
+    "shareAndEarn": "Comparte y gana",
+    "addToPool": "Añadir al fondo",
+    "note": "Fondo de {{amount}} HBD, termina {{when}}. Las vistas de tu enlace cuentan para ti.",
+    "noteSignedOut": "Fondo de {{amount}} HBD, termina {{when}}. Inicia sesión para obtener tu propio enlace y ganar.",
+    "howLink": "Cómo funciona"
+  },
+  "fund": {
+    "action": "Financiar el compartir",
+    "actionTitle": "Pon HBD en este video para que la gente gane compartiéndolo",
+    "addTitle": "Pon más HBD en el fondo de este video para que la gente gane compartiéndolo",
+    "title": "Financiar el compartir",
+    "intro": "Quienes compartan tu video ganan HBD por vistas reales. Tú consigues más alcance.",
+    "amount": "Cantidad en HBD",
+    "min": "Al menos {{min}} HBD",
+    "rule1": "Dura {{days}} días.",
+    "rule2": "3Speak se queda con el {{fee}}% solo de lo que se paga.",
+    "rule3": "El HBD que nadie gane vuelve a quienes lo financiaron, según lo que puso cada uno.",
+    "send": "Financiar con {{amount}} HBD",
+    "topUp": "Añadir {{amount}} HBD",
+    "topUpTitle": "Añadir más HBD",
+    "checking": "Pago enviado. Lo estamos comprobando.",
+    "live": "El compartir está financiado. Ya pueden compartir tu video.",
+    "pending": "Pago enviado. Puede tardar unos minutos en aparecer.",
+    "failed": "El pago no se completó.",
+    "loadFailed": "No se pudieron cargar los detalles del compartir.",
+    "signIn": "Inicia sesión con tu billetera de Hive para financiar el compartir.",
+    "active": "El compartir está en curso",
+    "funded": "Financiado",
+    "views": "Vistas",
+    "sharers": "Personas que comparten",
+    "ends": "Termina",
+    "signNote": "Firmas una transferencia de HBD a @{{account}} en tu billetera.",
+    "introOther": "Quienes compartan este video ganan HBD por vistas reales. @{{author}} consigue más alcance.",
+    "liveOther": "El compartir está financiado. Ya pueden compartir este video.",
+    "rule4": "Quienes financian no ganan por compartir este video, y sus nombres se muestran junto al fondo.",
+    "refused": "Este creador no acepta fondos de Comparte y gana de otras personas.",
+    "end": "Terminar este fondo",
+    "endTitle": "¿Terminar este fondo ahora?",
+    "endBody": "Quienes comparten conservan lo que ganaron hasta ahora. El resto vuelve a quienes lo financiaron en unos 15 minutos.",
+    "ended": "El fondo está terminando. Quienes comparten reciben su pago y el resto vuelve a quienes lo financiaron.",
+    "endFailed": "No se pudo terminar el fondo."
+  },
+  "wallet": {
+    "title": "Ganancias por compartir",
+    "sub": "De tus enlaces de Comparte y gana"
+  },
+  "strip": {
+    "aria": "Videos que pagan HBD por compartirlos",
+    "summary_many": "<b>{{count}} videos</b> pagan HBD si los compartes",
+    "summary_one": "<b>{{count}} video</b> paga HBD si lo compartes",
+    "summary_other": "<b>{{count}} videos</b> pagan HBD si los compartes",
+    "seeAll": "Ver todos",
+    "hide": "Ocultar",
+    "hideTitle": "Ocultar hasta que llegue un nuevo video para compartir"
+  },
+  "fundedBy": "Financiado por {{names}}",
+  "fundedByMore": "Financiado por {{names}} +{{more}}",
+  "settings": {
+    "acceptOthers": "Permitir que otros financien Comparte y gana en mis videos",
+    "acceptOthersDesc": "Cualquiera puede poner HBD en tus videos para que la gente gane al compartirlos. Puedes terminar ese fondo desde el panel de Comparte y gana del video.",
+    "saved": "Ajuste guardado.",
+    "saveFailed": "No se pudo guardar el ajuste."
+  },
+  "notif": {
+    "funded": "@{{user}} puso {{amount}} HBD en tu video para Comparte y gana"
+  }
+}

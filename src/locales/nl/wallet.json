@@ -113,8 +113,6 @@
     "title": "Kanaalpunten",
     "subAll": "Verdiend op 3Speak, uitgegeven aan voorspellingen en boosts in livestreams.",
     "keptUntil": "Geldig tot {{date}}. Kijk, chat of stream om ze te houden.",
-    "startsAt_one": "Iedereen begint met {{n}} punt.",
-    "startsAt_other": "Iedereen begint met {{n}} punten.",
     "earnTitle": "Zo verdien je punten",
     "earn": {
       "watch": "Een stream kijken",
@@ -137,6 +135,7 @@
       "premiere": "Een première vanaf de start kijken",
       "playlist": "Een playlist afmaken",
       "first": "Je eerste video, Short, story, podcast en stream",
+      "upload": "Een video of Short publiceren",
       "storystreak": "7 dagen op rij een story",
       "challenge": "Een goedgekeurde inzending voor een Shorts-challenge",
       "challengewin": "De wekelijkse Shorts-challenge winnen: de goedgekeurde inzending met de meeste unieke kijktijd",
@@ -160,6 +159,7 @@
     },
     "rate": {
       "perMinute": "{{n}} per minuut",
+      "upload": "{{a}} per video, {{b}} per Short",
       "perWord": "{{n}} per woord",
       "upTo": "Tot {{n}}",
       "perDay": "{{n}} per dag",
@@ -212,6 +212,7 @@
         "stream": "Je eerste stream",
         "any": "Een eerste post"
       },
+      "upload": "Upload gepubliceerd",
       "reach": "Je video bereikte veel kijkers",
       "storystreak": "Story's 7 dagen op rij",
       "challenge": "Inzending voor Shorts-challenge goedgekeurd",

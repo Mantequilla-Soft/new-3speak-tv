@@ -5,6 +5,7 @@ import { saveProfileToHive } from '../../utils/profileMeta';
 import { uploadThumbnail } from '../../utils/uploadThumbnail';
 import { setAvatarOverride, clearAvatarOverride, useAvatarUrl } from '../../utils/avatarCache';
 import { Icon } from '../v2/ui';
+import AvatarBadge from '../HiveAvatar/AvatarBadge';
 
 // Every toast from this module is headed "Profile"; the message becomes the
 // line under it. See utils/toast.js.
@@ -170,6 +171,8 @@ export default function ProfileFields({ username, form, setField, pickImage, upl
             <span className="welcome-avatar-badge">
               {uploading ? busyIcon : <Icon name="add_a_photo" size={16} />}
             </span>
+            {/* Their badge or Pro mark on the top corner (the camera sits bottom right). */}
+            <AvatarBadge username={username} size={12} />
           </button>
         </div>
         <span className="welcome-cover-hint">

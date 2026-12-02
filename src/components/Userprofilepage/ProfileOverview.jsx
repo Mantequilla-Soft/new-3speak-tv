@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import Card3 from '../Cards/Card3';
 import PlaylistCard from '../Cards/PlaylistCard';
-import BarLoader from '../Loader/BarLoader';
+import CardSkeleton from '../Cards/CardSkeleton';
 import UserAudioList from './UserAudioList';
 import ChannelTrailer from './ChannelTrailer';
 import useLayoutMediaQuery from '../../hooks/useLayoutMediaQuery';
@@ -50,9 +50,11 @@ const toast = toastIn('Profile');
 
 // `bare`: no heading row. The default Overview (20b) draws its video grid
 // straight under the trailer, so the grid carries an accessible name instead.
-function Section({ title, count, view = 'row', className = '', onViewMore, bare = false, children }) {
+// `skeleton`: drawn in place of the children while their list is still loading
+// (otherwise an empty section is left out).
+function Section({ title, count, view = 'row', className = '', onViewMore, bare = false, skeleton = null, children }) {
   const { t } = useTranslation();
-  if (!count) return null;
+  if (!count && !skeleton) return null;
   return (
     <section className={`pov-section pov-section--${view} ${className}`} aria-label={bare ? title : undefined}>
       {bare ? null : (
@@ -65,7 +67,7 @@ function Section({ title, count, view = 'row', className = '', onViewMore, bare 
           ) : null}
         </div>
       )}
-      {children}
+      {count ? children : skeleton}
     </section>
   );
 }
@@ -95,6 +97,8 @@ export default function ProfileOverview({
   getContentForVideo,
   isWatched,
   getViewCount,
+  videosLoading = false,
+  shortsLoading = false,
 }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
@@ -375,6 +379,7 @@ export default function ProfileOverview({
             className="pov-section--channel"
             bare={isDefaultLayout && !editing}
             onViewMore={() => onOpenTab('video')}
+            skeleton={videosLoading ? <CardSkeleton count={Math.min(s.count || 8, 8)} /> : null}
           >
             <Card3 videos={list} getContentForVideo={getContentForVideo} isWatched={isWatched} getViewCount={getViewCount} hideAuthor />
           </Section>
@@ -383,7 +388,13 @@ export default function ProfileOverview({
       case 'shorts': {
         const list = shorts.slice(0, s.count);
         return (
-          <Section title={heading(s)} count={list.length} view={s.view} onViewMore={() => onOpenTab('shorts')}>
+          <Section
+            title={heading(s)}
+            count={list.length}
+            view={s.view}
+            onViewMore={() => onOpenTab('shorts')}
+            skeleton={shortsLoading ? <CardSkeleton count={Math.min(s.count || 6, 6)} shorts /> : null}
+          >
             <Card3 videos={list} shortsGrid linkPrefix="/shorts" getViewCount={getViewCount} />
           </Section>
         );
@@ -465,7 +476,19 @@ export default function ProfileOverview({
   const page = (
     <div className={`profile-overview${links?.side === 'left' ? ' profile-overview--links-left' : ''}`}>
       <div className="pov-main">
-        {layoutLoading ? <BarLoader /> : editing ? (
+        {layoutLoading ? (
+          // The layout is not known yet: the default page's video grid and a
+          // Shorts row, the sections most channels open with.
+          <div className="pov-skeleton" aria-busy="true" aria-label={t('common.status.loading')}>
+            <section className="pov-section pov-section--grid pov-section--channel">
+              <CardSkeleton count={8} />
+            </section>
+            <section className="pov-section pov-section--row">
+              <div className="pov-head" aria-hidden="true"><div className="pov-skel-title" /></div>
+              <CardSkeleton count={6} shorts />
+            </section>
+          </div>
+        ) : editing ? (
           <>
             <LayoutEditBar
               dirty={dirty}

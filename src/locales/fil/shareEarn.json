@@ -1,0 +1,114 @@
+{
+  "title": "Ibahagi at kumita",
+  "menuEntry": "Ibahagi at kumita",
+  "sub": "Ibahagi ang mga video na may pondo at kumita ng HBD sa totoong views.",
+  "hbd": "{{amount}} HBD",
+  "copied": "Nakopya ang link. Ibahagi kahit saan.",
+  "how": {
+    "title": "Paano ito gumagana",
+    "step1Title": "Pumili ng video",
+    "step1": "Puwedeng maglagay ang kahit sino ng HBD sa isang video sa loob ng {{days}} araw.",
+    "step2Title": "Ibahagi ang link mo",
+    "step2": "Kopyahin ang personal mong link at i-post kahit saan.",
+    "step3Title": "Kumita ng HBD",
+    "step3": "Bilang ang views na 30 segundo o higit pa. Sa dulo, hinahati ang pondo ayon sa views."
+  },
+  "list": {
+    "title": "Mga video na puwedeng ibahagi",
+    "empty": "Wala pang video na puwedeng ibahagi",
+    "emptySub": "Bumalik ka maya-maya. Puwedeng pondohan ng kahit sino ang pagbabahagi ng kahit anong video.",
+    "loadFailed": "Hindi ma-load ang mga video na puwedeng ibahagi.",
+    "pool": "Pondong {{amount}} HBD",
+    "ends": "Matatapos {{when}}",
+    "views": "Views: {{n}}",
+    "copy": "Kopyahin ang link ko",
+    "signIn": "Mag-sign in para magbahagi"
+  },
+  "signedOut": {
+    "title": "Mag-sign in para makuha ang mga link mo",
+    "body": "Nakakabit ang personal mong link sa Hive account mo, kaya sa iyo nabibilang ang views.",
+    "action": "Mag-sign in"
+  },
+  "earnings": {
+    "title": "Kita mo sa pagbabahagi",
+    "pending": "Nakabinbin",
+    "paid": "Bayad na",
+    "active": "Tumatakbo ngayon",
+    "paidList": "Nabayaran na",
+    "myViews": "Views mo: {{n}}",
+    "estimate": "Mga {{amount}} HBD",
+    "paidAt": "Binayaran {{when}}",
+    "empty": "Wala pa. Kopyahin ang isang link sa itaas para magsimulang kumita.",
+    "loadFailed": "Hindi ma-load ang kita mo sa pagbabahagi."
+  },
+  "card": {
+    "badge": "{{amount}} HBD sa pagbabahagi",
+    "badgeTitle": "Ibahagi ang video na ito at kumita ng HBD"
+  },
+  "watch": {
+    "shareAndEarn": "Ibahagi at kumita",
+    "addToPool": "Dagdagan ang pondo",
+    "note": "Pondong {{amount}} HBD, matatapos {{when}}. Sa iyo nabibilang ang views mula sa link mo.",
+    "noteSignedOut": "Pondong {{amount}} HBD, matatapos {{when}}. Mag-sign in para makuha ang sarili mong link at kumita.",
+    "howLink": "Paano ito gumagana"
+  },
+  "fund": {
+    "action": "Pondohan ang pagbabahagi",
+    "actionTitle": "Maglagay ng HBD sa video na ito para kumita ang mga tao sa pagbabahagi nito",
+    "addTitle": "Maglagay ng mas maraming HBD sa pondo ng video na ito para kumita ang mga tao sa pagbabahagi nito",
+    "title": "Pondohan ang pagbabahagi",
+    "intro": "Kumikita ng HBD ang mga nagbabahagi ng video mo para sa totoong views. Mas marami ang naaabot mo.",
+    "amount": "Halaga sa HBD",
+    "min": "Hindi bababa sa {{min}} HBD",
+    "rule1": "Tatagal ng {{days}} araw.",
+    "rule2": "Kumukuha ang 3Speak ng {{fee}}% lang sa naibayad.",
+    "rule3": "Babalik sa mga nagpondo ang HBD na walang kumita, ayon sa inilagay ng bawat isa.",
+    "send": "Pondohan ng {{amount}} HBD",
+    "topUp": "Magdagdag ng {{amount}} HBD",
+    "topUpTitle": "Magdagdag pa ng HBD",
+    "checking": "Naipadala ang bayad. Sinusuri na ngayon.",
+    "live": "Napondohan na ang pagbabahagi. Puwede nang ibahagi ng mga tao ang video mo.",
+    "pending": "Naipadala ang bayad. Baka ilang minuto bago ito lumabas.",
+    "failed": "Hindi natuloy ang bayad.",
+    "loadFailed": "Hindi ma-load ang mga detalye ng pagbabahagi.",
+    "signIn": "Mag-sign in gamit ang Hive wallet mo para pondohan ang pagbabahagi.",
+    "active": "Tumatakbo ang pagbabahagi",
+    "funded": "Napondohan",
+    "views": "Views",
+    "sharers": "Mga nagbabahagi",
+    "ends": "Matatapos",
+    "signNote": "Pipirma ka ng isang HBD transfer sa @{{account}} sa wallet mo.",
+    "introOther": "Kumikita ng HBD ang mga nagbabahagi ng video na ito para sa totoong views. Mas marami ang naaabot ni @{{author}}.",
+    "liveOther": "Napondohan na ang pagbabahagi. Puwede nang ibahagi ng mga tao ang video na ito.",
+    "rule4": "Hindi kumikita ang mga nagpondo sa pagbabahagi ng video na ito, at ipinapakita ang mga pangalan nila kasama ng pondo.",
+    "refused": "Hindi tumatanggap ang creator na ito ng pondo ng Ibahagi at kumita mula sa iba.",
+    "end": "Tapusin ang pondong ito",
+    "endTitle": "Tapusin na ang pondong ito?",
+    "endBody": "Mananatili sa mga nagbabahagi ang kinita nila sa ngayon. Babalik sa mga nagpondo ang natitira sa loob ng mga 15 minuto.",
+    "ended": "Tinatapos na ang pondo. Mababayaran ang mga nagbabahagi at babalik sa mga nagpondo ang natitira.",
+    "endFailed": "Hindi natapos ang pondo."
+  },
+  "wallet": {
+    "title": "Kita sa pagbabahagi",
+    "sub": "Mula sa mga link mo sa Ibahagi at kumita"
+  },
+  "strip": {
+    "aria": "Mga video na nagbabayad ng HBD sa pag-share",
+    "summary_one": "<b>{{count}} video</b> ang nagbabayad ng HBD kapag ishinare mo",
+    "summary_other": "<b>{{count}} video</b> ang nagbabayad ng HBD kapag ishinare mo",
+    "seeAll": "Tingnan lahat",
+    "hide": "Itago",
+    "hideTitle": "Itago hanggang may dumating na bagong video na puwedeng i-share"
+  },
+  "fundedBy": "Mga nagpondo: {{names}}",
+  "fundedByMore": "Mga nagpondo: {{names}} +{{more}}",
+  "settings": {
+    "acceptOthers": "Payagan ang iba na pondohan ang Ibahagi at kumita sa mga video ko",
+    "acceptOthersDesc": "Puwedeng maglagay ang kahit sino ng HBD sa mga video mo para kumita ang mga tao sa pagbabahagi ng mga ito. Puwede mong tapusin ang ganitong pondo mula sa Ibahagi at kumita na panel ng video.",
+    "saved": "Na-save ang setting.",
+    "saveFailed": "Hindi ma-save ang setting."
+  },
+  "notif": {
+    "funded": "Naglagay si @{{user}} ng {{amount}} HBD sa video mo para sa Ibahagi at kumita"
+  }
+}

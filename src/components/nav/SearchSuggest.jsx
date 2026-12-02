@@ -8,6 +8,7 @@ import { formatNumber } from "../../i18n";
 import { fixVideoThumbnail, fallbackImg } from "../../utils/fixThumbnails";
 import { watchPath } from "../../utils/urls";
 import AccountImg from "../HiveAvatar/AccountImg";
+import PremiumBadge from "../PremiumBadge/PremiumBadge";
 import { useFollowerCount, useRecentSearches } from "./searchHelpers";
 import "./SearchSuggest.scss";
 
@@ -149,9 +150,14 @@ export default function SearchSuggest({ term, onSearch, onNavigate, className = 
                   <span className="search-suggest__initial" aria-hidden="true">{String(it.username || '?').slice(0, 1).toUpperCase()}</span>
                 </span>
               );
-              title = followers != null
-                ? `${it.display_name || it.username} · ${t('profile.creators.followers', { count: followers, num: formatNumber(followers) })}`
-                : (it.display_name || it.username);
+              // The account's badge or Pro mark right after the name, before the count.
+              title = (
+                <>
+                  {it.display_name || it.username}
+                  <PremiumBadge username={it.username} size={11} />
+                  {followers != null ? ` · ${t('profile.creators.followers', { count: followers, num: formatNumber(followers) })}` : null}
+                </>
+              );
             } else if (q.key === 'community') {
               media = (
                 <span className="search-suggest__media is-square is-cyan">

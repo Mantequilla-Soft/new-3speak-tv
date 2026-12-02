@@ -65,7 +65,7 @@
       "row": "একদিনের 3Speak Pro, নিজের জন্য বা উপহার হিসেবে"
     },
     "cosmetic": {
-      "row": "নামের রং, ব্যাজ, ফ্রেম আর থিম"
+      "row": "নামের রং, ব্যাজ ও অ্যাভাটার ফ্রেম"
     },
     "streakfreeze": {
       "row": "সাইন ইন না করা একটি দিন ফ্রিজ করুন"
@@ -98,17 +98,29 @@
     "gifted": "আপনি @{{user}}-কে {{name}} উপহার দিয়েছেন।",
     "wear": "পরুন",
     "wearNamed": "{{name}} পরুন",
+    "each": "প্রতিটি {{n}} পয়েন্ট",
+    "owned": "আপনার",
+    "wearing": "পরা আছে",
+    "takeOffNamed": "{{name}} খুলুন",
+    "needMore": "আপনার আরও {{n}} পয়েন্ট দরকার।",
     "kinds": {
       "color": "নামের রং",
       "badge": "ব্যাজ",
       "frame": "অ্যাভাটার ফ্রেম",
-      "theme": "প্রোফাইল থিম"
+      "frameAnimated": "অ্যানিমেটেড ফ্রেম"
     },
     "where": {
-      "color": "লাইভ চ্যাটে আপনার নাম।",
+      "color": "লাইভ <b>চ্যাটে</b> আপনার নাম।",
       "badge": "লাইভ চ্যাটে আর আপনার প্রোফাইলে আপনার নামের পাশে।",
       "frame": "আপনার প্রোফাইলে আপনার ছবির চারপাশে।",
-      "theme": "আপনার প্রোফাইল পেজের রং।"
+      "frameAnimated": "আপনার প্রোফাইলে আর লাইভ চ্যাটে আপনার ছবির চারপাশে নড়ে।"
+    },
+    "tryOn": {
+      "title": "পরে দেখুন",
+      "hint": "কোনো স্টাইলে ট্যাপ করে দেখুন আপনার উপর কেমন লাগে। টাকা না দেওয়া পর্যন্ত কিছুই কেনা হয় না।",
+      "reset": "রিসেট করুন",
+      "tryNamed": "{{name}} পরে দেখুন",
+      "you": "আপনি"
     }
   },
   "cosmetics": {
@@ -121,12 +133,58 @@
     "badge-star": "তারা",
     "badge-diamond": "হীরা",
     "badge-crown": "মুকুট",
+    "badge-rocket": "রকেট",
+    "badge-alien": "এলিয়েন",
+    "badge-robot": "রোবট",
+    "badge-unicorn": "ইউনিকর্ন",
+    "badge-ghost": "ভূত",
+    "badge-dragon": "ড্রাগন",
+    "badge-lightning": "বজ্র",
+    "badge-mic": "মাইক্রোফোন",
+    "badge-clapper": "ক্ল্যাপারবোর্ড",
+    "badge-headphones": "হেডফোন",
+    "badge-pizza": "পিৎজা",
+    "badge-octopus": "অক্টোপাস",
+    "badge-cat": "বিড়াল",
+    "badge-dog": "কুকুর",
+    "badge-fox": "শিয়াল",
+    "badge-panda": "পান্ডা",
+    "badge-penguin": "পেঙ্গুইন",
+    "badge-frog": "ব্যাঙ",
+    "badge-owl": "পেঁচা",
+    "badge-sloth": "স্লথ",
+    "badge-koala": "কোয়ালা",
+    "badge-hamster": "হ্যামস্টার",
+    "badge-burger": "বার্গার",
+    "badge-fries": "ফ্রাইজ",
+    "badge-hotdog": "হট ডগ",
+    "badge-taco": "টাকো",
+    "badge-donut": "ডোনাট",
+    "badge-popcorn": "পপকর্ন",
     "frame-gold": "সোনালি ফ্রেম",
     "frame-neon": "নিয়ন ফ্রেম",
     "frame-rainbow": "রংধনু ফ্রেম",
-    "theme-midnight": "মধ্যরাত",
-    "theme-sunset": "সূর্যাস্ত",
-    "theme-forest": "অরণ্য"
+    "frame-silver": "রুপালি ফ্রেম",
+    "frame-ruby": "রুবি ফ্রেম",
+    "frame-emerald": "পান্না ফ্রেম",
+    "frame-neonpink": "নিয়ন গোলাপি ফ্রেম",
+    "frame-fire": "আগুন ফ্রেম",
+    "frame-ice": "বরফ ফ্রেম",
+    "frame-dashed": "ড্যাশ ফ্রেম",
+    "frame-dotted": "ডট ফ্রেম",
+    "frame-threespeak": "3Speak ফ্রেম",
+    "frame-anim-pulse": "পালস",
+    "frame-anim-sonar": "সোনার",
+    "frame-anim-glow": "আভা",
+    "frame-anim-heartbeat": "হৃৎস্পন্দন",
+    "frame-anim-disco": "ডিস্কো",
+    "frame-anim-flicker": "ঝিকিমিকি",
+    "frame-anim-beat": "3Speak বিট",
+    "frame-anim-flames": "আগুন",
+    "frame-anim-glitch": "গ্লিচ",
+    "frame-anim-scanlines": "টিভি লাইন",
+    "frame-anim-static": "টিভি ঝিরঝির",
+    "frame-anim-tvoff": "টিভি বন্ধ"
   },
   "creator": {
     "publishslot": "আজ আরও একবার প্রকাশ",

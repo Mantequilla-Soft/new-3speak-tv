@@ -180,6 +180,24 @@
 
 .post-view-comments { min-width: 0; }
 
+// While the post loads (PostViewSkeleton): boxes sized like the parts above.
+.post-view-skeleton {
+  &__community { @include v2.thumb-placeholder; min-height: 52px; border-radius: var(--r-lg); @include v2.mobile { min-height: 44px; border-radius: var(--r-md); } }
+  &__title {
+    @include v2.thumb-placeholder;
+    height: 48px;
+    width: 85%;
+    border-radius: var(--r-md);
+    &.is-short { width: 50%; margin-top: -8px; }
+    @include v2.below-wide { height: 40px; }
+    @include v2.mobile { height: 26px; }
+  }
+  &__byline { display: flex; align-items: center; gap: 10px; > .is-line { width: 140px; } }
+  &__avatar { @include v2.thumb-placeholder; width: 36px; height: 36px; border-radius: 50%; flex: none; }
+  &__body { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
+  &__tile { @include v2.thumb-placeholder; width: 64px; height: 64px; border-radius: var(--r-xl); @include v2.mobile { width: auto; height: 60px; border-radius: var(--r-lg); } }
+}
+
 .post-view-error {
   display: grid;
   place-items: center;

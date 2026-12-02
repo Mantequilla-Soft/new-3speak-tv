@@ -37,7 +37,19 @@
     > * { position: relative; }
   }
 
+  // the mark is the way home (a phone shows no top bar here)
+  &__home {
+    display: inline-flex;
+    padding: 8px;
+    margin: -8px; // a bigger tap target, the mark stays where it was
+    border-radius: var(--r-md);
+    cursor: pointer;
+
+    &:focus-visible { outline: 2px solid var(--on-media); outline-offset: 2px; }
+  }
+
   &__logo {
+    display: block;
     width: 56px;
     height: auto;
   }

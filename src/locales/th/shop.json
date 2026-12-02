@@ -65,7 +65,7 @@
       "row": "3Speak Pro หนึ่งวัน สำหรับคุณหรือเป็นของขวัญ"
     },
     "cosmetic": {
-      "row": "สีชื่อ ตราสัญลักษณ์ กรอบ และธีม"
+      "row": "สีชื่อ ป้าย และกรอบรูปโปรไฟล์"
     },
     "streakfreeze": {
       "row": "ฟรีซวันที่พลาดการเข้าสู่ระบบ"
@@ -98,17 +98,29 @@
     "gifted": "คุณมอบ {{name}} ให้ @{{user}} แล้ว",
     "wear": "ใช้",
     "wearNamed": "ใช้ {{name}}",
+    "each": "ชิ้นละ {{n}} คะแนน",
+    "owned": "มีแล้ว",
+    "wearing": "ใช้อยู่",
+    "takeOffNamed": "ถอด {{name}}",
+    "needMore": "คุณต้องมีอีก {{n}} คะแนน",
     "kinds": {
       "color": "สีชื่อ",
       "badge": "ตราสัญลักษณ์",
       "frame": "กรอบรูปโปรไฟล์",
-      "theme": "ธีมโปรไฟล์"
+      "frameAnimated": "กรอบเคลื่อนไหว"
     },
     "where": {
-      "color": "ชื่อของคุณในแชทไลฟ์",
+      "color": "ชื่อของคุณใน<b>แชท</b>ไลฟ์",
       "badge": "ข้างชื่อของคุณในแชทไลฟ์และบนโปรไฟล์",
       "frame": "รอบรูปของคุณบนโปรไฟล์",
-      "theme": "สีของหน้าโปรไฟล์ของคุณ"
+      "frameAnimated": "เคลื่อนไหวรอบรูปของคุณบนโปรไฟล์และในแชทไลฟ์"
+    },
+    "tryOn": {
+      "title": "ลองใช้",
+      "hint": "แตะสไตล์เพื่อดูว่าเข้ากับคุณไหม ยังไม่มีการซื้อจนกว่าคุณจะจ่าย",
+      "reset": "รีเซ็ต",
+      "tryNamed": "ลอง {{name}}",
+      "you": "คุณ"
     }
   },
   "cosmetics": {
@@ -121,12 +133,58 @@
     "badge-star": "ดาว",
     "badge-diamond": "เพชร",
     "badge-crown": "มงกุฎ",
+    "badge-rocket": "จรวด",
+    "badge-alien": "เอเลี่ยน",
+    "badge-robot": "หุ่นยนต์",
+    "badge-unicorn": "ยูนิคอร์น",
+    "badge-ghost": "ผี",
+    "badge-dragon": "มังกร",
+    "badge-lightning": "สายฟ้า",
+    "badge-mic": "ไมโครโฟน",
+    "badge-clapper": "สเลต",
+    "badge-headphones": "หูฟัง",
+    "badge-pizza": "พิซซ่า",
+    "badge-octopus": "ปลาหมึกยักษ์",
+    "badge-cat": "แมว",
+    "badge-dog": "หมา",
+    "badge-fox": "จิ้งจอก",
+    "badge-panda": "แพนด้า",
+    "badge-penguin": "เพนกวิน",
+    "badge-frog": "กบ",
+    "badge-owl": "นกฮูก",
+    "badge-sloth": "สลอธ",
+    "badge-koala": "โคอาล่า",
+    "badge-hamster": "แฮมสเตอร์",
+    "badge-burger": "เบอร์เกอร์",
+    "badge-fries": "เฟรนช์ฟรายส์",
+    "badge-hotdog": "ฮอทดอก",
+    "badge-taco": "ทาโก้",
+    "badge-donut": "โดนัท",
+    "badge-popcorn": "ป๊อปคอร์น",
     "frame-gold": "กรอบทอง",
     "frame-neon": "กรอบนีออน",
     "frame-rainbow": "กรอบสายรุ้ง",
-    "theme-midnight": "เที่ยงคืน",
-    "theme-sunset": "ยามอาทิตย์ตก",
-    "theme-forest": "ผืนป่า"
+    "frame-silver": "กรอบเงิน",
+    "frame-ruby": "กรอบทับทิม",
+    "frame-emerald": "กรอบมรกต",
+    "frame-neonpink": "กรอบชมพูนีออน",
+    "frame-fire": "กรอบไฟ",
+    "frame-ice": "กรอบน้ำแข็ง",
+    "frame-dashed": "กรอบเส้นประ",
+    "frame-dotted": "กรอบจุด",
+    "frame-threespeak": "กรอบ 3Speak",
+    "frame-anim-pulse": "ชีพจร",
+    "frame-anim-sonar": "โซนาร์",
+    "frame-anim-glow": "เรืองแสง",
+    "frame-anim-heartbeat": "หัวใจเต้น",
+    "frame-anim-disco": "ดิสโก้",
+    "frame-anim-flicker": "กะพริบ",
+    "frame-anim-beat": "จังหวะ 3Speak",
+    "frame-anim-flames": "เปลวไฟ",
+    "frame-anim-glitch": "กลิตช์",
+    "frame-anim-scanlines": "เส้นจอทีวี",
+    "frame-anim-static": "ซ่าทีวี",
+    "frame-anim-tvoff": "ปิดทีวี"
   },
   "creator": {
     "publishslot": "เผยแพร่เพิ่มอีกหนึ่งครั้งวันนี้",

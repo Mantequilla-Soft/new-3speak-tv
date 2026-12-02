@@ -112,7 +112,6 @@
     "title": "채널 포인트",
     "subAll": "3Speak에서 모으고 라이브 방송의 예측과 부스트에 써요.",
     "keptUntil": "{{date}}까지 유지돼요. 시청, 채팅, 방송을 하면 계속 유지할 수 있어요.",
-    "startsAt_other": "모두 {{n}} 포인트로 시작해요.",
     "earnTitle": "모으는 방법",
     "earn": {
       "watch": "방송 시청",
@@ -135,6 +134,7 @@
       "premiere": "프리미어를 시작부터 시청",
       "playlist": "재생목록 끝까지 보기",
       "first": "첫 동영상, 쇼츠, 스토리, 팟캐스트, 방송",
+      "upload": "동영상 또는 Shorts 게시",
       "storystreak": "7일 연속 스토리",
       "challenge": "승인된 쇼츠 챌린지 참가작",
       "challengewin": "주간 쇼츠 챌린지 우승: 고유 시청 시간이 가장 긴 승인된 참가작",
@@ -158,6 +158,7 @@
     },
     "rate": {
       "perMinute": "분당 {{n}}",
+      "upload": "동영상 {{a}}, Shorts {{b}}",
       "perWord": "단어당 {{n}}",
       "upTo": "최대 {{n}}",
       "perDay": "하루 {{n}}",
@@ -210,6 +211,7 @@
         "stream": "첫 방송",
         "any": "첫 게시물"
       },
+      "upload": "업로드 게시됨",
       "reach": "내 동영상이 많은 시청자에게 닿음",
       "storystreak": "7일 연속 스토리",
       "challenge": "쇼츠 챌린지 참가작 승인됨",

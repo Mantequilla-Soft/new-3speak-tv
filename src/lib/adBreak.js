@@ -101,6 +101,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const SEEN_KEY = '3speak-ads-seen';
 const SEEN_MINUTES = 15;   // matches AD_FREQUENCY_CAP_MINUTES on the server
 
+// 🚨 CONSENT (owner, 2026-12-01): the browser copy of this list is OPTIONAL storage,
+// covered by the banner's optional choice (lib/consent.js). The consent write-guard
+// silently drops the localStorage write without that consent, so this module keeps
+// its own in-memory copy too: the cap then still works within the open tab, and it
+// survives navigation and reloads only for viewers who said yes.
+const memorySeen = {};
+
 /**
  * Which ADS this viewer has already been shown recently, so the same advertiser does
  * not follow them from one video to the next.
@@ -120,13 +127,30 @@ const SEEN_MINUTES = 15;   // matches AD_FREQUENCY_CAP_MINUTES on the server
  * and an ad decision must never be the thing that breaks a page.
  */
 function readSeen() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(SEEN_KEY) || '{}');
-    const cutoff = Date.now() - SEEN_MINUTES * 60 * 1000;
-    const out = {};
-    for (const [k, t] of Object.entries(raw)) if (Number(t) > cutoff) out[k] = Number(t);
-    return out;
-  } catch { return {}; }
+  let raw;
+  try { raw = JSON.parse(localStorage.getItem(SEEN_KEY) || '{}') || {}; } catch { raw = {}; }
+  const cutoff = Date.now() - SEEN_MINUTES * 60 * 1000;
+  const out = {};
+  for (const src of [raw, memorySeen]) {
+    for (const [k, t] of Object.entries(src)) {
+      const n = Number(t);
+      if (n > cutoff && !(out[k] >= n)) out[k] = n;
+    }
+  }
+  return out;
+}
+
+/** Forget every recently seen ad, in memory and in the browser. */
+export function clearRecentAds() {
+  for (const k of Object.keys(memorySeen)) delete memorySeen[k];
+  try { localStorage.removeItem(SEEN_KEY); } catch { /* storage unavailable */ }
+}
+
+/** Keep the list in memory, and in the browser when consent lets the write through. */
+function writeSeen(seen) {
+  for (const k of Object.keys(memorySeen)) delete memorySeen[k];
+  Object.assign(memorySeen, seen);
+  try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch { /* storage unavailable: memory still caps this tab */ }
 }
 
 export function recentAdKeys() {
@@ -143,22 +167,18 @@ export function recentAdKeys() {
 export function rememberAdSeenFor(minutes, key) {
   const m = Number(minutes);
   if (!(m > 0) || m >= SEEN_MINUTES || typeof key !== 'string' || !key) { rememberAdSeen(key); return; }
-  try {
-    const seen = readSeen();
-    seen[key] = Date.now() - (SEEN_MINUTES - m) * 60 * 1000;
-    localStorage.setItem(SEEN_KEY, JSON.stringify(seen));
-  } catch { /* storage unavailable — the server still caps a signed-in viewer */ }
+  const seen = readSeen();
+  seen[key] = Date.now() - (SEEN_MINUTES - m) * 60 * 1000;
+  writeSeen(seen);
 }
 
 export function rememberAdSeen(...keys) {
   const flat = keys.flat().filter((k) => typeof k === 'string' && k);
   if (!flat.length) return;
-  try {
-    const seen = readSeen();
-    const now = Date.now();
-    for (const k of flat) seen[k] = now;
-    localStorage.setItem(SEEN_KEY, JSON.stringify(seen));
-  } catch { /* storage unavailable — the server still caps a signed-in viewer */ }
+  const seen = readSeen();
+  const now = Date.now();
+  for (const k of flat) seen[k] = now;
+  writeSeen(seen);
 }
 
 const CAP_ID = (() => {

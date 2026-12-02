@@ -22,6 +22,7 @@ import WelcomeBanner from "../components/WelcomeTour/WelcomeBanner";
 import NewFromFollowing from "../components/NewFromFollowing/NewFromFollowing";
 import ChallengeStrip from "../components/ChallengeBanner/ChallengeStrip";
 import ContinueWatching from "../components/ContinueWatching/ContinueWatching";
+import ShareEarnStrip from "../components/ShareBounty/ShareEarnStrip";
 import LiveFromFollowing from "../components/LiveFromFollowing/LiveFromFollowing";
 import UpcomingPremieres from "../components/Premiere/UpcomingPremieres";
 import SuggestedCreators from "../components/SuggestedCreators/SuggestedCreators";
@@ -1224,11 +1225,13 @@ const HomeGrouped = () => {
           only while someone followed is live. */}
       <LiveFromFollowing />
       {/* Logged-in only (the challenge strip: everyone); each renders nothing
-          when it has nothing to show. Side by side from tablet width up,
-          stacked on a phone. */}
+          when it has nothing to show. From tablet width up: up to three in one
+          row, four as two rows of two. Stacked on a phone. */}
       <div className="home-strips">
         <NewFromFollowing />
         <ContinueWatching />
+        {/* Videos that pay HBD for sharing (signed in, Share & earn switched on) */}
+        <ShareEarnStrip />
         {/* This week's Shorts challenge (lib/shortsChallenge.js): for everyone */}
         <ChallengeStrip />
       </div>

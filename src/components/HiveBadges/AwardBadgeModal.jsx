@@ -8,6 +8,7 @@ import DialogShell, { SheetContext } from '../modal/DialogShell';
 import { Button } from '../v2/ui';
 import { Icon } from '../v2/Icon';
 import { cx } from '../v2/helpers';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import './AwardBadgeModal.scss';
 
 // Every toast from this module is headed "Badges"; the message becomes the line
@@ -92,7 +93,7 @@ export default function AwardBadgeModal({ username, badges, onClose, onAwarded }
     >
       <SheetContext
         avatar={<span className="award-who">{avatar ? <img src={avatar} alt="" /> : null}</span>}
-        title={username}
+        title={<>{username}<PremiumBadge username={username} size={12} /></>}
         meta={t('badges.award.toUser', { username })}
       />
       <div className="award-grid" role="radiogroup" aria-label={t('badges.award.title')}>

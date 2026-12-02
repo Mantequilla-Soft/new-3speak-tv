@@ -46,7 +46,14 @@
     "more": "More",
     "startAt": "Start at",
     "toFollowers_one": "To your {{n}} follower",
-    "toFollowers_other": "To your {{n}} followers"
+    "toFollowers_other": "To your {{n}} followers",
+    "earn": {
+      "yes": "Earns with your link",
+      "yesWhy": "Views from people who open your link on 3Speak count for you.",
+      "no": "Does not earn",
+      "noWhy": "A reblog or a link in a Hive post shows the video as an embed, and embedded views do not count.",
+      "embed": "Embedded views do not count for Share & earn. To earn, share your link from the Share tab."
+    }
   },
   "gate": {
     "connectTitle": "Connect to 3Speak Chat",

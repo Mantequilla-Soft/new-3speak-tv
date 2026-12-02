@@ -13,6 +13,8 @@ import { markByHidden, dropMuted } from '../../utils/hiddenCreators';
 import { useAppStore } from '../../lib/store';
 import { translateText, getTargetLanguage } from '../../utils/translate';
 import TranslateButton from '../TranslateButton/TranslateButton';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
+import AvatarBadge from '../HiveAvatar/AvatarBadge';
 import { getHiveRenderer } from '../../lib/hiveRenderer';
 
 const hiveClient = getHiveClient();
@@ -74,6 +76,7 @@ function CommentNode({ comment, depth, collapsible = true }) {
         >
           <img className="comment-collapsed-avatar" src={comment.avatar} alt="" />
           <span className="comment-collapsed-name">{comment.author}</span>
+          <PremiumBadge username={comment.author} size={11} />
           <Icon name="expand_more" size={18} className="comment-collapsed-chevron" />
         </div>
       </div>
@@ -85,6 +88,7 @@ function CommentNode({ comment, depth, collapsible = true }) {
       <div className="rct-thread-header">
         <img className="rct-thread-avatar" src={comment.avatar} alt="" />
         <span className="rct-thread-author">{comment.author}</span>
+        <PremiumBadge username={comment.author} size={11} />
         {collapsible && (
           <button type="button" className="comment-collapse-chevron" aria-expanded="true" aria-label={t('comments.section.hideComment')} title={t('comments.section.hideComment')} onClick={() => setCollapsed(true)}>
             <Icon name="expand_less" size={18} />
@@ -630,7 +634,11 @@ function ReactionPlayer({
                 <div className="reaction-item-type-badge">
                   <Icon name={reaction.type === 'video' ? 'videocam' : 'chat_bubble'} size={12} fill />
                 </div>
-                <img className="reaction-item-avatar" src={reaction.avatar} alt="" />
+                {/* The name under the face is too narrow for a mark, so it sits on the face. */}
+                <span className="avatar-badge-host reaction-item-avatar-host">
+                  <img className="reaction-item-avatar" src={reaction.avatar} alt="" />
+                  <AvatarBadge username={reaction.author} size={10} />
+                </span>
                 <span className="reaction-item-name">{reaction.author}</span>
                 {reaction.replyCount > 0 && (
                   <span className="reaction-item-count">{reaction.replyCount}</span>

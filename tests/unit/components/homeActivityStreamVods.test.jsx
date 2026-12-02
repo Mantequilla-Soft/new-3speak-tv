@@ -1,6 +1,7 @@
 // The Live tab in Home's side panel (components/HomeActivity): while nobody is
 // live it lists the newest stream recording of each creator (owner 2026-11-20),
-// from the checker's /feeds/stream-vods, without the hidden house hosts.
+// from the checker's /feeds/stream-vods, without the hidden house hosts. While
+// the live list is still loading it shows skeleton rows instead.
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { act, fireEvent, screen } from '@testing-library/react'
@@ -48,6 +49,19 @@ describe('Home side panel: recent stream recordings on the Live tab', () => {
     expect(screen.getByText('30:30')).toBeInTheDocument()
     expect(screen.queryByText('house test')).not.toBeInTheDocument()
     expect(vodCalls()[0]).toMatch(/currentuser=alice/)
+  })
+
+  it('while the live list is still loading: skeleton rows, not the empty note', () => {
+    const loading = []
+    Object.defineProperty(loading, 'loading', { value: true })
+    liveNow.list = loading
+    renderWithProviders(<HomeActivity />)
+    fireEvent.click(screen.getByRole('tab', { name: 'Live' }))
+
+    const skel = screen.getByLabelText('Loading…')
+    expect(skel).toHaveAttribute('aria-busy', 'true')
+    expect(skel.querySelectorAll('.home-activity__row').length).toBeGreaterThan(0)
+    expect(screen.queryByText('Nobody is live right now.')).not.toBeInTheDocument()
   })
 
   it('someone live: their stream only, no recordings asked for', async () => {

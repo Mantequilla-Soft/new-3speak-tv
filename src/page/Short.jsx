@@ -101,6 +101,7 @@ import PromoteModal from '../components/Promote/PromoteModal';
 import TipModal from '../components/tip-reward/TipModal';
 import { notifyMediaPlay, onMediaPlay } from '../utils/mediaCoordinator';
 import HiveAvatar from '../components/HiveAvatar/HiveAvatar';
+import PremiumBadge from '../components/PremiumBadge/PremiumBadge';
 import { markStorySeen, useInvalidateStories, useStoryClock } from '../lib/stories';
 import StoryOwnerTools from '../components/StoryOwnerTools/StoryOwnerTools';
 import ModalHeader from '../components/ModalHeader/ModalHeader';
@@ -111,6 +112,11 @@ import useLayoutMediaQuery from '../hooks/useLayoutMediaQuery';
 
 import { soundLabel } from '../utils/soundCredits';
 import { reportOpen } from '../lib/cardReach';
+import { captureShareFromSearch, shareStartFields, shareLink } from '../utils/shareBounty';
+import { rememberShareJoined } from '../lib/shareJoined';
+import { fetchWatchToken } from '../lib/advertiseData';
+import { useShareBounty } from '../lib/shareBountyApi';
+import ShareEarnNote from '../components/ShareBounty/ShareEarnNote';
 import { soundPathOf } from '../lib/sounds';
 import SourceLink, { SOURCE_LINK_KINDS } from '../components/SourceLink/SourceLink';
 import ChallengeShortPill from '../components/ChallengeBanner/ChallengeShortPill';
@@ -234,12 +240,22 @@ async function startShortWatch(video, watchRef, duration, position) {
   const W = watchRef.current;
   if (W.key === key && (W.sid || W.starting)) return; // already tracking this short
   watchRef.current = { sid: null, token: null, beatMs: 5000, lastBeatAt: 0, key, starting: true };
+  // Share & earn: the sharer whose link opened this short (utils/shareBounty.js),
+  // kept under the permlink the link carried, which may be either of the two.
+  const shareFields = await shareStartFields({
+    author: video.author,
+    permlinks: [video.permlink, video.hivePermlink].filter(Boolean),
+    viewer: useAppStore.getState().user,
+    getToken: () => fetchWatchToken(video.author, permlink),
+  });
+  if (watchRef.current.key !== key) return;          // short changed while awaiting
   for (const type of ['embed', 'legacy']) {
     try {
       const res = await fetch(`${getPlayerUrl()}/api/watch/start`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ owner: video.author, permlink, type, duration: duration || undefined, position: position || 0, source: '3speak', private: !!useAppStore.getState().privateMode }),
+        body: JSON.stringify({ owner: video.author, permlink, type, duration: duration || undefined, position: position || 0, source: '3speak', private: !!useAppStore.getState().privateMode,
+          share: shareFields.share || undefined, shareViewerToken: shareFields.shareViewerToken || undefined }),
       });
       if (!res.ok) continue;                          // 404 for the wrong collection → try next
       const data = await res.json().catch(() => null);
@@ -341,7 +357,7 @@ const VideoShort = () => {
     (async () => {
       const ahead = videosRef.current.slice(currentIndexRef.current + 1);
       if (!ahead.length) return;
-      const kept = new Set((await dropAiShorts(ahead, { allowEmpty: true, hide: true })).map((v) => v.id));
+      const kept = new Set((await dropAiShorts(ahead, { allowEmpty: true, hide: true, viewer: useAppStore.getState().user })).map((v) => v.id));
       const drop = new Set(ahead.filter((v) => !kept.has(v.id)).map((v) => v.id));
       if (cancelled || !drop.size) return;
       setVideos((prev) => prev.filter((v, i) => i <= currentIndexRef.current || !drop.has(v.id)));
@@ -599,6 +615,9 @@ const VideoShort = () => {
   useEffect(() => {
     const shared = getSharedVideoFromUrl();
     if (shared) reportOpen(shared.author, shared.permlink);
+    // A Share & earn link (&s=sharer): kept for that short in this tab, before the
+    // URL is rewritten to the short on screen.
+    captureShareFromSearch(window.location.search);
   }, [getSharedVideoFromUrl]);
 
   // Update URL when current video changes (without page reload)
@@ -1608,38 +1627,10 @@ const VideoShort = () => {
      * ?v= in the URL.
      */
     const resolveSharedShort = async (sharedVideo) => {
-      // Resolve by asset permlink first; if the URL carried the Hive permlink
-      // (wave-/snap-/3speak-… shares), resolve via embed_url instead. Either
-      // way `actualShort.permlink` is the embed asset id — what the player and
-      // the /api/view endpoint need (sending the Hive permlink 404s both).
-      let actualShort = await hiveApi.findShortByPermlink(sharedVideo.permlink);
-      if (!actualShort) {
-        actualShort = await hiveApi.findShortByEmbedUrl(sharedVideo.author, sharedVideo.permlink);
-      }
-      // findShort* only scans the shorts feed, so a direct-linked short that
-      // isn't in the feed (or is beyond the scanned pages) isn't found and we
-      // fall back to "@author/<assetId>" — which can't resolve the Hive post
-      // (breaks edit/vote). The checker's /videodetails authoritatively maps
-      // the asset id → embed_url + Hive permlink, so use it as a fallback.
-      if (!actualShort) {
-        try {
-          const d = await fetch(`${import.meta.env.VITE_CHECKER_URL}/videodetails/${sharedVideo.author}/${sharedVideo.permlink}`).then(r => (r.ok ? r.json() : null));
-          if (d && d.owner && d.embed_url) {
-            actualShort = {
-              owner: d.owner,
-              permlink: d.permlink,
-              embed_url: d.embed_url,
-              thumbnail_url: d.thumbnail_url || '',
-              views: d.views || 0,
-              createdAt: d.createdAt || new Date().toISOString(),
-              embed_title: d.embed_title || d.hive_title || '',
-              // An expired story is in no feed, so this is how a direct link learns it.
-              story: d.story === true,
-              story_expires_at: d.story_expires_at || null,
-            };
-          }
-        } catch { /* ignore — falls through to the minimal shortItem below */ }
-      }
+      // One lookup for either kind of permlink (asset id or Hive permlink, as
+      // shares use). `actualShort.permlink` is the embed asset id, what the
+      // player and the /api/view endpoint need (the Hive permlink 404s both).
+      const actualShort = await hiveApi.findShortForLink(sharedVideo.author, sharedVideo.permlink);
       const shortItem = actualShort || {
         owner: sharedVideo.author,
         permlink: sharedVideo.permlink,
@@ -1743,7 +1734,7 @@ const VideoShort = () => {
           setLoading(true);
           const data = await fetchUserShortsWithDetails(feedUser, 1, 20, false, { story: storyMode });
           if (data.success) {
-            const formattedVideos = await dropAiShorts(formatShorts(data.shorts), { hide: useAppStore.getState().hideAi });
+            const formattedVideos = await dropAiShorts(formatShorts(data.shorts), { hide: useAppStore.getState().hideAi, viewer: useAppStore.getState().user });
             await applySharedVideoLogic(formattedVideos, data);
           }
         } else {
@@ -1759,7 +1750,7 @@ const VideoShort = () => {
 
             const preloaded = await consumePreloadedShorts();
             if (preloaded?.success) {
-              const formattedVideos = await withWarmupShorts(await dropAiShorts(dropWatchedShorts(formatShorts(preloaded.shorts)), { hide: useAppStore.getState().hideAi }));
+              const formattedVideos = await withWarmupShorts(await dropAiShorts(dropWatchedShorts(formatShorts(preloaded.shorts)), { hide: useAppStore.getState().hideAi, viewer: useAppStore.getState().user }));
               await applySharedVideoLogic(formattedVideos, preloaded);
               setLoading(false);
               return;
@@ -1781,7 +1772,7 @@ const VideoShort = () => {
             // Global feed only. A user-specific feed (`feedUser`, above) is
             // "this person's shorts", so mixing somebody else's into it would
             // be answering a different question than the one asked.
-            const formattedVideos = await withWarmupShorts(await dropAiShorts(dropWatchedShorts(formatShorts(data.shorts)), { hide: useAppStore.getState().hideAi }));
+            const formattedVideos = await withWarmupShorts(await dropAiShorts(dropWatchedShorts(formatShorts(data.shorts)), { hide: useAppStore.getState().hideAi, viewer: useAppStore.getState().user }));
             await applySharedVideoLogic(formattedVideos, data);
           }
         }
@@ -1931,7 +1922,7 @@ const VideoShort = () => {
     setShortNavLoading(true);
     (async () => {
       try {
-        const shortEntry = await hiveApi.findShortByPermlink(targetPermlink);
+        const shortEntry = await hiveApi.findShortForLink(targetAuthor, targetPermlink);
         const shortItem = shortEntry || {
           owner: targetAuthor,
           permlink: targetPermlink,
@@ -2049,7 +2040,7 @@ const VideoShort = () => {
 
         // "Hide AI-generated": resolved before the append, because a short cannot
         // disappear from an index-addressed list once it is in.
-        const aiFiltered = await dropAiShorts(formattedVideos, { allowEmpty: true, hide: useAppStore.getState().hideAi });
+        const aiFiltered = await dropAiShorts(formattedVideos, { allowEmpty: true, hide: useAppStore.getState().hideAi, viewer: useAppStore.getState().user });
 
         // Dedup on append: if the server's list ever shifts under us, a page can
         // overlap what we already hold. Appending blindly would show the same short
@@ -2148,6 +2139,10 @@ const VideoShort = () => {
   const pollItems = useMemo(() => videos.map((v) => ({ author: v.author, permlink: v.hivePermlink || v.permlink })), [videos]);
   const shortPolls = useShortPolls(pollItems);
   const currentPoll = currentVideo ? shortPolls.get(`${currentVideo.author}/${currentVideo.hivePermlink || currentVideo.permlink}`) : null;
+  // Share & earn: an active pool on this short (the shared list, no request of its own).
+  const shareBountyHive = useShareBounty(currentVideo?.author, currentVideo?.hivePermlink);
+  const shareBountyOwn = useShareBounty(currentVideo?.author, currentVideo?.permlink);
+  const shareBounty = shareBountyHive || shareBountyOwn;
   // 24h story: hours left for the badge, or expired (the screen instead of the video).
   const storyMsLeft = currentVideo?.storyExpiresAt ? new Date(currentVideo.storyExpiresAt).getTime() - storyNow : null;
   const storyExpired = storyMsLeft != null && storyMsLeft <= 0;
@@ -2534,13 +2529,16 @@ const VideoShort = () => {
   const handleShare = async () => {
     if (!currentVideo) return;
 
-    // Use shorts route with video parameter
-    const shareUrl = `${window.location.origin}/shorts?v=${currentVideo.author}/${currentVideo.permlink}`;
+    // Use shorts route with video parameter (and the sharer's name with a Share & earn pool)
+    const shareUrl = shareBounty && user
+      ? shareLink('short', currentVideo.author, currentVideo.permlink, user)
+      : `${window.location.origin}/shorts?v=${currentVideo.author}/${currentVideo.permlink}`;
     const shareData = {
       title: currentVideo.heading || currentVideo.caption || t('shorts.share.defaultTitle'),
       text: t('shorts.share.text', { user: currentVideo.user.username }),
       url: shareUrl
     };
+    rememberShareJoined(shareUrl); // a personal link (&s=) joins its Share & earn pool
 
     try {
       // Check if Web Share API is supported (mainly mobile)
@@ -4626,7 +4624,11 @@ const VideoShort = () => {
 
         <ShareChooserModal
           open={shareChooserOpen}
-          url={`${window.location.origin}/shorts?v=${currentVideo.author}/${currentVideo.permlink}`}
+          /* With a Share & earn pool, a signed-in viewer's link carries their name (&s=). */
+          url={shareBounty && user
+            ? shareLink('short', currentVideo.author, currentVideo.permlink, user)
+            : `${window.location.origin}/shorts?v=${currentVideo.author}/${currentVideo.permlink}`}
+          note={shareBounty ? <ShareEarnNote bounty={shareBounty} signedIn={!!user} onNavigate={() => setShareChooserOpen(false)} /> : null}
           title={currentVideo.title}
           /* The 3Speak permlink, not hivePermlink: that is the id the player and
              Hive frontends resolve a short by (and a warm-up short has no Hive post). */
@@ -4724,9 +4726,23 @@ const VideoShort = () => {
                 </span>
               </button>
             ))}
-            {videos.length - 1 <= currentIndex && (
-              <p className="shortsUpNext__empty">{hasMore ? t('shorts.loading') : t('shorts.feed.empty')}</p>
-            )}
+            {/* More are on the way: rows of the same size (thumb and two
+                lines) that utils/ditherSkeleton.js animates. */}
+            {videos.length - 1 <= currentIndex && (hasMore ? (
+              <div className="shortsUpNext__skels" aria-busy="true" aria-label={t('common.status.loading')}>
+                {[0, 1, 2, 3].map((i) => (
+                  <div key={i} className="shortsUpNext__row is-skel">
+                    <span className="shortsUpNext__thumb" />
+                    <span className="shortsUpNext__text">
+                      <span className="v2-skeleton is-line" />
+                      <span className="v2-skeleton is-line is-short" />
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="shortsUpNext__empty">{t('shorts.feed.empty')}</p>
+            ))}
           </div>
         ) : (
         <>
@@ -4746,9 +4762,17 @@ const VideoShort = () => {
             </div>
           )}
           {commentsLoading ? (
-            <div className="commentsLoading">
-              <Icon name="progress_activity" size={24} className="v2-spin" />
-              <span>{t('shorts.comments.loading')}</span>
+            // Comment rows (avatar and two lines) while they load.
+            <div className="commentsLoading commentsSkel" aria-busy="true" aria-label={t('shorts.comments.loading')}>
+              {[0, 1, 2, 3].map((i) => (
+                <div key={i} className="commentsSkel__row">
+                  <span className="commentsSkel__avatar" />
+                  <span className="commentsSkel__lines">
+                    <span className="v2-skeleton is-line commentsSkel__who" />
+                    <span className="v2-skeleton is-line" />
+                  </span>
+                </div>
+              ))}
             </div>
           ) : currentVideo.comments?.length === 0 ? (
             <div className="noComments">
@@ -4978,7 +5002,7 @@ export const CommentItem = ({
       <div className="commentItem">
         <div className="comment-collapsed-bar" onClick={() => setCollapsed(false)}>
           <img className="comment-collapsed-avatar" src={authorAvatar} alt="" />
-          <span className="comment-collapsed-name">@{authorName}</span>
+          <span className="comment-collapsed-name">@{authorName}<PremiumBadge username={authorName} size={11} /></span>
           <Icon name="expand_more" size={18} className="comment-collapsed-chevron" />
         </div>
       </div>
@@ -5007,6 +5031,8 @@ export const CommentItem = ({
             ) : (
               <span className="commentUsername">{comment.user?.username}</span>
             )}
+            {/* The commenter's badge or Pro mark, after the name. */}
+            <PremiumBadge username={authorName || comment.user?.username} size={11} />
             {comment.timeAgo && <span className="commentTime">· {comment.timeAgo}</span>}
             {isPinned && (
               <span className="commentPinned"><Icon name="push_pin" size={12} fill />{t('comments.section.pinnedByCreator')}</span>

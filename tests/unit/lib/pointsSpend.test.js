@@ -5,7 +5,10 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 
 // The session vouch (utils/pointsApi.js pointsAuthHeaders reads it).
 const vouch = vi.hoisted(() => ({ fn: async (user) => ({ user, signature: 'SIG', timestamp: 7 }) }))
-vi.mock('../../../src/lib/podcastProgress', () => ({ sessionVouch: (...a) => vouch.fn(...a) }))
+vi.mock('../../../src/lib/podcastProgress', () => ({ sessionVouch: (...a) => vouch.fn(...a), forgetFailedVouch: () => {} }))
+// A wallet sign-in (hive-api/aioha establishWalletSession), when no vouch could be had.
+const wallet = vi.hoisted(() => ({ signIn: vi.fn(async () => false) }))
+vi.mock('../../../src/hive-api/aioha', () => ({ establishWalletSession: (...a) => wallet.signIn(...a) }))
 
 import { spendPoints, spendPointsAs, walletSigner } from '../../../src/lib/pointsSpend.js'
 
@@ -137,11 +140,24 @@ describe('spendPointsAs', () => {
     expect(f.mock.calls[1][1].headers).toEqual(AUTH)
   }, 10000)
 
-  it('without a vouch: code session, nothing sent', async () => {
+  it('without a vouch and no wallet sign-in: code session, nothing sent', async () => {
     vouch.fn = async () => null
+    wallet.signIn.mockClear()
     const f = fetchQueue()
     expect(await spendPointsAs({ user: 'badadib', path: '/points/transfer', body: {} })).toEqual({ ok: false, code: 'session' })
+    expect(wallet.signIn).toHaveBeenCalledWith('badadib')
     expect(await spendPointsAs({ user: '', path: '/points/transfer', body: {} })).toEqual({ ok: false, code: 'session' })
     expect(f).not.toHaveBeenCalled()
+  })
+
+  it('without a vouch, the wallet signs in once and the spend goes through as that user', async () => {
+    let session = false
+    vouch.fn = async (user) => (session ? { user, signature: 'SIG', timestamp: 7 } : null)
+    wallet.signIn.mockImplementationOnce(async () => { session = true; return true })
+    const f = fetchQueue(answer(200, { balance: 3311 }))
+    const out = await spendPointsAs({ user: 'badadib', path: '/points/transfer', body: { to: 'tibfox', amount: 1000 } })
+    expect(out).toEqual({ ok: true, body: { balance: 3311 } })
+    expect(wallet.signIn).toHaveBeenCalledWith('badadib')
+    expect(f.mock.calls[0][1].headers).toEqual({ 'Content-Type': 'application/json', ...AUTH })
   })
 })

@@ -6,6 +6,7 @@ import { cx } from '../v2/helpers';
 import { useAppStore } from '../../lib/store';
 import { fixVideoThumbnail, fallbackImg } from '../../utils/fixThumbnails';
 import EpisodeBadge from '../Episodes/EpisodeBadge';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 // The tile styles live in Audio.scss (shared with the playlist tile and the
 // audio page), so the tile looks the same on every page that shows it.
 import '../../page/Audio.scss';
@@ -186,7 +187,7 @@ function AudioTile({
       <span className="audio-tile-by">
         <button type="button" className="audio-tile-author" onClick={goAuthor} title={`@${item.owner}`}>
           <img className="audio-tile-avatar" src={`/img/u/${item.owner}/avatar/small`} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
-          <span>{item.owner}</span>
+          <span>{item.owner}<PremiumBadge username={item.owner} size={11} /></span>
         </button>
         <span aria-hidden="true">·</span>
         <span className="audio-tile-dur num">{fmt(item.duration)}</span>

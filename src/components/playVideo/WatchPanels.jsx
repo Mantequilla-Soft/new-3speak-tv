@@ -5,6 +5,8 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import AccountImg from '../HiveAvatar/AccountImg';
+import AvatarBadge from '../HiveAvatar/AvatarBadge';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import { Icon } from '../v2/Icon';
 import { cx } from '../v2/helpers';
 import { useSupporters, formatSupportTotal } from '../../lib/supports';
@@ -12,6 +14,7 @@ import { useRewardDisplay } from '../../utils/hivePrice';
 import { formatTimeAgo } from '../../i18n';
 import { fixVideoThumbnail, fallbackImg } from '../../utils/fixThumbnails';
 import useChapterStills, { STILLS_VIDEO_PROPS } from '../../hooks/useChapterStills';
+import './WatchPanels.scss';
 
 export const compactNumber = (n) => {
   const v = Number(n) || 0;
@@ -51,9 +54,13 @@ export function SupportersPane({ author, avatars = false }) {
           return (
             <li key={name || `lightning-${i}`}>
               {name ? (
-                <Link to={`/@${name}`} className={cx('wv2-supporter-dot', ring)} title={label} aria-label={label}>
-                  <AccountImg account={name} alt="" loading="lazy" />
-                </Link>
+                // The host sits outside the round clip so the corner mark shows.
+                <span className="avatar-badge-host">
+                  <Link to={`/@${name}`} className={cx('wv2-supporter-dot', ring)} title={label} aria-label={label}>
+                    <AccountImg account={name} alt="" loading="lazy" />
+                  </Link>
+                  <AvatarBadge username={name} size={10} />
+                </span>
               ) : (
                 <span className={cx('wv2-supporter-dot is-bolt', ring)} title={label} aria-label={label} role="img">
                   <Icon name="bolt" size={18} />
@@ -77,7 +84,7 @@ export function SupportersPane({ author, avatars = false }) {
               ? <AccountImg account={name} alt="" loading="lazy" className="wv2-supporter__avatar" />
               : <span className="wv2-supporter__avatar is-bolt"><Icon name="bolt" size={18} /></span>}
             {name
-              ? <Link to={`/@${name}`} className="wv2-supporter__name">@{name}</Link>
+              ? <Link to={`/@${name}`} className="wv2-supporter__name">@{name}<PremiumBadge username={name} size={12} /></Link>
               : <span className="wv2-supporter__name">{t('profile.supports.lightningSupporter')}</span>}
             <span className="money wv2-supporter__amount">{amount}</span>
           </li>
@@ -131,7 +138,7 @@ export function VotersPane({ voters, total, offChain, offChainCount }) {
               <div className="wv2-voter" key={v.username}>
                 <AccountImg account={v.username} alt="" loading="lazy" className="wv2-voter__avatar" />
                 <span className="wv2-voter__who">
-                  <Link to={`/@${v.username}`}>{v.username}</Link>
+                  <Link to={`/@${v.username}`}>{v.username}<PremiumBadge username={v.username} size={11} /></Link>
                   {at && <span>{formatTimeAgo(at, { style: 'narrow' })}</span>}
                 </span>
                 <span className="wv2-voter__weight num">{v.weight != null ? `${Math.round(v.weight)}%` : ''}</span>

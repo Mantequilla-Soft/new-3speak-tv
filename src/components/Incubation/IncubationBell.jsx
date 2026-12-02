@@ -14,10 +14,17 @@ import './IncubationBell.scss';
 import { useTranslation, Trans } from 'react-i18next';
 import { formatTimeAgo } from '../../i18n';
 import { Icon } from '../v2/ui';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 
 const REFRESH_MS = 60 * 1000;
 
 const when = (at) => formatTimeAgo(at, { style: 'narrow' });
+
+// The actor's name in a bell row, with their mark right after it. Only for
+// accounts on Hive: a warm-up handle can share a Hive name it does not own.
+function ActorName({ account, children }) {
+  return <strong>{children}{account && <PremiumBadge username={account} size={11} />}</strong>;
+}
 
 /**
  * The notification bell for someone with no Hive account.
@@ -113,7 +120,7 @@ export default function IncubationBell() {
                         <Trans
                           i18nKey={n.type === 'reply' ? 'incubation.bell.replied' : 'incubation.bell.liked'}
                           values={{ name: n.actor.name }}
-                          components={{ b: <strong /> }}
+                          components={{ b: <ActorName account={n.actor.onChain ? n.actor.name : null} /> }}
                         />
                       </span>
                       {n.excerpt && <span className="inc-bell-excerpt">{n.excerpt}</span>}

@@ -59,11 +59,13 @@ describe('the consent banner without third-party ads', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
-  it('says there is no advertising and offers two equal choices, without toggles', () => {
+  it("claims no tracking, never 'no advertising', and offers two equal choices, without toggles", () => {
     mount()
     const banner = screen.getByRole('dialog')
     expect(within(banner).getByRole('heading', { name: 'Cookies & browser storage' })).toBeInTheDocument()
-    expect(banner).toHaveTextContent('no tracking cookies, no advertising and no third-party analytics')
+    expect(banner).toHaveTextContent('no tracking cookies and no third-party analytics')
+    // 3Speak shows its own ads, so the banner must not say there are none.
+    expect(banner).not.toHaveTextContent(/no advertising/i)
     expect(within(banner).queryByRole('checkbox')).not.toBeInTheDocument()
     expect(within(banner).getByRole('button', { name: 'Essential only' })).toBeInTheDocument()
     expect(within(banner).getByRole('button', { name: 'Accept' })).toBeInTheDocument()
@@ -76,6 +78,8 @@ describe('the consent banner without third-party ads', () => {
     expect(screen.getByText('Essential (always on)')).toBeInTheDocument()
     expect(screen.getByText('Your login session')).toBeInTheDocument()
     expect(screen.getByText(/Playback position per video/)).toBeInTheDocument()
+    // The recently-seen ad list is optional storage too (2026-12-01).
+    expect(screen.getByText(/Which of our own ads you saw in the last 15 minutes/)).toBeInTheDocument()
     expect(screen.queryByText(/an outside advertising company's code/)).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Hide details' }))
     expect(screen.queryByText('Your login session')).not.toBeInTheDocument()

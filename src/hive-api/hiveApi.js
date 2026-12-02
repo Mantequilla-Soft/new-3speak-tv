@@ -747,6 +747,41 @@ export async function findShortByPermlink(permlink) {
   return null;
 }
 
+/**
+ * The short a link (/shorts?v=author/permlink) points at, as the checker lists
+ * it, or null. `permlink` is the player's asset id or the Hive permlink (shares
+ * use the Hive one). Every reopen of the app on /shorts is such a link, so this
+ * runs on the critical path: the shorts seen so far, then ONE checker lookup
+ * (/videodetails resolves both kinds of permlink), and only when that misses
+ * the old scans of up to ten feed pages each, which took seconds on a phone.
+ */
+export async function findShortForLink(author, permlink) {
+  const known = _shortsByPermlink.get(permlink) || _shortsByEmbedUrl.get(`@${author}/${permlink}`);
+  if (known) return known;
+  try {
+    const { data: d } = await axios.get(`${CHECKER_URL}/videodetails/${encodeURIComponent(author)}/${encodeURIComponent(permlink)}`);
+    if (d && d.embed_url && d.permlink) {
+      return {
+        // An embed upload can have no `owner`; its Hive author stands in.
+        owner: d.owner || d.hive_author || author,
+        permlink: d.permlink,
+        embed_url: d.embed_url,
+        thumbnail_url: d.thumbnail_url || '',
+        views: d.views || 0,
+        createdAt: d.createdAt || new Date().toISOString(),
+        embed_title: d.embed_title || d.hive_title || '',
+        // An expired story is in no feed, so this is how a link learns it.
+        story: d.story === true,
+        story_expires_at: d.story_expires_at || null,
+        hive_tags: Array.isArray(d.hive_tags) ? d.hive_tags : undefined,
+      };
+    }
+  } catch {
+    // Not found or the checker is down: the slow way below.
+  }
+  return (await findShortByPermlink(permlink)) || (await findShortByEmbedUrl(author, permlink));
+}
+
 /* -----------------------------
    Bulk shorts fetch
 ------------------------------ */
@@ -984,6 +1019,7 @@ export default {
   fetchShortsList,
   findShortByPermlink,
   findShortByEmbedUrl,
+  findShortForLink,
   getPostDetails,
   getComments,
   getAccounts,

@@ -31,11 +31,13 @@ vi.mock('../../../src/components/Wallet/TransferModal', () => ({ default: (p) =>
 vi.mock('../../../src/components/Wallet/channelPoints', async (orig) => ({
   ...(await orig()),
   usePointsInfo: (u) => (u === 'alice' ? { account: 'alice', balance: 900, earn: {} } : null),
+  usePointsInfoStatus: (u) => ({ info: u === 'alice' ? { account: 'alice', balance: 900, earn: {} } : null, loading: false }),
   usePointsAwardsConfig: (on) => (on ? { transfer: { min: 1, max: 10000000 } } : null),
 }))
 vi.mock('../../../src/components/Wallet/PointsQuests', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/PointsDouble', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/ProPlansPanel', () => ({ default: () => null }))
+vi.mock('../../../src/components/Wallet/ShareEarningsTile', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/ReceiveDialog', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/WalletPending', () => ({
   default: ({ state }) => <div data-testid="ops">{`${state.user}:${state.tag}`}</div>,

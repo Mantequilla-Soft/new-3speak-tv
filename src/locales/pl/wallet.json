@@ -115,10 +115,6 @@
     "title": "Punkty kanału",
     "subAll": "Zdobywane w 3Speak, wydawane na przewidywania i boosty na streamach na żywo.",
     "keptUntil": "Ważne do {{date}}. Oglądaj, czatuj lub streamuj, żeby je zachować.",
-    "startsAt_one": "Na start każdy dostaje {{n}} punkt.",
-    "startsAt_few": "Na start każdy dostaje {{n}} punkty.",
-    "startsAt_many": "Na start każdy dostaje {{n}} punktów.",
-    "startsAt_other": "Na start każdy dostaje {{n}} punktu.",
     "earnTitle": "Jak zdobywać punkty",
     "earn": {
       "watch": "Oglądanie streamu",
@@ -141,6 +137,7 @@
       "premiere": "Oglądanie premiery od samego początku",
       "playlist": "Ukończenie playlisty",
       "first": "Twój pierwszy film, Short, relacja, podcast i stream",
+      "upload": "Publikowanie filmu lub Shorta",
       "storystreak": "Relacja przez 7 dni z rzędu",
       "challenge": "Zaakceptowane zgłoszenie do wyzwania Shorts",
       "challengewin": "Wygrana w cotygodniowym wyzwaniu Shorts: zatwierdzone zgłoszenie z największym unikalnym czasem oglądania",
@@ -164,6 +161,7 @@
     },
     "rate": {
       "perMinute": "{{n}} na minutę",
+      "upload": "{{a}} za film, {{b}} za Shorta",
       "perWord": "{{n}} za słowo",
       "upTo": "Do {{n}}",
       "perDay": "{{n}} dziennie",
@@ -216,6 +214,7 @@
         "stream": "Twój pierwszy stream",
         "any": "Pierwszy post"
       },
+      "upload": "Opublikowano materiał",
       "reach": "Twój film dotarł do wielu widzów",
       "storystreak": "Relacje przez 7 dni z rzędu",
       "challenge": "Zgłoszenie do wyzwania Shorts zaakceptowane",

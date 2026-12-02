@@ -1,0 +1,77 @@
+{
+  "title": "Votação de witnesses",
+  "menuEntry": "Votação de witnesses",
+  "sub": "Os witnesses mantêm a Hive funcionando. Vote em até 30 que mantêm o nó, a versão e o feed de preço em dia.",
+  "loadFailed": "Não foi possível carregar os witnesses.",
+  "signedOut": {
+    "title": "Entre para votar",
+    "body": "Você já pode ver os witnesses. Para votar, precisa da sua conta Hive.",
+    "action": "Entrar"
+  },
+  "tabs": {
+    "label": "Listas de witnesses",
+    "mine": "Seus votos",
+    "inactive": "Votos inativos",
+    "active": "Witnesses ativos"
+  },
+  "proxy": {
+    "title": "Seus votos de witness seguem @{{proxy}}",
+    "body": "Enquanto houver um proxy, a Hive conta os votos dele no lugar dos seus. Pare de usar o proxy para votar você mesmo.",
+    "action": "Parar de usar proxy"
+  },
+  "mine": {
+    "removeInactive_one": "Remover {{count}} voto inativo",
+    "removeInactive_many": "Remover {{count}} votos inativos",
+    "removeInactive_other": "Remover {{count}} votos inativos",
+    "empty": "Você ainda não votou em nenhum witness.",
+    "emptyPick": "Escolha até {{max}} em Witnesses ativos."
+  },
+  "active": {
+    "search": "Buscar um witness",
+    "noMatch": "Nenhum witness ativo corresponde."
+  },
+  "inactiveList": {
+    "empty": "Nenhum dos seus votos está em um witness inativo.",
+    "intro": "Estes witnesses se desligaram ou não produziram um bloco em 30 dias. Um voto neles não ajuda a Hive."
+  },
+  "row": {
+    "position": "Posição {{n}}",
+    "top20": "Top 20",
+    "inactive": "Inativo",
+    "voted": "Votado",
+    "versionHint": "Versão da Hive que este witness roda",
+    "feed": "Feed de preço {{when}}",
+    "noFeed": "Sem feed de preço",
+    "price": "${{price}}",
+    "votes": "{{mhp}} mi HP em votos",
+    "vote": "Votar",
+    "unvote": "Remover voto",
+    "full": "Você já usa todos os {{max}} votos. Remova um primeiro.",
+    "runBy": "Mantido por @{{owner}}",
+    "more": "Mais",
+    "less": "Menos",
+    "post": "Post de witness"
+  },
+  "toast": {
+    "voted": "Você votou em @{{name}}.",
+    "unvoted": "Voto em @{{name}} removido.",
+    "removedInactive_one": "{{count}} voto em witness inativo removido.",
+    "removedInactive_many": "{{count}} votos em witnesses inativos removidos.",
+    "removedInactive_other": "{{count}} votos em witnesses inativos removidos.",
+    "proxyCleared": "Proxy removido. Seus próprios votos voltam a contar.",
+    "failed": "Não foi possível enviar o voto. {{error}}"
+  },
+  "note": "Inativo significa que o witness se desligou ou não produziu um bloco em 30 dias. A posição conta só witnesses ativos. Um feed de preço com mais de um dia aparece mais escuro; com mais de uma semana, em vermelho.",
+  "prompt": {
+    "title": "Seus votos de witness",
+    "inactive_one": "{{count}} dos seus votos de witness vai para um witness inativo.",
+    "inactive_many": "{{count}} dos seus votos de witness vão para witnesses inativos.",
+    "inactive_other": "{{count}} dos seus votos de witness vão para witnesses inativos.",
+    "unused": "Você usa {{used}} dos seus {{max}} votos de witness.",
+    "what": "Os witnesses mantêm a Hive funcionando. Operam os servidores que criam os blocos, verificam cada transação e definem coisas como a taxa de juros do HBD.",
+    "why": "Nenhuma empresa os escolhe. Quem tem Hive Power vota neles, e é isso que mantém a Hive descentralizada. Um voto num witness inativo, ou um voto sem usar, deixa essa escolha para os outros.",
+    "everyVote": "Cada voto conta.",
+    "later": "Agora não",
+    "check": "Ver meus votos"
+  }
+}

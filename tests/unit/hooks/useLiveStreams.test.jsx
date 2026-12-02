@@ -1,7 +1,7 @@
 // Live streams shown as feed cards (src/hooks/useLiveStreams.js): only live
 // sessions, Hive-only rooms hidden from guests, excluded hosts left out of
-// discovery feeds, the Follow feed limited to followed hosts, and a refresh every
-// 30 seconds that stops on unmount.
+// discovery feeds, the Follow feed limited to followed hosts, a refresh every
+// 30 seconds that stops on unmount, and the `loading` flag for skeletons.
 // @vitest-environment jsdom
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
@@ -110,6 +110,34 @@ describe('useLiveStreams', () => {
     expect(result.current).toHaveLength(1)
     await act(async () => { await vi.advanceTimersByTimeAsync(30000) })
     expect(result.current).toEqual([])
+  })
+
+  it('flags loading until the first answer is in (a failure counts), without changing the array', async () => {
+    let resolve
+    deps.fetchAllEndpoints.mockImplementationOnce(() => new Promise((r) => { resolve = r }))
+    const { result } = renderHook(() => useLiveStreams())
+    expect(result.current.loading).toBe(true)
+    expect(result.current).toEqual([])
+    expect(Object.keys(result.current)).toEqual([])
+    await act(async () => { resolve([room()]) })
+    expect(result.current.loading).toBe(false)
+    expect(names(result)).toEqual(['r1'])
+
+    deps.fetchAllEndpoints.mockRejectedValueOnce(new Error('down'))
+    const failed = renderHook(() => useLiveStreams())
+    await flush()
+    expect(failed.result.current.loading).toBe(false)
+  })
+
+  it('the Follow feed keeps loading until the follow list is in too', async () => {
+    let resolveFollowing
+    deps.getFollowing.mockImplementation(() => new Promise((r) => { resolveFollowing = r }))
+    deps.fetchAllEndpoints.mockResolvedValue([room({ host: 'bob' })])
+    const { result } = renderHook(() => useLiveStreams({ following: true }))
+    await flush()
+    expect(result.current.loading).toBe(true)
+    await act(async () => { resolveFollowing(['bob']) })
+    expect(result.current.loading).toBe(false)
   })
 
   it('stops refreshing once unmounted', async () => {

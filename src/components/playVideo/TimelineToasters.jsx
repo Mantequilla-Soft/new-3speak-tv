@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '../v2/Icon';
 import AccountImg from '../HiveAvatar/AccountImg';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import { fetchLinkMeta } from '../Chat/chatLinks';
 import { fixVideoThumbnail, fallbackImg } from '../../utils/fixThumbnails';
 import { activeLinksAt } from '../../utils/videoTimeline';
@@ -73,7 +74,11 @@ export function TimelineLinkFace({ link, thumb = null }) {
           {link.kind === 'profile' ? <Icon name="person" size={12} /> : null}
           {kindLabel}
         </span>
-        <span className="tl-toast__title">{titleText}</span>
+        <span className="tl-toast__title">
+          {titleText}
+          {/* A profile link: the account's badge or Pro mark after its name. */}
+          {link.kind === 'profile' && <PremiumBadge username={link.account} size={11} />}
+        </span>
         {sub && <span className="tl-toast__sub">{sub}</span>}
       </span>
     </>

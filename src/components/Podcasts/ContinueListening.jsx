@@ -8,6 +8,7 @@ import { fetchContinueListening, hideFromContinue, usePodcastProgress, progressO
 import { toastIn } from '../../utils/toast';
 import { fixVideoThumbnail, fallbackImg } from '../../utils/fixThumbnails';
 import PodcastArt from './PodcastArt';
+import { PodContinueSkeleton } from './PodSkeletons';
 
 // ▶️ Continue listening, on top of the audio page's Mine: outside episodes and
 // 3Speak tracks the listener left half way (newest first, across devices). A tap
@@ -130,7 +131,7 @@ function ContinueCard({ item, onRemove }) {
 
 export default function ContinueListening({ user }) {
   const { t } = useTranslation();
-  const { data: items = [] } = useContinueListening(user);
+  const { data: items = [], isLoading } = useContinueListening(user);
   const queryClient = useQueryClient();
   const key = ['podcasts', 'continue', user];
 
@@ -157,6 +158,7 @@ export default function ContinueListening({ user }) {
   // Re-render as this browser's progress moves (a finished one drops out).
   usePodcastProgress(user);
   const shown = items.filter((it) => !progressOf(it.id)?.done);
+  if (isLoading) return <PodContinueSkeleton />;
   if (!shown.length) return null;
   return (
     <section className="pod-section pod-continue">

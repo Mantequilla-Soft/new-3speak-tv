@@ -65,7 +65,7 @@
       "row": "一天 3Speak Pro，自己用或送人"
     },
     "cosmetic": {
-      "row": "名字颜色、徽章、头像框和主题"
+      "row": "名字颜色、徽章和头像框"
     },
     "streakfreeze": {
       "row": "冻结一天漏掉的登录"
@@ -98,17 +98,29 @@
     "gifted": "你把 {{name}} 送给了 @{{user}}。",
     "wear": "使用",
     "wearNamed": "使用 {{name}}",
+    "each": "每个 {{n}} 积分",
+    "owned": "已拥有",
+    "wearing": "佩戴中",
+    "takeOffNamed": "取下{{name}}",
+    "needMore": "还差 {{n}} 积分。",
     "kinds": {
       "color": "名字颜色",
       "badge": "徽章",
       "frame": "头像框",
-      "theme": "主页主题"
+      "frameAnimated": "动态头像框"
     },
     "where": {
-      "color": "你在直播聊天中的名字。",
+      "color": "你在直播<b>聊天</b>中的名字。",
       "badge": "在直播聊天和你的主页上，显示在名字旁边。",
       "frame": "在你主页的头像周围。",
-      "theme": "你主页的颜色。"
+      "frameAnimated": "在你的主页和直播聊天中围绕你的头像动起来。"
+    },
+    "tryOn": {
+      "title": "试穿",
+      "hint": "点按一个样式，看看它在你身上的效果。付款之前不会购买任何东西。",
+      "reset": "重置",
+      "tryNamed": "试穿{{name}}",
+      "you": "你"
     }
   },
   "cosmetics": {
@@ -121,12 +133,58 @@
     "badge-star": "星星",
     "badge-diamond": "钻石",
     "badge-crown": "皇冠",
+    "badge-rocket": "火箭",
+    "badge-alien": "外星人",
+    "badge-robot": "机器人",
+    "badge-unicorn": "独角兽",
+    "badge-ghost": "幽灵",
+    "badge-dragon": "龙",
+    "badge-lightning": "闪电",
+    "badge-mic": "麦克风",
+    "badge-clapper": "场记板",
+    "badge-headphones": "耳机",
+    "badge-pizza": "披萨",
+    "badge-octopus": "章鱼",
+    "badge-cat": "猫",
+    "badge-dog": "狗",
+    "badge-fox": "狐狸",
+    "badge-panda": "熊猫",
+    "badge-penguin": "企鹅",
+    "badge-frog": "青蛙",
+    "badge-owl": "猫头鹰",
+    "badge-sloth": "树懒",
+    "badge-koala": "考拉",
+    "badge-hamster": "仓鼠",
+    "badge-burger": "汉堡",
+    "badge-fries": "薯条",
+    "badge-hotdog": "热狗",
+    "badge-taco": "塔可",
+    "badge-donut": "甜甜圈",
+    "badge-popcorn": "爆米花",
     "frame-gold": "金色头像框",
     "frame-neon": "霓虹头像框",
     "frame-rainbow": "彩虹头像框",
-    "theme-midnight": "午夜",
-    "theme-sunset": "日落",
-    "theme-forest": "森林"
+    "frame-silver": "银色头像框",
+    "frame-ruby": "红宝石头像框",
+    "frame-emerald": "翡翠头像框",
+    "frame-neonpink": "霓虹粉头像框",
+    "frame-fire": "火焰头像框",
+    "frame-ice": "冰霜头像框",
+    "frame-dashed": "虚线头像框",
+    "frame-dotted": "点线头像框",
+    "frame-threespeak": "3Speak 头像框",
+    "frame-anim-pulse": "脉冲",
+    "frame-anim-sonar": "声呐",
+    "frame-anim-glow": "光晕",
+    "frame-anim-heartbeat": "心跳",
+    "frame-anim-disco": "迪斯科",
+    "frame-anim-flicker": "闪烁",
+    "frame-anim-beat": "3Speak 节拍",
+    "frame-anim-flames": "火焰",
+    "frame-anim-glitch": "故障",
+    "frame-anim-scanlines": "扫描线",
+    "frame-anim-static": "雪花屏",
+    "frame-anim-tvoff": "关电视"
   },
   "creator": {
     "publishslot": "今天多发布一次",

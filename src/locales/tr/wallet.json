@@ -113,8 +113,6 @@
     "title": "Kanal puanları",
     "subAll": "3Speak'te kazanılır, canlı yayınlarda tahminlere ve boostlara harcanır.",
     "keptUntil": "{{date}} tarihine kadar geçerli. Korumak için izle, sohbet et ya da yayın yap.",
-    "startsAt_one": "Herkes {{n}} puanla başlar.",
-    "startsAt_other": "Herkes {{n}} puanla başlar.",
     "earnTitle": "Nasıl kazanılır",
     "earn": {
       "watch": "Yayın izlemek",
@@ -137,6 +135,7 @@
       "premiere": "Bir prömiyeri başladığı anda izlemek",
       "playlist": "Bir oynatma listesini bitirmek",
       "first": "İlk videon, Short'un, hikâyen, podcast'in ve yayının",
+      "upload": "Video veya Short yayınlamak",
       "storystreak": "7 gün üst üste hikâye",
       "challenge": "Onaylanan bir Shorts meydan okuması katılımı",
       "challengewin": "Haftalık Shorts yarışmasını kazanmak: en çok tekil izlenme süresine sahip onaylı katılım",
@@ -160,6 +159,7 @@
     },
     "rate": {
       "perMinute": "Dakikada {{n}}",
+      "upload": "Video başına {{a}}, Short başına {{b}}",
       "perWord": "Kelime başına {{n}}",
       "upTo": "En fazla {{n}}",
       "perDay": "Günde {{n}}",
@@ -212,6 +212,7 @@
         "stream": "İlk yayının",
         "any": "İlk paylaşım"
       },
+      "upload": "Yükleme yayınlandı",
       "reach": "Videon çok sayıda izleyiciye ulaştı",
       "storystreak": "7 gün üst üste hikâye",
       "challenge": "Shorts meydan okuması katılımı onaylandı",

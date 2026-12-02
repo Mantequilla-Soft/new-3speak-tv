@@ -1,0 +1,114 @@
+{
+  "title": "Teilen & verdienen",
+  "menuEntry": "Teilen & verdienen",
+  "sub": "Teile Videos mit einem Topf und verdiene HBD für echte Aufrufe.",
+  "hbd": "{{amount}} HBD",
+  "copied": "Link kopiert. Teile ihn, wo du willst.",
+  "how": {
+    "title": "So funktioniert es",
+    "step1Title": "Video wählen",
+    "step1": "Jeder kann für {{days}} Tage HBD auf ein Video legen.",
+    "step2Title": "Link teilen",
+    "step2": "Kopiere deinen persönlichen Link und poste ihn überall.",
+    "step3Title": "HBD verdienen",
+    "step3": "Aufrufe ab 30 Sekunden zählen. Am Ende wird der Topf nach Aufrufen aufgeteilt."
+  },
+  "list": {
+    "title": "Videos zum Teilen",
+    "empty": "Gerade gibt es keine Videos zum Teilen",
+    "emptySub": "Schau bald wieder vorbei. Jeder kann das Teilen jedes Videos finanzieren.",
+    "loadFailed": "Die Videos zum Teilen konnten nicht geladen werden.",
+    "pool": "Topf: {{amount}} HBD",
+    "ends": "Endet {{when}}",
+    "views": "Aufrufe: {{n}}",
+    "copy": "Meinen Link kopieren",
+    "signIn": "Zum Teilen anmelden"
+  },
+  "signedOut": {
+    "title": "Melde dich an, um deine Links zu bekommen",
+    "body": "Dein persönlicher Link gehört zu deinem Hive-Konto, so zählen die Aufrufe für dich.",
+    "action": "Anmelden"
+  },
+  "earnings": {
+    "title": "Deine Einnahmen durch Teilen",
+    "pending": "Ausstehend",
+    "paid": "Ausgezahlt",
+    "active": "Läuft gerade",
+    "paidList": "Ausgezahlt",
+    "myViews": "Deine Aufrufe: {{n}}",
+    "estimate": "Etwa {{amount}} HBD",
+    "paidAt": "Ausgezahlt {{when}}",
+    "empty": "Noch nichts. Kopiere oben einen Link und verdiene mit.",
+    "loadFailed": "Deine Einnahmen durch Teilen konnten nicht geladen werden."
+  },
+  "card": {
+    "badge": "{{amount}} HBD fürs Teilen",
+    "badgeTitle": "Teile dieses Video und verdiene HBD"
+  },
+  "watch": {
+    "shareAndEarn": "Teilen & verdienen",
+    "addToPool": "In den Topf legen",
+    "note": "Topf: {{amount}} HBD, endet {{when}}. Aufrufe über deinen Link zählen für dich.",
+    "noteSignedOut": "Topf: {{amount}} HBD, endet {{when}}. Melde dich an, um deinen eigenen Link zu bekommen und zu verdienen.",
+    "howLink": "So funktioniert es"
+  },
+  "fund": {
+    "action": "Teilen finanzieren",
+    "actionTitle": "Lege HBD auf dieses Video, damit Leute durch Teilen verdienen",
+    "addTitle": "Lege mehr HBD in den Topf dieses Videos, damit Leute durch Teilen verdienen",
+    "title": "Teilen finanzieren",
+    "intro": "Wer dein Video teilt, verdient HBD für echte Aufrufe. Du bekommst mehr Reichweite.",
+    "amount": "Betrag in HBD",
+    "min": "Mindestens {{min}} HBD",
+    "rule1": "Läuft {{days}} Tage.",
+    "rule2": "3Speak behält {{fee}}% nur von dem, was ausgezahlt wird.",
+    "rule3": "HBD, das niemand verdient, geht an die Geldgeber zurück, je nachdem, wie viel jeder eingezahlt hat.",
+    "send": "Mit {{amount}} HBD finanzieren",
+    "topUp": "{{amount}} HBD hinzufügen",
+    "topUpTitle": "Mehr HBD hinzufügen",
+    "checking": "Zahlung gesendet. Wird gerade geprüft.",
+    "live": "Das Teilen ist finanziert. Leute können dein Video jetzt teilen.",
+    "pending": "Zahlung gesendet. Es kann ein paar Minuten dauern, bis sie erscheint.",
+    "failed": "Die Zahlung ist nicht durchgegangen.",
+    "loadFailed": "Die Details zum Teilen konnten nicht geladen werden.",
+    "signIn": "Melde dich mit deiner Hive-Wallet an, um das Teilen zu finanzieren.",
+    "active": "Das Teilen läuft",
+    "funded": "Finanziert",
+    "views": "Aufrufe",
+    "sharers": "Teilende",
+    "ends": "Endet",
+    "signNote": "Du signierst eine HBD-Überweisung an @{{account}} in deiner Wallet.",
+    "introOther": "Wer dieses Video teilt, verdient HBD für echte Aufrufe. @{{author}} bekommt mehr Reichweite.",
+    "liveOther": "Das Teilen ist finanziert. Leute können dieses Video jetzt teilen.",
+    "rule4": "Geldgeber verdienen nicht am Teilen dieses Videos, und ihre Namen werden beim Topf angezeigt.",
+    "refused": "Dieser Creator nimmt keine Teilen-&-verdienen-Töpfe von anderen an.",
+    "end": "Diesen Topf beenden",
+    "endTitle": "Diesen Topf jetzt beenden?",
+    "endBody": "Teilende behalten, was sie bisher verdient haben. Der Rest geht in etwa 15 Minuten an die Geldgeber zurück.",
+    "ended": "Der Topf wird beendet. Teilende werden ausgezahlt und der Rest geht an die Geldgeber zurück.",
+    "endFailed": "Der Topf konnte nicht beendet werden."
+  },
+  "wallet": {
+    "title": "Einnahmen durch Teilen",
+    "sub": "Aus deinen Teilen-&-verdienen-Links"
+  },
+  "strip": {
+    "aria": "Videos, die fürs Teilen HBD zahlen",
+    "summary_one": "<b>{{count}} Video</b> zahlt HBD, wenn du es teilst",
+    "summary_other": "<b>{{count}} Videos</b> zahlen HBD, wenn du sie teilst",
+    "seeAll": "Alle ansehen",
+    "hide": "Ausblenden",
+    "hideTitle": "Ausblenden, bis ein neues Video zum Teilen dazukommt"
+  },
+  "fundedBy": "Finanziert von {{names}}",
+  "fundedByMore": "Finanziert von {{names}} +{{more}}",
+  "settings": {
+    "acceptOthers": "Andere dürfen Teilen & verdienen für meine Videos finanzieren",
+    "acceptOthersDesc": "Jeder kann HBD auf deine Videos legen, damit Leute durchs Teilen verdienen. Du kannst so einen Topf im Teilen-&-verdienen-Fenster des Videos beenden.",
+    "saved": "Einstellung gespeichert.",
+    "saveFailed": "Die Einstellung konnte nicht gespeichert werden."
+  },
+  "notif": {
+    "funded": "@{{user}} hat {{amount}} HBD für Teilen & verdienen auf dein Video gelegt"
+  }
+}

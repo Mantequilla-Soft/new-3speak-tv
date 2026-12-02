@@ -1,0 +1,7 @@
+// The Home card's "See all" is a link wearing the follow card's toggle (a
+// button style): centre its text in the 44px target and drop the underline.
+.new-from-following.share-earn-strip .share-earn-strip__action {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}

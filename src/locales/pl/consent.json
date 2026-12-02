@@ -6,8 +6,8 @@
     "advertising": "Jedną z nich są <b>reklamy</b>. Gdy są włączone, zewnętrzna firma reklamowa wczytuje na stronie własny kod i może zapisywać dane, nad którymi nie mamy kontroli. Dlatego jest to osobny wybór, nigdy niepołączony z niczym innym."
   },
   "noAds": {
-    "intro": "3Speak przechowuje twoje logowanie i wybrane przez ciebie ustawienia w przeglądarce — dzięki temu strona działa. Nie używamy <b>śledzących plików cookie, reklam ani analityki firm trzecich</b>. Jedyne, co oglądanie filmu może zapisać na twoim urządzeniu, to miejsce, w którym przerwano oglądanie — i to jest jedyny opcjonalny wybór poniżej.",
-    "optional": "Jedyna opcjonalna rzecz: możemy zapamiętywać, <b>w którym miejscu przerwano oglądanie każdego filmu</b>, aby odtwarzanie było wznawiane. Te dane nigdy nie opuszczają twojego urządzenia."
+    "intro": "3Speak przechowuje twoje logowanie i wybrane przez ciebie ustawienia w przeglądarce — dzięki temu strona działa. Nie używamy <b>śledzących plików cookie ani analityki firm trzecich</b>. Oglądanie filmów nie zapisuje niczego więcej na twoim urządzeniu, chyba że zezwolisz na to poniżej.",
+    "optional": "Część opcjonalna: możemy zapamiętać <b>miejsce, w którym przerwano każdy film</b>, aby odtwarzanie było wznawiane, oraz <b>reklamy obejrzane w ostatnich 15 minutach</b>, aby ta sama reklama nie wracała w kółko."
   },
   "details": {
     "essentialTitle": "Niezbędne (zawsze włączone)",
@@ -21,14 +21,15 @@
     "optionalTitle": "Opcjonalne — twój wybór",
     "optional": {
       "playback": "Pozycja odtwarzania każdego filmu, aby można było wrócić do miejsca, w którym przerwano oglądanie",
+      "adsSeen": "Które z naszych reklam obejrzano w ostatnich 15 minutach, aby ta sama nie wracała w kółko",
       "advertising": "Reklamy: kod zewnętrznej firmy reklamowej i wszystko, co zapisuje on na twoim urządzeniu, aby liczyć i ograniczać wyświetlane ci reklamy"
     },
-    "noteWithAds": "Pozostawienie tych opcji wyłączonych sprawia, że pozycje odtwarzania nie są zapisywane, a już zapisane zostają usunięte, i oznacza, że żaden kod reklamowy nie jest w ogóle wczytywany. Możesz zmienić zdanie w każdej chwili.",
-    "noteNoAds": "Wybranie „Tylko niezbędne” sprawia, że pozycje odtwarzania nie są zapisywane, a już zapisane zostają usunięte. Możesz zmienić zdanie w każdej chwili — wybranie „Akceptuj” od razu ponownie to włącza."
+    "noteWithAds": "Pozostawienie tych opcji wyłączonych sprawia, że pozycje odtwarzania i lista reklam nie są zapisywane, a już zapisane zostają usunięte, i oznacza, że żaden kod reklamowy nie jest w ogóle wczytywany. Możesz zmienić zdanie w każdej chwili.",
+    "noteNoAds": "Wybranie „Tylko niezbędne” sprawia, że pozycje odtwarzania i lista reklam nie są zapisywane, a już zapisane zostają usunięte. Możesz zmienić zdanie w każdej chwili. Wybranie „Akceptuj” od razu ponownie to włącza."
   },
   "toggles": {
-    "resumeTitle": "Wznawianie odtwarzania",
-    "resumeDesc": "Zapamiętuj, w którym miejscu przerwano oglądanie każdego filmu. Zostaje na twoim urządzeniu.",
+    "resumeTitle": "Wznawianie odtwarzania, mniej powtórzeń reklam",
+    "resumeDesc": "Zapamiętuj, w którym miejscu przerwano każdy film i które z naszych reklam obejrzano w ostatnich 15 minutach.",
     "advertisingTitle": "Reklamy",
     "advertisingDesc": "Pozwól zewnętrznej firmie reklamowej wczytać swój kod i zapisać to, czego potrzebuje."
   },

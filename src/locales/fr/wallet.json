@@ -114,9 +114,6 @@
     "title": "Points de chaîne",
     "subAll": "Gagnés sur 3Speak, dépensés en prédictions et en boosts pendant les lives.",
     "keptUntil": "Conservés jusqu'au {{date}}. Regardez, discutez ou streamez pour les garder.",
-    "startsAt_one": "Chacun commence avec {{n}} point.",
-    "startsAt_many": "Chacun commence avec {{n}} points.",
-    "startsAt_other": "Chacun commence avec {{n}} points.",
     "earnTitle": "Comment en gagner",
     "earn": {
       "watch": "Regarder un live",
@@ -139,6 +136,7 @@
       "premiere": "Regarder une première dès son début",
       "playlist": "Terminer une playlist",
       "first": "Votre première vidéo et story, votre premier Short, podcast et live",
+      "upload": "Publier une vidéo ou un Short",
       "storystreak": "Une story 7 jours d'affilée",
       "challenge": "Une participation validée à un défi Shorts",
       "challengewin": "Gagner le défi Shorts de la semaine : la participation approuvée avec le plus de temps de visionnage unique",
@@ -162,6 +160,7 @@
     },
     "rate": {
       "perMinute": "{{n}} par minute",
+      "upload": "{{a}} par vidéo, {{b}} par Short",
       "perWord": "{{n}} par mot",
       "upTo": "Jusqu'à {{n}}",
       "perDay": "{{n}} par jour",
@@ -214,6 +213,7 @@
         "stream": "Votre premier live",
         "any": "Une première publication"
       },
+      "upload": "Mise en ligne publiée",
       "reach": "Votre vidéo a touché beaucoup de spectateurs",
       "storystreak": "Stories 7 jours d'affilée",
       "challenge": "Participation au défi Shorts validée",

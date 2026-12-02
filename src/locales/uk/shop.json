@@ -65,7 +65,7 @@
       "row": "День 3Speak Pro для себе або в подарунок"
     },
     "cosmetic": {
-      "row": "Кольори імені, значки, рамки й теми"
+      "row": "Кольори імені, значки й рамки аватара"
     },
     "streakfreeze": {
       "row": "Заморозити пропущений день входу"
@@ -98,17 +98,29 @@
     "gifted": "Ви подарували @{{user}}: {{name}}.",
     "wear": "Носити",
     "wearNamed": "Носити {{name}}",
+    "each": "по {{n}} балів",
+    "owned": "Є",
+    "wearing": "Вдягнено",
+    "takeOffNamed": "Зняти {{name}}",
+    "needMore": "Бракує {{n}} балів.",
     "kinds": {
       "color": "Колір імені",
       "badge": "Значок",
       "frame": "Рамка аватара",
-      "theme": "Тема профілю"
+      "frameAnimated": "Анімована рамка"
     },
     "where": {
-      "color": "Ваше ім'я в чаті стріму.",
+      "color": "Ваше ім'я в <b>чаті</b> стріму.",
       "badge": "Біля вашого імені в чаті стріму та у профілі.",
       "frame": "Навколо вашого фото у профілі.",
-      "theme": "Колір сторінки вашого профілю."
+      "frameAnimated": "Рухається навколо вашого фото в профілі та в чаті стріму."
+    },
+    "tryOn": {
+      "title": "Приміряти",
+      "hint": "Торкніться стилю, щоб побачити його на собі. Нічого не купується, доки ви не заплатите.",
+      "reset": "Скинути",
+      "tryNamed": "Приміряти {{name}}",
+      "you": "Ви"
     }
   },
   "cosmetics": {
@@ -121,12 +133,58 @@
     "badge-star": "Зірка",
     "badge-diamond": "Діамант",
     "badge-crown": "Корона",
+    "badge-rocket": "Ракета",
+    "badge-alien": "Прибулець",
+    "badge-robot": "Робот",
+    "badge-unicorn": "Єдиноріг",
+    "badge-ghost": "Привид",
+    "badge-dragon": "Дракон",
+    "badge-lightning": "Блискавка",
+    "badge-mic": "Мікрофон",
+    "badge-clapper": "Хлопавка",
+    "badge-headphones": "Навушники",
+    "badge-pizza": "Піца",
+    "badge-octopus": "Восьминіг",
+    "badge-cat": "Кіт",
+    "badge-dog": "Пес",
+    "badge-fox": "Лис",
+    "badge-panda": "Панда",
+    "badge-penguin": "Пінгвін",
+    "badge-frog": "Жаба",
+    "badge-owl": "Сова",
+    "badge-sloth": "Лінивець",
+    "badge-koala": "Коала",
+    "badge-hamster": "Хом'ячок",
+    "badge-burger": "Бургер",
+    "badge-fries": "Картопля фрі",
+    "badge-hotdog": "Хот-дог",
+    "badge-taco": "Тако",
+    "badge-donut": "Пончик",
+    "badge-popcorn": "Попкорн",
     "frame-gold": "Золота рамка",
     "frame-neon": "Неонова рамка",
     "frame-rainbow": "Веселкова рамка",
-    "theme-midnight": "Північ",
-    "theme-sunset": "Захід сонця",
-    "theme-forest": "Ліс"
+    "frame-silver": "Срібна рамка",
+    "frame-ruby": "Рубінова рамка",
+    "frame-emerald": "Смарагдова рамка",
+    "frame-neonpink": "Неоново-рожева рамка",
+    "frame-fire": "Вогняна рамка",
+    "frame-ice": "Крижана рамка",
+    "frame-dashed": "Штрихова рамка",
+    "frame-dotted": "Крапкова рамка",
+    "frame-threespeak": "Рамка 3Speak",
+    "frame-anim-pulse": "Пульс",
+    "frame-anim-sonar": "Сонар",
+    "frame-anim-glow": "Сяйво",
+    "frame-anim-heartbeat": "Серцебиття",
+    "frame-anim-disco": "Диско",
+    "frame-anim-flicker": "Мерехтіння",
+    "frame-anim-beat": "Ритм 3Speak",
+    "frame-anim-flames": "Полум'я",
+    "frame-anim-glitch": "Глітч",
+    "frame-anim-scanlines": "Рядки ТВ",
+    "frame-anim-static": "Перешкоди",
+    "frame-anim-tvoff": "ТВ вимк."
   },
   "creator": {
     "publishslot": "Ще одна публікація сьогодні",

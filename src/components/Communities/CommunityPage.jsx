@@ -81,6 +81,8 @@ function CommunityPage() {
   const { label: rewardLabel } = useRewardDisplay();
   const { communityName: id } = useParams();
   const [dataMain, setDataMain] = useState(null);
+  // get_community failed: stop showing the KPI and About skeletons.
+  const [mainFailed, setMainFailed] = useState(false);
 
   // The tab title is the community's DISPLAY name, not the route param — that is
   // the raw Hive id (hive-181335), which tells a reader nothing. RouteTitle lists
@@ -114,6 +116,7 @@ function CommunityPage() {
   // Fetch community info. Passing the logged-in user as `observer` makes Hive
   // return `context.subscribed`, so we can show the correct button state.
   const fetchCommunityData = async (id) => {
+    setMainFailed(false);
     try {
       const communityData = await client.call("bridge", "get_community", {
         name: id,
@@ -127,6 +130,7 @@ function CommunityPage() {
       );
     } catch (error) {
       console.error("Error fetching community data:", error);
+      setMainFailed(true);
     }
   };
 
@@ -314,10 +318,22 @@ function CommunityPage() {
 
   // Design 40b: five KPI tiles in a row under the header. On a phone the row
   // scrolls sideways instead of wrapping, so it stays one line tall.
+  // While get_community is out: five tiles of the same size with a label and
+  // a value line (animated by utils/ditherSkeleton.js).
+  const mainLoading = !dataMain && !mainFailed;
   const kpiBlock = kpis.length ? (
     <div className="community-kpis">
       {kpis.map((k) => (
         <StatTile key={k.key} className="community-kpi" label={k.label} value={k.value} money={k.money} />
+      ))}
+    </div>
+  ) : mainLoading ? (
+    <div className="community-kpis community-kpis-skel" aria-busy="true" aria-label={t('common.status.loading')}>
+      {Array.from({ length: 5 }, (_, i) => (
+        <div key={i} className="v2-stat community-kpi">
+          <div className="v2-skeleton is-line community-kpi-skel__label" />
+          <div className="v2-skeleton community-kpi-skel__value" />
+        </div>
       ))}
     </div>
   ) : null;
@@ -349,6 +365,15 @@ function CommunityPage() {
       {dataMain.description ? (
         <HiveMarkdown body={dataMain.description} className="community-description" collapsible />
       ) : null}
+    </div>
+  ) : null;
+  // The About card's place while it loads: a title line and a few text lines.
+  const aboutSkeleton = mainLoading ? (
+    <div className="community-card community-about community-card-skel" aria-busy="true" aria-label={t('common.status.loading')}>
+      <div className="v2-skeleton is-line community-card-skel__title" />
+      <div className="v2-skeleton is-line" />
+      <div className="v2-skeleton is-line" />
+      <div className="v2-skeleton is-line community-card-skel__short" />
     </div>
   ) : null;
 
@@ -397,7 +422,7 @@ function CommunityPage() {
           <CommunityTeam id={id} team={dataMain.team} />
           <CommunityRules text={dataMain.flag_text} collapsible />
         </div>
-      ) : null}
+      ) : aboutSkeleton && <div className="community-about--mobile">{aboutSkeleton}</div>}
 
       <div className="community-toolbar">
         <Segmented
@@ -482,7 +507,7 @@ function CommunityPage() {
         </div>
 
         <aside className="community-side">
-          {aboutCard}
+          {aboutCard || aboutSkeleton}
           {dataMain ? <CommunityRules text={dataMain.flag_text} /> : null}
           <CommunityTopCreators id={id} side />
           {dataMain ? <CommunityTeam id={id} team={dataMain.team} /> : null}

@@ -17,12 +17,14 @@ import { parseTimeParam } from '../GlobalAudioPlayer/playerMath';
 import { fmtDuration, useDateFormat } from '../../lib/podcastFormat';
 import { getUersContent } from '../../utils/hiveUtils';
 import { DownloadButton } from '../Podcasts/PodcastBits';
+import { PodItemSkeleton } from '../Podcasts/PodSkeletons';
 import PayoutAmount from '../PayoutAmount/PayoutAmount';
 import CommentVoteTooltip from '../tooltip/CommentVoteTooltip';
 import BlogContent from '../playVideo/BlogContent';
 import { LazyBoundary } from '../common/LazyMount';
 import '../Podcasts/PodcastsTab.scss';
 import EpisodeBadge from '../Episodes/EpisodeBadge';
+import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import { episodeNumbersOf, episodeNumbersOfMeta } from '../../utils/episodeNumbers';
 
 // Opened from a card's Tip / Save buttons only: not part of the first download.
@@ -145,7 +147,7 @@ export default function AudioItemView({ owner, id, onBack }) {
       <Icon name="arrow_back" size={18} /> {t('audio.item.back')}
     </button>
   );
-  if (isLoading) return <div className="pod-empty">{t('common.status.loading')}</div>;
+  if (isLoading) return <PodItemSkeleton />;
   if (error || !item || (item.status && item.status !== 'published')) {
     return <div className="pod-show">{back}<EmptyState className="pod-missing" icon="music_off" title={t('audio.item.missing')} /></div>;
   }
@@ -187,6 +189,7 @@ export default function AudioItemView({ owner, id, onBack }) {
         <div className="pod-show-info">
           <button type="button" className="pod-show-kicker pod-episode-show" onClick={() => navigate(`/@${item.owner}?tab=audio`)}>
             <img className="audio-item-avatar" src={`/img/u/${item.owner}/avatar/small`} alt="" /> @{item.owner}
+            <PremiumBadge username={item.owner} size={11} />
           </button>
           <h2 className="pod-show-title">{title || t('audio.untitled')}</h2>
           <div className="pod-show-meta">

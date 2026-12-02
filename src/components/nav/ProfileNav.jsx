@@ -15,6 +15,8 @@ import { adsEnabledFor, automationsEnabledFor, narrationEnabledFor, VIDEO_IMPORT
 import useCanImportVideos from '../../hooks/useCanImportVideos';
 import MountWhenOpened from '../common/LazyMount';
 import { useAvatarUrl } from '../../utils/avatarCache';
+import { useCosmeticLook } from '../../hooks/useCosmetics';
+import '../Shop/cosmetics.scss';
 import { fetchBackfillSummary } from '../../lib/incubation';
 import { fetchMyInviteLinks } from '../../lib/referralLinks';
 import LeaderboardBadges from '../LeaderboardBadges/LeaderboardBadges';
@@ -24,6 +26,7 @@ import { isTranslatorName } from '../../lib/translatorApi';
 import hiveMark from '../../assets/image/hive-mark.png';
 import { usePointsInfo } from '../Wallet/channelPoints';
 import { formatNumber } from '../../i18n';
+import { useShareEarnOpen } from '../../lib/shareBountyApi';
 
 // Opened from the menu's Settings row: not part of the first download.
 const SettingsModal = lazy(() => import('../SettingsModal/SettingsModal'));
@@ -68,6 +71,8 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
   // the advertiser console are all things that read or spend an account that
   // does not exist yet. Showing them was offering a menu of dead ends.
   const isIncubating = !user && !!incubationHandle;
+  // Listed once the checker has Share & earn switched on.
+  const shareEarnOpen = useShareEarnOpen();
   const warmup = useWarmupProgress(isIncubating);
   const warmupNums = warmupFigures(warmup);
   const canImport = useCanImportVideos(VIDEO_IMPORT_ENABLED ? user : null);
@@ -116,6 +121,8 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
   const displayName = user || incubationHandle;
   // Serves a freshly uploaded picture instead of the cached hive proxy copy.
   const myAvatar = useAvatarUrl(user, null);
+  // The points shop frame and badge the account wears, as on its profile.
+  const myLook = useCosmeticLook(user);
   const [votingPower, setVotingPower] = useState(0);
   const [rc, setRc] = useState(0);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -213,6 +220,10 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
     { key: 'rankings', to: '/leaderboard', icon: 'leaderboard', label: t('app.routes.rankings') },
     // Also the way back to the challenge once its Home strip is hidden
     { key: 'challenge', to: '/challenge', icon: 'emoji_events', label: t('challenges.menuEntry') },
+    // Share & earn: videos with a pool to share and what your links earned.
+    !isIncubating && shareEarnOpen && { key: 'share-earn', to: '/share-earn', icon: 'payments', label: t('shareEarn.menuEntry') },
+    // Witness votes: an active-key op, so not for accounts that are not on Hive yet.
+    !isIncubating && { key: 'witnesses', to: '/witnesses', icon: 'how_to_vote', label: t('witnesses.menuEntry') },
   ].filter(Boolean);
   const helpItems = [
     { key: 'about', to: '/about', icon: 'info', label: t('nav.aboutLink') },
@@ -267,10 +278,12 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
         <div className="pn-grab" aria-hidden="true" />
         <div className="pn-header">
           <Link to="/profile" className="pn-avatar-link" onClick={onclose} aria-label={t('nav.profile.myChannelAria')}>
-            {myAvatar ? <img className="pn-avatar" src={myAvatar} alt="" /> : <span className="pn-avatar is-initial" aria-hidden="true">{initial}</span>}
+            <span className={`pn-avatar-face${myLook.frame ? ` avatar-frame is-${myLook.frame}` : ''}`}>
+              {myAvatar ? <img className="pn-avatar" src={myAvatar} alt="" /> : <span className="pn-avatar is-initial" aria-hidden="true">{initial}</span>}
+            </span>
           </Link>
           <div className="pn-identity">
-            <span className="pn-name">{fullName}</span>
+            <span className="pn-name">{fullName}{myLook.emoji ? <span className="pn-cosmetic-badge" aria-hidden="true">{myLook.emoji}</span> : null}</span>
             <span className="pn-handle">@{displayName}</span>
           </div>
           {/* For every login: wallet users get aioha's switcher (with their

@@ -93,6 +93,7 @@ export default function CookieConsent() {
                 <span className="cookie-consent-cat-title">{t('consent.details.optionalTitle')}</span>
                 <ul>
                   <li>{t('consent.details.optional.playback')}</li>
+                  <li>{t('consent.details.optional.adsSeen')}</li>
                   {ENABLE_THIRDPARTY_ADS && (
                     <li>{t('consent.details.optional.advertising')}</li>
                   )}

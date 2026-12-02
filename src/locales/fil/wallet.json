@@ -113,8 +113,6 @@
     "title": "Channel points",
     "subAll": "Kinikita sa 3Speak, ginagastos sa mga hula at boost sa mga live stream.",
     "keptUntil": "Mananatili hanggang {{date}}. Manood, mag-chat o mag-stream para hindi mawala ang mga ito.",
-    "startsAt_one": "Nagsisimula ang lahat sa {{n}} point.",
-    "startsAt_other": "Nagsisimula ang lahat sa {{n}} points.",
     "earnTitle": "Paano kumita",
     "earn": {
       "watch": "Panonood ng stream",
@@ -137,6 +135,7 @@
       "premiere": "Panonood ng premiere sa pagsisimula nito",
       "playlist": "Pagtatapos ng isang playlist",
       "first": "Ang una mong video, Short, story, podcast at stream",
+      "upload": "Pag-publish ng video o Short",
       "storystreak": "Story nang 7 araw nang sunod-sunod",
       "challenge": "Naaprubahang entry sa Shorts challenge",
       "challengewin": "Pagkapanalo sa lingguhang Shorts challenge: ang aprubadong entry na may pinakamaraming unique na watch time",
@@ -160,6 +159,7 @@
     },
     "rate": {
       "perMinute": "{{n}} kada minuto",
+      "upload": "{{a}} bawat video, {{b}} bawat Short",
       "perWord": "{{n}} kada salita",
       "upTo": "Hanggang {{n}}",
       "perDay": "{{n}} kada araw",
@@ -212,6 +212,7 @@
         "stream": "Ang una mong stream",
         "any": "Isang unang post"
       },
+      "upload": "Na-publish ang upload",
       "reach": "Naabot ng video mo ang maraming manonood",
       "storystreak": "Mga story nang 7 araw nang sunod-sunod",
       "challenge": "Naaprubahan ang entry sa Shorts challenge",

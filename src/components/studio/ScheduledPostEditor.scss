@@ -1,0 +1,20 @@
+@use "../../styles/v2" as v2;
+
+// The scheduled-post form while it loads (ScheduledPostEditor's loading
+// return): the layout is .edit-scheduled-page's own (page/EditScheduledPost.scss),
+// this only sizes the empty boxes like the fields they stand in for.
+.edit-scheduled-page.esp-skel {
+  .esp-skel__heading { @include v2.thumb-placeholder; display: block; width: 280px; max-width: 70%; height: 32px; border-radius: var(--r-md); }
+  .esp-skel__permlink { display: block; width: 200px; max-width: 50%; }
+  .esp-skel__label { display: block; width: 90px; height: 10px; border-radius: 5px; }
+  .esp-skel__box {
+    @include v2.thumb-placeholder;
+    display: block;
+    border-radius: var(--r-md);
+    &.is-input { height: 44px; }
+    &.is-text { height: 180px; }
+    &.is-thumb { width: 160px; aspect-ratio: 16 / 9; flex: none; border-radius: 12px; }
+    &.is-button { width: 120px; height: 40px; }
+    &.is-calendar { height: 320px; border-radius: var(--r-lg); }
+  }
+}

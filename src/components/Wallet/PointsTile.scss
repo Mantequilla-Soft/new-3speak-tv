@@ -9,6 +9,9 @@
 
 .points-tile {
   &__head { display: flex; align-items: center; gap: 8px; }
+  // The shop and Send buttons (40 px) at the end of the head, kept off its height.
+  &__shop { margin: -4px 0; }
+  &__head &__send { margin-left: -4px; }
   &__row {
     flex: 1;
     min-width: 0;
@@ -127,4 +130,11 @@
   &__note { margin: 0; font-size: 12px; color: var(--muted); }
   // Earn tiles have no button: the icon reads green-cyan like an earning.
   &__tile.is-earn { gap: 4px; }
+}
+
+// The row's place while the first read is out (PointsTile with `loading`).
+.points-tile-skel {
+  .points-tile-skel__sym { @include v2.thumb-placeholder; flex: none; width: 32px; height: 32px; border-radius: var(--r-md); @include v2.mobile { width: 40px; height: 40px; } }
+  .points-tile-skel__name { width: 96px; }
+  .points-tile-skel__balance { flex: none; width: 96px; height: 28px; border-radius: var(--r-sm); @include v2.mobile { width: 64px; height: 16px; } }
 }

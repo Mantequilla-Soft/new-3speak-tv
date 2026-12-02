@@ -50,7 +50,14 @@
     "toFollowers_one": "Dla {{n}} obserwującego",
     "toFollowers_few": "Dla {{n}} obserwujących",
     "toFollowers_many": "Dla {{n}} obserwujących",
-    "toFollowers_other": "Dla {{n}} obserwującego"
+    "toFollowers_other": "Dla {{n}} obserwującego",
+    "earn": {
+      "yes": "Zarabiasz swoim linkiem",
+      "yesWhy": "Wyświetlenia osób, które otworzą Twój link w 3Speak, liczą się dla Ciebie.",
+      "no": "Nie zarabia",
+      "noWhy": "Reblog lub link w poście Hive pokazuje film jako osadzony, a osadzone wyświetlenia się nie liczą.",
+      "embed": "Osadzone wyświetlenia nie liczą się do Udostępniaj i zarabiaj. Aby zarabiać, udostępnij swój link z karty Udostępnij."
+    }
   },
   "gate": {
     "connectTitle": "Połącz z czatem 3Speak",

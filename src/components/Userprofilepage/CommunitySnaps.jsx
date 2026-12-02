@@ -26,7 +26,6 @@ import { FocusBackdropProvider } from '../common/FocusWriter/focusBackdrop';
 import UpvoteCount from '../UpvoteCount/UpvoteCount';
 import AuthorBadge from '../AuthorBadge/AuthorBadge';
 import CommentVoteTooltip from '../tooltip/CommentVoteTooltip';
-import BarLoader from '../Loader/BarLoader';
 import ReportModal from '../modal/ReportModal';
 import { useTranslation } from 'react-i18next';
 import './CommunitySnaps.scss';
@@ -798,7 +797,20 @@ export default function CommunitySnaps({ user, community = '', canPost = false, 
       )}
 
       {isLoading && snaps.length === 0 ? (
-        <BarLoader />
+        // Snap cards with their boxes empty: the avatar, a name line and the post.
+        <div className="snap-list snap-list--skeleton" aria-busy="true" aria-label={t('common.status.loading')}>
+          {Array.from({ length: limit > 0 ? Math.min(limit, 3) : 3 }, (_, i) => (
+            <div className="snap-card snap-card--skeleton" key={i} aria-hidden="true">
+              <div className="snap-skel-head">
+                <span className="snap-skel-avatar" />
+                <span className="snap-skel-line snap-skel-line--name" />
+              </div>
+              <div className="snap-skel-line" />
+              <div className="snap-skel-line" />
+              <div className="snap-skel-line snap-skel-line--short" />
+            </div>
+          ))}
+        </div>
       ) : snaps.length === 0 ? (
         hideEmpty ? null : (
           <div className="snap-empty">

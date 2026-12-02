@@ -114,9 +114,6 @@
     "title": "Puntos del canal",
     "subAll": "Se ganan en 3Speak y se gastan en predicciones e impulsos en los directos.",
     "keptUntil": "Se conservan hasta el {{date}}. Mira, chatea o transmite para no perderlos.",
-    "startsAt_one": "Todos empiezan con {{n}} punto.",
-    "startsAt_many": "Todos empiezan con {{n}} puntos.",
-    "startsAt_other": "Todos empiezan con {{n}} puntos.",
     "earnTitle": "Cómo ganar puntos",
     "earn": {
       "watch": "Ver un directo",
@@ -139,6 +136,7 @@
       "premiere": "Ver un estreno desde el inicio",
       "playlist": "Terminar una playlist",
       "first": "Tu primer video, Short, historia, podcast y directo",
+      "upload": "Publicar un video o Short",
       "storystreak": "Una historia 7 días seguidos",
       "challenge": "Una participación aprobada en un reto de Shorts",
       "challengewin": "Ganar el reto semanal de Shorts: la entrada aprobada con más tiempo de visualización único",
@@ -162,6 +160,7 @@
     },
     "rate": {
       "perMinute": "{{n}} por minuto",
+      "upload": "{{a}} por video, {{b}} por Short",
       "perWord": "{{n}} por palabra",
       "upTo": "Hasta {{n}}",
       "perDay": "{{n}} al día",
@@ -214,6 +213,7 @@
         "stream": "Tu primer directo",
         "any": "Una primera publicación"
       },
+      "upload": "Publicaste una subida",
       "reach": "Tu video llegó a muchos espectadores",
       "storystreak": "Historias 7 días seguidos",
       "challenge": "Participación en reto de Shorts aprobada",

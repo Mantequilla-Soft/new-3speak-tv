@@ -17,7 +17,7 @@ vi.mock('../../../src/utils/hiveNode', async (orig) => ({
 }))
 const { default: PointsTile } = await import('../../../src/components/Wallet/PointsTile.jsx')
 const { default: TrxHistory } = await import('../../../src/components/Wallet/TrxHistory.jsx')
-const { usePointsInfo } = await import('../../../src/components/Wallet/channelPoints.js')
+const { usePointsInfo, usePointsInfoStatus } = await import('../../../src/components/Wallet/channelPoints.js')
 
 const info = {
   account: 'badadib', balance: 4250, expiresAt: '2027-02-16T00:00:00.000Z', start: 1000, ttlDays: 90,
@@ -57,6 +57,13 @@ describe('the points tile: what the old points card said', () => {
     expect(screen.queryByText('Watched streams')).toBeNull()
   })
 
+  it('no expiry date and no "everyone starts with" line when nothing expires (new accounts start at 0)', () => {
+    openTile({ info: { ...info, balance: 0, start: 0, expiresAt: null } })
+    expect(screen.queryByText(/Kept until/)).toBeNull()
+    expect(screen.queryByText(/starts with/i)).toBeNull()
+    expect(screen.getByText(/Earned on 3Speak/)).toBeTruthy()
+  })
+
   it('its Points history button opens the movements', () => {
     const onShowHistory = vi.fn()
     openTile({ info, onShowHistory })
@@ -93,6 +100,33 @@ describe('usePointsInfo', () => {
     const { result } = renderHook(() => usePointsInfo('nobody'))
     await waitFor(() => expect(calls.length).toBeGreaterThan(0))
     expect(result.current).toBeNull()
+  })
+
+  it('with its status: loading until the first read is in, with or without points', async () => {
+    const found = renderHook(() => usePointsInfoStatus('badadib'))
+    expect(found.result.current).toEqual({ info: null, loading: true })
+    await waitFor(() => expect(found.result.current.info?.balance).toBe(4250))
+    expect(found.result.current.loading).toBe(false)
+
+    const none = renderHook(() => usePointsInfoStatus('nobody'))
+    expect(none.result.current.loading).toBe(true)
+    await waitFor(() => expect(none.result.current.loading).toBe(false))
+    expect(none.result.current.info).toBeNull()
+
+    expect(renderHook(() => usePointsInfoStatus(null)).result.current).toEqual({ info: null, loading: false })
+  })
+})
+
+describe('the points tile while its info loads', () => {
+  it('holds the row with a skeleton only while loading', () => {
+    const { container, unmount } = renderWithProviders(<PointsTile own info={null} loading />)
+    const skel = container.querySelector('.points-tile-skel')
+    expect(skel).not.toBeNull()
+    expect(skel.getAttribute('aria-busy')).toBe('true')
+    expect(screen.queryByRole('button')).toBeNull()
+    unmount()
+    const done = renderWithProviders(<PointsTile own info={null} loading={false} />)
+    expect(done.container.querySelector('.points-tile')).toBeNull()
   })
 })
 

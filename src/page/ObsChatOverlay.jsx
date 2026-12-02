@@ -9,6 +9,7 @@ import { CHECKER_URL } from "../utils/config";
 import { fetchBoostTotals } from "../utils/boostSummary";
 import { getPlayerUrl } from "../utils/playerUrl";
 import { Icon } from "../components/v2/Icon";
+import PremiumBadge from "../components/PremiumBadge/PremiumBadge";
 import "./ObsChatOverlay.scss";
 import mark from "../assets/image/3S_mark.svg";
 
@@ -251,7 +252,11 @@ function ChatLine({ msg, fade }) {
     <li className={`obs-chat__msg${fading ? " is-fading" : ""}`}>
       <Avatar msg={msg} />
       <span className="obs-chat__body">
-        <span className="obs-chat__name">{displayName(msg)}</span>
+        <span className="obs-chat__name">
+          {displayName(msg)}
+          {/* The sender's badge or Pro mark (guests have none). */}
+          <PremiumBadge username={String(msg.identity || "").replace(/~watch$/, "")} size={12} />
+        </span>
         <span className="obs-chat__text">{msg.text}</span>
       </span>
     </li>

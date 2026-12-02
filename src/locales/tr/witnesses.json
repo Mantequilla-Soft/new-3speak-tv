@@ -1,0 +1,74 @@
+{
+  "title": "Witness oylaması",
+  "menuEntry": "Witness oylaması",
+  "sub": "Witness’lar Hive’ı çalıştırır. Düğümünü, sürümünü ve fiyat beslemesini güncel tutan en fazla 30 kişiye oy ver.",
+  "loadFailed": "Witness’lar yüklenemedi.",
+  "signedOut": {
+    "title": "Oy vermek için giriş yap",
+    "body": "Witness’lara şimdiden göz atabilirsin. Oy vermek için Hive hesabın gerekli.",
+    "action": "Giriş yap"
+  },
+  "tabs": {
+    "label": "Witness listeleri",
+    "mine": "Oyların",
+    "inactive": "Pasif oylar",
+    "active": "Aktif witness’lar"
+  },
+  "proxy": {
+    "title": "Witness oyların @{{proxy}} hesabını izliyor",
+    "body": "Proxy ayarlıyken Hive senin yerine onun oylarını sayar. Kendin oy vermek için proxy’yi kaldır.",
+    "action": "Proxy’yi kaldır"
+  },
+  "mine": {
+    "removeInactive_one": "{{count}} pasif oyu kaldır",
+    "removeInactive_other": "{{count}} pasif oyu kaldır",
+    "empty": "Henüz hiçbir witness’a oy vermedin.",
+    "emptyPick": "Aktif witness’lar sekmesinden en fazla {{max}} tane seç."
+  },
+  "active": {
+    "search": "Witness bul",
+    "noMatch": "Eşleşen aktif witness yok."
+  },
+  "inactiveList": {
+    "empty": "Oylarının hiçbiri pasif bir witness’ta değil.",
+    "intro": "Bu witness’lar kendini kapattı veya 30 gündür blok üretmedi. Onlara verilen oy Hive’a bir şey katmaz."
+  },
+  "row": {
+    "position": "Sıra {{n}}",
+    "top20": "İlk 20",
+    "inactive": "Pasif",
+    "voted": "Oy verildi",
+    "versionHint": "Bu witness’ın çalıştırdığı Hive sürümü",
+    "feed": "Fiyat beslemesi {{when}}",
+    "noFeed": "Fiyat beslemesi yok",
+    "price": "${{price}}",
+    "votes": "{{mhp}} milyon HP oy",
+    "vote": "Oy ver",
+    "unvote": "Oyu kaldır",
+    "full": "{{max}} oyunun hepsini kullanıyorsun. Önce birini kaldır.",
+    "runBy": "Yöneten: @{{owner}}",
+    "more": "Daha fazla",
+    "less": "Daha az",
+    "post": "Witness yazısı"
+  },
+  "toast": {
+    "voted": "@{{name}} için oy verdin.",
+    "unvoted": "@{{name}} için oy kaldırıldı.",
+    "removedInactive_one": "Pasif bir witness’taki {{count}} oy kaldırıldı.",
+    "removedInactive_other": "Pasif witness’lardaki {{count}} oy kaldırıldı.",
+    "proxyCleared": "Proxy kaldırıldı. Kendi oyların yeniden sayılıyor.",
+    "failed": "Oy gönderilemedi. {{error}}"
+  },
+  "note": "Pasif, witness’ın kendini kapattığı veya 30 gündür blok üretmediği anlamına gelir. Sıra yalnızca aktif witness’ları sayar. Bir günden eski fiyat beslemesi daha koyu, bir haftadan eskisi kırmızı görünür.",
+  "prompt": {
+    "title": "Witness oyların",
+    "inactive_one": "Witness oylarından {{count}} tanesi aktif olmayan bir witness’a gidiyor.",
+    "inactive_other": "Witness oylarından {{count}} tanesi aktif olmayan witness’lara gidiyor.",
+    "unused": "{{max}} witness oyundan {{used}} tanesini kullanıyorsun.",
+    "what": "Witness’lar Hive’ı çalıştırır. Blokları üreten sunucuları işletir, her işlemi kontrol eder ve HBD faiz oranı gibi ayarları belirler.",
+    "why": "Onları hiçbir şirket seçmez. Hive Power sahipleri onlara oy verir ve Hive’ı merkeziyetsiz tutan budur. Aktif olmayan bir witness’a verilen ya da kullanılmayan bir oy, bu seçimi başkalarına bırakır.",
+    "everyVote": "Her oy önemli.",
+    "later": "Şimdi değil",
+    "check": "Oylarımı kontrol et"
+  }
+}
