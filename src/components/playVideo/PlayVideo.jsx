@@ -1505,6 +1505,18 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
     onClick: () => setIsTipModalOpen(true),
   };
 
+  // Hype: in the dock on a wide screen (owner 2026-12-02), in More on a phone
+  // (the phone dock stays five tiles).
+  const hypeTile = {
+    id: 'hype',
+    icon: 'local_fire_department',
+    label: reshareCount > 0 ? t('common.hype.withCount', { count: reshareCount }) : t('common.hype.hype'),
+    active: hasReshared,
+    disabled: hypeDisabled,
+    title: !authenticated ? t('common.hype.loginRequired') : hasReshared ? t('common.hype.hyped') : t('common.hype.title'),
+    onClick: handleReshare,
+  };
+
   const dockTiles = [
     {
       id: 'vote',
@@ -1528,6 +1540,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
     },
     // With a Share & earn pool, Share takes Reblog's place (Reblog stays in the share sheet).
     (!earnTile && reblogTile) || shareTile,
+    { ...hypeTile, wideOnly: true },
     {
       id: 'save',
       icon: 'bookmark',
@@ -1594,15 +1607,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
     downloadTile,
     !isLive && { id: 'react', icon: 'videocam', label: t('comments.section.reactTab'), title: t('player.controls.reactToMoment'), onClick: () => { openSide('discussion'); onReact?.(); } },
     titleMeta.hasSummary && { id: 'summary', icon: 'auto_awesome', label: t('watch.summary.title'), title: t('watch.summary.buttonTitle'), onClick: () => setSummaryOpen(true) },
-    {
-      id: 'hype',
-      icon: 'local_fire_department',
-      label: reshareCount > 0 ? t('common.hype.withCount', { count: reshareCount }) : t('common.hype.hype'),
-      active: hasReshared,
-      disabled: hypeDisabled,
-      title: !authenticated ? t('common.hype.loginRequired') : hasReshared ? t('common.hype.hyped') : t('common.hype.title'),
-      onClick: handleReshare,
-    },
+    { ...hypeTile, narrowOnly: true },
     loggedInOnChain && { id: 'promote', icon: 'rocket_launch', label: t('watch.actions.promote'), title: t('watch.actions.promoteTitle'), lock: lockProps, onClick: () => setPromoteOpen(true) },
     FEATURE_EDITOR && canRemixClip && {
       id: 'clip',

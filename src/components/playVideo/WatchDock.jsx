@@ -1,9 +1,28 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DockTile, Dialog, MenuRow } from '../v2/ui';
 import { Icon } from '../v2/Icon';
 import { cx } from '../v2/helpers';
 import './WatchDock.scss';
+
+// Room kept free at the window's bottom edge (the fixed "Powered by Hive" strip)
+// and top edge (the nav), and the gap between the tiles and the popover.
+const EDGE_BOTTOM = 56;
+const EDGE_TOP = 72;
+const GAP = 8;
+
+/**
+ * Where the popover goes: under the tiles when it fits there, else above them
+ * when there is more room above (owner 2026-12-02: with the page scrolled to
+ * the top it opened behind the bottom strip). `maxHeight` caps it to the room
+ * on the side it opens to; it scrolls inside then.
+ */
+export function popoverPlacement(anchor, menuHeight, viewportHeight) {
+  const below = viewportHeight - anchor.bottom - GAP - EDGE_BOTTOM;
+  const above = anchor.top - GAP - EDGE_TOP;
+  const up = menuHeight > below && above > below;
+  return { up, maxHeight: Math.max(160, Math.floor(up ? above : below)) };
+}
 
 // One action. `lock` (lockProps from PlayVideo) is spread last so a locked
 // action keeps its title and refuses the click with the reason.
@@ -31,7 +50,9 @@ const actionProps = (item, onClick) => ({
 export default function WatchDock({ tiles, moreTiles = [], moreRows = [], wide, className }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const [place, setPlace] = useState(null);
   const wrapRef = useRef(null);
+  const menuRef = useRef(null);
   const close = () => setOpen(false);
 
   // Popover: a click outside or Esc closes it. The sheet brings its own.
@@ -44,6 +65,24 @@ export default function WatchDock({ tiles, moreTiles = [], moreRows = [], wide, 
     return () => {
       document.removeEventListener('mousedown', onDown);
       document.removeEventListener('keydown', onKey);
+    };
+  }, [open, wide]);
+
+  // Measured before paint, so it never flashes on the wrong side.
+  useLayoutEffect(() => {
+    if (!open || !wide) { setPlace(null); return undefined; }
+    const measure = () => {
+      const anchor = wrapRef.current?.getBoundingClientRect();
+      const menuEl = menuRef.current;
+      if (!anchor || !menuEl) return;
+      setPlace(popoverPlacement(anchor, menuEl.scrollHeight, window.innerHeight));
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    window.addEventListener('scroll', measure, { passive: true });
+    return () => {
+      window.removeEventListener('resize', measure);
+      window.removeEventListener('scroll', measure);
     };
   }, [open, wide]);
 
@@ -124,7 +163,14 @@ export default function WatchDock({ tiles, moreTiles = [], moreRows = [], wide, 
         )}
       </div>
       {open && wide && (
-        <div className="v2-menu wv2-dock__menu" role="menu">{menu}</div>
+        <div
+          ref={menuRef}
+          className={cx('v2-menu wv2-dock__menu', place?.up && 'wv2-dock__menu--up')}
+          style={place ? { maxHeight: place.maxHeight } : undefined}
+          role="menu"
+        >
+          {menu}
+        </div>
       )}
       {!wide && (
         <Dialog open={open} onClose={close} title={t('spotlight.icons.plus')} closeLabel={t('common.actions.close')} className="wv2-more-sheet">
