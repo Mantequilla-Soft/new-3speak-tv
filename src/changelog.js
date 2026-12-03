@@ -18,6 +18,24 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.233',
+    category: 'shorts',
+    date: '2026-12-03',
+    summary: 'The emoji and GIF picker in Shorts comments now opens on top of the page, so it is never cut off.',
+  },
+  {
+    version: '2.0.232',
+    category: 'upload',
+    date: '2026-12-03',
+    summary: 'The thumbnail editor now has a Close button, and "Use this thumbnail" lights up once you change something.',
+  },
+  {
+    version: '2.0.231',
+    category: 'upload',
+    date: '2026-12-03',
+    summary: 'When a Short joins the weekly challenge, its challenge tag now stays pinned in the details until you switch the challenge off.',
+  },
+  {
     version: '2.0.230',
     category: 'general',
     date: '2026-12-03',
