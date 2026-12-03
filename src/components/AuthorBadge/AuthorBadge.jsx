@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useLayoutEffect, useRef } from 'react';
 import { useAvatarUrl } from '../../utils/avatarCache';
 import { Link, useNavigate } from 'react-router-dom';
 import { toastIn } from '../../utils/toast';
@@ -6,6 +6,8 @@ import { getFollowers, getRelationshipBetweenAccounts } from '../../hive-api/api
 import { followWithAioha, isLoggedIn } from '../../hive-api/aioha';
 import { useAppStore } from '../../lib/store';
 import PremiumBadge from '../PremiumBadge/PremiumBadge';
+import { useWornFrame } from '../../hooks/useCosmetics';
+import '../Shop/cosmetics.scss';
 import NotifyLevelButton from '../NotifyLevel/NotifyLevelButton';
 import { useTranslation } from 'react-i18next';
 import './AuthorBadge.scss';
@@ -128,29 +130,53 @@ function AuthorBadge({ author, onClick, followersCount, fetchFollowers, showFoll
   // A warm-up author has no Hive account, so no Hive avatar to request (it can only
   // 404): no name makes useAvatarUrl return the 3Speak mark straight away.
   const avatarUrl = useAvatarUrl(offChainAuthor ? null : author, 'small');
+  // The points shop frame the author wears (lib/cosmetics.js), as on their profile.
+  const frame = useWornFrame(offChainAuthor ? null : author);
+  // The frames with effects over the picture (flames, glitch...) are size
+  // containers (cosmetics.scss), so the wrapper cannot take its size from the
+  // picture: it copies the picture's size, whichever page stylesheet sets it.
+  const faceRef = useRef(null);
+  useLayoutEffect(() => {
+    const face = faceRef.current;
+    const pic = face?.querySelector('img');
+    if (!frame || !pic) return undefined;
+    const fit = () => {
+      face.style.width = `${pic.offsetWidth}px`;
+      face.style.height = `${pic.offsetHeight}px`;
+    };
+    fit();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(fit);
+    ro.observe(pic);
+    return () => ro.disconnect();
+  }, [frame]);
+
+  const img = (
+    <img
+      // Through the avatar cache, not straight at images.hive.blog: that proxy
+      // cannot read images.3speak.tv and answers with its own grey face at
+      // 200, so every new user whose picture we host appeared as a stranger in
+      // every comment thread. The cache resolves the real one in the
+      // background and re-renders when it lands.
+      src={avatarUrl}
+      alt=""
+      onError={(e) => {
+        // images.hive.blog answers an UNKNOWN account with a 500, not a
+        // placeholder, so anyone who has no Hive account yet renders as a
+        // broken image here. Fall back to the 3Speak mark.
+        //
+        // The data flag stops a loop if the fallback itself ever fails to
+        // load: without it onError would fire again on the new src forever.
+        if (e.currentTarget.dataset.fellBack) return;
+        e.currentTarget.dataset.fellBack = '1';
+        e.currentTarget.src = '/pwa-192x192.png';
+      }}
+    />
+  );
 
   const inner = (
     <>
-      <img
-        // Through the avatar cache, not straight at images.hive.blog: that proxy
-        // cannot read images.3speak.tv and answers with its own grey face at
-        // 200, so every new user whose picture we host appeared as a stranger in
-        // every comment thread. The cache resolves the real one in the
-        // background and re-renders when it lands.
-        src={avatarUrl}
-        alt=""
-        onError={(e) => {
-          // images.hive.blog answers an UNKNOWN account with a 500, not a
-          // placeholder, so anyone who has no Hive account yet renders as a
-          // broken image here. Fall back to the 3Speak mark.
-          //
-          // The data flag stops a loop if the fallback itself ever fails to
-          // load: without it onError would fire again on the new src forever.
-          if (e.currentTarget.dataset.fellBack) return;
-          e.currentTarget.dataset.fellBack = '1';
-          e.currentTarget.src = '/pwa-192x192.png';
-        }}
-      />
+      {frame ? <span ref={faceRef} className={`author-badge-face avatar-frame is-${frame}`}>{img}</span> : img}
       <div className="author-text">
         <span className="author-name-row">
           {/* The bare name, as every board draws it (02 creator chip and

@@ -13,6 +13,7 @@ vi.mock('../../../src/hooks/usePremiumStatus', () => ({ usePremiumBadge: (u) => 
 const { default: PremiumBadge } = await import('../../../src/components/PremiumBadge/PremiumBadge.jsx')
 const { default: AvatarBadge } = await import('../../../src/components/HiveAvatar/AvatarBadge.jsx')
 const { notifyCosmeticsChanged } = await import('../../../src/lib/cosmetics.js')
+const { default: AuthorBadge } = await import('../../../src/components/AuthorBadge/AuthorBadge.jsx')
 
 let worn
 let reads
@@ -48,5 +49,22 @@ describe('the avatar mark', () => {
     worn = { fan: { badge: 'badge-octopus' } }
     act(() => { notifyCosmeticsChanged('fan') })
     await waitFor(() => expect(screen.getByRole('img', { name: 'Octopus' })).toBeTruthy())
+  })
+
+  it('the author chip rings the picture with the frame the author wears, from the same roster', async () => {
+    const { container } = renderWithProviders(<>
+      <AuthorBadge author="fan" />
+      <AuthorBadge author="plain" />
+    </>)
+    await waitFor(() => expect(container.querySelector('.author-badge-face')).not.toBeNull())
+    const faces = container.querySelectorAll('.author-badge-face')
+    expect(faces).toHaveLength(1)
+    expect(faces[0]).toHaveClass('avatar-frame', 'is-gold')
+    expect(faces[0].querySelector('img')).not.toBeNull()
+    expect(container.querySelectorAll('.author-badge-link > img')).toHaveLength(1) // plain: the bare picture
+    expect(reads).toBe(1)
+    worn = { fan: { frame: 'frame-anim-flames' } }
+    act(() => { notifyCosmeticsChanged('fan') })
+    await waitFor(() => expect(container.querySelector('.author-badge-face')).toHaveClass('is-anim-flames'))
   })
 })
