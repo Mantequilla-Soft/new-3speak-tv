@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.230',
+    category: 'general',
+    date: '2026-12-03',
+    summary: "Accounts on Hive's official blacklist are now hidden everywhere on 3Speak: videos, Shorts, comments, profiles, chat and more.",
+  },
+  {
     version: '2.0.229',
     category: 'watch',
     date: '2026-12-02',
