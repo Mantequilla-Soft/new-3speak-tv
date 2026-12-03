@@ -112,6 +112,27 @@ describe('points history: the earn kinds', () => {
     expect(screen.getByText('Won the weekly Shorts challenge')).toBeInTheDocument()
   })
 
+  it('3SP moved on Magi outside 3Speak reads as a DEX trade or a Magi transfer', async () => {
+    items = [
+      row('1', 'magi', 'dex', 3279),
+      row('2', 'magi', 'dex', -400),
+      row('3', 'magi', 'alice', 50),
+      row('4', 'magi', 'bob', -20),
+      row('5', 'magi', 'contract:vsc1BirUSGK2jm1zDQgVmuUysJ8UFKnTrnGXQf', 7),
+    ]
+    renderWithProviders(<PointsHistory user="badadib" ttlDays={90} />)
+    expect(await screen.findByText('Bought on the Magi DEX')).toBeInTheDocument()
+    expect(within(rowOf('Bought on the Magi DEX')).getByText('+3,279')).toBeInTheDocument()
+    expect(within(rowOf('Bought on the Magi DEX')).queryByRole('link')).toBeNull()
+    expect(screen.getByText('Sold or moved to the Magi DEX')).toBeInTheDocument()
+    expect(within(rowOf('From @alice on Magi')).getByRole('link', { name: 'Open profile' }).getAttribute('href')).toBe('/@alice')
+    expect(screen.getByText('Sent to @bob on Magi')).toBeInTheDocument()
+    expect(screen.getByText('Received on Magi')).toBeInTheDocument()
+    expect(icons.has(POINTS_KIND.magi.icon)).toBe(true)
+    expect(i18n.exists('wallet.points.history.magi')).toBe(true)
+    expect(pointsRefLink({ kind: 'magi', ref: 'dex' })).toBeNull()
+  })
+
   it('pointsRefLink only links refs that look like what the kind names', () => {
     expect(pointsRefLink({ kind: 'reach', ref: 'badadib/a-post' })).toEqual({ type: 'post', author: 'badadib', permlink: 'a-post' })
     expect(pointsRefLink({ kind: 'reach', ref: 'reach:badadib/a-post' })).toBeNull()
