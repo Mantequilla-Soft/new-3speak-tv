@@ -10,6 +10,7 @@
  */
 
 import { t } from '../../i18n';
+import { isBlacklistedItem } from '../../utils/hiveBlacklist';
 import { toastIn } from '../../utils/toast';
 
 // localStorage, so the player comes back after the browser was closed: the
@@ -51,10 +52,12 @@ function loadInitial() {
   try {
     const now = readKey(LS_NOW_KEY);
     const q = readKey(LS_QUEUE_KEY);
-    const track = now ? JSON.parse(now) : null;
+    // Saved before an account went on @hiveio's blacklist: not restored.
+    const parsed = now ? JSON.parse(now) : null;
+    const track = parsed && !isBlacklistedItem(parsed) ? parsed : null;
     const pos = track ? JSON.parse(localStorage.getItem(LS_POS_KEY) || 'null') : null;
     const at = pos?.id === track?._id && Number.isFinite(pos?.t) ? pos.t : 0;
-    const saved = q ? JSON.parse(q) : [];
+    const saved = (q ? JSON.parse(q) : []).filter((i) => !isBlacklistedItem(i));
     // A queue saved by an older build may not hold the playing track: it leads.
     const queue = track && !saved.some((i) => i._id === track._id) ? [track, ...saved] : saved;
     if (queue !== saved) persistQueue(queue);

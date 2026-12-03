@@ -3,6 +3,8 @@ import './polyfills';
 // Second: route checker calls to the fastest checker instance for this viewer
 // (checker.3speak.tv / checker-us.3speak.tv ...), see utils/checkerHost.js.
 import './checkerRouting';
+// Third: hide the accounts on @hiveio's blacklist from every answer the app gets.
+import './hiveBlacklistRouting';
 
 // Dev (preview.3speak.tv) is served live by the Vite dev server and registers
 // NO service worker. But a stale SW from this origin's previous static (dist)
