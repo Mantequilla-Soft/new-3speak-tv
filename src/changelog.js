@@ -18,6 +18,24 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.236',
+    category: 'general',
+    date: '2026-12-03',
+    summary: 'Avatar frames from the points shop now show on creator chips across the site, including Shorts.',
+  },
+  {
+    version: '2.0.235',
+    category: 'account',
+    date: '2026-12-03',
+    summary: 'Your points balance updates when you come back to the tab.',
+  },
+  {
+    version: '2.0.234',
+    category: 'account',
+    date: '2026-12-03',
+    summary: '3SP you buy on the Magi DEX or get from a Magi wallet now show in your points balance and history.',
+  },
+  {
     version: '2.0.233',
     category: 'shorts',
     date: '2026-12-03',
