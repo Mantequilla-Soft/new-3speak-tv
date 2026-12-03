@@ -70,6 +70,18 @@ describe('EmbedDetails: weekly Shorts challenge', () => {
     expect(sessionStorage.getItem('3speak-challenge-join')).toBeNull()
   })
 
+  it('keeps the tag pinned while joined: typing other tags never drops it', async () => {
+    m.ctx.tagsPreview = ['challenge2026w48']
+    const { user } = mount()
+    await screen.findByRole('switch', { name: "Join this week's challenge" })
+    await user.click(screen.getByRole('button', { name: /Tags/ }))
+    const field = await screen.findByLabelText(/Tag/, { selector: 'input' })
+    expect(field).toHaveValue('')
+    expect(screen.getByTitle(/Needed for the challenge/)).toHaveTextContent('challenge2026w48')
+    await user.type(field, 'c')
+    expect(tagCalls().at(-1)).toEqual(['c', 'challenge2026w48'])
+  })
+
   it('is not offered for a 24h Story or a normal video', async () => {
     m.ctx.isStory = true
     const { unmount } = mount()

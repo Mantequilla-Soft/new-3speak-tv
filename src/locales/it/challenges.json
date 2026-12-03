@@ -29,6 +29,7 @@
   "detailsSwitch": "Partecipa alla sfida di questa settimana",
   "detailsSwitchHint": "\"{{title}}\": aggiunge #{{tag}}. Dopo il controllo del team, il tuo Short compare nella pagina della sfida.",
   "detailsSee": "Vedi la sfida",
+  "tagPinned": "Serve per la sfida. Disattiva l'interruttore della sfida per rimuoverlo.",
   "uploadBanner": "Sfida Short di questa settimana: {{title}}",
   "uploadBannerAction": "Scopri",
   "homeStrip": "<b>{{title}}</b> è la sfida Short di questa settimana",

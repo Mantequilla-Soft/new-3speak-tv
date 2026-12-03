@@ -27,6 +27,7 @@
   "detailsSwitch": "Bei der Challenge dieser Woche mitmachen",
   "detailsSwitchHint": "\"{{title}}\": fügt #{{tag}} hinzu. Sobald das Team dein Short geprüft hat, erscheint es auf der Challenge-Seite.",
   "detailsSee": "Zur Challenge",
+  "tagPinned": "Für die Challenge nötig. Zum Entfernen den Challenge-Schalter ausschalten.",
   "uploadBanner": "Shorts-Challenge dieser Woche: {{title}}",
   "uploadBannerAction": "Ansehen",
   "homeStrip": "<b>{{title}}</b> ist die Shorts-Challenge dieser Woche",

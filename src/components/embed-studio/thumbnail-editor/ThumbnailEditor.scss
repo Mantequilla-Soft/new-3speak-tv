@@ -773,6 +773,9 @@ $gap: 10px;
   align-items: center;
   gap: 8px;
   margin-top: 14px;
+
+  .thumb-modal__close { flex: none; }
+  .thumb-btn--primary { flex: 1 1 auto; min-width: 0; }
 }
 
 // The panel is narrow: labels over their controls.

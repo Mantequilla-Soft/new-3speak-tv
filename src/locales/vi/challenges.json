@@ -25,6 +25,7 @@
   "detailsSwitch": "Tham gia thử thách tuần này",
   "detailsSwitchHint": "\"{{title}}\": thêm #{{tag}}. Sau khi đội ngũ kiểm tra, Short của bạn sẽ hiện trên trang thử thách.",
   "detailsSee": "Xem thử thách",
+  "tagPinned": "Cần cho thử thách. Tắt công tắc thử thách để gỡ thẻ này.",
   "uploadBanner": "Thử thách Shorts tuần này: {{title}}",
   "uploadBannerAction": "Xem ngay",
   "homeStrip": "<b>{{title}}</b> là thử thách Shorts tuần này",

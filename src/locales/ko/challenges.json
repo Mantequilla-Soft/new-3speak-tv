@@ -25,6 +25,7 @@
   "detailsSwitch": "이번 주 챌린지 참여",
   "detailsSwitchHint": "\"{{title}}\": #{{tag}}를 추가해요. 팀이 확인하면 쇼츠가 챌린지 페이지에 표시돼요.",
   "detailsSee": "챌린지 보기",
+  "tagPinned": "챌린지에 필요해요. 없애려면 챌린지 스위치를 끄세요.",
   "uploadBanner": "이번 주 쇼츠 챌린지: {{title}}",
   "uploadBannerAction": "보기",
   "homeStrip": "이번 주 쇼츠 챌린지는 <b>{{title}}</b>",

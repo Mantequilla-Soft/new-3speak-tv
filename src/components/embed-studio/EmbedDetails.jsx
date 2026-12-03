@@ -418,8 +418,13 @@ function EmbedDetails() {
     ? (community || 'hive-181335')
     : (community?.name || 'hive-181335');
   const autoTags = fromStories ? ['hive-181335'] : [communityTag];
-  const maxUserTags = Math.max(0, 10 - autoTags.length);
-  const allTags = [...autoTags, ...tagsPreview.filter((tag) => !autoTags.includes(tag))];
+  // A Short that joins this week's challenge keeps its tag pinned like the
+  // community one: the tag field never holds it, so typing there must not drop
+  // it. Only the challenge switch takes it off.
+  const challengeTag = inChallenge ? challenge.tag : null;
+  const pinnedTags = challengeTag ? [...autoTags, challengeTag] : autoTags;
+  const maxUserTags = Math.max(0, 10 - pinnedTags.length);
+  const allTags = [...pinnedTags, ...tagsPreview.filter((tag) => !pinnedTags.includes(tag))];
 
   const handleTagChange = (e) => {
     const value = e.target.value.toLowerCase();
@@ -429,7 +434,7 @@ function EmbedDetails() {
       .split(/\s+/)
       .filter(Boolean);
 
-    const uniqueTags = [...new Set(tags)].filter((tag) => !autoTags.includes(tag));
+    const uniqueTags = [...new Set(tags)].filter((tag) => !pinnedTags.includes(tag));
 
     if (uniqueTags.length > maxUserTags) {
       toast.error(t('upload.details.errors.tooManyTags', { max: maxUserTags }));
@@ -437,7 +442,7 @@ function EmbedDetails() {
     }
 
     setTagsInputValue(value);
-    setTagsPreview(uniqueTags);
+    setTagsPreview(challengeTag ? [...uniqueTags, challengeTag] : uniqueTags);
   };
 
   // The Schedule row opens the 17d sheet on the chosen time, or the earliest
@@ -961,16 +966,20 @@ function EmbedDetails() {
               {/* The community (and 'short' for shorts) is added automatically —
                   shown here as a pinned tag and counted toward the 10-tag limit. */}
               <div className="preview-tags">
-                <span>{allTags.map((item, index) => (
-                  <span
-                    className={`item${index < autoTags.length ? ' item--auto' : ''}`}
-                    key={index}
-                    title={index < autoTags.length ? t('upload.details.addedAutomatically') : undefined}
-                  >
-                    {index < autoTags.length && <Icon name="groups" size={14} />}
-                    {item}
-                  </span>
-                ))}</span>
+                <span>{allTags.map((item, index) => {
+                  const pinned = index < pinnedTags.length;
+                  const isChallenge = pinned && item === challengeTag;
+                  return (
+                    <span
+                      className={`item${pinned ? ' item--auto' : ''}`}
+                      key={index}
+                      title={isChallenge ? t('challenges.tagPinned') : pinned ? t('upload.details.addedAutomatically') : undefined}
+                    >
+                      {pinned && <Icon name={isChallenge ? 'emoji_events' : 'groups'} size={14} />}
+                      {item}
+                    </span>
+                  );
+                })}</span>
               </div>
             </div>
           </SettingSheet>

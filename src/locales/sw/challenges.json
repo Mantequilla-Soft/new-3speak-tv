@@ -27,6 +27,7 @@
   "detailsSwitch": "Jiunge na changamoto ya wiki hii",
   "detailsSwitchHint": "\"{{title}}\": inaongeza #{{tag}}. Timu ikishaikagua, Short yako itaonekana kwenye ukurasa wa changamoto.",
   "detailsSee": "Tazama changamoto",
+  "tagPinned": "Inahitajika kwa changamoto. Zima swichi ya changamoto ili kuiondoa.",
   "uploadBanner": "Changamoto ya Shorts ya wiki hii: {{title}}",
   "uploadBannerAction": "Tazama",
   "homeStrip": "<b>{{title}}</b> ndiyo changamoto ya Shorts ya wiki hii",

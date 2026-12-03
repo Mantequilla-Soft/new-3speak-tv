@@ -40,11 +40,19 @@ function open(props = {}) {
 }
 
 describe('ThumbnailEditorModal', () => {
-  it('is the video thumbnail editor by default: Use thumbnail closes', async () => {
-    const { user, onClose } = open()
+  it('is the video thumbnail editor by default: Use thumbnail closes once edited', async () => {
+    const { user, onClose } = open({ canReset: true })
     const dialog = screen.getByRole('dialog')
     expect(dialog.className).not.toMatch(/thumb-modal--square/)
     await user.click(screen.getByRole('button', { name: 'Use thumbnail' }))
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('keeps Use thumbnail off until something changed; Close always leaves', async () => {
+    const { user, onClose } = open()
+    expect(screen.getByRole('button', { name: 'Use thumbnail' })).toBeDisabled()
+    const footerClose = screen.getAllByRole('button', { name: 'Close' }).find((b) => b.classList.contains('thumb-modal__close'))
+    await user.click(footerClose)
     expect(onClose).toHaveBeenCalledTimes(1)
   })
 
