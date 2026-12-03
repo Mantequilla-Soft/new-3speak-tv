@@ -27,6 +27,7 @@
   "detailsSwitch": "Bu haftanın meydan okumasına katıl",
   "detailsSwitchHint": "\"{{title}}\": #{{tag}} ekler. Ekip kontrol ettikten sonra Short'un meydan okuma sayfasında görünür.",
   "detailsSee": "Meydan okumayı gör",
+  "tagPinned": "Meydan okuma için gerekli. Kaldırmak için meydan okuma anahtarını kapat.",
   "uploadBanner": "Bu haftanın Shorts meydan okuması: {{title}}",
   "uploadBannerAction": "Gör",
   "homeStrip": "Bu haftanın Shorts meydan okuması: <b>{{title}}</b>",

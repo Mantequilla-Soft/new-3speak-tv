@@ -20,6 +20,7 @@
  * muted for themselves.
  */
 import { CHECKER_URL } from './config';
+import { isBlacklisted } from './hiveBlacklist';
 
 const cache = new Map(); // username(lc) -> { hidden: bool, muted: bool, at: ms }
 const CACHE_MS = 5 * 60 * 1000;
@@ -152,6 +153,8 @@ export async function markAndDropMuted(content, opts) {
 /** Is a single username a hidden creator? (used by the profile gate) */
 export async function isCreatorHidden(username) {
   if (!username) return false;
+  // On @hiveio's blacklist: hidden everywhere, no checker call needed.
+  if (isBlacklisted(username)) return true;
   const set = await batchCheckHidden([username]);
   return set.has(String(username).toLowerCase());
 }

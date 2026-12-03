@@ -27,7 +27,9 @@
       "boosts_given": "Надіслані бусти",
       "boost_amount_given": "Надіслана сума",
       "story_uploads": "Історії",
-      "story_streak": "Серія історій"
+      "story_streak": "Серія історій",
+      "points_balance": "Баланс балів",
+      "points_earned": "Зароблені бали"
     },
     "metricsInSentence": {
       "video_uploads": "відео",
@@ -44,7 +46,9 @@
       "boosts_given": "надіслані бусти",
       "boost_amount_given": "надіслана сума",
       "story_uploads": "історії",
-      "story_streak": "серія історій"
+      "story_streak": "серія історій",
+      "points_balance": "бали",
+      "points_earned": "бали"
     },
     "blurbs": {
       "video_uploads": "Завантажені відео",
@@ -61,7 +65,9 @@
       "boosts_given": "Бусти, які вони надіслали іншим стрімерам",
       "boost_amount_given": "Загальна сума бустів, які вони надіслали",
       "story_uploads": "Опубліковані історії",
-      "story_streak": "Найбільше днів поспіль з історією"
+      "story_streak": "Найбільше днів поспіль з історією",
+      "points_balance": "Бали, які в них є зараз, однакові для будь-якого періоду",
+      "points_earned": "Бали, зароблені за цей період, без балів, надісланих їм"
     },
     "blurbsInSentence": {
       "video_uploads": "завантажені відео",
@@ -78,12 +84,15 @@
       "boosts_given": "бусти, надіслані іншим стрімерам",
       "boost_amount_given": "загальна сума надісланих бустів",
       "story_uploads": "опубліковані історії",
-      "story_streak": "найбільше днів поспіль з історією"
+      "story_streak": "найбільше днів поспіль з історією",
+      "points_balance": "бали, які в них є зараз, однакові для будь-якого періоду",
+      "points_earned": "бали, зароблені за цей період, без балів, надісланих їм"
     },
     "groups": {
       "video": "Відео",
       "streaming": "Трансляції",
-      "stories": "Історії"
+      "stories": "Історії",
+      "points": "Бали"
     },
     "badgeNouns": {
       "video_uploads": "Відео",

@@ -25,8 +25,9 @@ import './Recap.scss';
 const WINDOW = '365d';
 const DAYS = 365;
 // Boards a "best spot" can come from. Streaming boards stay out: they are not
-// offered on the leaderboard either.
-const RANKED = METRICS.filter((m) => !['Streaming'].includes(m.group));
+// offered on the leaderboard either. Points boards too: the recap is about
+// what was made and watched.
+const RANKED = METRICS.filter((m) => !['Streaming', 'Points'].includes(m.group));
 // TEMPORARY (2026-10-30): accounts that may open other people's recaps while
 // the slides are being tested. REMOVE before the recap goes to production.
 const RECAP_TESTERS = ['tibfox'];

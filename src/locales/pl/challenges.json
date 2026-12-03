@@ -31,6 +31,7 @@
   "detailsSwitch": "Dołącz do wyzwania tygodnia",
   "detailsSwitchHint": "\"{{title}}\": dodaje #{{tag}}. Gdy zespół sprawdzi Twojego Shorta, pojawi się on na stronie wyzwania.",
   "detailsSee": "Zobacz wyzwanie",
+  "tagPinned": "Potrzebny do wyzwania. Wyłącz przełącznik wyzwania, aby go usunąć.",
   "uploadBanner": "Wyzwanie Shorts w tym tygodniu: {{title}}",
   "uploadBannerAction": "Zobacz",
   "homeStrip": "<b>{{title}}</b> to wyzwanie Shorts w tym tygodniu",

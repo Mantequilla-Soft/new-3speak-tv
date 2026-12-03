@@ -25,6 +25,7 @@
   "detailsSwitch": "เข้าร่วมชาเลนจ์สัปดาห์นี้",
   "detailsSwitchHint": "\"{{title}}\": เพิ่ม #{{tag}} เมื่อทีมตรวจแล้ว Short ของคุณจะแสดงในหน้าชาเลนจ์",
   "detailsSee": "ดูชาเลนจ์",
+  "tagPinned": "จำเป็นสำหรับชาเลนจ์ ปิดสวิตช์ชาเลนจ์เพื่อลบออก",
   "uploadBanner": "ชาเลนจ์ Shorts สัปดาห์นี้: {{title}}",
   "uploadBannerAction": "ดูเลย",
   "homeStrip": "<b>{{title}}</b> คือชาเลนจ์ Shorts ประจำสัปดาห์นี้",

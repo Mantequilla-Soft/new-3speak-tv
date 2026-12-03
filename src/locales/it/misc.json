@@ -27,7 +27,9 @@
       "boosts_given": "Boost inviati",
       "boost_amount_given": "Importo inviato",
       "story_uploads": "Storie",
-      "story_streak": "Serie di storie"
+      "story_streak": "Serie di storie",
+      "points_balance": "Saldo punti",
+      "points_earned": "Punti guadagnati"
     },
     "metricsInSentence": {
       "video_uploads": "video",
@@ -44,7 +46,9 @@
       "boosts_given": "boost inviati",
       "boost_amount_given": "importo inviato",
       "story_uploads": "storie",
-      "story_streak": "serie di storie"
+      "story_streak": "serie di storie",
+      "points_balance": "punti",
+      "points_earned": "punti"
     },
     "blurbs": {
       "video_uploads": "Video caricati",
@@ -61,7 +65,9 @@
       "boosts_given": "Boost inviati ad altri streamer",
       "boost_amount_given": "Importo totale dei boost inviati",
       "story_uploads": "Storie pubblicate",
-      "story_streak": "Più giorni di fila con una storia"
+      "story_streak": "Più giorni di fila con una storia",
+      "points_balance": "Punti posseduti in questo momento, uguali in ogni periodo",
+      "points_earned": "Punti guadagnati in questo periodo, senza contare i punti ricevuti da altri"
     },
     "blurbsInSentence": {
       "video_uploads": "video caricati",
@@ -78,12 +84,15 @@
       "boosts_given": "boost inviati ad altri streamer",
       "boost_amount_given": "importo totale dei boost inviati",
       "story_uploads": "storie pubblicate",
-      "story_streak": "più giorni di fila con una storia"
+      "story_streak": "più giorni di fila con una storia",
+      "points_balance": "punti posseduti in questo momento, uguali in ogni periodo",
+      "points_earned": "punti guadagnati in questo periodo, senza contare i punti ricevuti da altri"
     },
     "groups": {
       "video": "Video",
       "streaming": "Streaming",
-      "stories": "Storie"
+      "stories": "Storie",
+      "points": "Punti"
     },
     "badgeNouns": {
       "video_uploads": "Video",

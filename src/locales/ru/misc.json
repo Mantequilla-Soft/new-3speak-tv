@@ -27,7 +27,9 @@
       "boosts_given": "Отправленные бусты",
       "boost_amount_given": "Отправленная сумма",
       "story_uploads": "Истории",
-      "story_streak": "Серия историй"
+      "story_streak": "Серия историй",
+      "points_balance": "Баланс очков",
+      "points_earned": "Заработанные очки"
     },
     "metricsInSentence": {
       "video_uploads": "видео",
@@ -44,7 +46,9 @@
       "boosts_given": "отправленные бусты",
       "boost_amount_given": "отправленная сумма",
       "story_uploads": "истории",
-      "story_streak": "серия историй"
+      "story_streak": "серия историй",
+      "points_balance": "очки",
+      "points_earned": "очки"
     },
     "blurbs": {
       "video_uploads": "Загружено видео",
@@ -61,7 +65,9 @@
       "boosts_given": "Бусты, которые они отправили другим стримерам",
       "boost_amount_given": "Общая сумма отправленных ими бустов",
       "story_uploads": "Опубликованные истории",
-      "story_streak": "Больше всего дней подряд с историей"
+      "story_streak": "Больше всего дней подряд с историей",
+      "points_balance": "Очки, которые есть у них сейчас, одинаково в любом периоде",
+      "points_earned": "Очки, заработанные за этот период, без очков, полученных от других"
     },
     "blurbsInSentence": {
       "video_uploads": "загружено видео",
@@ -78,12 +84,15 @@
       "boosts_given": "бусты, которые они отправили другим стримерам",
       "boost_amount_given": "общая сумма отправленных ими бустов",
       "story_uploads": "опубликованные истории",
-      "story_streak": "больше всего дней подряд с историей"
+      "story_streak": "больше всего дней подряд с историей",
+      "points_balance": "очки, которые есть у них сейчас, одинаково в любом периоде",
+      "points_earned": "очки, заработанные за этот период, без очков, полученных от других"
     },
     "groups": {
       "video": "Видео",
       "streaming": "Эфиры",
-      "stories": "Истории"
+      "stories": "Истории",
+      "points": "Очки"
     },
     "badgeNouns": {
       "video_uploads": "Видео",

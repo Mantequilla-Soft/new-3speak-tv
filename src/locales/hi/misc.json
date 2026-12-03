@@ -27,7 +27,9 @@
       "boosts_given": "दिए गए बूस्ट",
       "boost_amount_given": "दी गई राशि",
       "story_uploads": "स्टोरीज़",
-      "story_streak": "स्टोरी स्ट्रीक"
+      "story_streak": "स्टोरी स्ट्रीक",
+      "points_balance": "पॉइंट बैलेंस",
+      "points_earned": "कमाए गए पॉइंट"
     },
     "metricsInSentence": {
       "video_uploads": "वीडियो",
@@ -44,7 +46,9 @@
       "boosts_given": "दिए गए बूस्ट",
       "boost_amount_given": "दी गई राशि",
       "story_uploads": "स्टोरीज़",
-      "story_streak": "स्टोरी स्ट्रीक"
+      "story_streak": "स्टोरी स्ट्रीक",
+      "points_balance": "पॉइंट",
+      "points_earned": "पॉइंट"
     },
     "blurbs": {
       "video_uploads": "अपलोड किए गए वीडियो",
@@ -61,7 +65,9 @@
       "boosts_given": "उनके द्वारा दूसरे स्ट्रीमर्स को भेजे गए बूस्ट",
       "boost_amount_given": "उनके द्वारा दिए गए बूस्ट की कुल राशि",
       "story_uploads": "पोस्ट की गई स्टोरीज़",
-      "story_streak": "लगातार सबसे ज़्यादा दिन स्टोरी के साथ"
+      "story_streak": "लगातार सबसे ज़्यादा दिन स्टोरी के साथ",
+      "points_balance": "अभी उनके पास मौजूद पॉइंट, हर समय सीमा में एक जैसे",
+      "points_earned": "इस समय सीमा में कमाए गए पॉइंट, उन्हें भेजे गए पॉइंट शामिल नहीं"
     },
     "blurbsInSentence": {
       "video_uploads": "अपलोड किए गए वीडियो",
@@ -78,12 +84,15 @@
       "boosts_given": "उनके द्वारा दूसरे स्ट्रीमर्स को भेजे गए बूस्ट",
       "boost_amount_given": "उनके द्वारा दिए गए बूस्ट की कुल राशि",
       "story_uploads": "पोस्ट की गई स्टोरीज़",
-      "story_streak": "लगातार सबसे ज़्यादा दिन स्टोरी के साथ"
+      "story_streak": "लगातार सबसे ज़्यादा दिन स्टोरी के साथ",
+      "points_balance": "अभी उनके पास मौजूद पॉइंट, हर समय सीमा में एक जैसे",
+      "points_earned": "इस समय सीमा में कमाए गए पॉइंट, उन्हें भेजे गए पॉइंट शामिल नहीं"
     },
     "groups": {
       "video": "वीडियो",
       "streaming": "स्ट्रीमिंग",
-      "stories": "स्टोरीज़"
+      "stories": "स्टोरीज़",
+      "points": "पॉइंट"
     },
     "badgeNouns": {
       "video_uploads": "वीडियो",

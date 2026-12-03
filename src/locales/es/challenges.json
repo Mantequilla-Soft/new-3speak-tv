@@ -29,6 +29,7 @@
   "detailsSwitch": "Participar en el reto de esta semana",
   "detailsSwitchHint": "\"{{title}}\": añade #{{tag}}. Cuando el equipo lo revise, tu Short aparecerá en la página del reto.",
   "detailsSee": "Ver el reto",
+  "tagPinned": "Necesaria para el reto. Desactiva el interruptor del reto para quitarla.",
   "uploadBanner": "Reto de Shorts de esta semana: {{title}}",
   "uploadBannerAction": "Verlo",
   "homeStrip": "<b>{{title}}</b> es el reto de Shorts de esta semana",

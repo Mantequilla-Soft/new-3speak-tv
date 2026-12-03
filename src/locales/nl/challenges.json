@@ -27,6 +27,7 @@
   "detailsSwitch": "Doe mee met de challenge van deze week",
   "detailsSwitchHint": "\"{{title}}\": voegt #{{tag}} toe. Zodra het team je Short heeft gecontroleerd, verschijnt hij op de challenge-pagina.",
   "detailsSee": "Bekijk de challenge",
+  "tagPinned": "Nodig voor de challenge. Zet de challenge-schakelaar uit om hem te verwijderen.",
   "uploadBanner": "Shorts-challenge van deze week: {{title}}",
   "uploadBannerAction": "Bekijken",
   "homeStrip": "<b>{{title}}</b> is de Shorts-challenge van deze week",

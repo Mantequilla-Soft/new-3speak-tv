@@ -25,6 +25,7 @@
   "detailsSwitch": "参加本周挑战",
   "detailsSwitchHint": "“{{title}}”：添加 #{{tag}}。团队审核后，你的短视频会显示在挑战页面上。",
   "detailsSee": "查看挑战",
+  "tagPinned": "参加挑战需要此标签。关闭挑战开关即可移除。",
   "uploadBanner": "本周短视频挑战：{{title}}",
   "uploadBannerAction": "查看",
   "homeStrip": "本周短视频挑战：<b>{{title}}</b>",

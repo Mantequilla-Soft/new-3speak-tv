@@ -4848,7 +4848,7 @@ const VideoShort = () => {
           toHtml={shortsCommentPreviewHtml}
           previewMarkdownClass="commentText"
           toolsClassName={`commentInputTools${newComment ? ' is-shown' : ''}`}
-          pickerProps={{ align: 'right', openDirection: 'up' }}
+          pickerProps={{ align: 'left', openDirection: 'up', portal: true }}
           // A poll goes on Hive: not on a warm-up Short.
           polls={!currentVideo._incubation}
           onSubmit={({ meta }) => handlePostComment(currentVideo.author, currentVideo.hivePermlink || currentVideo.permlink, newComment, false, !!currentVideo._incubation, meta)}
@@ -4896,7 +4896,7 @@ const VideoShort = () => {
           // A one-line bar: no poll or full editor here (the comments panel has them).
           expandable={false}
           toHtml={null}
-          pickerProps={{ align: 'right', openDirection: 'up' }}
+          pickerProps={{ align: 'right', openDirection: 'up', portal: true }}
           onSubmit={({ meta }) => handlePostComment(currentVideo.author, currentVideo.hivePermlink || currentVideo.permlink, newComment, false, !!currentVideo._incubation, meta)}
           submitting={postingComment}
           submitClassName="sendCommentBtn"
@@ -5114,7 +5114,7 @@ export const CommentItem = ({
                 autoFocus
                 toHtml={shortsCommentPreviewHtml}
                 previewMarkdownClass="commentText"
-                pickerProps={{ align: 'left', openDirection: 'up' }}
+                pickerProps={{ align: 'left', openDirection: 'up', portal: true }}
                 // A poll goes on Hive: not under an off-chain comment.
                 polls={comment.onChain !== false}
                 onCancel={() => setActiveReply(null)}

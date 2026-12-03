@@ -27,6 +27,7 @@
   "detailsSwitch": "इस हफ़्ते के चैलेंज में हिस्सा लें",
   "detailsSwitchHint": "\"{{title}}\": #{{tag}} जोड़ता है। टीम के जाँचने के बाद आपका Short चैलेंज पेज पर दिखेगा।",
   "detailsSee": "चैलेंज देखें",
+  "tagPinned": "चैलेंज के लिए ज़रूरी है। हटाने के लिए चैलेंज स्विच बंद करें।",
   "uploadBanner": "इस हफ़्ते का शॉर्ट्स चैलेंज: {{title}}",
   "uploadBannerAction": "देखें",
   "homeStrip": "<b>{{title}}</b> इस हफ़्ते का Shorts चैलेंज है",

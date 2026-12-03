@@ -27,7 +27,9 @@
       "boosts_given": "Wysłane boosty",
       "boost_amount_given": "Wysłana kwota",
       "story_uploads": "Relacje",
-      "story_streak": "Seria relacji"
+      "story_streak": "Seria relacji",
+      "points_balance": "Saldo punktów",
+      "points_earned": "Zdobyte punkty"
     },
     "metricsInSentence": {
       "video_uploads": "filmów",
@@ -44,7 +46,9 @@
       "boosts_given": "wysłanych boostów",
       "boost_amount_given": "wysłanej kwoty",
       "story_uploads": "relacje",
-      "story_streak": "seria relacji"
+      "story_streak": "seria relacji",
+      "points_balance": "punkty",
+      "points_earned": "punkty"
     },
     "blurbs": {
       "video_uploads": "Przesłane filmy",
@@ -61,7 +65,9 @@
       "boosts_given": "Boosty wysłane innym streamerom",
       "boost_amount_given": "Łączna kwota wysłanych boostów",
       "story_uploads": "Opublikowane relacje",
-      "story_streak": "Najwięcej dni z rzędu z relacją"
+      "story_streak": "Najwięcej dni z rzędu z relacją",
+      "points_balance": "Punkty posiadane w tej chwili, takie same w każdym okresie",
+      "points_earned": "Punkty zdobyte w tym okresie, bez punktów otrzymanych od innych"
     },
     "blurbsInSentence": {
       "video_uploads": "przesłane filmy",
@@ -78,12 +84,15 @@
       "boosts_given": "boosty wysłane innym streamerom",
       "boost_amount_given": "łączna kwota wysłanych boostów",
       "story_uploads": "opublikowane relacje",
-      "story_streak": "najwięcej dni z rzędu z relacją"
+      "story_streak": "najwięcej dni z rzędu z relacją",
+      "points_balance": "punkty posiadane w tej chwili, takie same w każdym okresie",
+      "points_earned": "punkty zdobyte w tym okresie, bez punktów otrzymanych od innych"
     },
     "groups": {
       "video": "Wideo",
       "streaming": "Transmisje",
-      "stories": "Relacje"
+      "stories": "Relacje",
+      "points": "Punkty"
     },
     "badgeNouns": {
       "video_uploads": "Filmy",

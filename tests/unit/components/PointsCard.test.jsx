@@ -17,7 +17,7 @@ vi.mock('../../../src/utils/hiveNode', async (orig) => ({
 }))
 const { default: PointsTile } = await import('../../../src/components/Wallet/PointsTile.jsx')
 const { default: TrxHistory } = await import('../../../src/components/Wallet/TrxHistory.jsx')
-const { usePointsInfo, usePointsInfoStatus } = await import('../../../src/components/Wallet/channelPoints.js')
+const { usePointsInfo, usePointsInfoStatus, REFOCUS_MIN_MS } = await import('../../../src/components/Wallet/channelPoints.js')
 
 const info = {
   account: 'badadib', balance: 4250, expiresAt: '2027-02-16T00:00:00.000Z', start: 1000, ttlDays: 90,
@@ -114,6 +114,25 @@ describe('usePointsInfo', () => {
     expect(none.result.current.info).toBeNull()
 
     expect(renderHook(() => usePointsInfoStatus(null)).result.current).toEqual({ info: null, loading: false })
+  })
+
+  it('reads again when the tab is looked at again (3SP bought elsewhere), at most every 30 s', async () => {
+    const t0 = Date.now()
+    const now = vi.spyOn(Date, 'now').mockReturnValue(t0)
+    const reads = () => calls.filter((u) => u.endsWith('/users/badadib/points')).length
+    const { result } = renderHook(() => usePointsInfoStatus('badadib'))
+    await waitFor(() => expect(result.current.info?.balance).toBe(4250))
+    expect(reads()).toBe(1)
+    window.dispatchEvent(new Event('focus'))
+    expect(reads()).toBe(1) // too soon
+    now.mockReturnValue(t0 + REFOCUS_MIN_MS)
+    info.balance = 7529
+    window.dispatchEvent(new Event('focus'))
+    await waitFor(() => expect(result.current.info?.balance).toBe(7529))
+    expect(reads()).toBe(2)
+    expect(result.current.loading).toBe(false) // no skeleton flash on a re-read
+    info.balance = 4250
+    now.mockRestore()
   })
 })
 

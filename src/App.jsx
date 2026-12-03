@@ -29,6 +29,7 @@ import ProfileNav from "./components/nav/ProfileNav";
 // import StudioPage from "./components/legacy-studio/StudioPage";
 import ScrollToTop from "./components/ScrollToTop";
 import RouteErrorBoundary from "./components/RouteErrorBoundary";
+import BlacklistGate from "./components/BlacklistGate/BlacklistGate";
 import lazyRoute from "./utils/lazyRoute";
 import { parseHivePath, profilePath, watchPath, lowercaseAccountPath } from "./utils/urls";
 import { ensure3SpeakStatus, getCachedPost } from "./utils/threeSpeakDetection";
@@ -724,9 +725,11 @@ function App() {
       // rather than a spinner: this renders inside an iframe on someone else's
       // page, where a flash of loading chrome is worse than nothing.
       <Suspense fallback={<div style={{ position: 'fixed', inset: 0, background: 'var(--media-black)' }} />}>
+        <BlacklistGate>
         <Routes>
           <Route path="/embed/:author/:permlink" element={<EmbedPlayer />} />
         </Routes>
+        </BlacklistGate>
       </Suspense>
     );
   }
@@ -768,9 +771,11 @@ function App() {
     return (
       <Suspense fallback={null}>
         <Toaster position="top-center" expand visibleToasts={3} toastOptions={{ classNames: TOAST_CLASSNAMES }} />
+        <BlacklistGate>
         <Routes>
           <Route path="/tip/:author/:permlink?" element={<TipPopup />} />
         </Routes>
+        </BlacklistGate>
       </Suspense>
     );
   }
@@ -864,6 +869,7 @@ function App() {
               still for a moment. */}
           <Suspense fallback={<RouteFallback />}>
           <RouteErrorBoundary routeKey={location.pathname}>
+            <BlacklistGate>
             <Routes>
               <Route path="/" element={<HomeGrouped />} />
               <Route path="/home-feed" element={<Feed />} />
@@ -996,6 +1002,7 @@ function App() {
               <Route path="/chat" element={<ChatPage />} />
               <Route path="*" element={<HiveLinkRedirect />} />
             </Routes>
+            </BlacklistGate>
           </RouteErrorBoundary>
           </Suspense>
           <OpenPodModalMounter />

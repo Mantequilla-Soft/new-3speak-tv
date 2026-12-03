@@ -18,6 +18,60 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.236',
+    category: 'general',
+    date: '2026-12-03',
+    summary: 'Avatar frames from the points shop now show on creator chips across the site, including Shorts.',
+  },
+  {
+    version: '2.0.235',
+    category: 'account',
+    date: '2026-12-03',
+    summary: 'Your points balance updates when you come back to the tab.',
+  },
+  {
+    version: '2.0.234',
+    category: 'account',
+    date: '2026-12-03',
+    summary: '3SP you buy on the Magi DEX or get from a Magi wallet now show in your points balance and history.',
+  },
+  {
+    version: '2.0.233',
+    category: 'shorts',
+    date: '2026-12-03',
+    summary: 'The emoji and GIF picker in Shorts comments now opens on top of the page, so it is never cut off.',
+  },
+  {
+    version: '2.0.232',
+    category: 'upload',
+    date: '2026-12-03',
+    summary: 'The thumbnail editor now has a Close button, and "Use this thumbnail" lights up once you change something.',
+  },
+  {
+    version: '2.0.231',
+    category: 'upload',
+    date: '2026-12-03',
+    summary: 'When a Short joins the weekly challenge, its challenge tag now stays pinned in the details until you switch the challenge off.',
+  },
+  {
+    version: '2.0.230',
+    category: 'general',
+    date: '2026-12-03',
+    summary: "Accounts on Hive's official blacklist are now hidden everywhere on 3Speak: videos, Shorts, comments, profiles, chat and more.",
+  },
+  {
+    version: '2.0.229',
+    category: 'watch',
+    date: '2026-12-02',
+    summary: 'Hype now has its own button next to Reblog on the watch page, and the More menu opens upwards when there is no room below it.',
+  },
+  {
+    version: '2.0.228',
+    category: 'leaderboard',
+    date: '2026-12-02',
+    summary: 'New Points boards on the Leaderboard: who holds the most points, and who earned the most in the chosen time range.',
+  },
+  {
     version: '2.0.227',
     category: 'account',
     date: '2026-12-02',

@@ -27,7 +27,9 @@
       "boosts_given": "Boost đã gửi",
       "boost_amount_given": "Số tiền đã gửi",
       "story_uploads": "Tin",
-      "story_streak": "Chuỗi đăng tin"
+      "story_streak": "Chuỗi đăng tin",
+      "points_balance": "Số dư điểm",
+      "points_earned": "Điểm kiếm được"
     },
     "metricsInSentence": {
       "video_uploads": "video",
@@ -44,7 +46,9 @@
       "boosts_given": "boost đã gửi",
       "boost_amount_given": "số tiền đã gửi",
       "story_uploads": "tin",
-      "story_streak": "chuỗi đăng tin"
+      "story_streak": "chuỗi đăng tin",
+      "points_balance": "điểm",
+      "points_earned": "điểm"
     },
     "blurbs": {
       "video_uploads": "Video đã tải lên",
@@ -61,7 +65,9 @@
       "boosts_given": "Boost họ đã gửi cho người phát khác",
       "boost_amount_given": "Tổng số tiền boost họ đã gửi",
       "story_uploads": "Tin đã đăng",
-      "story_streak": "Số ngày liên tiếp có tin nhiều nhất"
+      "story_streak": "Số ngày liên tiếp có tin nhiều nhất",
+      "points_balance": "Điểm đang có hiện tại, giống nhau ở mọi khoảng thời gian",
+      "points_earned": "Điểm kiếm được trong khoảng thời gian này, không tính điểm người khác gửi"
     },
     "blurbsInSentence": {
       "video_uploads": "video đã tải lên",
@@ -78,12 +84,15 @@
       "boosts_given": "boost họ đã gửi cho người phát khác",
       "boost_amount_given": "tổng số tiền boost họ đã gửi",
       "story_uploads": "tin đã đăng",
-      "story_streak": "số ngày liên tiếp có tin nhiều nhất"
+      "story_streak": "số ngày liên tiếp có tin nhiều nhất",
+      "points_balance": "điểm đang có hiện tại, giống nhau ở mọi khoảng thời gian",
+      "points_earned": "điểm kiếm được trong khoảng thời gian này, không tính điểm người khác gửi"
     },
     "groups": {
       "video": "Video",
       "streaming": "Phát trực tiếp",
-      "stories": "Tin"
+      "stories": "Tin",
+      "points": "Điểm"
     },
     "badgeNouns": {
       "video_uploads": "Video",

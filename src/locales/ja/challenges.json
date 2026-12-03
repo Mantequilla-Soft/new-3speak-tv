@@ -25,6 +25,7 @@
   "detailsSwitch": "今週のチャレンジに参加",
   "detailsSwitchHint": "「{{title}}」: #{{tag}} を追加します。チームが確認すると、あなたのショートがチャレンジページに表示されます。",
   "detailsSee": "チャレンジを見る",
+  "tagPinned": "チャレンジに必要です。外すにはチャレンジのスイッチをオフにしてください。",
   "uploadBanner": "今週のショートチャレンジ：{{title}}",
   "uploadBannerAction": "見る",
   "homeStrip": "今週のショートチャレンジは<b>{{title}}</b>",

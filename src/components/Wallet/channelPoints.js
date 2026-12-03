@@ -71,6 +71,10 @@ export const POINTS_KIND = {
   // Points a held shop order paid out (a stream challenge to its host, a
   // requested video to its creator); the ref is the shop's 'shop:<item>:...'.
   payout: { icon: 'payments', key: 'payout' },
+  // 3SP moved on Magi outside 3Speak (checker services/points/outside.js): a
+  // swap on a Magi DEX pool (ref 'dex'), a wallet transfer (ref: the other
+  // account) or another contract (ref: its id).
+  magi: { icon: 'swap_horiz', key: 'magi', ref: 'magi' },
 };
 
 const ACCOUNT_RE = /^[a-z][a-z0-9.-]{2,15}$/;
@@ -133,6 +137,13 @@ export function pointsKindLabel(t, i18n, it, ttlDays) {
       if (it.delta > 0) return t('wallet.points.history.received', { user });
       return t(ref.includes('/') ? 'wallet.points.history.tipSent' : 'wallet.points.history.sent', { user });
     }
+    // Bought or sold on a Magi DEX pool, or moved with a Magi wallet.
+    case 'magi': {
+      const up = Number(it.delta) > 0;
+      if (ref === 'dex') return t(up ? 'wallet.points.history.magiBought' : 'wallet.points.history.magiDexOut');
+      if (ACCOUNT_RE.test(ref)) return t(up ? 'wallet.points.history.magiFrom' : 'wallet.points.history.magiTo', { user: ref });
+      return t(up ? 'wallet.points.history.magiIn' : 'wallet.points.history.magiOut');
+    }
     default: break;
   }
   return t(base, { user: pointsRefUser(it), days: ttlDays });
@@ -162,6 +173,7 @@ export function pointsRefLink(item) {
       if (m) return { type: 'post', author: m[1], permlink: m[2] };
       return ACCOUNT_RE.test(ref) ? { type: 'user', user: ref } : null;
     }
+    case 'magi': return ref !== 'dex' && ACCOUNT_RE.test(ref) ? { type: 'user', user: ref } : null;
     case 'playlist': return /^[\w-]{1,64}$/.test(ref) ? { type: 'playlist', id: ref } : null;
     case 'community': return /^hive-\d{1,9}$/.test(ref) ? { type: 'community', id: ref } : null;
     default: return null;
@@ -186,6 +198,9 @@ export async function fetchPointsHistory(user, before) {
   return r.json();
 }
 
+/** Coming back to the tab reads the balance again, not more often than this. */
+export const REFOCUS_MIN_MS = 30_000;
+
 /**
  * `user`'s balance, expiry and earning rates as `{ info, loading }`: `info` is
  * null while loading and when the live server has no points routes (then
@@ -195,12 +210,26 @@ export async function fetchPointsHistory(user, before) {
 export function usePointsInfoStatus(user) {
   const [info, setInfo] = useState(null);
   const [doneFor, setDoneFor] = useState(null); // the user whose first read finished
-  // Read again after a transfer or a promotion (notifyPointsChanged).
+  // Read again after a transfer or a promotion (notifyPointsChanged), and when
+  // the tab is looked at again (3SP bought on a Magi DEX in another tab), at
+  // most every REFOCUS_MIN_MS.
   const [rev, setRev] = useState(0);
   useEffect(() => {
     const bump = () => setRev((n) => n + 1);
+    let last = Date.now();
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible' || Date.now() - last < REFOCUS_MIN_MS) return;
+      last = Date.now();
+      bump();
+    };
     window.addEventListener(POINTS_CHANGED, bump);
-    return () => window.removeEventListener(POINTS_CHANGED, bump);
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', onVisible);
+    return () => {
+      window.removeEventListener(POINTS_CHANGED, bump);
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', onVisible);
+    };
   }, []);
   useEffect(() => {
     const api = pointsApiBase();

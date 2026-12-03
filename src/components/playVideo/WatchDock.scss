@@ -42,7 +42,15 @@
     max-width: 100%;
     padding: 12px;
     border-radius: var(--r-2xl);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     animation: v2-pop var(--t-base) var(--ease);
+
+    // Not enough room below (WatchDock popoverPlacement): above the tiles.
+    &--up {
+      top: auto;
+      bottom: calc(100% + 8px);
+    }
   }
 }
 

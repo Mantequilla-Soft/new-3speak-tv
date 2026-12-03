@@ -16,6 +16,7 @@ import {
   PlaylistActionTypes
 } from '../utils/playlistOperations';
 import { toastIn } from '../utils/toast';
+import { isBlacklisted } from '../utils/hiveBlacklist';
 import { useTranslation, Trans } from 'react-i18next';
 import './PlaylistView.scss';
 import { HIVE_API_URL, PLAYLISTS_READ_URL } from '../utils/config';
@@ -626,7 +627,8 @@ function PlaylistView() {
     );
   }
 
-  if (!playlist) {
+  // A playlist of an account on @hiveio's blacklist reads as not found.
+  if (!playlist || isBlacklisted(playlist.owner)) {
     return (
       <div className="playlist-view-container">
         <div className="pv-state">

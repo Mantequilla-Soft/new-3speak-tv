@@ -29,6 +29,7 @@
   "detailsSwitch": "Participer au défi de la semaine",
   "detailsSwitchHint": "« {{title}} » : ajoute #{{tag}}. Une fois vérifié par l'équipe, votre Short apparaît sur la page du défi.",
   "detailsSee": "Voir le défi",
+  "tagPinned": "Nécessaire pour le défi. Désactive l'interrupteur du défi pour le retirer.",
   "uploadBanner": "Défi Shorts de la semaine : {{title}}",
   "uploadBannerAction": "Voir",
   "homeStrip": "<b>{{title}}</b> est le défi Shorts de la semaine",

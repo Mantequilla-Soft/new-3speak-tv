@@ -46,3 +46,27 @@ export function useWornBadge(username) {
   }, [key]);
   return badge;
 }
+
+/**
+ * The frame `username` wears (COSMETIC_LOOK's `frame`, e.g. 'gold' for the
+ * cosmetics.scss class `avatar-frame is-gold`), or null: from the same
+ * site-wide roster as useWornBadge, so a list of authors costs no extra read.
+ */
+export function useWornFrame(username) {
+  const key = String(username || '').toLowerCase();
+  const [frame, setFrame] = useState(null);
+  useEffect(() => {
+    if (!key) { setFrame(null); return undefined; }
+    let gone = false;
+    const read = () => fetchWornRoster(pointsApiBase()).then((worn) => {
+      if (gone) return;
+      const id = worn?.[key]?.frame;
+      setFrame((id && COSMETIC_LOOK[id]?.frame) || null);
+    });
+    read();
+    const onChange = () => read();
+    window.addEventListener(COSMETICS_CHANGED, onChange);
+    return () => { gone = true; window.removeEventListener(COSMETICS_CHANGED, onChange); };
+  }, [key]);
+  return frame;
+}

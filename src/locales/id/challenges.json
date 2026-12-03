@@ -25,6 +25,7 @@
   "detailsSwitch": "Ikut tantangan minggu ini",
   "detailsSwitchHint": "\"{{title}}\": menambahkan #{{tag}}. Setelah dicek tim, Shorts-mu muncul di halaman tantangan.",
   "detailsSee": "Lihat tantangannya",
+  "tagPinned": "Diperlukan untuk tantangan. Matikan sakelar tantangan untuk menghapusnya.",
   "uploadBanner": "Tantangan Shorts minggu ini: {{title}}",
   "uploadBannerAction": "Lihat",
   "homeStrip": "<b>{{title}}</b> adalah tantangan Shorts minggu ini",

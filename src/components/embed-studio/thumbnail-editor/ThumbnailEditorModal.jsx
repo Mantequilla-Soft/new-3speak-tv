@@ -1,4 +1,4 @@
-import React, { useEffect, useId } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Button, IconButton } from '../../v2/ui';
@@ -29,6 +29,13 @@ export default function ThumbnailEditorModal({
   const { t } = useTranslation();
   const doc = usePortalDoc();
   const titleId = useId();
+
+  // The video thumbnail's "Use this thumbnail" waits for a change: an edit, or
+  // a picture other than the one the editor opened on (a frame picked from the
+  // video counts). Until then only Close leaves, nothing to use yet.
+  const [openedOn] = useState(selectedSrc);
+  const changed = !!canReset || (!!image && selectedSrc !== openedOn);
+  const doneDisabled = doneBusy || (!onDone && !changed);
 
   // Esc closes; the page behind doesn't scroll while open.
   useEffect(() => {
@@ -131,9 +138,12 @@ export default function ThumbnailEditorModal({
         </div>
 
         <div className="thumb-modal__footer">
-          {/* 23c: one full-width primary. The video thumbnail is used as is;
-              a host with its own Done (the audio cover) keeps "Done". */}
-          <Button variant="primary" size={44} block trailing="check" className="thumb-btn thumb-btn--primary is-next" onClick={onDone || onClose} disabled={doneBusy} loading={doneBusy}>
+          {/* 23c: Close, then the wide primary. The video thumbnail is used as
+              is; a host with its own Done (the audio cover) keeps "Done". */}
+          <Button variant="secondary" size={44} className="thumb-btn thumb-modal__close" onClick={onClose} disabled={doneBusy}>
+            {t('common.actions.close')}
+          </Button>
+          <Button variant="primary" size={44} block trailing="check" className="thumb-btn thumb-btn--primary is-next" onClick={onDone || onClose} disabled={doneDisabled} loading={doneBusy}>
             {doneBusy ? t('audio.upload.thumb.uploading') : onDone ? t('upload.thumbnail.editor.done') : t('upload.thumbnail.editor.useThumbnail')}
           </Button>
         </div>

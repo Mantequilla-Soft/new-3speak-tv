@@ -27,7 +27,9 @@
       "boosts_given": "บูสต์ที่ให้",
       "boost_amount_given": "ยอดที่ให้",
       "story_uploads": "สตอรี่",
-      "story_streak": "สตอรี่ต่อเนื่อง"
+      "story_streak": "สตอรี่ต่อเนื่อง",
+      "points_balance": "แต้มคงเหลือ",
+      "points_earned": "แต้มที่ได้รับ"
     },
     "metricsInSentence": {
       "video_uploads": "วิดีโอ",
@@ -44,7 +46,9 @@
       "boosts_given": "บูสต์ที่ให้",
       "boost_amount_given": "ยอดที่ให้",
       "story_uploads": "สตอรี่",
-      "story_streak": "สตอรี่ต่อเนื่อง"
+      "story_streak": "สตอรี่ต่อเนื่อง",
+      "points_balance": "แต้ม",
+      "points_earned": "แต้ม"
     },
     "blurbs": {
       "video_uploads": "วิดีโอที่อัปโหลด",
@@ -61,7 +65,9 @@
       "boosts_given": "บูสต์ที่ส่งให้สตรีมเมอร์คนอื่น",
       "boost_amount_given": "ยอดรวมของบูสต์ที่ให้",
       "story_uploads": "สตอรี่ที่โพสต์",
-      "story_streak": "จำนวนวันติดต่อกันที่มีสตอรี่มากที่สุด"
+      "story_streak": "จำนวนวันติดต่อกันที่มีสตอรี่มากที่สุด",
+      "points_balance": "แต้มที่มีอยู่ตอนนี้ เท่ากันทุกช่วงเวลา",
+      "points_earned": "แต้มที่ได้รับในช่วงเวลานี้ ไม่นับแต้มที่คนอื่นส่งมาให้"
     },
     "blurbsInSentence": {
       "video_uploads": "วิดีโอที่อัปโหลด",
@@ -78,12 +84,15 @@
       "boosts_given": "บูสต์ที่ส่งให้สตรีมเมอร์คนอื่น",
       "boost_amount_given": "ยอดรวมของบูสต์ที่ให้",
       "story_uploads": "สตอรี่ที่โพสต์",
-      "story_streak": "จำนวนวันติดต่อกันที่มีสตอรี่มากที่สุด"
+      "story_streak": "จำนวนวันติดต่อกันที่มีสตอรี่มากที่สุด",
+      "points_balance": "แต้มที่มีอยู่ตอนนี้ เท่ากันทุกช่วงเวลา",
+      "points_earned": "แต้มที่ได้รับในช่วงเวลานี้ ไม่นับแต้มที่คนอื่นส่งมาให้"
     },
     "groups": {
       "video": "วิดีโอ",
       "streaming": "ไลฟ์",
-      "stories": "สตอรี่"
+      "stories": "สตอรี่",
+      "points": "แต้ม"
     },
     "badgeNouns": {
       "video_uploads": "วิดีโอ",

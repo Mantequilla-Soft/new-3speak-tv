@@ -24,6 +24,7 @@ import { useBattleLabels } from '../components/openpods/battleLabels';
 import { useLiveLabels, raidPath } from '../components/openpods/liveLabels';
 import FloatingStreamPoll from '../components/openpods/FloatingStreamPoll';
 import { toggleStreamFullscreen, releaseStreamOrientation } from '../utils/streamFullscreen';
+import { isBlacklisted } from '../utils/hiveBlacklist';
 import { useStreamSession } from '../hooks/useStreamSession';
 import { useLiveStreamPager } from '../hooks/useLiveStreamPager';
 import { useStreamChatMirror } from '../hooks/useStreamChatMirror';
@@ -465,6 +466,15 @@ export default function WatchStream() {
     return <Navigate to={`/@${room.host}/${streamId}`} replace />;
   }
   const host = room.host;
+  // A host on @hiveio's blacklist: the stream is not shown (desktop goes through
+  // the /@host/... route gate above).
+  if (isBlacklisted(host)) {
+    return (
+      <div className="watch-error">
+        <EmptyState icon="visibility_off" title={t('watch.errors.notAvailable')} />
+      </div>
+    );
+  }
   // Set by the hangouts server on a stream started from OBS by a non-Pro host.
   const showWatermark = !!(room.headless && room.watermark);
   const title = post.title || room.title;

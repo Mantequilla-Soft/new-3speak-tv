@@ -27,7 +27,9 @@
       "boosts_given": "Boosts dados",
       "boost_amount_given": "Valor dado",
       "story_uploads": "Stories",
-      "story_streak": "Sequência de stories"
+      "story_streak": "Sequência de stories",
+      "points_balance": "Saldo de pontos",
+      "points_earned": "Pontos ganhos"
     },
     "metricsInSentence": {
       "video_uploads": "vídeos",
@@ -44,7 +46,9 @@
       "boosts_given": "boosts dados",
       "boost_amount_given": "valor dado",
       "story_uploads": "stories",
-      "story_streak": "sequência de stories"
+      "story_streak": "sequência de stories",
+      "points_balance": "pontos",
+      "points_earned": "pontos"
     },
     "blurbs": {
       "video_uploads": "Vídeos enviados",
@@ -61,7 +65,9 @@
       "boosts_given": "Boosts enviados a outros streamers",
       "boost_amount_given": "Soma dos boosts dados",
       "story_uploads": "Stories publicados",
-      "story_streak": "Mais dias seguidos com um story"
+      "story_streak": "Mais dias seguidos com um story",
+      "points_balance": "Pontos que têm agora, iguais em qualquer período",
+      "points_earned": "Pontos ganhos neste período, sem contar pontos enviados a eles"
     },
     "blurbsInSentence": {
       "video_uploads": "vídeos enviados",
@@ -78,12 +84,15 @@
       "boosts_given": "boosts enviados a outros streamers",
       "boost_amount_given": "soma dos boosts dados",
       "story_uploads": "stories publicados",
-      "story_streak": "mais dias seguidos com um story"
+      "story_streak": "mais dias seguidos com um story",
+      "points_balance": "pontos que têm agora, iguais em qualquer período",
+      "points_earned": "pontos ganhos neste período, sem contar pontos enviados a eles"
     },
     "groups": {
       "video": "Vídeo",
       "streaming": "Transmissão",
-      "stories": "Stories"
+      "stories": "Stories",
+      "points": "Pontos"
     },
     "badgeNouns": {
       "video_uploads": "Vídeos",

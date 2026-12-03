@@ -31,6 +31,7 @@
   "detailsSwitch": "Долучитися до челенджу тижня",
   "detailsSwitchHint": "«{{title}}»: додає #{{tag}}. Після перевірки командою ваш Short з'явиться на сторінці челенджу.",
   "detailsSee": "Відкрити челендж",
+  "tagPinned": "Потрібен для челенджу. Щоб прибрати його, вимкніть перемикач челенджу.",
   "uploadBanner": "Челендж Shorts цього тижня: {{title}}",
   "uploadBannerAction": "Дивитися",
   "homeStrip": "<b>{{title}}</b>: челендж Shorts цього тижня",

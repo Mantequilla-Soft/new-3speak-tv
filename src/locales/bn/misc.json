@@ -27,7 +27,9 @@
       "boosts_given": "দেওয়া বুস্ট",
       "boost_amount_given": "দেওয়া পরিমাণ",
       "story_uploads": "স্টোরি",
-      "story_streak": "স্টোরি স্ট্রিক"
+      "story_streak": "স্টোরি স্ট্রিক",
+      "points_balance": "পয়েন্ট ব্যালেন্স",
+      "points_earned": "অর্জিত পয়েন্ট"
     },
     "metricsInSentence": {
       "video_uploads": "ভিডিও",
@@ -44,7 +46,9 @@
       "boosts_given": "দেওয়া বুস্ট",
       "boost_amount_given": "দেওয়া পরিমাণ",
       "story_uploads": "স্টোরি",
-      "story_streak": "স্টোরি স্ট্রিক"
+      "story_streak": "স্টোরি স্ট্রিক",
+      "points_balance": "পয়েন্ট",
+      "points_earned": "পয়েন্ট"
     },
     "blurbs": {
       "video_uploads": "আপলোড করা ভিডিও",
@@ -61,7 +65,9 @@
       "boosts_given": "অন্য স্ট্রিমারদের পাঠানো বুস্ট",
       "boost_amount_given": "দেওয়া বুস্টের মোট পরিমাণ",
       "story_uploads": "পোস্ট করা স্টোরি",
-      "story_streak": "টানা সবচেয়ে বেশি দিন স্টোরি"
+      "story_streak": "টানা সবচেয়ে বেশি দিন স্টোরি",
+      "points_balance": "এখন যত পয়েন্ট আছে, প্রতিটি সময়সীমায় একই",
+      "points_earned": "এই সময়সীমায় অর্জিত পয়েন্ট, অন্যদের পাঠানো পয়েন্ট বাদে"
     },
     "blurbsInSentence": {
       "video_uploads": "আপলোড করা ভিডিও",
@@ -78,12 +84,15 @@
       "boosts_given": "অন্য স্ট্রিমারদের পাঠানো বুস্ট",
       "boost_amount_given": "দেওয়া বুস্টের মোট পরিমাণ",
       "story_uploads": "পোস্ট করা স্টোরি",
-      "story_streak": "টানা সবচেয়ে বেশি দিন স্টোরি"
+      "story_streak": "টানা সবচেয়ে বেশি দিন স্টোরি",
+      "points_balance": "এখন যত পয়েন্ট আছে, প্রতিটি সময়সীমায় একই",
+      "points_earned": "এই সময়সীমায় অর্জিত পয়েন্ট, অন্যদের পাঠানো পয়েন্ট বাদে"
     },
     "groups": {
       "video": "ভিডিও",
       "streaming": "স্ট্রিমিং",
-      "stories": "স্টোরি"
+      "stories": "স্টোরি",
+      "points": "পয়েন্ট"
     },
     "badgeNouns": {
       "video_uploads": "ভিডিও",

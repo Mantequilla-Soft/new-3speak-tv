@@ -48,6 +48,21 @@
     @include v2.mobile { width: 24px; height: 24px; }
   }
 
+  // A worn points shop frame (cosmetics.scss) rings this wrapper; it keeps the
+  // picture's footprint.
+  .author-badge-face {
+    display: inline-flex;
+    flex: none;
+    border-radius: 50%;
+    // Its size is copied from the picture (AuthorBadge.jsx), so the picture
+    // must never shrink to the wrapper.
+    > img { flex: none; max-width: none; min-width: 0; }
+  }
+  // The frame is the ring: no ring of the picture's own on top of it (the
+  // Shorts creator chip draws one, with a selector as strong as 3 classes and
+  // loaded later, hence the extra class here).
+  .author-badge-link .author-badge-face.avatar-frame > img { box-shadow: none; }
+
   // The HiveAvatar wrapper keeps the same footprint as the bare <img>.
   .author-badge-avatar { flex: none; }
 

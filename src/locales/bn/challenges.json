@@ -27,6 +27,7 @@
   "detailsSwitch": "এই সপ্তাহের চ্যালেঞ্জে যোগ দিন",
   "detailsSwitchHint": "\"{{title}}\": #{{tag}} যোগ করে। টিম যাচাই করার পর আপনার Short চ্যালেঞ্জ পেজে দেখা যাবে।",
   "detailsSee": "চ্যালেঞ্জ দেখুন",
+  "tagPinned": "চ্যালেঞ্জের জন্য দরকার। সরাতে চ্যালেঞ্জ সুইচটি বন্ধ করুন।",
   "uploadBanner": "এই সপ্তাহের শর্টস চ্যালেঞ্জ: {{title}}",
   "uploadBannerAction": "দেখুন",
   "homeStrip": "<b>{{title}}</b> এই সপ্তাহের Shorts চ্যালেঞ্জ",

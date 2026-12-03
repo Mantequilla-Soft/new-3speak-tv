@@ -2,10 +2,10 @@
 // The action dock under the player (components/playVideo/WatchDock): primary
 // tiles (vote, Share & earn) wear the accent tint at rest with a text-coloured
 // icon and label (is-primary); other tiles only when they are on.
-import { describe, it, expect } from 'vitest'
-import { screen } from '@testing-library/react'
+import { describe, it, expect, afterEach } from 'vitest'
+import { screen, fireEvent } from '@testing-library/react'
 import { renderWithProviders } from './_render.jsx'
-import WatchDock from '../../../src/components/playVideo/WatchDock.jsx'
+import WatchDock, { popoverPlacement } from '../../../src/components/playVideo/WatchDock.jsx'
 
 const tiles = [
   { id: 'vote', icon: 'arrow_upward', label: '56', primary: true, active: true },
@@ -22,5 +22,54 @@ describe('WatchDock tiles', () => {
     expect(tile('Share & earn')).not.toHaveClass('is-voted')
     expect(tile('Save')).toHaveClass('is-on')
     expect(tile('Save')).not.toHaveClass('is-primary')
+  })
+})
+
+// Hype sits in the dock on a wide screen and in More on a phone (owner 2026-12-02).
+describe('wideOnly / narrowOnly tiles', () => {
+  const hype = { id: 'hype', icon: 'local_fire_department', label: 'Hype' }
+  const dock = [...tiles, { ...hype, wideOnly: true }]
+  const more = [{ id: 'report-ish', icon: 'flag', label: 'Other' }, { ...hype, narrowOnly: true }]
+
+  it('wide: Hype is a dock tile and not in More', () => {
+    renderWithProviders(<WatchDock tiles={dock} moreTiles={more} wide />)
+    expect(screen.getAllByRole('button', { name: 'Hype' })).toHaveLength(1)
+    fireEvent.click(screen.getByRole('button', { name: 'More' }))
+    expect(screen.getAllByText('Hype')).toHaveLength(1)
+  })
+
+  it('narrow: no Hype tile in the dock, it is in More', () => {
+    renderWithProviders(<WatchDock tiles={dock} moreTiles={more} wide={false} />)
+    expect(screen.queryByRole('button', { name: 'Hype' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'More' }))
+    expect(screen.getByText('Hype')).toBeInTheDocument()
+  })
+})
+
+describe('the More popover opens upwards when it does not fit below', () => {
+  const rect = (top, bottom) => ({ top, bottom, left: 0, right: 0, width: 0, height: bottom - top })
+
+  it('popoverPlacement: below when it fits, above when it does not and above has more room', () => {
+    expect(popoverPlacement(rect(200, 264), 400, 1000)).toEqual({ up: false, maxHeight: 672 })
+    expect(popoverPlacement(rect(700, 764), 400, 1000)).toEqual({ up: true, maxHeight: 620 })
+    // Too tall for both sides: the bigger side, capped (it scrolls inside).
+    expect(popoverPlacement(rect(300, 364), 900, 1000).up).toBe(false)
+    expect(popoverPlacement(rect(560, 624), 900, 1000).up).toBe(true)
+  })
+
+  const origRect = Element.prototype.getBoundingClientRect
+  afterEach(() => { Element.prototype.getBoundingClientRect = origRect })
+
+  it('the menu gets the up class when the tiles sit low in the window', () => {
+    Element.prototype.getBoundingClientRect = function () {
+      return this.classList?.contains('wv2-dock') ? rect(window.innerHeight - 120, window.innerHeight - 56) : rect(0, 0)
+    }
+    Object.defineProperty(HTMLElement.prototype, 'scrollHeight', { configurable: true, get() { return this.classList?.contains('wv2-dock__menu') ? 400 : 0 } })
+    renderWithProviders(<WatchDock tiles={tiles} moreTiles={[{ id: 'x', icon: 'flag', label: 'Other' }]} wide />)
+    fireEvent.click(screen.getByRole('button', { name: 'More' }))
+    const menu = screen.getByRole('menu')
+    expect(menu).toHaveClass('wv2-dock__menu--up')
+    expect(menu.style.maxHeight).not.toBe('')
+    delete HTMLElement.prototype.scrollHeight
   })
 })

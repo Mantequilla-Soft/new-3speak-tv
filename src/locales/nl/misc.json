@@ -27,7 +27,9 @@
       "boosts_given": "Gegeven boosts",
       "boost_amount_given": "Gegeven bedrag",
       "story_uploads": "Story’s",
-      "story_streak": "Storyreeks"
+      "story_streak": "Storyreeks",
+      "points_balance": "Puntensaldo",
+      "points_earned": "Verdiende punten"
     },
     "metricsInSentence": {
       "video_uploads": "video's",
@@ -44,7 +46,9 @@
       "boosts_given": "gegeven boosts",
       "boost_amount_given": "gegeven bedrag",
       "story_uploads": "story’s",
-      "story_streak": "storyreeks"
+      "story_streak": "storyreeks",
+      "points_balance": "punten",
+      "points_earned": "punten"
     },
     "blurbs": {
       "video_uploads": "Geüploade video's",
@@ -61,7 +65,9 @@
       "boosts_given": "Boosts die ze naar andere streamers stuurden",
       "boost_amount_given": "Opgeteld bedrag van gegeven boosts",
       "story_uploads": "Geplaatste story’s",
-      "story_streak": "Meeste dagen op rij met een story"
+      "story_streak": "Meeste dagen op rij met een story",
+      "points_balance": "Punten die ze nu hebben, in elke periode hetzelfde",
+      "points_earned": "Punten verdiend in deze periode, zonder punten die naar hen zijn gestuurd"
     },
     "blurbsInSentence": {
       "video_uploads": "geüploade video's",
@@ -78,12 +84,15 @@
       "boosts_given": "boosts die ze naar andere streamers stuurden",
       "boost_amount_given": "opgeteld bedrag van gegeven boosts",
       "story_uploads": "geplaatste story’s",
-      "story_streak": "meeste dagen op rij met een story"
+      "story_streak": "meeste dagen op rij met een story",
+      "points_balance": "punten die ze nu hebben, in elke periode hetzelfde",
+      "points_earned": "punten verdiend in deze periode, zonder punten die naar hen zijn gestuurd"
     },
     "groups": {
       "video": "Video",
       "streaming": "Streaming",
-      "stories": "Story’s"
+      "stories": "Story’s",
+      "points": "Punten"
     },
     "badgeNouns": {
       "video_uploads": "Video's",
