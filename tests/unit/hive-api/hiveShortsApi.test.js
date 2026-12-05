@@ -690,3 +690,43 @@ describe('text and display helpers', () => {
     expect(api.default.SHORTS_API).toBe(SHORTS)
   })
 })
+
+// A video reaction posted as a Short: the "replying to" card (components/ShortReplyTo).
+describe('what a reaction Short answers', () => {
+  const reply = (parentAuthor, parentPermlink) => ({ author: 'bob', permlink: 're-x', parent_author: parentAuthor, parent_permlink: parentPermlink })
+
+  it('a comment: who wrote it and its first 100 characters, without the replied-to line or links, opening the comment', async () => {
+    const long = 'Great point about the shop! '.repeat(6)
+    hive.posts['eddie/c1'] = { author: 'eddie', permlink: 'c1', parent_author: 'carol', parent_permlink: 'vid', title: 'RE: vid', json_metadata: '{}',
+      body: `${long}\nhttps://3speak.tv/watch?v=a/b\n<br><sup>replied to [0:04](https://3speak.tv/watch?v=carol/vid&t=4) on [3speak.tv](https://3speak.tv)</sup>` }
+    const r = await api.replyTargetOf(reply('eddie', 'c1'))
+    expect(r).toMatchObject({ kind: 'comment', author: 'eddie', permlink: 'c1', href: '/post/eddie/c1' })
+    expect(r.text.endsWith('…')).toBe(true)
+    expect(r.text.length).toBeLessThanOrEqual(101)
+    expect(r.text).toMatch(/^Great point about the shop!/)
+    expect(r.text).not.toMatch(/replied to|https?:/)
+  })
+
+  it('a short comment stays whole', async () => {
+    hive.posts['eddie/c2'] = { author: 'eddie', permlink: 'c2', parent_author: 'carol', parent_permlink: 'vid', json_metadata: '{}', body: 'Yo, nice!' }
+    expect((await api.replyTargetOf(reply('eddie', 'c2'))).text).toBe('Yo, nice!')
+  })
+
+  it('a Short: only a link to it in the Shorts player', async () => {
+    hive.posts['eddie/re-v'] = { author: 'eddie', permlink: 're-v', parent_author: 'carol', parent_permlink: 'vid', json_metadata: shortMeta(), body: 'x' }
+    checker.user.eddie = { shorts: [listed({ owner: 'eddie', permlink: 'zq37', embed_url: '@eddie/re-v' })] }
+    expect(await api.replyTargetOf(reply('eddie', 're-v'))).toEqual({ author: 'eddie', permlink: 're-v', kind: 'short', href: '/shorts?v=eddie/zq37' })
+  })
+
+  it('a top-level video: a link to its watch page, with its title', async () => {
+    hive.posts['carol/vid'] = { author: 'carol', permlink: 'vid', parent_author: '', title: 'My trip', json_metadata: shortMeta(), body: 'x' }
+    expect(await api.replyTargetOf(reply('carol', 'vid'))).toEqual({ author: 'carol', permlink: 'vid', kind: 'video', href: '/@carol/vid', title: 'My trip' })
+  })
+
+  it('nothing for a top-level Short, a snaps container or a parent Hive cannot find', async () => {
+    expect(await api.replyTargetOf({ author: 'bob', permlink: 'p', parent_author: '', parent_permlink: 'hive-1' })).toBeNull()
+    hive.posts['peak.snaps/c'] = { author: 'peak.snaps', permlink: 'c', parent_author: '', json_metadata: '{}', body: '' }
+    expect(await api.replyTargetOf(reply('peak.snaps', 'c'))).toBeNull()
+    expect(await api.replyTargetOf(reply('ghost', 'gone'))).toBeNull()
+  })
+})

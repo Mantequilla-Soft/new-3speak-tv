@@ -239,6 +239,13 @@ describe('the comments under a video', () => {
     expect(screen.getByRole('textbox', { name: /^at/i })).toBeInTheDocument()
   })
 
+  it('has no moment field on a page with no player (a text post or a comment)', async () => {
+    mount({ timed: false })
+    await loaded()
+    expect(screen.queryByRole('textbox', { name: /^at/i })).toBeNull()
+    expect(screen.getByPlaceholderText('Write your comment here...')).toBeInTheDocument()
+  })
+
   // BUG: folding a comment is a <span onClick> (CommentSection.jsx:996), and the
   // folded bar a <div onClick> (:974): neither can be reached or used from the
   // keyboard, and neither has a name.

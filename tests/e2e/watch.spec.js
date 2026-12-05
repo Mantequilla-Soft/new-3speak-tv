@@ -36,8 +36,18 @@ test('the author link opens the channel', async ({ page }) => {
     } catch {
       continue
     }
-    const channel = await badge.getAttribute('href')
-    await badge.click()
+    // The badge hides again with the controls a few seconds into playback, so
+    // read its link without waiting for it, then move the mouse over the badge's
+    // spot on the player (top left, clear of the cookie prompt), which brings the
+    // controls and the badge back, and click straight away.
+    const hidden = page.locator('.wv2-creator .author-badge-link').first()
+    const channel = await hidden.getAttribute('href')
+    let nudge = 0
+    await expect(async () => {
+      const box = await hidden.boundingBox()
+      if (box) await page.mouse.move(box.x + box.width / 2 + (nudge++ % 2 ? 4 : -4), box.y + box.height / 2)
+      await badge.click({ timeout: 3_000 })
+    }).toPass({ timeout: 20_000 })
     await expect(page).toHaveURL(new RegExp(`${channel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`))
     return
   }

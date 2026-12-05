@@ -20,6 +20,29 @@ describe('MadeFromThis', () => {
     expect(container.querySelector('.made-from-this')).toBeNull()
   })
 
+  it('leaves out the kinds the page shows another way (a comment\'s reactions are its replies)', async () => {
+    fetchDerived.mockResolvedValueOnce({
+      total: 2,
+      counts: { reaction: 1, quote: 1 },
+      items: [
+        { author: 'carol', permlink: 're-c', kind: 'reaction', media: 'short', title: 'Yo', thumbnail: null, duration: 7 },
+        { author: 'dave', permlink: 'q-1', kind: 'quote', media: 'post', title: 'A quote', thumbnail: null },
+      ],
+    })
+    renderWithProviders(<MadeFromThis author="bob" permlink="c1" hideKinds={['reaction']} />)
+    expect(await screen.findByText('1 post made from this one')).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /^Reaction/ })).toBeNull()
+    expect(screen.getByRole('link', { name: /^Quote/ })).toBeInTheDocument()
+  })
+
+  it('renders nothing when every post made from it is a hidden kind', async () => {
+    fetchDerived.mockResolvedValueOnce({ total: 1, counts: { reaction: 1 }, items: [{ author: 'carol', permlink: 're-c', kind: 'reaction', media: 'short', title: 'Yo' }] })
+    const { container } = renderWithProviders(<MadeFromThis author="bob" permlink="c1" hideKinds={['reaction']} />)
+    await waitFor(() => expect(fetchDerived).toHaveBeenCalled())
+    await new Promise((r) => setTimeout(r, 20))
+    expect(container.querySelector('.made-from-this')).toBeNull()
+  })
+
   it('one card per post, with its kind, length, piece and link', async () => {
     fetchDerived.mockResolvedValueOnce({
       total: 2,

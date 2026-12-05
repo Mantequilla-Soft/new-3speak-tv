@@ -1,7 +1,7 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { Button, DockTile, Segmented } from '../v2/ui';
 import * as tus from 'tus-js-client';
-import { useTranslation, Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { toastIn } from '../../utils/toast';
 import { EMBED_UPLOAD_URL, EMBED_API_URL, EMBED_API_KEY, SHORTS_MAX_DURATION_SEC, shortsMaxDurationLabel } from '../../utils/config';
 import { commentWithAioha, broadcastViaThreespeak, getCurrentProvider, Providers } from '../../hive-api/aioha';
@@ -9,8 +9,14 @@ import { hasThreespeakPostingAuth, addThreespeakToPostingAuth } from '../../util
 import { useAppStore } from '../../lib/store';
 import { oaEnvelope, threespeakVideo, probeVideoOrientation, OA_COMMENT } from '../../utils/openAttribute';
 import './ReactVideoModal.scss';
-import Composer from '../common/Composer/Composer';
-import { uprightStream } from './uprightStream';
+import { uprightStream, cropRect } from './uprightStream';
+import ReactionPostModal from './ReactionPostModal';
+import ShortThumbDesigner from '../AudioUploadModal/ShortThumbDesigner';
+import Beneficiary_modal from '../modal/Beneficiary_modal';
+import { usePremiumStatus } from '../../hooks/usePremiumStatus';
+import { reactionCommentOptions, startBeneficiaries } from './reactionOptions';
+import { uploadThumbnail } from '../../utils/uploadThumbnail';
+import { captureFrameAt, dataUrlToBlob } from '../../utils/videoThumbnails';
 import { registerDerivedLater, withSource } from '../../lib/derived';
 
 // Every toast from this module is headed "Video"; the message becomes the
@@ -39,6 +45,7 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
   const { t } = useTranslation();
   const { user } = useAppStore();
   const upright = !allowLandscape;
+  const isPremium = !!usePremiumStatus(user)?.premium;
 
   // Source selection
   const [source, setSource] = useState(null); // 'upload' | 'record' | null
@@ -63,6 +70,24 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
   const [description, setDescription] = useState('');
   const [isShort, setIsShort] = useState(true);
 
+  // The review popup (ReactionPostModal), opened once a take is ready: a short
+  // version of the Shorts wizard with its thumbnail editor and post options.
+  const [postOpen, setPostOpen] = useState(false);
+  const [thumbOpen, setThumbOpen] = useState(false);
+  // The picture the thumbnail editor uploaded (url) and its preview; until
+  // then `autoFrame`, a frame of the take, is the thumbnail.
+  const [thumbUrl, setThumbUrl] = useState(null);
+  const [thumbPreview, setThumbPreview] = useState(null);
+  const [autoFrame, setAutoFrame] = useState(null);
+  // The take's shape: the thumbnail is 9:16 for an upright one, else 16:9.
+  const [takeWide, setTakeWide] = useState(false);
+  const [reward, setReward] = useState('default');
+  const [nsfw, setNsfw] = useState(false);
+  const [beneOpen, setBeneOpen] = useState(false);
+  const [beneList, setBeneList] = useState(() => startBeneficiaries({ isPremium: false, username: user }).list);
+  const [beneRemaining, setBeneRemaining] = useState(() => startBeneficiaries({ isPremium: false, username: user }).remaining);
+  const [beneString, setBeneString] = useState(null);
+
   // Upload state
   const [uploadProgress, setUploadProgress] = useState(0);
   const [uploading, setUploading] = useState(false);
@@ -86,6 +111,19 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
   // The upright crop being recorded (uprightStream), and when the take started.
   const cropRef = useRef(null);
   const recStartRef = useRef(0);
+  // A frame of the camera taken a moment into the take: the default thumbnail
+  // (a recorded webm can be slow or unable to seek for one afterwards).
+  const liveFrameRef = useRef(null);
+  const beneTouchedRef = useRef(false);
+
+  // Pro drops the locked shares from the list (utils/beneficiaries.js), as long
+  // as the viewer has not edited it yet.
+  useEffect(() => {
+    if (beneTouchedRef.current) return;
+    const start = startBeneficiaries({ isPremium, username: user });
+    setBeneList(start.list);
+    setBeneRemaining(start.remaining);
+  }, [isPremium, user]);
 
   // -- Cleanup helpers --
   const stopStream = useCallback(() => {
@@ -126,11 +164,24 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
     setRecSeconds(0);
     const started = Date.now();
     const id = setInterval(() => setRecSeconds(Math.floor((Date.now() - started) / 1000)), 500);
+    // The default thumbnail: the camera a second in, cut like the recording.
+    const grab = setTimeout(() => {
+      const v = webcamRef.current;
+      if (!v || !v.videoWidth) return;
+      try {
+        const r = upright ? cropRect(v.videoWidth, v.videoHeight) : { sx: 0, sy: 0, sw: v.videoWidth, sh: v.videoHeight };
+        const canvas = document.createElement('canvas');
+        canvas.width = r.sw;
+        canvas.height = r.sh;
+        canvas.getContext('2d').drawImage(v, r.sx, r.sy, r.sw, r.sh, 0, 0, r.sw, r.sh);
+        liveFrameRef.current = canvas.toDataURL('image/jpeg', 0.85);
+      } catch { /* no frame: the editor offers Pick frame */ }
+    }, 1200);
     // An upright take is a Short: it stops just inside the Shorts limit.
     const cap = upright
       ? setTimeout(() => { if (recorderRef.current?.state === 'recording') recorderRef.current.stop(); setRecording(false); }, (SHORTS_MAX_DURATION_SEC - 0.5) * 1000)
       : null;
-    return () => { clearInterval(id); clearTimeout(cap); };
+    return () => { clearInterval(id); clearTimeout(cap); clearTimeout(grab); };
   }, [recording, upright]);
 
   // Check the @threespeak posting-auth grant for aioha logins (eagerly, so the
@@ -180,6 +231,19 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
     });
   }, []);
 
+  // A take is ready (recorded or picked): a fresh thumbnail, then the review popup.
+  const takeReady = useCallback((file, dur, liveFrame) => {
+    setThumbUrl(null);
+    setThumbPreview(null);
+    setAutoFrame(liveFrame || null);
+    setTakeWide(false);
+    setPostOpen(true);
+    if (!upright) probeVideoOrientation(file).then((o) => setTakeWide(o === 'landscape')).catch(() => {});
+    if (!liveFrame) {
+      captureFrameAt(file, Math.min(1, (dur || 2) / 2)).then((f) => { if (f) setAutoFrame(f); }).catch(() => {});
+    }
+  }, [upright]);
+
   // -- Upload card click --
   const handleUploadClick = useCallback(() => {
     stopStream();
@@ -211,7 +275,8 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
     setVideoPreviewUrl(URL.createObjectURL(file));
     setVideoDuration(dur);
     setIsShort(upright || dur <= SHORTS_MAX_DURATION_SEC);
-  }, [videoPreviewUrl, calcDuration, upright, t]);
+    takeReady(file, dur, null);
+  }, [videoPreviewUrl, calcDuration, upright, t, takeReady]);
 
   // -- Record card click --
   const handleRecordClick = useCallback(async () => {
@@ -280,16 +345,18 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
       const dur = Number.isFinite(probed) && probed > 0 ? probed : seconds;
       setVideoDuration(dur);
       setIsShort(upright || dur <= SHORTS_MAX_DURATION_SEC);
+      takeReady(file, dur, liveFrameRef.current);
       // Stop webcam
       stream.getTracks().forEach(track => track.stop());
       setStream(null);
     };
     recorderRef.current = recorder;
     recStartRef.current = Date.now();
+    liveFrameRef.current = null;
     recorder.start();
     setRecording(true);
     onRecordStart?.();
-  }, [stream, calcDuration, onRecordStart, upright]);
+  }, [stream, calcDuration, onRecordStart, upright, takeReady]);
 
   const stopRecording = useCallback(() => {
     if (recorderRef.current && recorderRef.current.state !== 'inactive') {
@@ -409,6 +476,17 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
         throw new Error(t('player.reactionUpload.noEmbedUrl'));
       }
 
+      // The thumbnail: the editor's (already uploaded), else the take's own frame.
+      let thumbnailUrl = thumbUrl;
+      if (!thumbnailUrl && autoFrame) {
+        try {
+          const blob = dataUrlToBlob(autoFrame);
+          thumbnailUrl = await uploadThumbnail(new File([blob], 'reaction-thumbnail.jpg', { type: 'image/jpeg' }), user, { preferStatic: true });
+        } catch (thumbErr) {
+          console.warn('Reaction thumbnail upload failed:', thumbErr);
+        }
+      }
+
       setStatusText(t('player.reactionUpload.publishingComment'));
 
       // 2. Post Hive comment with video embed URL
@@ -437,7 +515,8 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
       const metadata = withSource({
         app: '3speak/new-version',
         format: 'markdown',
-        tags: ['3speak', 'reaction'],
+        tags: ['3speak', 'reaction', ...(nsfw ? ['nsfw'] : [])],
+        ...(thumbnailUrl ? { image: [thumbnailUrl] } : {}),
         ...(timestampSec > 0 ? { parentTimestamp: timestampSec } : {}),
         video: {
           platform: '3speak',
@@ -450,6 +529,12 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
           duration: videoDuration,
         }),
       }, { kind: 'reaction', author, permlink, start: timestampSec > 0 ? timestampSec : null });
+
+      // Beneficiaries and payout, by the same rules as every embed upload
+      // (reactionOptions.js: the locked 3Speak shares always ride along).
+      const commentOptions = reactionCommentOptions({
+        author: user, permlink: newPermlink, beneficiaries: beneString ?? beneList, isPremium, reward,
+      });
 
       // Broadcast the reaction. Every aioha login posts via @threespeak (the
       // server signs on the user's behalf); ButrAuth keeps its own cookie path
@@ -465,8 +550,9 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
               body: commentBody,
               json_metadata: JSON.stringify(metadata),
             }],
+            ['comment_options', commentOptions],
           ])
-        : await commentWithAioha(author, permlink, newPermlink, '', commentBody, metadata);
+        : await commentWithAioha(author, permlink, newPermlink, '', commentBody, metadata, commentOptions);
 
       if (result.success) {
         // Link the embed video to the Hive post
@@ -486,9 +572,20 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
                 hive_permlink: newPermlink,
                 hive_title: '',
                 hive_body: commentBody,
-                hive_tags: ['3speak', 'reaction'],
+                hive_tags: ['3speak', 'reaction', ...(nsfw ? ['nsfw'] : [])],
               }),
             });
+            // The thumbnail the player and the Shorts feed show.
+            if (thumbnailUrl) {
+              await fetch(`${EMBED_API_URL}/video/${embedPermlink}/thumbnail`, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  ...(EMBED_API_KEY ? { 'X-API-Key': EMBED_API_KEY } : {}),
+                },
+                body: JSON.stringify({ thumbnail_url: thumbnailUrl }),
+              }).catch((thumbLinkErr) => console.warn('Failed to set reaction thumbnail:', thumbLinkErr));
+            }
           }
         } catch (linkErr) {
           console.warn('Failed to link embed video to Hive post:', linkErr);
@@ -499,6 +596,10 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
         setStatusText(t('common.status.success'));
         if (onPosted) onPosted();
         // Reset
+        setPostOpen(false);
+        setThumbUrl(null);
+        setThumbPreview(null);
+        setAutoFrame(null);
         setVideoFile(null);
         setDescription('');
         setSource(null);
@@ -518,7 +619,7 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
     } finally {
       setUploading(false);
     }
-  }, [videoFile, user, videoDuration, currentTime, description, isShort, upright, author, permlink, onPosted, videoPreviewUrl, recordedUrl, recordedBlob]);
+  }, [videoFile, user, videoDuration, currentTime, description, isShort, upright, author, permlink, onPosted, videoPreviewUrl, recordedUrl, recordedBlob, thumbUrl, autoFrame, nsfw, beneString, beneList, isPremium, reward]);
 
   const hasVideo = !!(videoFile || recordedBlob);
   const canSubmit = hasVideo && !uploading;
@@ -609,58 +710,70 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
         </Button>
       )}
 
-      {!recording && (
-      <>
-      {/* Description */}
-      {/* The one editor (common/Composer): the reaction's post text. */}
-      <Composer
-        value={description}
-        onChange={setDescription}
-        placeholder={t('player.reactionUpload.descriptionPlaceholder')}
-        disabled={uploading}
-      />
-
-      {/* Short toggle; an upright reaction is always a Short */}
-      {upright ? (
+      {/* Before a take: what it will be. After it: Next opens the review popup
+          (thumbnail, description, post options), which holds the Post button. */}
+      {!recording && !hasVideo && upright && (
         <p className="rvt-upright-note" role="note">
           {t('player.reactionUpload.uprightNote', { max: shortsMaxDurationLabel() })}
         </p>
-      ) : (
-      <label className="v2-check rvt-toggle">
-        <input
-          type="checkbox"
-          checked={isShort}
-          onChange={(e) => setIsShort(e.target.checked)}
-          disabled={uploading}
-        />
-        <span className="rvt-toggle-label">{t('player.reactionUpload.showInShorts')}</span>
-      </label>
       )}
-
-      {/* Upload progress */}
-      {uploading && (
-        <div className="rvt-progress">
-          <div className="v2-progress is-thin rvt-progress-bar" role="progressbar" aria-valuenow={uploadProgress} aria-valuemin={0} aria-valuemax={100}>
-            <span className="is-cyan rvt-progress-fill" style={{ width: `${uploadProgress}%` }} />
-          </div>
-          <span className="rvt-progress-text">{statusText} {uploadProgress > 0 && uploadProgress < 100 ? `${uploadProgress}%` : ''}</span>
-        </div>
-      )}
-
-      {/* @threespeak authorization (48b: a cyan wash with the link inline), or Post */}
-      {needsAuth ? (
-        <div className="rvt-auth-gate" role="note">
-          <Trans i18nKey="player.reactionUpload.authNote" components={{ b: <strong /> }} />{' '}
-          <button type="button" className="rvt-auth-link" onClick={handleAuthorize} disabled={authorizing} aria-busy={authorizing || undefined}>
-            {authorizing ? t('player.reactionUpload.authorizing') : t('player.reactionUpload.authorize')}
-          </button>
-        </div>
-      ) : hasVideo && (
-        <Button variant="primary" size={40} block next className="rvt-submit" onClick={handleSubmit} disabled={!canSubmit} loading={uploading}>
-          {uploading ? t('player.reactionUpload.uploading') : t('player.reactionUpload.postReaction')}
+      {!recording && hasVideo && (
+        <Button variant="primary" size={40} block next className="rvt-submit" onClick={() => setPostOpen(true)} disabled={uploading}>
+          {t('common.actions.next')}
         </Button>
       )}
-      </>
+
+      <ReactionPostModal
+        open={postOpen && hasVideo && !thumbOpen && !beneOpen}
+        onClose={() => setPostOpen(false)}
+        previewUrl={recordedUrl || videoPreviewUrl}
+        upright={upright}
+        thumbSrc={thumbPreview || autoFrame}
+        onEditThumb={() => setThumbOpen(true)}
+        description={description}
+        onDescription={setDescription}
+        reward={reward}
+        onReward={setReward}
+        beneficiaryCount={beneList.length}
+        onBeneficiaries={() => setBeneOpen(true)}
+        nsfw={nsfw}
+        onNsfw={setNsfw}
+        isShort={isShort}
+        onIsShort={setIsShort}
+        shortsNote={upright ? t('player.reactionUpload.uprightNote', { max: shortsMaxDurationLabel() }) : null}
+        needsAuth={needsAuth}
+        authorizing={authorizing}
+        onAuthorize={handleAuthorize}
+        uploading={uploading}
+        uploadProgress={uploadProgress}
+        statusText={statusText}
+        canPost={canSubmit}
+        onPost={handleSubmit}
+      />
+      {thumbOpen && videoFile && (
+        <ShortThumbDesigner
+          videoFile={videoFile}
+          startSrc={autoFrame}
+          portrait={!takeWide}
+          frameAt={Math.min(1, (videoDuration || 2) / 2)}
+          title={t('upload.thumbnail.title')}
+          owner={user}
+          onDone={(url, dataUrl) => { setThumbUrl(url); setThumbPreview(dataUrl || null); setThumbOpen(false); }}
+          onClose={() => setThumbOpen(false)}
+        />
+      )}
+      {beneOpen && (
+        <Beneficiary_modal
+          isOpen
+          close={() => setBeneOpen(false)}
+          setBeneficiaries={setBeneString}
+          setBeneficiaryList={() => {}}
+          setList={(next) => { beneTouchedRef.current = true; setBeneList(next); }}
+          list={beneList}
+          remaingPercent={beneRemaining}
+          setRemaingPercent={setBeneRemaining}
+          variant="embed"
+        />
       )}
     </div>
   );

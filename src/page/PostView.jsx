@@ -24,6 +24,9 @@ import { formatTimeAgo } from '../i18n';
 import './PostView.scss';
 import MadeFromThis from '../components/MadeFromThis/MadeFromThis';
 
+// A comment's video reactions are replies to it, listed in its thread below.
+const HIDE_ON_COMMENT = ['reaction'];
+
 // Every toast from this module is headed "Post"; the message becomes the
 // line under it. See utils/toast.js.
 const toast = toastIn('Post');
@@ -439,7 +442,8 @@ function PostView({ author: authorProp, permlink: permlinkProp }) {
       id: 'reply', icon: 'chat_bubble', label: videoDetails.stats.num_comments > 0 ? compact(videoDetails.stats.num_comments) : t('common.actions.reply'),
       title: t('common.actions.reply'), onClick: handleReply,
     },
-    reblog.canReblog && {
+    // Hive reblogs top-level posts only: a comment has no Reblog.
+    reblog.canReblog && !isComment && {
       id: 'reblog', icon: 'repeat', label: reblog.armed ? reblog.label : t('common.reblog.reblog'),
       active: reblog.reblogged || reblog.armed, tone: reblog.armed ? 'cyan' : 'accent', disabled: reblog.busy,
       title: reblog.reblogged ? t('common.reblog.reblogged') : t('common.reblog.title'), onClick: reblog.press,
@@ -505,7 +509,7 @@ function PostView({ author: authorProp, permlink: permlinkProp }) {
         </Link>
       )}
 
-      <div className="post-view-grid">
+      <div className={cx('post-view-grid', isComment && 'is-comment')}>
         <article className="post-view-main">
           <h1 className="post-view-title">{post.title || t('posts.view.untitledReply')}</h1>
 
@@ -538,7 +542,7 @@ function PostView({ author: authorProp, permlink: permlinkProp }) {
           )}
 
           {/* Its narration, clips, quote cards and the like (lib/derived.js). */}
-          {!post._prefilledBody && <MadeFromThis author={author} permlink={permlink} />}
+          {!post._prefilledBody && <MadeFromThis author={author} permlink={permlink} hideKinds={isComment ? HIDE_ON_COMMENT : null} />}
         </article>
 
         <aside className="post-view-dock" aria-label={t('watch.side.label')}>
@@ -589,6 +593,7 @@ function PostView({ author: authorProp, permlink: permlinkProp }) {
           permlink={permlink}
           setIsVoted={() => {}}
           backdrop={resolvedThumbnail}
+          timed={false}
         />
       </div>
 

@@ -68,6 +68,11 @@
     "remix": "รีมิกซ์",
     "show": "แสดงลำดับรีแอ็กชัน"
   },
+  "replyTo": {
+    "reactingTo": "ตอบสนองต่อ",
+    "short": "Short",
+    "video": "วิดีโอ"
+  },
   "caption": {
     "curatedBy": "คัดสรรโดย Mantequilla",
     "curated": "คัดสรรแล้ว",

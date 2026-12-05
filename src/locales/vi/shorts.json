@@ -68,6 +68,11 @@
     "remix": "Remix",
     "show": "hiện chuỗi phản ứng"
   },
+  "replyTo": {
+    "reactingTo": "Phản hồi",
+    "short": "Short",
+    "video": "Video"
+  },
   "caption": {
     "curatedBy": "Được tuyển chọn bởi Mantequilla",
     "curated": "Tuyển chọn",

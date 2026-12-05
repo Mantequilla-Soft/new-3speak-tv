@@ -70,6 +70,11 @@
     "remix": "Remix",
     "show": "afficher la chaîne de réactions"
   },
+  "replyTo": {
+    "reactingTo": "En réaction à",
+    "short": "Short",
+    "video": "Vidéo"
+  },
   "caption": {
     "curatedBy": "Sélectionné par Mantequilla",
     "curated": "Sélection",

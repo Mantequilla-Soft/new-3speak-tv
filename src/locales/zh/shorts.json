@@ -68,6 +68,11 @@
     "remix": "二创",
     "show": "显示回应链"
   },
+  "replyTo": {
+    "reactingTo": "回应",
+    "short": "短视频",
+    "video": "视频"
+  },
   "caption": {
     "curatedBy": "由 Mantequilla 精选",
     "curated": "精选",

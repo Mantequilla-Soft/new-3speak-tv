@@ -69,6 +69,11 @@
     "remix": "रीमिक्स",
     "show": "रिएक्शन चेन दिखाएँ"
   },
+  "replyTo": {
+    "reactingTo": "इस पर रिएक्शन",
+    "short": "Short",
+    "video": "वीडियो"
+  },
   "caption": {
     "curatedBy": "Mantequilla द्वारा क्यूरेट किया गया",
     "curated": "क्यूरेटेड",

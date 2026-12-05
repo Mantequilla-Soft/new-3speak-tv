@@ -54,6 +54,8 @@ describe('a blocked warm-up user', () => {
     expect(screen.getAllByRole('link', { name: 'Discord' })[0]).toHaveAttribute('href', 'https://discord.com/invite/NSFS2VGj83')
     expect(screen.getAllByRole('link', { name: 'Telegram' })[0]).toHaveAttribute('href', 'https://t.me/threespeak')
 
+    // The popup can open a render after the banner (slow runners).
+    await waitFor(() => expect(popup()).not.toBeNull())
     expect(popup()).toHaveTextContent('Message from the 3Speak team')
     expect(popup()).toHaveTextContent('Only post your own videos.')
     await user.click(within(popup()).getByRole('button', { name: 'Close' }))

@@ -69,6 +69,11 @@
     "remix": "Remix",
     "show": "onyesha mnyororo wa miitikio"
   },
+  "replyTo": {
+    "reactingTo": "Mwitikio kwa",
+    "short": "Short",
+    "video": "Video"
+  },
   "caption": {
     "curatedBy": "Imeteuliwa na Mantequilla",
     "curated": "Imeteuliwa",

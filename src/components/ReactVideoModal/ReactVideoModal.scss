@@ -129,29 +129,31 @@
     color: var(--muted);
   }
 
-  // 48b: a 10% cyan wash on bg, the note in text, "Authorize @threespeak" in cyan.
-  .rvt-auth-gate {
-    padding: 10px 12px;
-    border-radius: var(--r-md);
-    background: var(--cyan-wash);
-    @include v2.text(body-sm);
-    line-height: 1.4;
-    color: var(--text);
-    strong { font-weight: 700; }
-  }
+}
 
-  .rvt-auth-link {
-    display: inline;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--cyan);
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-    &:hover:not(:disabled) { text-decoration: underline; }
-    &:disabled { opacity: .45; cursor: progress; }
-  }
+// Also in the review popup (ReactionPostModal), which is not inside the tab.
+// 48b: a 10% cyan wash on bg, the note in text, "Authorize @threespeak" in cyan.
+.rvt-auth-gate {
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--cyan-wash);
+  @include v2.text(body-sm);
+  line-height: 1.4;
+  color: var(--text);
+  strong { font-weight: 700; }
+}
+
+.rvt-auth-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cyan);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  &:hover:not(:disabled) { text-decoration: underline; }
+  &:disabled { opacity: .45; cursor: progress; }
 }
 
 // In the watch page's side panel the composer is pinned under the list: with

@@ -72,6 +72,20 @@
 
 .post-view-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
+// A comment is a few lines: the dock as a horizontal row under it, not a tall
+// column beside it.
+.post-view-grid.is-comment {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+
+  .post-view-dock {
+    position: static;
+    padding-top: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
 .post-view-title {
   margin: 0;
   font-size: 48px;

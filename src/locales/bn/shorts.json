@@ -69,6 +69,11 @@
     "remix": "রিমিক্স",
     "show": "রিঅ্যাকশন চেইন দেখান"
   },
+  "replyTo": {
+    "reactingTo": "যার প্রতি রিঅ্যাকশন",
+    "short": "Short",
+    "video": "ভিডিও"
+  },
   "caption": {
     "curatedBy": "Mantequilla-র বাছাই",
     "curated": "বাছাই করা",
