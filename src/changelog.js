@@ -18,6 +18,18 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.239',
+    category: 'audio',
+    date: '2026-12-05',
+    summary: 'Tap a podcast in search or the charts to see its description and newest episodes before you follow it.',
+  },
+  {
+    version: '2.0.238',
+    category: 'audio',
+    date: '2026-12-05',
+    summary: 'Covers of outside podcasts show again in search results and the charts.',
+  },
+  {
     version: '2.0.237',
     category: 'comments',
     date: '2026-12-05',
