@@ -274,8 +274,11 @@ const SPEAK_VIDEO_IFRAME_RE = new RegExp(
   'gi'
 );
 
+// `layout=fill`: the player fills its frame and fits the picture inside, so the
+// frame's own shape (.video-container: 16:9, or 9:16 once the player reports a
+// vertical video) decides. `desktop` kept a 16:9 box at the top of a tall frame.
 const speakEmbedUrl = (kind, id) =>
-  `https://play.3speak.tv/${kind}?v=${id}&mode=iframe&captions=0&layout=desktop`;
+  `https://play.3speak.tv/${kind}?v=${id}&mode=iframe&captions=0&layout=fill`;
 
 /**
  * Turn 3Speak URLs into embedded players. Handles legacy (3speak.tv,

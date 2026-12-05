@@ -182,7 +182,7 @@ describe('third-party embeds stay links', () => {
 })
 
 describe('3Speak players', () => {
-  const PLAYER = 'https://play.3speak.tv/watch?v=alice/abc&mode=iframe&captions=0&layout=desktop'
+  const PLAYER = 'https://play.3speak.tv/watch?v=alice/abc&mode=iframe&captions=0&layout=fill'
 
   it.each([
     'https://3speak.tv/watch?v=alice/abc',
@@ -198,7 +198,7 @@ describe('3Speak players', () => {
 
   it('an /embed link keeps the embed route', () => {
     expect(dom(render('[v](https://play.3speak.tv/embed?v=bob/xyz)')).querySelector('iframe').getAttribute('src'))
-      .toBe('https://play.3speak.tv/embed?v=bob/xyz&mode=iframe&captions=0&layout=desktop')
+      .toBe('https://play.3speak.tv/embed?v=bob/xyz&mode=iframe&captions=0&layout=fill')
   })
 
   it('embeds the same video only once per body; the repeat stays a link', () => {
