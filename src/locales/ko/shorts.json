@@ -68,6 +68,11 @@
     "remix": "리믹스",
     "show": "리액션 체인 보기"
   },
+  "replyTo": {
+    "reactingTo": "리액션 대상",
+    "short": "쇼츠",
+    "video": "동영상"
+  },
   "caption": {
     "curatedBy": "Mantequilla 큐레이션",
     "curated": "큐레이션",

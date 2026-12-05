@@ -69,6 +69,11 @@
     "remix": "Remix",
     "show": "ipakita ang reaction chain"
   },
+  "replyTo": {
+    "reactingTo": "Reaksyon kay",
+    "short": "Short",
+    "video": "Video"
+  },
   "caption": {
     "curatedBy": "Curated ni Mantequilla",
     "curated": "Curated",

@@ -68,6 +68,11 @@
     "remix": "Remix",
     "show": "tampilkan rantai reaksi"
   },
+  "replyTo": {
+    "reactingTo": "Menanggapi",
+    "short": "Short",
+    "video": "Video"
+  },
   "caption": {
     "curatedBy": "Dikurasi oleh Mantequilla",
     "curated": "Dikurasi",

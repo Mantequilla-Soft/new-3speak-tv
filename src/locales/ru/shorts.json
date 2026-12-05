@@ -71,6 +71,11 @@
     "remix": "Ремикс",
     "show": "показать цепочку реакций"
   },
+  "replyTo": {
+    "reactingTo": "Реакция на",
+    "short": "Short",
+    "video": "Видео"
+  },
   "caption": {
     "curatedBy": "Подборка от Mantequilla",
     "curated": "Подборка",

@@ -148,6 +148,43 @@ export async function getSubscriptions(account) {
   return await hiveRpc("bridge.list_all_subscriptions", { account });
 }
 
+/**
+ * What a Short answers, when it is a reply (a video reaction to a comment, to a
+ * Short or to a video): its direct parent, for the "replying to" card on the
+ * Shorts player. A comment or text post brings its first 100 characters; a
+ * Short or video only its link. null for a top-level post, and for a snap's
+ * container, which is plumbing (utils/snapsContainer.js), not something said.
+ */
+const REPLY_EXCERPT = 100;
+const REPLIED_TO_SUP_RE = /(?:<br>)?\s*<sup>replied to[\s\S]*?<\/sup>/gi;
+
+export async function replyTargetOf(post) {
+  if (!post?.parent_author || !post.parent_permlink) return null;
+  const parent = await getPostDetails(post.parent_author, post.parent_permlink).catch(() => null);
+  if (!parent?.author || isSnapsContainer(parent)) return null;
+  let pjm;
+  try {
+    pjm = typeof parent.json_metadata === 'string' ? JSON.parse(parent.json_metadata || '{}') : (parent.json_metadata || {});
+  } catch { pjm = {}; }
+  const ref = { author: parent.author, permlink: parent.permlink };
+  if (pjm.video?.url || pjm.video?.platform === '3speak' || pjm.video?.info) {
+    const short = await findShortByEmbedUrl(parent.author, parent.permlink).catch(() => null);
+    if (short?.permlink) return { ...ref, kind: 'short', href: `/shorts?v=${short.owner || parent.author}/${short.permlink}` };
+    if (!parent.parent_author) return { ...ref, kind: 'video', href: `/@${parent.author}/${parent.permlink}`, title: chainTitle(parent.title) };
+  }
+  const said = bodyToPlaintext(String(parent.body || '').replace(REPLIED_TO_SUP_RE, ''))
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const text = (!parent.parent_author && chainTitle(parent.title)) || said;
+  return {
+    ...ref,
+    kind: 'comment',
+    href: `/post/${parent.author}/${parent.permlink}`,
+    text: text.length > REPLY_EXCERPT ? `${text.slice(0, REPLY_EXCERPT).trimEnd()}…` : text,
+  };
+}
+
 /* -----------------------------
    Utils
 ------------------------------ */
@@ -364,6 +401,9 @@ export async function fetchCompleteShortData(shortItem, loggedInUser = null) {
         if (Array.isArray(jm.tags)) {
           base.tags = [...new Set([...base.tags, ...jm.tags.filter((t) => typeof t === 'string')])];
         }
+
+        // A reply (a video reaction to a comment, a Short or a video): what it answers.
+        if (post.parent_author) base.replyTo = await replyTargetOf(post).catch(() => null);
 
         // Extract reusable flag from MongoDB via checker endpoint
         try {

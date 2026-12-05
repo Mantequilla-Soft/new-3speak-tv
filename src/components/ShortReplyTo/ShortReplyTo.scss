@@ -1,0 +1,51 @@
+// What a reaction Short answers (ShortReplyTo.jsx). A Short or video: the
+// accent pill of AudiogramEpisodeLink. A comment: a flat dark quote over the
+// video with who wrote it and its first 100 characters, opening that comment.
+.shortReplyTo--comment {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 100%;
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--accent);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--media-black, #000) 62%, transparent);
+  color: var(--on-media, #fff);
+  text-decoration: none;
+  pointer-events: auto;
+  transition: background var(--t-fast) var(--ease);
+
+  &:hover { background: color-mix(in srgb, var(--media-black, #000) 78%, transparent); color: var(--on-media, #fff); }
+  &:focus-visible { outline: 2px solid var(--on-media, #fff); outline-offset: 2px; }
+}
+
+.shortReplyTo__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.2;
+
+  strong { font-weight: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+.shortReplyTo__avatar {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.shortReplyTo__text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}

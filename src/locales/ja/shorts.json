@@ -68,6 +68,11 @@
     "remix": "リミックス",
     "show": "リアクションの連鎖を表示"
   },
+  "replyTo": {
+    "reactingTo": "リアクション先",
+    "short": "ショート",
+    "video": "動画"
+  },
   "caption": {
     "curatedBy": "Mantequilla によるキュレーション",
     "curated": "キュレーション",

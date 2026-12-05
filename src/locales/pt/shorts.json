@@ -70,6 +70,11 @@
     "remix": "Remix",
     "show": "mostrar cadeia de reações"
   },
+  "replyTo": {
+    "reactingTo": "Reação a",
+    "short": "Short",
+    "video": "Vídeo"
+  },
   "caption": {
     "curatedBy": "Curadoria de Mantequilla",
     "curated": "Curadoria",

@@ -82,6 +82,7 @@ import { Player, ThreeSpeakApi } from '@mantequilla-soft/3speak-player';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { fixVideoThumbnail, fallbackImg } from '../utils/fixThumbnails';
 import AuthorBadge from '../components/AuthorBadge/AuthorBadge';
+import ShortReplyTo from '../components/ShortReplyTo/ShortReplyTo';
 import ShortsLoadingScreen from '../components/ShortsLoadingScreen/ShortsLoadingScreen';
 import { markByReputation } from '../utils/reputation';
 import { markAndDropMuted } from '../utils/hiddenCreators';
@@ -1365,6 +1366,7 @@ const VideoShort = () => {
             parentTimestamp: enriched.parentTimestamp || null,
             parentComment: enriched.parentComment || null,
             parentShort: enriched.parentShort || null,
+            replyTo: enriched.replyTo || null,
             reactionChain: enriched.reactionChain || null,
             childReactions: enriched.childReactions || null,
             reusable: enriched.reusable,
@@ -1614,6 +1616,7 @@ const VideoShort = () => {
       parentTimestamp: short.parentTimestamp || null,
       parentComment: short.parentComment || null,
       parentShort: short.parentShort || null,
+      replyTo: short.replyTo || null,
       reactionChain: short.reactionChain || null,
       childReactions: short.childReactions || null,
       _enriched: short._enriched != null ? short._enriched : true,
@@ -1670,6 +1673,7 @@ const VideoShort = () => {
         parentTimestamp: sharedVideoData.parentTimestamp || null,
         parentComment: sharedVideoData.parentComment || null,
         parentShort: sharedVideoData.parentShort || null,
+        replyTo: sharedVideoData.replyTo || null,
         reactionChain: sharedVideoData.reactionChain || null,
         childReactions: sharedVideoData.childReactions || null,
         // Gates the Remix button; without it a directly opened short never shows Remix
@@ -1857,6 +1861,7 @@ const VideoShort = () => {
         parentTimestamp: null,
         parentComment: null,
         parentShort: null,
+        replyTo: null,
         reactionChain: null,
         childReactions: null,
       };
@@ -1905,6 +1910,7 @@ const VideoShort = () => {
               parentTimestamp: shortData.parentTimestamp || null,
               parentComment: shortData.parentComment || null,
               parentShort: shortData.parentShort || null,
+              replyTo: shortData.replyTo || null,
               reactionChain: shortData.reactionChain || null,
               childReactions: shortData.childReactions || null,
               reusable: shortData.reusable,
@@ -1961,6 +1967,7 @@ const VideoShort = () => {
           parentTimestamp: shortData.parentTimestamp || null,
           parentComment: shortData.parentComment || null,
           parentShort: shortData.parentShort || null,
+          replyTo: shortData.replyTo || null,
           reactionChain: shortData.reactionChain || null,
           childReactions: shortData.childReactions || null,
           reusable: shortData.reusable,
@@ -2033,6 +2040,7 @@ const VideoShort = () => {
           parentTimestamp: short.parentTimestamp || null,
           parentComment: short.parentComment || null,
           parentShort: short.parentShort || null,
+          replyTo: short.replyTo || null,
           reactionChain: short.reactionChain || null,
           childReactions: short.childReactions || null,
           _enriched: short._enriched != null ? short._enriched : true,
@@ -4292,6 +4300,9 @@ const VideoShort = () => {
               {!currentVideo.audiogramOf && currentVideo.madeFrom && SOURCE_LINK_KINDS.has(currentVideo.madeFrom.kind) && (
                 <SourceLink source={currentVideo.madeFrom} />
               )}
+              {/* A video reaction: the comment it answers (a quote that opens it), or the
+                  Short or video it answers (a link pill). hiveApi.replyTargetOf */}
+              {currentVideo.replyTo && <ShortReplyTo replyTo={currentVideo.replyTo} />}
               {/* 🏁 Posted for a weekly Shorts challenge (its week's tag): the theme, to that week's page */}
               {currentVideo.tags?.length > 0 && <ChallengeShortPill tags={currentVideo.tags} />}
               {/* A poll on the Short (ours, or one made on PeakD or Ecency): a pill that opens it */}
