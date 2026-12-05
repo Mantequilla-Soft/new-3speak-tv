@@ -14,8 +14,9 @@ test('shows the title, the author and the player', async ({ page }) => {
   await expect(page.locator('video').first()).toBeAttached()
 })
 
+// The tile reads "Share & earn" while the video has a Share & earn pool; it opens the same menu.
 test('the Share menu offers the link and the embed code', async ({ page }) => {
-  await page.getByRole('button', { name: /^share$/i }).first().click()
+  await page.getByRole('button', { name: /^share( & earn)?$/i }).first().click()
   await expect(page.getByText(/embed/i).first()).toBeVisible()
 })
 
