@@ -2,7 +2,9 @@
 // The thumbnail editor for a Short made from an audiogram
 // (components/AudioUploadModal/ShortThumbDesigner.jsx): the video upload's
 // thumbnail editor, portrait (9:16), on a frame of the audiogram, with Pick
-// frame on the audiogram itself. Done renders, uploads and hands the URL over.
+// frame on the audiogram itself. Done renders, uploads and hands the URL (and
+// the picture, for a preview) over. A video reaction opens it on its own take:
+// the file itself, a frame it already has, 16:9 for a wide take.
 // The editor popup itself is stubbed (it has its own coverage).
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
@@ -50,10 +52,10 @@ beforeEach(() => {
   uploadThumbnail.mockResolvedValue('https://images.hive.blog/DQmNew/short.jpg')
 })
 
-function open() {
+function open(extra = {}) {
   const onDone = vi.fn()
   const onClose = vi.fn()
-  const utils = renderWithProviders(<ShortThumbDesigner videoUrl={URL_} owner="alice" onDone={onDone} onClose={onClose} />)
+  const utils = renderWithProviders(<ShortThumbDesigner videoUrl={URL_} owner="alice" onDone={onDone} onClose={onClose} {...extra} />)
   return { ...utils, onDone, onClose }
 }
 
@@ -81,9 +83,23 @@ describe('ShortThumbDesigner', () => {
     const { user, onDone } = open()
     await waitFor(() => expect(m.modalProps.image).toBeTruthy())
     await user.click(screen.getByRole('button', { name: 'Done' }))
-    await waitFor(() => expect(onDone).toHaveBeenCalledWith('https://images.hive.blog/DQmNew/short.jpg'))
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith('https://images.hive.blog/DQmNew/short.jpg', 'data:image/jpeg;base64,X'))
     expect(exportThumbnail).toHaveBeenCalledWith(expect.objectContaining({ width: 720, height: 1280 }))
     expect(uploadThumbnail).toHaveBeenCalledWith(expect.any(File), 'alice', { preferStatic: true })
+  })
+
+  it('a reaction\'s take: its own file and frame, its title, 16:9 when wide', async () => {
+    const take = new File(['webm'], 'reaction.webm', { type: 'video/webm' })
+    const { user, onDone } = open({ videoUrl: undefined, videoFile: take, startSrc: 'data:image/jpeg;base64,LIVE', title: 'Thumbnail', portrait: false })
+    const dialog = await screen.findByRole('dialog', { name: 'Thumbnail' })
+    expect(dialog).toHaveAttribute('data-portrait', 'false')
+    await waitFor(() => expect(m.modalProps.selectedSrc).toBe('data:image/jpeg;base64,LIVE'))
+    expect(fetchAudiogramFile).not.toHaveBeenCalled()
+    expect(captureFrameAt).not.toHaveBeenCalled()
+    expect(m.modalProps).toMatchObject({ width: 1280, height: 720, videoFile: take })
+    await user.click(screen.getByRole('button', { name: 'Done' }))
+    await waitFor(() => expect(onDone).toHaveBeenCalled())
+    expect(exportThumbnail).toHaveBeenCalledWith(expect.objectContaining({ width: 1280, height: 720 }))
   })
 
   it('no frame by itself: starts on Pick frame', async () => {

@@ -12,7 +12,6 @@ import { fetchAudiogramFile } from '../../utils/audiogramShorts';
 import { toastIn } from '../../utils/toast';
 
 const toast = toastIn('Upload');
-const { width, height } = OUTPUT_SIZE.portrait;
 
 /**
  * The video upload's thumbnail editor for a Short made from an audiogram:
@@ -20,9 +19,16 @@ const { width, height } = OUTPUT_SIZE.portrait;
  * to take any other moment of it. Done renders the design with the same
  * renderer as the video thumbnails, uploads it and hands the URL to `onDone`.
  * X, Esc and the backdrop leave the thumbnail as it was.
+ *
+ * Also the video reaction's thumbnail (ReactVideoModal): given the recorded or
+ * picked `videoFile` instead of a `videoUrl`, starting on `startSrc` (a frame
+ * taken while recording) or the frame at `frameAt`, with its own `title`.
+ * `onDone(url, dataUrl)`: the uploaded picture and a preview of it.
  */
-export default function ShortThumbDesigner({ videoUrl, owner, onDone, onClose }) {
+export default function ShortThumbDesigner({ videoUrl, videoFile = null, startSrc = null, frameAt = 1.5, title = null, portrait = true, owner, onDone, onClose }) {
   const { t } = useTranslation();
+  // 9:16 for a Short; a wide reaction gets the 16:9 of a video thumbnail.
+  const { width, height } = OUTPUT_SIZE[portrait ? 'portrait' : 'landscape'];
   const [file, setFile] = useState(null);
   const [sources, setSources] = useState([]); // [{ src, badge }]
   const [selectedSrc, setSelectedSrc] = useState(null);
@@ -33,15 +39,15 @@ export default function ShortThumbDesigner({ videoUrl, owner, onDone, onClose })
   const onCloseRef = useRef(onClose);
   useEffect(() => { onCloseRef.current = onClose; }, [onClose]);
 
-  // The audiogram, and its frame at 1.5 s to start from
+  // The audiogram (or the reaction's own file), and its frame at 1.5 s to start from
   useEffect(() => {
     let live = true;
     (async () => {
       try {
-        const f = await fetchAudiogramFile(videoUrl);
+        const f = videoFile || await fetchAudiogramFile(videoUrl);
         if (!live) return;
         setFile(f);
-        const frame = await captureFrameAt(f, 1.5).catch(() => null);
+        const frame = startSrc || await captureFrameAt(f, frameAt).catch(() => null);
         if (!live) return;
         if (frame) {
           setSources([{ src: frame, badge: null }]);
@@ -56,7 +62,7 @@ export default function ShortThumbDesigner({ videoUrl, owner, onDone, onClose })
       }
     })();
     return () => { live = false; };
-  }, [videoUrl, t]);
+  }, [videoUrl, videoFile, startSrc, frameAt, t]);
 
   const image = useLoadedImage(selectedSrc);
   const assetsVersion = useAssetsVersion(edit.layers);
@@ -76,16 +82,16 @@ export default function ShortThumbDesigner({ videoUrl, owner, onDone, onClose })
     setActiveTool('frame');
   };
 
-  const render = useCallback(() => exportThumbnail({ image, edit, width, height }), [image, edit]);
+  const render = useCallback(() => exportThumbnail({ image, edit, width, height }), [image, edit, width, height]);
 
   const handleDone = async () => {
     if (!image || saving) return;
     setSaving(true);
     try {
-      const { blob } = await render();
+      const { blob, dataUrl } = await render();
       if (!blob) throw new Error(t('audio.upload.thumb.designUnavailable'));
       const url = await uploadThumbnail(new File([blob], 'short-thumbnail.jpg', { type: 'image/jpeg' }), owner, { preferStatic: true });
-      onDone(url);
+      onDone(url, dataUrl);
     } catch (err) {
       toast.error(t('audio.upload.toasts.thumbFailed', { error: err?.message || t('audio.upload.unknown') }));
       setSaving(false);
@@ -106,8 +112,8 @@ export default function ShortThumbDesigner({ videoUrl, owner, onDone, onClose })
 
   return (
     <ThumbnailEditorModal
-      portrait
-      title={t('audio.upload.shorts.designerTitle')}
+      portrait={portrait}
+      title={title || t('audio.upload.shorts.designerTitle')}
       onClose={() => { if (!saving) onClose(); }}
       onDone={handleDone}
       doneBusy={saving || !image}
