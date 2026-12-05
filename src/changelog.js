@@ -18,6 +18,24 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.243',
+    category: 'upload',
+    date: '2026-12-05',
+    summary: 'After recording a video reaction, a popup lets you set its thumbnail, rewards, beneficiaries and NSFW before posting.',
+  },
+  {
+    version: '2.0.242',
+    category: 'comments',
+    date: '2026-12-05',
+    summary: "A comment's page shows its buttons in a row under it, no longer lists its video reactions twice and has no video timestamp field.",
+  },
+  {
+    version: '2.0.241',
+    category: 'shorts',
+    date: '2026-12-05',
+    summary: 'Video reactions in Shorts now show the comment or Short they reply to; tap it to open the original.',
+  },
+  {
     version: '2.0.240',
     category: 'comments',
     date: '2026-12-05',
