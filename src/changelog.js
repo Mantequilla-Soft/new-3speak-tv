@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.240',
+    category: 'comments',
+    date: '2026-12-05',
+    summary: 'Vertical video reactions in comments now play in a full-height vertical player.',
+  },
+  {
     version: '2.0.239',
     category: 'audio',
     date: '2026-12-05',
