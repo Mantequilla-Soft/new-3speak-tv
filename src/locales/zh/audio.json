@@ -760,6 +760,11 @@
       "remove": "从继续收听中移除",
       "removed": "已从继续收听中移除",
       "removeFailed": "无法移除，请重试。"
+    },
+    "preview": {
+      "lastEpisode": "最新一期 {{date}}",
+      "less": "收起",
+      "failed": "暂时无法加载节目详情。你仍然可以关注它。"
     }
   },
   "item": {

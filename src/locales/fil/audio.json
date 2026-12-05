@@ -790,6 +790,11 @@
       "remove": "Alisin sa Ituloy ang pakikinig",
       "removed": "Inalis sa Ituloy ang pakikinig",
       "removeFailed": "Hindi ito maalis. Subukan ulit."
+    },
+    "preview": {
+      "lastEpisode": "Huling episode {{date}}",
+      "less": "Ipakita ang mas kaunti",
+      "failed": "Hindi ma-load ang detalye ng palabas ngayon. Puwede mo pa rin itong i-follow."
     }
   },
   "item": {

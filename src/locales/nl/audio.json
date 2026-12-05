@@ -790,6 +790,11 @@
       "remove": "Verwijderen uit Verder luisteren",
       "removed": "Verwijderd uit Verder luisteren",
       "removeFailed": "Verwijderen lukte niet. Probeer het opnieuw."
+    },
+    "preview": {
+      "lastEpisode": "Laatste aflevering {{date}}",
+      "less": "Minder tonen",
+      "failed": "De details van de show konden nu niet worden geladen. Je kunt hem toch volgen."
     }
   },
   "item": {

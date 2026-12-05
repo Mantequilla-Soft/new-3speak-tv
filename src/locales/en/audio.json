@@ -790,6 +790,11 @@
       "remove": "Remove from Continue listening",
       "removed": "Removed from Continue listening",
       "removeFailed": "Couldn't remove it. Please try again."
+    },
+    "preview": {
+      "lastEpisode": "Last episode {{date}}",
+      "less": "Show less",
+      "failed": "The show's details could not be loaded right now. You can still follow it."
     }
   },
   "item": {

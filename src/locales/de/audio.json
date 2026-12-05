@@ -790,6 +790,11 @@
       "remove": "Aus „Weiterhören“ entfernen",
       "removed": "Aus „Weiterhören“ entfernt",
       "removeFailed": "Konnte nicht entfernt werden. Bitte versuch es noch einmal."
+    },
+    "preview": {
+      "lastEpisode": "Letzte Folge {{date}}",
+      "less": "Weniger anzeigen",
+      "failed": "Die Details der Sendung konnten gerade nicht geladen werden. Du kannst ihr trotzdem folgen."
     }
   },
   "item": {

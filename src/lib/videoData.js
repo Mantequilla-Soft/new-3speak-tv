@@ -293,6 +293,8 @@ export async function fetchVideoDetails(author, permlink) {
       : null,
     created_at: post.created,
     tags: meta.tags || [],
+    // '' for a post at the top level; a reply (a reaction opened on /watch) names its parent.
+    parent_author: post.parent_author || '',
     parent_permlink: post.parent_permlink,
     spkvideo,
   };

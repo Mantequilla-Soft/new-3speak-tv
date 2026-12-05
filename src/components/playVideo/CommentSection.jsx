@@ -109,7 +109,9 @@ function ComposerModeTabs({ value, onChange }) {
  */
 // `backdrop`: the picture behind focus mode (focusBackdrop.js); without it the
 // video's thumbnail, when it has one.
-function CommentSection({ videoDetails, author, permlink, currentTime, duration, onSeek, onPause, onRefreshReactions, pinnedComments, pinnable = false, panel = false, backdrop = null }) {
+// reactLandscape: the post is a landscape video at the top level, the one place a
+// video reaction may be a regular (wide) video; every other one is an upright Short.
+function CommentSection({ videoDetails, author, permlink, currentTime, duration, onSeek, onPause, onRefreshReactions, pinnedComments, pinnable = false, panel = false, backdrop = null, reactLandscape = false }) {
   const { t } = useI18n();
   const { user, incubationHandle } = useAppStore();
   // The name to SHOW. For an incubating user there is no Hive account, so
@@ -818,6 +820,7 @@ function CommentSection({ videoDetails, author, permlink, currentTime, duration,
               formatTime={formatTimeInput}
               onPosted={() => { setActiveTab('comment'); onRefreshReactions?.(); }}
               onRecordStart={onPause}
+              allowLandscape={reactLandscape}
             />
           </div>
         </>

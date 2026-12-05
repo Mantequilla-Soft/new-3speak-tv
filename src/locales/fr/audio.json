@@ -820,6 +820,11 @@
       "remove": "Retirer de Reprendre l'écoute",
       "removed": "Retiré de Reprendre l'écoute",
       "removeFailed": "Impossible de le retirer. Réessaie."
+    },
+    "preview": {
+      "lastEpisode": "Dernier épisode {{date}}",
+      "less": "Afficher moins",
+      "failed": "Les détails de l'émission n'ont pas pu être chargés pour le moment. Tu peux quand même la suivre."
     }
   },
   "item": {

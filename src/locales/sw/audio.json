@@ -790,6 +790,11 @@
       "remove": "Ondoa kwenye Endelea kusikiliza",
       "removed": "Imeondolewa kwenye Endelea kusikiliza",
       "removeFailed": "Imeshindikana kuondoa. Jaribu tena."
+    },
+    "preview": {
+      "lastEpisode": "Kipindi cha mwisho {{date}}",
+      "less": "Onyesha kidogo",
+      "failed": "Maelezo ya kipindi hayakuweza kupakiwa sasa hivi. Bado unaweza kukifuata."
     }
   },
   "item": {

@@ -760,6 +760,11 @@
       "remove": "Hapus dari Lanjutkan mendengarkan",
       "removed": "Dihapus dari Lanjutkan mendengarkan",
       "removeFailed": "Tidak bisa dihapus. Coba lagi."
+    },
+    "preview": {
+      "lastEpisode": "Episode terakhir {{date}}",
+      "less": "Tampilkan lebih sedikit",
+      "failed": "Detail acara tidak dapat dimuat saat ini. Kamu tetap bisa mengikutinya."
     }
   },
   "item": {

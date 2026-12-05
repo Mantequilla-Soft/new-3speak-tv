@@ -48,7 +48,9 @@ vi.mock('../../../src/components/TimeAgo/TimeAgo', () => ({ default: () => <span
 vi.mock('../../../src/components/UpvoteCount/UpvoteCount', () => ({ default: ({ count }) => <span>{count} likes</span> }))
 vi.mock('../../../src/components/PayoutAmount/PayoutAmount', () => ({ default: () => null }))
 vi.mock('../../../src/components/TranslateButton/TranslateButton', () => ({ default: () => null }))
-vi.mock('../../../src/components/ReactVideoModal/ReactVideoModal', () => ({ default: () => <p>Record a reaction</p> }))
+vi.mock('../../../src/components/ReactVideoModal/ReactVideoModal', () => ({
+  default: ({ allowLandscape }) => <p data-wide={allowLandscape ? 'yes' : 'no'}>Record a reaction</p>,
+}))
 vi.mock('../../../src/components/common/EmojiGifPicker/EmojiGifPicker', () => ({ default: () => null }))
 vi.mock('../../../src/components/tooltip/UpvoteTooltip', () => ({ default: () => null }))
 vi.mock('../../../src/components/tooltip/CommentVoteTooltip', () => ({ default: () => null }))
@@ -217,6 +219,15 @@ describe('the comments under a video', () => {
     await user.click(screen.getAllByRole('tab', { name: 'React' })[0])
     expect(screen.getByText('Record a reaction')).toBeInTheDocument()
     expect(screen.queryByPlaceholderText('Write your comment here...')).not.toBeInTheDocument()
+    // Not a landscape post at the top level: the reaction is an upright Short.
+    expect(screen.getByText('Record a reaction')).toHaveAttribute('data-wide', 'no')
+  })
+
+  it('lets a reaction to a landscape post be a regular video', async () => {
+    const { user } = mount({ reactLandscape: true })
+    await loaded()
+    await user.click(screen.getAllByRole('tab', { name: 'React' })[0])
+    expect(screen.getByText('Record a reaction')).toHaveAttribute('data-wide', 'yes')
   })
 
   // BUG: the "at 0:00" field that sets which moment a comment refers to has no

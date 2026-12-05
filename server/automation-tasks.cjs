@@ -515,7 +515,9 @@ async function upvoteSender(step, event, ctx, deps) {
   if (!from || from === ctx.user) return { skipped: from ? 'self' : 'no_sender' }
   const [latest] = await deps.hiveCall('bridge.get_account_posts', { sort: 'posts', account: from, limit: 1 }) || []
   const created = latest ? Date.parse(`${String(latest.created).replace(/Z$/, '')}Z`) : 0
-  if (!latest || !(Date.now() - created < PAYOUT_WINDOW_MS)) return { skipped: 'no_recent_post' }
+  // The engine's clock (deps.now), so a run and its tests agree on "still pays out".
+  const now = deps.now ? deps.now() : Date.now()
+  if (!latest || !(now - created < PAYOUT_WINDOW_MS)) return { skipped: 'no_recent_post' }
   const weight = Math.round(step.properties.weight * 100)
   const on = `@${latest.author}/${latest.permlink}`
   if (ctx.dryRun) return { would: 'upvote_sender', on, weight: step.properties.weight }

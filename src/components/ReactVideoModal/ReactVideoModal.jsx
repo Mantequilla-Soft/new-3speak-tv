@@ -10,6 +10,7 @@ import { useAppStore } from '../../lib/store';
 import { oaEnvelope, threespeakVideo, probeVideoOrientation, OA_COMMENT } from '../../utils/openAttribute';
 import './ReactVideoModal.scss';
 import Composer from '../common/Composer/Composer';
+import { uprightStream } from './uprightStream';
 import { registerDerivedLater, withSource } from '../../lib/derived';
 
 // Every toast from this module is headed "Video"; the message becomes the
@@ -26,12 +27,18 @@ const toast = toastIn('Video');
  * Recording, the description, Show in 3Speak Shorts, the @threespeak
  * authorization as a cyan wash) and 22b while recording (the camera in an
  * accent frame with a REC timer, Mic / Camera / Restart tiles, Stop and review).
+ *
+ * `allowLandscape`: only a reaction to a landscape video at the top of a post
+ * may be a regular (wide) video. Anything else, a reply to a comment above all,
+ * is recorded upright (uprightStream.js), always posted as a Short and stopped
+ * at the Shorts limit; an uploaded file has to be upright and short enough.
  */
 const fmtClock = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
 
-function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart }) {
+function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart, allowLandscape = false }) {
   const { t } = useTranslation();
   const { user } = useAppStore();
+  const upright = !allowLandscape;
 
   // Source selection
   const [source, setSource] = useState(null); // 'upload' | 'record' | null
@@ -76,6 +83,9 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart 
   const discardRef = useRef(false);
   // The Mic / Camera / Restart / Stop row, brought into view when recording starts.
   const recRowRef = useRef(null);
+  // The upright crop being recorded (uprightStream), and when the take started.
+  const cropRef = useRef(null);
+  const recStartRef = useRef(0);
 
   // -- Cleanup helpers --
   const stopStream = useCallback(() => {
@@ -90,6 +100,7 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart 
     return () => {
       // eslint-disable-next-line react-hooks/exhaustive-deps
       if (stream) stream.getTracks().forEach(track => track.stop());
+      cropRef.current?.stop();
     };
   }, []);
 
@@ -115,8 +126,12 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart 
     setRecSeconds(0);
     const started = Date.now();
     const id = setInterval(() => setRecSeconds(Math.floor((Date.now() - started) / 1000)), 500);
-    return () => clearInterval(id);
-  }, [recording]);
+    // An upright take is a Short: it stops just inside the Shorts limit.
+    const cap = upright
+      ? setTimeout(() => { if (recorderRef.current?.state === 'recording') recorderRef.current.stop(); setRecording(false); }, (SHORTS_MAX_DURATION_SEC - 0.5) * 1000)
+      : null;
+    return () => { clearInterval(id); clearTimeout(cap); };
+  }, [recording, upright]);
 
   // Check the @threespeak posting-auth grant for aioha logins (eagerly, so the
   // gate is resolved by the time a video is ready to post).
@@ -177,18 +192,26 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart 
 
   const handleFileChange = useCallback(async (e) => {
     const file = e.target.files?.[0];
+    if (e.target) e.target.value = ''; // the same file can be picked again
     if (!file) return;
+    const dur = await calcDuration(file);
+    if (upright) {
+      // Posted as a Short: it has to be upright and short enough.
+      if (await probeVideoOrientation(file) === 'landscape') {
+        toast.error(t('player.reactionUpload.uprightOnly'));
+        return;
+      }
+      if (dur > SHORTS_MAX_DURATION_SEC) {
+        toast.error(t('player.reactionUpload.shortOnlyTooLong', { max: shortsMaxDurationLabel() }));
+        return;
+      }
+    }
     setVideoFile(file);
     if (videoPreviewUrl) URL.revokeObjectURL(videoPreviewUrl);
     setVideoPreviewUrl(URL.createObjectURL(file));
-    const dur = await calcDuration(file);
     setVideoDuration(dur);
-    if (dur > SHORTS_MAX_DURATION_SEC) {
-      setIsShort(false);
-    } else {
-      setIsShort(true);
-    }
-  }, [videoPreviewUrl, calcDuration]);
+    setIsShort(upright || dur <= SHORTS_MAX_DURATION_SEC);
+  }, [videoPreviewUrl, calcDuration, upright, t]);
 
   // -- Record card click --
   const handleRecordClick = useCallback(async () => {
@@ -198,7 +221,10 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart 
     if (recordedUrl) { URL.revokeObjectURL(recordedUrl); setRecordedUrl(null); }
     setSource('record');
     try {
-      const mediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      // Upright: ask for a sharp picture, its middle is cut out (a phone held
+      // upright gives a tall one by itself).
+      const video = upright ? { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } } : true;
+      const mediaStream = await navigator.mediaDevices.getUserMedia({ video, audio: true });
       setStream(mediaStream);
     } catch (err) {
       console.error('Webcam access denied:', err);
@@ -206,7 +232,7 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart 
       setAutoStart(false);
       setSource(null);
     }
-  }, [videoPreviewUrl, recordedUrl]);
+  }, [videoPreviewUrl, recordedUrl, upright]);
 
   // The Record Video / Upload Video track (48b). Record shows Start Recording;
   // the camera opens when recording starts. Upload opens the file picker.
@@ -226,11 +252,16 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart 
       : MediaRecorder.isTypeSupported('video/webm')
         ? 'video/webm'
         : '';
-    const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+    cropRef.current?.stop();
+    cropRef.current = upright ? uprightStream(stream) : null;
+    const recorder = new MediaRecorder(cropRef.current?.stream || stream, mimeType ? { mimeType } : undefined);
     recorder.ondataavailable = (e) => {
       if (e.data.size > 0) chunksRef.current.push(e.data);
     };
     recorder.onstop = async () => {
+      const seconds = (Date.now() - recStartRef.current) / 1000;
+      cropRef.current?.stop();
+      cropRef.current = null;
       // Restart: drop this take and record again on the same camera.
       if (discardRef.current) {
         discardRef.current = false;
@@ -244,18 +275,21 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart 
       // Convert blob to File for TUS upload
       const file = new File([blob], `reaction-${Date.now()}.webm`, { type: blob.type });
       setVideoFile(file);
-      const dur = await calcDuration(file);
+      // A recorded webm often carries no length (Infinity): the take's own time then.
+      const probed = await calcDuration(file);
+      const dur = Number.isFinite(probed) && probed > 0 ? probed : seconds;
       setVideoDuration(dur);
-      setIsShort(dur <= SHORTS_MAX_DURATION_SEC);
+      setIsShort(upright || dur <= SHORTS_MAX_DURATION_SEC);
       // Stop webcam
       stream.getTracks().forEach(track => track.stop());
       setStream(null);
     };
     recorderRef.current = recorder;
+    recStartRef.current = Date.now();
     recorder.start();
     setRecording(true);
     onRecordStart?.();
-  }, [stream, calcDuration, onRecordStart]);
+  }, [stream, calcDuration, onRecordStart, upright]);
 
   const stopRecording = useCallback(() => {
     if (recorderRef.current && recorderRef.current.state !== 'inactive') {
@@ -305,9 +339,12 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart 
   const handleSubmit = useCallback(async () => {
     const file = videoFile;
     if (!file || !user) return;
+    const short = upright || isShort;
 
-    if (isShort && videoDuration > SHORTS_MAX_DURATION_SEC) {
-      toast.error(t('player.reactionUpload.shortTooLong', { max: shortsMaxDurationLabel() }));
+    if (short && videoDuration > SHORTS_MAX_DURATION_SEC) {
+      toast.error(upright
+        ? t('player.reactionUpload.shortOnlyTooLong', { max: shortsMaxDurationLabel() })
+        : t('player.reactionUpload.shortTooLong', { max: shortsMaxDurationLabel() }));
       return;
     }
 
@@ -333,7 +370,7 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart 
             filetype: file.type,
             frontend_app: '3speak-tv',
             owner: user,
-            short: isShort ? 'true' : 'false',
+            short: short ? 'true' : 'false',
             duration: String(Math.round(videoDuration)),
           },
           onError: (err) => {
@@ -408,7 +445,7 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart 
         },
         ...oaEnvelope(OA_COMMENT),
         ...threespeakVideo({
-          surface: isShort ? 'shorts' : 'watch',
+          surface: short ? 'shorts' : 'watch',
           orientation: oaOrientation,
           duration: videoDuration,
         }),
@@ -481,7 +518,7 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart 
     } finally {
       setUploading(false);
     }
-  }, [videoFile, user, videoDuration, currentTime, description, isShort, author, permlink, onPosted, videoPreviewUrl, recordedUrl, recordedBlob]);
+  }, [videoFile, user, videoDuration, currentTime, description, isShort, upright, author, permlink, onPosted, videoPreviewUrl, recordedUrl, recordedBlob]);
 
   const hasVideo = !!(videoFile || recordedBlob);
   const canSubmit = hasVideo && !uploading;
@@ -528,12 +565,13 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart 
 
       {/* Record: the camera in an accent frame with the REC timer while it runs (22b) */}
       {cameraLive && (
-        <div className={`rvt-cam${recording ? ' is-rec' : ''}`}>
+        <div className={`rvt-cam${recording ? ' is-rec' : ''}${upright ? ' is-upright' : ''}`}>
           <video ref={webcamRef} autoPlay muted playsInline className="rvt-video" />
           {recording && (
             <span className="rvt-rec" role="status">
               <span className="rvt-rec__dot" aria-hidden="true" />
               {t('player.reactionUpload.rec', { time: fmtClock(recSeconds) })}
+              {upright && ` / ${fmtClock(SHORTS_MAX_DURATION_SEC)}`}
             </span>
           )}
         </div>
@@ -582,7 +620,12 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart 
         disabled={uploading}
       />
 
-      {/* Short toggle */}
+      {/* Short toggle; an upright reaction is always a Short */}
+      {upright ? (
+        <p className="rvt-upright-note" role="note">
+          {t('player.reactionUpload.uprightNote', { max: shortsMaxDurationLabel() })}
+        </p>
+      ) : (
       <label className="v2-check rvt-toggle">
         <input
           type="checkbox"
@@ -592,6 +635,7 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart 
         />
         <span className="rvt-toggle-label">{t('player.reactionUpload.showInShorts')}</span>
       </label>
+      )}
 
       {/* Upload progress */}
       {uploading && (

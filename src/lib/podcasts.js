@@ -21,7 +21,8 @@ import {
   KeyTypes,
   Providers,
 } from '../hive-api/aioha';
-import { CHECKER_URL } from '../utils/config';
+import { CHECKER_URL, CHECKER_URLS } from '../utils/config';
+import { originOf, rewriteCheckerUrl } from '../utils/checkerHost';
 import { t } from '../i18n';
 import { sessionVouch, lastVouchUser } from './podcastProgress';
 import { useSeenCursor } from './notifySeen';
@@ -357,6 +358,23 @@ export const searchPodcasts = (q, country = '') => getJson(`search?${new URLSear
 /** Shows a host or guest appears in, with how many of their episodes matched. */
 export const searchPeople = (q) => getJson(`person?q=${encodeURIComponent(q)}`);
 
+/**
+ * A show a directory listed, read by the checker before anyone follows it: its
+ * row (with the description) and newest episodes. { success:false, code } when
+ * it can't be read; the popup then shows what the directory said.
+ */
+export const fetchShowPreview = (url) => getJson(`preview?${new URLSearchParams({ url })}`);
+
+export function useShowPreview(url) {
+  return useQuery({
+    queryKey: ['podcasts', 'preview', url],
+    queryFn: () => fetchShowPreview(url),
+    enabled: !!url,
+    staleTime: 10 * 60 * 1000,
+    retry: false,
+  });
+}
+
 // The top-level podcast categories the checker passes on to Podcast Index (by
 // this English name; the label is translated, audio.podcasts.categories.*).
 export const TRENDING_CATEGORIES = [
@@ -444,7 +462,34 @@ export function usePodcastNotifications(user) {
  * of it. `art` is the token the API hands out next to every image.
  */
 export const ART_SIZES = [64, 128, 256, 512];
-export const artUrl = (art, px = 128) => (art ? `${API}/art/${art}/${px}.jpg` : '');
+//
+// Each checker instance signs its tokens with its own key, so a cover is asked
+// from the instance this viewer's API calls go to (utils/checkerHost.js), which
+// as a rule is the one that handed out the token. When that one refuses it (the
+// pick changed, or the token was kept from earlier), onArtError tries the others.
+export const artUrl = (art, px = 128) => (art ? rewriteCheckerUrl(`${API}/art/${art}/${px}.jpg`) : '');
+
+const ART_ORIGINS = [...new Set([CHECKER_URL, ...CHECKER_URLS].map(originOf).filter(Boolean))];
+
+/**
+ * The cover a broken <img> shows, on the next checker instance it has not tried
+ * yet, or '' when it is no checker cover or every instance refused it. What was
+ * tried is kept on the element with the cover's path, so a new cover in the same
+ * element starts over.
+ */
+export function nextArtHost(img) {
+  const src = String(img?.src || '');
+  const origin = originOf(src);
+  if (!ART_ORIGINS.includes(origin)) return '';
+  const rest = src.slice(origin.length);
+  if (!rest.startsWith('/podcasts/art/')) return '';
+  const [path, list = ''] = String(img.dataset.artTried || '').split('|');
+  const tried = new Set(path === rest ? list.split(' ').filter(Boolean) : []);
+  tried.add(origin);
+  const next = ART_ORIGINS.find((o) => !tried.has(o));
+  img.dataset.artTried = `${rest}|${[...tried].join(' ')}`;
+  return next ? next + rest : '';
+}
 
 // Shown when a podcast has no cover or it can't be loaded: a microphone in 3Speak
 // red on a flat dark tile, not the 3Speak logo, so an outside show never looks
@@ -458,10 +503,12 @@ export const PODCAST_PLACEHOLDER = `data:image/svg+xml,${encodeURIComponent(
   + "<path d='M26 44a36 36 0 0 0 0 26' opacity='.6'/><path d='M94 44a36 36 0 0 1 0 26' opacity='.6'/></g></svg>",
 )}`;
 
-/** onError handler for a cover <img>: swap to the placeholder once. */
+/** onError handler for a cover <img>: the other checker instances, then the placeholder. */
 export function onArtError(e) {
   const img = e.currentTarget;
-  if (img.src !== PODCAST_PLACEHOLDER) img.src = PODCAST_PLACEHOLDER;
+  const other = nextArtHost(img);
+  if (other) img.src = other;
+  else if (img.src !== PODCAST_PLACEHOLDER) img.src = PODCAST_PLACEHOLDER;
 }
 
 // ─── Playing ──────────────────────────────────────────────────────────────────
