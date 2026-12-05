@@ -51,7 +51,9 @@ function useNearScreen(ref) {
   return near;
 }
 
-export default function MadeFromThis({ author, permlink, className = '' }) {
+// hideKinds: kinds the page already shows another way (a comment's reactions are
+// the replies under it, so its page leaves them out here).
+export default function MadeFromThis({ author, permlink, className = '', hideKinds = null }) {
   const { t } = useTranslation();
   const ref = useRef(null);
   const near = useNearScreen(ref);
@@ -67,14 +69,16 @@ export default function MadeFromThis({ author, permlink, className = '' }) {
     return () => ctl.abort();
   }, [near, author, permlink]);
 
-  const items = data?.items || [];
+  const all = data?.items || [];
+  const items = hideKinds?.length ? all.filter((i) => !hideKinds.includes(i.kind)) : all;
+  const total = Math.max(items.length, (data?.total || all.length) - (all.length - items.length));
   if (!items.length) return <div ref={ref} className="made-from-this-probe" aria-hidden="true" />;
 
   return (
     <section ref={ref} className={`made-from-this ${className}`.trim()} aria-label={t('derived.regionLabel')}>
       <div className="mft-head">
         <h3 className="mft-title"><Icon name="account_tree" size={18} />{t('derived.title')}</h3>
-        <p className="mft-sub">{t('derived.sub', { count: data.total || items.length })}</p>
+        <p className="mft-sub">{t('derived.sub', { count: total })}</p>
       </div>
       <ul className="mft-row">
         {items.map((item) => {

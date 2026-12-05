@@ -111,7 +111,9 @@ function ComposerModeTabs({ value, onChange }) {
 // video's thumbnail, when it has one.
 // reactLandscape: the post is a landscape video at the top level, the one place a
 // video reaction may be a regular (wide) video; every other one is an upright Short.
-function CommentSection({ videoDetails, author, permlink, currentTime, duration, onSeek, onPause, onRefreshReactions, pinnedComments, pinnable = false, panel = false, backdrop = null, reactLandscape = false }) {
+// timed: the page plays this post, so a comment can name a moment of it ("at 0:42").
+// A page with no player (PostView: a text post, a comment) has none to name.
+function CommentSection({ videoDetails, author, permlink, currentTime, duration, onSeek, onPause, onRefreshReactions, pinnedComments, pinnable = false, panel = false, backdrop = null, reactLandscape = false, timed = true }) {
   const { t } = useI18n();
   const { user, incubationHandle } = useAppStore();
   // The name to SHOW. For an incubating user there is no Hive account, so
@@ -467,7 +469,7 @@ function CommentSection({ videoDetails, author, permlink, currentTime, duration,
       // Polls fields, so PeakD and Ecency show it too.
       Object.assign(metadata, extraMeta);
       if (isReplyingToMainPost) {
-        const timestampSec = parseTimeInput(timelineInput);
+        const timestampSec = timed ? parseTimeInput(timelineInput) : null;
         if (timestampSec !== null && timestampSec > 0) {
           metadata.parentTimestamp = timestampSec;
         }
@@ -744,9 +746,11 @@ function CommentSection({ videoDetails, author, permlink, currentTime, duration,
     // player's "React to this moment"), kept in the DOM while hidden.
     <div className="comment-composer add-comment-wrap is-compact">
       <div hidden><ComposerModeTabs value={activeTab} onChange={(v) => { setActiveTab(v); setComposerOpen(true); }} /></div>
-      <button type="button" className="comment-moment-chip num" onClick={openComposer} title={t('comments.section.at')}>
-        {timelineInput || '0:00'}
-      </button>
+      {timed && (
+        <button type="button" className="comment-moment-chip num" onClick={openComposer} title={t('comments.section.at')}>
+          {timelineInput || '0:00'}
+        </button>
+      )}
       <textarea
         ref={commentInputRef}
         rows={1}
@@ -780,7 +784,7 @@ function CommentSection({ videoDetails, author, permlink, currentTime, duration,
           polls={!videoDetails?._incubation}
           textareaProps={{ onFocus: handleTextareaFocus }}
           onUploadingChange={setUploadingImage}
-          extraTools={
+          extraTools={timed && (
             // The moment of the video this comment is about: follows the
             // playhead until typed in by hand.
             <div className="comment-timestamp">
@@ -796,7 +800,7 @@ function CommentSection({ videoDetails, author, permlink, currentTime, duration,
                 placeholder="0:00"
               />
             </div>
-          }
+          )}
           onCancel={(commentInfo || panel) ? () => {
             setCommentInfo('');
             setReplyToComment(null);
