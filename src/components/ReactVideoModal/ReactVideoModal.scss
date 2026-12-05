@@ -45,6 +45,12 @@
     .rvt-video { max-height: 180px; border-radius: 0; background: transparent; object-fit: cover; aspect-ratio: 16 / 10; }
 
     &.is-rec { border-color: var(--accent); }
+
+    // An upright take: the middle 9:16 of the camera, as it is recorded.
+    &.is-upright {
+      align-self: center;
+      .rvt-video { width: auto; height: 280px; max-height: none; aspect-ratio: 9 / 16; margin: 0 auto; }
+    }
   }
 
   .rvt-rec {
@@ -109,6 +115,8 @@
 
 
   .rvt-toggle { color: var(--text); min-height: 32px; }
+
+  .rvt-upright-note { margin: 0; color: var(--muted); font-size: 13px; }
 
   .rvt-progress {
     display: flex;

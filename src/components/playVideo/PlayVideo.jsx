@@ -1752,6 +1752,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
           onPause={videoControls?.onPause}
           pinnedComments={extendedDetails?.pinned_comments}
           pinnable={!isLive && !scheduled}
+          reactLandscape={!!videoControls?.reactLandscape}
         />
       ),
     },

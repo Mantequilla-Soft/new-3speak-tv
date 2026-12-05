@@ -413,6 +413,8 @@ function Watch({ v2 = false, routeV = null }) {
   // --- SDK Player ---
   const wrapperRef = useRef(null);
   const videoIsVerticalRef = useRef(false);
+  // The same, for rendering: a video reaction may only be wide under a landscape video.
+  const [videoVertical, setVideoVertical] = useState(false);
   const fullscreenFromButtonRef = useRef(false);
 
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -927,6 +929,7 @@ function Watch({ v2 = false, routeV = null }) {
 
     const unsubReady = player.on('ready', ({ isVertical }) => {
       videoIsVerticalRef.current = isVertical;
+      setVideoVertical(!!isVertical);
       wrapperRef.current?.classList.toggle('vertical-video', isVertical);
 
       // Seek to timestamp if ?t= parameter is present
@@ -1090,6 +1093,7 @@ function Watch({ v2 = false, routeV = null }) {
       const vertical = h > w;
       if (vertical === videoIsVerticalRef.current) return;
       videoIsVerticalRef.current = vertical;
+      setVideoVertical(vertical);
       wrapperRef.current?.classList.toggle('vertical-video', vertical);
     };
     el.addEventListener('resize', onResize);
@@ -2299,6 +2303,8 @@ function Watch({ v2 = false, routeV = null }) {
           onMouseMove: showControlsTemporarily,
           onToggleControls: toggleControlsVisibility,
           onPause: pause,
+          // A wide reaction only under a landscape video at the top of a post.
+          reactLandscape: !videoVertical && !videoDetails?.parent_author,
           onReactToMoment: handleReactToMoment,
           markers: resolvedMarkers,
           chapters,
