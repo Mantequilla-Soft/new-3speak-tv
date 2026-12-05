@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.237',
+    category: 'comments',
+    date: '2026-12-05',
+    summary: 'Video reactions to comments are now recorded vertical and posted as Shorts; only reactions to landscape videos can be regular videos.',
+  },
+  {
     version: '2.0.236',
     category: 'general',
     date: '2026-12-03',
