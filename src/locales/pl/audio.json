@@ -850,6 +850,11 @@
       "remove": "Usuń z Słuchaj dalej",
       "removed": "Usunięto z Słuchaj dalej",
       "removeFailed": "Nie udało się usunąć. Spróbuj ponownie."
+    },
+    "preview": {
+      "lastEpisode": "Ostatni odcinek {{date}}",
+      "less": "Pokaż mniej",
+      "failed": "Nie udało się teraz wczytać szczegółów audycji. Nadal możesz ją obserwować."
     }
   },
   "item": {

@@ -760,6 +760,11 @@
       "remove": "Xóa khỏi Nghe tiếp",
       "removed": "Đã xóa khỏi Nghe tiếp",
       "removeFailed": "Không xóa được. Vui lòng thử lại."
+    },
+    "preview": {
+      "lastEpisode": "Tập mới nhất {{date}}",
+      "less": "Thu gọn",
+      "failed": "Hiện không tải được thông tin chương trình. Bạn vẫn có thể theo dõi."
     }
   },
   "item": {

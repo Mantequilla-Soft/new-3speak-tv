@@ -820,6 +820,11 @@
       "remove": "Quitar de Seguir escuchando",
       "removed": "Quitado de Seguir escuchando",
       "removeFailed": "No se pudo quitar. Inténtalo de nuevo."
+    },
+    "preview": {
+      "lastEpisode": "Último episodio {{date}}",
+      "less": "Mostrar menos",
+      "failed": "No se pudieron cargar los detalles del programa ahora. Aun así puedes seguirlo."
     }
   },
   "item": {

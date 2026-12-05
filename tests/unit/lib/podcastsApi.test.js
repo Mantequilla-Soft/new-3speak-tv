@@ -19,7 +19,7 @@ vi.mock('../../../src/hive-api/aioha', () => ({
   KeyTypes: { Posting: 'posting' },
   Providers: { Keychain: 'keychain', HiveAuth: 'hiveauth', PeakVault: 'peakvault', Ledger: 'ledger', HiveSigner: 'hivesigner' },
 }))
-vi.mock('../../../src/utils/config', () => ({ CHECKER_URL: 'https://checker.example' }))
+vi.mock('../../../src/utils/config', () => ({ CHECKER_URL: 'https://checker.example', CHECKER_URLS: ['https://checker-us.example'] }))
 vi.mock('../../../src/i18n', () => ({ t: (k) => k }))
 vi.mock('../../../src/lib/podcastProgress', () => ({ sessionVouch: h.sessionVouch, lastVouchUser: h.lastUser }))
 // The checker's seen cursor (lib/notifySeen.js has its own tests).
@@ -387,6 +387,30 @@ describe('cover art and tracks', () => {
     expect(P.artUrl('tok', 512)).toBe(`${API}/art/tok/512.jpg`)
     expect(P.artUrl('')).toBe('')
     expect(P.ART_SIZES).toEqual([64, 128, 256, 512])
+  })
+
+  it('a broken cover is asked from the other checker instance first, then the placeholder', () => {
+    const img = document.createElement('img')
+    img.src = `${API}/art/tok/128.jpg`
+    P.onArtError({ currentTarget: img })
+    expect(img.src).toBe('https://checker-us.example/podcasts/art/tok/128.jpg')
+    P.onArtError({ currentTarget: img })
+    expect(img.src).toBe(P.PODCAST_PLACEHOLDER)
+  })
+
+  it('nextArtHost starts over for a new cover in the same element and skips non-checker images', () => {
+    const img = document.createElement('img')
+    img.src = 'https://checker-us.example/podcasts/art/a/64.jpg'
+    expect(P.nextArtHost(img)).toBe(`${API}/art/a/64.jpg`)
+    img.src = `${API}/art/a/64.jpg`
+    expect(P.nextArtHost(img)).toBe('')
+    img.src = `${API}/art/b/64.jpg`
+    expect(P.nextArtHost(img)).toBe('https://checker-us.example/podcasts/art/b/64.jpg')
+    img.src = 'https://checker.example/other/x.jpg'
+    expect(P.nextArtHost(img)).toBe('')
+    img.src = 'https://elsewhere.example/podcasts/art/c/64.jpg'
+    expect(P.nextArtHost(img)).toBe('')
+    expect(P.nextArtHost(null)).toBe('')
   })
 
   it('onArtError swaps a broken cover for the placeholder once', () => {

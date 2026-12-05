@@ -12,7 +12,8 @@
 // host. Rather than thread a getter through all of them, installCheckerRouting()
 // rewrites the ORIGIN of any fetch / XHR / sendBeacon aimed at the primary checker
 // to the chosen instance, at request time. Media elements (<audio src>, <img>) keep
-// the URL they were given and so stay on the primary, which serves everything.
+// the URL they were given and so stay on the primary, which serves everything,
+// except podcast covers: their tokens are signed per instance (lib/podcasts.js artUrl).
 //
 // Failover: a network error from the chosen instance benches it for BENCH_MS and
 // moves to the next one in the ranking (the primary last). A GET / HEAD, or one of

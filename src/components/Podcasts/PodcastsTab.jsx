@@ -14,6 +14,7 @@ import {
 import { PODCAST_PRESETS, tipOptions, splitSats, canTipEpisode, hasWebln } from '../../lib/podcastTips';
 import PodcastTipModal from './PodcastTipModal';
 import PodcastArt from './PodcastArt';
+import ShowPreviewModal from './ShowPreviewModal';
 import EpisodeView from './EpisodeView';
 import { useDateFormat } from '../../lib/podcastFormat';
 import { getLanguage } from '../../i18n';
@@ -232,29 +233,43 @@ function FollowLink({ url, followed, busy, onFollow }) {
  * Shows from Podcast Index / Apple (search, a person search, top charts): not
  * on 3Speak yet, so the action is Follow. Two rows across (36c "Top charts");
  * a chart's rank in the number tile, the first in accent. A person search adds
- * how many of their episodes the show has, and the newest one.
+ * how many of their episodes the show has, and the newest one. A tap on the
+ * show opens its preview (description, newest episodes) before following.
  */
-function PiResults({ list, followed, busy, onFollow }) {
+function PiResults({ list, followed, busy, onFollow, onOpenShow }) {
   const { t } = useTranslation();
+  const [preview, setPreview] = useState(null);
   return (
     <div className="pod-results">
       {list.map((r) => (
         <div key={r.url} className="pod-result">
-          {r.rank > 0 && <span className={`pod-result-rank${r.rank === 1 ? ' is-first' : ''}`}>{r.rank}</span>}
-          <PodcastArt art={r.art} px={128} className="pod-result-art" />
-          <div className="pod-result-body">
-            <div className="pod-result-title" title={r.title}>{r.title}</div>
-            {r.author && <div className="pod-result-meta">{r.author}</div>}
-            {r.matches > 0 ? (
-              <>
-                <div className="pod-result-meta pod-result-meta--accent">{t('audio.podcasts.search.appearsIn', { count: r.matches })}</div>
-                {r.sample && <div className="pod-result-meta" title={r.sample}>{t('audio.podcasts.search.latestMatch', { title: r.sample })}</div>}
-              </>
-            ) : !(r.rank > 0) && r.episodes > 0 && <div className="pod-result-meta">{t('audio.podcasts.episodes', { count: r.episodes })}</div>}
-          </div>
+          <button type="button" className="pod-result-open" onClick={() => setPreview(r)} aria-haspopup="dialog">
+            {r.rank > 0 && <span className={`pod-result-rank${r.rank === 1 ? ' is-first' : ''}`}>{r.rank}</span>}
+            <PodcastArt art={r.art} px={128} className="pod-result-art" />
+            <span className="pod-result-body">
+              <span className="pod-result-title" title={r.title}>{r.title}</span>
+              {r.author && <span className="pod-result-meta">{r.author}</span>}
+              {r.matches > 0 ? (
+                <>
+                  <span className="pod-result-meta pod-result-meta--accent">{t('audio.podcasts.search.appearsIn', { count: r.matches })}</span>
+                  {r.sample && <span className="pod-result-meta" title={r.sample}>{t('audio.podcasts.search.latestMatch', { title: r.sample })}</span>}
+                </>
+              ) : !(r.rank > 0) && r.episodes > 0 && <span className="pod-result-meta">{t('audio.podcasts.episodes', { count: r.episodes })}</span>}
+            </span>
+          </button>
           <FollowLink url={r.url} followed={followed} busy={busy} onFollow={onFollow} />
         </div>
       ))}
+      {preview && (
+        <ShowPreviewModal
+          show={preview}
+          followed={followed}
+          busy={busy}
+          onFollow={onFollow}
+          onOpenShow={onOpenShow}
+          onClose={() => setPreview(null)}
+        />
+      )}
     </div>
   );
 }
@@ -307,7 +322,7 @@ function PodSelect({ value, onChange, label, children }) {
   );
 }
 
-function TrendsSection({ user, subscriptions, onFollowed, config }) {
+function TrendsSection({ user, subscriptions, onFollowed, config, onOpenShow }) {
   const { t } = useTranslation();
   const hasTrending = !!config?.trending;
   const hasCharts = config?.charts !== false;
@@ -388,7 +403,7 @@ function TrendsSection({ user, subscriptions, onFollowed, config }) {
             <PodSelect value={pick.chartCat} onChange={(v) => choose({ chartCat: v })} label={t('audio.podcasts.trending.category')}>{categoryOptions}</PodSelect>
           </div>
           {status(charts, 'charts')}
-          <PiResults list={shownCharts} followed={followed} busy={busy} onFollow={follow} />
+          <PiResults list={shownCharts} followed={followed} busy={busy} onFollow={follow} onOpenShow={onOpenShow} />
           {!all && chartList.length > CHARTS_SHOWN && (
             <button type="button" className="pod-btn pod-more" onClick={() => setAll(true)}>{t('audio.podcasts.more')}</button>
           )}
@@ -418,7 +433,7 @@ function LeadSentence({ text }) {
  * your podcasts (OPML in and out), a private feed's login, and why the last
  * pasted link did not work.
  */
-function PodcastFinder({ user, searchEnabled, personEnabled, subscriptions, onFollowed, children }) {
+function PodcastFinder({ user, searchEnabled, personEnabled, subscriptions, onFollowed, onOpenShow, children }) {
   const { t } = useTranslation();
   const [query, setQuery] = useState('');
   const [mode, setMode] = useState('shows');
@@ -551,7 +566,7 @@ function PodcastFinder({ user, searchEnabled, personEnabled, subscriptions, onFo
               <button type="button" className="pod-icon-btn" onClick={() => setResults(null)} aria-label={t('common.actions.close')}><Icon name="close" size={18} /></button>
             </div>
             {results.list.length === 0 && <p className="pod-empty">{t('audio.podcasts.search.none')}</p>}
-            <PiResults list={results.list} followed={followed} busy={busy} onFollow={follow} />
+            <PiResults list={results.list} followed={followed} busy={busy} onFollow={follow} onOpenShow={onOpenShow} />
           </section>
         )}
 
@@ -1236,6 +1251,7 @@ export default function PodcastsTab({ view: viewProp, hideNav = false }) {
           personEnabled={!!config?.person || (config?.person === undefined && !!config?.search)}
           subscriptions={subscriptions}
           onFollowed={followed}
+          onOpenShow={openShow}
         >
           {view === 'discover' && discoverLoading && (
             <>
@@ -1263,7 +1279,7 @@ export default function PodcastsTab({ view: viewProp, hideNav = false }) {
             </>
           )}
           {view === 'trends' && (config?.charts || config?.trending) && (
-            <TrendsSection user={me} config={config} subscriptions={subscriptions} onFollowed={followed} />
+            <TrendsSection user={me} config={config} subscriptions={subscriptions} onFollowed={followed} onOpenShow={openShow} />
           )}
         </PodcastFinder>
       )}

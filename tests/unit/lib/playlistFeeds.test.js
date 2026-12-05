@@ -3,7 +3,7 @@
 // with the playlist's own items. The checker side is 3speakchecks utils/playlistFeeds.js.
 import { describe, it, expect, vi } from 'vitest'
 
-vi.mock('../../../src/utils/config', () => ({ CHECKER_URL: 'https://checker.example' }))
+vi.mock('../../../src/utils/config', () => ({ CHECKER_URL: 'https://checker.example', CHECKER_URLS: [] }))
 vi.mock('../../../src/i18n', () => ({ t: (k) => k }))
 vi.mock('../../../src/hive-api/aioha', () => ({
   signMessageWithAioha: vi.fn(), getCurrentProvider: vi.fn(), isManteAuthLogin: vi.fn(), KeyTypes: {}, Providers: {},

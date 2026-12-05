@@ -790,6 +790,11 @@
       "remove": "Dinlemeye devam et listesinden kaldır",
       "removed": "Dinlemeye devam et listesinden kaldırıldı",
       "removeFailed": "Kaldırılamadı. Lütfen tekrar dene."
+    },
+    "preview": {
+      "lastEpisode": "Son bölüm {{date}}",
+      "less": "Daha az göster",
+      "failed": "Programın ayrıntıları şu anda yüklenemedi. Yine de takip edebilirsin."
     }
   },
   "item": {
