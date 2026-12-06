@@ -188,6 +188,32 @@ export const EmptyState = ({ icon, title, children, action, className }) => (
    Dialog: centered on desktop (>= 768px), bottom sheet on mobile. One component, CSS decides.
    Traps focus, closes on Esc and on a backdrop click, renders in a portal. */
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+// Phones: some Android browsers (edge to edge, a toolbar that slides away, the
+// on-screen keyboard) give a fixed overlay a box taller than the part of the
+// screen you can see, so a bottom sheet's foot, with its buttons, ends up
+// below the screen. This keeps the overlay on the visible area: how far the
+// visible area ends above the overlay's bottom (--dialog-lift) and how tall it
+// is (--dialog-vh), which the mobile sheet rules use. Not while pinch-zoomed.
+function useVisibleArea(ref, open) {
+  useEffect(() => {
+    const vv = typeof window !== "undefined" ? window.visualViewport : null;
+    const el = ref.current;
+    if (!open || !vv || !el) return undefined;
+    const fit = () => {
+      if (vv.scale > 1.01) { el.style.removeProperty("--dialog-lift"); el.style.removeProperty("--dialog-vh"); return; }
+      // The overlay's own bottom before any lift (the lift moves it).
+      const bottom = el.getBoundingClientRect().bottom + (parseFloat(el.style.getPropertyValue("--dialog-lift")) || 0);
+      const lift = Math.max(0, Math.round(bottom - vv.height - vv.offsetTop));
+      el.style.setProperty("--dialog-lift", `${lift}px`);
+      el.style.setProperty("--dialog-vh", `${Math.round(vv.height)}px`);
+    };
+    fit();
+    vv.addEventListener("resize", fit);
+    vv.addEventListener("scroll", fit);
+    return () => { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); };
+  }, [ref, open]);
+}
+
 // tone: the 4px bar before the title that the 07/17 sheets draw (accent | cyan | text | muted).
 export function Dialog({ open, onClose, title, sub, children, footer, width = 440, closeLabel = "Close", className, bodyClassName, head = true, dismissible = true, leading, backdropClose = true, zIndex, tone }) {
   const ref = useRef(null);
@@ -215,9 +241,11 @@ export function Dialog({ open, onClose, title, sub, children, footer, width = 44
       if (prev && prev.focus) prev.focus();
     };
   }, [open]);
+  const overlayRef = useRef(null);
+  useVisibleArea(overlayRef, open);
   if (!open) return null;
   return createPortal(
-    <div className="v2-dialog" role="presentation" style={zIndex != null ? { zIndex } : undefined} onMouseDown={e => dismissible && backdropClose /* false: only X and Esc close it (a decision dialog) */ && e.target === e.currentTarget && onClose?.()}>
+    <div className="v2-dialog" ref={overlayRef} role="presentation" style={zIndex != null ? { zIndex } : undefined} onMouseDown={e => dismissible && backdropClose /* false: only X and Esc close it (a decision dialog) */ && e.target === e.currentTarget && onClose?.()}>
       <div className={cx("v2-dialog__panel", className)} role="dialog" aria-modal="true" data-dialog="" aria-label={typeof title === "string" ? title : undefined} tabIndex={-1} ref={ref} style={{ "--w": `${width}px` }}>
         <div className="v2-dialog__grab" aria-hidden />
         {head && (

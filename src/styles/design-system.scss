@@ -480,8 +480,10 @@ p { text-wrap: pretty; }
 .v2-dialog__body { padding: 6px 20px 16px; @include v2.scroll-y; display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
 .v2-dialog__foot { padding: 12px 20px 20px; display: flex; gap: 8px; justify-content: flex-end; border-top: 1px solid var(--border); flex: none; flex-wrap: wrap; }
 @include v2.mobile {
-  .v2-dialog { place-items: end stretch; padding: 0; }
-  .v2-dialog__panel { width: 100%; max-height: 88vh; max-height: 88dvh; border-radius: 28px 28px 0 0; border-bottom: 0; animation: v2-up var(--t-slow) var(--ease); padding-bottom: env(safe-area-inset-bottom); }
+  // --dialog-lift / --dialog-vh: the visible area (Dialog, useVisibleArea), so
+  // the foot never sits below the screen.
+  .v2-dialog { place-items: end stretch; padding: 0; bottom: var(--dialog-lift, 0px); }
+  .v2-dialog__panel { width: 100%; max-height: 88vh; max-height: min(88dvh, 88svh, calc(var(--dialog-vh, 100dvh) * .88)); border-radius: 28px 28px 0 0; border-bottom: 0; animation: v2-up var(--t-slow) var(--ease); padding-bottom: env(safe-area-inset-bottom); }
   .v2-dialog__grab { display: block; width: 40px; height: 4px; border-radius: 2px; background: var(--border); margin: 8px auto 0; flex: none; }
   .v2-dialog__foot .v2-btn { flex: 1; }
 }
