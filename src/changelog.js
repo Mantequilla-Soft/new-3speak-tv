@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.244',
+    category: 'leaderboard',
+    date: '2026-12-06',
+    summary: 'The leaderboard has a new look: pick Video, Streaming, Stories or Points from tiles, and the Streaming boards are back.',
+  },
+  {
     version: '2.0.243',
     category: 'upload',
     date: '2026-12-05',
