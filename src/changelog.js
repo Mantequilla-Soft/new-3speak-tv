@@ -18,6 +18,42 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.251',
+    category: 'general',
+    date: '2026-12-06',
+    summary: 'Search results now use the same cards as the home feed, with audio as a compact list.',
+  },
+  {
+    version: '2.0.250',
+    category: 'settings',
+    date: '2026-12-06',
+    summary: 'New Safe search and Kids-safe switches in Settings for search, topic pages and More like this.',
+  },
+  {
+    version: '2.0.249',
+    category: 'watch',
+    date: '2026-12-06',
+    summary: 'Videos without chapters now get automatic ones, so you can jump straight to each part.',
+  },
+  {
+    version: '2.0.248',
+    category: 'watch',
+    date: '2026-12-06',
+    summary: 'Videos now have an About tab next to the transcript, with a summary and key points, plus a More like this row.',
+  },
+  {
+    version: '2.0.247',
+    category: 'general',
+    date: '2026-12-06',
+    summary: 'Browse videos by topic at /topic/music and more, or by country and language at /explore.',
+  },
+  {
+    version: '2.0.246',
+    category: 'general',
+    date: '2026-12-06',
+    summary: "New Smart search on the search page finds videos by what they're about, in any language.",
+  },
+  {
     version: '2.0.245',
     category: 'account',
     date: '2026-12-06',
