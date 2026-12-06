@@ -1,0 +1,33 @@
+@use "../../styles/v2" as v2;
+
+// "More like this" (MoreLikeThis.jsx) under the description on the watch page.
+
+.vi-related {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.vi-related__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  h2 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 900;
+  }
+}
+
+.vi-related__more {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cyan);
+  text-decoration: none;
+
+  &:hover { color: var(--cyan); text-decoration: underline; }
+}

@@ -1,5 +1,5 @@
-import { useState, useEffect, useCallback } from 'react';
-import { TRANSLATE_API_URL } from '../utils/config';
+import { useState, useCallback } from 'react';
+import { useIndexMeta } from '../lib/videoIndex';
 
 // Remembered title-language preference (independent of the subtitle language).
 const TITLE_LANG_KEY = '3speak-title-lang';
@@ -15,8 +15,6 @@ const TITLE_LANG_KEY = '3speak-title-lang';
  * simply 404 → everything comes back empty and callers hide the UI.
  */
 export default function useTitleMeta(author, permlink) {
-  const [meta, setMeta] = useState(null);
-  const [loading, setLoading] = useState(false);
   const [selectedLang, setSelectedLang] = useState(() => {
     try {
       return localStorage.getItem(TITLE_LANG_KEY) || null;
@@ -25,35 +23,10 @@ export default function useTitleMeta(author, permlink) {
     }
   });
 
-  useEffect(() => {
-    if (!author || !permlink) {
-      setMeta(null);
-      return;
-    }
-    let cancelled = false;
-    setLoading(true);
-    setMeta(null);
-    (async () => {
-      try {
-        const res = await fetch(`${TRANSLATE_API_URL}/subtitles/${author}/${permlink}/meta`);
-        if (cancelled) return;
-        if (!res.ok) {
-          setMeta(null);
-          return;
-        }
-        const data = await res.json();
-        if (cancelled) return;
-        setMeta(data && (data.title_translations || data.summary_en) ? data : null);
-      } catch {
-        if (!cancelled) setMeta(null);
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [author, permlink]);
+  // The same query as the rest of the watch page (summary card, AI chapters,
+  // related videos), so the video is looked up once.
+  const { data, isLoading: loading } = useIndexMeta(author, permlink);
+  const meta = data && (data.title_translations || data.summary_en) ? data : null;
 
   const titleTranslations = meta?.title_translations || null;
   const availableLangs = titleTranslations ? Object.keys(titleTranslations) : [];

@@ -211,6 +211,14 @@
     "privateMode": {
       "title": "Private mode",
       "desc": "Huwag isama ang bansa mo sa stats ng mga creator. Hindi namin kailanman sine-save ang IP mo."
+    },
+    "safeSearch": {
+      "title": "Safe search",
+      "desc": "Huwag isama ang mga video tungkol sa sensitibong paksa sa search, mga pahina ng paksa at “Mga katulad nito”"
+    },
+    "kidsSafe": {
+      "title": "Mga video lang na ligtas para sa bata",
+      "desc": "Sa search, mga pahina ng paksa at “Mga katulad nito”, mga video lang na ligtas para sa bata ang ipinapakita"
     }
   },
   "about": {

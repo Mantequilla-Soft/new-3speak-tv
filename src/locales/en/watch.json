@@ -281,5 +281,15 @@
     "region": "Links from the creator",
     "dismiss": "Close",
     "opensNewTab": "Opens in a new tab"
+  },
+  "about": {
+    "tab": "About",
+    "title": "About this video",
+    "keyPoints": "Key points",
+    "mentioned": "Mentioned in the video",
+    "countries": "Countries",
+    "searchFor": "Search for {{name}}",
+    "originalTitle": "Original title: {{title}}",
+    "related": "More like this"
   }
 }

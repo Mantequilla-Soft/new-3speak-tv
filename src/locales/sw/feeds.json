@@ -176,5 +176,58 @@
     "emptyLive": "Hakuna aliye mubashara sasa hivi.",
     "recentStreams": "Matangazo ya hivi karibuni",
     "emptyGroups": "Bado hakuna shughuli za vikundi wiki hii."
+  },
+  "videoIndex": {
+    "chaptersBadge": "Sura",
+    "smartTab": "Mahiri",
+    "smartHint": "Video zilizopatikana kwa maudhui yake, kwa lugha yoyote",
+    "smartHeading": "Zimepatikana kwa maudhui yake",
+    "moreOnTopic": "Zaidi kuhusu mada hii",
+    "sort": {
+      "label": "Panga",
+      "relevance": "Zinazolingana zaidi",
+      "newest": "Mpya zaidi",
+      "oldest": "Za zamani zaidi"
+    },
+    "filters": {
+      "topic": "Mada",
+      "format": "Muundo",
+      "language": "Lugha",
+      "country": "Nchi",
+      "chapters": "Zenye sura",
+      "clear": "Futa vichujio"
+    },
+    "empty": "Hakuna video zinazolingana na vichujio hivi",
+    "error": "Utafutaji haukupakia. Jaribu tena baada ya muda mfupi.",
+    "rateLimited": "Umetafuta mara nyingi sana. Jaribu tena baada ya dakika moja.",
+    "endOfList": "Orodha hii inaishia hapa. Ongeza kichujio ili kuona video nyingine.",
+    "formats": {
+      "tutorial": "Mafunzo",
+      "gameplay": "Uchezaji wa michezo",
+      "interview": "Mahojiano",
+      "talking-head": "Kuongea na kamera",
+      "vlog": "Vlog",
+      "music-performance": "Maonyesho ya muziki",
+      "music-video": "Video za muziki",
+      "documentary": "Filamu za makala",
+      "presentation": "Mawasilisho",
+      "screencast": "Rekodi za skrini",
+      "animation": "Uhuishaji",
+      "compilation": "Mikusanyiko",
+      "livestream-rec": "Rekodi za mubashara",
+      "short": "Klipu fupi"
+    },
+    "topicPage": {
+      "title": "Video za {{topic}}",
+      "intro": "Video mpya zaidi kuhusu {{topic}} kwenye 3Speak, kila moja na muhtasari mfupi.",
+      "otherTopics": "Mada"
+    },
+    "explore": {
+      "title": "Vinjari",
+      "intro": "Video kutoka kila kona ya 3Speak, kila moja na muhtasari mfupi.",
+      "country": "Video kutoka {{country}}",
+      "language": "Video kwa {{language}}",
+      "author": "Video za @{{author}}"
+    }
   }
 }

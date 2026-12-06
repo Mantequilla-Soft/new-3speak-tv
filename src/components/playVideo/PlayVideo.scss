@@ -462,6 +462,15 @@ $wide: 1024px;
   @include v2.mobile { font-size: 20px; letter-spacing: -.02em; line-height: 1.15; }
 }
 
+// The creator's own title, small, when a file-name title was replaced by the
+// video index's suggested one.
+.wv2-title-original {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
 // "9.2K views · 3 weeks ago" and the tags as chips, one wrapping row (02).
 .wv2-meta {
   display: flex;

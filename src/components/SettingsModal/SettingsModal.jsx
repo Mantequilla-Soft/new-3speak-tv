@@ -1149,7 +1149,7 @@ const DROPDOWN_WIDTH = 600;
 // linked-profiles prompt does with 'connections' (components/SocialLinksPrompt).
 export default function SettingsModal({ isOpen, onClose, dropdown = null, leaving = false, hoverProps, typingProps, initialTab = null }) {
   const { t } = useTranslation();
-  const { theme, showNsfw, setShowNsfw, toggleTheme, homeCardSize, setHomeCardSize, previewEnabled, setPreviewEnabled, shortsCommentBar, setShortsCommentBar, resumeLastPage, setResumeLastPage, inlineShorts, setInlineShorts, hideWatched, setHideWatched, hideAi, setHideAi, hideWarmup, setHideWarmup, privateMode, setPrivateMode, heroPreviewEnabled, setHeroPreviewEnabled, setDataSaver } = useAppStore();
+  const { theme, showNsfw, setShowNsfw, toggleTheme, homeCardSize, setHomeCardSize, previewEnabled, setPreviewEnabled, shortsCommentBar, setShortsCommentBar, resumeLastPage, setResumeLastPage, inlineShorts, setInlineShorts, hideWatched, setHideWatched, hideAi, setHideAi, hideWarmup, setHideWarmup, privateMode, setPrivateMode, heroPreviewEnabled, setHeroPreviewEnabled, setDataSaver, searchHideSensitive, setSearchHideSensitive, searchKidsSafe, setSearchKidsSafe } = useAppStore();
   // On by choice, or by itself on a data-saving connection (lib/dataSaver.js).
   const dataSaver = useDataSaver();
   const cardSize = useCardSize();
@@ -1383,6 +1383,23 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
             desc={t('settings.feed.nsfw.desc')}
             checked={showNsfw}
             onChange={(v) => setShowNsfw(v)}
+          />
+          {/* Search, topic pages and related videos (lib/videoIndex.js). Kids-safe
+              is the stricter of the two, so it covers the other. */}
+          <Row
+            tone="cyan"
+            title={t('settings.feed.safeSearch.title')}
+            desc={t('settings.feed.safeSearch.desc')}
+            checked={!!searchHideSensitive || !!searchKidsSafe}
+            disabled={!!searchKidsSafe}
+            onChange={(v) => setSearchHideSensitive(v)}
+          />
+          <Row
+            tone="cyan"
+            title={t('settings.feed.kidsSafe.title')}
+            desc={t('settings.feed.kidsSafe.desc')}
+            checked={!!searchKidsSafe}
+            onChange={(v) => setSearchKidsSafe(v)}
           />
           <Row
             tone="cyan"

@@ -168,5 +168,58 @@
     "emptyLive": "지금 라이브 중인 사람이 없어요.",
     "recentStreams": "최근 방송",
     "emptyGroups": "이번 주 그룹 활동이 아직 없어요."
+  },
+  "videoIndex": {
+    "chaptersBadge": "챕터",
+    "smartTab": "스마트",
+    "smartHint": "언어와 상관없이 내용으로 찾은 동영상",
+    "smartHeading": "내용으로 찾은 동영상",
+    "moreOnTopic": "이 주제 더 보기",
+    "sort": {
+      "label": "정렬",
+      "relevance": "관련성순",
+      "newest": "최신순",
+      "oldest": "오래된순"
+    },
+    "filters": {
+      "topic": "주제",
+      "format": "형식",
+      "language": "언어",
+      "country": "국가",
+      "chapters": "챕터 있음",
+      "clear": "필터 지우기"
+    },
+    "empty": "이 필터에 맞는 동영상이 없어요",
+    "error": "검색을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.",
+    "rateLimited": "검색을 너무 많이 했어요. 1분 후에 다시 시도해 주세요.",
+    "endOfList": "이 목록은 여기까지예요. 필터를 추가하면 다른 동영상도 볼 수 있어요.",
+    "formats": {
+      "tutorial": "튜토리얼",
+      "gameplay": "게임 플레이",
+      "interview": "인터뷰",
+      "talking-head": "카메라 보고 말하기",
+      "vlog": "브이로그",
+      "music-performance": "음악 공연",
+      "music-video": "뮤직비디오",
+      "documentary": "다큐멘터리",
+      "presentation": "프레젠테이션",
+      "screencast": "화면 녹화",
+      "animation": "애니메이션",
+      "compilation": "모음 영상",
+      "livestream-rec": "방송 다시보기",
+      "short": "짧은 클립"
+    },
+    "topicPage": {
+      "title": "{{topic}} 동영상",
+      "intro": "3Speak의 {{topic}} 관련 최신 동영상이에요. 모두 짧은 요약이 있어요.",
+      "otherTopics": "주제"
+    },
+    "explore": {
+      "title": "탐색",
+      "intro": "3Speak 곳곳의 동영상이에요. 모두 짧은 요약이 있어요.",
+      "country": "{{country}}의 동영상",
+      "language": "{{language}} 동영상",
+      "author": "@{{author}}의 동영상"
+    }
   }
 }

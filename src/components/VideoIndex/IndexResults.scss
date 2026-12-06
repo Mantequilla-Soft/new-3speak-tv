@@ -1,0 +1,90 @@
+@use "../../styles/v2" as v2;
+
+// The video-index results (IndexResults.jsx): sort and filter chips over the
+// list or grid, "Load more" under it.
+
+.vi-results {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.vi-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.vi-filters__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.vi-filters__clear {
+  margin-left: auto;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover { text-decoration: underline; }
+}
+
+// The Filters chip exists for phones only; there the facet rows show once it is on.
+.vi-filters__toggle { display: none !important; }
+
+@include v2.mobile {
+  .vi-filters__toggle { display: inline-flex !important; }
+  .vi-filters:not(.is-open) .vi-filters__row { display: none; }
+}
+
+// One facet: its name, then its chips on one line that scrolls sideways.
+.vi-filters__row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+
+  @include v2.mobile { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+
+.vi-filters__label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.vi-filters__chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+
+  &::-webkit-scrollbar { display: none; }
+  .v2-chip { flex: none; }
+}
+
+.vi-results__more {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+.vi-results__end {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.vi-results__empty { margin-top: 24px; }

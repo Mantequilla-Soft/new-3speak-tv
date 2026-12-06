@@ -289,5 +289,15 @@
     "region": "Linki od twórcy",
     "dismiss": "Zamknij",
     "opensNewTab": "Otwiera się w nowej karcie"
+  },
+  "about": {
+    "tab": "O filmie",
+    "title": "O tym filmie",
+    "keyPoints": "Najważniejsze punkty",
+    "mentioned": "Wspomniane w filmie",
+    "countries": "Kraje",
+    "searchFor": "Szukaj: {{name}}",
+    "originalTitle": "Oryginalny tytuł: {{title}}",
+    "related": "Więcej podobnych"
   }
 }

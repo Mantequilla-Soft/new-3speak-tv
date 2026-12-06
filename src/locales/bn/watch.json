@@ -281,5 +281,15 @@
     "region": "নির্মাতার লিংক",
     "dismiss": "বন্ধ করুন",
     "opensNewTab": "নতুন ট্যাবে খুলবে"
+  },
+  "about": {
+    "tab": "সম্পর্কে",
+    "title": "এই ভিডিও সম্পর্কে",
+    "keyPoints": "মূল বিষয়গুলো",
+    "mentioned": "ভিডিওতে উল্লেখ করা হয়েছে",
+    "countries": "দেশ",
+    "searchFor": "{{name}} খুঁজুন",
+    "originalTitle": "মূল শিরোনাম: {{title}}",
+    "related": "এরকম আরও"
   }
 }

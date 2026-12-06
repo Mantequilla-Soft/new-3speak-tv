@@ -168,5 +168,58 @@
     "emptyLive": "ตอนนี้ไม่มีใครไลฟ์อยู่",
     "recentStreams": "สตรีมล่าสุด",
     "emptyGroups": "ยังไม่มีกิจกรรมกลุ่มในสัปดาห์นี้"
+  },
+  "videoIndex": {
+    "chaptersBadge": "บท",
+    "smartTab": "อัจฉริยะ",
+    "smartHint": "วิดีโอที่ค้นพบจากเนื้อหา ไม่ว่าจะเป็นภาษาใด",
+    "smartHeading": "ค้นพบจากเนื้อหา",
+    "moreOnTopic": "ดูเพิ่มเติมในหัวข้อนี้",
+    "sort": {
+      "label": "เรียง",
+      "relevance": "ตรงที่สุด",
+      "newest": "ใหม่ล่าสุด",
+      "oldest": "เก่าที่สุด"
+    },
+    "filters": {
+      "topic": "หัวข้อ",
+      "format": "รูปแบบ",
+      "language": "ภาษา",
+      "country": "ประเทศ",
+      "chapters": "มีบท",
+      "clear": "ล้างตัวกรอง"
+    },
+    "empty": "ไม่มีวิดีโอที่ตรงกับตัวกรองเหล่านี้",
+    "error": "โหลดการค้นหาไม่สำเร็จ ลองใหม่อีกครั้งในอีกสักครู่",
+    "rateLimited": "ค้นหาเยอะไปหน่อย ลองใหม่อีกครั้งในอีกหนึ่งนาที",
+    "endOfList": "รายการนี้มีเพียงเท่านี้ เพิ่มตัวกรองเพื่อดูวิดีโออื่นๆ",
+    "formats": {
+      "tutorial": "บทช่วยสอน",
+      "gameplay": "เกมเพลย์",
+      "interview": "สัมภาษณ์",
+      "talking-head": "พูดหน้ากล้อง",
+      "vlog": "วล็อก",
+      "music-performance": "การแสดงดนตรี",
+      "music-video": "มิวสิกวิดีโอ",
+      "documentary": "สารคดี",
+      "presentation": "การนำเสนอ",
+      "screencast": "บันทึกหน้าจอ",
+      "animation": "แอนิเมชัน",
+      "compilation": "รวมคลิป",
+      "livestream-rec": "ไลฟ์ย้อนหลัง",
+      "short": "คลิปสั้น"
+    },
+    "topicPage": {
+      "title": "วิดีโอ{{topic}}",
+      "intro": "วิดีโอล่าสุดเกี่ยวกับ{{topic}}บน 3Speak พร้อมสรุปสั้นๆ ทุกคลิป",
+      "otherTopics": "หัวข้อ"
+    },
+    "explore": {
+      "title": "เลือกดู",
+      "intro": "วิดีโอจากทั่ว 3Speak พร้อมสรุปสั้นๆ ทุกคลิป",
+      "country": "วิดีโอจาก{{country}}",
+      "language": "วิดีโอภาษา{{language}}",
+      "author": "วิดีโอโดย @{{author}}"
+    }
   }
 }

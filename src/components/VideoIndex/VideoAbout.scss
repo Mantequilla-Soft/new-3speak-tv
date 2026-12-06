@@ -1,0 +1,119 @@
+@use "../../styles/v2" as v2;
+
+// "About this video" (VideoAbout.jsx), above the description on the watch page.
+
+.vi-about {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--r-xl);
+  background: var(--surface-2);
+
+  @include v2.mobile { padding: 12px; }
+
+  // In the watch page's About tab: the panel is the card.
+  &.is-embedded {
+    padding: 4px 0;
+    border-radius: 0;
+    background: none;
+  }
+}
+
+.vi-about__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 900;
+  }
+}
+
+.vi-about__icon { color: var(--accent); }
+
+.vi-about__summary {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  text-wrap: pretty;
+
+  @include v2.mobile { font-size: 14px; }
+}
+
+.vi-about__block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  h3 {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
+
+.vi-about__points {
+  margin: 0;
+  padding-left: 20px;
+  list-style: disc;
+  font-size: 14px;
+  line-height: 1.5;
+
+  li { display: list-item; }
+  li + li { margin-top: 4px; }
+}
+
+.vi-about__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vi-about__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--t-fast) var(--ease);
+
+  &:hover { border-color: color-mix(in srgb, var(--text) 25%, transparent); color: var(--text); }
+
+  &.is-topic { color: var(--cyan); }
+}
+
+.vi-about__toggle {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover { text-decoration: underline; }
+}
+
+.vi-about__note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}

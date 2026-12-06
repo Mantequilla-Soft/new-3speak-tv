@@ -1,4 +1,5 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMemo } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../v2/Icon";
@@ -10,6 +11,9 @@ import { watchPath } from "../../utils/urls";
 import AccountImg from "../HiveAvatar/AccountImg";
 import PremiumBadge from "../PremiumBadge/PremiumBadge";
 import { useFollowerCount, useRecentSearches } from "./searchHelpers";
+import { searchIndex, resolveHitPath, useSafetyParams } from "../../lib/videoIndex";
+import useHideAiFilter from "../../hooks/useHideAiFilter";
+import { useIndexVideos } from "../../hooks/useIndexVideos";
 import "./SearchSuggest.scss";
 
 // The search dropdown (design 28c), shared by the top bar's field (NavSearch)
@@ -34,7 +38,10 @@ const fetchQuickMedia = async (query, nsfw) => {
   return res.data?.results || [];
 };
 
-const MAX_LEFT = 6;
+const MAX_LEFT = 8;
+const NONE = [];
+const titleAiKeys = (s) => [[s.author, s.permlink]];
+const mediaAiKeys = (m) => [[m.author || m.owner, m.permlink]];
 
 /** The text with the first match of `term` in bold (the part that was typed). */
 function Highlight({ text, term }) {
@@ -51,13 +58,25 @@ export default function SearchSuggest({ term, onSearch, onNavigate, className = 
   const [recent, removeRecent] = useRecentSearches();
   const typed = term.length >= 2;
 
-  const { data: suggestions = [] } = useQuery({
+  const { data: suggestions = NONE } = useQuery({
     queryKey: ['nav-suggest', term, showNsfw],
     queryFn: () => fetchSuggest(term, showNsfw),
     enabled: typed,
     staleTime: 15000,
   });
-  const { data: media = [] } = useQuery({
+  // Video titles from the video index (lib/videoIndex.js): it finds videos by
+  // what they are about, in any language and through typos, so it often has
+  // what the title search above does not.
+  const safety = useSafetyParams();
+  const queryClient = useQueryClient();
+  const { data: smart = NONE } = useQuery({
+    queryKey: ['nav-smart', term, safety],
+    queryFn: ({ signal }) => searchIndex({ q: term, ...safety }, { limit: 5, signal }).then((d) => d.hits),
+    enabled: typed,
+    staleTime: 60000,
+    retry: false,
+  });
+  const { data: rawMedia = NONE } = useQuery({
     queryKey: ['nav-quick-media', term, showNsfw],
     queryFn: () => fetchQuickMedia(term, showNsfw),
     enabled: typed,
@@ -65,14 +84,47 @@ export default function SearchSuggest({ term, onSearch, onNavigate, className = 
   });
 
   const of = (type) => suggestions.filter((s) => s.type === type);
-  const titles = of('title');
+  // "Hide AI-generated" on what opens a video (titles, the quick video and
+  // short), and every setting on the video index's rows (useIndexVideos: NSFW,
+  // AI, and hits with no video to open).
+  const rawTitles = useMemo(() => suggestions.filter((s) => s.type === 'title'), [suggestions]);
+  const titles = useHideAiFilter(rawTitles, titleAiKeys).items;
+  const media = useHideAiFilter(rawMedia, mediaAiKeys).items;
+  const smartVideos = useIndexVideos(smart, { max: 5 }).videos;
   const tags = of('tag');
+  // Titles where the term is a whole word ("meno" in "Tron nám len škodí meno")
+  // before those where it is only part of one ("kryptomenový"); otherwise the
+  // checker's order stays.
+  const escaped = term.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const wholeWord = escaped ? new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}($|[^\\p{L}\\p{N}])`, 'iu') : null;
+  const rankTitle = (x) => (wholeWord && wholeWord.test(String(x.text || '')) ? 0 : 1);
+  const shownTitles = titles
+    .map((x, i) => ({ x, i }))
+    .sort((a, b) => rankTitle(a.x) - rankTitle(b.x) || a.i - b.i)
+    .map(({ x }) => x)
+    .slice(0, 4);
+  const known = new Set(shownTitles.flatMap((s) => [`${s.author}/${s.permlink}`, String(s.text || '').toLowerCase()]));
+  const smartHits = new Map(smart.map((h) => [`${h.author}/${h.permlink}`, h]));
+  const smartRows = smartVideos
+    .map((v) => smartHits.get(v._hit))
+    .filter(Boolean)
+    .map((h) => ({ type: 'smart', text: h.display_title || h.title, hit: h }))
+    .filter((s) => s.text && !known.has(`${s.hit.author}/${s.hit.permlink}`) && !known.has(`${s.hit.author}/${s.hit.hive_permlink}`) && !known.has(s.text.toLowerCase()))
+    .slice(0, 2);
   const left = [
-    ...titles.slice(0, 4).map((s) => ({ ...s, icon: 'search' })),
+    ...shownTitles.map((s) => ({ ...s, icon: 'search' })),
+    ...smartRows.map((s) => ({ ...s, icon: 'auto_awesome' })),
     ...tags.map((s) => ({ ...s, icon: 'tag' })),
   ].slice(0, MAX_LEFT);
 
-  const creator = of('user')[0];
+  // The checker's user suggestions are not ranked by the name: "meno" listed
+  // laracrofttt before meno. An exact username wins, then names that start
+  // with what was typed, then the rest in the checker's order.
+  const typedName = term.trim().toLowerCase().replace(/^@/, '');
+  const users = of('user');
+  const creator = users.find((u) => String(u.username || '').toLowerCase() === typedName)
+    || users.find((u) => String(u.username || '').toLowerCase().startsWith(typedName))
+    || users[0];
   const community = of('community')[0];
   const video = media.find((m) => m.type === 'video');
   const short = media.find((m) => m.type === 'short');
@@ -91,7 +143,9 @@ export default function SearchSuggest({ term, onSearch, onNavigate, className = 
 
   const pickLeft = (s) => {
     // A title is a video: open it. A tag is something to search for.
-    if (s.type === 'title' && s.author && s.permlink) {
+    if (s.type === 'smart') {
+      resolveHitPath(s.hit, queryClient).then(onNavigate);
+    } else if (s.type === 'title' && s.author && s.permlink) {
       onNavigate(s.content_type === 'short' ? `/shorts?v=${s.author}/${s.permlink}` : watchPath(s.author, s.permlink));
     } else {
       onSearch(s.text);

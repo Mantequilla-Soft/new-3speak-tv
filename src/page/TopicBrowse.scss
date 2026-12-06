@@ -1,0 +1,89 @@
+@use "../styles/v2" as v2;
+
+// /topic/:slug and /explore (TopicBrowse.jsx): the heading, a row of every
+// topic, then the video-index grid with its filters.
+
+.topic-browse {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  padding: 8px 0 48px;
+}
+
+.topic-browse__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  h1 {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  @include v2.mobile {
+    gap: 12px;
+    h1 { font-size: 26px; }
+    p { font-size: 13px; }
+  }
+}
+
+.topic-browse__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-xl);
+  background: var(--accent-tint-strong);
+  color: var(--accent);
+
+  @include v2.mobile { width: 48px; height: 48px; border-radius: var(--r-lg); }
+}
+
+.topic-browse__text { min-width: 0; }
+
+.topic-browse__topics {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.topic-browse__topic {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--r-pill, 999px);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color var(--t-fast) var(--ease);
+
+  &:hover { border-color: color-mix(in srgb, var(--text) 25%, transparent); color: var(--text); }
+
+  &.is-on {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+}

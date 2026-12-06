@@ -289,5 +289,15 @@
     "region": "Посилання від автора",
     "dismiss": "Закрити",
     "opensNewTab": "Відкриється в новій вкладці"
+  },
+  "about": {
+    "tab": "Про відео",
+    "title": "Про це відео",
+    "keyPoints": "Головне",
+    "mentioned": "Згадано у відео",
+    "countries": "Країни",
+    "searchFor": "Шукати: {{name}}",
+    "originalTitle": "Оригінальна назва: {{title}}",
+    "related": "Схожі відео"
   }
 }

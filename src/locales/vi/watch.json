@@ -277,5 +277,15 @@
     "region": "Liên kết từ nhà sáng tạo",
     "dismiss": "Đóng",
     "opensNewTab": "Mở trong tab mới"
+  },
+  "about": {
+    "tab": "Giới thiệu",
+    "title": "Về video này",
+    "keyPoints": "Điểm chính",
+    "mentioned": "Được nhắc đến trong video",
+    "countries": "Quốc gia",
+    "searchFor": "Tìm {{name}}",
+    "originalTitle": "Tiêu đề gốc: {{title}}",
+    "related": "Video tương tự"
   }
 }

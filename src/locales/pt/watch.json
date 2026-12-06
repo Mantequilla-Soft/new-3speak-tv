@@ -285,5 +285,15 @@
     "region": "Links do criador",
     "dismiss": "Fechar",
     "opensNewTab": "Abre em uma nova aba"
+  },
+  "about": {
+    "tab": "Sobre",
+    "title": "Sobre este vídeo",
+    "keyPoints": "Pontos principais",
+    "mentioned": "Mencionado no vídeo",
+    "countries": "Países",
+    "searchFor": "Pesquisar {{name}}",
+    "originalTitle": "Título original: {{title}}",
+    "related": "Mais como este"
   }
 }

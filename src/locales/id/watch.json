@@ -277,5 +277,15 @@
     "region": "Tautan dari kreator",
     "dismiss": "Tutup",
     "opensNewTab": "Terbuka di tab baru"
+  },
+  "about": {
+    "tab": "Tentang",
+    "title": "Tentang video ini",
+    "keyPoints": "Poin penting",
+    "mentioned": "Disebut dalam video",
+    "countries": "Negara",
+    "searchFor": "Cari {{name}}",
+    "originalTitle": "Judul asli: {{title}}",
+    "related": "Video serupa"
   }
 }

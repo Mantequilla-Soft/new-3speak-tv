@@ -211,6 +211,14 @@
     "privateMode": {
       "title": "Hali ya faragha",
       "desc": "Usiweke nchi yako kwenye takwimu za watayarishaji. Hatuhifadhi kamwe IP yako."
+    },
+    "safeSearch": {
+      "title": "Utafutaji salama",
+      "desc": "Acha video kuhusu mada nyeti nje ya utafutaji, kurasa za mada na “Video kama hii”"
+    },
+    "kidsSafe": {
+      "title": "Video salama kwa watoto pekee",
+      "desc": "Utafutaji, kurasa za mada na “Video kama hii” zinaonyesha tu video zilizokadiriwa kuwa salama kwa watoto"
     }
   },
   "about": {

@@ -281,5 +281,15 @@
     "region": "Mga link mula sa creator",
     "dismiss": "Isara",
     "opensNewTab": "Bubukas sa bagong tab"
+  },
+  "about": {
+    "tab": "Tungkol dito",
+    "title": "Tungkol sa video na ito",
+    "keyPoints": "Mahahalagang punto",
+    "mentioned": "Nabanggit sa video",
+    "countries": "Mga bansa",
+    "searchFor": "Hanapin ang {{name}}",
+    "originalTitle": "Orihinal na pamagat: {{title}}",
+    "related": "Mga katulad nito"
   }
 }

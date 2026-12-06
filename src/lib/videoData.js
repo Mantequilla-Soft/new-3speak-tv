@@ -303,9 +303,10 @@ export async function fetchVideoDetails(author, permlink) {
 // Suggestion feeds — replace TRENDING_FEED / GET_AUTHOR_VIDEOS / GET_RELATED.
 // Checker feed items already carry spkvideo/stats/images and are the shape Card3
 // (and filterValidVideos) consume, so no remapping is needed.
-export async function fetchTrendingFeed(limit = 20) {
+// `nsfw`: the viewer shows NSFW (the checker leaves it out unless asked).
+export async function fetchTrendingFeed(limit = 20, { nsfw = false } = {}) {
   try {
-    const r = await fetch(`${CHECKER_URL}/feeds/trendingSorted?limit=${limit}${feedParams()}`);
+    const r = await fetch(`${CHECKER_URL}/feeds/trendingSorted?limit=${limit}${nsfw ? '&nsfw=true' : ''}${feedParams()}`);
     const j = await r.json();
     return j?.videos || [];
   } catch (_) { return []; }
@@ -319,11 +320,11 @@ export async function fetchTrendingFeed(limit = 20) {
 // about the same thing, so that costs no extra round trip.
 const EMPTY_RELATED = { videos: [], currentTopic: null };
 
-export async function fetchRelatedFeed(author, permlink, limit = 24) {
+export async function fetchRelatedFeed(author, permlink, limit = 24, { nsfw = false } = {}) {
   if (!author || !permlink || author === 'unknown') return EMPTY_RELATED;
   try {
     const r = await fetch(
-      `${CHECKER_URL}/feeds/related/${encodeURIComponent(author)}/${encodeURIComponent(permlink)}?limit=${limit}${feedParams()}`
+      `${CHECKER_URL}/feeds/related/${encodeURIComponent(author)}/${encodeURIComponent(permlink)}?limit=${limit}${nsfw ? '&nsfw=true' : ''}${feedParams()}`
     );
     const j = await r.json();
     return { videos: j?.videos || [], currentTopic: j?.currentTopic || null };

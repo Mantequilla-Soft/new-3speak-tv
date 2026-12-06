@@ -1,5 +1,6 @@
 // Feed, topic and community pages for crawlers: /trend, /new, /shorts,
-// /t/:tag, /groups (and /communities), /community/:id and /leaderboard.
+// /t/:tag, /topic/:slug, /groups (and /communities), /community/:id and
+// /leaderboard.
 //
 // The SPA draws these from the checker in the browser, so a reader that runs
 // no JavaScript (Bingbot mostly, AI crawlers, link previews) saw an empty
@@ -27,12 +28,24 @@ const LIST_LIMIT = 40;
 // its links still followed.
 const MIN_TAG_VIDEOS = 3;
 const TAG_RE = /^[a-z0-9][a-z0-9-]{0,31}$/;
+// The video index's topics: /topic/:slug.
+const INDEX_TOPICS = require('./index-topics.cjs');
+// Their English names, as the app shows them (src/locales/en/tags.json).
+const TOPIC_NAMES = (() => {
+  try {
+    return require('../src/locales/en/tags.json').labels || {};
+  } catch (_) {
+    return {};
+  }
+})();
+const topicName = (slug) => TOPIC_NAMES[slug]
+  || slug.split('-').map((w, i) => (i ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ');
 const COMMUNITY_RE = /^hive-\d{1,10}$/;
 
 module.exports = function createLists(h) {
   const {
     CANONICAL_ORIGIN, CHECKER_URL, FALLBACK_THUMBNAIL, escapeHtml, fixThumbnail, boundImage,
-    isMissingError, breadcrumbLd, ldScript, isAdultByTitle, cardUrl,
+    isMissingError, breadcrumbLd, ldScript, isAdultByTitle, cardUrl, TRANSLATE_API_URL,
   } = h;
 
   const MISSING = Symbol('missing');
@@ -290,6 +303,67 @@ module.exports = function createLists(h) {
     });
   }
 
+  /** The video index's search, newest first in one topic (the page's own call). */
+  async function indexTopic(slug) {
+    const base = String(TRANSLATE_API_URL || 'https://translate.3speak.tv').replace(/\/+$/, '');
+    const qs = new URLSearchParams({ topic: slug, sort: 'newest', limit: String(LIST_LIMIT) });
+    const res = await fetch(`${base}/subtitles/search?${qs}`, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+    if (!res.ok) throw new Error(`index ${res.status}`);
+    const data = await res.json();
+    // About a quarter of the hits carry no hive_permlink (an upload whose post
+    // has a permlink of its own), and the watch page cannot open a video by its
+    // upload id. The checker's record names the post; a hit it cannot name, or
+    // one it marks NSFW, deleted or a short, is left out.
+    const hits = Array.isArray(data.hits) ? data.hits : [];
+    await Promise.all(hits.map(async (x) => {
+      if (!x || !x.author || !x.permlink) return;
+      try {
+        const d = await checker(`/videodetails/${encodeURIComponent(x.author)}/${encodeURIComponent(x.permlink)}`);
+        if (d.missing) { if (!x.hive_permlink) x._drop = true; return; }
+        if (d.isNsfwContent === true || d.status === 'deleted' || d.short === true) x._drop = true;
+        if (!x.hive_permlink) {
+          if (typeof d.hive_permlink === 'string' && d.hive_permlink) x.hive_permlink = d.hive_permlink;
+          else if (d.steemPosted !== true) x._drop = true;
+        }
+      } catch (_) {
+        if (!x.hive_permlink) x._drop = true;
+      }
+    }));
+    return { ...data, hits: hits.filter((x) => x && !x._drop) };
+  }
+
+  // /topic/:slug (page/TopicBrowse.jsx): the newest videos in one of the video
+  // index's topics, each with its one-line summary, which is most of what the
+  // page is for. Every topic links the others.
+  async function topicPage(origin, slug) {
+    const data = await cached(`topic:${slug}`, () => indexTopic(slug));
+    const name = topicName(slug);
+    const items = (Array.isArray(data.hits) ? data.hits : [])
+      .filter((x) => x && x.author && x.permlink && !isAdultByTitle(x.display_title || x.title || ''))
+      .map((x) => ({
+        path: `/@${x.author}/${x.hive_permlink || x.permlink}`,
+        name: clip(x.display_title || x.title || x.permlink, 120),
+        author: x.author,
+        extra: clip(x.summary_short_en || '', 220),
+      }));
+    const others = INDEX_TOPICS
+      .filter((s) => s !== slug)
+      .map((s) => `<a href="${escapeHtml(`${origin}/topic/${s}`)}">${escapeHtml(topicName(s))}</a>`)
+      .join(' · ');
+    return buildPage({
+      origin,
+      path: `/topic/${slug}`,
+      title: `${name} videos`,
+      h1: `${name} videos`,
+      description: `The newest ${name} videos on 3Speak, each with a short summary. 3Speak is ${ABOUT}.`,
+      items,
+      itemsHeading: `New ${name} videos`,
+      noindex: items.length < MIN_TAG_VIDEOS,
+      crumbs: [['Explore', `${CANONICAL_ORIGIN}/explore`], [name, `${CANONICAL_ORIGIN}/topic/${slug}`]],
+      extraBody: `\n  <p>More topics: ${others}</p>`,
+    });
+  }
+
   async function groupsPage(origin) {
     const { result } = await cached('groups', () => hive('bridge.list_communities', { last: '', limit: 100, observer: '' }));
     const items = (Array.isArray(result) ? result : [])
@@ -381,6 +455,11 @@ module.exports = function createLists(h) {
       try { tag = decodeURIComponent(m[1]).toLowerCase().trim(); } catch (_) { tag = ''; }
       return TAG_RE.test(tag) ? { kind: 'tag', tag } : { kind: 'missing' };
     }
+    m = p.match(/^\/topic\/([^/]+)$/);
+    if (m) {
+      const slug = String(m[1]).toLowerCase();
+      return INDEX_TOPICS.includes(slug) ? { kind: 'topic', slug } : { kind: 'missing' };
+    }
     m = p.match(/^\/community\/([^/]+)$/);
     if (m) return COMMUNITY_RE.test(m[1]) ? { kind: 'community', id: m[1] } : { kind: 'missing' };
     return null;
@@ -393,6 +472,7 @@ module.exports = function createLists(h) {
       case 'new': return newPage(origin);
       case 'shorts': return shortsPage(origin);
       case 'tag': return tagPage(origin, list.tag);
+      case 'topic': return topicPage(origin, list.slug);
       case 'groups': return groupsPage(origin);
       case 'community': return communityPage(origin, list.id);
       case 'leaderboard': return leaderboardPage(origin);

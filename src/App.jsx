@@ -89,6 +89,7 @@ const CommunityPage = lazyRoute(() => import("./components/Communities/Community
 const Groups = lazyRoute(() => import("./page/Groups"), "./page/Groups");
 const BadgePage = lazyRoute(() => import("./components/Badges/BadgePage"), "./components/Badges/BadgePage");
 const Discover = lazyRoute(() => import("./page/Discover"), "./page/Discover");
+const TopicBrowse = lazyRoute(() => import("./page/TopicBrowse"), "./page/TopicBrowse");
 const ShareEarn = lazyRoute(() => import("./page/ShareEarn"), "./page/ShareEarn");
 const Witnesses = lazyRoute(() => import("./page/Witnesses"), "./page/Witnesses");
 const DraftStudio = lazyRoute(() => import("./components/studio/DraftStudio"), "./components/studio/DraftStudio");
@@ -905,6 +906,8 @@ function App() {
               <Route path="/narrate/:permlink" element={<Narrate />} />
               <Route path="/trend" element={<Trend />} />
               <Route path="/discover" element={<Discover />} />
+              <Route path="/topic/:slug" element={<TopicBrowse />} />
+              <Route path="/explore" element={<TopicBrowse />} />
               {/* Share & earn: videos with a pool to share, your links and earnings. */}
               <Route path="/share-earn" element={<ShareEarn openLoginModal={openLoginModal} />} />
               <Route path="/witnesses" element={<Witnesses openLoginModal={openLoginModal} />} />

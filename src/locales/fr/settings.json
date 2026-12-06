@@ -211,6 +211,14 @@
     "privateMode": {
       "title": "Mode privé",
       "desc": "Gardez votre pays hors des statistiques des créateurs. Nous ne stockons jamais votre IP."
+    },
+    "safeSearch": {
+      "title": "Recherche sécurisée",
+      "desc": "Exclure les vidéos sur des sujets sensibles de la recherche, des pages de thèmes et de Dans le même genre"
+    },
+    "kidsSafe": {
+      "title": "Vidéos adaptées aux enfants uniquement",
+      "desc": "La recherche, les pages de thèmes et Dans le même genre n'affichent que des vidéos jugées adaptées aux enfants"
     }
   },
   "about": {

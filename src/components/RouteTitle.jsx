@@ -75,6 +75,10 @@ const ROUTES = [
   { path: '/audio', titleKey: 'app.routes.audio' },
   { path: '/playlist/:playlistId', titleKey: 'app.routes.playlist' },
   { path: '/t/:tag', title: (p) => `#${p.tag}`, canonical: (p) => `/t/${encodeURIComponent(String(p.tag).toLowerCase())}` },
+  // The video index's topic pages (page/TopicBrowse.jsx). /explore's filters
+  // are views of one page, so its canonical drops them like any query.
+  { path: '/topic/:slug', title: (p) => t('feeds.videoIndex.topicPage.title', { topic: t(`tags.labels.${String(p.slug).toLowerCase()}`, { defaultValue: p.slug }) }), canonical: (p) => `/topic/${String(p.slug).toLowerCase()}` },
+  { path: '/explore', titleKey: 'feeds.videoIndex.explore.title' },
   { path: '/p/:user', title: (p) => `@${p.user}`, canonical: (p) => `/@${String(p.user).toLowerCase()}` },
   { path: '/user/:user', title: (p) => `@${p.user}`, canonical: (p) => `/@${String(p.user).toLowerCase()}` },
   // Self-titled (their name needs a lookup), so no label here: the canonical

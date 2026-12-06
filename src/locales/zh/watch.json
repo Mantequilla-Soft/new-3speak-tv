@@ -277,5 +277,15 @@
     "region": "创作者的链接",
     "dismiss": "关闭",
     "opensNewTab": "在新标签页中打开"
+  },
+  "about": {
+    "tab": "简介",
+    "title": "关于这个视频",
+    "keyPoints": "要点",
+    "mentioned": "视频中提到的",
+    "countries": "国家",
+    "searchFor": "搜索{{name}}",
+    "originalTitle": "原标题：{{title}}",
+    "related": "更多类似视频"
   }
 }

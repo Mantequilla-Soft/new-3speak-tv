@@ -532,6 +532,48 @@ async function fetchTranscript(author, permlink) {
 }
 
 /**
+ * The video index's analysis of a video (translate.3speak.tv /meta): its
+ * one-line English summary for the description, a readable title when the
+ * post's is a file name, and the chapters it found in the transcript. Null when
+ * the video was never analysed (404) or the call fails or is slow: the page
+ * then keeps what the post says.
+ */
+async function fetchIndexAnalysis(author, permlink) {
+  try {
+    const res = await fetch(
+      `${TRANSLATE_API_URL}/subtitles/${encodeURIComponent(author)}/${encodeURIComponent(permlink)}/meta`,
+      { signal: AbortSignal.timeout(3000) },
+    );
+    if (!res.ok) return null;
+    const data = await res.json();
+    return (data && data.analysis && typeof data.analysis === 'object') ? data.analysis : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+/** A title that says nothing: a file name, a camera default, an id (src/lib/videoIndex.js). */
+function looksLikeFileName(title) {
+  const s = String(title || '').trim();
+  if (!s) return true;
+  if (/\.(mp4|mov|m4v|mkv|webm|avi|wmv|flv|3gp|mpe?g)$/i.test(s)) return true;
+  if (/^(vid|img|pxl|mvi|dsc|dji|gopr|gp|mov|video|screen[ _-]?recording|rec|record)[\s_-]*\d/i.test(s)) return true;
+  if (/^\d{6,}([_-]\d+)*$/.test(s)) return true;
+  if (/^[0-9a-f-]{16,}$/i.test(s)) return true;
+  if (!/\s/.test(s) && s.length >= 8 && /\d/.test(s) && /[a-z]/i.test(s) && /^[\w.-]+$/.test(s)) return true;
+  return false;
+}
+
+/** The index's chapters as [{ start, end, title }], English titles; two or more, or none. */
+function indexChapters(analysis, duration) {
+  const raw = analysis && Array.isArray(analysis.chapters) ? analysis.chapters : [];
+  return videoChapters({ video: { chapters: raw.map((c) => ({
+    start: c && c.start_sec,
+    title: (c && (c.title_en || c.title_original)) || '',
+  })) } }, duration);
+}
+
+/**
  * Strip a Hive comment body down to plain prose.
  *
  * URLs and markdown links go entirely, label kept — deliberately, and not just
@@ -1272,7 +1314,7 @@ const ogPages = require('./og-pages.cjs')({
 // Feed, topic and community pages. See og-lists.cjs.
 const ogLists = require('./og-lists.cjs')({
   CANONICAL_ORIGIN, CHECKER_URL, FALLBACK_THUMBNAIL, escapeHtml, fixThumbnail, boundImage,
-  isMissingError, breadcrumbLd, ldScript, isAdultByTitle, cardUrl,
+  isMissingError, breadcrumbLd, ldScript, isAdultByTitle, cardUrl, TRANSLATE_API_URL,
 });
 
 /**
@@ -1536,8 +1578,9 @@ const server = http.createServer(async (req, res) => {
     if (card && card.missing) return sendMissing(req, res, origin, url);
     if (!card) return sendUnavailable(req, res, origin, url);
     const {
-      post, meta, title, description, selfUrl, canonicalUrl, duration, uploadDate, index, inlineAllowed,
+      post, meta, selfUrl, canonicalUrl, duration, uploadDate, index, inlineAllowed,
     } = card;
+    let { title, description } = card;
     let { image } = card;
     const teaserAllowed = inlineAllowed && !card.isShort;
     // A short's thumbnail is 9:16: every app shows it squeezed into a small
@@ -1565,6 +1608,7 @@ const server = http.createServer(async (req, res) => {
     let contentUrl = null;
     let gone = false;
     let inline = null;
+    let analysis = null;
     // Transcript + comments are for search engines; Discord shows neither, and
     // it gives up on a slow unfurl. Skipping them for the video bot keeps its
     // card at "lookup + teaser build" even when the translate API hangs
@@ -1572,14 +1616,24 @@ const server = http.createServer(async (req, res) => {
     if (post && index && !videoBot) {
       // All hang off the same Hive post; fetch them together rather than
       // adding each round-trip on top of the transcript's.
-      const [t, c, v, r, m, d] = await Promise.all([
+      const [t, c, v, r, m, d, a] = await Promise.all([
         fetchTranscript(post.author, post.permlink),
         fetchComments(post.author, post.permlink),
         inlineVideo,
         fetchRelated(post.author, post.permlink),
         inlineAllowed ? ogVideo.manifestUrl(video.author, video.permlink) : null,
         card.embed ? { doc: card.embed } : lookupEmbed(post.author, post.permlink),
+        fetchIndexAnalysis(post.author, post.permlink),
       ]);
+      analysis = a;
+      // The index's one-line summary says what the video is about better than
+      // the first lines of most posts (links, greetings, hashtags), and a
+      // suggested title beats a file name. Search engines and link previews
+      // both get them; the post's own text stays in the page body.
+      const summary = analysis && String(analysis.summary_short_en || '').trim();
+      if (summary) description = summary;
+      const suggested = analysis && analysis.suggested_title && String(analysis.suggested_title.en || '').trim();
+      if (suggested && !card.isShort && looksLikeFileName(title)) title = suggested;
       if (teaserAllowed) inline = v;
       related = r;
       contentUrl = m;
@@ -1635,7 +1689,14 @@ const server = http.createServer(async (req, res) => {
       contentUrl,
       // Each chapter links to the canonical watch page + &t=, so only when that
       // page is ours (a post may declare a canonical_url elsewhere).
-      chapters: canonicalUrl.startsWith(`${CANONICAL_ORIGIN}/watch?`) ? videoChapters(meta, duration) : [],
+      // (The canonical used to be /watch?v=; it is /@author/permlink now.) The
+      // post's own chapters first, else the ones the video index found.
+      chapters: canonicalUrl.startsWith(`${CANONICAL_ORIGIN}/`)
+        ? (() => {
+          const own = videoChapters(meta, duration);
+          return own.length ? own : indexChapters(analysis, duration);
+        })()
+        : [],
       tags: videoTags(meta),
       related,
       origin,

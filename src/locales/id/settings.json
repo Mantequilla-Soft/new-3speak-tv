@@ -211,6 +211,14 @@
     "privateMode": {
       "title": "Mode privat",
       "desc": "Jangan sertakan negaramu dalam statistik kreator. Kami tidak pernah menyimpan IP-mu."
+    },
+    "safeSearch": {
+      "title": "Pencarian aman",
+      "desc": "Jangan tampilkan video bertopik sensitif di pencarian, halaman topik, dan “Video serupa”"
+    },
+    "kidsSafe": {
+      "title": "Hanya video aman untuk anak",
+      "desc": "Pencarian, halaman topik, dan “Video serupa” hanya menampilkan video yang dinilai aman untuk anak"
     }
   },
   "about": {

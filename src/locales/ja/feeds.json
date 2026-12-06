@@ -168,5 +168,58 @@
     "emptyLive": "現在ライブ中の人はいません。",
     "recentStreams": "最近の配信",
     "emptyGroups": "今週のグループのアクティビティはまだありません。"
+  },
+  "videoIndex": {
+    "chaptersBadge": "チャプター",
+    "smartTab": "スマート",
+    "smartHint": "内容から見つけた動画（言語を問わず）",
+    "smartHeading": "内容から見つけた動画",
+    "moreOnTopic": "このトピックをもっと見る",
+    "sort": {
+      "label": "並べ替え",
+      "relevance": "関連度順",
+      "newest": "新しい順",
+      "oldest": "古い順"
+    },
+    "filters": {
+      "topic": "トピック",
+      "format": "形式",
+      "language": "言語",
+      "country": "国",
+      "chapters": "チャプターあり",
+      "clear": "フィルターをクリア"
+    },
+    "empty": "条件に合う動画はありません",
+    "error": "検索を読み込めませんでした。少ししてからもう一度お試しください。",
+    "rateLimited": "検索の回数が多すぎました。1分ほどしてからもう一度お試しください。",
+    "endOfList": "このリストはここまでです。フィルターを追加すると、ほかの動画も表示されます。",
+    "formats": {
+      "tutorial": "チュートリアル",
+      "gameplay": "ゲームプレイ",
+      "interview": "インタビュー",
+      "talking-head": "カメラに語りかけ",
+      "vlog": "Vlog",
+      "music-performance": "音楽パフォーマンス",
+      "music-video": "ミュージックビデオ",
+      "documentary": "ドキュメンタリー",
+      "presentation": "プレゼンテーション",
+      "screencast": "画面録画",
+      "animation": "アニメーション",
+      "compilation": "まとめ動画",
+      "livestream-rec": "配信アーカイブ",
+      "short": "ショートクリップ"
+    },
+    "topicPage": {
+      "title": "{{topic}}の動画",
+      "intro": "3Speakにある{{topic}}の最新動画です。どれも短い要約付きです。",
+      "otherTopics": "トピック"
+    },
+    "explore": {
+      "title": "探す",
+      "intro": "3Speak全体から集めた動画です。どれも短い要約付きです。",
+      "country": "{{country}}の動画",
+      "language": "{{language}}の動画",
+      "author": "@{{author}}の動画"
+    }
   }
 }

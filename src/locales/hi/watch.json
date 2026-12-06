@@ -281,5 +281,15 @@
     "region": "क्रिएटर के लिंक",
     "dismiss": "बंद करें",
     "opensNewTab": "नए टैब में खुलेगा"
+  },
+  "about": {
+    "tab": "जानकारी",
+    "title": "इस वीडियो के बारे में",
+    "keyPoints": "मुख्य बातें",
+    "mentioned": "वीडियो में ज़िक्र",
+    "countries": "देश",
+    "searchFor": "{{name}} खोजें",
+    "originalTitle": "मूल शीर्षक: {{title}}",
+    "related": "ऐसे और वीडियो"
   }
 }

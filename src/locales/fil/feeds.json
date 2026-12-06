@@ -176,5 +176,58 @@
     "emptyLive": "Walang naka-live ngayon.",
     "recentStreams": "Mga kamakailang stream",
     "emptyGroups": "Wala pang group activity ngayong linggo."
+  },
+  "videoIndex": {
+    "chaptersBadge": "Mga kabanata",
+    "smartTab": "Smart",
+    "smartHint": "Mga video na hinanap ayon sa paksa nila, sa kahit anong wika",
+    "smartHeading": "Nahanap ayon sa paksa",
+    "moreOnTopic": "Iba pa sa paksang ito",
+    "sort": {
+      "label": "Ayusin",
+      "relevance": "Pinakatugma",
+      "newest": "Pinakabago",
+      "oldest": "Pinakaluma"
+    },
+    "filters": {
+      "topic": "Paksa",
+      "format": "Format",
+      "language": "Wika",
+      "country": "Bansa",
+      "chapters": "May mga kabanata",
+      "clear": "I-clear ang mga filter"
+    },
+    "empty": "Walang video na tugma sa mga filter na ito",
+    "error": "Hindi nag-load ang search. Subukan ulit maya-maya.",
+    "rateLimited": "Ang dami mo nang hinanap. Subukan ulit pagkalipas ng isang minuto.",
+    "endOfList": "Hanggang dito na lang ang listahang ito. Magdagdag ng filter para makakita ng ibang video.",
+    "formats": {
+      "tutorial": "Mga tutorial",
+      "gameplay": "Gameplay",
+      "interview": "Mga interview",
+      "talking-head": "Nagsasalita sa camera",
+      "vlog": "Mga vlog",
+      "music-performance": "Mga music performance",
+      "music-video": "Mga music video",
+      "documentary": "Mga dokumentaryo",
+      "presentation": "Mga presentasyon",
+      "screencast": "Mga screen recording",
+      "animation": "Animation",
+      "compilation": "Mga compilation",
+      "livestream-rec": "Mga recording ng stream",
+      "short": "Maiikling clip"
+    },
+    "topicPage": {
+      "title": "Mga video tungkol sa {{topic}}",
+      "intro": "Ang mga pinakabagong video tungkol sa {{topic}} sa 3Speak, bawat isa may maikling buod.",
+      "otherTopics": "Mga paksa"
+    },
+    "explore": {
+      "title": "Mag-explore",
+      "intro": "Mga video mula sa buong 3Speak, bawat isa may maikling buod.",
+      "country": "Mga video mula sa {{country}}",
+      "language": "Mga video sa {{language}}",
+      "author": "Mga video ni @{{author}}"
+    }
   }
 }

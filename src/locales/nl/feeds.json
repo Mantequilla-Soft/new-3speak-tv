@@ -176,5 +176,58 @@
     "emptyLive": "Er is nu niemand live.",
     "recentStreams": "Recente streams",
     "emptyGroups": "Nog geen groepsactiviteit deze week."
+  },
+  "videoIndex": {
+    "chaptersBadge": "Hoofdstukken",
+    "smartTab": "Slim",
+    "smartHint": "Video's gevonden op waar ze over gaan, in elke taal",
+    "smartHeading": "Gevonden op waar ze over gaan",
+    "moreOnTopic": "Meer over dit onderwerp",
+    "sort": {
+      "label": "Sorteren",
+      "relevance": "Beste match",
+      "newest": "Nieuwste",
+      "oldest": "Oudste"
+    },
+    "filters": {
+      "topic": "Onderwerp",
+      "format": "Vorm",
+      "language": "Taal",
+      "country": "Land",
+      "chapters": "Met hoofdstukken",
+      "clear": "Filters wissen"
+    },
+    "empty": "Geen video's die bij deze filters passen",
+    "error": "Zoeken is niet geladen. Probeer het zo opnieuw.",
+    "rateLimited": "Dat was veel zoeken. Probeer het over een minuut opnieuw.",
+    "endOfList": "Verder gaat deze lijst niet. Voeg een filter toe om andere video's te zien.",
+    "formats": {
+      "tutorial": "Tutorials",
+      "gameplay": "Gameplay",
+      "interview": "Interviews",
+      "talking-head": "Praten in de camera",
+      "vlog": "Vlogs",
+      "music-performance": "Muziekoptredens",
+      "music-video": "Videoclips",
+      "documentary": "Documentaires",
+      "presentation": "Presentaties",
+      "screencast": "Schermopnames",
+      "animation": "Animatie",
+      "compilation": "Compilaties",
+      "livestream-rec": "Streamopnames",
+      "short": "Korte clips"
+    },
+    "topicPage": {
+      "title": "Video's over {{topic}}",
+      "intro": "De nieuwste video's over {{topic}} op 3Speak, elk met een korte samenvatting.",
+      "otherTopics": "Onderwerpen"
+    },
+    "explore": {
+      "title": "Verkennen",
+      "intro": "Video's van heel 3Speak, elk met een korte samenvatting.",
+      "country": "Video's uit {{country}}",
+      "language": "Video's in het {{language}}",
+      "author": "Video's van @{{author}}"
+    }
   }
 }

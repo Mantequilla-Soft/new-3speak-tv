@@ -211,6 +211,14 @@
     "privateMode": {
       "title": "Privémodus",
       "desc": "Houd je land buiten de statistieken van makers. We slaan je IP-adres nooit op."
+    },
+    "safeSearch": {
+      "title": "Veilig zoeken",
+      "desc": "Houd video's over gevoelige onderwerpen uit zoeken, onderwerppagina's en Meer zoals dit"
+    },
+    "kidsSafe": {
+      "title": "Alleen kindvriendelijke video's",
+      "desc": "Zoeken, onderwerppagina's en Meer zoals dit tonen alleen video's die als kindvriendelijk zijn beoordeeld"
     }
   },
   "about": {

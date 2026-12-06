@@ -4,12 +4,14 @@ import './Watch.scss';
 import './WatchV2.scss';
 import PlayVideo from '../components/playVideo/PlayVideo';
 import SEOHead from '../components/SEOHead';
+import { useIndexMeta, indexChapters, betterTitle } from '../lib/videoIndex';
 import Card3 from '../components/Cards/Card3';
 import { useContentBatch } from '../hooks/useContentBatch';
 import { useSearchParams, useLocation, useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { formatDate } from '../i18n';
 import { useQuery, useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
+import { aiKey, isAiFlagged, useAiFlags } from '../utils/aiFlags';
 import { fetchVideoDetails, fetchPlaySource, fetchTrendingFeed, fetchAuthorVideos, fetchRelatedFeed, fetchDiscoverPage } from '../lib/videoData';
 import InfiniteSentinel from '../components/InfiniteSentinel/InfiniteSentinel';
 // BarLoader is intentionally not imported: this page renders immediately rather
@@ -193,7 +195,7 @@ const APPLE_HLS_CAPS = {
 // `routeV` ("author/permlink") comes from the /@author/permlink path (see
 // App.jsx); the old /watch?v=author/permlink form carries it as `v`.
 function Watch({ v2 = false, routeV = null }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [searchParams] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
@@ -1617,11 +1619,20 @@ function Watch({ v2 = false, routeV = null }) {
     check();
     return () => { alive = false; if (timer) clearTimeout(timer); };
   }, [hasTimeline, isLive, scheduled, author, permlink]);
+  // Last: the chapters the video index found in the transcript
+  // (lib/videoIndex.js), for a video whose creator set none. Same query as
+  // PlayVideo's summary card, so no extra call.
+  const indexAnalysis = useIndexMeta(!isLive && !scheduled ? author : null, permlink).data?.analysis || null;
+  const uiLang = i18n.resolvedLanguage || i18n.language;
   const chapters = useMemo(() => {
     if (isLive || !timelineReady) return [];
     const fromMeta = chaptersWithEnds(postTimeline.chapters, chapterDurationSec);
-    return fromMeta.length ? fromMeta : parseChapters(videoDetails?.body, chapterDurationSec);
-  }, [postTimeline, videoDetails?.body, chapterDurationSec, isLive, timelineReady]);
+    if (fromMeta.length) return fromMeta;
+    const fromBody = parseChapters(videoDetails?.body, chapterDurationSec);
+    if (fromBody.length) return fromBody;
+    const fromIndex = chaptersWithEnds(indexChapters(indexAnalysis, uiLang), chapterDurationSec);
+    return fromIndex.length >= 2 ? fromIndex : [];
+  }, [postTimeline, videoDetails?.body, chapterDurationSec, isLive, timelineReady, indexAnalysis, uiLang]);
   const liveUnknown = livePending && !liveChecked;
   useEffect(() => { isLiveRef.current = livePending; }, [livePending]);
 
@@ -1735,8 +1746,8 @@ function Watch({ v2 = false, routeV = null }) {
   // The related feed is topic/interest/creator-aware (see /feeds/related); it's
   // keyed by the current video so it re-pulls when you navigate to a new one.
   const { data: related, isLoading: relatedLoading } = useQuery({
-    queryKey: ['watch-related', author, permlink],
-    queryFn: () => fetchRelatedFeed(author, permlink, 24),
+    queryKey: ['watch-related', author, permlink, showNsfw],
+    queryFn: () => fetchRelatedFeed(author, permlink, 24, { nsfw: showNsfw }),
     enabled: !!author && author !== 'unknown' && !!permlink,
     staleTime: 5 * 60 * 1000,
   });
@@ -1814,8 +1825,8 @@ function Watch({ v2 = false, routeV = null }) {
   // enabled and its data settled into a stable array; adding `enabled` is what
   // made the default permanent. Same reasoning as EMPTY_LIST at the top of this file.
   const { data: trendingItems = EMPTY_LIST, isLoading: trendingLoading } = useQuery({
-    queryKey: ['watch-trending'],
-    queryFn: () => fetchTrendingFeed(24),
+    queryKey: ['watch-trending', showNsfw],
+    queryFn: () => fetchTrendingFeed(24, { nsfw: showNsfw }),
     enabled: relatedIsThin,
     staleTime: 5 * 60 * 1000,
   });
@@ -1844,6 +1855,35 @@ function Watch({ v2 = false, routeV = null }) {
   // 3. Then show related/recommended videos
   // 4. Fall back to trending if not enough related videos
   // 5. Exclude the current video from all lists
+  // The viewer's NSFW and "Hide AI-generated" settings on every list here, before
+  // they are cut and before autoplay picks the next one from them. The creator's
+  // own uploads (/api/my-videos) come unfiltered from the checker; the feeds
+  // leave NSFW out already but are checked the same way. Card3 would hide AI
+  // cards on screen, but only after the cut, and autoplay reads this list.
+  const hideAi = useAppStore((s) => s.hideAi);
+  const aiCandidateKeys = useMemo(() => (hideAi
+    ? [authorItems, relatedItems, trendingItems, promotedVideos].flatMap((l) => (Array.isArray(l) ? l : [])).flatMap((v) => [
+      aiKey(v?.author?.username || v?.author || v?.owner, v?.permlink),
+      v?.owner ? aiKey(v.owner, v.permlink) : null,
+    ]).filter(Boolean)
+    : EMPTY_LIST), [hideAi, authorItems, relatedItems, trendingItems, promotedVideos]);
+  const aiVersion = useAiFlags(aiCandidateKeys);
+  const suggestionAllowed = useMemo(() => {
+    const me = String(user || '').toLowerCase();
+    return (v) => {
+      if (!v) return false;
+      const by = v.author?.username || v.author || v.owner;
+      if (!showNsfw && (v.isNsfwContent === true || v.nsfw === true
+        || (Array.isArray(v.tags) && v.tags.some((x) => String(x).toLowerCase() === 'nsfw')))) return false;
+      if (hideAi && !(me && [by, v.owner].some((a) => String(a || '').toLowerCase() === me))
+        && (isAiFlagged(by, v.permlink) || (v.owner && isAiFlagged(v.owner, v.permlink)))) return false;
+      return true;
+    };
+    // aiVersion: isAiFlagged reads a module cache; the counter is what makes
+    // the lists recompute when its answers arrive.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showNsfw, hideAi, user, aiVersion]);
+
   const suggestedVideos = useMemo(() => {
     // Track permlinks to avoid duplicates
     const usedPermlinks = new Set();
@@ -1851,6 +1891,7 @@ function Watch({ v2 = false, routeV = null }) {
 
     // 1. Get up to AUTHOR_VIDEOS_COUNT valid videos from the same author
     const authorVideos = filterValidVideos(authorItems)
+      .filter(suggestionAllowed)
       .filter(v => {
         if (usedPermlinks.has(v.permlink)) return false;
         usedPermlinks.add(v.permlink);
@@ -1860,6 +1901,7 @@ function Watch({ v2 = false, routeV = null }) {
 
     // 2. Get related/recommended videos (excluding author's videos and current)
     let recommendations = filterValidVideos(relatedItems)
+      .filter(suggestionAllowed)
       .filter(v => {
         if (usedPermlinks.has(v.permlink)) return false;
         usedPermlinks.add(v.permlink);
@@ -1868,7 +1910,7 @@ function Watch({ v2 = false, routeV = null }) {
 
     // 3. If not enough related videos, supplement with trending
     if (recommendations.length < 5) {
-      const validTrending = filterValidVideos(trendingItems);
+      const validTrending = filterValidVideos(trendingItems).filter(suggestionAllowed);
       for (const video of validTrending) {
         if (!usedPermlinks.has(video.permlink) && recommendations.length < 16) {
           recommendations.push(video);
@@ -1879,6 +1921,7 @@ function Watch({ v2 = false, routeV = null }) {
 
     // 0. One promoted video first (excluding the current one + dupes)
     const promoted = (promotedVideos || [])
+      .filter(suggestionAllowed)
       .filter(v => v.permlink !== permlink && !usedPermlinks.has(v.permlink))
       .slice(0, 1)
       .map(v => ({ ...v, _promoted: true }));
@@ -1886,7 +1929,7 @@ function Watch({ v2 = false, routeV = null }) {
 
     // Combine: promoted first, then author videos, then recommendations
     return [...promoted, ...authorVideos, ...recommendations];
-  }, [authorItems, relatedItems, trendingItems, promotedVideos, author, permlink]);
+  }, [authorItems, relatedItems, trendingItems, promotedVideos, author, permlink, suggestionAllowed]);
 
   // The rest of "More videos": discover pages, asked for only once the viewer
   // scrolls to the end of the recommendations (the sentinel turns it on).
@@ -1907,12 +1950,12 @@ function Watch({ v2 = false, routeV = null }) {
     const seen = new Set([permlink, ...suggestedVideos.map((v) => v.permlink)]);
     const out = [...suggestedVideos];
     for (const v of filterValidVideos(moreQ.data?.pages.flat())) {
-      if (seen.has(v.permlink)) continue;
+      if (seen.has(v.permlink) || !suggestionAllowed(v)) continue;
       seen.add(v.permlink);
       out.push(v);
     }
     return out;
-  }, [suggestedVideos, moreQ.data, permlink]);
+  }, [suggestedVideos, moreQ.data, permlink, suggestionAllowed]);
   const moreHasNext = !moreWanted || !!moreQ.hasNextPage;
   const moreLoading = moreQ.isFetching;
   const fetchMorePage = moreQ.fetchNextPage;
@@ -2113,15 +2156,54 @@ function Watch({ v2 = false, routeV = null }) {
     );
   }
 
+  // What search engines read after rendering (the OG prerender answers bots
+  // that run no JavaScript the same way): the video index's one-line summary as
+  // the description, and a VideoObject whose chapters are Clips.
+  const seo = (() => {
+    const url = `https://3speak.tv/@${author}/${permlink}`;
+    const title = betterTitle(videoDetails?.title, indexAnalysis) || videoDetails?.title || '';
+    const description = String(indexAnalysis?.summary_short_en || '').trim() || undefined;
+    let image;
+    try { image = posterUrl ? new URL(posterUrl, 'https://3speak.tv').href : undefined; } catch { image = undefined; }
+    const secs = Math.floor(chapterDurationSec || 0);
+    const uploaded = videoDetails?.created_at ? new Date(videoDetails.created_at) : null;
+    const uploadIso = uploaded && !Number.isNaN(uploaded.getTime()) ? uploaded.toISOString() : null;
+    const ld = {
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: title,
+      description: description || title,
+      url,
+      ...(image ? { thumbnailUrl: image } : {}),
+      ...(uploadIso ? { uploadDate: uploadIso } : {}),
+      ...(secs > 0 ? { duration: `PT${Math.floor(secs / 3600) ? `${Math.floor(secs / 3600)}H` : ''}${Math.floor((secs % 3600) / 60)}M${secs % 60}S` } : {}),
+      author: { '@type': 'Person', name: `@${author}`, url: `https://3speak.tv/@${author}` },
+      ...(chapters.length ? {
+        hasPart: chapters.map((c) => ({
+          '@type': 'Clip',
+          name: c.title,
+          startOffset: c.start,
+          ...(c.end ? { endOffset: c.end } : {}),
+          url: `${url}?t=${c.start}`,
+        })),
+      } : {}),
+    };
+    return { url, title, description, image, ld };
+  })();
+
   return (
     <div className={`play-container watch-page${isReactionPlayerVisible && reactions.length > 0 ? ` reaction-${reactionSize}` : ''}${v2 ? ' watch-v2' : ''}${theater && !isLive ? ' is-theater' : ''}`}>
       {/* Put the video's title in the browser tab (Helmet → <title>). SEOHead
           appends " | 3Speak"; falls back to the default title when unknown. */}
       {videoDetails?.title && (
         <SEOHead
-          title={videoDetails.title}
+          title={seo.title}
+          description={seo.description}
+          image={seo.image}
           author={author}
-          url={`https://3speak.tv/@${author}/${permlink}`}
+          url={seo.url}
+          type="video.other"
+          structuredData={seo.ld}
         />
       )}
       <AmbientGlow getVideoEl={() => player?.element} glowMode={glowMode} />

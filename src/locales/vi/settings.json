@@ -211,6 +211,14 @@
     "privateMode": {
       "title": "Chế độ riêng tư",
       "desc": "Không đưa quốc gia của bạn vào số liệu của nhà sáng tạo. Chúng tôi không bao giờ lưu IP của bạn."
+    },
+    "safeSearch": {
+      "title": "Tìm kiếm an toàn",
+      "desc": "Ẩn video về chủ đề nhạy cảm khỏi tìm kiếm, trang chủ đề và Video tương tự"
+    },
+    "kidsSafe": {
+      "title": "Chỉ video an toàn cho trẻ em",
+      "desc": "Tìm kiếm, trang chủ đề và Video tương tự chỉ hiện video được đánh giá là an toàn cho trẻ em"
     }
   },
   "about": {

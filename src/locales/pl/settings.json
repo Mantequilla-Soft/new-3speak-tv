@@ -211,6 +211,14 @@
     "privateMode": {
       "title": "Tryb prywatny",
       "desc": "Nie pokazuj swojego kraju w statystykach twórców. Nigdy nie przechowujemy twojego IP."
+    },
+    "safeSearch": {
+      "title": "Bezpieczne wyszukiwanie",
+      "desc": "Pomija filmy o drażliwych tematach w wyszukiwaniu, na stronach tematów i w sekcji Więcej podobnych"
+    },
+    "kidsSafe": {
+      "title": "Tylko filmy bezpieczne dla dzieci",
+      "desc": "Wyszukiwanie, strony tematów i Więcej podobnych pokazują tylko filmy oznaczone jako bezpieczne dla dzieci"
     }
   },
   "about": {

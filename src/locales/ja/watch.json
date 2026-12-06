@@ -277,5 +277,15 @@
     "region": "クリエイターからのリンク",
     "dismiss": "閉じる",
     "opensNewTab": "新しいタブで開きます"
+  },
+  "about": {
+    "tab": "概要",
+    "title": "この動画について",
+    "keyPoints": "要点",
+    "mentioned": "動画に登場したもの",
+    "countries": "国",
+    "searchFor": "{{name}}を検索",
+    "originalTitle": "元のタイトル: {{title}}",
+    "related": "似た動画"
   }
 }
