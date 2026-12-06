@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.252',
+    category: 'shorts',
+    date: '2026-12-06',
+    summary: "Points shop frames now show around creators' avatars in the Shorts row on Home and in the Shorts player.",
+  },
+  {
     version: '2.0.251',
     category: 'general',
     date: '2026-12-06',
