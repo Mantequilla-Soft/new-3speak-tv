@@ -7,7 +7,8 @@
   line-height: 0;
   vertical-align: middle;
 
-  > img {
+  > img,
+  > .hive-avatar__face > img {
     display: block;
     // The real profile_image can be any shape, so the crop happens here.
     object-fit: cover;
@@ -33,3 +34,11 @@
 // The rocket inside the chip follows the chip's ink
 .hive-avatar__badge.hh-premium-badge,
 .hive-avatar__badge .hh-premium-badge { color: var(--on-accent); }
+
+// A worn points shop frame (prop `frame`): the ring is drawn by the face span
+// around the picture (cosmetics.scss). The caller gives the face its size and
+// shape, and the room the ring needs.
+.hive-avatar__face {
+  display: block;
+  > img { width: 100%; height: 100%; }
+}

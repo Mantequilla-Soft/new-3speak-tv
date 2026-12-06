@@ -189,6 +189,17 @@
       background: var(--avatar);
     }
 
+    // A worn points shop frame (HiveAvatar `frame`, cosmetics.scss) rings the
+    // picture INSIDE the row's ring, which keeps saying followed / story time
+    // left: the picture shrinks by 5px a side, room for the widest frame (6px).
+    .hive-avatar--framed { padding: 5px; box-sizing: border-box; }
+    .hive-avatar__face {
+      width: 100%;
+      height: 100%;
+      border-radius: calc(var(--story-r) - 10px);
+      .story-avatar { border-radius: inherit; }
+    }
+
     // A story streak (days in a row), opposite the count / add badge.
     .streak-badge {
       position: absolute;
@@ -349,6 +360,14 @@
     }
 
     .story-avatar { border-radius: calc(var(--story-r) - 3px); }
+
+    // Framed: a wider ground ring (7px, not 3) holds the frame between the
+    // picture and the tile's ring, 1px clear of it.
+    .hive-avatar--framed { padding: 0; border-width: 7px; }
+    .hive-avatar__face {
+      border-radius: calc(var(--story-r) - 7px);
+      .story-avatar { border-radius: inherit; }
+    }
   }
 
   .skeleton-story .story-avatar-wrap { background: transparent; padding: 0; }

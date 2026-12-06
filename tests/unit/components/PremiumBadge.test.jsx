@@ -14,6 +14,7 @@ const { default: PremiumBadge } = await import('../../../src/components/PremiumB
 const { default: AvatarBadge } = await import('../../../src/components/HiveAvatar/AvatarBadge.jsx')
 const { notifyCosmeticsChanged } = await import('../../../src/lib/cosmetics.js')
 const { default: AuthorBadge } = await import('../../../src/components/AuthorBadge/AuthorBadge.jsx')
+const { default: HiveAvatar } = await import('../../../src/components/HiveAvatar/HiveAvatar.jsx')
 
 let worn
 let reads
@@ -66,5 +67,23 @@ describe('the avatar mark', () => {
     worn = { fan: { frame: 'frame-anim-flames' } }
     act(() => { notifyCosmeticsChanged('fan') })
     await waitFor(() => expect(container.querySelector('.author-badge-face')).toHaveClass('is-anim-flames'))
+  })
+
+  it('HiveAvatar rings the picture only when asked (frame), from the same roster', async () => {
+    const { container } = renderWithProviders(<>
+      <HiveAvatar username="fan" frame />
+      <HiveAvatar username="plain" frame />
+      <HiveAvatar username="fan" />
+    </>)
+    await waitFor(() => expect(container.querySelector('.hive-avatar__face')).not.toBeNull())
+    const framed = container.querySelectorAll('.hive-avatar--framed')
+    expect(framed).toHaveLength(1)
+    expect(framed[0].querySelector('.hive-avatar__face')).toHaveClass('avatar-frame', 'is-gold')
+    expect(framed[0].querySelector('.hive-avatar__face > img')).not.toBeNull()
+    expect(container.querySelectorAll('.hive-avatar > img')).toHaveLength(2) // no frame worn / not asked
+    expect(reads).toBe(1)
+    worn = { fan: {} }
+    act(() => { notifyCosmeticsChanged('fan') })
+    await waitFor(() => expect(container.querySelector('.hive-avatar__face')).toBeNull())
   })
 })
