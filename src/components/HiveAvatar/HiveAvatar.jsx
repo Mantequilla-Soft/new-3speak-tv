@@ -1,7 +1,9 @@
 import { forwardRef } from 'react';
 import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import { useAvatarUrl } from '../../utils/avatarCache';
+import { useWornFrame } from '../../hooks/useCosmetics';
 import './HiveAvatar.scss';
+import '../Shop/cosmetics.scss';
 
 /**
  * Hive profile avatar with a 3Speak Pro badge overlaid at the
@@ -18,6 +20,11 @@ import './HiveAvatar.scss';
  *  - imgClassName: applied to the inner img, in case the caller has
  *    img-specific styles to preserve.
  *  - badgeSize: pixel size of the inline badge SVG.
+ *  - frame: true rings the picture with the points shop frame the account
+ *    wears (from the site-wide roster, no read per avatar). The img then sits
+ *    in a `hive-avatar__face` span and the wrapper gets `hive-avatar--framed`;
+ *    the caller sizes the face (the frames with effects over the picture are
+ *    size containers) and makes room for the ring.
  *  - alt, onClick, onError, ref: forwarded to the img.
  */
 const HiveAvatar = forwardRef(function HiveAvatar(
@@ -29,6 +36,7 @@ const HiveAvatar = forwardRef(function HiveAvatar(
     badgeSize = 12,
     // false: no corner mark here (the caller draws its own, e.g. outside a clip).
     badge = true,
+    frame = false,
     alt,
     onClick,
     onError,
@@ -47,30 +55,34 @@ const HiveAvatar = forwardRef(function HiveAvatar(
   // copy (see utils/avatarCache).
   const resolved = useAvatarUrl(username, size || 'small');
   const url = srcOverride || resolved;
+  const worn = useWornFrame(frame ? username : null);
   if (!username) return null;
+  const img = (
+    <img
+      ref={ref}
+      src={url}
+      alt={alt ?? username}
+      className={imgClassName}
+      onError={onError || ((e) => {
+        // images.hive.blog answers an UNKNOWN account with a 500, not a
+        // placeholder, so anyone who has no Hive account yet renders as a
+        // broken image here. Fall back to the 3Speak mark.
+        //
+        // The data flag stops a loop if the fallback itself ever fails to
+        // load: without it onError would fire again on the new src forever.
+        if (e.currentTarget.dataset.fellBack) return;
+        e.currentTarget.dataset.fellBack = '1';
+        e.currentTarget.src = '/pwa-192x192.png';
+      })}
+    />
+  );
   return (
     <span
-      className={`hive-avatar${className ? ` ${className}` : ''}`}
+      className={`hive-avatar${worn ? ' hive-avatar--framed' : ''}${className ? ` ${className}` : ''}`}
       onClick={onClick}
       style={style}
     >
-      <img
-        ref={ref}
-        src={url}
-        alt={alt ?? username}
-        className={imgClassName}
-        onError={onError || ((e) => {
-          // images.hive.blog answers an UNKNOWN account with a 500, not a
-          // placeholder, so anyone who has no Hive account yet renders as a
-          // broken image here. Fall back to the 3Speak mark.
-          //
-          // The data flag stops a loop if the fallback itself ever fails to
-          // load: without it onError would fire again on the new src forever.
-          if (e.currentTarget.dataset.fellBack) return;
-          e.currentTarget.dataset.fellBack = '1';
-          e.currentTarget.src = '/pwa-192x192.png';
-        })}
-      />
+      {worn ? <span className={`hive-avatar__face avatar-frame is-${worn}`}>{img}</span> : img}
       {badge && (
         <PremiumBadge
           username={username}

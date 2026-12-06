@@ -10,8 +10,6 @@ import { TAG_CATEGORIES, getCategoryOf } from '../utils/tagsV2';
 import {
   WINDOWS,
   METRICS,
-  BOARD_TYPES,
-  boardTypeOf,
   DEFAULT_WINDOW,
   DEFAULT_METRIC,
   metricSupportsTopics,
@@ -36,11 +34,14 @@ const PAGE_SIZE = 50;
 const toast = toastIn('Profile');
 
 // The metric groups of 45c, in the order the metrics are listed.
+// The group tiles over the boards. Icons are the ones the site already uses
+// for each (nav Live, the Story upload link, the points wallet), so the icon
+// font subset needs nothing new.
 const GROUPS = [
-  { id: 'Video', labelKey: 'misc.leaderboard.groups.video' },
-  { id: 'Streaming', labelKey: 'misc.leaderboard.groups.streaming' },
-  { id: 'Stories', labelKey: 'misc.leaderboard.groups.stories' },
-  { id: 'Points', labelKey: 'misc.leaderboard.groups.points' },
+  { id: 'Video', labelKey: 'misc.leaderboard.groups.video', icon: 'smart_display' },
+  { id: 'Streaming', labelKey: 'misc.leaderboard.groups.streaming', icon: 'sensors' },
+  { id: 'Stories', labelKey: 'misc.leaderboard.groups.stories', icon: 'history_toggle_off' },
+  { id: 'Points', labelKey: 'misc.leaderboard.groups.points', icon: 'toll' },
 ];
 
 // Arriving from a profile badge (?user=), the board keeps loading pages until it
@@ -249,9 +250,6 @@ function Leaderboard() {
     ? searchParams.get('metric')
     : DEFAULT_METRIC;
   const metric = metricById(metricId);
-  const boardType = boardTypeOf(metricId);
-  // Streaming only shows while a badge link has it selected (see BOARD_TYPES).
-  const shownTypes = BOARD_TYPES.filter((bt) => !bt.deepLinkOnly || bt.id === boardType.id);
 
   // Tags aren't tracked per topic, so that metric has no topic board at all.
   const topicsAvailable = metricSupportsTopics(metricId);
@@ -308,6 +306,15 @@ function Leaderboard() {
   };
   const setWindow = (w) => select({ window: w });
   const setMetricId = (m) => select({ metric: m });
+  // A group tile opens on the board last picked in that group this visit,
+  // else on its first (Video: the default board).
+  const lastInGroup = useRef({});
+  useEffect(() => { lastInGroup.current[metric.group] = metricId; }, [metric.group, metricId]);
+  const pickGroup = (g) => {
+    const boards = METRICS.filter((m) => m.group === g);
+    const fallback = boards.some((m) => m.id === DEFAULT_METRIC) ? DEFAULT_METRIC : boards[0].id;
+    setMetricId(lastInGroup.current[g] || fallback);
+  };
   const setTopic = (tp) => select({ topic: tp });
 
   const {
@@ -378,23 +385,37 @@ function Leaderboard() {
         />
       </header>
 
-      {/* What is ranked (design 45c): every metric as a chip under its group's
-          eyebrow (Video, Streaming, Stories), then one line saying what the
-          picked one counts, then the topics. Streaming only shows while a
-          badge link has it selected (see BOARD_TYPES). */}
+      {/* What is ranked: a tile per group (Video, Streaming, Stories, Points)
+          listing its boards, the picked group's boards as chips, then one line
+          saying what the picked board counts, then the topics. */}
       <section className="lb-filters">
-        {GROUPS.filter((g) => g.id !== 'Streaming' || shownTypes.some((bt) => bt.id === 'streams')).map((g) => (
-          <div className="lb-group" key={g.id}>
-            <div className="v2-eyebrow lb-group-label">{t(g.labelKey)}</div>
-            <div className="v2-chips lb-types" role="group" aria-label={t(g.labelKey)}>
-              {METRICS.filter((m) => m.group === g.id).map((m) => (
-                <Chip key={m.id} selected={metricId === m.id} onClick={() => setMetricId(m.id)}>
-                  {t(m.labelKey)}
-                </Chip>
-              ))}
-            </div>
-          </div>
-        ))}
+        <div className="lb-cats">
+          {GROUPS.map((g) => {
+            const on = metric.group === g.id;
+            return (
+              <button
+                type="button"
+                key={g.id}
+                className={`lb-cat${on ? ' is-on' : ''}`}
+                aria-pressed={on}
+                onClick={() => pickGroup(g.id)}
+              >
+                <span className="lb-cat__icon"><Icon name={g.icon} size={22} /></span>
+                <span className="lb-cat__body">
+                  <b>{t(g.labelKey)}</b>
+                  <span>{METRICS.filter((m) => m.group === g.id).map((m) => t(m.labelKey)).join(' · ')}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="v2-chips lb-types" role="group" aria-label={t(GROUPS.find((g) => g.id === metric.group)?.labelKey || '')}>
+          {METRICS.filter((m) => m.group === metric.group).map((m) => (
+            <Chip key={m.id} selected={metricId === m.id} onClick={() => setMetricId(m.id)}>
+              {t(m.labelKey)}
+            </Chip>
+          ))}
+        </div>
         <p className="lb-blurb">
           {activeTopic
             ? t('badges.leaderboard.subtitleTopic', { blurb: t(metric.blurbKey), topic: activeTopic })

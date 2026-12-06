@@ -16,6 +16,7 @@ import {
   formatMetric,
   METRICS,
   BOARD_TYPES,
+  boardTypeOf,
   MAX_PROFILE_BADGES,
 } from '../../../src/lib/leaderboardData.js'
 
@@ -74,6 +75,21 @@ describe('metrics', () => {
   it('every metric is reachable from a board type', () => {
     const boardMetrics = BOARD_TYPES.flatMap((bt) => bt.metrics.map((m) => m.id))
     for (const m of METRICS) expect(boardMetrics).toContain(m.id)
+  })
+})
+
+// The Streaming boards are offered again like every other type (owner
+// 2026-12-06), not only reached from a profile badge link.
+describe('board types', () => {
+  it('offers every type, Streaming included', () => {
+    expect(BOARD_TYPES.map((bt) => bt.id)).toContain('streams')
+    expect(BOARD_TYPES.some((bt) => bt.deepLinkOnly)).toBe(false)
+  })
+
+  it('puts every streaming and boost metric on the Streaming board', () => {
+    const streaming = METRICS.filter((m) => m.group === 'Streaming').map((m) => m.id)
+    expect(streaming).toEqual(expect.arrayContaining(['streams', 'stream_secs', 'stream_peak_viewers', 'boosts_received']))
+    for (const id of streaming) expect(boardTypeOf(id).id).toBe('streams')
   })
 })
 

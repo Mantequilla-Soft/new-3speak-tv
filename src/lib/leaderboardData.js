@@ -47,9 +47,6 @@ export const METRICS = [
 // switch, hidden when a type has only one). `kind` lets a switch between types
 // keep the same measure where both have it (Videos watch time -> Shorts watch time).
 // The chip reuses the metric's own board label ("Videos", "Shorts", ...).
-//
-// Streaming is `deepLinkOnly`: those boards are not offered, but a profile badge
-// earned on one still links there, so its chip shows while one is selected.
 export const BOARD_TYPES = [
   {
     id: 'videos', labelKey: 'misc.leaderboard.metrics.video_uploads',
@@ -84,7 +81,7 @@ export const BOARD_TYPES = [
     ],
   },
   {
-    id: 'streams', labelKey: 'misc.leaderboard.metrics.streams', deepLinkOnly: true,
+    id: 'streams', labelKey: 'misc.leaderboard.metrics.streams',
     metrics: METRICS.filter((m) => m.group === 'Streaming').map((m) => ({ id: m.id, kind: m.id, labelKey: m.labelKey })),
   },
 ];

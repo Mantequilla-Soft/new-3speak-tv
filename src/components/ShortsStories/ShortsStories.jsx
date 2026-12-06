@@ -292,6 +292,7 @@ const ShortsStories = ({ activeCreator, activeStory = false, onCreatorSelect, co
                       size={null}
                       alt={user}
                       imgClassName="story-avatar"
+                      frame
                       onError={(e) => {
                         e.currentTarget.src = `https://ui-avatars.com/api/?name=${user}&background=dc2626&color=ffffff&size=150`;
                       }}
@@ -330,6 +331,7 @@ const ShortsStories = ({ activeCreator, activeStory = false, onCreatorSelect, co
                         size={null}
                         alt={creator.username}
                         imgClassName="story-avatar"
+                        frame
                         onError={(e) => {
                           e.currentTarget.src = `https://ui-avatars.com/api/?name=${creator.username}&background=dc2626&color=ffffff&size=150`;
                         }}
@@ -368,6 +370,7 @@ const ShortsStories = ({ activeCreator, activeStory = false, onCreatorSelect, co
                           size={null}
                           alt={creator.username}
                           imgClassName="story-avatar"
+                          frame
                           onError={(e) => {
                             e.currentTarget.src = `https://ui-avatars.com/api/?name=${creator.username}&background=dc2626&color=ffffff&size=150`;
                           }}
