@@ -89,6 +89,18 @@ export default function OpenPods() {
   // Follow the 3speak-selected theme (light/dark/system) for the SDK lobby.
   const hhTheme = useAppStore((s) => s.getEffectiveTheme());
   const { aioha, provider, user: aiohaUser } = useAioha();
+  /* ONE `pro` object per user. The SDK rebuilds its Pro config (and re-fetches the
+   * plans, showing their loading boxes again) whenever these two functions change
+   * identity, and inline they were new on every render. Same fix as
+   * components/Wallet/ProPlansPanel.jsx (2026-12-06).
+   *
+   * 3Speak's wrapper, not raw aioha: it handles the ButrAuth / HiveSigner proxy
+   * paths. And ButrAuth sessions carry no aioha user, so the username has to come
+   * from getOperationUser(). */
+  const hhPro = useMemo(() => ({
+    broadcastOps: (ops, keyType) => broadcastWithAioha(ops, keyType),
+    getUsername: () => getOperationUser() || user,
+  }), [user]);
   const navigate = useNavigate();
   const location = useLocation();
   // A create request from a menu item ("Group chat" / "Start stream").
@@ -367,13 +379,7 @@ export default function OpenPods() {
            has /premium routes, which is not (yet) the prod rooms API. */
         premiumApiBaseUrl={PREMIUM_API || undefined}
         theme={hhTheme}
-        pro={{
-          /* 3Speak's wrapper, not raw aioha: it handles the ButrAuth /
-             HiveSigner proxy paths. And ButrAuth sessions carry no aioha user,
-             so the username has to come from getOperationUser(). */
-          broadcastOps: (ops, keyType) => broadcastWithAioha(ops, keyType),
-          getUsername: () => getOperationUser() || user,
-        }}
+        pro={hhPro}
       >
         <RoomLobby
           key={`create-${createReq.mode ?? 'any'}-${createReq.seq}`}

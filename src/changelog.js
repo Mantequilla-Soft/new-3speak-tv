@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.245',
+    category: 'account',
+    date: '2026-12-06',
+    summary: '3Speak Pro now sits at the top of your wallet, beside your balances, and no longer flickers while it loads.',
+  },
+  {
     version: '2.0.244',
     category: 'leaderboard',
     date: '2026-12-06',

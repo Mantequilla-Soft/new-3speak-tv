@@ -6,9 +6,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render } from '@testing-library/react'
 
-const m = vi.hoisted(() => ({ props: null }))
+const m = vi.hoisted(() => ({ props: null, providerPro: [] }))
 vi.mock('@snapie/hangouts-react', () => ({
-  HangoutsProvider: ({ children }) => children,
+  HangoutsProvider: ({ children, pro }) => { m.providerPro.push(pro); return children },
   ProPlans: (props) => { m.props = props; return null },
 }))
 vi.mock('@snapie/hangouts-react/src/styles/hangouts.css', () => ({}))
@@ -55,5 +55,26 @@ describe('Pro panel perks', () => {
     expect(extra[1].body).toMatch(/20 minutes/)
     // No em dashes in the copy
     for (const p of extra) expect(`${p.title} ${p.body}`).not.toMatch(/[\u2014\u2013]/)
+  })
+})
+
+describe('Pro config identity', () => {
+  // The SDK re-fetches the plans (and shows their loading boxes again) whenever
+  // pro.broadcastOps / pro.getUsername change identity. The panel re-renders on any
+  // store change, so the object must survive re-renders for the same user.
+  it('passes the same pro object across re-renders, and a new one only for a new user', async () => {
+    const { act } = await import('@testing-library/react')
+    useAppStore.setState({ user: 'badadib' })
+    m.providerPro = []
+    render(<ProPlansPanel />)
+    act(() => { useAppStore.setState({ showNsfw: !useAppStore.getState().showNsfw }) })
+    expect(m.providerPro.length).toBeGreaterThan(1)
+    expect(new Set(m.providerPro).size).toBe(1)
+    expect(m.providerPro[0].getUsername()).toBe('badadib')
+
+    act(() => { useAppStore.setState({ user: 'someoneelse' }) })
+    const last = m.providerPro[m.providerPro.length - 1]
+    expect(last).not.toBe(m.providerPro[0])
+    expect(last.getUsername()).toBe('someoneelse')
   })
 })

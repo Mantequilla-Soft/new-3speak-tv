@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { HangoutsProvider, ProPlans } from '@snapie/hangouts-react';
 import { PRO_PERK_GROUPS } from '@snapie/hangouts-react/dist/lib/proBenefits.js';
 // REQUIRED. The SDK ships its styles as a separate stylesheet, so every entry
@@ -76,6 +77,24 @@ export default function ProPlansPanel() {
   const navigate = useNavigate();
   const endpoint = defaultEndpoint();
 
+  /* 🚨 ONE `pro` object per user, not a new one every render.
+   *
+   * The SDK rebuilds its Pro config when `broadcastOps` or `getUsername` change
+   * identity, and a new config means a new contract client, which re-runs the
+   * offer fetch and puts the plans back to their loading boxes. Written inline,
+   * both were new on every render, and this component renders on ANY app store
+   * change: so the plans flashed back to loading about a second after they had
+   * loaded (owner's screen recording 2026-12-06). */
+  const pro = useMemo(() => ({
+    // Route signing through 3Speak's own wrapper rather than raw aioha:
+    // it handles the ButrAuth / HiveSigner proxy paths that a bare
+    // signAndBroadcastTx would miss.
+    broadcastOps: (ops, keyType) => broadcastWithAioha(ops, keyType),
+    // ButrAuth sessions have NO aioha user, so aioha.getCurrentUser()
+    // returns null and hand-built ops would go out with a null auth.
+    getUsername: () => getOperationUser() || user,
+  }), [user]);
+
   return (
     <HangoutsProvider
       apiBaseUrl={endpoint.api}
@@ -90,15 +109,7 @@ export default function ProPlansPanel() {
          prompt on every page load. The SDK calls this only when the user
          actually clicks "Try Pro free", so the prompt stays user-initiated. */
       onRequestAuth={() => retryLogin(user)}
-      pro={{
-        // Route signing through 3Speak's own wrapper rather than raw aioha:
-        // it handles the ButrAuth / HiveSigner proxy paths that a bare
-        // signAndBroadcastTx would miss.
-        broadcastOps: (ops, keyType) => broadcastWithAioha(ops, keyType),
-        // ButrAuth sessions have NO aioha user, so aioha.getCurrentUser()
-        // returns null and hand-built ops would go out with a null auth.
-        getUsername: () => getOperationUser() || user,
-      }}
+      pro={pro}
     >
       <ProPlans
         benefitGroups={PERK_GROUPS}
