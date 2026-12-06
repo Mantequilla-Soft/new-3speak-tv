@@ -42,19 +42,89 @@
     @include v2.mobile { width: 100%; .v2-seg__opt { flex: 1 0 auto; } }
   }
 
-  // --- Metrics card (45c) -----------------------------------------------------
-  // A group eyebrow over its chips, the line saying what the picked metric
-  // counts, then the topics.
+  // --- Metrics card -------------------------------------------------------------
+  // A tile per group, the picked group's boards as chips, the line saying what
+  // the picked board counts, then the topics.
   .lb-filters {
     @include v2.card;
     padding: 16px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
   }
 
-  .lb-group { display: flex; flex-direction: column; gap: 6px; }
-  .lb-group-label { color: var(--muted); }
+  // Group tiles: flat, like the v2 choice tiles; the picked one takes the
+  // accent border and tint.
+  .lb-cats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+
+    @include v2.mobile { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .lb-cat {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    padding: 12px;
+    border-radius: var(--r-lg);
+    border: 2px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+
+    &:hover { background: var(--bg-hover); box-shadow: 0 6px 18px rgba(0, 0, 0, .1); }
+    &:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .lb-cat__icon {
+      flex: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-2);
+      color: var(--muted);
+      transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+    }
+
+    .lb-cat__body {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+
+      b { font-size: 14px; font-weight: 700; line-height: 1.2; }
+      > span {
+        font-size: 11px;
+        line-height: 1.35;
+        color: var(--muted);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+    }
+
+    &.is-on {
+      border-color: var(--accent);
+      background: var(--accent-tint-strong);
+      .lb-cat__icon { background: var(--accent); color: var(--on-accent); }
+    }
+
+    // On a phone the tile is icon + name; the board list is the chips below.
+    @include v2.mobile {
+      align-items: center;
+      padding: 10px;
+      .lb-cat__icon { width: 34px; height: 34px; border-radius: 10px; }
+      .lb-cat__body > span { display: none; }
+    }
+  }
 
   .lb-types { gap: 6px; }
 
