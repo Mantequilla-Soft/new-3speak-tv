@@ -1,17 +1,22 @@
 /**
- * The Ask 3Speak conversation, on deep-chat (deep-chat-react): message list,
+ * The Speaky AI conversation, on deep-chat (deep-chat-react): message list,
  * streaming, markdown and the input come from the library; the requests go
- * through makeAskBotHandler (lib/askBot.js). The conversation is kept per account
- * while the tab is open, so closing and reopening the window does not lose it.
- * Links to 3speak.tv open inside the app instead of a new tab.
+ * through makeAskBotHandler (lib/askBot.js). The conversation is kept on the
+ * device per account (loadChat / saveChatMessage) and cleared CHAT_TTL_HOURS
+ * after its last message.
+ * Links to 3speak.tv open inside the app instead of a new tab; the Discord and
+ * Telegram help links show as buttons, and so does "Ask the team" after them,
+ * which (once confirmed) hands the whole chat to the team's SnapieChat group
+ * (lib/askBotTeam.js) and opens it.
  */
 import { memo, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { DeepChat } from "deep-chat-react";
-import { makeAskBotHandler } from "../../lib/askBot";
-
-const conversations = new Map(); // user -> [{ role, text }]
+import { TEAM_HREF, loadChat, makeAskBotHandler, saveChatMessage } from "../../lib/askBot";
+import { TEAM, handToTeam } from "../../lib/askBotTeam";
+import { useChat } from "../../context/ChatContext";
+import { useOpenChat } from "../../hooks/useOpenChat";
 
 const OWN_HOSTS = /^(www\.)?3speak\.tv$/;
 
@@ -19,6 +24,13 @@ const OWN_HOSTS = /^(www\.)?3speak\.tv$/;
 // theme colours follow light and dark mode.
 const AUX_STYLE = `
   a { color: var(--accent-primary); text-decoration: underline; text-underline-offset: 2px; }
+  /* The help links (Discord, Telegram, Ask the team) as buttons: a flat cyan pill, as the send button. */
+  a[href*="discord.com/invite"], a[href*="discord.gg/"], a[href*="t.me/"], a[href="#speaky-team"] {
+    display: inline-flex; align-items: center; margin: 6px 6px 0 0; padding: 6px 14px;
+    border-radius: 999px; background: var(--cyan); color: var(--bg);
+    font-weight: 700; text-decoration: none; white-space: nowrap;
+  }
+  a[href*="discord.com/invite"]:hover, a[href*="discord.gg/"]:hover, a[href*="t.me/"]:hover, a[href="#speaky-team"]:hover { filter: brightness(1.08); }
   p { margin: 0 0 6px; } p:last-child { margin-bottom: 0; }
   ul, ol { margin: 4px 0; padding-left: 18px; }
   #messages { scrollbar-width: thin; }
@@ -60,22 +72,48 @@ const ChatBox = memo(function ChatBox(props) {
   return <DeepChat {...props} />;
 });
 
-export default function AskBotChat({ user, maxChars = 300, dailyLimit = 10 }) {
+export default function AskBotChat({ user, maxChars = 300, dailyLimit = 10, onClose }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [left, setLeft] = useState(null);
+  const { client, ready, createPrivateRoom, openConversation } = useChat();
+  const openChat = useOpenChat();
+  // "Ask the team": null, then confirm → sending → (done: the chat opens) or failed.
+  const [team, setTeam] = useState(null);
+
+  const sendToTeam = async () => {
+    setTeam("sending");
+    try {
+      if (!client || !ready) throw new Error("chat not connected");
+      const group = await handToTeam({
+        client, createPrivateRoom, user, messages: loadChat(user),
+        texts: { header: t("askBot.teamHeader"), me: t("askBot.teamMe"), bot: t("askBot.title"), description: t("askBot.teamDescription") },
+      });
+      openConversation(group);
+      setTeam(null);
+      onClose?.();
+      openChat();
+    } catch {
+      setTeam("failed");
+    }
+  };
 
   const chat = useMemo(() => ({
     style: STYLE,
-    connect: { handler: makeAskBotHandler({ user, t, maxChars, dailyLimit, onLeft: setLeft }), stream: true },
+    connect: {
+      handler: makeAskBotHandler({
+        user, t, maxChars, dailyLimit, onLeft: setLeft,
+        onAnswer: (text) => saveChatMessage(user, { role: "ai", text }),
+      }),
+      stream: true,
+    },
     requestBodyLimits: BODY_LIMITS,
     // Read once per mount: deep-chat takes `history` as its starting list.
-    history: [...(conversations.get(user) || [])],
+    history: loadChat(user),
+    // The questions; the answers are kept by the handler (onAnswer above).
     onMessage: ({ message, isHistory }) => {
-      if (isHistory || !message?.text) return;
-      const list = conversations.get(user) || [];
-      list.push({ role: message.role === "user" ? "user" : "ai", text: message.text });
-      conversations.set(user, list.slice(-30));
+      if (isHistory || message?.role !== "user" || !message.text) return;
+      saveChatMessage(user, { role: "user", text: message.text });
     },
     introMessage: { text: t("askBot.intro") },
     remarkable: REMARKABLE,
@@ -96,6 +134,11 @@ export default function AskBotChat({ user, maxChars = 300, dailyLimit = 10 }) {
   const onClick = (e) => {
     const a = e.nativeEvent.composedPath?.().find((el) => el.tagName === "A" && el.href);
     if (!a) return;
+    if (a.getAttribute("href") === TEAM_HREF) {
+      e.preventDefault();
+      setTeam("confirm");
+      return;
+    }
     let url;
     try { url = new URL(a.href, window.location.href); } catch { return; }
     if (!OWN_HOSTS.test(url.hostname) && url.origin !== window.location.origin) return;
@@ -107,6 +150,15 @@ export default function AskBotChat({ user, maxChars = 300, dailyLimit = 10 }) {
     <div className="ask-bot-chat" onClick={onClick}>
       <ChatBox {...chat} />
       {left !== null && <p className="ask-bot-left">{t("askBot.left", { count: left })}</p>}
+      {team && (
+        <div className="ask-bot-team" role="alertdialog" aria-live="polite">
+          <p>{team === "failed" ? t("askBot.teamFailed") : t("askBot.teamConfirm", { names: TEAM.map((n) => `@${n}`).join(", ") })}</p>
+          <div className="ask-bot-team-actions">
+            <button type="button" className="ask-bot-team-cancel" onClick={() => setTeam(null)} disabled={team === "sending"}>{t("askBot.teamCancel")}</button>
+            <button type="button" className="ask-bot-team-send" onClick={sendToTeam} disabled={team === "sending"}>{t(team === "sending" ? "askBot.teamSending" : "askBot.teamSend")}</button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

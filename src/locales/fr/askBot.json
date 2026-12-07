@@ -1,6 +1,6 @@
 {
-  "title": "Demander à 3Speak",
-  "open": "Poser une question à 3Speak",
+  "title": "Speaky AI",
+  "open": "Poser une question à Speaky AI",
   "dock": "Ancrer à droite, pleine hauteur",
   "undock": "Réduire le chat",
   "intro": "Bonjour ! Pose-moi des questions courtes sur 3Speak, Hive ou Magi, ou demande-moi de trouver des vidéos pour toi.",
@@ -23,5 +23,17 @@
   "left_one": "Encore {{count}} question aujourd'hui",
   "left_many": "Encore {{count}} questions aujourd'hui",
   "left_other": "Encore {{count}} questions aujourd'hui",
-  "note": "Les réponses viennent d'une IA (Claude d'Anthropic) et peuvent être fausses. Ne partage pas d'informations privées."
+  "note": "Les réponses viennent d'une IA et peuvent être fausses. Ne partage pas d'informations privées.",
+  "expiry_one": "Le chat est effacé {{count}} heure après ton dernier message.",
+  "expiry_many": "Le chat est effacé {{count}} heures après ton dernier message.",
+  "expiry_other": "Le chat est effacé {{count}} heures après ton dernier message.",
+  "teamButton": "Demander à l'équipe",
+  "teamConfirm": "Envoyer toute cette discussion à l'équipe 3Speak ({{names}}) ? Elle te répondra dans un groupe privé de tes chats.",
+  "teamSend": "Envoyer à l'équipe",
+  "teamSending": "Envoi…",
+  "teamCancel": "Annuler",
+  "teamFailed": "La discussion n'a pas pu être envoyée. Réessaie dans un instant.",
+  "teamHeader": "Ma discussion avec Speaky AI, le chatbot de 3Speak :",
+  "teamMe": "Moi",
+  "teamDescription": "Questions pour l'équipe 3Speak"
 }

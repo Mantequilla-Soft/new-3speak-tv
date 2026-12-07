@@ -1,6 +1,6 @@
 {
-  "title": "Ask 3Speak",
-  "open": "Ask 3Speak a question",
+  "title": "Speaky AI",
+  "open": "Ask Speaky AI a question",
   "dock": "Dock on the right, full height",
   "undock": "Make the chat smaller",
   "intro": "Hi! Ask me short questions about 3Speak, Hive or Magi, or ask me to find videos for you.",
@@ -19,5 +19,16 @@
   "rateLimited": "Slow down a little, then try again.",
   "left_one": "{{count}} question left today",
   "left_other": "{{count}} questions left today",
-  "note": "Answers come from an AI (Claude by Anthropic) and can be wrong. Don't share private information."
+  "note": "Answers come from an AI and can be wrong. Don't share private information.",
+  "expiry_one": "The chat is cleared {{count}} hour after your last message.",
+  "expiry_other": "The chat is cleared {{count}} hours after your last message.",
+  "teamButton": "Ask the team",
+  "teamConfirm": "Send this whole chat to the 3Speak team ({{names}})? They answer you in a private group in your chats.",
+  "teamSend": "Send to the team",
+  "teamSending": "Sending…",
+  "teamCancel": "Cancel",
+  "teamFailed": "The chat could not be sent. Please try again in a moment.",
+  "teamHeader": "My chat with Speaky AI, the 3Speak chat bot:",
+  "teamMe": "Me",
+  "teamDescription": "Questions for the 3Speak team"
 }

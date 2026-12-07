@@ -8,7 +8,7 @@ export const AREA_INFO = {
   ads: 'Advertising: the /advertise page (booking ads, prices, payments, campaign stats), ad overlays and skip buttons on videos, the ticker banner, and the "Promote" wizard.',
   announcement: 'The announcement popup some visitors see when they open 3Speak: the link button, the reply box and its messages. The announcement text itself is written by the 3Speak team and is not translated here.',
   app: 'App-wide bits: page titles in the browser tab, the "What\'s new" update popup, loading and error screens, welcome and interest prompts, the support popup, and app-level toasts.',
-  askBot: 'The Ask 3Speak chat bot: the round chat button in the bottom right corner, its chat window (greeting, input placeholder, error and limit messages) and the note under it. The answers themselves are written by the AI and are not translated here.',
+  askBot: 'The Speaky AI chat bot: the round chat button in the bottom right corner, its chat window (greeting, input placeholder, error and limit messages) and the note under it. The answers themselves are written by the AI and are not translated here.',
   audio: 'Audio and podcasts: the audio upload window, the audio page and audio posts, the mini audio player at the bottom, and audio tiles in feeds.',
   auth: 'Signing in: the login window, wallet approval popups (Keychain, HiveAuth, ...), the login return pages, and invite links.',
   badges: 'Badges and rankings: badge pages, awarding a badge, profile badge chips, and the Leaderboard page (/leaderboard).',

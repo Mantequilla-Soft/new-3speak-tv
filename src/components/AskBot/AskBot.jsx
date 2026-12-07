@@ -1,5 +1,5 @@
 /**
- * Ask 3Speak: the chat bot button (bottom right) and its window. The window is a
+ * Speaky AI (was Ask 3Speak): the chat bot button (bottom right) and its window. The window is a
  * docked panel on the desktop (or, with the expand button, a full-height dock
  * over the right third of the window, remembered on this device) and a bottom
  * sheet on phones; the chat itself
@@ -12,8 +12,9 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAppStore } from "../../lib/store";
-import { useAskBotStatus } from "../../lib/askBot";
+import { CHAT_TTL_HOURS, useAskBotStatus } from "../../lib/askBot";
 import ModalHeader from "../ModalHeader/ModalHeader";
+import { FaCommentNodes } from "react-icons/fa6";
 import { Icon } from "../v2/Icon";
 import "./AskBot.scss";
 
@@ -76,7 +77,7 @@ export default function AskBot() {
     if (pathname !== "/" || miniPlayerOn) return null;
     return (
       <button type="button" className="ask-bot-fab" onClick={() => setOpen(true)} aria-label={t("askBot.open")} title={t("askBot.open")}>
-        <Icon name="forum" size={24} />
+        <FaCommentNodes size={22} aria-hidden="true" />
       </button>
     );
   }
@@ -91,9 +92,9 @@ export default function AskBot() {
           </button>
         </ModalHeader>
         <Suspense fallback={<div className="ask-bot-loading" aria-busy="true" />}>
-          <AskBotChat user={user} maxChars={status.maxChars} dailyLimit={status.dailyLimit} />
+          <AskBotChat user={user} maxChars={status.maxChars} dailyLimit={status.dailyLimit} onClose={() => setOpen(false)} />
         </Suspense>
-        <p className="ask-bot-note">{t("askBot.note")}</p>
+        <p className="ask-bot-note">{t("askBot.note")} {t("askBot.expiry", { count: CHAT_TTL_HOURS })}</p>
       </div>
     </div>
   );

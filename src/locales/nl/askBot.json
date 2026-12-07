@@ -1,6 +1,6 @@
 {
-  "title": "Vraag het 3Speak",
-  "open": "Stel 3Speak een vraag",
+  "title": "Speaky AI",
+  "open": "Stel Speaky AI een vraag",
   "dock": "Rechts vastzetten, volledige hoogte",
   "undock": "Chat kleiner maken",
   "intro": "Hoi! Stel me korte vragen over 3Speak, Hive of Magi, of vraag me video's voor je te zoeken.",
@@ -19,5 +19,16 @@
   "rateLimited": "Doe het iets rustiger aan en probeer het opnieuw.",
   "left_one": "Nog {{count}} vraag vandaag",
   "left_other": "Nog {{count}} vragen vandaag",
-  "note": "Antwoorden komen van een AI (Claude van Anthropic) en kunnen fout zijn. Deel geen privégegevens."
+  "note": "Antwoorden komen van een AI en kunnen fout zijn. Deel geen privégegevens.",
+  "expiry_one": "De chat wordt {{count}} uur na je laatste bericht gewist.",
+  "expiry_other": "De chat wordt {{count}} uur na je laatste bericht gewist.",
+  "teamButton": "Vraag het team",
+  "teamConfirm": "Deze hele chat naar het 3Speak-team ({{names}}) sturen? Ze antwoorden je in een privégroep in je chats.",
+  "teamSend": "Naar het team sturen",
+  "teamSending": "Versturen…",
+  "teamCancel": "Annuleren",
+  "teamFailed": "De chat kon niet worden verstuurd. Probeer het zo opnieuw.",
+  "teamHeader": "Mijn chat met Speaky AI, de chatbot van 3Speak:",
+  "teamMe": "Ik",
+  "teamDescription": "Vragen voor het 3Speak-team"
 }

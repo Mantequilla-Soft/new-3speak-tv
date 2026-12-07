@@ -1,6 +1,6 @@
 {
-  "title": "Frag 3Speak",
-  "open": "Stell 3Speak eine Frage",
+  "title": "Speaky AI",
+  "open": "Stell Speaky AI eine Frage",
   "dock": "Rechts andocken, volle Höhe",
   "undock": "Chat verkleinern",
   "intro": "Hallo! Stell mir kurze Fragen zu 3Speak, Hive oder Magi, oder lass mich Videos für dich finden.",
@@ -19,5 +19,16 @@
   "rateLimited": "Etwas langsamer, dann versuch es noch einmal.",
   "left_one": "Heute noch {{count}} Frage",
   "left_other": "Heute noch {{count}} Fragen",
-  "note": "Die Antworten kommen von einer KI (Claude von Anthropic) und können falsch sein. Teile keine privaten Informationen."
+  "note": "Die Antworten kommen von einer KI und können falsch sein. Teile keine privaten Informationen.",
+  "expiry_one": "Der Chat wird {{count}} Stunde nach deiner letzten Nachricht gelöscht.",
+  "expiry_other": "Der Chat wird {{count}} Stunden nach deiner letzten Nachricht gelöscht.",
+  "teamButton": "Frag das Team",
+  "teamConfirm": "Diesen ganzen Chat an das 3Speak-Team ({{names}}) senden? Es antwortet dir in einer privaten Gruppe in deinen Chats.",
+  "teamSend": "An das Team senden",
+  "teamSending": "Wird gesendet…",
+  "teamCancel": "Abbrechen",
+  "teamFailed": "Der Chat konnte nicht gesendet werden. Bitte versuch es gleich noch einmal.",
+  "teamHeader": "Mein Chat mit Speaky AI, dem 3Speak-Chatbot:",
+  "teamMe": "Ich",
+  "teamDescription": "Fragen an das 3Speak-Team"
 }

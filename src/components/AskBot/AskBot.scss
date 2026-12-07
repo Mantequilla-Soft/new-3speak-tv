@@ -134,6 +134,34 @@
 
 .ask-bot-loading { flex: 1; }
 
+// "Ask the team" confirm, over the input (AskBotChat.jsx).
+.ask-bot-team {
+  margin: 0 12px 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-2, var(--bg-secondary));
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.4;
+  p { margin: 0 0 10px; }
+}
+.ask-bot-team-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  button {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    &:disabled { opacity: 0.6; cursor: default; }
+  }
+}
+.ask-bot-team-cancel { background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); }
+.ask-bot-team-send { background: var(--cyan); border: 0; color: var(--bg); }
+
 .ask-bot-left,
 .ask-bot-note {
   margin: 0;

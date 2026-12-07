@@ -1,6 +1,6 @@
 {
-  "title": "3Speakに質問",
-  "open": "3Speakに質問する",
+  "title": "Speaky AI",
+  "open": "Speaky AIに質問する",
   "dock": "右側に固定（全高）",
   "undock": "チャットを小さくする",
   "intro": "こんにちは！3Speak、Hive、Magi について短い質問をするか、動画を探すよう頼んでください。",
@@ -15,5 +15,15 @@
   "busy": "ボットは現在混み合っています。後でもう一度お試しください。",
   "rateLimited": "少し間をおいてから、もう一度お試しください。",
   "left_other": "今日の残り {{count}} 件",
-  "note": "回答は AI（Anthropic の Claude）によるもので、誤っている場合があります。個人情報は共有しないでください。"
+  "note": "回答は AI によるもので、誤っている場合があります。個人情報は共有しないでください。",
+  "expiry_other": "チャットは最後のメッセージから{{count}}時間後に消去されます。",
+  "teamButton": "チームに聞く",
+  "teamConfirm": "このチャット全体を 3Speak チーム（{{names}}）に送りますか？ チャット内の非公開グループで返信があります。",
+  "teamSend": "チームに送る",
+  "teamSending": "送信中…",
+  "teamCancel": "キャンセル",
+  "teamFailed": "チャットを送信できませんでした。少し待ってからもう一度お試しください。",
+  "teamHeader": "3Speak のチャットボット Speaky AI とのチャット:",
+  "teamMe": "自分",
+  "teamDescription": "3Speak チームへの質問"
 }

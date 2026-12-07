@@ -1,6 +1,6 @@
 {
-  "title": "Uliza 3Speak",
-  "open": "Uliza 3Speak swali",
+  "title": "Speaky AI",
+  "open": "Uliza Speaky AI swali",
   "dock": "Bandika kulia, urefu kamili",
   "undock": "Punguza ukubwa wa gumzo",
   "intro": "Habari! Niulize maswali mafupi kuhusu 3Speak, Hive au Magi, au niombe nikutafutie video.",
@@ -19,5 +19,16 @@
   "rateLimited": "Punguza kasi kidogo, kisha ujaribu tena.",
   "left_one": "Swali {{count}} limebaki leo",
   "left_other": "Maswali {{count}} yamebaki leo",
-  "note": "Majibu yanatoka kwa AI (Claude ya Anthropic) na yanaweza kuwa si sahihi. Usishiriki taarifa za faragha."
+  "note": "Majibu yanatoka kwa AI na yanaweza kuwa si sahihi. Usishiriki taarifa za faragha.",
+  "expiry_one": "Gumzo linafutwa saa {{count}} baada ya ujumbe wako wa mwisho.",
+  "expiry_other": "Gumzo linafutwa saa {{count}} baada ya ujumbe wako wa mwisho.",
+  "teamButton": "Uliza timu",
+  "teamConfirm": "Tuma gumzo hili lote kwa timu ya 3Speak ({{names}})? Watakujibu katika kikundi cha faragha kwenye gumzo zako.",
+  "teamSend": "Tuma kwa timu",
+  "teamSending": "Inatuma…",
+  "teamCancel": "Ghairi",
+  "teamFailed": "Gumzo halikuweza kutumwa. Tafadhali jaribu tena baada ya muda mfupi.",
+  "teamHeader": "Gumzo langu na Speaky AI, chatbot ya 3Speak:",
+  "teamMe": "Mimi",
+  "teamDescription": "Maswali kwa timu ya 3Speak"
 }

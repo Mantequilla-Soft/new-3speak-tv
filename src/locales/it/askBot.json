@@ -1,6 +1,6 @@
 {
-  "title": "Chiedi a 3Speak",
-  "open": "Fai una domanda a 3Speak",
+  "title": "Speaky AI",
+  "open": "Fai una domanda a Speaky AI",
   "dock": "Aggancia a destra, altezza piena",
   "undock": "Rimpicciolisci la chat",
   "intro": "Ciao! Fammi domande brevi su 3Speak, Hive o Magi, oppure chiedimi di trovare video per te.",
@@ -23,5 +23,17 @@
   "left_one": "Ti resta {{count}} domanda oggi",
   "left_many": "Ti restano {{count}} domande oggi",
   "left_other": "Ti restano {{count}} domande oggi",
-  "note": "Le risposte vengono da un'IA (Claude di Anthropic) e possono essere sbagliate. Non condividere informazioni private."
+  "note": "Le risposte vengono da un'IA e possono essere sbagliate. Non condividere informazioni private.",
+  "expiry_one": "La chat viene cancellata {{count}} ora dopo il tuo ultimo messaggio.",
+  "expiry_many": "La chat viene cancellata {{count}} ore dopo il tuo ultimo messaggio.",
+  "expiry_other": "La chat viene cancellata {{count}} ore dopo il tuo ultimo messaggio.",
+  "teamButton": "Chiedi al team",
+  "teamConfirm": "Inviare tutta questa chat al team di 3Speak ({{names}})? Ti risponderanno in un gruppo privato nelle tue chat.",
+  "teamSend": "Invia al team",
+  "teamSending": "Invio…",
+  "teamCancel": "Annulla",
+  "teamFailed": "Non è stato possibile inviare la chat. Riprova tra un momento.",
+  "teamHeader": "La mia chat con Speaky AI, il chatbot di 3Speak:",
+  "teamMe": "Io",
+  "teamDescription": "Domande per il team di 3Speak"
 }

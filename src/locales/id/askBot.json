@@ -1,6 +1,6 @@
 {
-  "title": "Tanya 3Speak",
-  "open": "Ajukan pertanyaan ke 3Speak",
+  "title": "Speaky AI",
+  "open": "Ajukan pertanyaan ke Speaky AI",
   "dock": "Tempel di kanan, tinggi penuh",
   "undock": "Perkecil obrolan",
   "intro": "Hai! Tanyakan hal singkat tentang 3Speak, Hive, atau Magi, atau minta aku mencarikan video untukmu.",
@@ -15,5 +15,15 @@
   "busy": "Bot sedang sibuk. Coba lagi nanti.",
   "rateLimited": "Pelan-pelan sedikit, lalu coba lagi.",
   "left_other": "Sisa {{count}} pertanyaan hari ini",
-  "note": "Jawaban berasal dari AI (Claude dari Anthropic) dan bisa salah. Jangan bagikan informasi pribadi."
+  "note": "Jawaban berasal dari AI dan bisa salah. Jangan bagikan informasi pribadi.",
+  "expiry_other": "Obrolan dihapus {{count}} jam setelah pesan terakhirmu.",
+  "teamButton": "Tanya tim",
+  "teamConfirm": "Kirim seluruh obrolan ini ke tim 3Speak ({{names}})? Mereka akan menjawab di grup pribadi di obrolanmu.",
+  "teamSend": "Kirim ke tim",
+  "teamSending": "Mengirim…",
+  "teamCancel": "Batal",
+  "teamFailed": "Obrolan tidak bisa dikirim. Coba lagi sebentar lagi.",
+  "teamHeader": "Obrolanku dengan Speaky AI, chatbot 3Speak:",
+  "teamMe": "Saya",
+  "teamDescription": "Pertanyaan untuk tim 3Speak"
 }

@@ -37,22 +37,22 @@ describe('Pro panel perks', () => {
       expect(ours.perks[sdk.perks.length]).toMatchObject({ title })
     }
   })
-  it('lists 50 Ask 3Speak questions a day under General, after the ranking boost', () => {
+  it('lists 50 Speaky AI questions a day under General, after the ranking boost', () => {
     useAppStore.setState({ user: 'badadib' })
     render(<ProPlansPanel />)
     const general = m.props.benefitGroups.find((g) => g.id === 'general')
     const sdk = PRO_PERK_GROUPS.find((g) => g.id === 'general')
     const bot = general.perks[sdk.perks.length + 1]
-    expect(bot.title).toBe('50 questions a day to Ask 3Speak')
+    expect(bot.title).toBe('50 questions a day to Speaky AI')
     expect(bot.body).toMatch(/up to 50 times a day\. Free accounts get 10\./)
     expect(`${bot.title} ${bot.body}`).not.toMatch(/[\u2014\u2013]/)
   })
 
-  it('leaves the Ask 3Speak perk out while the bot is off', () => {
+  it('leaves the Speaky AI perk out while the bot is off', () => {
     bot.enabled = false
     render(<ProPlansPanel />)
     const titles = m.props.benefitGroups.flatMap((g) => g.perks.map((p) => p.title))
-    expect(titles).not.toContain('50 questions a day to Ask 3Speak')
+    expect(titles).not.toContain('50 questions a day to Speaky AI')
     bot.enabled = true
   })
 

@@ -1,6 +1,6 @@
 {
-  "title": "Hỏi 3Speak",
-  "open": "Đặt câu hỏi cho 3Speak",
+  "title": "Speaky AI",
+  "open": "Đặt câu hỏi cho Speaky AI",
   "dock": "Ghim bên phải, toàn chiều cao",
   "undock": "Thu nhỏ khung chat",
   "intro": "Xin chào! Hãy hỏi tôi những câu ngắn về 3Speak, Hive hoặc Magi, hoặc nhờ tôi tìm video cho bạn.",
@@ -15,5 +15,15 @@
   "busy": "Bot đang bận. Vui lòng thử lại sau.",
   "rateLimited": "Chậm lại một chút rồi thử lại.",
   "left_other": "Hôm nay còn {{count}} câu hỏi",
-  "note": "Câu trả lời đến từ AI (Claude của Anthropic) và có thể sai. Đừng chia sẻ thông tin cá nhân."
+  "note": "Câu trả lời đến từ AI và có thể sai. Đừng chia sẻ thông tin cá nhân.",
+  "expiry_other": "Cuộc trò chuyện sẽ bị xóa {{count}} giờ sau tin nhắn cuối cùng của bạn.",
+  "teamButton": "Hỏi đội ngũ",
+  "teamConfirm": "Gửi toàn bộ cuộc trò chuyện này cho đội ngũ 3Speak ({{names}})? Họ sẽ trả lời bạn trong một nhóm riêng tư trong mục trò chuyện.",
+  "teamSend": "Gửi cho đội ngũ",
+  "teamSending": "Đang gửi…",
+  "teamCancel": "Hủy",
+  "teamFailed": "Không gửi được cuộc trò chuyện. Vui lòng thử lại sau giây lát.",
+  "teamHeader": "Cuộc trò chuyện của tôi với Speaky AI, chatbot của 3Speak:",
+  "teamMe": "Tôi",
+  "teamDescription": "Câu hỏi cho đội ngũ 3Speak"
 }

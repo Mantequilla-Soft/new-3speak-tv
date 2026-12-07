@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// The Ask 3Speak button: only for a signed-in Hive account (owner 2026-12-07),
+// The Speaky AI button: only for a signed-in Hive account (owner 2026-12-07),
 // only on the home page (owner 2026-12-06), only while the checker has the bot
 // on, and not while the mini player holds the corner.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
@@ -7,19 +7,19 @@ import { screen, waitFor } from '@testing-library/react'
 import { renderWithProviders } from './_render.jsx'
 
 const bot = vi.hoisted(() => ({ status: { enabled: true, maxChars: 300, dailyLimit: 10 } }))
-vi.mock('../../../src/lib/askBot', () => ({ useAskBotStatus: () => ({ data: bot.status }) }))
+vi.mock('../../../src/lib/askBot', () => ({ CHAT_TTL_HOURS: 24, useAskBotStatus: () => ({ data: bot.status }) }))
 
 const { default: AskBot } = await import('../../../src/components/AskBot/AskBot.jsx')
 const { useAppStore } = await import('../../../src/lib/store')
 
-const button = () => screen.queryByRole('button', { name: 'Ask 3Speak a question' })
+const button = () => screen.queryByRole('button', { name: 'Ask Speaky AI a question' })
 
 beforeEach(() => {
   bot.status = { enabled: true, maxChars: 300, dailyLimit: 10 }
   useAppStore.setState({ miniPlayer: null, user: 'badadib' })
 })
 
-describe('the Ask 3Speak button', () => {
+describe('the Speaky AI button', () => {
   it('shows on the home page', async () => {
     renderWithProviders(<AskBot />, { route: '/' })
     await waitFor(() => expect(button()).not.toBeNull())

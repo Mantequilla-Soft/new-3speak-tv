@@ -1,6 +1,6 @@
 {
-  "title": "3Speak에 묻기",
-  "open": "3Speak에 질문하기",
+  "title": "Speaky AI",
+  "open": "Speaky AI에게 질문하기",
   "dock": "오른쪽에 고정, 전체 높이",
   "undock": "채팅 작게 보기",
   "intro": "안녕하세요! 3Speak, Hive, Magi에 대해 짧게 물어보거나 영상을 찾아 달라고 해 보세요.",
@@ -15,5 +15,15 @@
   "busy": "지금은 봇이 바빠요. 나중에 다시 시도해 주세요.",
   "rateLimited": "조금 천천히, 다시 시도해 주세요.",
   "left_other": "오늘 남은 질문 {{count}}개",
-  "note": "답변은 AI(Anthropic의 Claude)가 작성하며 틀릴 수 있어요. 개인 정보는 공유하지 마세요."
+  "note": "답변은 AI가 작성하며 틀릴 수 있어요. 개인 정보는 공유하지 마세요.",
+  "expiry_other": "채팅은 마지막 메시지 후 {{count}}시간이 지나면 삭제돼요.",
+  "teamButton": "팀에게 묻기",
+  "teamConfirm": "이 채팅 전체를 3Speak 팀({{names}})에게 보낼까요? 채팅의 비공개 그룹에서 답변해 드려요.",
+  "teamSend": "팀에게 보내기",
+  "teamSending": "보내는 중…",
+  "teamCancel": "취소",
+  "teamFailed": "채팅을 보내지 못했어요. 잠시 후 다시 시도해 주세요.",
+  "teamHeader": "3Speak 챗봇 Speaky AI와 나눈 채팅:",
+  "teamMe": "나",
+  "teamDescription": "3Speak 팀에 보내는 질문"
 }

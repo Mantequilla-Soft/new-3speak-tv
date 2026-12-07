@@ -1,6 +1,6 @@
 {
-  "title": "3Speak'e Sor",
-  "open": "3Speak'e bir soru sor",
+  "title": "Speaky AI",
+  "open": "Speaky AI ile bir soru sor",
   "dock": "Sağa sabitle, tam yükseklik",
   "undock": "Sohbeti küçült",
   "intro": "Merhaba! Bana 3Speak, Hive veya Magi hakkında kısa sorular sor ya da senin için video bulmamı iste.",
@@ -19,5 +19,16 @@
   "rateLimited": "Biraz yavaşla, sonra tekrar dene.",
   "left_one": "Bugün {{count}} soru hakkın kaldı",
   "left_other": "Bugün {{count}} soru hakkın kaldı",
-  "note": "Yanıtlar bir yapay zekâdan (Anthropic'in Claude'u) gelir ve yanlış olabilir. Özel bilgilerini paylaşma."
+  "note": "Yanıtlar bir yapay zekâdan gelir ve yanlış olabilir. Özel bilgilerini paylaşma.",
+  "expiry_one": "Sohbet, son mesajından {{count}} saat sonra silinir.",
+  "expiry_other": "Sohbet, son mesajından {{count}} saat sonra silinir.",
+  "teamButton": "Ekibe sor",
+  "teamConfirm": "Bu sohbetin tamamı 3Speak ekibine ({{names}}) gönderilsin mi? Sana sohbetlerindeki özel bir grupta yanıt verirler.",
+  "teamSend": "Ekibe gönder",
+  "teamSending": "Gönderiliyor…",
+  "teamCancel": "İptal",
+  "teamFailed": "Sohbet gönderilemedi. Lütfen birazdan tekrar dene.",
+  "teamHeader": "Speaky AI (3Speak sohbet botu) ile sohbetim:",
+  "teamMe": "Ben",
+  "teamDescription": "3Speak ekibine sorular"
 }

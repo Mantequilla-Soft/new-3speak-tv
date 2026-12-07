@@ -1,6 +1,6 @@
 {
-  "title": "问问 3Speak",
-  "open": "向 3Speak 提问",
+  "title": "Speaky AI",
+  "open": "向 Speaky AI 提问",
   "dock": "停靠在右侧，全高",
   "undock": "缩小聊天窗口",
   "intro": "你好！可以问我关于 3Speak、Hive 或 Magi 的简短问题，或者让我帮你找视频。",
@@ -15,5 +15,15 @@
   "busy": "机器人现在很忙。请稍后再试。",
   "rateLimited": "请慢一点，然后再试。",
   "left_other": "今天还剩 {{count}} 个问题",
-  "note": "回答由 AI（Anthropic 的 Claude）生成，可能有误。请勿分享个人信息。"
+  "note": "回答由 AI 生成，可能有误。请勿分享个人信息。",
+  "expiry_other": "聊天会在你最后一条消息 {{count}} 小时后清除。",
+  "teamButton": "询问团队",
+  "teamConfirm": "要把整段聊天发送给 3Speak 团队（{{names}}）吗？他们会在你聊天中的私密群组里回复你。",
+  "teamSend": "发送给团队",
+  "teamSending": "正在发送…",
+  "teamCancel": "取消",
+  "teamFailed": "聊天发送失败，请稍后再试。",
+  "teamHeader": "我与 3Speak 聊天机器人 Speaky AI 的聊天：",
+  "teamMe": "我",
+  "teamDescription": "给 3Speak 团队的问题"
 }

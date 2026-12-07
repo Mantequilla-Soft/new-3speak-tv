@@ -1,6 +1,6 @@
 {
-  "title": "Itanong sa 3Speak",
-  "open": "Magtanong sa 3Speak",
+  "title": "Speaky AI",
+  "open": "Magtanong sa Speaky AI",
   "dock": "Idikit sa kanan, buong taas",
   "undock": "Paliitin ang chat",
   "intro": "Hi! Magtanong sa akin ng maiikling tanong tungkol sa 3Speak, Hive o Magi, o ipahanap sa akin ang mga video para sa iyo.",
@@ -19,5 +19,16 @@
   "rateLimited": "Dahan-dahan muna, saka subukang muli.",
   "left_one": "{{count}} tanong na lang ngayong araw",
   "left_other": "{{count}} tanong na lang ngayong araw",
-  "note": "Ang mga sagot ay galing sa AI (Claude ng Anthropic) at maaaring mali. Huwag magbahagi ng pribadong impormasyon."
+  "note": "Ang mga sagot ay galing sa AI at maaaring mali. Huwag magbahagi ng pribadong impormasyon.",
+  "expiry_one": "Mabubura ang chat {{count}} oras matapos ang huli mong mensahe.",
+  "expiry_other": "Mabubura ang chat {{count}} oras matapos ang huli mong mensahe.",
+  "teamButton": "Magtanong sa team",
+  "teamConfirm": "Ipadala ang buong chat na ito sa 3Speak team ({{names}})? Sasagutin ka nila sa isang pribadong grupo sa iyong mga chat.",
+  "teamSend": "Ipadala sa team",
+  "teamSending": "Ipinapadala…",
+  "teamCancel": "Kanselahin",
+  "teamFailed": "Hindi naipadala ang chat. Subukan ulit maya-maya.",
+  "teamHeader": "Ang chat ko kay Speaky AI, ang chat bot ng 3Speak:",
+  "teamMe": "Ako",
+  "teamDescription": "Mga tanong para sa 3Speak team"
 }

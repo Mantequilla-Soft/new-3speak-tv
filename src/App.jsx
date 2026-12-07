@@ -1025,7 +1025,7 @@ function App() {
           />
         </MountWhenOpened>
         {!hideNavOnMobile && <BottomNav openLoginModal={openLoginModal} onOpenProfileMenu={toggleProfileNav} profileMenuOpen={profileNavVisible} />}
-        {/* Ask 3Speak chat bot: the corner button, only while the checker has it on. */}
+        {/* Speaky AI chat bot: the corner button, only while the checker has it on. */}
         {!hideNavOnMobile && <LazyBoundary name="ask bot"><AskBot /></LazyBoundary>}
         {toggle && <LazyBoundary name="add account"><AddAccount_modal close={toggleAddAccount} isOpen={toggle} /></LazyBoundary>}
         {/* After a 3speak.tv/invite/<code> link: "@alice invited you" over

@@ -32,7 +32,7 @@ const PREMIUM_API = (import.meta.env.VITE_HANGOUTS_PREMIUM_API_URL || '').replac
 // 1 video + 3 Shorts a day) nor daily audio upload limit (lib/uploadQuota.js:
 // free is 2 audio uploads a day, up to 20 minutes, owner 2026-11-23) and the
 // landscape video editor (the Shorts and audio editors stay free), and 50
-// questions a day to the Ask 3Speak chat bot instead of 10 (checker
+// questions a day to the Speaky AI chat bot instead of 10 (checker
 // routes/askBot.js ASK_BOT_DAILY_PRO, owner 2026-12-06).
 // English like the rest of the SDK panel.
 const EXTRA_PERKS = {
@@ -70,8 +70,8 @@ const PERK_GROUPS = PRO_PERK_GROUPS.map((g) => (EXTRA_PERKS[g.id] ? { ...g, perk
 // bot this site does not have.
 const ASK_BOT_PERK = {
   icon: '🤖',
-  title: '50 questions a day to Ask 3Speak',
-  body: 'Ask the 3Speak chat bot about 3Speak, Hive and Magi up to 50 times a day. Free accounts get 10.',
+  title: '50 questions a day to Speaky AI',
+  body: 'Ask Speaky AI, the chat bot, about 3Speak, Hive and Magi up to 50 times a day. Free accounts get 10.',
 };
 const PERK_GROUPS_WITH_BOT = PERK_GROUPS.map((g) => (g.id === 'general' ? { ...g, perks: [...g.perks, ASK_BOT_PERK] } : g));
 
