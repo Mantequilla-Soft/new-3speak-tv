@@ -108,6 +108,10 @@
       "reblogs": {
         "title": "Reblogs",
         "desc": "Mtu anapo-reblog chapisho lako."
+      },
+      "chat": {
+        "title": "Ujumbe wa gumzo",
+        "desc": "Mtu anapokuandikia kwenye gumzo."
       }
     },
     "groups": {

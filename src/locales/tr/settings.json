@@ -108,6 +108,10 @@
       "reblogs": {
         "title": "Reblog'lar",
         "desc": "Biri gönderini reblog yaptığında."
+      },
+      "chat": {
+        "title": "Sohbet mesajları",
+        "desc": "Biri sana sohbette yazdığında."
       }
     },
     "groups": {

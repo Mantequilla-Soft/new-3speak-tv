@@ -108,6 +108,10 @@
       "reblogs": {
         "title": "Reblogs",
         "desc": "Cuando alguien hace reblog de tu publicación."
+      },
+      "chat": {
+        "title": "Mensajes del chat",
+        "desc": "Cuando alguien te escribe en el chat."
       }
     },
     "groups": {

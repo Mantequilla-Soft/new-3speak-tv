@@ -108,6 +108,10 @@
       "reblogs": {
         "title": "Reblog",
         "desc": "Khi ai đó reblog bài đăng của bạn."
+      },
+      "chat": {
+        "title": "Tin nhắn trò chuyện",
+        "desc": "Khi có người nhắn cho bạn trong trò chuyện."
       }
     },
     "groups": {

@@ -980,13 +980,15 @@ const KIND_COPY = {
   follows: { titleKey: 'settings.notifications.kinds.follows.title', descKey: 'settings.notifications.kinds.follows.desc' },
   votes: { titleKey: 'settings.notifications.kinds.votes.title', descKey: 'settings.notifications.kinds.votes.desc' },
   reblogs: { titleKey: 'settings.notifications.kinds.reblogs.title', descKey: 'settings.notifications.kinds.reblogs.desc' },
+  // SnapieChat messages to you, pushed by the checker (only to browsers proven to be yours).
+  chat: { titleKey: 'settings.notifications.kinds.chat.title', descKey: 'settings.notifications.kinds.chat.desc' },
 };
 
 // The two groups answer different questions: what other people published, and
 // what happened to you.
 const KIND_GROUPS = [
   { labelKey: 'settings.notifications.groups.creators', kinds: ['videos', 'shorts', 'audio', 'live', 'podcasts'] },
-  { labelKey: 'settings.notifications.groups.aboutYou', kinds: ['replies', 'mentions', 'follows', 'votes', 'reblogs'] },
+  { labelKey: 'settings.notifications.groups.aboutYou', kinds: ['chat', 'replies', 'mentions', 'follows', 'votes', 'reblogs'] },
 ];
 
 function NotificationsSection() {

@@ -108,6 +108,10 @@
       "reblogs": {
         "title": "Mga Reblog",
         "desc": "Kapag may nag-reblog ng post mo."
+      },
+      "chat": {
+        "title": "Mga mensahe sa chat",
+        "desc": "Kapag may sumulat sa iyo sa chat."
       }
     },
     "groups": {

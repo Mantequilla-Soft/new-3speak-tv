@@ -140,7 +140,7 @@ export async function enablePush(username) {
   const res = await fetch(`${CHECKER_URL}/push/subscribe`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username, subscription: subscription.toJSON() }),
+    body: JSON.stringify({ username, subscription: subscription.toJSON(), ...(await subscribeProof(username)) }),
   });
   if (!res.ok) throw new Error('Could not save your notification settings.');
   return true;
@@ -168,7 +168,7 @@ export async function syncPushSubscription(username) {
     await fetch(`${CHECKER_URL}/push/subscribe`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username, subscription: sub.toJSON() }),
+      body: JSON.stringify({ username, subscription: sub.toJSON(), ...(await subscribeProof(username)) }),
     });
     return true;
   } catch {
@@ -228,6 +228,21 @@ async function pushVouch(user, { fresh = false } = {}) {
   const v = await fetchSessionVouch('push', user, { named: true });
   if (v) pushVouches.set(user, v);
   return v;
+}
+
+/**
+ * The session vouch for a subscribe, when we can get one: with it the checker
+ * marks this browser as proven to be the account's, and only proven browsers
+ * get chat pushes ("@x sent you a message" is not public). Without one the
+ * subscribe still works, for everything else.
+ */
+async function subscribeProof(username) {
+  try {
+    const v = await pushVouch(pushUser(username));
+    return v ? { signature: v.signature, timestamp: v.timestamp } : {};
+  } catch {
+    return {};
+  }
 }
 
 /** Thrown when the checker wants proof of who is saving and we have none. */

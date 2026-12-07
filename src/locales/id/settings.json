@@ -108,6 +108,10 @@
       "reblogs": {
         "title": "Reblog",
         "desc": "Saat seseorang me-reblog postinganmu."
+      },
+      "chat": {
+        "title": "Pesan obrolan",
+        "desc": "Saat seseorang menulis kepadamu di obrolan."
       }
     },
     "groups": {

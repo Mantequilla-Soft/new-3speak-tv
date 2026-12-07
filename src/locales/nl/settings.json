@@ -108,6 +108,10 @@
       "reblogs": {
         "title": "Reblogs",
         "desc": "Als iemand je post reblogt."
+      },
+      "chat": {
+        "title": "Chatberichten",
+        "desc": "Als iemand je in de chat schrijft."
       }
     },
     "groups": {
