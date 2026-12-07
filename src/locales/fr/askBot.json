@@ -8,8 +8,6 @@
   "offTopic": "Je ne peux répondre qu'aux questions sur 3Speak, Hive et Magi.",
   "failed": "Un problème est survenu. Réessaie dans un instant.",
   "cut": "réponse raccourcie",
-  "signIn": "Connecte-toi pour poser des questions au bot 3Speak sur 3Speak, Hive et Magi.",
-  "signInButton": "Se connecter",
   "sessionFailed": "Ta connexion n'a pas pu être confirmée. Reconnecte-toi.",
   "dailyLimit_one": "Tu as atteint la limite du jour de {{count}} question. Reviens demain.",
   "dailyLimit_many": "Tu as atteint la limite du jour de {{count}} questions. Reviens demain.",

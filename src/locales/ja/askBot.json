@@ -8,8 +8,6 @@
   "offTopic": "3Speak、Hive、Magi に関する質問にのみお答えできます。",
   "failed": "問題が発生しました。少し待ってからもう一度お試しください。",
   "cut": "回答を短縮しました",
-  "signIn": "ログインすると、3Speak ボットに 3Speak、Hive、Magi について質問できます。",
-  "signInButton": "ログイン",
   "sessionFailed": "ログインを確認できませんでした。もう一度ログインしてください。",
   "dailyLimit_other": "今日の上限の {{count}} 件に達しました。また明日どうぞ。",
   "dailyLimitFree_other": "今日の上限の {{count}} 件に達しました。3Speak Pro メンバーは 1 日 {{pro}} 件まで質問できます。",

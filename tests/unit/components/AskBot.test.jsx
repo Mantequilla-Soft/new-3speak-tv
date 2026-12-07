@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
-// The Ask 3Speak button: only on the home page (owner 2026-12-06), only while
-// the checker has the bot on, and not while the mini player holds the corner.
+// The Ask 3Speak button: only for a signed-in Hive account (owner 2026-12-07),
+// only on the home page (owner 2026-12-06), only while the checker has the bot
+// on, and not while the mini player holds the corner.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import { renderWithProviders } from './_render.jsx'
@@ -15,13 +16,19 @@ const button = () => screen.queryByRole('button', { name: 'Ask 3Speak a question
 
 beforeEach(() => {
   bot.status = { enabled: true, maxChars: 300, dailyLimit: 10 }
-  useAppStore.setState({ miniPlayer: null })
+  useAppStore.setState({ miniPlayer: null, user: 'badadib' })
 })
 
 describe('the Ask 3Speak button', () => {
   it('shows on the home page', async () => {
     renderWithProviders(<AskBot />, { route: '/' })
     await waitFor(() => expect(button()).not.toBeNull())
+  })
+
+  it('is not there signed out, or for a warm-up account (no Hive name yet)', () => {
+    useAppStore.setState({ user: null })
+    renderWithProviders(<AskBot />, { route: '/' })
+    expect(button()).toBeNull()
   })
 
   it.each(['/trending', '/new', '/@alice', '/watch?v=alice/x', '/shorts'])('is not on %s', (route) => {

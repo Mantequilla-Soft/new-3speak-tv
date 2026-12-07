@@ -8,8 +8,6 @@
   "offTopic": "Aku hanya bisa membantu pertanyaan tentang 3Speak, Hive, dan Magi.",
   "failed": "Terjadi kesalahan. Coba lagi sebentar lagi.",
   "cut": "jawaban dipersingkat",
-  "signIn": "Masuk untuk bertanya ke bot 3Speak tentang 3Speak, Hive, dan Magi.",
-  "signInButton": "Masuk",
   "sessionFailed": "Login kamu tidak dapat dikonfirmasi. Silakan masuk lagi.",
   "dailyLimit_other": "Kamu sudah mencapai batas hari ini, {{count}} pertanyaan. Kembali lagi besok.",
   "dailyLimitFree_other": "Kamu sudah mencapai batas hari ini, {{count}} pertanyaan. Anggota 3Speak Pro bisa bertanya {{pro}} kali sehari.",

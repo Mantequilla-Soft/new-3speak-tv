@@ -8,8 +8,6 @@
   "offTopic": "Só posso ajudar com perguntas sobre 3Speak, Hive e Magi.",
   "failed": "Algo deu errado. Tente de novo daqui a pouco.",
   "cut": "resposta encurtada",
-  "signIn": "Entre para perguntar ao bot do 3Speak sobre 3Speak, Hive e Magi.",
-  "signInButton": "Entrar",
   "sessionFailed": "Não foi possível confirmar seu login. Entre novamente.",
   "dailyLimit_one": "Você atingiu o limite de hoje de {{count}} pergunta. Volte amanhã.",
   "dailyLimit_many": "Você atingiu o limite de hoje de {{count}} perguntas. Volte amanhã.",

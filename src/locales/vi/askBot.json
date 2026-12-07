@@ -8,8 +8,6 @@
   "offTopic": "Tôi chỉ có thể giúp các câu hỏi về 3Speak, Hive và Magi.",
   "failed": "Đã xảy ra lỗi. Vui lòng thử lại sau giây lát.",
   "cut": "câu trả lời đã được rút gọn",
-  "signIn": "Đăng nhập để hỏi bot 3Speak về 3Speak, Hive và Magi.",
-  "signInButton": "Đăng nhập",
   "sessionFailed": "Không thể xác nhận đăng nhập của bạn. Vui lòng đăng nhập lại.",
   "dailyLimit_other": "Bạn đã dùng hết giới hạn hôm nay là {{count}} câu hỏi. Hãy quay lại vào ngày mai.",
   "dailyLimitFree_other": "Bạn đã dùng hết giới hạn hôm nay là {{count}} câu hỏi. Thành viên 3Speak Pro có thể hỏi {{pro}} câu mỗi ngày.",

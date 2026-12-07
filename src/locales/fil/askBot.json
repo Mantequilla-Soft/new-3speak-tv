@@ -8,8 +8,6 @@
   "offTopic": "Makakatulong lang ako sa mga tanong tungkol sa 3Speak, Hive at Magi.",
   "failed": "May nangyaring mali. Pakisubukang muli mamaya.",
   "cut": "pinaikli ang sagot",
-  "signIn": "Mag-sign in para magtanong sa 3Speak bot tungkol sa 3Speak, Hive at Magi.",
-  "signInButton": "Mag-sign in",
   "sessionFailed": "Hindi makumpirma ang iyong login. Pakimag-sign in muli.",
   "dailyLimit_one": "Naabot mo na ang limitasyon ngayong araw na {{count}} tanong. Bumalik ka bukas.",
   "dailyLimit_other": "Naabot mo na ang limitasyon ngayong araw na {{count}} tanong. Bumalik ka bukas.",

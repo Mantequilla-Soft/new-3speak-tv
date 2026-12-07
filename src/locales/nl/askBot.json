@@ -8,8 +8,6 @@
   "offTopic": "Ik kan alleen helpen met vragen over 3Speak, Hive en Magi.",
   "failed": "Er ging iets mis. Probeer het zo opnieuw.",
   "cut": "antwoord ingekort",
-  "signIn": "Log in om de 3Speak-bot vragen te stellen over 3Speak, Hive en Magi.",
-  "signInButton": "Inloggen",
   "sessionFailed": "Je login kon niet worden bevestigd. Log opnieuw in.",
   "dailyLimit_one": "Je hebt de limiet van vandaag van {{count}} vraag bereikt. Kom morgen terug.",
   "dailyLimit_other": "Je hebt de limiet van vandaag van {{count}} vragen bereikt. Kom morgen terug.",

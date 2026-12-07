@@ -8,8 +8,6 @@
   "offTopic": "Yalnızca 3Speak, Hive ve Magi ile ilgili sorularda yardımcı olabilirim.",
   "failed": "Bir şeyler ters gitti. Lütfen birazdan tekrar dene.",
   "cut": "yanıt kısaltıldı",
-  "signIn": "3Speak botuna 3Speak, Hive ve Magi hakkında soru sormak için giriş yap.",
-  "signInButton": "Giriş yap",
   "sessionFailed": "Girişin doğrulanamadı. Lütfen yeniden giriş yap.",
   "dailyLimit_one": "Bugünkü {{count}} soru sınırına ulaştın. Yarın tekrar gel.",
   "dailyLimit_other": "Bugünkü {{count}} soru sınırına ulaştın. Yarın tekrar gel.",

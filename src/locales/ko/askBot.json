@@ -8,8 +8,6 @@
   "offTopic": "3Speak, Hive, Magi에 관한 질문만 도와드릴 수 있어요.",
   "failed": "문제가 생겼어요. 잠시 후 다시 시도해 주세요.",
   "cut": "답변이 줄여졌어요",
-  "signIn": "로그인하면 3Speak 봇에게 3Speak, Hive, Magi에 대해 물어볼 수 있어요.",
-  "signInButton": "로그인",
   "sessionFailed": "로그인을 확인하지 못했어요. 다시 로그인해 주세요.",
   "dailyLimit_other": "오늘의 질문 한도 {{count}}개에 도달했어요. 내일 다시 와 주세요.",
   "dailyLimitFree_other": "오늘의 질문 한도 {{count}}개에 도달했어요. 3Speak Pro 회원은 하루 {{pro}}개까지 질문할 수 있어요.",

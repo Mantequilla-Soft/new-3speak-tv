@@ -3,9 +3,10 @@
  * docked panel on the desktop (or, with the expand button, a full-height dock
  * over the right third of the window, remembered on this device) and a bottom
  * sheet on phones; the chat itself
- * (deep-chat, ~100 kB) only loads when someone opens it. Signed out, the window
- * asks to sign in. Shown only while the checker says the bot is on, and the
- * button only on the home page (owner 2026-12-06).
+ * (deep-chat, ~100 kB) only loads when someone opens it. Only for a signed-in
+ * Hive account (owner 2026-12-07): signed out or in warm-up (no Hive name yet)
+ * there is no button at all. Shown only while the checker says the bot is on,
+ * and the button only on the home page (owner 2026-12-06).
  */
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
@@ -53,7 +54,7 @@ function useVisibleBox(ref, active) {
   }, [ref, active]);
 }
 
-export default function AskBot({ openLoginModal }) {
+export default function AskBot() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const user = useAppStore((s) => s.user);
@@ -63,9 +64,12 @@ export default function AskBot({ openLoginModal }) {
   const [docked, setDocked] = useState(readDocked);
   const toggleDocked = () => setDocked((on) => { saveDocked(!on); return !on; });
   const scrimRef = useRef(null);
-  useVisibleBox(scrimRef, open && Boolean(status?.enabled));
+  useVisibleBox(scrimRef, open && Boolean(status?.enabled) && Boolean(user));
 
-  if (!status?.enabled) return null;
+  // Signing out closes it, so signing in again never finds it already open.
+  useEffect(() => { if (!user) setOpen(false); }, [user]);
+
+  if (!status?.enabled || !user) return null;
 
   if (!open) {
     // The button: home page only, and not while the mini player has the corner.
@@ -86,18 +90,9 @@ export default function AskBot({ openLoginModal }) {
             <Icon name={docked ? "close_fullscreen" : "open_in_full"} size={18} />
           </button>
         </ModalHeader>
-        {user ? (
-          <Suspense fallback={<div className="ask-bot-loading" aria-busy="true" />}>
-            <AskBotChat user={user} maxChars={status.maxChars} dailyLimit={status.dailyLimit} />
-          </Suspense>
-        ) : (
-          <div className="ask-bot-signin">
-            <p>{t("askBot.signIn")}</p>
-            <button type="button" className="ask-bot-signin-btn" onClick={() => { setOpen(false); openLoginModal?.(); }}>
-              {t("askBot.signInButton")}
-            </button>
-          </div>
-        )}
+        <Suspense fallback={<div className="ask-bot-loading" aria-busy="true" />}>
+          <AskBotChat user={user} maxChars={status.maxChars} dailyLimit={status.dailyLimit} />
+        </Suspense>
         <p className="ask-bot-note">{t("askBot.note")}</p>
       </div>
     </div>

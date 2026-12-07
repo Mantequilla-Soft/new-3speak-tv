@@ -8,8 +8,6 @@
   "offTopic": "我只能回答关于 3Speak、Hive 和 Magi 的问题。",
   "failed": "出错了。请稍后再试。",
   "cut": "回答已缩短",
-  "signIn": "登录后即可向 3Speak 机器人询问 3Speak、Hive 和 Magi 的问题。",
-  "signInButton": "登录",
   "sessionFailed": "无法确认你的登录。请重新登录。",
   "dailyLimit_other": "你已达到今天 {{count}} 个问题的上限。明天再来吧。",
   "dailyLimitFree_other": "你已达到今天 {{count}} 个问题的上限。3Speak Pro 会员每天可以问 {{pro}} 个。",
