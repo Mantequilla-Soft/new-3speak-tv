@@ -1,0 +1,21 @@
+{
+  "title": "Tanya 3Speak",
+  "open": "Ajukan pertanyaan ke 3Speak",
+  "dock": "Tempel di kanan, tinggi penuh",
+  "undock": "Perkecil obrolan",
+  "intro": "Hai! Tanyakan hal singkat tentang 3Speak, Hive, atau Magi, atau minta aku mencarikan video untukmu.",
+  "placeholder": "Tanya tentang 3Speak, Hive, atau Magi…",
+  "offTopic": "Aku hanya bisa membantu pertanyaan tentang 3Speak, Hive, dan Magi.",
+  "failed": "Terjadi kesalahan. Coba lagi sebentar lagi.",
+  "cut": "jawaban dipersingkat",
+  "signIn": "Masuk untuk bertanya ke bot 3Speak tentang 3Speak, Hive, dan Magi.",
+  "signInButton": "Masuk",
+  "sessionFailed": "Login kamu tidak dapat dikonfirmasi. Silakan masuk lagi.",
+  "dailyLimit_other": "Kamu sudah mencapai batas hari ini, {{count}} pertanyaan. Kembali lagi besok.",
+  "dailyLimitFree_other": "Kamu sudah mencapai batas hari ini, {{count}} pertanyaan. Anggota 3Speak Pro bisa bertanya {{pro}} kali sehari.",
+  "tooLong_other": "Buat pertanyaanmu kurang dari {{count}} karakter.",
+  "busy": "Bot sedang sibuk. Coba lagi nanti.",
+  "rateLimited": "Pelan-pelan sedikit, lalu coba lagi.",
+  "left_other": "Sisa {{count}} pertanyaan hari ini",
+  "note": "Jawaban berasal dari AI (Claude dari Anthropic) dan bisa salah. Jangan bagikan informasi pribadi."
+}

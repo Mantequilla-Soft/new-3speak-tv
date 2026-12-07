@@ -233,6 +233,7 @@ const EditorModal = lazy(() => import("./components/modal/EditorModal"));
 const LandscapeEditorUpsell = lazy(() => import("./components/ProUpsell/LandscapeEditorUpsell"));
 const ChangelogModal = lazy(() => import("./components/Changelog/ChangelogModal"));
 const PointsIntro = lazy(() => import("./components/PointsIntro/PointsIntro"));
+const AskBot = lazy(() => import("./components/AskBot/AskBot"));
 const GraduationPrompt = lazy(() => import("./components/Incubation/GraduationPrompt"));
 const BacklogPrompt = lazy(() => import("./components/Incubation/BacklogPrompt"));
 const IncubationWelcome = lazy(() => import("./components/Incubation/IncubationWelcome"));
@@ -1024,6 +1025,8 @@ function App() {
           />
         </MountWhenOpened>
         {!hideNavOnMobile && <BottomNav openLoginModal={openLoginModal} onOpenProfileMenu={toggleProfileNav} profileMenuOpen={profileNavVisible} />}
+        {/* Ask 3Speak chat bot: the corner button, only while the checker has it on. */}
+        {!hideNavOnMobile && <LazyBoundary name="ask bot"><AskBot openLoginModal={openLoginModal} /></LazyBoundary>}
         {toggle && <LazyBoundary name="add account"><AddAccount_modal close={toggleAddAccount} isOpen={toggle} /></LazyBoundary>}
         {/* After a 3speak.tv/invite/<code> link: "@alice invited you" over
             the home page. The code stays for any later sign-up. */}

@@ -1,0 +1,21 @@
+{
+  "title": "问问 3Speak",
+  "open": "向 3Speak 提问",
+  "dock": "停靠在右侧，全高",
+  "undock": "缩小聊天窗口",
+  "intro": "你好！可以问我关于 3Speak、Hive 或 Magi 的简短问题，或者让我帮你找视频。",
+  "placeholder": "问问 3Speak、Hive 或 Magi 的事…",
+  "offTopic": "我只能回答关于 3Speak、Hive 和 Magi 的问题。",
+  "failed": "出错了。请稍后再试。",
+  "cut": "回答已缩短",
+  "signIn": "登录后即可向 3Speak 机器人询问 3Speak、Hive 和 Magi 的问题。",
+  "signInButton": "登录",
+  "sessionFailed": "无法确认你的登录。请重新登录。",
+  "dailyLimit_other": "你已达到今天 {{count}} 个问题的上限。明天再来吧。",
+  "dailyLimitFree_other": "你已达到今天 {{count}} 个问题的上限。3Speak Pro 会员每天可以问 {{pro}} 个。",
+  "tooLong_other": "问题请少于 {{count}} 个字符。",
+  "busy": "机器人现在很忙。请稍后再试。",
+  "rateLimited": "请慢一点，然后再试。",
+  "left_other": "今天还剩 {{count}} 个问题",
+  "note": "回答由 AI（Anthropic 的 Claude）生成，可能有误。请勿分享个人信息。"
+}

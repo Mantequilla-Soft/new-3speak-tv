@@ -15,6 +15,8 @@ vi.mock('@snapie/hangouts-react/src/styles/hangouts.css', () => ({}))
 vi.mock('react-router-dom', () => ({ useNavigate: () => vi.fn() }))
 vi.mock('../../../src/context/HangoutContext', () => ({ useHangout: () => ({ sessionToken: null, retryLogin: vi.fn() }) }))
 vi.mock('../../../src/hive-api/aioha', () => ({ default: {}, broadcastWithAioha: vi.fn(), getOperationUser: () => null }))
+const bot = vi.hoisted(() => ({ enabled: true }))
+vi.mock('../../../src/lib/askBot', () => ({ useAskBotStatus: () => ({ data: { enabled: bot.enabled } }) }))
 vi.mock('../../../src/utils/hangoutsEndpoints', () => ({ defaultEndpoint: () => ({ api: 'https://api.test', lk: 'wss://lk.test' }) }))
 
 const { useAppStore } = await import('../../../src/lib/store')
@@ -35,6 +37,25 @@ describe('Pro panel perks', () => {
       expect(ours.perks[sdk.perks.length]).toMatchObject({ title })
     }
   })
+  it('lists 50 Ask 3Speak questions a day under General, after the ranking boost', () => {
+    useAppStore.setState({ user: 'badadib' })
+    render(<ProPlansPanel />)
+    const general = m.props.benefitGroups.find((g) => g.id === 'general')
+    const sdk = PRO_PERK_GROUPS.find((g) => g.id === 'general')
+    const bot = general.perks[sdk.perks.length + 1]
+    expect(bot.title).toBe('50 questions a day to Ask 3Speak')
+    expect(bot.body).toMatch(/up to 50 times a day\. Free accounts get 10\./)
+    expect(`${bot.title} ${bot.body}`).not.toMatch(/[\u2014\u2013]/)
+  })
+
+  it('leaves the Ask 3Speak perk out while the bot is off', () => {
+    bot.enabled = false
+    render(<ProPlansPanel />)
+    const titles = m.props.benefitGroups.flatMap((g) => g.perks.map((p) => p.title))
+    expect(titles).not.toContain('50 questions a day to Ask 3Speak')
+    bot.enabled = true
+  })
+
   it('no longer promises higher upload limits (Pro has none)', () => {
     render(<ProPlansPanel />)
     const titles = m.props.benefitGroups.flatMap((g) => g.perks.map((p) => p.title))

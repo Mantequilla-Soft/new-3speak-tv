@@ -1,0 +1,21 @@
+{
+  "title": "3Speak에 묻기",
+  "open": "3Speak에 질문하기",
+  "dock": "오른쪽에 고정, 전체 높이",
+  "undock": "채팅 작게 보기",
+  "intro": "안녕하세요! 3Speak, Hive, Magi에 대해 짧게 물어보거나 영상을 찾아 달라고 해 보세요.",
+  "placeholder": "3Speak, Hive, Magi에 대해 물어보세요…",
+  "offTopic": "3Speak, Hive, Magi에 관한 질문만 도와드릴 수 있어요.",
+  "failed": "문제가 생겼어요. 잠시 후 다시 시도해 주세요.",
+  "cut": "답변이 줄여졌어요",
+  "signIn": "로그인하면 3Speak 봇에게 3Speak, Hive, Magi에 대해 물어볼 수 있어요.",
+  "signInButton": "로그인",
+  "sessionFailed": "로그인을 확인하지 못했어요. 다시 로그인해 주세요.",
+  "dailyLimit_other": "오늘의 질문 한도 {{count}}개에 도달했어요. 내일 다시 와 주세요.",
+  "dailyLimitFree_other": "오늘의 질문 한도 {{count}}개에 도달했어요. 3Speak Pro 회원은 하루 {{pro}}개까지 질문할 수 있어요.",
+  "tooLong_other": "질문은 {{count}}자 미만으로 써 주세요.",
+  "busy": "지금은 봇이 바빠요. 나중에 다시 시도해 주세요.",
+  "rateLimited": "조금 천천히, 다시 시도해 주세요.",
+  "left_other": "오늘 남은 질문 {{count}}개",
+  "note": "답변은 AI(Anthropic의 Claude)가 작성하며 틀릴 수 있어요. 개인 정보는 공유하지 마세요."
+}

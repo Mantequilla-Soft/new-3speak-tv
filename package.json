@@ -87,6 +87,7 @@
     "cors": "^2.8.6",
     "crypto-browserify": "^3.12.1",
     "dayjs": "^1.11.21",
+    "deep-chat-react": "^2.5.1",
     "dotenv": "^17.4.2",
     "emoji-picker-react": "^4.19.1",
     "express": "^5.2.1",

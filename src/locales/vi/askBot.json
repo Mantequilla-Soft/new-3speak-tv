@@ -1,0 +1,21 @@
+{
+  "title": "Hỏi 3Speak",
+  "open": "Đặt câu hỏi cho 3Speak",
+  "dock": "Ghim bên phải, toàn chiều cao",
+  "undock": "Thu nhỏ khung chat",
+  "intro": "Xin chào! Hãy hỏi tôi những câu ngắn về 3Speak, Hive hoặc Magi, hoặc nhờ tôi tìm video cho bạn.",
+  "placeholder": "Hỏi về 3Speak, Hive hoặc Magi…",
+  "offTopic": "Tôi chỉ có thể giúp các câu hỏi về 3Speak, Hive và Magi.",
+  "failed": "Đã xảy ra lỗi. Vui lòng thử lại sau giây lát.",
+  "cut": "câu trả lời đã được rút gọn",
+  "signIn": "Đăng nhập để hỏi bot 3Speak về 3Speak, Hive và Magi.",
+  "signInButton": "Đăng nhập",
+  "sessionFailed": "Không thể xác nhận đăng nhập của bạn. Vui lòng đăng nhập lại.",
+  "dailyLimit_other": "Bạn đã dùng hết giới hạn hôm nay là {{count}} câu hỏi. Hãy quay lại vào ngày mai.",
+  "dailyLimitFree_other": "Bạn đã dùng hết giới hạn hôm nay là {{count}} câu hỏi. Thành viên 3Speak Pro có thể hỏi {{pro}} câu mỗi ngày.",
+  "tooLong_other": "Vui lòng giữ câu hỏi dưới {{count}} ký tự.",
+  "busy": "Bot đang bận. Vui lòng thử lại sau.",
+  "rateLimited": "Chậm lại một chút rồi thử lại.",
+  "left_other": "Hôm nay còn {{count}} câu hỏi",
+  "note": "Câu trả lời đến từ AI (Claude của Anthropic) và có thể sai. Đừng chia sẻ thông tin cá nhân."
+}

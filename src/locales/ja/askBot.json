@@ -1,0 +1,21 @@
+{
+  "title": "3Speakに質問",
+  "open": "3Speakに質問する",
+  "dock": "右側に固定（全高）",
+  "undock": "チャットを小さくする",
+  "intro": "こんにちは！3Speak、Hive、Magi について短い質問をするか、動画を探すよう頼んでください。",
+  "placeholder": "3Speak、Hive、Magi について質問…",
+  "offTopic": "3Speak、Hive、Magi に関する質問にのみお答えできます。",
+  "failed": "問題が発生しました。少し待ってからもう一度お試しください。",
+  "cut": "回答を短縮しました",
+  "signIn": "ログインすると、3Speak ボットに 3Speak、Hive、Magi について質問できます。",
+  "signInButton": "ログイン",
+  "sessionFailed": "ログインを確認できませんでした。もう一度ログインしてください。",
+  "dailyLimit_other": "今日の上限の {{count}} 件に達しました。また明日どうぞ。",
+  "dailyLimitFree_other": "今日の上限の {{count}} 件に達しました。3Speak Pro メンバーは 1 日 {{pro}} 件まで質問できます。",
+  "tooLong_other": "質問は {{count}} 文字未満にしてください。",
+  "busy": "ボットは現在混み合っています。後でもう一度お試しください。",
+  "rateLimited": "少し間をおいてから、もう一度お試しください。",
+  "left_other": "今日の残り {{count}} 件",
+  "note": "回答は AI（Anthropic の Claude）によるもので、誤っている場合があります。個人情報は共有しないでください。"
+}
