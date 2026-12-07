@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.255',
+    category: 'watch',
+    date: '2026-12-07',
+    summary: 'More like this under a video now finds videos on the same subject, based on what the video is actually about.',
+  },
+  {
     version: '2.0.254',
     category: 'home',
     date: '2026-12-07',
