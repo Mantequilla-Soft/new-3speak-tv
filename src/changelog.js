@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.253',
+    category: 'home',
+    date: '2026-12-07',
+    summary: 'New Ask 3Speak button on Home: ask short questions about 3Speak, Hive or Magi, or ask it to find videos for you.',
+  },
+  {
     version: '2.0.252',
     category: 'shorts',
     date: '2026-12-06',
