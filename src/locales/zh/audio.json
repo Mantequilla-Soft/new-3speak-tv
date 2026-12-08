@@ -109,7 +109,8 @@
     "repeat": "单曲循环",
     "sleepMinutesShort": "{{minutes}} 分钟",
     "swipeUp": "上滑打开播放器",
-    "commentAt": "在 {{time}} 处评论…"
+    "commentAt": "在 {{time}} 处评论…",
+    "playFailed": "无法播放此曲目。请重试或选择其他曲目。"
   },
   "share": {
     "failed": "失败",

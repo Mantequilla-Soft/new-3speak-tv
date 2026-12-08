@@ -111,7 +111,8 @@
     "repeat": "Bu parçayı tekrarla",
     "sleepMinutesShort": "{{minutes}} dk",
     "swipeUp": "Oynatıcı için yukarı kaydır",
-    "commentAt": "{{time}} anında yorum yap…"
+    "commentAt": "{{time}} anında yorum yap…",
+    "playFailed": "Bu parça çalınamadı. Tekrar dene ya da başka birini seç."
   },
   "share": {
     "failed": "Başarısız",

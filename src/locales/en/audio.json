@@ -111,7 +111,8 @@
     "repeat": "Repeat this track",
     "sleepMinutesShort": "{{minutes}} min",
     "swipeUp": "Swipe up for the player",
-    "commentAt": "Comment at {{time}}…"
+    "commentAt": "Comment at {{time}}…",
+    "playFailed": "This track couldn't be played. Try again or pick another one."
   },
   "share": {
     "failed": "Failed",

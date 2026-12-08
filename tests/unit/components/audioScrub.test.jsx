@@ -7,7 +7,7 @@ import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from 'vite
 import { screen, fireEvent } from '@testing-library/react'
 import { renderWithProviders } from './_render.jsx'
 
-const { default: useTimelineScrub } = await import('../../../src/hooks/useTimelineScrub.js')
+const { default: useTimelineScrub, scrubYieldedSince } = await import('../../../src/hooks/useTimelineScrub.js')
 const { default: ScrubOverlay } = await import('../../../src/components/GlobalAudioPlayer/ScrubOverlay.jsx')
 
 beforeAll(() => {
@@ -49,7 +49,7 @@ describe('dragging on an audio timeline', () => {
     const onParent = vi.fn()
     renderWithProviders(<Bar onSeek={onSeek} onParent={onParent} />)
     const bar = screen.getByTestId('bar')
-    down(bar, 100)
+    down(bar, 100, { pointerType: 'mouse' })
     expect(capture).toHaveBeenCalledWith(7)
     expect(document.querySelector('.tl-scrub-tip')).toHaveTextContent('0:50')
     move(bar, 300)
@@ -116,5 +116,51 @@ describe('dragging on an audio timeline', () => {
     renderWithProviders(<Bar onSeek={onSeek} />)
     down(screen.getByTestId('bar'), 100, { button: 2, pointerType: 'mouse' }); up(screen.getByTestId('bar'), 100)
     expect(onSeek).not.toHaveBeenCalled()
+  })
+})
+
+// Owner 2026-12-08: a swipe up on the phone's mini bar, begun on its timeline,
+// moved the track to wherever the finger let go.
+describe('a finger on a timeline', () => {
+  const tmove = (el, x, y) => fireEvent.pointerMove(el, { clientX: x, clientY: y, pointerId: 7 })
+  const tdown = (el, x, y) => fireEvent.pointerDown(el, { clientX: x, clientY: y, button: 0, pointerId: 7, pointerType: 'touch' })
+
+  it('shows nothing until it moves, and a wobble is not a drag yet', () => {
+    const onSeek = vi.fn()
+    renderWithProviders(<Bar onSeek={onSeek} />)
+    const bar = screen.getByTestId('bar')
+    tdown(bar, 100, 300)
+    expect(document.querySelector('.tl-scrub-tip')).toBeNull()
+    tmove(bar, 104, 296)
+    expect(document.querySelector('.tl-scrub-tip')).toBeNull()
+    tmove(bar, 160, 302)
+    expect(document.querySelector('.tl-scrub-tip')).toHaveTextContent('1:20')
+    fireEvent.pointerUp(bar, { clientX: 200, clientY: 302, pointerId: 7 })
+    expect(onSeek).toHaveBeenCalledWith(100)
+  })
+
+  it('a swipe up or down lets go of the timeline: nothing is seeked, and the swipe gestures are told', () => {
+    const onSeek = vi.fn()
+    renderWithProviders(<Bar onSeek={onSeek} />)
+    const bar = screen.getByTestId('bar')
+    const start = Date.now()
+    expect(scrubYieldedSince(start)).toBe(false)
+    tdown(bar, 100, 300)
+    tmove(bar, 110, 280)
+    expect(scrubYieldedSince(start)).toBe(true)
+    expect(HTMLElement.prototype.releasePointerCapture).toHaveBeenCalledWith(7)
+    tmove(bar, 300, 150)
+    fireEvent.pointerUp(bar, { clientX: 300, clientY: 150, pointerId: 7 })
+    expect(onSeek).not.toHaveBeenCalled()
+    expect(document.querySelector('.tl-scrub-tip')).toBeNull()
+  })
+
+  it('a tap still seeks to where it landed', () => {
+    const onSeek = vi.fn()
+    renderWithProviders(<Bar onSeek={onSeek} />)
+    const bar = screen.getByTestId('bar')
+    tdown(bar, 300, 300)
+    fireEvent.pointerUp(bar, { clientX: 302, clientY: 301, pointerId: 7 })
+    expect(onSeek).toHaveBeenCalledWith(151)
   })
 })

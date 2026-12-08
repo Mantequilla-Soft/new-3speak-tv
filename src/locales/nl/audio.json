@@ -111,7 +111,8 @@
     "repeat": "Deze track herhalen",
     "sleepMinutesShort": "{{minutes}} min",
     "swipeUp": "Veeg omhoog voor de speler",
-    "commentAt": "Reageer op {{time}}…"
+    "commentAt": "Reageer op {{time}}…",
+    "playFailed": "Dit nummer kon niet worden afgespeeld. Probeer het opnieuw of kies een ander."
   },
   "share": {
     "failed": "Mislukt",

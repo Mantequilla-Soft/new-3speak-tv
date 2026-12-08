@@ -109,7 +109,8 @@
     "repeat": "Lặp lại bản nhạc này",
     "sleepMinutesShort": "{{minutes}} phút",
     "swipeUp": "Vuốt lên để mở trình phát",
-    "commentAt": "Bình luận tại {{time}}…"
+    "commentAt": "Bình luận tại {{time}}…",
+    "playFailed": "Không phát được bản này. Hãy thử lại hoặc chọn bản khác."
   },
   "share": {
     "failed": "Thất bại",

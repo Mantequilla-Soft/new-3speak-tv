@@ -321,7 +321,66 @@ describe('with the listener away', () => {
     expect(adEls[0].paused).toBe(true)
   })
 
-  it('locking the screen while a spot plays ends the spot and the track goes on, unreported', async () => {
+  const asIPhone = () => {
+    const ua = Object.getOwnPropertyDescriptor(window.navigator, 'userAgent')
+    Object.defineProperty(window.navigator, 'userAgent', { value: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)', configurable: true })
+    restore.push(() => { if (ua) Object.defineProperty(window.navigator, 'userAgent', ua); else delete window.navigator.userAgent })
+  }
+
+  // Owner 2026-12-08 (Android app): the spot was cut off when the screen locked.
+  it('locking the screen while a spot plays lets it play to its end, then the track goes on', async () => {
+    const main = fakeMain()
+    const ad = await mount(main, { owner: 'badadib', permlink: 'abc' })
+    await act(async () => { await main.play() })
+    expect(ad.active).toBe(true)
+    await act(async () => { setHidden(true) })
+    expect(adEls[0].paused).toBe(false)
+    expect(main.paused).toBe(true)
+    expect(ad.active).toBe(true)
+
+    await act(async () => { adEls[0].ended = true; adEls[0].dispatchEvent(new Event('ended')) })
+    expect(main.paused).toBe(false)
+    expect(main.currentTime).toBe(0)
+    expect(shown()).toHaveLength(1)
+    expect(ad.active).toBe(false)
+  })
+
+  it('with the screen locked the track takes over in the spot\'s last moments (a held-back `ended` cannot stall it)', async () => {
+    const main = fakeMain()
+    const ad = await mount(main, { owner: 'badadib', permlink: 'abc' })
+    await act(async () => { await main.play() })
+    await act(async () => { setHidden(true) })
+    const el = adEls[0]
+    el.duration = 9.5
+    el.currentTime = 5; el.dispatchEvent(new Event('timeupdate'))
+    expect(ad.active).toBe(true)
+    await act(async () => { el.currentTime = 9.1; el.dispatchEvent(new Event('timeupdate')) })
+    expect(main.paused).toBe(false)
+    expect(shown()).toHaveLength(1)
+    expect(ad.active).toBe(false)
+    // Its real end comes later: nothing happens twice.
+    await act(async () => { el.ended = true; el.dispatchEvent(new Event('ended')) })
+    expect(shown()).toHaveLength(1)
+    expect(main.play).toHaveBeenCalledTimes(2)
+  })
+
+  it('a track the phone will not restart in the background goes on once the listener is back', async () => {
+    const main = fakeMain()
+    await mount(main, { owner: 'badadib', permlink: 'abc' })
+    await act(async () => { await main.play() })
+    await act(async () => { setHidden(true) })
+    const play = main.play
+    main.play = vi.fn(() => Promise.reject(Object.assign(new Error('no'), { name: 'NotAllowedError' })))
+    await act(async () => { adEls[0].ended = true; adEls[0].dispatchEvent(new Event('ended')) })
+    await act(async () => {})
+    expect(main.paused).toBe(true)
+    main.play = play
+    await act(async () => { setHidden(false) })
+    expect(main.paused).toBe(false)
+  })
+
+  it('on an iPhone locking the screen ends the spot and the track goes on, unreported', async () => {
+    asIPhone()
     const main = fakeMain()
     const ad = await mount(main, { owner: 'badadib', permlink: 'abc' })
     await act(async () => { await main.play() })
@@ -332,5 +391,22 @@ describe('with the listener away', () => {
     expect(main.paused).toBe(false)
     expect(shown()).toHaveLength(0)
     expect(ad.active).toBe(false)
+  })
+})
+
+describe('lock screen and headphones', () => {
+  it('Pause and Play act on the spot while it plays, and on nothing once it is over', async () => {
+    const main = fakeMain()
+    const ad = await mount(main, { owner: 'badadib', permlink: 'abc' })
+    await act(async () => { await main.play() })
+    expect(ad.control('pause')).toBe(true)
+    expect(adEls[0].paused).toBe(true)
+    expect(ad.control('pause')).toBe(true)
+    expect(adEls[0].paused).toBe(true)
+    expect(ad.control('play')).toBe(true)
+    expect(adEls[0].paused).toBe(false)
+    expect(main.paused).toBe(true)
+    await act(async () => { adEls[0].ended = true; adEls[0].dispatchEvent(new Event('ended')) })
+    expect(ad.control('pause')).toBe(false)
   })
 })

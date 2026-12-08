@@ -111,7 +111,8 @@
     "repeat": "Ulitin ang track na ito",
     "sleepMinutesShort": "{{minutes}} min",
     "swipeUp": "Mag-swipe pataas para sa player",
-    "commentAt": "Mag-comment sa {{time}}…"
+    "commentAt": "Mag-comment sa {{time}}…",
+    "playFailed": "Hindi ma-play ang track na ito. Subukan ulit o pumili ng iba."
   },
   "share": {
     "failed": "Pumalya",

@@ -7,7 +7,7 @@
 // its own while the screen is off.
 import { describe, it, expect, vi, beforeAll, afterAll, beforeEach, afterEach } from 'vitest'
 import { act, fireEvent, screen, within, waitFor } from '@testing-library/react'
-import { renderWithProviders, stubClipboard, toastMessages } from './_render.jsx'
+import { renderWithProviders, stubClipboard, toastMessages, stubMatchMedia } from './_render.jsx'
 
 const hive = vi.hoisted(() => ({ getContent: null }))
 // Whether Web Audio is offered (the effects' routed element); off unless a test says so.
@@ -21,7 +21,7 @@ vi.mock('axios', () => {
 vi.mock('../../../src/utils/hiveUtils', () => ({ getUersContent: (...a) => hive.getContent(...a) }))
 vi.mock('../../../src/utils/watchHistory', () => ({ recordWatch: vi.fn() }))
 vi.mock('../../../src/hooks/useListenTime', () => ({ default: () => {} }))
-vi.mock('../../../src/hooks/useAudioAd', () => ({ default: () => ({ toggle: () => false, spot: null, heardSpot: null, playing: false }) }))
+vi.mock('../../../src/hooks/useAudioAd', () => ({ default: () => ({ toggle: () => false, control: () => false, spot: null, heardSpot: null, playing: false }) }))
 vi.mock('../../../src/hooks/useReblog', () => ({ default: () => ({ canReblog: false }) }))
 vi.mock('../../../src/lib/podcastProgress', () => ({
   recordProgress: vi.fn(), flushProgress: vi.fn(), resumePosition: vi.fn(() => 0),
@@ -383,6 +383,73 @@ describe('the audio player: swipes on a phone', () => {
     at(40)
     swipe(bar(), -90, 0)
     expect(audio().currentTime).toBe(40)
+  })
+
+  // Owner 2026-12-08: a swipe up to open the player, begun on its timeline,
+  // moved the track to wherever the finger let go.
+  it('a swipe up that starts on the timeline opens the player and leaves the track where it was', () => {
+    if (!window.PointerEvent) {
+      window.PointerEvent = class extends MouseEvent {
+        constructor(type, init = {}) { super(type, init); this.pointerId = init.pointerId ?? 1; this.pointerType = init.pointerType ?? 'mouse' }
+      }
+    }
+    mount()
+    play(A)
+    loaded()
+    at(40)
+    const line = bar().querySelector('.audio-np-progress[role="slider"]')
+    vi.spyOn(line, 'getBoundingClientRect').mockReturnValue({ left: 0, width: 400, top: 0, height: 4, right: 400, bottom: 4 })
+    fireEvent.pointerDown(line, { clientX: 100, clientY: 400, button: 0, pointerId: 4, pointerType: 'touch' })
+    fireEvent.touchStart(line, { touches: [{ clientX: 100, clientY: 400 }] })
+    fireEvent.pointerMove(line, { clientX: 112, clientY: 380, pointerId: 4 })
+    fireEvent.pointerMove(line, { clientX: 190, clientY: 320, pointerId: 4 })
+    fireEvent.pointerUp(line, { clientX: 220, clientY: 300, pointerId: 4 })
+    fireEvent.touchEnd(line, { changedTouches: [{ clientX: 220, clientY: 300 }] })
+    expect(audio().currentTime).toBe(40)
+    expect(store().audioExpanded).toBe(true)
+  })
+
+  it('a slanted swipe up on the bar opens the player instead of skipping', () => {
+    mount()
+    play(A)
+    loaded()
+    at(40)
+    swipe(bar(), 80, -45)
+    expect(audio().currentTime).toBe(40)
+    expect(store().audioExpanded).toBe(true)
+  })
+
+  describe('the system Back on a phone', () => {
+    beforeEach(() => stubMatchMedia((q) => q.includes('max-width: 767px') || q.includes('pointer: coarse')))
+    afterEach(() => { vi.unstubAllGlobals(); installMediaSession() })
+
+    it('closes the full player instead of going back under it', () => {
+      mount()
+      play(A)
+      loaded()
+      act(() => store().audioSetExpanded(true))
+      expect(window.history.state?.audioSheet).toBeTruthy()
+      act(() => { window.history.replaceState({}, ''); window.dispatchEvent(new PopStateEvent('popstate', { state: {} })) })
+      expect(store().audioExpanded).toBe(false)
+    })
+
+    it('closing it another way takes its Back entry off again', () => {
+      const back = vi.spyOn(window.history, 'back').mockImplementation(() => {})
+      mount()
+      play(A)
+      loaded()
+      act(() => store().audioSetExpanded(true))
+      act(() => store().audioSetExpanded(false))
+      expect(back).toHaveBeenCalledTimes(1)
+    })
+
+    it('has no pop-out button (on a phone it opened a separate browser tab)', () => {
+      mount()
+      play(A)
+      loaded()
+      act(() => store().audioSetExpanded(true))
+      expect(screen.queryByRole('button', { name: 'Pop out player' })).toBeNull()
+    })
   })
 
   it('Clear queue in the full player closes it, on any screen (an empty queue)', async () => {
@@ -1009,6 +1076,49 @@ describe('the audio player: requests from other pages', () => {
     expect(audio().paused).toBe(false)
     act(() => store().audioRequestSeek(88))
     expect(audio().currentTime).toBe(88)
+  })
+  // The Home feed's audio rows: their pause button used to change nothing but
+  // the icons (the track played on while everything said paused).
+  it('the Home feed\'s play/pause really pauses and plays the track', () => {
+    mount()
+    play(A)
+    loaded()
+    act(() => store().audioRequestPlayPauseToggle())
+    expect(audio().paused).toBe(true)
+    expect(store().audioIsPlaying).toBe(false)
+    act(() => store().audioRequestPlayPauseToggle())
+    expect(audio().paused).toBe(false)
+    expect(store().audioIsPlaying).toBe(true)
+  })
+})
+
+describe('the audio player: a source that will not play', () => {
+  const fail = () => act(() => { audio().dispatchEvent(new Event('error')) })
+
+  it('tries the second gateway, then shows paused and says so instead of "playing" in silence', () => {
+    mount()
+    play(A)
+    expect(audio().getAttribute('src')).toBe(`${CDN}/cid1`)
+    fail()
+    expect(audio().getAttribute('src')).toBe('https://ipfs-3speak.b-cdn.net/ipfs/cid1')
+    act(() => { audio().play() })
+    fail()
+    expect(audio().paused).toBe(true)
+    expect(store().audioIsPlaying).toBe(false)
+    expect(toastMessages(toast.error)).toContain("This track couldn't be played. Try again or pick another one.")
+  })
+
+  it('with the screen locked the queue goes on to the next track', () => {
+    mount()
+    play(A, [A, B])
+    act(() => { audio().setAttribute('src', 'https://ipfs-3speak.b-cdn.net/ipfs/cid1') })
+    Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true })
+    try {
+      fail()
+      expect(store().audioCurrent._id).toBe(B._id)
+    } finally {
+      delete document.visibilityState
+    }
   })
 })
 

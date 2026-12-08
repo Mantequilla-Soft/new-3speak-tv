@@ -111,7 +111,8 @@
     "repeat": "Rudia wimbo huu",
     "sleepMinutesShort": "Dak {{minutes}}",
     "swipeUp": "Telezesha juu kwa kicheza",
-    "commentAt": "Toa maoni kwenye {{time}}…"
+    "commentAt": "Toa maoni kwenye {{time}}…",
+    "playFailed": "Wimbo huu haukuweza kuchezwa. Jaribu tena au chagua mwingine."
   },
   "share": {
     "failed": "Imeshindwa",

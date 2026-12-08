@@ -217,10 +217,11 @@ export const createAudioPlayerSlice = (set, get) => {
       if (play) get().audioPlayAt(last.track, last.t || 0);
       else get().audioLoadPaused(last.track, last.t || 0);
     },
-    audioRequestPlayPauseToggle: () => {
-      // Flip a flag; the GlobalAudioPlayer reads it via subscribe and toggles the <audio> element
-      set((s) => ({ audioPlayNonce: s.audioPlayNonce + 1, audioIsPlaying: !s.audioIsPlaying }));
-    },
+    // Play/pause of what is loaded (the Home feed's audio rows). The same as
+    // audioRequestToggle: it used to bump audioPlayNonce and flip the flag, which
+    // reloaded nothing and paused nothing (the track played on while every icon
+    // and the lock screen said paused).
+    audioRequestPlayPauseToggle: () => set((s) => ({ audioToggleNonce: s.audioToggleNonce + 1 })),
     audioSetIsPlaying: (v) => set({ audioIsPlaying: !!v }),
     audioClearRestored: () => set({ audioRestoredAt: null }),
     audioSetCurrentTime: (t) => set({ audioCurrentTime: t }),

@@ -230,6 +230,9 @@ $wide: 1025px;   // the side-by-side full player; the bottom nav shows up to 102
 // every size; the row keeps 32px on its right so it never covers a tile. The
 // idle bar has its own x in the row.
 .gap-bar:not(.audio-np-idle) > .gap-bar__row { padding-right: 32px; }
+// Its touch area grows up and out, never towards the Play button beside it:
+// a miss there would close the player.
+.gap-bar__close::before { content: ""; position: absolute; top: -6px; right: -6px; bottom: -4px; left: -4px; }
 .gap-bar__close {
   position: absolute;
   top: 6px;
@@ -787,6 +790,18 @@ $wide: 1025px;   // the side-by-side full player; the bottom nav shows up to 102
     &:last-child:hover { color: var(--accent); }
   }
 }
+// Touch screens have no hover (owner 2026-12-08, "fix usability issues"): Move up,
+// Move down and Remove are always there and big enough for a finger, and the
+// drag handle goes (it was only a picture: nothing drags).
+@media (hover: none) {
+  .audio-queue-item { grid-template-columns: 44px minmax(0, 1fr) auto auto; }
+  .audio-queue-drag { display: none; }
+  .audio-queue-actions {
+    grid-column: 4;
+    button, button:not(:last-child) { display: inline-flex; width: 36px; height: 36px; min-height: 36px; }
+  }
+}
+
 .audio-queue-empty {
   display: flex;
   align-items: center;
@@ -1525,4 +1540,10 @@ $wide: 1025px;   // the side-by-side full player; the bottom nav shows up to 102
 .audio-np-waveform {
   &:focus { outline: none; }
   &:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--r-sm); }
+}
+
+// Fingers: the transcript's language buttons and the clip chip were 24px.
+@media (pointer: coarse) {
+  .audio-lang-btn { min-height: 32px; min-width: 36px; }
+  .audio-np-clip-chip { min-height: 32px; }
 }

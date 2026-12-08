@@ -109,7 +109,8 @@
     "repeat": "Ulangi lagu ini",
     "sleepMinutesShort": "{{minutes}} mnt",
     "swipeUp": "Geser ke atas untuk pemutar",
-    "commentAt": "Komentar di {{time}}…"
+    "commentAt": "Komentar di {{time}}…",
+    "playFailed": "Trek ini tidak bisa diputar. Coba lagi atau pilih yang lain."
   },
   "share": {
     "failed": "Gagal",

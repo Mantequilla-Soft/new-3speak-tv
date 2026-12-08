@@ -70,7 +70,7 @@ import { mseAvailable, isVideoTrack } from '../../lib/videoAsAudio';
 import { watchPath } from '../../utils/urls';
 import mantequillaLogo from '../../assets/mantequilla-logo.png';
 import { seekKeyTarget, timelineSliderProps } from '../../lib/sliderKeys';
-import useTimelineScrub from '../../hooks/useTimelineScrub';
+import useTimelineScrub, { scrubYieldedSince } from '../../hooks/useTimelineScrub';
 import useKeyboardInset from '../../hooks/useKeyboardInset';
 import ScrubOverlay from './ScrubOverlay';
 import '../../page/Audio.scss';
@@ -258,6 +258,11 @@ function GlobalAudioPlayer() {
   } = useAppStore();
   const loggedIn = authenticated && isLoggedIn();
   const navigate = useNavigate();
+  // From inside the full player on a phone, its Back entry (see the Back effect)
+  // is replaced by the page it goes to, so one Back returns from there.
+  const navigateFromPlayer = useCallback((to) => {
+    navigate(to, { replace: window.history.state?.audioSheet != null });
+  }, [navigate]);
   const isLive = !!audioCurrent?.live;
 
   const audioRef = useRef(null);
@@ -277,6 +282,8 @@ function GlobalAudioPlayer() {
   const preStartRef = useRef(null);
   // This track was handed over early, with the screen off (see timeupdate).
   const handedOverRef = useRef(false);
+  // The track reloadCurrent loads again (not a new one: its transcript stays).
+  const reloadedIdRef = useRef(null);
   // The saved copy's object URL for the current track, kept across a swap.
   const localUrlRef = useRef({ id: null, url: null });
   // Position and play state carried over to the next element.
@@ -298,7 +305,7 @@ function GlobalAudioPlayer() {
   // For handlers bound once: a spot playing owns the track's element.
   const audioAdActiveRef = useRef(false);
   audioAdActiveRef.current = audioAd.active;
-  const { toggle: toggleAudioAd } = audioAd;
+  const { toggle: toggleAudioAd, control: controlAudioAd } = audioAd;
 
   const switchElement = useCallback((toRouted) => {
     if (routedRef.current === toRouted) return;
@@ -548,7 +555,9 @@ function GlobalAudioPlayer() {
     el.defaultPlaybackRate = speedRef.current;
     el.playbackRate = speedRef.current;
     const startAt = next.external ? resumePosition(useAppStore.getState().user, next._id) : 0;
-    if (startAt) el.addEventListener('loadedmetadata', () => { el.currentTime = startAt; }, { once: true });
+    // Only while it is still this track: skipped on before its metadata came in,
+    // the next one would start at this one's spot.
+    if (startAt) el.addEventListener('loadedmetadata', () => { if (srcRef.current.id === next._id || preStartRef.current?.id === next._id) el.currentTime = startAt; }, { once: true });
     if (routedRef.current) graphRef.current?.resume();
     el.play().then(() => traceStep('inplace-play-ok'), (err) => traceBad('inplace-play-refused', err));
     return true;
@@ -594,7 +603,8 @@ function GlobalAudioPlayer() {
         // one proves the page is awake and still playing. Costs at most the last
         // EARLY_HANDOVER_S of the track, which listeners with the screen off
         // don't see, and which is mostly the closing silence.
-        if (!live && !el.paused && !handedOverRef.current && sleepRef.current?.mode !== 'end'
+        // Not with Repeat on: the track starts over, the queue waits.
+        if (!live && !el.paused && !el.loop && !handedOverRef.current && sleepRef.current?.mode !== 'end'
           && useAppStore.getState().audioClipEnd == null && pageAway()) {
           const d = Number.isFinite(el.duration) && el.duration > 0 ? el.duration : Number(audioCurrent?.duration) || 0;
           if (d > EARLY_HANDOVER_S * 4 && d - el.currentTime <= EARLY_HANDOVER_S) {
@@ -692,19 +702,21 @@ function GlobalAudioPlayer() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [audioCurrent?._id, audioQueue, audioAutoplayList, elKey]);
 
-  // Pause when another media player (video/short) takes over
+  // Pause when another media player (video/short) takes over. An ad spot too
+  // (it played on over the video, then the track came back and paused the video).
   useEffect(() => {
     return onMediaPlay('audio', () => {
+      controlAudioAd('pause');
       const el = audioRef.current;
       if (el && !el.paused) el.pause();
     });
-  }, []);
+  }, [controlAudioAd]);
 
-  // External toggle requests (e.g. AudioPost detail page)
+  // External toggle requests (e.g. AudioPost detail page, the Home feed's rows):
+  // the same as the player's own button (a spot playing, a broken source).
   useEffect(() => {
     if (audioToggleNonce === 0) return;
-    const el = audioRef.current; if (!el) return;
-    el.paused ? el.play().catch(() => {}) : el.pause();
+    togglePlayRef.current?.();
   }, [audioToggleNonce]);
 
   // External seek requests
@@ -822,7 +834,11 @@ function GlobalAudioPlayer() {
             : restoring && audioRestoredAt > 0 ? audioRestoredAt
               : track.external && !track.live ? resumePosition(useAppStore.getState().user, track._id) : 0;
         }
-        if (fresh) {
+        // Reloaded (reloadCurrent) is the same track again: its transcript stays
+        // (the effects that fetch it don't run again for the same track).
+        const reloaded = reloadedIdRef.current === track._id;
+        reloadedIdRef.current = null;
+        if (fresh && !reloaded) {
           // The next track opens the way the viewer left the transcript. It only shows
           // once that track's subtitles have loaded, so a track without any is unaffected.
           setShowSubtitlesState(readTranscriptOn());
@@ -849,7 +865,10 @@ function GlobalAudioPlayer() {
         el.playbackRate = el.defaultPlaybackRate;
         pendingStartRef.current = preStarted ? null : startAt || null;
         if (startAt && !preStarted) {
+          // A listener left from a track skipped before its metadata came in must
+          // not move the next one: only while this source is still the one loaded.
           el.addEventListener('loadedmetadata', () => {
+            if (srcRef.current.id !== track._id || srcRef.current.src !== src) return;
             el.currentTime = startAt;
             pendingStartRef.current = null;
           }, { once: true });
@@ -857,7 +876,7 @@ function GlobalAudioPlayer() {
       } else if (audioStartAt != null) {
         // Already loaded (a link to a moment of the track that's playing): just go there.
         if (el.readyState >= 1) el.currentTime = audioStartAt;
-        else el.addEventListener('loadedmetadata', () => { el.currentTime = audioStartAt; }, { once: true });
+        else el.addEventListener('loadedmetadata', () => { if (srcRef.current.id === track._id) el.currentTime = audioStartAt; }, { once: true });
       }
       if (audioStartAt != null) useAppStore.setState({ audioStartAt: null });
       if (traceOpen()) traceStep('load-play', { play, preStarted, paused: el.paused });
@@ -907,6 +926,19 @@ function GlobalAudioPlayer() {
       const pos = el.currentTime;
       const wasPlaying = !el.paused;
       const cur = srcRef.current;
+      // Nothing left to try. A media error neither pauses the element nor fires
+      // `pause`, so the player said "playing" in silence and a queue stopped
+      // there for good. With the screen locked the queue goes on to the next
+      // track; otherwise the player shows paused and says so (Play tries again,
+      // playOrReload). hls.js has its own error handling.
+      const giveUp = () => {
+        if (!wasPlaying || hlsRef.current) return;
+        if (traceOpen()) traceBad('source-failed', { name: `code ${el.error?.code}`, message: el.error?.message || '' });
+        if (pageAway() && nextTrackOf(useAppStore.getState())) { sessionActionsRef.current.playNext(); return; }
+        try { el.pause(); } catch { /* gone */ }
+        audioSetIsPlaying(false);
+        toast.error(t('audio.player.playFailed'));
+      };
       if (cur.id === track._id && cur.local) {
         const net = track.external ? track.src : `${AUDIO_GATEWAYS[0]}/${cid}`;
         srcRef.current = { id: track._id, src: net, local: false };
@@ -914,7 +946,7 @@ function GlobalAudioPlayer() {
         localUrlRef.current = { id: null, url: null };
         setPlayingLocal(false);
         setAudioSrc(el, net, routedRef.current);
-        if (pos) el.addEventListener('loadedmetadata', () => { el.currentTime = pos; }, { once: true });
+        if (pos) el.addEventListener('loadedmetadata', () => { if (srcRef.current.id === track._id) el.currentTime = pos; }, { once: true });
         el.play().catch(() => {});
         return;
       }
@@ -927,9 +959,9 @@ function GlobalAudioPlayer() {
         setRouted(false);
         return;
       }
-      if (!cid) return;
+      if (!cid) { giveUp(); return; }
       const i = AUDIO_GATEWAYS.findIndex(g => el.src === `${g}/${cid}`);
-      if (i < 0 || i + 1 >= AUDIO_GATEWAYS.length) return;
+      if (i < 0 || i + 1 >= AUDIO_GATEWAYS.length) { giveUp(); return; }
       setAudioSrc(el, `${AUDIO_GATEWAYS[i + 1]}/${cid}`, routedRef.current);
       if (pos) el.currentTime = pos;
       if (wasPlaying) el.play().catch(() => {});
@@ -1070,12 +1102,13 @@ function GlobalAudioPlayer() {
       setSleepLeft(left == null ? null : Math.ceil(left / 1000));
       if (left == null) return;
       if (!el.paused) el.volume = volumeRef.current * sleepFadeFactor(left);
-      if (sleep.mode === 'minutes' && left <= 0) { el.pause(); endSleep(); }
+      // A spot playing then stops too (the track would come back after it).
+      if (sleep.mode === 'minutes' && left <= 0) { controlAudioAd('pause'); el.pause(); endSleep(); }
     };
     tick();
     const id = setInterval(tick, 250);
     return () => clearInterval(id);
-  }, [sleep, endSleep, elKey]);
+  }, [sleep, endSleep, elKey, controlAudioAd]);
 
   // Chapters of an outside episode (the checker reads the feed's chapters file).
   useEffect(() => {
@@ -1267,6 +1300,7 @@ function GlobalAudioPlayer() {
   // the listener picked another track and came back).
   // Picks up where it was, when it got anywhere.
   const reloadCurrent = useCallback((at = 0) => {
+    reloadedIdRef.current = srcRef.current.id;
     srcRef.current = { id: null, src: null, local: false };
     useAppStore.setState((st) => ({
       audioPlayNonce: st.audioPlayNonce + 1,
@@ -1293,6 +1327,9 @@ function GlobalAudioPlayer() {
     graphRef.current?.resume();
     playOrReload(el);
   }, [toggleAudioAd]);
+
+  const togglePlayRef = useRef(null);
+  togglePlayRef.current = togglePlay;
 
   const seekTo = useCallback((sec) => {
     const el = audioRef.current;
@@ -1375,17 +1412,24 @@ function GlobalAudioPlayer() {
   // The buttons are told once and call the latest Next / Previous through a
   // ref. They used to be taken away and set again on every track change, which
   // left the lock screen without them for a moment each time a track began.
-  const sessionActionsRef = useRef({ playNext, playPrev, playOrReload });
-  sessionActionsRef.current = { playNext, playPrev, playOrReload };
+  const sessionActionsRef = useRef({ playNext, playPrev, playOrReload, controlAudioAd });
+  sessionActionsRef.current = { playNext, playPrev, playOrReload, controlAudioAd };
   useEffect(() => {
     const ms = typeof navigator !== 'undefined' ? navigator.mediaSession : undefined;
     if (!ms?.setActionHandler) return undefined;
     const el = () => audioRef.current;
     // An action a browser does not know throws; it just goes without that button.
     const set = (action, fn) => { try { ms.setActionHandler(action, fn); } catch { /* unsupported */ } };
+    // While an ad spot plays, Play and Pause are the spot's (useAudioAd).
     const handlers = {
-      play: () => { const a = el(); if (a) sessionActionsRef.current.playOrReload(a); },
-      pause: () => { el()?.pause(); },
+      play: () => {
+        if (sessionActionsRef.current.controlAudioAd('play')) return;
+        const a = el(); if (a) sessionActionsRef.current.playOrReload(a);
+      },
+      pause: () => {
+        if (sessionActionsRef.current.controlAudioAd('pause')) return;
+        el()?.pause();
+      },
       previoustrack: () => sessionActionsRef.current.playPrev(),
       nexttrack: () => sessionActionsRef.current.playNext(),
     };
@@ -1546,6 +1590,25 @@ function GlobalAudioPlayer() {
   // A phone (< 768): the menus are bottom sheets of rows (27d).
   const phone = useSyncExternalStore(subscribePhone, isPhone, () => false);
 
+  // Phones: the system Back (button or gesture) closes the full player, like any
+  // full-screen sheet on Android. Before, Back went to the page underneath with
+  // the player still open over it, and in the installed app the first Back could
+  // close the app (and the sound with it). Opening it adds a history entry (same
+  // address, marked); Back pops it. Closed another way (the arrow, a swipe), the
+  // entry is taken off again, unless a link in the player already went on to
+  // another page.
+  useEffect(() => {
+    if (!overlay || !phone) return undefined;
+    const mark = Date.now();
+    try { window.history.pushState({ ...(window.history.state || {}), audioSheet: mark }, ''); } catch { return undefined; }
+    const onPop = () => audioSetExpanded(false);
+    window.addEventListener('popstate', onPop);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      if (window.history.state?.audioSheet === mark) window.history.back();
+    };
+  }, [overlay, phone, audioSetExpanded]);
+
   // The overlay takes the focus when it opens, and gives it back to the bar's
   // open button when it closes; the page under it doesn't scroll meanwhile.
   const fullRef = useRef(null);
@@ -1564,7 +1627,10 @@ function GlobalAudioPlayer() {
       expandBtnRef.current?.focus({ preventScroll: true });
     }
     return undefined;
-  }, [overlay, audioCurrent]);
+    // On opening only: not on every new track (the next one starting while a
+    // comment was being typed took the focus away and shut the phone's keyboard).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [overlay, !!audioCurrent]);
 
   // The queue window takes the focus too, so Escape and Tab start in it.
   useEffect(() => {
@@ -1579,7 +1645,10 @@ function GlobalAudioPlayer() {
       // The routed element always asks for CORS: a host without it then still plays on
       // the plain one. On the plain one setAudioSrc decides per source.
       crossOrigin={routed ? 'anonymous' : undefined}
-      loop={repeat}
+      // "Sleep at the end of this episode" wins over Repeat: without the loop the
+      // track ends, and the ended handler stops there (with it, it faded out and
+      // started over at full volume, all night).
+      loop={repeat && sleep?.mode !== 'end'}
       style={audioCurrent ? undefined : { display: 'none' }}
     />
   );
@@ -1806,12 +1875,12 @@ function GlobalAudioPlayer() {
   const openPage = (e) => {
     if (!page) return;
     e?.stopPropagation();
-    navigate(page);
+    navigateFromPlayer(page);
     audioSetExpanded(false);
   };
   const goCreator = (e) => {
     e?.stopPropagation();
-    navigate(nowPlaying.external ? podcastPath(nowPlaying.show_id) : isVideoTrack(nowPlaying) ? `/@${nowPlaying.owner}` : `/@${nowPlaying.owner}?tab=audio`);
+    navigateFromPlayer(nowPlaying.external ? podcastPath(nowPlaying.show_id) : isVideoTrack(nowPlaying) ? `/@${nowPlaying.owner}` : `/@${nowPlaying.owner}?tab=audio`);
     audioSetExpanded(false);
   };
   const openVote = () => { if (!loggedIn) return; setVoteTarget({ author: nowPlaying.owner, permlink: post }); setShowVoteTooltip(!showVoteTooltip); };
@@ -1850,7 +1919,12 @@ function GlobalAudioPlayer() {
     </button>
   );
 
-  const pipButton = (
+  // Pop-out only where it is a window over the page: Document Picture-in-Picture,
+  // or a popup on a desktop. On a phone or tablet the popup was a separate browser
+  // tab holding a tiny player, and the app was left behind.
+  const canPip = inPip || (!phone && typeof window !== 'undefined'
+    && ('documentPictureInPicture' in window || !window.matchMedia?.('(pointer: coarse)')?.matches));
+  const pipButton = canPip && (
     <button
       type="button"
       className={cx('audio-np-pip-btn gap-tool', inPip && 'is-on')}
@@ -2027,21 +2101,35 @@ function GlobalAudioPlayer() {
     </div>
   );
 
+  // The transcript folds into the bar, except on a phone: its mini bar has no
+  // transcript button (only cover, title, hype, play), so a transcript switched
+  // on in the full player sat open over the page with no way to close it there.
+  const barTranscript = phone ? null : transcriptPanel;
+
   // ── The bar: docked at the foot of the page (desktop), the mini bar above the
   // bottom navigation (phones), design 27c. ─────────────────────────────────
   const bar = (
     <div
       ref={npRef}
-      className={cx('audio-now-playing gap-bar', isLive && 'is-live', !!transcriptPanel && 'has-panel')}
+      className={cx('audio-now-playing gap-bar', isLive && 'is-live', !!barTranscript && 'has-panel')}
       // Phones (27c + owner 2026-11-12): up opens the player, down closes it,
       // left / right go back / forward 15 s (not on a live stream).
-      onTouchStart={(e) => { const p = e.touches[0]; swipeRef.current = p && !e.target.closest?.('[role="slider"]') ? { x: p.clientX, y: p.clientY } : null; }}
+      // A touch begun on the timeline belongs to it, unless it went up or down
+      // (useTimelineScrub let it go): then it opens or closes, never skips.
+      onTouchStart={(e) => {
+        const p = e.touches[0];
+        // Scrolling the transcript's cues is not a swipe.
+        const inPanel = !!e.target.closest?.('.audio-transcript-panel');
+        swipeRef.current = p && !inPanel ? { x: p.clientX, y: p.clientY, at: Date.now(), onLine: !!e.target.closest?.('[role="slider"]') } : null;
+      }}
       onTouchEnd={(e) => {
         const from = swipeRef.current;
         swipeRef.current = null;
         const p = e.changedTouches[0];
         if (!from || !p) return;
-        const action = barSwipe(p.clientX - from.x, p.clientY - from.y, { live: isLive });
+        if (from.onLine && !scrubYieldedSince(from.at)) return;
+        let action = barSwipe(p.clientX - from.x, p.clientY - from.y, { live: isLive });
+        if (from.onLine && action !== 'open' && action !== 'close') action = null;
         if (action === 'open') toggleExpanded();
         else if (action === 'close') closePlayer();
         else if (action === 'back' || action === 'forward') {
@@ -2055,7 +2143,7 @@ function GlobalAudioPlayer() {
     >
       {swipeFlash && <span key={swipeFlash.key} className="gap-swipe-flash num" role="status">{swipeFlash.text}</span>}
       {adStrip}
-      {transcriptPanel}
+      {barTranscript}
       <div className="audio-np-content gap-bar__row">
         {/* A small x in the bar's top right corner, every size (owner 2026-11-13). */}
         <button
@@ -2206,15 +2294,18 @@ function GlobalAudioPlayer() {
         onTouchStart={overlay ? (e) => {
           const p = e.touches[0];
           let el = e.target;
-          let free = !el.closest?.('input, [role="slider"], textarea');
+          // On a timeline only once it let the touch go (a swipe, not a scrub).
+          const onLine = !!el.closest?.('[role="slider"]');
+          let free = !el.closest?.('input, textarea');
           for (; free && el && el !== e.currentTarget; el = el.parentElement) if (el.scrollTop > 0) free = false;
           if (e.currentTarget.scrollTop > 0) free = false;
-          fullSwipeRef.current = p && free ? { x: p.clientX, y: p.clientY } : null;
+          fullSwipeRef.current = p && free ? { x: p.clientX, y: p.clientY, at: Date.now(), onLine } : null;
         } : undefined}
         onTouchEnd={overlay ? (e) => {
           const from = fullSwipeRef.current;
           fullSwipeRef.current = null;
           const p = e.changedTouches[0];
+          if (from?.onLine && !scrubYieldedSince(from.at)) return;
           if (from && p && fullSwipeCollapses(p.clientX - from.x, p.clientY - from.y)) audioSetExpanded(false);
         } : undefined}
         role={overlay ? 'dialog' : undefined}
@@ -2230,7 +2321,7 @@ function GlobalAudioPlayer() {
               </button>
             )}
             {!nowPlaying.external && nowPlaying.playlist_id && nowPlaying.playlist_name && (
-              <button type="button" className="gap-from" onClick={() => { navigate(`/playlist/${nowPlaying.playlist_id}`); audioSetExpanded(false); }}>
+              <button type="button" className="gap-from" onClick={() => { navigateFromPlayer(`/playlist/${nowPlaying.playlist_id}`); audioSetExpanded(false); }}>
                 <span className="gap-from__mark" aria-hidden="true"><Icon name="album" size={16} /></span>
                 <span className="gap-from__text">{t('audio.player.playingFrom', { name: nowPlaying.playlist_name })}</span>
               </button>
@@ -2542,7 +2633,7 @@ function GlobalAudioPlayer() {
                   <div className="audio-np-tags">
                     {npMantecurated && <span className="audio-np-curated-badge"><img src={mantequillaLogo} alt="" /> {t('audio.player.curated')}</span>}
                     {npTags.filter(tag => tag !== 'mantecurated').slice(0, 8).map(tag => (
-                      <button type="button" key={tag} className="audio-np-tag" onClick={() => { navigate(`/audio?tag=${encodeURIComponent(tag)}`); audioSetExpanded(false); }}>#{tag}</button>
+                      <button type="button" key={tag} className="audio-np-tag" onClick={() => { navigateFromPlayer(`/audio?tag=${encodeURIComponent(tag)}`); audioSetExpanded(false); }}>#{tag}</button>
                     ))}
                   </div>
                 )}
@@ -2557,7 +2648,7 @@ function GlobalAudioPlayer() {
                   <button
                     type="button"
                     className="audio-np-body audio-np-body--link"
-                    onClick={() => { navigate(episodePath(nowPlaying._id)); audioSetExpanded(false); }}
+                    onClick={() => { navigateFromPlayer(episodePath(nowPlaying._id)); audioSetExpanded(false); }}
                     title={t('audio.podcasts.openEpisode')}
                   >
                     {nowPlaying.summary} <span className="audio-np-more">{t('audio.podcasts.showNotes')} →</span>

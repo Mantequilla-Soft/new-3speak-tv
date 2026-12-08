@@ -109,16 +109,25 @@ export const SKIP_FORWARD = 10;
 // up opens the full player, down closes the player. On the full player: down
 // collapses it again. A swipe has to travel a fair way and mostly in one
 // direction, so a tap, a wobble or a scroll does not count.
+// Tolerant where a mistake costs nothing, strict where it does (owner
+// 2026-12-08: a swipe up to open the player sometimes moved the track): a thumb
+// swiping up draws an arc, so anything that goes up a fair way opens the player,
+// even at a slant. Only a flat sideways swipe skips, and only a clear one
+// downwards closes (that also clears the queue).
 export const SWIPE_SKIP = 15;
 export const SWIPE_MIN_X = 48;
 export const SWIPE_MIN_Y = 32;
+// The most a sideways swipe may rise or fall and still skip.
+export const SWIPE_SKIP_MAX_Y = 24;
+export const SWIPE_CLOSE_Y = 48;
 
 /** What a swipe on the bar means: 'back' | 'forward' | 'open' | 'close' | null. */
 export function barSwipe(dx, dy, { live = false } = {}) {
   const ax = Math.abs(dx);
   const ay = Math.abs(dy);
-  if (ax >= SWIPE_MIN_X && ax > ay * 1.5) return live ? null : (dx < 0 ? 'back' : 'forward');
-  if (ay >= SWIPE_MIN_Y && ay > ax) return dy < 0 ? 'open' : 'close';
+  if (dy <= -SWIPE_MIN_Y && ay * 2 >= ax) return 'open';
+  if (ax >= SWIPE_MIN_X && ay <= SWIPE_SKIP_MAX_Y && ax >= ay * 3) return live ? null : (dx < 0 ? 'back' : 'forward');
+  if (dy >= SWIPE_CLOSE_Y && ay > ax * 1.5) return 'close';
   return null;
 }
 

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAppStore } from '../lib/store';
 import { rememberAdSeenFor } from '../lib/adBreak';
 import { requestAudioAd, reportAudioAdHeard } from '../lib/audioAd';
-import { pageAway, onPageAwayChange } from '../utils/pageAway';
+import { pageAway, onPageAwayChange, canHandOffAudioAway } from '../utils/pageAway';
 
 /**
  * Spoken ticker spots in the global audio player (lib/audioAd.js).
@@ -31,17 +31,25 @@ const REWIND_WITHIN_S = 3;
 
 // Screen locked or app in the background (utils/pageAway.js): nothing may
 // interrupt the track there. A pause loses the lock screen's player (it shows
-// nothing playing), a phone only lets background audio go on in the element that
-// already plays (a spot has its own element), and on iPhone the track can't start
-// again without a tap. So:
+// nothing playing), and a page that goes quiet in the background can be put to
+// sleep before the next sound starts. So:
 // - a track that starts while the listener is away (the next one in the queue
 //   with the screen locked) asks for no spot at all;
 // - its opening is never held, and going away during a hold lets it go on at once
 //   (not after the hold's timer, which a hidden page runs late);
-// - a spot that comes due then is passed over for this track (the next asks again);
-// - going away while a spot plays ends the spot there (not reported as heard) and
-//   the track goes on.
+// - a spot that comes due then is passed over for this track (the next asks again).
+// A spot that already plays when the listener locks the screen plays on to its
+// end, and the track goes on after it (owner 2026-12-08: it used to be cut off).
+// The page stays awake while the spot sounds, and the track starts again inside
+// the spot's last moments. Not on an iPhone or iPad (canHandOffAudioAway): a
+// paused track there can't start again without a tap, so the spot ends at once
+// (not reported as heard) and the track goes on.
 const hidden = pageAway;
+// With the screen locked, the track takes over this close to the spot's end: a
+// hidden page can hold the `ended` event back until the screen comes on (the
+// queue's hand-over in GlobalAudioPlayer has the same rule), while a tick of the
+// playing spot proves the page is awake.
+const AWAY_END_EARLY_S = 0.6;
 
 // Outside episodes carry spots too. One whose link names a 3Speak post
 // (lib/podcasts.js threeSpeakPost, the same check that gives it votes and comments)
@@ -92,8 +100,11 @@ export default function useAudioAd(audioRef, track, elementKey) {
       cur.held = true;
       main.pause();
     };
+    // The element as it is now: the player may have swapped it (Web Audio) during
+    // the hold, and the old one is retired.
     const resumeHeld = () => {
-      if (cur.held && !cur.active && !cur.done && main) { cur.held = false; main.play().catch(() => {}); }
+      const m = audioRef.current;
+      if (cur.held && !cur.active && !cur.done && m) { cur.held = false; m.play().catch(() => {}); }
     };
     let timer = null;
     const release = () => {
@@ -129,6 +140,7 @@ export default function useAudioAd(audioRef, track, elementKey) {
     return () => {
       stopAway();
       release();
+      cur.stopBack?.();
       cur.done = true;
       cur.active = false;
       if (cur.el) { try { cur.el.pause(); cur.el.removeAttribute('src'); cur.el.load(); } catch { /* gone */ } }
@@ -155,7 +167,22 @@ export default function useAudioAd(audioRef, track, elementKey) {
       setPhase('idle');
       if (heard) { setHeard(true); reportAudioAdHeard(spot.shownUrl); }
       if (main.currentTime > cur.resumeAt && main.currentTime - cur.resumeAt < REWIND_WITHIN_S) main.currentTime = cur.resumeAt;
-      if (wasPlaying) main.play().catch(() => {});
+      if (wasPlaying) {
+        main.play().catch((err) => {
+          if (err?.name === 'AbortError') return; // a new load or a pause came first
+          // Refused (the phone didn't let it start in the background): the lock
+          // screen shows Play, and the track goes on once the listener is back.
+          setPlaying(false);
+          if (!hidden()) return;
+          cur.stopBack?.();
+          cur.stopBack = onPageAwayChange(() => {
+            if (hidden()) return;
+            cur.stopBack?.();
+            cur.stopBack = null;
+            if (s.current === cur && main.paused && audioRef.current === main) main.play().catch(() => {});
+          });
+        });
+      }
     };
 
     const begin = (at) => {
@@ -208,12 +235,18 @@ export default function useAudioAd(audioRef, track, elementKey) {
 
     const onAdPlay = () => { if (cur.active) { cur.started = true; setPhase('playing'); setPlaying(true); } };
     const onAdPause = () => { if (cur.active && !ad.ended) { setPhase('paused'); setPlaying(false); } };
-    const onAdTime = () => { cur.lastProgressAt = Date.now(); };
+    const onAdTime = () => {
+      cur.lastProgressAt = Date.now();
+      // Screen locked: the track takes over in the spot's last moments (see the top).
+      if (cur.active && !ad.paused && hidden() && Number.isFinite(ad.duration) && ad.duration > 0
+        && ad.duration - ad.currentTime <= AWAY_END_EARLY_S) finish(true);
+    };
     const onAdEnded = () => finish(true);
     const onAdError = () => finish(false);
 
-    // Away while the spot plays: it ends there and the track goes on (see the top).
-    const stopAway = onPageAwayChange(() => { if (cur.active && hidden()) finish(false); });
+    // Away while the spot plays: it plays on, except where the track couldn't start
+    // again afterwards (see the top).
+    const stopAway = onPageAwayChange(() => { if (cur.active && hidden() && !canHandOffAudioAway()) finish(false); });
 
     // A spot that stops making progress while it should be playing is dropped.
     const watchdog = setInterval(() => {
@@ -258,6 +291,22 @@ export default function useAudioAd(audioRef, track, elementKey) {
     return true;
   }, []);
 
+  /**
+   * 'play' or 'pause' of the spot, for the lock screen and headphones (their
+   * Pause used to pause the already paused track, and the spot played on), and
+   * for whatever else stops the player (another video starting, the sleep
+   * timer). A pause also lets go of a held opening, so the track doesn't start
+   * by itself once the answer is in. False when no spot runs.
+   */
+  const control = useCallback((action) => {
+    const cur = s.current;
+    if (action === 'pause') cur.held = false;
+    if (!cur.active || !cur.el) return false;
+    if (action === 'pause') cur.el.pause();
+    else if (cur.el.paused) cur.el.play().catch(() => {});
+    return true;
+  }, []);
+
   return {
     active: phase !== 'idle',
     playing: phase === 'playing',
@@ -265,6 +314,7 @@ export default function useAudioAd(audioRef, track, elementKey) {
     // After the spot: what the "Find out more" card shows, until the track changes.
     heardSpot: heard && phase === 'idle' ? spot : null,
     toggle,
+    control,
   };
 }
 

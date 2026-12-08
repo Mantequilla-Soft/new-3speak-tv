@@ -111,7 +111,8 @@
     "repeat": "Diesen Track wiederholen",
     "sleepMinutesShort": "{{minutes}} Min.",
     "swipeUp": "Nach oben wischen für den Player",
-    "commentAt": "Kommentar bei {{time}}…"
+    "commentAt": "Kommentar bei {{time}}…",
+    "playFailed": "Dieser Titel konnte nicht abgespielt werden. Versuch es noch einmal oder wähle einen anderen."
   },
   "share": {
     "failed": "Fehlgeschlagen",

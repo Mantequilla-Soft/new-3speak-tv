@@ -113,7 +113,8 @@
     "repeat": "Repetir esta faixa",
     "sleepMinutesShort": "{{minutes}} min",
     "swipeUp": "Deslize para cima para abrir o player",
-    "commentAt": "Comentar em {{time}}…"
+    "commentAt": "Comentar em {{time}}…",
+    "playFailed": "Não foi possível reproduzir esta faixa. Tente de novo ou escolha outra."
   },
   "share": {
     "failed": "Falhou",

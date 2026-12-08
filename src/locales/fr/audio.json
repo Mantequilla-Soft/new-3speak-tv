@@ -113,7 +113,8 @@
     "repeat": "Répéter ce titre",
     "sleepMinutesShort": "{{minutes}} min",
     "swipeUp": "Balayez vers le haut pour le lecteur",
-    "commentAt": "Commenter à {{time}}…"
+    "commentAt": "Commenter à {{time}}…",
+    "playFailed": "Impossible de lire cette piste. Réessaie ou choisis-en une autre."
   },
   "share": {
     "failed": "Échec",

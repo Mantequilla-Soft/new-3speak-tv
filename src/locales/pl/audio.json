@@ -115,7 +115,8 @@
     "repeat": "Powtarzaj ten utwór",
     "sleepMinutesShort": "{{minutes}} min",
     "swipeUp": "Przesuń w górę, aby otworzyć odtwarzacz",
-    "commentAt": "Komentarz przy {{time}}…"
+    "commentAt": "Komentarz przy {{time}}…",
+    "playFailed": "Nie udało się odtworzyć tego utworu. Spróbuj ponownie lub wybierz inny."
   },
   "share": {
     "failed": "Błąd",
