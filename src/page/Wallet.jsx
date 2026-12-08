@@ -47,6 +47,7 @@ function Wallet() {
   const { user: currentUser } = useAppStore();
   const { user } = useParams();
   const own = !!user && currentUser === user;
+  const showPro = ENABLE_SUBS && own;
   const navigate = useNavigate();
   const [showTransferModal, setShowTransferModal] = useState(false);
   const [showReceive, setShowReceive] = useState(false);
@@ -359,91 +360,100 @@ function Wallet() {
             </section>
           )}
 
-          <section className="wallet-v2__balances" aria-label={t('wallet.assets')}>
-            {cards.map((c) => (
-              <div key={c.id} className="wallet-v2__coin">
-                <div className="wallet-v2__coin-head">
-                  <span className="wallet-v2__sym">{c.icon ? <Icon name={c.icon} size={18} /> : c.sym}</span>
-                  <div className="wallet-v2__coin-name">
-                    <b>{c.name}</b>
-                    <span className="wallet-v2__coin-amt is-narrow num">{isLoading ? <span className="v2-skeleton is-line" aria-hidden /> : c.amount}</span>
+          {/* Two columns from here: the assets, their actions and Activity on the left;
+              3Speak Pro (own wallet) at the top of the right column, beside the assets,
+              with the side cards under it (owner 2026-12-06). On a phone it is one
+              column again, ordered assets, actions, Pro, Activity, cards. */}
+          <div className={cx('wallet-v2__grid', showPro && 'has-pro')}>
+            <div className="wallet-v2__main">
+              <section className="wallet-v2__balances" aria-label={t('wallet.assets')}>
+                {cards.map((c) => (
+                  <div key={c.id} className="wallet-v2__coin">
+                    <div className="wallet-v2__coin-head">
+                      <span className="wallet-v2__sym">{c.icon ? <Icon name={c.icon} size={18} /> : c.sym}</span>
+                      <div className="wallet-v2__coin-name">
+                        <b>{c.name}</b>
+                        <span className="wallet-v2__coin-amt is-narrow num">{isLoading ? <span className="v2-skeleton is-line" aria-hidden /> : c.amount}</span>
+                      </div>
+                      {own && c.send && (
+                        <IconButton icon="send" size={32} variant="ghost" label={`${t('wallet.transfer')} ${c.name}`} onClick={() => handleTransfer(c.send)} className="wallet-v2__coin-send" />
+                      )}
+                    </div>
+                    <div className="wallet-v2__coin-usd">{isLoading ? <span className="v2-skeleton is-line" aria-hidden /> : usd(c.value)}</div>
+                    <div className="wallet-v2__coin-amt is-wide num">{isLoading ? '' : c.amount}</div>
                   </div>
-                  {own && c.send && (
-                    <IconButton icon="send" size={32} variant="ghost" label={`${t('wallet.transfer')} ${c.name}`} onClick={() => handleTransfer(c.send)} className="wallet-v2__coin-send" />
-                  )}
-                </div>
-                <div className="wallet-v2__coin-usd">{isLoading ? <span className="v2-skeleton is-line" aria-hidden /> : usd(c.value)}</div>
-                <div className="wallet-v2__coin-amt is-wide num">{isLoading ? '' : c.amount}</div>
-              </div>
-            ))}
-            <PointsTile info={pointsInfo} own={own} onSend={pointsSend ? () => handleTransfer('POINTS') : null} onShowHistory={showPointsHistory}
-              defaultOpen={searchParams.get('points') === 'open'} loading={pointsLoading} />
-          </section>
+                ))}
+                <PointsTile info={pointsInfo} own={own} onSend={pointsSend ? () => handleTransfer('POINTS') : null} onShowHistory={showPointsHistory}
+                  defaultOpen={searchParams.get('points') === 'open'} loading={pointsLoading} />
+              </section>
 
-          <section className="wallet-v2__ops" aria-label={t('walletOps.actions.aria')}>
-            {opActs.map((a) => (
-              <Button key={a.id} variant="secondary" size={40} icon={a.icon} onClick={() => setOpMode(a.id)}>
-                {t(`walletOps.actions.${a.id}`)}
-              </Button>
-            ))}
-            {/* The curator page: votes, curation rewards, found-it-early badges. */}
-            <Button as={Link} to={`/curation/${user}`} variant="secondary" size={40} icon="how_to_vote">
-              {t('curation.page.open')}
-            </Button>
-          </section>
+              <section className="wallet-v2__ops" aria-label={t('walletOps.actions.aria')}>
+                {opActs.map((a) => (
+                  <Button key={a.id} variant="secondary" size={40} icon={a.icon} onClick={() => setOpMode(a.id)}>
+                    {t(`walletOps.actions.${a.id}`)}
+                  </Button>
+                ))}
+                {/* The curator page: votes, curation rewards, found-it-early badges. */}
+                <Button as={Link} to={`/curation/${user}`} variant="secondary" size={40} icon="how_to_vote">
+                  {t('curation.page.open')}
+                </Button>
+              </section>
 
-          <div className="wallet-v2__grid">
-            <TrxHistory
-              user={user} onLoaded={onLoaded} points={pointsInfo} filter={activityFilter} onFilter={setActivityFilter}
-              pending={ops ? <WalletPending user={user} state={ops} own={own} onChanged={refreshAll} /> : null}
-              pendingCount={pendingCount(ops)} />
-            <aside className="wallet-v2__side">
-              {pointsInfo && <PointsDoubleBanner />}
-              {/* The weekly quests are the signed-in account's own. */}
-              {own && pointsInfo && <PointsQuests user={user} />}
-              <div className="wallet-v2__card">
-                <div className="wallet-v2__card-head">
-                  <b>{t('wallet.earnings.title')}</b>
-                  {txns && <span className="money">{usd(earned)}</span>}
-                </div>
-                <div className="wallet-v2__bars" aria-hidden>
-                  {bars.map((v, i) => (
-                    <div key={i} className={cx('wallet-v2__ebar', i === BAR_COUNT - 1 && 'is-now', !v && 'is-empty')}
-                      style={{ height: barMax > 0 && v > 0 ? `${Math.max(8, (v / barMax) * 100)}%` : undefined }} />
-                  ))}
-                </div>
-                {txns
-                  ? <div className="wallet-v2__card-sub">{t('wallet.earnings.sub')}</div>
-                  : <div className="wallet-v2__card-sub" aria-busy="true" aria-label={t('common.status.loading')}><span className="v2-skeleton is-line" /></div>}
-              </div>
-              {/* Share & earn: what your share links earned, opens /share-earn. */}
-              {own && <ShareEarningsTile user={user} />}
-              {!rc && user && !IS_VSC_TESTNET && rcDoneFor !== user && (
-                <div className="wallet-v2__card wallet-v2__card-skel" aria-busy="true" aria-label={t('common.status.loading')}>
-                  <div className="wallet-v2__card-head">
-                    <span className="v2-skeleton is-line wallet-v2__card-skel-title" />
-                    <span className="v2-skeleton is-line wallet-v2__card-skel-pct" />
-                  </div>
-                  <div className="v2-skeleton wallet-v2__card-skel-bar" />
-                  <div className="wallet-v2__card-sub"><span className="v2-skeleton is-line" /></div>
-                </div>
-              )}
-              {rc && (
+              <TrxHistory
+                user={user} onLoaded={onLoaded} points={pointsInfo} filter={activityFilter} onFilter={setActivityFilter}
+                pending={ops ? <WalletPending user={user} state={ops} own={own} onChanged={refreshAll} /> : null}
+                pendingCount={pendingCount(ops)} />
+            </div>
+            <div className="wallet-v2__right">
+              {/* data-no-dither: no dither animation on the Pro panel's loading boxes and
+                  avatars, it sits right beside the balances and drew the eye (owner 2026-12-06). */}
+              {showPro && <div id="pro" className="wallet-v2__pro" data-no-dither><ProPlansPanel /></div>}
+              <aside className="wallet-v2__side">
+                {pointsInfo && <PointsDoubleBanner />}
+                {/* The weekly quests are the signed-in account's own. */}
+                {own && pointsInfo && <PointsQuests user={user} />}
                 <div className="wallet-v2__card">
                   <div className="wallet-v2__card-head">
-                    <b>{t('wallet.rc.title')}</b>
-                    <span className="wallet-v2__rc-pct num">{Math.round(rc.pct)}%</span>
+                    <b>{t('wallet.earnings.title')}</b>
+                    {txns && <span className="money">{usd(earned)}</span>}
                   </div>
-                  <div className="wallet-v2__rc"><span style={{ width: `${rc.pct}%` }} /></div>
-                  <div className="wallet-v2__card-sub">
-                    {rc.posts != null ? t('wallet.rc.posts', { count: rc.posts }) : t('wallet.rc.sub')}
+                  <div className="wallet-v2__bars" aria-hidden>
+                    {bars.map((v, i) => (
+                      <div key={i} className={cx('wallet-v2__ebar', i === BAR_COUNT - 1 && 'is-now', !v && 'is-empty')}
+                        style={{ height: barMax > 0 && v > 0 ? `${Math.max(8, (v / barMax) * 100)}%` : undefined }} />
+                    ))}
                   </div>
+                  {txns
+                    ? <div className="wallet-v2__card-sub">{t('wallet.earnings.sub')}</div>
+                    : <div className="wallet-v2__card-sub" aria-busy="true" aria-label={t('common.status.loading')}><span className="v2-skeleton is-line" /></div>}
                 </div>
-              )}
-            </aside>
+                {/* Share & earn: what your share links earned, opens /share-earn. */}
+                {own && <ShareEarningsTile user={user} />}
+                {!rc && user && !IS_VSC_TESTNET && rcDoneFor !== user && (
+                  <div className="wallet-v2__card wallet-v2__card-skel" aria-busy="true" aria-label={t('common.status.loading')}>
+                    <div className="wallet-v2__card-head">
+                      <span className="v2-skeleton is-line wallet-v2__card-skel-title" />
+                      <span className="v2-skeleton is-line wallet-v2__card-skel-pct" />
+                    </div>
+                    <div className="v2-skeleton wallet-v2__card-skel-bar" />
+                    <div className="wallet-v2__card-sub"><span className="v2-skeleton is-line" /></div>
+                  </div>
+                )}
+                {rc && (
+                  <div className="wallet-v2__card">
+                    <div className="wallet-v2__card-head">
+                      <b>{t('wallet.rc.title')}</b>
+                      <span className="wallet-v2__rc-pct num">{Math.round(rc.pct)}%</span>
+                    </div>
+                    <div className="wallet-v2__rc"><span style={{ width: `${rc.pct}%` }} /></div>
+                    <div className="wallet-v2__card-sub">
+                      {rc.posts != null ? t('wallet.rc.posts', { count: rc.posts }) : t('wallet.rc.sub')}
+                    </div>
+                  </div>
+                )}
+              </aside>
+            </div>
           </div>
-
-          {ENABLE_SUBS && own && <div id="pro" className="wallet-v2__pro"><ProPlansPanel /></div>}
         </>
       )}
 

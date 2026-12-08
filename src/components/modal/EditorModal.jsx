@@ -44,7 +44,7 @@ const audioToast = toastIn('Audio');
 // other than 9:16 is posted as a normal video, a 9:16 one as a Short.
 // `episode` ({ url, title, cover, durationSec }, the audio page's "Video podcast",
 // mode 'audio'): opens the editor's video podcast on that published episode.
-function EditorModal({ isOpen, onClose, videoUrl, videoName, videoType, clipStart, clipEnd, originalAuthor, originalPermlink, originalShortPermlink, remixChain, videoFile, mode = 'video', audioFile = null, audioTrackId = null, sound = null, aspect = null, episode = null, teaser = null }) {
+function EditorModal({ isOpen, onClose, videoUrl, videoName, videoType, clipStart, clipEnd, originalAuthor, originalPermlink, originalShortPermlink, remixChain, videoFile, mode = 'video', audioFile = null, audioTrackId = null, sound = null, aspect = null, episode = null, teaser = null, onVideoResult = null }) {
   const audioMode = mode === 'audio';
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -189,6 +189,26 @@ function EditorModal({ isOpen, onClose, videoUrl, videoName, videoType, clipStar
       }
     };
 
+    // An own Short opened from its Edit dialog ("Shorts editor"): the render is
+    // handed back as a File and replaces that Short's video, nothing is posted.
+    const handleVideoResult = async ({ outputUrl }) => {
+      if (!outputUrl) return;
+      try {
+        setRenderStatus('preparing');
+        const res = await fetch(outputUrl);
+        if (!res.ok) throw new Error(`Failed to fetch the edited video: ${res.status}`);
+        const contentType = res.headers.get('content-type') || '';
+        if (contentType.startsWith('text/')) throw new Error(`Expected video but got ${contentType}`);
+        const blob = await res.blob();
+        const file = new File([blob], 'edited-short.mp4', { type: blob.type.startsWith('video/') ? blob.type : 'video/mp4' });
+        handleClose({ confirmed: true });
+        onVideoResult(file);
+      } catch (err) {
+        console.error('[EditorModal] Video hand-back failed:', err);
+        setRenderStatus('post-error');
+      }
+    };
+
     const handleMessage = (event) => {
       // Validate origin
       try {
@@ -248,6 +268,10 @@ function EditorModal({ isOpen, onClose, videoUrl, videoName, videoType, clipStar
               mediaType: videoType || 'video'
             };
             if (clipStart != null) msg.clipStart = clipStart;
+            // An own Short to edit: the whole video from its start. A range also
+            // keeps the editor from asking how to remix it (that picker is for
+            // somebody else's video).
+            else if (onVideoResult) msg.clipStart = 0;
             if (clipEnd != null) msg.clipEnd = clipEnd;
             if (originalAuthor) msg.parentAuthor = originalAuthor;
             if (originalPermlink) msg.parentPermlink = originalPermlink;
@@ -309,6 +333,10 @@ function EditorModal({ isOpen, onClose, videoUrl, videoName, videoType, clipStar
         }
 
         case 'post-to-3speak':
+          if (onVideoResult && !audioMode) {
+            handleVideoResult(data);
+            break;
+          }
           // The audio editor's video podcast, and any video project that is not
           // 9:16 (format.short false): a normal 3Speak video, no story choice
           if (editorPostKind(data) === 'video' && (!audioMode || data.mediaType === 'video')) {
@@ -418,7 +446,7 @@ function EditorModal({ isOpen, onClose, videoUrl, videoName, videoType, clipStar
 
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, [isOpen, resolvedUrl, videoUrl, videoName, videoType, clipStart, clipEnd, sendToEditor, videoFile, audioMode, audioFile, audioTrackId, sound, episode, t]);
+  }, [isOpen, resolvedUrl, videoUrl, videoName, videoType, clipStart, clipEnd, sendToEditor, videoFile, audioMode, audioFile, audioTrackId, sound, episode, onVideoResult, t]);
 
   // While the editor is open, keys must not reach the page behind it (the
   // shorts page plays/pauses on Space and switches videos on the arrow keys).
@@ -773,7 +801,7 @@ function EditorModal({ isOpen, onClose, videoUrl, videoName, videoType, clipStar
           {resolvedUrl && (!landscape || landscapeAllowed) && (
             <iframe
               ref={iframeRef}
-              src={editorUrlWithLang(`${resolvedUrl}?compact=true${audioMode ? '&mode=audio' : editorAspect(aspect) ? `&aspect=${encodeURIComponent(editorAspect(aspect))}` : ''}`, openLang)}
+              src={editorUrlWithLang(`${resolvedUrl}?compact=true${audioMode ? '&mode=audio' : editorAspect(aspect) ? `&aspect=${encodeURIComponent(editorAspect(aspect))}` : ''}${onVideoResult && !audioMode ? '&use=video' : ''}`, openLang)}
               className="editor-iframe"
               allow="cross-origin-isolated; camera; microphone; fullscreen"
               allowFullScreen

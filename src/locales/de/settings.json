@@ -108,6 +108,10 @@
       "reblogs": {
         "title": "Reblogs",
         "desc": "Wenn jemand deinen Post rebloggt."
+      },
+      "chat": {
+        "title": "Chat-Nachrichten",
+        "desc": "Wenn dir jemand im Chat schreibt."
       }
     },
     "groups": {
@@ -211,6 +215,14 @@
     "privateMode": {
       "title": "Privater Modus",
       "desc": "Dein Land aus den Statistiken der Creator heraushalten. Wir speichern deine IP-Adresse nie."
+    },
+    "safeSearch": {
+      "title": "Sichere Suche",
+      "desc": "Videos zu heiklen Themen aus Suche, Themenseiten und Mehr davon heraushalten"
+    },
+    "kidsSafe": {
+      "title": "Nur kindgerechte Videos",
+      "desc": "Suche, Themenseiten und Mehr davon zeigen nur Videos, die als kindgerecht eingestuft sind"
     }
   },
   "about": {

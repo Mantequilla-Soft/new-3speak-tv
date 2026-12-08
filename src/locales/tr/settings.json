@@ -108,6 +108,10 @@
       "reblogs": {
         "title": "Reblog'lar",
         "desc": "Biri gönderini reblog yaptığında."
+      },
+      "chat": {
+        "title": "Sohbet mesajları",
+        "desc": "Biri sana sohbette yazdığında."
       }
     },
     "groups": {
@@ -211,6 +215,14 @@
     "privateMode": {
       "title": "Gizli mod",
       "desc": "Ülkeni içerik üreticilerinin istatistiklerinin dışında tut. IP adresini asla saklamayız."
+    },
+    "safeSearch": {
+      "title": "Güvenli arama",
+      "desc": "Hassas konulardaki videoları aramanın, konu sayfalarının ve Benzer videolar bölümünün dışında tutar"
+    },
+    "kidsSafe": {
+      "title": "Yalnızca çocuklara uygun videolar",
+      "desc": "Arama, konu sayfaları ve Benzer videolar yalnızca çocuklar için güvenli olarak işaretlenen videoları gösterir"
     }
   },
   "about": {

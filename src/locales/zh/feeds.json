@@ -168,5 +168,58 @@
     "emptyLive": "现在没有人在直播。",
     "recentStreams": "最近的直播",
     "emptyGroups": "本周还没有群组动态。"
+  },
+  "videoIndex": {
+    "chaptersBadge": "章节",
+    "smartTab": "智能",
+    "smartHint": "按内容找到的视频，不限语言",
+    "smartHeading": "按内容找到",
+    "moreOnTopic": "这个话题的更多内容",
+    "sort": {
+      "label": "排序",
+      "relevance": "最佳匹配",
+      "newest": "最新",
+      "oldest": "最早"
+    },
+    "filters": {
+      "topic": "话题",
+      "format": "类型",
+      "language": "语言",
+      "country": "国家",
+      "chapters": "有章节",
+      "clear": "清除筛选"
+    },
+    "empty": "没有符合这些筛选条件的视频",
+    "error": "搜索没有加载出来。请稍后再试。",
+    "rateLimited": "搜索次数有点多。请过一分钟再试。",
+    "endOfList": "这个列表就到这里了。添加筛选条件可以看到其他视频。",
+    "formats": {
+      "tutorial": "教程",
+      "gameplay": "游戏实况",
+      "interview": "访谈",
+      "talking-head": "对镜头讲话",
+      "vlog": "Vlog",
+      "music-performance": "音乐表演",
+      "music-video": "音乐视频",
+      "documentary": "纪录片",
+      "presentation": "演示",
+      "screencast": "屏幕录制",
+      "animation": "动画",
+      "compilation": "合集",
+      "livestream-rec": "直播回放",
+      "short": "短片"
+    },
+    "topicPage": {
+      "title": "{{topic}}视频",
+      "intro": "3Speak 上关于{{topic}}的最新视频，每个都附有简短摘要。",
+      "otherTopics": "话题"
+    },
+    "explore": {
+      "title": "探索",
+      "intro": "来自 3Speak 各处的视频，每个都附有简短摘要。",
+      "country": "来自{{country}}的视频",
+      "language": "{{language}}视频",
+      "author": "@{{author}} 的视频"
+    }
   }
 }

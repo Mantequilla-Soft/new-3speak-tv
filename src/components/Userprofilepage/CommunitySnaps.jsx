@@ -29,6 +29,7 @@ import CommentVoteTooltip from '../tooltip/CommentVoteTooltip';
 import ReportModal from '../modal/ReportModal';
 import { useTranslation } from 'react-i18next';
 import './CommunitySnaps.scss';
+import RawHtml from '../common/RawHtml';
 
 // Every toast from this module is headed "Post"; the message becomes the
 // line under it. See utils/toast.js.
@@ -161,11 +162,11 @@ function SnapBody({ body, maxVh = 0.33, onReadMore }) {
   const clamped = overflowing && !expanded;
   return (
     <div className="snap-body-wrap">
-      <div
+      <RawHtml
         ref={ref}
         className={`snap-body markdown-body${clamped ? ' clamped' : ''}`}
         style={{ '--snap-clamp': `${maxVh * 100}vh` }}
-        dangerouslySetInnerHTML={{ __html: html }}
+        html={html}
       />
       {overflowing && (
         <button type="button" className="snap-readmore" onClick={onReadMore || (() => setExpanded((e) => !e))}>
@@ -278,7 +279,7 @@ function SnapComment({ comment }) {
         <Link to={`/@${comment.author}`} className="snap-comment-author">@{comment.author}</Link>
         <span className="snap-comment-time">{hiveTime(comment.created)}</span>
       </div>
-      <div className="snap-comment-body markdown-body" dangerouslySetInnerHTML={{ __html: html }} />
+      <RawHtml className="snap-comment-body markdown-body" html={html} />
       {comment.onChain !== false && pollFromMeta(comment.json_metadata) && (
         <PollCard snap={{ owner: comment.author, permlink: comment.permlink, poll: pollFromMeta(comment.json_metadata) }} />
       )}

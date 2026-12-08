@@ -285,5 +285,15 @@
     "region": "Link del creator",
     "dismiss": "Chiudi",
     "opensNewTab": "Si apre in una nuova scheda"
+  },
+  "about": {
+    "tab": "Info",
+    "title": "Informazioni su questo video",
+    "keyPoints": "Punti chiave",
+    "mentioned": "Citati nel video",
+    "countries": "Paesi",
+    "searchFor": "Cerca {{name}}",
+    "originalTitle": "Titolo originale: {{title}}",
+    "related": "Video simili"
   }
 }

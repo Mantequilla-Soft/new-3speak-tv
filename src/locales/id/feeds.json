@@ -168,5 +168,58 @@
     "emptyLive": "Tidak ada yang sedang live saat ini.",
     "recentStreams": "Siaran terbaru",
     "emptyGroups": "Belum ada aktivitas grup minggu ini."
+  },
+  "videoIndex": {
+    "chaptersBadge": "Bab",
+    "smartTab": "Pintar",
+    "smartHint": "Video yang ditemukan berdasarkan isinya, dalam bahasa apa pun",
+    "smartHeading": "Ditemukan berdasarkan isinya",
+    "moreOnTopic": "Lainnya tentang topik ini",
+    "sort": {
+      "label": "Urutkan",
+      "relevance": "Paling cocok",
+      "newest": "Terbaru",
+      "oldest": "Terlama"
+    },
+    "filters": {
+      "topic": "Topik",
+      "format": "Format",
+      "language": "Bahasa",
+      "country": "Negara",
+      "chapters": "Dengan bab",
+      "clear": "Hapus filter"
+    },
+    "empty": "Tidak ada video yang cocok dengan filter ini",
+    "error": "Pencarian gagal dimuat. Coba lagi sebentar lagi.",
+    "rateLimited": "Kamu sudah banyak sekali mencari. Coba lagi dalam satu menit.",
+    "endOfList": "Daftar ini cuma sampai di sini. Tambahkan filter untuk melihat video lain.",
+    "formats": {
+      "tutorial": "Tutorial",
+      "gameplay": "Gameplay",
+      "interview": "Wawancara",
+      "talking-head": "Bicara ke kamera",
+      "vlog": "Vlog",
+      "music-performance": "Penampilan musik",
+      "music-video": "Video musik",
+      "documentary": "Dokumenter",
+      "presentation": "Presentasi",
+      "screencast": "Rekaman layar",
+      "animation": "Animasi",
+      "compilation": "Kompilasi",
+      "livestream-rec": "Rekaman siaran live",
+      "short": "Klip pendek"
+    },
+    "topicPage": {
+      "title": "Video {{topic}}",
+      "intro": "Video terbaru tentang {{topic}} di 3Speak, masing-masing dengan ringkasan singkat.",
+      "otherTopics": "Topik"
+    },
+    "explore": {
+      "title": "Jelajahi",
+      "intro": "Video dari seluruh 3Speak, masing-masing dengan ringkasan singkat.",
+      "country": "Video dari {{country}}",
+      "language": "Video berbahasa {{language}}",
+      "author": "Video dari @{{author}}"
+    }
   }
 }

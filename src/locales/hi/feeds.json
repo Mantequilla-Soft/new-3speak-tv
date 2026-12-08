@@ -176,5 +176,58 @@
     "emptyLive": "अभी कोई लाइव नहीं है।",
     "recentStreams": "हाल की स्ट्रीम",
     "emptyGroups": "इस हफ़्ते अभी कोई ग्रुप गतिविधि नहीं।"
+  },
+  "videoIndex": {
+    "chaptersBadge": "चैप्टर",
+    "smartTab": "स्मार्ट",
+    "smartHint": "विषय के हिसाब से मिले वीडियो, किसी भी भाषा में",
+    "smartHeading": "विषय के हिसाब से मिले",
+    "moreOnTopic": "इस विषय पर और",
+    "sort": {
+      "label": "क्रम",
+      "relevance": "सबसे सही",
+      "newest": "सबसे नए",
+      "oldest": "सबसे पुराने"
+    },
+    "filters": {
+      "topic": "विषय",
+      "format": "फ़ॉर्मैट",
+      "language": "भाषा",
+      "country": "देश",
+      "chapters": "चैप्टर वाले",
+      "clear": "फ़िल्टर हटाएँ"
+    },
+    "empty": "इन फ़िल्टर से मेल खाता कोई वीडियो नहीं",
+    "error": "सर्च लोड नहीं हुआ। थोड़ी देर में फिर कोशिश करें।",
+    "rateLimited": "आपने बहुत ज़्यादा सर्च किया। एक मिनट बाद फिर कोशिश करें।",
+    "endOfList": "यह सूची यहीं तक है। दूसरे वीडियो देखने के लिए कोई फ़िल्टर जोड़ें।",
+    "formats": {
+      "tutorial": "ट्यूटोरियल",
+      "gameplay": "गेमप्ले",
+      "interview": "इंटरव्यू",
+      "talking-head": "कैमरे से बातचीत",
+      "vlog": "व्लॉग",
+      "music-performance": "म्यूज़िक परफ़ॉर्मेंस",
+      "music-video": "म्यूज़िक वीडियो",
+      "documentary": "डॉक्यूमेंट्री",
+      "presentation": "प्रेज़ेंटेशन",
+      "screencast": "स्क्रीन रिकॉर्डिंग",
+      "animation": "एनिमेशन",
+      "compilation": "संकलन",
+      "livestream-rec": "स्ट्रीम रिकॉर्डिंग",
+      "short": "छोटी क्लिप"
+    },
+    "topicPage": {
+      "title": "{{topic}} वीडियो",
+      "intro": "3Speak पर {{topic}} के बारे में सबसे नए वीडियो, हर एक के साथ छोटा सारांश।",
+      "otherTopics": "विषय"
+    },
+    "explore": {
+      "title": "एक्सप्लोर",
+      "intro": "पूरे 3Speak से वीडियो, हर एक के साथ छोटा सारांश।",
+      "country": "{{country}} से वीडियो",
+      "language": "{{language}} में वीडियो",
+      "author": "@{{author}} के वीडियो"
+    }
   }
 }

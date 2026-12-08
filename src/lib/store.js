@@ -39,6 +39,12 @@ export const useAppStore = create(
       setWatchHistoryEnabled: (enabled) => a[0]({ watchHistoryEnabled: enabled }),
       showNsfw: false,
       setShowNsfw: (val) => a[0]({ showNsfw: typeof val === 'function' ? val(a[1]().showNsfw) : val }),
+      // Safe search for the video index (lib/videoIndex.js): leave out videos
+      // it flags sensitive, or keep only those it rates safe for kids.
+      searchHideSensitive: false,
+      setSearchHideSensitive: (val) => a[0]({ searchHideSensitive: !!val }),
+      searchKidsSafe: false,
+      setSearchKidsSafe: (val) => a[0]({ searchKidsSafe: !!val }),
       // Video card size on a phone: 'small' (two per row) | 'large' (one per
       // row). Default large since store v3, as design 20a draws the phone feed;
       // desktop always uses small ones (hooks/useCardSize). Drives home, profile
@@ -153,6 +159,8 @@ export const useAppStore = create(
         theme: state.theme, // Persist theme preference
         watchHistoryEnabled: state.watchHistoryEnabled,
         showNsfw: state.showNsfw,
+        searchHideSensitive: state.searchHideSensitive,
+        searchKidsSafe: state.searchKidsSafe,
         homeCardSize: state.homeCardSize,
         spotlightSize: state.spotlightSize,
         previewEnabled: state.previewEnabled,

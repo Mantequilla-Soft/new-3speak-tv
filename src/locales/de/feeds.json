@@ -176,5 +176,58 @@
     "emptyLive": "Gerade ist niemand live.",
     "recentStreams": "Letzte Streams",
     "emptyGroups": "Diese Woche noch keine Gruppenaktivität."
+  },
+  "videoIndex": {
+    "chaptersBadge": "Kapitel",
+    "smartTab": "Smart",
+    "smartHint": "Videos, gefunden nach ihrem Inhalt, in jeder Sprache",
+    "smartHeading": "Gefunden nach Inhalt",
+    "moreOnTopic": "Mehr zu diesem Thema",
+    "sort": {
+      "label": "Sortieren",
+      "relevance": "Beste Treffer",
+      "newest": "Neueste",
+      "oldest": "Älteste"
+    },
+    "filters": {
+      "topic": "Thema",
+      "format": "Format",
+      "language": "Sprache",
+      "country": "Land",
+      "chapters": "Mit Kapiteln",
+      "clear": "Filter löschen"
+    },
+    "empty": "Keine Videos passen zu diesen Filtern",
+    "error": "Die Suche hat nicht geladen. Versuch es gleich nochmal.",
+    "rateLimited": "Das war ganz schön viel Suche. Versuch es in einer Minute nochmal.",
+    "endOfList": "Weiter geht diese Liste nicht. Setz einen Filter, um andere Videos zu sehen.",
+    "formats": {
+      "tutorial": "Tutorials",
+      "gameplay": "Gameplay",
+      "interview": "Interviews",
+      "talking-head": "Direkt in die Kamera",
+      "vlog": "Vlogs",
+      "music-performance": "Musikauftritte",
+      "music-video": "Musikvideos",
+      "documentary": "Dokus",
+      "presentation": "Präsentationen",
+      "screencast": "Bildschirmaufnahmen",
+      "animation": "Animation",
+      "compilation": "Zusammenschnitte",
+      "livestream-rec": "Stream-Aufzeichnungen",
+      "short": "Kurze Clips"
+    },
+    "topicPage": {
+      "title": "Videos zu {{topic}}",
+      "intro": "Die neuesten Videos zu {{topic}} auf 3Speak, jeweils mit kurzer Zusammenfassung.",
+      "otherTopics": "Themen"
+    },
+    "explore": {
+      "title": "Stöbern",
+      "intro": "Videos aus ganz 3Speak, jeweils mit kurzer Zusammenfassung.",
+      "country": "Videos aus {{country}}",
+      "language": "Videos auf {{language}}",
+      "author": "Videos von @{{author}}"
+    }
   }
 }

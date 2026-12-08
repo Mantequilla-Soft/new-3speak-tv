@@ -918,3 +918,129 @@
   color: var(--muted);
   text-align: center;
 }
+
+// ── Smart results (video index) on the All tab ─────────────────────────────
+// A short block of hits found by what the videos are about; "See all" opens
+// the Smart tab (components/VideoIndex/IndexResults.jsx).
+.discover-smart {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--r-2xl);
+  background: var(--surface-2);
+
+  @include v2.mobile { padding: 8px; border-radius: var(--r-xl); }
+}
+
+.discover-smart__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+
+  h2 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 900;
+  }
+
+  button.discover-panel__link {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+}
+
+.discover-smart__icon { color: var(--accent); }
+
+.discover-main__more { flex: none; }
+
+// ── Search results by kind (MediaResults in Discover.jsx) ──────────────────
+// Videos and shorts in the feeds' card grids; on the All tab each kind gets a
+// small title.
+.discover-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.discover-group__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+
+  h2 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 900;
+  }
+
+  button.discover-panel__link {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+}
+
+// The All tab's shorts: one row of six, swiped sideways on phones.
+.discover-group.is-short.is-preview .card-container--shorts {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+
+  @include v2.mobile {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 42%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+}
+
+.discover-group__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+// Audio and playlist results: a 56 symbol tile, no thumbnail to show.
+.discover-row.is-compact {
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 12px;
+  padding: 6px;
+  border-radius: var(--r-xl);
+
+  .discover-row__thumb {
+    width: 56px;
+    height: 56px;
+    aspect-ratio: auto;
+    border-radius: var(--r-lg);
+    background: var(--surface-2);
+    background-image: none;
+    color: var(--accent);
+  }
+
+  .discover-row__title { font-size: 15px; font-weight: 700; -webkit-line-clamp: 1; }
+  .discover-row__meta { margin-top: 2px; font-size: 12px; }
+
+  @include v2.mobile {
+    grid-template-columns: 48px minmax(0, 1fr);
+
+    .discover-row__thumb { width: 48px; height: 48px; }
+    .discover-row__title { font-size: 14px; }
+  }
+}

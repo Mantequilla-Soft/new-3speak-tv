@@ -281,5 +281,15 @@
     "region": "Links van de maker",
     "dismiss": "Sluiten",
     "opensNewTab": "Opent in een nieuw tabblad"
+  },
+  "about": {
+    "tab": "Over",
+    "title": "Over deze video",
+    "keyPoints": "Belangrijkste punten",
+    "mentioned": "Genoemd in de video",
+    "countries": "Landen",
+    "searchFor": "Zoeken naar {{name}}",
+    "originalTitle": "Oorspronkelijke titel: {{title}}",
+    "related": "Meer zoals dit"
   }
 }

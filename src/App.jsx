@@ -89,6 +89,7 @@ const CommunityPage = lazyRoute(() => import("./components/Communities/Community
 const Groups = lazyRoute(() => import("./page/Groups"), "./page/Groups");
 const BadgePage = lazyRoute(() => import("./components/Badges/BadgePage"), "./components/Badges/BadgePage");
 const Discover = lazyRoute(() => import("./page/Discover"), "./page/Discover");
+const TopicBrowse = lazyRoute(() => import("./page/TopicBrowse"), "./page/TopicBrowse");
 const ShareEarn = lazyRoute(() => import("./page/ShareEarn"), "./page/ShareEarn");
 const Witnesses = lazyRoute(() => import("./page/Witnesses"), "./page/Witnesses");
 const DraftStudio = lazyRoute(() => import("./components/studio/DraftStudio"), "./components/studio/DraftStudio");
@@ -232,6 +233,7 @@ const EditorModal = lazy(() => import("./components/modal/EditorModal"));
 const LandscapeEditorUpsell = lazy(() => import("./components/ProUpsell/LandscapeEditorUpsell"));
 const ChangelogModal = lazy(() => import("./components/Changelog/ChangelogModal"));
 const PointsIntro = lazy(() => import("./components/PointsIntro/PointsIntro"));
+const AskBot = lazy(() => import("./components/AskBot/AskBot"));
 const GraduationPrompt = lazy(() => import("./components/Incubation/GraduationPrompt"));
 const BacklogPrompt = lazy(() => import("./components/Incubation/BacklogPrompt"));
 const IncubationWelcome = lazy(() => import("./components/Incubation/IncubationWelcome"));
@@ -905,6 +907,8 @@ function App() {
               <Route path="/narrate/:permlink" element={<Narrate />} />
               <Route path="/trend" element={<Trend />} />
               <Route path="/discover" element={<Discover />} />
+              <Route path="/topic/:slug" element={<TopicBrowse />} />
+              <Route path="/explore" element={<TopicBrowse />} />
               {/* Share & earn: videos with a pool to share, your links and earnings. */}
               <Route path="/share-earn" element={<ShareEarn openLoginModal={openLoginModal} />} />
               <Route path="/witnesses" element={<Witnesses openLoginModal={openLoginModal} />} />
@@ -1021,6 +1025,8 @@ function App() {
           />
         </MountWhenOpened>
         {!hideNavOnMobile && <BottomNav openLoginModal={openLoginModal} onOpenProfileMenu={toggleProfileNav} profileMenuOpen={profileNavVisible} />}
+        {/* Speaky AI chat bot: the corner button, only while the checker has it on. */}
+        {!hideNavOnMobile && <LazyBoundary name="ask bot"><AskBot /></LazyBoundary>}
         {toggle && <LazyBoundary name="add account"><AddAccount_modal close={toggleAddAccount} isOpen={toggle} /></LazyBoundary>}
         {/* After a 3speak.tv/invite/<code> link: "@alice invited you" over
             the home page. The code stays for any later sign-up. */}

@@ -22,7 +22,6 @@ import AccountImg from "../components/HiveAvatar/AccountImg";
 import PremiumBadge from "../components/PremiumBadge/PremiumBadge";
 import SearchSuggest from "../components/nav/SearchSuggest";
 import { addRecentSearch, useFollowerCount } from "../components/nav/searchHelpers";
-import AddToPlaylistModal from "../components/AddToPlaylistModal/AddToPlaylistModal";
 import { followWithAioha, isLoggedIn } from "../hive-api/aioha";
 import { getFollowing } from "../utils/hiveUtils";
 import { canSubscribe, setCommunitySubscription } from "../components/Communities/communitySubscribe";
@@ -31,6 +30,12 @@ import { fetchLeaderboard, formatMetric } from "../lib/leaderboardData";
 import { aiKey, isAiFlagged, useAiFlags } from "../utils/aiFlags";
 import { toastIn } from "../utils/toast";
 import { useCardSeen, rememberOpenSource } from '../lib/cardReach';
+import IndexResults, { useIndexPages } from '../components/VideoIndex/IndexResults';
+import IndexFeed, { useIndexVideos } from '../components/VideoIndex/IndexFeed';
+import CardSkeleton from '../components/Cards/CardSkeleton';
+import useHideAiFilter from '../hooks/useHideAiFilter';
+import { audioItemPath } from '../components/AudioItem/AudioItemView';
+import { INDEX_TOPIC_SLUGS } from '../lib/videoIndex';
 
 // Discover (design 21b) and the search page (21a), one route: /discover shows
 // the browse view, /discover?q=… the results. The top bar's search field and
@@ -40,7 +45,6 @@ const LIMIT = 50;
 const TOPIC_LIMIT = 30;
 
 const followToast = toastIn('Following');
-const playlistToast = toastIn('Playlist');
 const communityToast = toastIn('Community');
 
 // Content types with their Material Symbols glyph (34b)
@@ -63,7 +67,6 @@ const RESULT_TABS = [
   { key: 'playlist', labelKey: 'feeds.discover.types.playlist' },
 ];
 const MEDIA_TYPES = new Set(['video', 'short', 'audio']);
-const KIND_KEYS = { video: 'nav.search.kinds.video', short: 'nav.search.kinds.short', audio: 'nav.search.kinds.audio' };
 
 const DATE_PRESETS = [
   { labelKey: 'feeds.discover.dates.today', days: 1 },
@@ -167,67 +170,81 @@ function saveState(state) {
 
 /* ---------- Search results (21a) ---------- */
 
-// The save button on a result: the existing "save to playlist" dialog.
-function SaveButton({ item }) {
+// An audio result: no picture to show, so a compact track row (the symbol,
+// title, who, when, length) that opens it on the audio page.
+function AudioResultRow({ item }) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
+  const owner = item.owner || item.author;
   return (
-    <>
-      <IconButton
-        icon="bookmark"
-        size={56}
-        label={t('playlists.addToPlaylist')}
-        className="discover-row__save"
-        onClick={(e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          if (!isLoggedIn()) { playlistToast.error(t('playlists.loginToAdd')); return; }
-          setOpen(true);
-        }}
-      />
-      {open && (
-        <AddToPlaylistModal isOpen onClose={() => setOpen(false)} author={item.author} permlink={item.permlink} videoTitle={item.title} />
-      )}
-    </>
+    <div className="discover-row discover-result is-compact">
+      <Link to={audioItemPath({ owner, permlink: item.permlink })} className="discover-row__link" aria-label={item.title} />
+      <span className="discover-row__thumb is-icon"><Icon name="graphic_eq" size={24} /></span>
+      <span className="discover-row__body">
+        <span className="discover-row__title">{item.title || t('audio.untitled')}</span>
+        <span className="discover-row__meta">
+          <span>{owner}</span>
+          {item.created_at && <TimeAgo date={item.created_at} short />}
+          {Number(item.duration) > 0 && <span className="num">{formatDuration(item.duration)}</span>}
+        </span>
+      </span>
+    </div>
   );
 }
 
-function ResultRow({ item }) {
+// The checker's video, short and audio results: videos and shorts in the
+// feeds' own card grids, audio as compact rows. `onSeeAll`: the All tab, where
+// the kinds follow each other: each gets a title and shows only its first few,
+// with "See all" opening its own tab.
+const ALL_TAB_SHOWS = { video: 8, short: 6, audio: 5 };
+const searchAiKeys = (x) => [[x.author || x.owner, x.permlink], x.owner && x.owner !== x.author ? [x.owner, x.permlink] : null].filter(Boolean);
+function MediaResults({ items, onSeeAll = null }) {
   const { t } = useTranslation();
-  const to = item.type === 'short' ? `/shorts?v=${item.author}/${item.permlink}` : `/@${item.author}/${item.permlink}`;
-  const hasThumb = item.images?.thumbnail || item.images?.poster;
-  // A search result is a card too: seen and clicked on 'search' (lib/cardReach.js).
-  const isVideo = item.type === 'video' || item.type === 'short';
-  const seenRef = useCardSeen(isVideo ? item.author : null, item.permlink, 'search');
+  const preview = !!onSeeAll;
+  // "Hide AI-generated" before the All tab cuts each kind to its first few
+  // (Card3 would drop them after the cut, leaving the previews short). Audio
+  // too: Card3 never sees it.
+  const media = useMemo(() => items.filter((x) => x.type === 'video' || x.type === 'short' || x.type === 'audio'), [items]);
+  const kept = useHideAiFilter(media, searchAiKeys);
+  const byKind = useMemo(() => {
+    const out = { video: [], short: [], audio: [] };
+    for (const x of kept.items) out[x.type].push(x);
+    return out;
+  }, [kept.items]);
+  const shown = useMemo(() => Object.fromEntries(Object.entries(byKind)
+    .map(([k, list]) => [k, preview ? list.slice(0, ALL_TAB_SHOWS[k]) : list])), [byKind, preview]);
+  const group = (key, body) => (
+    <section className={cx('discover-group', `is-${key}`, preview && 'is-preview')} key={key}>
+      {preview && (
+        <div className="discover-group__head">
+          <h2>{t(`feeds.discover.types.${key}`)}</h2>
+          {byKind[key].length > shown[key].length && (
+            <button type="button" className="discover-panel__link" onClick={() => onSeeAll(key)}>{t('common.actions.seeAll')}</button>
+          )}
+        </div>
+      )}
+      {body}
+    </section>
+  );
   return (
-    <div className="discover-row discover-result" ref={isVideo ? seenRef : undefined}>
-      <Link to={to} className="discover-row__link" aria-label={item.title} onClick={isVideo ? () => rememberOpenSource(item.author, item.permlink, 'search') : undefined} />
-      <span className="discover-row__thumb">
-        {hasThumb && <img src={fixVideoThumbnail(item)} onError={(e) => { e.currentTarget.src = fallbackImg; }} alt="" loading="lazy" />}
-        {KIND_KEYS[item.type] && <span className="discover-row__kind">{t(KIND_KEYS[item.type])}</span>}
-        {Number(item.duration) > 0 && <span className="discover-row__dur">{formatDuration(item.duration)}</span>}
-      </span>
-      <span className="discover-row__body">
-        <span className="discover-row__title">{item.title}</span>
-        <span className="discover-row__meta">
-          <span>{item.author || item.owner}</span>
-          {Number(item.views) > 0 && <span>{compact(item.views)}</span>}
-          {item.created_at && <TimeAgo date={item.created_at} short />}
-        </span>
-      </span>
-      {item.author && item.permlink ? <SaveButton item={item} /> : <span />}
-    </div>
+    <>
+      {shown.video.length > 0 && group('video', <IndexFeed videos={shown.video} surface="search" />)}
+      {shown.short.length > 0 && group('short', <IndexFeed videos={shown.short} surface="search" shortsGrid linkPrefix="/shorts" />)}
+      {shown.audio.length > 0 && group('audio', (
+        <div className="discover-group__rows">
+          {shown.audio.map((item, i) => <AudioResultRow key={`${item.owner}-${item.permlink}-${i}`} item={item} />)}
+        </div>
+      ))}
+    </>
   );
 }
 
 function PlaylistRow({ p }) {
   const { t } = useTranslation();
   return (
-    <div className="discover-row discover-result is-playlist">
+    <div className="discover-row discover-result is-playlist is-compact">
       <Link to={`/playlist/${p.id}`} className="discover-row__link" aria-label={p.name} />
       <span className="discover-row__thumb is-icon">
-        <Icon name="playlist_play" size={32} />
-        <span className="discover-row__kind">{t('nav.search.kinds.playlist')}</span>
+        <Icon name="playlist_play" size={24} />
       </span>
       <span className="discover-row__body">
         <span className="discover-row__title">{p.name}</span>
@@ -236,7 +253,6 @@ function PlaylistRow({ p }) {
           <span>{t('common.units.videos', { count: p.video_count })}</span>
         </span>
       </span>
-      <span />
     </div>
   );
 }
@@ -510,6 +526,25 @@ function TrendRow({ v, index, views, watched }) {
   );
 }
 
+// The first few hits from the video index (lib/videoIndex.js) on the All tab:
+// videos found by what they are about, in any language, with their summary.
+// "See all" opens the Smart tab, which has the rest and its own filters.
+const SMART_PREVIEW = 3;
+function SmartPreview({ videos, pending, onSeeAll }) {
+  const { t } = useTranslation();
+  if (!videos.length && !pending) return null;
+  return (
+    <section className="discover-smart" aria-label={t('feeds.videoIndex.smartHeading')}>
+      <div className="discover-smart__head">
+        <Icon name="auto_awesome" size={20} className="discover-smart__icon" />
+        <h2>{t('feeds.videoIndex.smartHeading')}</h2>
+        <button type="button" className="discover-panel__link" onClick={onSeeAll}>{t('common.actions.seeAll')}</button>
+      </div>
+      <IndexFeed videos={videos} loading={!videos.length && pending} surface="search" />
+    </section>
+  );
+}
+
 function TopCreators() {
   const { t } = useTranslation();
   const { data, isLoading } = useQuery({
@@ -581,7 +616,7 @@ const Discover = () => {
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
   // The result tab belongs to one search: a new term starts on All.
-  const [tabState, setTabState] = useState({ term: urlQ, tab: 'all' });
+  const [tabState, setTabState] = useState(() => ({ term: urlQ, tab: searchParams.get('tab') === 'smart' ? 'smart' : 'all' }));
   const [topic, setTopic] = useState(null);
   const [range, setRange] = useState('week');
   const [rangeSince, setRangeSince] = useState(0);
@@ -860,6 +895,16 @@ const Discover = () => {
   };
 
   const isSearching = debouncedTerm.length >= 2;
+  // The video index answers too: one query feeds the Smart tab and the block
+  // on All.
+  const smartParams = useMemo(() => ({ q: debouncedTerm }), [debouncedTerm]);
+  const smartQ = useIndexPages(smartParams, { enabled: isSearching });
+  // A few more hits than the preview shows: the ones the checker has no video
+  // for (audio snaps) drop out. The tab only shows when some are left.
+  const smartHits = useMemo(() => (smartQ.data?.pages?.[0]?.hits || []).slice(0, SMART_PREVIEW * 3), [smartQ.data]);
+  const smartPreview = useIndexVideos(smartHits, { max: SMART_PREVIEW });
+  const smartCount = smartPreview.videos.length;
+  const smartLoading = smartQ.isLoading || smartPreview.pending;
   const allExcluded = activeTypes.length === 0;
   const hasResults = Object.keys(grouped).length > 0;
   const visibleTypes = SEARCH_TYPES.filter(type => !communityFilter || (type.key !== 'user' && type.key !== 'community'));
@@ -867,13 +912,15 @@ const Discover = () => {
   const tabs = RESULT_TABS.filter((x) => shownTypes.has(x.key) && grouped[x.key]?.length);
   const tab = tabState.term === debouncedTerm ? tabState.tab : 'all';
   const setTab = (key) => setTabState({ term: debouncedTerm, tab: key });
-  const activeTab = tab === 'all' || tabs.some((x) => x.key === tab) ? tab : 'all';
+  const activeTab = tab === 'all' || tab === 'smart' || tabs.some((x) => x.key === tab) ? tab : 'all';
+  const showTabs = (tabs.length > 0 && !allExcluded) || smartCount > 0 || activeTab === 'smart';
   const mediaRows = (searchData?.results || []).filter((r) => MEDIA_TYPES.has(r.type) && shownTypes.has(r.type));
   const relatedTags = topTags(mediaRows, 8);
   const total = Number(searchData?.total) || (searchData?.results?.length ?? 0);
   const topCreator = shownTypes.has('user') ? grouped.user?.[0] : null;
 
   const renderMain = () => {
+    if (activeTab === 'smart') return <IndexResults key={debouncedTerm} fixed={smartParams} variant="row" source="search" />;
     if (activeTab === 'user') return (grouped.user || []).map((u) => <CreatorCard key={u.username} u={u} />);
     if (activeTab === 'community') {
       return (
@@ -885,13 +932,12 @@ const Discover = () => {
       );
     }
     if (activeTab === 'playlist') return (grouped.playlist || []).map((p) => <PlaylistRow key={p.id} p={p} />);
-    if (MEDIA_TYPES.has(activeTab)) {
-      return (grouped[activeTab] || []).map((item, i) => <ResultRow key={`${item.author}-${item.permlink}-${i}`} item={item} />);
-    }
+    if (MEDIA_TYPES.has(activeTab)) return <MediaResults items={grouped[activeTab] || []} />;
     return (
       <>
         {topCreator && <CreatorCard key={topCreator.username} u={topCreator} top />}
-        {mediaRows.map((item, i) => <ResultRow key={`${item.author}-${item.permlink}-${i}`} item={item} />)}
+        <SmartPreview {...smartPreview} onSeeAll={() => { setTab('smart'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
+        <MediaResults items={mediaRows} onSeeAll={(key) => { setTab(key); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
         {shownTypes.has('playlist') && (grouped.playlist || []).map((p) => <PlaylistRow key={p.id} p={p} />)}
       </>
     );
@@ -957,11 +1003,16 @@ const Discover = () => {
 
       {isSearching ? (
         <>
-          {tabs.length > 0 && !allExcluded && (
+          {showTabs && (
             <div className="discover-track is-tabs" role="tablist" aria-label={t('feeds.discover.resultTypes')}>
               <button type="button" role="tab" aria-selected={activeTab === 'all'} className={cx('discover-track__opt', activeTab === 'all' && 'is-on')} onClick={() => setTab('all')}>
                 {t('feeds.tabs.all')}
               </button>
+              {(smartCount > 0 || activeTab === 'smart') && (
+                <button type="button" role="tab" aria-selected={activeTab === 'smart'} className={cx('discover-track__opt', activeTab === 'smart' && 'is-on')} onClick={() => setTab('smart')} title={t('feeds.videoIndex.smartHint')}>
+                  <Icon name="auto_awesome" size={16} />{t('feeds.videoIndex.smartTab')}
+                </button>
+              )}
               {tabs.map((x) => (
                 <button key={x.key} type="button" role="tab" aria-selected={activeTab === x.key} className={cx('discover-track__opt', activeTab === x.key && 'is-on')} onClick={() => setTab(x.key)}>
                   {t(x.labelKey)}<span className="discover-track__n">{grouped[x.key].length}</span>
@@ -972,21 +1023,15 @@ const Discover = () => {
 
           <div className="discover-grid is-search">
             <div className="discover-main">
-              {searchLoading && (
-                <div className="discover-skeleton" aria-busy="true">
-                  {[...Array(4)].map((_, i) => (
-                    <div key={i} className="discover-row is-skeleton">
-                      <span className="discover-row__thumb" />
-                      <span className="discover-row__body">
-                        <span className="v2-skeleton is-line" />
-                        <span className="v2-skeleton is-line is-short" />
-                      </span>
-                    </div>
-                  ))}
-                </div>
+              {/* The Smart tab is the video index alone: the checker's
+                  search, its type filters and its loading state don't apply. */}
+              {activeTab === 'smart' && renderMain()}
+
+              {activeTab !== 'smart' && searchLoading && (
+                <CardSkeleton count={6} />
               )}
 
-              {!searchLoading && allExcluded && (
+              {activeTab !== 'smart' && !searchLoading && allExcluded && (
                 <div className="discover-hidden" role="status">
                   <Icon name="visibility_off" size={18} />
                   <span>{t('feeds.discover.allHidden')}</span>
@@ -994,7 +1039,13 @@ const Discover = () => {
                 </div>
               )}
 
-              {!searchLoading && !allExcluded && !hasResults && (
+              {/* Nothing in the checker's search: the video index may still
+                  know videos about it (spoken in another language, a typo). */}
+              {activeTab !== 'smart' && !searchLoading && !allExcluded && !hasResults && smartCount > 0 && (
+                <SmartPreview {...smartPreview} onSeeAll={() => setTab('smart')} />
+              )}
+
+              {activeTab !== 'smart' && !searchLoading && !allExcluded && !hasResults && !smartCount && !smartLoading && (
                 <EmptyState
                   icon="search_off"
                   title={t('feeds.discover.noResultsFor', { term: debouncedTerm })}
@@ -1003,7 +1054,7 @@ const Discover = () => {
                 />
               )}
 
-              {!searchLoading && !allExcluded && hasResults && renderMain()}
+              {activeTab !== 'smart' && !searchLoading && !allExcluded && hasResults && renderMain()}
             </div>
 
             {!searchLoading && !allExcluded && (communities.length > 0 || relatedTags.length > 0) && (
@@ -1051,6 +1102,9 @@ const Discover = () => {
             <div className="discover-main">
               <div className="discover-main__head">
                 <h2>{t('common.nav.trending')}</h2>
+                {topic && INDEX_TOPIC_SLUGS.has(topic) && (
+                  <Link to={`/topic/${topic}`} className="discover-panel__link discover-main__more">{t('feeds.videoIndex.moreOnTopic')}</Link>
+                )}
                 <div className="discover-track is-small" role="tablist" aria-label={t('common.nav.trending')}>
                   {RANGES.map((r) => (
                     <button key={r.value} type="button" role="tab" aria-selected={range === r.value} className={cx('discover-track__opt', range === r.value && 'is-on')} onClick={() => { setRange(r.value); setRangeSince(r.ms ? Date.now() - r.ms : 0); }}>

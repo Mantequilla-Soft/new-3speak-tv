@@ -285,5 +285,15 @@
     "region": "Enlaces del creador",
     "dismiss": "Cerrar",
     "opensNewTab": "Se abre en una pestaña nueva"
+  },
+  "about": {
+    "tab": "Acerca de",
+    "title": "Sobre este video",
+    "keyPoints": "Puntos clave",
+    "mentioned": "Mencionado en el video",
+    "countries": "Países",
+    "searchFor": "Buscar {{name}}",
+    "originalTitle": "Título original: {{title}}",
+    "related": "Más como este"
   }
 }

@@ -176,5 +176,58 @@
     "emptyLive": "Şu an kimse canlı yayında değil.",
     "recentStreams": "Son yayınlar",
     "emptyGroups": "Bu hafta henüz grup etkinliği yok."
+  },
+  "videoIndex": {
+    "chaptersBadge": "Bölümler",
+    "smartTab": "Akıllı",
+    "smartHint": "Konusuna göre bulunan videolar, her dilde",
+    "smartHeading": "Konusuna göre bulunanlar",
+    "moreOnTopic": "Bu konuda daha fazlası",
+    "sort": {
+      "label": "Sırala",
+      "relevance": "En iyi eşleşme",
+      "newest": "En yeni",
+      "oldest": "En eski"
+    },
+    "filters": {
+      "topic": "Konu",
+      "format": "Biçim",
+      "language": "Dil",
+      "country": "Ülke",
+      "chapters": "Bölümlü",
+      "clear": "Filtreleri temizle"
+    },
+    "empty": "Bu filtrelere uyan video yok",
+    "error": "Arama yüklenemedi. Birazdan tekrar dene.",
+    "rateLimited": "Epey arama yaptın. Bir dakika sonra tekrar dene.",
+    "endOfList": "Bu liste burada bitiyor. Başka videolar görmek için bir filtre ekle.",
+    "formats": {
+      "tutorial": "Eğitimler",
+      "gameplay": "Oynanış",
+      "interview": "Röportajlar",
+      "talking-head": "Kameraya konuşma",
+      "vlog": "Vlog'lar",
+      "music-performance": "Müzik performansları",
+      "music-video": "Müzik videoları",
+      "documentary": "Belgeseller",
+      "presentation": "Sunumlar",
+      "screencast": "Ekran kayıtları",
+      "animation": "Animasyon",
+      "compilation": "Derlemeler",
+      "livestream-rec": "Yayın kayıtları",
+      "short": "Kısa klipler"
+    },
+    "topicPage": {
+      "title": "{{topic}} videoları",
+      "intro": "3Speak'teki en yeni {{topic}} videoları, her biri kısa bir özetle.",
+      "otherTopics": "Konular"
+    },
+    "explore": {
+      "title": "Göz at",
+      "intro": "3Speak'in her yerinden videolar, her biri kısa bir özetle.",
+      "country": "{{country}} kaynaklı videolar",
+      "language": "{{language}} videolar",
+      "author": "@{{author}} videoları"
+    }
   }
 }

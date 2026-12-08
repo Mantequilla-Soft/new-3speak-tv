@@ -108,6 +108,10 @@
       "reblogs": {
         "title": "Reblog",
         "desc": "Quando qualcuno fa il reblog del tuo post."
+      },
+      "chat": {
+        "title": "Messaggi in chat",
+        "desc": "Quando qualcuno ti scrive in chat."
       }
     },
     "groups": {
@@ -211,6 +215,14 @@
     "privateMode": {
       "title": "Modalità privata",
       "desc": "Tieni il tuo paese fuori dalle statistiche dei creator. Non salviamo mai il tuo IP."
+    },
+    "safeSearch": {
+      "title": "Ricerca sicura",
+      "desc": "Esclude i video su argomenti delicati da ricerca, pagine degli argomenti e Video simili"
+    },
+    "kidsSafe": {
+      "title": "Solo video adatti ai bambini",
+      "desc": "Ricerca, pagine degli argomenti e Video simili mostrano solo video valutati adatti ai bambini"
     }
   },
   "about": {

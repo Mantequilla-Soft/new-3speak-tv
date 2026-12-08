@@ -139,7 +139,8 @@
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
-    margin-top: 14px;
+    // Beside Pro the left column is narrower: two by two.
+    @media (min-width: v2.$bp-wide) { .has-pro & { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @include v2.below-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     @include v2.mobile { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   }
@@ -204,15 +205,53 @@
     .v2-skeleton { display: block; width: 56px; height: 10px; margin-top: 4px; }
   }
 
-  // Activity + side cards
+  // Two columns under the hero: assets, their actions and Activity on the left
+  // (__main); 3Speak Pro on top of the side cards on the right (__right). Pro
+  // needs room for its three plan cards, so the right column is wider with it.
   &__grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 360px;
     gap: 20px;
-    margin-top: 24px;
+    margin-top: 14px;
     align-items: start;
     @include v2.below-wide { grid-template-columns: minmax(0, 1fr) 300px; }
-    @media (max-width: 960px) { grid-template-columns: minmax(0, 1fr); }
+    &.has-pro {
+      grid-template-columns: minmax(0, 1fr) 520px;
+      @include v2.below-wide { grid-template-columns: minmax(0, 1fr) 440px; }
+    }
+
+    // Two columns: the activity column runs as tall as the right column and its
+    // list takes the rest of it (never shorter than the list's fixed height).
+    @media (min-width: 961px) {
+      > .wallet-v2__main { align-self: stretch; }
+      .wallet-v2__main > .trx { flex: 1 1 auto; display: flex; flex-direction: column; }
+      .wallet-v2__main > .trx .trx__list { flex: 1 1 0; height: auto; min-height: 456px; }
+    }
+
+    // One column: the two wrappers step aside so their pieces can be put in
+    // order, with Pro straight under the actions instead of after all of Activity.
+    @media (max-width: 960px) {
+      grid-template-columns: minmax(0, 1fr);
+      &.has-pro { grid-template-columns: minmax(0, 1fr); }
+      > .wallet-v2__main, > .wallet-v2__right { display: contents; }
+      .wallet-v2__balances { order: 1; }
+      .wallet-v2__ops { order: 2; margin-top: 0; }
+      .wallet-v2__pro { order: 3; }
+      .wallet-v2__main > .trx { order: 4; margin-top: 4px; }
+      .wallet-v2__side { order: 5; }
+    }
+  }
+  &__main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    > .trx { margin-top: 24px; }
+  }
+  &__right {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
   &__side {
     display: flex;
@@ -276,7 +315,7 @@
     span { display: block; height: 100%; border-radius: var(--r-xs); background: var(--cyan); transition: width var(--t-slow) var(--ease); }
   }
 
-  &__pro { margin-top: 32px; scroll-margin-top: calc(var(--topbar-h) + 16px); }
+  &__pro { min-width: 0; scroll-margin-top: calc(var(--topbar-h) + 16px); }
 
   // Receive dialog
   &__receive { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
@@ -330,6 +369,10 @@
     gap: 16px;
     font-family: var(--font-sans);
   }
+  // In the right column the SDK's two columns (perks | plans) are too narrow side
+  // by side: stack them, plans first, since that is what the panel is for.
+  .hh-pro__grid { grid-template-columns: minmax(0, 1fr); }
+  .hh-pro__plans-col { order: -1; }
   .hh-pro__title { @include v2.text(heading); font-size: 24px; }
   .hh-pro__subtitle { @include v2.text(body-sm); color: var(--muted); margin-top: 4px; }
   .hh-pro__badge { height: 20px; padding: 0 8px; border: 0; border-radius: 7px; background: var(--cyan-tint); color: var(--cyan); font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: .04em; display: inline-flex; align-items: center; }
@@ -392,7 +435,9 @@
   .hh-pro__topup-btn { @include v2.btn(secondary, 40); border: 0; }
   .hh-pro__cancel-btn { @include v2.btn(danger, 40); border: 0; }
   .hh-pro__notice-retry { @include v2.btn(secondary, 28); border: 0; }
-  .hh-pro__skeleton { border-radius: var(--r-md); }
+  // A still placeholder: neither the dither (data-no-dither in Wallet.jsx) nor the
+  // SDK's own shimmer, so nothing moves beside the balances while Pro loads.
+  .hh-pro__skeleton { border-radius: var(--r-md); animation: none; background: var(--surface-2); }
 }
 
 // Power up / down, Savings, Convert, Delegate (WalletOpModal): one row of

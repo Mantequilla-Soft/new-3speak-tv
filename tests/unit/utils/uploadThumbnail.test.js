@@ -150,4 +150,15 @@ describe('uploadThumbnail', () => {
     await fresh.uploadThumbnail(image(), undefined)
     expect(calledUrls()).toEqual(['/api/upload-image', 'https://images.example/upload'])
   })
+
+  it('a chat image (no username) goes to the 3Speak image server when @threespeak is out of quota, with no wallet prompt', async () => {
+    signMessageWithAioha.mockClear()
+    answers.threespeak = () => json(503, { error: 'quota exhausted', retryAfter: 21600 })
+    const url = await uploadThumbnail(image())
+    expect(url).toBe('https://images.example/static.png')
+    expect(signMessageWithAioha).not.toHaveBeenCalled()
+    expect(calledUrls()).toHaveLength(2)
+    expect(calledUrls()[0]).toBe('/api/upload-image')
+    expect(calledUrls()[1]).toMatch(/\/upload$/)
+  })
 })

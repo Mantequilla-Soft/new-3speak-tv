@@ -44,8 +44,12 @@ function loadStyle() {
 // Module-level caches. Both hold PROMISES, so a hover preview that warms a video
 // and the hook that renders it a moment later share one request, not two.
 // A failed request is dropped from the cache so the next attempt retries.
+const NO_CUES = [];
 const languageListCache = {}; // "author/permlink" → Promise<[{ lang, cid }]>
-const subtitleCache = {}; // "author/permlink/lang" → Promise<cues[]>
+// Cues by the file's CID, not by video: the CID names the file itself, so one
+// video's file can never be handed out for another (it was, on a Zap: the hook
+// briefly paired the NEW video with the OLD video's language entry).
+const subtitleCache = {}; // cid → Promise<cues[]>
 
 /**
  * The language list for a video, or [] when it has no subtitles.
@@ -77,7 +81,7 @@ export function listSubtitleLanguages(author, permlink) {
  */
 export function loadSubtitleCues(author, permlink, langEntry) {
   if (!langEntry?.cid) return Promise.resolve([]);
-  const cacheKey = `${author}/${permlink}/${langEntry.lang}`;
+  const cacheKey = langEntry.cid;
   if (!subtitleCache[cacheKey]) {
     subtitleCache[cacheKey] = fetchSrtWithFallback(langEntry.cid)
       .then(parseSrt)
@@ -103,7 +107,7 @@ export function publishSubtitleEdit(author, permlink, lang, cid, cues) {
   if (list) {
     languageListCache[key] = list.then((entries) => entries.map((e) => (e.lang === lang ? { ...e, cid } : e)));
   }
-  subtitleCache[`${key}/${lang}`] = Promise.resolve(cues);
+  subtitleCache[cid] = Promise.resolve(cues);
   try {
     window.dispatchEvent(new CustomEvent(SUBTITLES_UPDATED_EVENT, { detail: { author, permlink, lang, cues } }));
   } catch { /* no window (SSR) */ }
@@ -167,10 +171,19 @@ export { SUBTITLE_LANG_KEY };
  *   turned CC on (e.g. the muted hover preview), without saving that as a choice
  */
 export default function useSubtitles(author, permlink, { autoSelect = false } = {}) {
-  const [availableLanguages, setAvailableLanguages] = useState(null);
+  // The language list and the cues remember which video they belong to. On a
+  // Zap (Channel Surfing) Watch stays mounted and only author/permlink change:
+  // until the reset below lands, the previous video's list and cues must not be
+  // read as this video's.
+  const videoKey = `${author}/${permlink}`;
+  const [langState, setLangState] = useState({ key: null, list: null });
+  const [cueState, setCueState] = useState({ key: null, cues: [] });
   const [selectedLang, setSelectedLang] = useState(null);
-  const [cues, setCues] = useState([]);
   const [loading, setLoading] = useState(false);
+  const availableLanguages = langState.key === videoKey ? langState.list : null;
+  const cues = cueState.key === videoKey ? cueState.cues : NO_CUES;
+  const setAvailableLanguages = useCallback((list) => setLangState({ key: videoKey, list }), [videoKey]);
+  const setCues = useCallback((list) => setCueState({ key: videoKey, cues: list }), [videoKey]);
 
   // Fetch available subtitles when author/permlink changes
   useEffect(() => {
@@ -205,7 +218,7 @@ export default function useSubtitles(author, permlink, { autoSelect = false } = 
     });
 
     return () => { cancelled = true; };
-  }, [author, permlink, autoSelect]);
+  }, [author, permlink, autoSelect, setAvailableLanguages, setCues]);
 
   // Fetch + parse SRT when selectedLang changes
   useEffect(() => {
@@ -237,7 +250,7 @@ export default function useSubtitles(author, permlink, { autoSelect = false } = 
     })();
 
     return () => { cancelled = true; };
-  }, [selectedLang, availableLanguages, author, permlink]);
+  }, [selectedLang, availableLanguages, author, permlink, setCues]);
 
   // The author corrected the captions of this video: show the new lines now.
   useEffect(() => {
@@ -248,7 +261,7 @@ export default function useSubtitles(author, permlink, { autoSelect = false } = 
     };
     window.addEventListener(SUBTITLES_UPDATED_EVENT, onEdit);
     return () => window.removeEventListener(SUBTITLES_UPDATED_EVENT, onEdit);
-  }, [author, permlink, selectedLang]);
+  }, [author, permlink, selectedLang, setCues]);
 
   // Language selection handler (persists to localStorage)
   const selectLanguage = useCallback((lang) => {

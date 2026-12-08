@@ -219,6 +219,30 @@ describe('useSubtitles', () => {
     expect(result.current.cues).toHaveLength(2)
   })
 
+  it('a Zap to the next video shows ITS captions, not the previous video\'s', async () => {
+    // Watch stays mounted on a Zap (Channel Surfing): only author/permlink change.
+    const SRT2 = '1\n00:00:01,000 --> 00:00:02,000\nNext video line\n'
+    fetchMock.mockImplementation(async (url) => {
+      if (url === listUrl) return { ok: true, json: async () => [{ lang: 'en', cid: 'QmOld' }] }
+      if (url === 'https://translate.test/subtitles/badadib/p2') return { ok: true, json: async () => [{ lang: 'en', cid: 'QmNew' }] }
+      if (url === proxied('QmNew')) return { ok: true, text: async () => SRT2 }
+      return { ok: true, text: async () => SRT }
+    })
+    localStorage.setItem(mod.SUBTITLE_LANG_KEY, 'en')
+    const seen = []
+    const { result, rerender } = renderHook(({ p }) => {
+      const r = mod.default('badadib', p)
+      seen.push([p, r.cues.map((c) => c.text).join('|')])
+      return r
+    }, { initialProps: { p: 'p1' } })
+    await waitFor(() => expect(result.current.cues[0]?.text).toBe('Hello there'))
+    rerender({ p: 'p2' })
+    await waitFor(() => expect(result.current.cues[0]?.text).toBe('Next video line'))
+    // never the old lines while showing p2, and the old file never fetched for p2
+    expect(seen.filter(([p, text]) => p === 'p2' && text.includes('Hello there'))).toEqual([])
+    expect(await mod.loadSubtitleCues('badadib', 'p2', { lang: 'en', cid: 'QmNew' })).toHaveLength(1)
+  })
+
   it('stops listening for corrections once unmounted', async () => {
     const remove = vi.spyOn(window, 'removeEventListener')
     const { unmount } = renderHook(() => mod.default('badadib', 'p1'))

@@ -225,6 +225,18 @@ describe('suggestion feeds', () => {
     expect(fetchMock.mock.calls[0][0]).toBe('https://checker.3speak.tv/feeds/related/a%20b/p%2Fq?limit=3&currentuser=me&hidewatched=0')
   })
 
+  it('trending and related ask for NSFW only when the viewer shows it', async () => {
+    fetchMock.mockResolvedValue(ok({ videos: [] }))
+    await fetchTrendingFeed(5, { nsfw: true })
+    await fetchRelatedFeed('a', 'p', 3, { nsfw: true })
+    await fetchRelatedFeed('a', 'p', 3)
+    expect(fetchMock.mock.calls.map((c) => c[0])).toEqual([
+      'https://checker.3speak.tv/feeds/trendingSorted?limit=5&nsfw=true',
+      'https://checker.3speak.tv/feeds/related/a/p?limit=3&nsfw=true',
+      'https://checker.3speak.tv/feeds/related/a/p?limit=3',
+    ])
+  })
+
   it('a discover page carries its page, seed and the NSFW choice', async () => {
     h.state = { user: 'me', hideWatched: true }
     fetchMock.mockResolvedValue(ok({ videos: [1, 2] }))

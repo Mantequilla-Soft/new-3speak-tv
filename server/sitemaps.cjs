@@ -20,6 +20,7 @@
 //   location ~ "^/sitemap-((videos|uploads|shorts)-[0-9]{1,4}|channels|pages)\.xml$" {
 //       proxy_set_header Host $host; proxy_pass http://127.0.0.1:4022/api/sitemap/$1.xml; }
 
+const INDEX_TOPICS = require('./index-topics.cjs')
 const zlib = require('zlib')
 
 const PAGE_SIZE = 10000
@@ -424,6 +425,9 @@ function mountSitemaps(app, { uri, dbName }) {
     // Communities (hive-123456) have pages of their own; everything else is a tag.
     for (const [tag, t] of ranked.filter(([tag]) => COMMUNITY_RE.test(tag))) add(`/community/${tag}`, t.last)
     for (const [tag, t] of ranked.filter(([tag]) => !COMMUNITY_RE.test(tag)).slice(0, MAX_TOPICS)) add(`/t/${tag}`, t.last)
+    // The video index's topic pages (src/page/TopicBrowse.jsx), newest first, so
+    // they change daily; no lastmod rather than a guessed one.
+    for (const slug of INDEX_TOPICS) add(`/topic/${slug}`, null)
 
     // Public playlists with at least two items (a one-video playlist is that video).
     const playlists = await db.collection('playlists')

@@ -37,6 +37,11 @@ export const EXTRA_ICONS = [
   'forward_5', 'forward_10', 'forward_30',
 ];
 
+// Quoted words that are Material Symbols names but not icons in our code, so the
+// scan does not pull their glyphs into the font: 'assistant' is a chat role
+// (lib/askBot.js).
+export const NOT_ICONS = ['assistant'];
+
 const FILE_RE = /\.(jsx?|tsx?|mjs|s?css|html|json)$/;
 const QUOTED_RE = /["'`]([a-z0-9_]+)["'`]/g;
 const SPAN_RE = /material-symbols-rounded[^>]*>\s*([a-z0-9_]+)\s*</g;
@@ -64,7 +69,7 @@ export function findUsedIcons(allNames = JSON.parse(fs.readFileSync(ALL_NAMES_FI
     if (!fs.existsSync(file)) continue;
     const text = fs.readFileSync(file, 'utf8');
     for (const re of [QUOTED_RE, SPAN_RE, CONTENT_RE]) {
-      for (const m of text.matchAll(re)) if (known.has(m[1])) found.add(m[1]);
+      for (const m of text.matchAll(re)) if (known.has(m[1]) && !NOT_ICONS.includes(m[1])) found.add(m[1]);
     }
   }
   for (const name of EXTRA_ICONS) {

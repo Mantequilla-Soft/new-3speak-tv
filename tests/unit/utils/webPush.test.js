@@ -209,6 +209,21 @@ describe('syncPushSubscription', () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
+  it('sends the session vouch along when there is one, so the checker marks the browser as proven (chat pushes)', async () => {
+    regs['/push-scope/'] = registrationWith({ sub: subscription() })
+    vouch.fn = vi.fn(async (_a, user) => ({ user, signature: 'SIG', timestamp: Date.now() }))
+    expect(await syncPushSubscription('SubProven')).toBe(true)
+    expect(vouch.fn).toHaveBeenCalledWith('push', 'subproven', { named: true })
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({ username: 'SubProven', signature: 'SIG', timestamp: expect.any(Number) })
+  })
+
+  it('still subscribes when the vouch cannot be had', async () => {
+    regs['/push-scope/'] = registrationWith({ sub: subscription() })
+    vouch.fn = vi.fn(async () => { throw new Error('offline') })
+    expect(await syncPushSubscription('nosubvouch')).toBe(true)
+    expect(JSON.parse(fetchMock.mock.calls.at(-1)[1].body)).not.toHaveProperty('signature')
+  })
+
   it('does not register a worker of its own', async () => {
     await syncPushSubscription('alice')
     expect(sw.register).not.toHaveBeenCalled()

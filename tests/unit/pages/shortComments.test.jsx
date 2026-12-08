@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 // Comments in the Shorts player (page/Short.jsx): the thread goes through
 // markAndDropMuted (tested in utils/hiddenCreators.test.js), and a comment row for a
-// muted, hidden or low-score author renders nothing.
+// muted, hidden or low-score author renders nothing. And when the rail shows Remix.
 import { describe, it, expect, vi } from 'vitest'
 import { render } from '@testing-library/react'
 
 vi.mock('../../../src/hive-api/aioha', async () => (await import('../components/_render.jsx')).aiohaModule())
 vi.mock('sonner', async () => (await import('../components/_render.jsx')).sonnerModule())
 
-const { CommentItem } = await import('../../../src/page/Short.jsx')
+const { CommentItem, showRemixButton } = await import('../../../src/page/Short.jsx')
 
 describe('a Shorts comment row', () => {
   it('renders nothing for a muted bot (no placeholder), nor for hidden or low-score authors', () => {
@@ -19,5 +19,21 @@ describe('a Shorts comment row', () => {
       expect(container).toBeEmptyDOMElement()
       unmount()
     }
+  })
+})
+
+describe('the Remix button on the Shorts rail', () => {
+  const base = { editor: true, signedIn: true, ownShort: false, reusable: true }
+  it('shows on somebody else\'s reusable Short', () => {
+    expect(showRemixButton(base)).toBe(true)
+  })
+  it('never on your own Short (that is Edit -> Shorts editor)', () => {
+    expect(showRemixButton({ ...base, ownShort: true })).toBe(false)
+  })
+  it('not when signed out, the editor is off, or the creator does not allow reuse', () => {
+    expect(showRemixButton({ ...base, signedIn: false })).toBe(false)
+    expect(showRemixButton({ ...base, editor: false })).toBe(false)
+    expect(showRemixButton({ ...base, reusable: undefined })).toBe(false)
+    expect(showRemixButton({ ...base, reusable: false })).toBe(false)
   })
 })

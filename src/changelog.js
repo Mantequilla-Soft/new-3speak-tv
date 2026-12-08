@@ -18,6 +18,84 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.257',
+    category: 'shorts',
+    date: '2026-12-08',
+    summary: "On your own Shorts, Edit now opens the Shorts editor, and the result replaces the Short's video instead of posting a new one.",
+  },
+  {
+    version: '2.0.256',
+    category: 'chat',
+    date: '2026-12-08',
+    summary: 'Sending a picture in Chat works again: when the main image host is busy, it now goes up to 3Speak\'s own image server instead of failing.',
+  },
+  {
+    version: '2.0.255',
+    category: 'watch',
+    date: '2026-12-07',
+    summary: 'More like this under a video now finds videos on the same subject, based on what the video is actually about.',
+  },
+  {
+    version: '2.0.254',
+    category: 'home',
+    date: '2026-12-07',
+    summary: 'Speaky AI keeps your chat for 24 hours and can hand it to the 3Speak team, who answer you in a private chat group.',
+  },
+  {
+    version: '2.0.253',
+    category: 'home',
+    date: '2026-12-07',
+    summary: 'New Speaky AI chat button on Home: ask short questions about 3Speak, Hive or Magi, or ask it to find videos for you.',
+  },
+  {
+    version: '2.0.252',
+    category: 'shorts',
+    date: '2026-12-06',
+    summary: "Points shop frames now show around creators' avatars in the Shorts row on Home and in the Shorts player.",
+  },
+  {
+    version: '2.0.251',
+    category: 'general',
+    date: '2026-12-06',
+    summary: 'Search results now use the same cards as the home feed, with audio as a compact list.',
+  },
+  {
+    version: '2.0.250',
+    category: 'settings',
+    date: '2026-12-06',
+    summary: 'New Safe search and Kids-safe switches in Settings for search, topic pages and More like this.',
+  },
+  {
+    version: '2.0.249',
+    category: 'watch',
+    date: '2026-12-06',
+    summary: 'Videos without chapters now get automatic ones, so you can jump straight to each part.',
+  },
+  {
+    version: '2.0.248',
+    category: 'watch',
+    date: '2026-12-06',
+    summary: 'Videos now have an About tab next to the transcript, with a summary and key points, plus a More like this row.',
+  },
+  {
+    version: '2.0.247',
+    category: 'general',
+    date: '2026-12-06',
+    summary: 'Browse videos by topic at /topic/music and more, or by country and language at /explore.',
+  },
+  {
+    version: '2.0.246',
+    category: 'general',
+    date: '2026-12-06',
+    summary: "New Smart search on the search page finds videos by what they're about, in any language.",
+  },
+  {
+    version: '2.0.245',
+    category: 'account',
+    date: '2026-12-06',
+    summary: '3Speak Pro now sits at the top of your wallet, beside your balances, and no longer flickers while it loads.',
+  },
+  {
     version: '2.0.244',
     category: 'leaderboard',
     date: '2026-12-06',

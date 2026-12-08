@@ -1,0 +1,173 @@
+/* Ask 3Speak chat bot: a round button in the bottom right corner (above the
+   Feedback button and the bottom bar), opening a docked chat panel on the desktop
+   and a bottom sheet on phones (the v2 dialog frame from ModalHeader). */
+// Stacked right above the home page's Feedback button (ReviewModal.scss
+// .review-fab, 44px tall): the same corner rules, 56px higher, so the two never
+// meet and both dodge the audio player, its queue and the bottom bar.
+.ask-bot-fab {
+  position: fixed;
+  right: 18px;
+  bottom: calc(max(18px, calc(var(--audio-queue-clearance, 0px) + 12px)) + 56px);
+  z-index: 900;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  // Brand cyan (owner 2026-12-06), ink in the page ground as on other cyan fills.
+  background: var(--cyan);
+  color: var(--bg);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s ease, bottom 0.2s ease;
+  &:hover { transform: translateY(-2px); }
+  &:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; }
+
+  @media (max-width: 1024px) {
+    bottom: calc(var(--bottom-bar-clearance) + 16px + 56px);
+  }
+  @media (max-width: 960px) {
+    bottom: calc(max(calc(var(--bottom-bar-clearance) + 16px), calc(var(--audio-np-clearance, 0px) + 12px)) + 56px);
+  }
+  @media (max-width: 767px) {
+    right: 16px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+// Desktop: the panel floats in the corner and the page stays usable.
+.ask-bot-scrim {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1000;
+}
+
+.ask-bot-sheet {
+  width: 380px;
+  height: min(600px, calc(100vh - 40px));
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  .app-modal-header { padding: 12px 12px 10px 16px; }
+}
+
+// Docked (the expand button, desktop and tablet): full height over the right
+// third of the window, at least 360px wide; the page stays usable on the left.
+@media (min-width: 768px) {
+  .ask-bot-scrim.is-docked {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    .ask-bot-sheet {
+      width: max(360px, 33vw);
+      height: 100vh;
+      height: 100dvh;
+      border-radius: 0;
+      border-width: 0 0 0 1px;
+    }
+  }
+}
+
+// Phones: a scrim over the visible screen with the chat as a bottom sheet.
+// --ask-top / --ask-vh: the visible area (AskBot useVisibleBox); with the
+// keyboard up the sheet takes all of it, so the input sits on the keys.
+@media (max-width: 767px) {
+  .ask-bot-scrim {
+    top: var(--ask-top, 0px);
+    left: 0;
+    right: 0;
+    bottom: auto;
+    height: var(--ask-vh, 100dvh);
+    display: flex;
+    align-items: flex-end;
+    background: rgba(0, 0, 0, 0.45);
+  }
+  .ask-bot-sheet {
+    width: 100%;
+    height: min(85dvh, var(--ask-vh, 100dvh));
+    max-height: 100%;
+    border-radius: 16px 16px 0 0;
+    border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    overscroll-behavior: contain;
+  }
+  // The sheet is already nearly full height on a phone (ModalHeader's close
+  // button rule would show it otherwise).
+  .app-modal-header .app-modal-header-close.ask-bot-dock-toggle { display: none; }
+  // ModalHeader makes this a v2 sheet ([data-v2-dialog], _modal-base.scss), which
+  // pins it to the layout's bottom edge at 88dvh with !important: keep its look
+  // but let it sit in the scrim, which follows the visible area.
+  .ask-bot-scrim > .ask-bot-sheet[data-v2-dialog] {
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    max-height: 100% !important;
+    overflow-y: hidden !important;
+  }
+  // Keyboard up (AskBot useVisibleBox): the sheet takes the whole visible area
+  // and the input sits right on the keys.
+  .ask-bot-scrim[data-keys] {
+    > .ask-bot-sheet[data-v2-dialog] { padding-bottom: 0 !important; border-radius: 0 !important; border-top: 0 !important; }
+    .ask-bot-note { display: none; }
+    .app-modal-header-grab { display: none !important; }
+  }
+}
+
+.ask-bot-chat {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  deep-chat { flex: 1; min-height: 0; display: block; }
+}
+
+.ask-bot-loading { flex: 1; }
+
+// "Ask the team" confirm, over the input (AskBotChat.jsx).
+.ask-bot-team {
+  margin: 0 12px 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-2, var(--bg-secondary));
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.4;
+  p { margin: 0 0 10px; }
+}
+.ask-bot-team-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  button {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    &:disabled { opacity: 0.6; cursor: default; }
+  }
+}
+.ask-bot-team-cancel { background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); }
+.ask-bot-team-send { background: var(--cyan); border: 0; color: var(--bg); }
+
+.ask-bot-left,
+.ask-bot-note {
+  margin: 0;
+  padding: 4px 16px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.ask-bot-note { padding: 6px 16px 10px; border-top: 1px solid var(--border-color); }
+

@@ -277,5 +277,15 @@
     "region": "크리에이터의 링크",
     "dismiss": "닫기",
     "opensNewTab": "새 탭에서 열립니다"
+  },
+  "about": {
+    "tab": "정보",
+    "title": "이 동영상 정보",
+    "keyPoints": "핵심 내용",
+    "mentioned": "동영상에서 언급된 것",
+    "countries": "국가",
+    "searchFor": "{{name}} 검색",
+    "originalTitle": "원래 제목: {{title}}",
+    "related": "비슷한 동영상"
   }
 }

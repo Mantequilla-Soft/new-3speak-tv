@@ -168,5 +168,58 @@
     "emptyLive": "Hiện không ai đang phát trực tiếp.",
     "recentStreams": "Buổi phát gần đây",
     "emptyGroups": "Tuần này chưa có hoạt động nhóm nào."
+  },
+  "videoIndex": {
+    "chaptersBadge": "Chương",
+    "smartTab": "Thông minh",
+    "smartHint": "Video được tìm theo nội dung, bằng mọi ngôn ngữ",
+    "smartHeading": "Tìm theo nội dung",
+    "moreOnTopic": "Thêm về chủ đề này",
+    "sort": {
+      "label": "Sắp xếp",
+      "relevance": "Phù hợp nhất",
+      "newest": "Mới nhất",
+      "oldest": "Cũ nhất"
+    },
+    "filters": {
+      "topic": "Chủ đề",
+      "format": "Định dạng",
+      "language": "Ngôn ngữ",
+      "country": "Quốc gia",
+      "chapters": "Có chương",
+      "clear": "Xóa bộ lọc"
+    },
+    "empty": "Không có video nào khớp với các bộ lọc này",
+    "error": "Không tải được kết quả tìm kiếm. Hãy thử lại sau giây lát.",
+    "rateLimited": "Bạn đã tìm kiếm khá nhiều. Hãy thử lại sau một phút.",
+    "endOfList": "Danh sách này chỉ đến đây. Thêm bộ lọc để xem các video khác.",
+    "formats": {
+      "tutorial": "Hướng dẫn",
+      "gameplay": "Gameplay",
+      "interview": "Phỏng vấn",
+      "talking-head": "Nói trước ống kính",
+      "vlog": "Vlog",
+      "music-performance": "Biểu diễn âm nhạc",
+      "music-video": "Video ca nhạc",
+      "documentary": "Phim tài liệu",
+      "presentation": "Bài thuyết trình",
+      "screencast": "Quay màn hình",
+      "animation": "Hoạt hình",
+      "compilation": "Tổng hợp",
+      "livestream-rec": "Bản ghi livestream",
+      "short": "Clip ngắn"
+    },
+    "topicPage": {
+      "title": "Video về {{topic}}",
+      "intro": "Những video mới nhất về {{topic}} trên 3Speak, mỗi video đều có bản tóm tắt ngắn.",
+      "otherTopics": "Chủ đề"
+    },
+    "explore": {
+      "title": "Duyệt",
+      "intro": "Video từ khắp 3Speak, mỗi video đều có bản tóm tắt ngắn.",
+      "country": "Video từ {{country}}",
+      "language": "Video bằng {{language}}",
+      "author": "Video của @{{author}}"
+    }
   }
 }

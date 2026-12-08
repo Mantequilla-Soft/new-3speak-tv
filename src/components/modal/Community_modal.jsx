@@ -12,6 +12,7 @@ import AccountImg from '../HiveAvatar/AccountImg';
 import DialogShell from './DialogShell';
 import { Button } from '../v2/ui';
 import { Icon } from '../v2/Icon';
+import RawHtml from '../common/RawHtml';
 
 // Debounce hook
 const useDebounce = (value, delay = 300) => {
@@ -52,7 +53,7 @@ function MarkdownText({ text }) {
     return () => { alive = false; };
   }, [text]);
   if (!html) return text ? <p className="community-card-text">{text}</p> : null;
-  return <div className="community-card-text markdown-view" dangerouslySetInnerHTML={{ __html: html }} />;
+  return <RawHtml className="community-card-text markdown-view" html={html} />;
 }
 
 function CommunityCard({ community, onSelect, selected = false, joined = false }) {

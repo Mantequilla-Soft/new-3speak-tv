@@ -16,6 +16,7 @@ import { buildPollMeta, openPollFields, POLL_MIN_OPTIONS, POLL_MAX_OPTIONS } fro
 import { wrap, prefixLine, insertAt, link, TABLE } from './format';
 import '../../studio/MarkdownComposer.scss';
 import './Composer.scss';
+import RawHtml from '../RawHtml';
 
 const toast = toastIn('Comment');
 const plainPreview = (render, text) => render(text);
@@ -462,7 +463,7 @@ function FullView({
         {mode !== 'editor' && (
           <div className="preview-panel">
             {html ? (
-              <div className="preview-content markdown-view" onClick={onPreviewClick} dangerouslySetInnerHTML={{ __html: html }} />
+              <RawHtml className="preview-content markdown-view" onClick={onPreviewClick} html={html} />
             ) : (
               <div className="preview-placeholder">{t('studio.composer.previewPlaceholder')}</div>
             )}

@@ -121,6 +121,7 @@ import ShareEarnNote from '../components/ShareBounty/ShareEarnNote';
 import { soundPathOf } from '../lib/sounds';
 import SourceLink, { SOURCE_LINK_KINDS } from '../components/SourceLink/SourceLink';
 import ChallengeShortPill from '../components/ChallengeBanner/ChallengeShortPill';
+import RawHtml from '../components/common/RawHtml';
 // Every toast from this module is headed "Shorts"; the message becomes the
 // line under it. See utils/toast.js.
 const toast = toastIn('Shorts');
@@ -275,6 +276,15 @@ async function startShortWatch(video, watchRef, duration, position) {
 // fetch(keepalive) — not sendBeacon: the beat is cross-origin to PLAYER_URL with
 // a JSON body (not CORS-safelisted), which a beacon can drop; keepalive survives
 // unload and does a proper CORS request.
+/**
+ * The Remix button on the Shorts rail: the editor is on, the viewer is signed
+ * in, the creator allows reuse, and it is somebody else's Short. Your own Short
+ * is edited from Edit -> Shorts editor, which replaces its video instead.
+ */
+export function showRemixButton({ editor, signedIn, ownShort, reusable }) {
+  return !!editor && !!signedIn && !ownShort && reusable === true;
+}
+
 function shortWatchBeat(watchRef, position) {
   const W = watchRef.current;
   if (!W.sid) return;
@@ -429,6 +439,11 @@ const VideoShort = () => {
   const [editorOriginalShortPermlink, setEditorOriginalShortPermlink] = useState(null);
   const [editorRemixChain, setEditorRemixChain] = useState(null);
   const [editorVideoType, setEditorVideoType] = useState('video');
+  // The editor opened from an own Short's Edit dialog ("Shorts editor"): its
+  // render goes back to that dialog (replaces the video file), nothing is posted.
+  const [editorReplacing, setEditorReplacing] = useState(false);
+  const editorResultRef = useRef(null);
+  const handleEditorVideoResult = useCallback((file) => { editorResultRef.current?.(file); }, []);
   const [remixDropdownOpen, setRemixDropdownOpen] = useState(false);
   const remixDropdownRef = useRef(null);
 
@@ -2629,6 +2644,8 @@ const VideoShort = () => {
       const directUrl = source?.url;
 
       if (directUrl) {
+        setEditorReplacing(false);
+        editorResultRef.current = null;
         setEditorRemixChain(chain);
         setEditorVideoUrl(directUrl);
         setEditorVideoName(`${currentVid.author} - ${currentVid.caption || currentVid.permlink}`);
@@ -2645,6 +2662,35 @@ const VideoShort = () => {
       toast.error(t('shorts.remix.loadFailed'));
     }
   }, [videos, currentIndex, t, user, isPremium]);
+
+  // "Shorts editor" in an own Short's Edit dialog: the editor opens with this
+  // Short's own video (no remix, nobody to credit) and its render comes back to
+  // the dialog through `onFile`, which replaces the video file of this Short.
+  const handleEditInEditor = useCallback(async (onFile) => {
+    const currentVid = videos[currentIndex];
+    if (!currentVid) return;
+    try { playerRef.current?.pause?.(); } catch { /* not fatal */ }
+    try {
+      const source = await sdkApiRef.current.fetchSource(currentVid.author, currentVid.permlink);
+      if (!source?.url) {
+        toast.error(t('shorts.remix.noUrl'));
+        return;
+      }
+      editorResultRef.current = onFile;
+      setEditorReplacing(true);
+      setEditorRemixChain(null);
+      setEditorVideoUrl(source.url);
+      setEditorVideoName(currentVid.caption || currentVid.permlink);
+      setEditorOriginalAuthor(null);
+      setEditorOriginalPermlink(null);
+      setEditorOriginalShortPermlink(null);
+      setEditorVideoType('video');
+      setShowEditorModal(true);
+    } catch (err) {
+      console.error('[VideoShort] Shorts editor source resolve failed:', err);
+      toast.error(t('shorts.remix.loadFailed'));
+    }
+  }, [videos, currentIndex, t]);
 
   // Close remix dropdown on click outside
   useEffect(() => {
@@ -4535,9 +4581,10 @@ const VideoShort = () => {
             <span className="actionLabel">{reshareCount || 0}</span>
           </button>
 
-          {FEATURE_EDITOR && authenticated && (() => {
+          {/* Remix: somebody else's Short only (your own: Edit -> Shorts editor) */}
+          {(() => {
             const vid = videos[currentIndex];
-            return vid?.reusable === true ? (
+            return showRemixButton({ editor: FEATURE_EDITOR, signedIn: authenticated, ownShort: isOwnShort, reusable: vid?.reusable }) ? (
               <button type="button" className="actionItem" onClick={(e) => { e.stopPropagation(); handleRemix('video'); }}>
                 <Icon name="movie_edit" size={24} />
                 <span className="actionLabel">{t('shorts.actions.remix')}</span>
@@ -4675,6 +4722,7 @@ const VideoShort = () => {
           permlink={currentVideo.hivePermlink}
           isShort
           onSaved={() => setIsEditShortOpen(false)}
+          onOpenEditor={FEATURE_EDITOR ? handleEditInEditor : null}
         />
 
       </div>
@@ -4876,7 +4924,7 @@ const VideoShort = () => {
       {/* Editor Modal */}
       <EditorModal
         isOpen={showEditorModal}
-        onClose={() => setShowEditorModal(false)}
+        onClose={() => { setShowEditorModal(false); setEditorReplacing(false); }}
         videoUrl={editorVideoUrl}
         videoName={editorVideoName}
         videoType={editorVideoType}
@@ -4884,6 +4932,7 @@ const VideoShort = () => {
         originalPermlink={editorOriginalPermlink}
         originalShortPermlink={editorOriginalShortPermlink}
         remixChain={editorRemixChain}
+        onVideoResult={editorReplacing ? handleEditorVideoResult : null}
       />
 
       {/* Mobile-only quick comment bar at the bottom (replaces the app nav bar
@@ -5050,7 +5099,7 @@ export const CommentItem = ({
             )}
             <button type="button" className="comment-collapse-chevron" onClick={() => setCollapsed(true)} aria-label={t('common.actions.showLess')}><Icon name="expand_less" size={18} /></button>
           </div>
-          <div className="commentText markdown-view" dangerouslySetInnerHTML={{ __html: getCommentHtml() }} />
+          <RawHtml className="commentText markdown-view" html={getCommentHtml()} />
           {comment.onChain !== false && pollFromMeta(comment.jsonMetadata) && (
             <PollCard snap={{ owner: comment.author, permlink: comment.permlink, poll: pollFromMeta(comment.jsonMetadata) }} labels={translatedOptions} />
           )}

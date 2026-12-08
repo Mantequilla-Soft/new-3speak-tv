@@ -184,5 +184,58 @@
     "emptyLive": "Nessuno è in diretta in questo momento.",
     "recentStreams": "Dirette recenti",
     "emptyGroups": "Ancora nessuna attività dei gruppi questa settimana."
+  },
+  "videoIndex": {
+    "chaptersBadge": "Capitoli",
+    "smartTab": "Smart",
+    "smartHint": "Video trovati in base all'argomento, in qualsiasi lingua",
+    "smartHeading": "Trovati in base all'argomento",
+    "moreOnTopic": "Altro su questo argomento",
+    "sort": {
+      "label": "Ordina",
+      "relevance": "Più pertinenti",
+      "newest": "Più recenti",
+      "oldest": "Meno recenti"
+    },
+    "filters": {
+      "topic": "Argomento",
+      "format": "Formato",
+      "language": "Lingua",
+      "country": "Paese",
+      "chapters": "Con capitoli",
+      "clear": "Cancella filtri"
+    },
+    "empty": "Nessun video corrisponde a questi filtri",
+    "error": "La ricerca non si è caricata. Riprova tra un attimo.",
+    "rateLimited": "Hai fatto parecchie ricerche. Riprova tra un minuto.",
+    "endOfList": "Questa lista finisce qui. Aggiungi un filtro per vedere altri video.",
+    "formats": {
+      "tutorial": "Tutorial",
+      "gameplay": "Gameplay",
+      "interview": "Interviste",
+      "talking-head": "Parlato in camera",
+      "vlog": "Vlog",
+      "music-performance": "Esibizioni musicali",
+      "music-video": "Video musicali",
+      "documentary": "Documentari",
+      "presentation": "Presentazioni",
+      "screencast": "Registrazioni dello schermo",
+      "animation": "Animazione",
+      "compilation": "Compilation",
+      "livestream-rec": "Registrazioni di dirette",
+      "short": "Clip brevi"
+    },
+    "topicPage": {
+      "title": "Video su {{topic}}",
+      "intro": "I video più recenti su {{topic}} su 3Speak, ognuno con un breve riassunto.",
+      "otherTopics": "Argomenti"
+    },
+    "explore": {
+      "title": "Esplora",
+      "intro": "Video da tutto 3Speak, ognuno con un breve riassunto.",
+      "country": "Video da {{country}}",
+      "language": "Video in {{language}}",
+      "author": "Video di @{{author}}"
+    }
   }
 }

@@ -72,7 +72,9 @@ import ReportModal, { isReported } from '../modal/ReportModal';
 import EditVideoModal from './EditVideoModal';
 import useTitleMeta from '../../hooks/useTitleMeta';
 import TitleTranslate from '../TitleTranslate/TitleTranslate';
-import SummaryModal from '../SummaryModal/SummaryModal';
+import VideoAbout from '../VideoIndex/VideoAbout';
+import MoreLikeThis from '../VideoIndex/MoreLikeThis';
+import { useIndexMeta, betterTitle } from '../../lib/videoIndex';
 import AccountImg from '../HiveAvatar/AccountImg';
 import useUnstickPlayerWhileTyping from '../../hooks/useUnstickPlayerWhileTyping';
 import Transcript from './Transcript';
@@ -279,8 +281,14 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
   };
   useEffect(() => () => clearTimeout(flashTimerRef.current), []);
 
-  const [summaryOpen, setSummaryOpen] = useState(false);
   const titleMeta = useTitleMeta(author, permlink);
+  // The video index's analysis (lib/videoIndex.js): summary card, a readable
+  // title for a file-name title, "More like this". Not for a live stream or a
+  // scheduled post, which the index has not seen.
+  const indexMeta = useIndexMeta(!isLive && !scheduled ? author : null, permlink).data;
+  const analysis = indexMeta?.analysis || null;
+  const improvedTitle = betterTitle(videoDetails?.title, analysis);
+  const shownTitle = titleMeta.translatedTitle || improvedTitle || videoDetails?.title;
   const [videoStatsOpen, setVideoStatsOpen] = useState(false);
   const [videoHasStats, setVideoHasStats] = useState(false);
   // Watch-page stats show to the video's owner and to admins (tibfox/badadib)...
@@ -1312,6 +1320,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
     'discussion',
     premiereTab && !premiereLive && 'premiere',
     hasSubtitles && 'transcript',
+    !!analysis && 'about',
     !wide && chapters.length > 0 && 'chapters',
     !wide && !scheduled && 'supporters',
     !wide && !scheduled && 'voters',
@@ -1606,7 +1615,6 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
     listenTile,
     downloadTile,
     !isLive && { id: 'react', icon: 'videocam', label: t('comments.section.reactTab'), title: t('player.controls.reactToMoment'), onClick: () => { openSide('discussion'); onReact?.(); } },
-    titleMeta.hasSummary && { id: 'summary', icon: 'auto_awesome', label: t('watch.summary.title'), title: t('watch.summary.buttonTitle'), onClick: () => setSummaryOpen(true) },
     { ...hypeTile, narrowOnly: true },
     loggedInOnChain && { id: 'promote', icon: 'rocket_launch', label: t('watch.actions.promote'), title: t('watch.actions.promoteTitle'), lock: lockProps, onClick: () => setPromoteOpen(true) },
     FEATURE_EDITOR && canRemixClip && {
@@ -1777,6 +1785,13 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
           onQuote={loggedInOnChain && !postIsOffChain && !scheduled && !isLive ? setQuoteCue : null}
         />
       ),
+    },
+    // The video index's analysis (summary, key points, what is mentioned),
+    // next to the transcript it was made from.
+    !!analysis && {
+      id: 'about',
+      label: t('watch.about.tab'),
+      content: <VideoAbout analysis={analysis} embedded />,
     },
     !wide && chapters.length > 0 && {
       id: 'chapters',
@@ -2270,7 +2285,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
                 </div>
               )}
               <div className="wv2-title-row">
-                <h1 className="wv2-title">{titleMeta.translatedTitle || videoDetails?.title}</h1>
+                <h1 className="wv2-title">{shownTitle}</h1>
                 <AiBadge key={`${author}/${permlink}`} author={author} permlink={permlink} />
                 <TitleTranslate
                   languages={titleMeta.availableLangs}
@@ -2278,6 +2293,11 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
                   onSelect={titleMeta.selectLanguage}
                 />
               </div>
+              {/* A file-name title shows the index's suggested one above; the
+                  creator's own stays readable under it. */}
+              {improvedTitle && !titleMeta.translatedTitle && (
+                <p className="wv2-title-original">{t('watch.about.originalTitle', { title: videoDetails?.title })}</p>
+              )}
 
               {/* Views · age · payout (02 meta line). The payout opens who shares it. */}
               <div className="wv2-meta">
@@ -2539,6 +2559,15 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
 
           {!postIsOffChain && !scheduled && <MadeFromThis author={author} permlink={permlink} />}
 
+          {analysis && (
+            <MoreLikeThis
+              author={author}
+              permlink={permlink}
+              title={improvedTitle || videoDetails?.title || analysis.suggested_title?.en}
+              analysis={analysis}
+            />
+          )}
+
           {/* Cinema reaction size: the reactions run full width under the description. */}
           {cinemaReactionPanel && (
             <div className="cinema-reactions-slot">
@@ -2640,15 +2669,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
         target={{ author, permlink }}
       />
 
-      <SummaryModal
-        isOpen={summaryOpen}
-        onClose={() => setSummaryOpen(false)}
-        summary={titleMeta.summary}
-        title={titleMeta.translatedTitle || videoDetails?.title}
-        chapters={chapters}
-        currentChapter={chapterAt}
-        onSeek={(s) => { setSummaryOpen(false); seekChapter(s); }}
-      />
+
 
       <EditVideoModal
         isOpen={isEditOpen}

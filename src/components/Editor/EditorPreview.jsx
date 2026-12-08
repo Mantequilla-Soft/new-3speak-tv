@@ -2,6 +2,7 @@ import React, { useMemo, useState, useEffect } from "react";
 import { getPostBodyRenderer } from '../../lib/hiveRenderer';
 import "./EditorPreview.scss";
 import { useTranslation } from "react-i18next";
+import RawHtml from '../common/RawHtml';
 
 const EditorPreview = ({ content }) => {
   const { t } = useTranslation();
@@ -25,9 +26,9 @@ const EditorPreview = ({ content }) => {
 
   return (
     <div className="editor-preview">
-      <div 
+      <RawHtml
         className="preview-content markdown-view"
-        dangerouslySetInnerHTML={{ __html: renderedContent }}
+        html={renderedContent}
       />
     </div>
   );

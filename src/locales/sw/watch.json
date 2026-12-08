@@ -281,5 +281,15 @@
     "region": "Viungo kutoka kwa mtayarishaji",
     "dismiss": "Funga",
     "opensNewTab": "Hufunguka kwenye kichupo kipya"
+  },
+  "about": {
+    "tab": "Kuhusu",
+    "title": "Kuhusu video hii",
+    "keyPoints": "Mambo muhimu",
+    "mentioned": "Yaliyotajwa kwenye video",
+    "countries": "Nchi",
+    "searchFor": "Tafuta {{name}}",
+    "originalTitle": "Kichwa asili: {{title}}",
+    "related": "Video kama hii"
   }
 }

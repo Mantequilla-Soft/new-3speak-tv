@@ -281,5 +281,15 @@
     "region": "İçerik üreticisinin bağlantıları",
     "dismiss": "Kapat",
     "opensNewTab": "Yeni sekmede açılır"
+  },
+  "about": {
+    "tab": "Hakkında",
+    "title": "Bu video hakkında",
+    "keyPoints": "Öne çıkan noktalar",
+    "mentioned": "Videoda geçenler",
+    "countries": "Ülkeler",
+    "searchFor": "Ara: {{name}}",
+    "originalTitle": "Orijinal başlık: {{title}}",
+    "related": "Benzer videolar"
   }
 }

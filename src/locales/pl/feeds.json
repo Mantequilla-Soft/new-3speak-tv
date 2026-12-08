@@ -192,5 +192,58 @@
     "emptyLive": "Nikt teraz nie nadaje na żywo.",
     "recentStreams": "Ostatnie transmisje",
     "emptyGroups": "W tym tygodniu nie ma jeszcze aktywności grup."
+  },
+  "videoIndex": {
+    "chaptersBadge": "Rozdziały",
+    "smartTab": "Inteligentne",
+    "smartHint": "Filmy wyszukane po tym, o czym są, w dowolnym języku",
+    "smartHeading": "Znalezione po tym, o czym są",
+    "moreOnTopic": "Więcej na ten temat",
+    "sort": {
+      "label": "Sortuj",
+      "relevance": "Najlepsze dopasowanie",
+      "newest": "Najnowsze",
+      "oldest": "Najstarsze"
+    },
+    "filters": {
+      "topic": "Temat",
+      "format": "Format",
+      "language": "Język",
+      "country": "Kraj",
+      "chapters": "Z rozdziałami",
+      "clear": "Wyczyść filtry"
+    },
+    "empty": "Żaden film nie pasuje do tych filtrów",
+    "error": "Wyszukiwanie się nie wczytało. Spróbuj ponownie za chwilę.",
+    "rateLimited": "To było sporo wyszukiwania. Spróbuj ponownie za minutę.",
+    "endOfList": "Ta lista kończy się tutaj. Dodaj filtr, aby zobaczyć inne filmy.",
+    "formats": {
+      "tutorial": "Poradniki",
+      "gameplay": "Gameplay",
+      "interview": "Wywiady",
+      "talking-head": "Mówienie do kamery",
+      "vlog": "Vlogi",
+      "music-performance": "Występy muzyczne",
+      "music-video": "Teledyski",
+      "documentary": "Filmy dokumentalne",
+      "presentation": "Prezentacje",
+      "screencast": "Nagrania ekranu",
+      "animation": "Animacje",
+      "compilation": "Kompilacje",
+      "livestream-rec": "Nagrania transmisji",
+      "short": "Krótkie klipy"
+    },
+    "topicPage": {
+      "title": "Filmy: {{topic}}",
+      "intro": "Najnowsze filmy na 3Speak w temacie {{topic}}, każdy z krótkim podsumowaniem.",
+      "otherTopics": "Tematy"
+    },
+    "explore": {
+      "title": "Przeglądaj",
+      "intro": "Filmy z całego 3Speak, każdy z krótkim podsumowaniem.",
+      "country": "Filmy z kraju: {{country}}",
+      "language": "Filmy w języku: {{language}}",
+      "author": "Filmy od @{{author}}"
+    }
   }
 }

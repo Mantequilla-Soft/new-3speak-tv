@@ -6,15 +6,17 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render } from '@testing-library/react'
 
-const m = vi.hoisted(() => ({ props: null }))
+const m = vi.hoisted(() => ({ props: null, providerPro: [] }))
 vi.mock('@snapie/hangouts-react', () => ({
-  HangoutsProvider: ({ children }) => children,
+  HangoutsProvider: ({ children, pro }) => { m.providerPro.push(pro); return children },
   ProPlans: (props) => { m.props = props; return null },
 }))
 vi.mock('@snapie/hangouts-react/src/styles/hangouts.css', () => ({}))
 vi.mock('react-router-dom', () => ({ useNavigate: () => vi.fn() }))
 vi.mock('../../../src/context/HangoutContext', () => ({ useHangout: () => ({ sessionToken: null, retryLogin: vi.fn() }) }))
 vi.mock('../../../src/hive-api/aioha', () => ({ default: {}, broadcastWithAioha: vi.fn(), getOperationUser: () => null }))
+const bot = vi.hoisted(() => ({ enabled: true }))
+vi.mock('../../../src/lib/askBot', () => ({ useAskBotStatus: () => ({ data: { enabled: bot.enabled } }) }))
 vi.mock('../../../src/utils/hangoutsEndpoints', () => ({ defaultEndpoint: () => ({ api: 'https://api.test', lk: 'wss://lk.test' }) }))
 
 const { useAppStore } = await import('../../../src/lib/store')
@@ -35,6 +37,25 @@ describe('Pro panel perks', () => {
       expect(ours.perks[sdk.perks.length]).toMatchObject({ title })
     }
   })
+  it('lists 50 Speaky AI questions a day under General, after the ranking boost', () => {
+    useAppStore.setState({ user: 'badadib' })
+    render(<ProPlansPanel />)
+    const general = m.props.benefitGroups.find((g) => g.id === 'general')
+    const sdk = PRO_PERK_GROUPS.find((g) => g.id === 'general')
+    const bot = general.perks[sdk.perks.length + 1]
+    expect(bot.title).toBe('50 questions a day to Speaky AI')
+    expect(bot.body).toMatch(/up to 50 times a day\. Free accounts get 10\./)
+    expect(`${bot.title} ${bot.body}`).not.toMatch(/[\u2014\u2013]/)
+  })
+
+  it('leaves the Speaky AI perk out while the bot is off', () => {
+    bot.enabled = false
+    render(<ProPlansPanel />)
+    const titles = m.props.benefitGroups.flatMap((g) => g.perks.map((p) => p.title))
+    expect(titles).not.toContain('50 questions a day to Speaky AI')
+    bot.enabled = true
+  })
+
   it('no longer promises higher upload limits (Pro has none)', () => {
     render(<ProPlansPanel />)
     const titles = m.props.benefitGroups.flatMap((g) => g.perks.map((p) => p.title))
@@ -55,5 +76,26 @@ describe('Pro panel perks', () => {
     expect(extra[1].body).toMatch(/20 minutes/)
     // No em dashes in the copy
     for (const p of extra) expect(`${p.title} ${p.body}`).not.toMatch(/[\u2014\u2013]/)
+  })
+})
+
+describe('Pro config identity', () => {
+  // The SDK re-fetches the plans (and shows their loading boxes again) whenever
+  // pro.broadcastOps / pro.getUsername change identity. The panel re-renders on any
+  // store change, so the object must survive re-renders for the same user.
+  it('passes the same pro object across re-renders, and a new one only for a new user', async () => {
+    const { act } = await import('@testing-library/react')
+    useAppStore.setState({ user: 'badadib' })
+    m.providerPro = []
+    render(<ProPlansPanel />)
+    act(() => { useAppStore.setState({ showNsfw: !useAppStore.getState().showNsfw }) })
+    expect(m.providerPro.length).toBeGreaterThan(1)
+    expect(new Set(m.providerPro).size).toBe(1)
+    expect(m.providerPro[0].getUsername()).toBe('badadib')
+
+    act(() => { useAppStore.setState({ user: 'someoneelse' }) })
+    const last = m.providerPro[m.providerPro.length - 1]
+    expect(last).not.toBe(m.providerPro[0])
+    expect(last.getUsername()).toBe('someoneelse')
   })
 })

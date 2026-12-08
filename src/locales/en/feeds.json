@@ -176,5 +176,58 @@
     "emptyLive": "Nobody is live right now.",
     "recentStreams": "Recent streams",
     "emptyGroups": "No group activity this week yet."
+  },
+  "videoIndex": {
+    "chaptersBadge": "Chapters",
+    "smartTab": "Smart",
+    "smartHint": "Videos found by what they are about, in any language",
+    "smartHeading": "Found by what they're about",
+    "moreOnTopic": "More on this topic",
+    "sort": {
+      "label": "Sort",
+      "relevance": "Best match",
+      "newest": "Newest",
+      "oldest": "Oldest"
+    },
+    "filters": {
+      "topic": "Topic",
+      "format": "Format",
+      "language": "Language",
+      "country": "Country",
+      "chapters": "With chapters",
+      "clear": "Clear filters"
+    },
+    "empty": "No videos match these filters",
+    "error": "Search didn't load. Try again in a moment.",
+    "rateLimited": "That was a lot of searching. Try again in a minute.",
+    "endOfList": "That's as far as this list goes. Add a filter to see other videos.",
+    "formats": {
+      "tutorial": "Tutorials",
+      "gameplay": "Gameplay",
+      "interview": "Interviews",
+      "talking-head": "Talking to camera",
+      "vlog": "Vlogs",
+      "music-performance": "Music performances",
+      "music-video": "Music videos",
+      "documentary": "Documentaries",
+      "presentation": "Presentations",
+      "screencast": "Screen recordings",
+      "animation": "Animation",
+      "compilation": "Compilations",
+      "livestream-rec": "Stream recordings",
+      "short": "Short clips"
+    },
+    "topicPage": {
+      "title": "{{topic}} videos",
+      "intro": "The newest videos about {{topic}} on 3Speak, each with a short summary.",
+      "otherTopics": "Topics"
+    },
+    "explore": {
+      "title": "Explore",
+      "intro": "Videos from all over 3Speak, each with a short summary.",
+      "country": "Videos from {{country}}",
+      "language": "Videos in {{language}}",
+      "author": "Videos by @{{author}}"
+    }
   }
 }

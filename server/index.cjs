@@ -2667,9 +2667,19 @@ app.post('/api/watch/token', watchTokenLimiter, async (req, res) => {
 // Upload an image to images.hive.blog as @threespeak. Returns the URL; throws
 // { status, message, upstreamStatus } on failure. Shared by /api/upload-image and
 // the batch importer (server-built posts need their thumbnail hosted too).
+const { createImageQuotaGate, isQuotaRefusal } = require('./image-quota.cjs')
+const imageQuota = createImageQuotaGate()
+const QUOTA_MESSAGE = "3Speak's image upload quota is exhausted for now — this is on our side, not your file. Try again later."
+function quotaError() {
+  return Object.assign(new Error(QUOTA_MESSAGE), { status: 503, retryAfter: imageQuota.retryAfterSec() })
+}
+
 async function uploadImageAsThreespeak(img, contentType = 'image/png') {
   if (!POSTING_WIF) throw Object.assign(new Error('Server is not configured'), { status: 500 })
   if (!Buffer.isBuffer(img) || img.length === 0) throw Object.assign(new Error('No image data'), { status: 400 })
+  // Quota used up a moment ago: do not ask again yet, every refused request
+  // counts against it too (image-quota.cjs). The caller falls back.
+  if (imageQuota.retryAfterSec() > 0) throw quotaError()
 
   // Standard hive.blog image auth: sign sha256("ImageSigningChallenge" + bytes).
   const hash = cryptoUtils.sha256(Buffer.concat([Buffer.from('ImageSigningChallenge'), img]))
@@ -2694,11 +2704,13 @@ async function uploadImageAsThreespeak(img, contentType = 'image/png') {
     // shared @threespeak upload quota running out — it is not the user's file, not
     // retryable in the next second, and not something a generic "upload failed"
     // helps anyone diagnose. It has bitten thumbnails too.
-    const quota = hostResp.status === 429 || /qouta|quota/i.test(JSON.stringify(data))
-    throw Object.assign(new Error(quota
-      ? "3Speak's image upload quota is exhausted for now — this is on our side, not your file. Try again later."
-      : 'Image host rejected the upload'), { status: quota ? 503 : 502, upstreamStatus: hostResp.status })
+    if (isQuotaRefusal(hostResp.status, data)) {
+      imageQuota.trip()
+      throw Object.assign(quotaError(), { upstreamStatus: hostResp.status })
+    }
+    throw Object.assign(new Error('Image host rejected the upload'), { status: 502, upstreamStatus: hostResp.status })
   }
+  imageQuota.reset()
   return data.url
 }
 
@@ -2710,7 +2722,10 @@ app.post('/api/upload-image', imageUploadLimiter, express.raw({ type: () => true
     const url = await uploadImageAsThreespeak(req.body, req.headers['content-type'] || 'image/png')
     return res.json({ success: true, url })
   } catch (e) {
-    if (e.status && e.status !== 500) return res.status(e.status).json({ error: e.message, ...(e.upstreamStatus ? { upstreamStatus: e.upstreamStatus } : {}) })
+    if (e.status && e.status !== 500) {
+      if (e.retryAfter) res.set('Retry-After', String(e.retryAfter))
+      return res.status(e.status).json({ error: e.message, ...(e.upstreamStatus ? { upstreamStatus: e.upstreamStatus } : {}), ...(e.retryAfter ? { retryAfter: e.retryAfter } : {}) })
+    }
     console.error('Image upload error:', e.message)
     return res.status(500).json({ error: e.status === 500 ? e.message : 'Image upload failed' })
   }

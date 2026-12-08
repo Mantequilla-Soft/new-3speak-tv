@@ -28,7 +28,7 @@ vi.mock('tus-js-client', () => ({
 }))
 
 const {
-  uploadVideoAsset, registerMediaReplacement, fetchReplaceTarget, probeVideoDuration,
+  uploadVideoAsset, registerMediaReplacement, fetchReplaceTarget, probeVideoDuration, videoEntryPermlink,
 } = await import('../../../src/utils/uploadVideoAsset.js')
 const { pickEmbedEndpoint, getEmbedHosts } = await import('../../../src/utils/embedEndpoints')
 
@@ -392,5 +392,24 @@ describe('probeVideoDuration', () => {
   it('resolves 0 instead of throwing when an object URL cannot be made', async () => {
     URL.createObjectURL = vi.fn(() => { throw new TypeError('not a Blob') })
     expect(await probeVideoDuration({})).toBe(0)
+  })
+})
+
+describe('videoEntryPermlink', () => {
+  it('the studio\'s video.info.permlink', () => {
+    expect(videoEntryPermlink({ video: { info: { permlink: '1tbne9gp' } } }, '', 'badadib')).toBe('1tbne9gp')
+  })
+  it('a Short from the editor or a reply: the embed link in video.url', () => {
+    const meta = { video: { platform: '3speak', url: 'https://play.3speak.tv/embed?v=badadib/zq37ym5l' } }
+    expect(videoEntryPermlink(meta, 'Yooooh', 'badadib')).toBe('zq37ym5l')
+  })
+  it('only the embed link in the body (markdown &amp; too)', () => {
+    expect(videoEntryPermlink({}, 'hi\n\nhttps://play.3speak.tv/embed?v=BadAdib/abc123&amp;mode=iframe', 'badadib')).toBe('abc123')
+  })
+  it('never somebody else\'s video (a remix links the original)', () => {
+    expect(videoEntryPermlink({ video: { url: 'https://play.3speak.tv/embed?v=seckorama/x602lp0a' } }, 'https://play.3speak.tv/embed?v=seckorama/x602lp0a', 'badadib')).toBeNull()
+  })
+  it('none at all', () => {
+    expect(videoEntryPermlink(null, undefined, 'badadib')).toBeNull()
   })
 })
