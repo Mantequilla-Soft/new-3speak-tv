@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.257',
+    category: 'shorts',
+    date: '2026-12-08',
+    summary: "On your own Shorts, Edit now opens the Shorts editor, and the result replaces the Short's video instead of posting a new one.",
+  },
+  {
     version: '2.0.256',
     category: 'chat',
     date: '2026-12-08',

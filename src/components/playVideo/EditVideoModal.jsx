@@ -145,7 +145,10 @@ function SecHead({ tone = 'accent', title: label, aside }) {
 // `suggestedChapters` ([{ start, title }]): chapters to start from when the post
 // has none yet (a stream VOD's highlights, components/StreamChapters); nothing is
 // saved until the creator saves.
-export default function EditVideoModal({ isOpen, onClose, author, permlink, onSaved, isShort = false, suggestedChapters = null }) {
+// `onOpenEditor(onFile)`: the Shorts page's "Shorts editor" button for an own
+// Short. It opens the editor with this Short's video; the finished render comes
+// back through `onFile` and replaces the video file like "Replace video" does.
+export default function EditVideoModal({ isOpen, onClose, author, permlink, onSaved, isShort = false, suggestedChapters = null, onOpenEditor = null }) {
   const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -600,10 +603,14 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
     }
   };
 
-  const handleVideoFilePick = async (e) => {
+  const handleVideoFilePick = (e) => {
     const file = e.target.files?.[0];
     e.target.value = ''; // allow re-picking the same file
-    if (!file) return;
+    if (file) startVideoReplacement(file);
+  };
+
+  // A new file for this post: a picked one, or the Shorts editor's render.
+  const startVideoReplacement = async (file) => {
     if (!file.type.startsWith('video/')) {
       toast.error(t('watch.edit.errors.notVideo'));
       return;
@@ -1128,6 +1135,18 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
                               onChange={handleVideoFilePick}
                             />
                           </label>
+                          {/* Own Short: edit it in the Shorts editor, the render
+                              replaces this video file (not a new Short) */}
+                          {onOpenEditor && shortEdit && (
+                            <button
+                              type="button"
+                              className="v2-btn v2-btn--secondary h40 evm-video-editor"
+                              onClick={() => onOpenEditor((file) => startVideoReplacement(file))}
+                            >
+                              <Icon name="movie_edit" size={18} />
+                              <span className="v2-btn__label">{t('misc.uploadLinks.shortsEditor')}</span>
+                            </button>
+                          )}
                         </div>
                       </>
                     )}

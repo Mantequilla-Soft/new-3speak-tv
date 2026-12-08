@@ -251,6 +251,48 @@ describe('EditorModal in video mode (unchanged)', () => {
   })
 })
 
+describe('EditorModal: an own Short edited from its Edit dialog (onVideoResult)', () => {
+  const shortUrl = 'https://ipfs.test/ipfs/QmShort/manifest.m3u8'
+
+  it('loads the Short whole from its start, with no remix and nobody to credit', async () => {
+    await open({ videoUrl: shortUrl, videoName: 'Festive', onVideoResult: vi.fn() })
+    await ready()
+    const load = posted.find((p) => p.type === 'load-media')
+    expect(load).toMatchObject({ url: shortUrl, mediaType: 'video', clipStart: 0 })
+    expect(load.parentAuthor).toBeUndefined()
+    expect(load.parentPermlink).toBeUndefined()
+  })
+
+  it('hands the render back as a video File and posts nothing, even with stories on', async () => {
+    m.stories = true
+    const fetchMock = stubMp3({ type: 'video/mp4' })
+    const onVideoResult = vi.fn()
+    const { onClose } = await open({ videoUrl: shortUrl, onVideoResult })
+    await ready()
+    await fromEditor({ type: 'post-to-3speak', outputUrl: `${EDITOR}/rendered/v.mp4` })
+    await waitFor(() => expect(onVideoResult).toHaveBeenCalledTimes(1))
+    expect(fetchMock).toHaveBeenCalledWith(`${EDITOR}/rendered/v.mp4`)
+    const [file] = onVideoResult.mock.calls[0]
+    expect(file).toBeInstanceOf(File)
+    expect(file.type).toBe('video/mp4')
+    expect(onClose).toHaveBeenCalled()
+    expect(screen.queryByText('Post it as')).toBeNull()
+    expect(m.embed).toEqual([])
+    expect(screen.getByTestId('location')).toHaveTextContent('/')
+  })
+
+  it('keeps the editor open with a message when the render cannot be fetched, and hands nothing back', async () => {
+    stubMp3({ ok: false })
+    const onVideoResult = vi.fn()
+    const { onClose } = await open({ videoUrl: shortUrl, onVideoResult })
+    await ready()
+    await fromEditor({ type: 'post-to-3speak', outputUrl: `${EDITOR}/rendered/v.mp4` })
+    expect(await screen.findByText('Failed to prepare video for upload. Please try downloading instead.')).toBeInTheDocument()
+    expect(onVideoResult).not.toHaveBeenCalled()
+    expect(onClose).not.toHaveBeenCalled()
+  })
+})
+
 describe('EditorModal: a Short\'s text in our post editor (edit-text)', () => {
   it('opens our editor with the text, says it is open, and hands the new text back on Done', async () => {
     const { user } = await open({ mode: 'audio' })
