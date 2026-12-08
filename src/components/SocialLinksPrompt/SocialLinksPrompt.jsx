@@ -1,9 +1,10 @@
-import { lazy, useEffect, useState } from 'react';
+import { lazy, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../../lib/store';
 import { getLinks } from '../../utils/socialVerifier';
 import { usePromptsActive, setPromptActive } from '../../utils/welcomeGate';
 import MountWhenOpened from '../common/LazyMount';
+import { offerToast, withdrawOffer } from '../../utils/offerToast';
 import { Button, Dialog } from '../v2/ui';
 import { Icon } from '../v2/Icon';
 import './SocialLinksPrompt.scss';
@@ -13,6 +14,7 @@ const SettingsModal = lazy(() => import('../SettingsModal/SettingsModal'));
 // Per-account "already asked" flag (browser storage): the prompt shows once,
 // however it was closed (owner 2026-11-17).
 const PROMPTED_KEY = '3speak_social_links_prompted';
+const TOAST_ID = 'social-links';
 const loadPrompted = () => {
   try { return JSON.parse(localStorage.getItem(PROMPTED_KEY) || '[]'); } catch { return []; }
 };
@@ -29,6 +31,8 @@ const markPrompted = (username) => {
  * One-time nudge for a Hive account with no linked social profiles: link
  * YouTube and the others and import from them. "Link profiles" opens Settings
  * on Connections, where the linking is. Warm-up accounts are not asked.
+ * Offered as a toast first (owner 2026-12-08, utils/offerToast): a click opens
+ * the popup; the toast going away unclicked counts as asked.
  * Mounted once at the app root, after the other prompts (utils/welcomeGate).
  */
 export default function SocialLinksPrompt() {
@@ -39,9 +43,10 @@ export default function SocialLinksPrompt() {
   const [open, setOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const promptsActive = usePromptsActive('socialLinks');
+  const offeredRef = useRef(false);
 
   useEffect(() => {
-    if (!authenticated || !user || incubationHandle || wasPrompted(user)) return undefined;
+    if (!authenticated || !user || incubationHandle || wasPrompted(user) || offeredRef.current) return undefined;
     if (promptsActive) return undefined;
     let alive = true;
     const timer = setTimeout(async () => {
@@ -50,13 +55,23 @@ export default function SocialLinksPrompt() {
       if (!alive) return;
       if (links == null) return;     // checker unreachable: ask next session
       if (links.length > 0) { markPrompted(user); return; }
-      setPromptActive('socialLinks', true);
-      setOpen(true);
+      offeredRef.current = true;
+      offerToast('Profile', {
+        id: TOAST_ID,
+        title: t('app.socialLinks.title'),
+        description: t('app.socialLinks.body'),
+        icon: 'link',
+        label: t('common.actions.view'),
+        onOpen: () => { setPromptActive('socialLinks', true); setOpen(true); },
+        onGone: () => markPrompted(user),
+      });
     }, 1500);
     return () => { alive = false; clearTimeout(timer); };
-  }, [authenticated, user, incubationHandle, promptsActive]);
+  }, [authenticated, user, incubationHandle, promptsActive, t]);
 
   useEffect(() => () => setPromptActive('socialLinks', false), []);
+  // Signed out or another account: the offer leaves the bell.
+  useEffect(() => () => { withdrawOffer(TOAST_ID); offeredRef.current = false; }, [user]);
 
   const close = () => {
     markPrompted(user);

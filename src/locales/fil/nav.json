@@ -124,6 +124,9 @@
       "activity": "Panonood, pakikinig at pag-chat",
       "amount_one": "+{{n}} point",
       "amount_other": "+{{n}} points"
+    },
+    "offers": {
+      "heading": "Mula sa 3Speak"
     }
   },
   "search": {

@@ -159,6 +159,30 @@
   height: 14px;
 }
 
+/* A toast that opens something ("What's new", the points intro): the whole bar
+   is its action button, the close button stays on top of that. */
+[data-sonner-toaster] [data-sonner-toast][data-styled].ts-toast.ts-open {
+  cursor: pointer;
+}
+/* Its line is a preview, so several stacked stay small: two lines at most,
+   the whole text is in the popup and in the bell. */
+[data-sonner-toaster] [data-sonner-toast][data-styled].ts-toast.ts-open [data-description].ts-toast-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+[data-sonner-toaster] [data-sonner-toast][data-styled].ts-toast.ts-open [data-button]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+[data-sonner-toaster] [data-sonner-toast][data-styled].ts-toast.ts-open [data-close-button].ts-toast-close {
+  position: relative;
+  z-index: 1;
+}
+
 /* ───────────────────────────────────────────────────────────────────────────
    Out of the way of the nav panels.
 

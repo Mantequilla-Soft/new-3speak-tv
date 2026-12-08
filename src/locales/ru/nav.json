@@ -134,6 +134,9 @@
       "amount_few": "+{{n}} очка",
       "amount_many": "+{{n}} очков",
       "amount_other": "+{{n}} очка"
+    },
+    "offers": {
+      "heading": "От 3Speak"
     }
   },
   "search": {

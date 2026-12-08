@@ -1,17 +1,20 @@
 import { lazy, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import MountWhenOpened from '../common/LazyMount';
 import { hasDecided } from '../../lib/consent';
 import {
   usePwaInstall, isStandalone, isPhoneDevice, isIosSafariPhone,
   readInstallPromptState, snoozeInstallPrompt,
 } from '../../utils/pwaInstall';
+import { offerToast } from '../../utils/offerToast';
 import { FIRST_DELAY_MS, AFTER_NAV_MS, RETRY_MS, offerKind, blockedNow } from './installGate';
 
 const InstallAppSheet = lazy(() => import('./InstallAppSheet'));
 
 // The media players announce every start on this bus (utils/mediaCoordinator).
 const MEDIA_EVENT = 'mantequilla-media-play';
+const TOAST_ID = 'install-app';
 
 /**
  * "Install as app" for phones: a small bottom sheet, once, when the browser can
@@ -20,11 +23,15 @@ const MEDIA_EVENT = 'mantequilla-media-play';
  * iPhone (Share, then Add to Home Screen). Never in the app itself, never in the
  * first seconds of a visit (FIRST_DELAY_MS, or a moment after the first move to
  * another page), never over a dialog, the cookie banner or the welcome tour, and
- * not right after something started playing (installGate.js). "Not now" hides it
- * for 30 days; once the app is installed it never comes back. The menus keep
- * their "Install App" row the whole time.
+ * not right after something started playing (installGate.js). Offered as a
+ * toast first (owner 2026-12-08, utils/offerToast); a click opens the sheet,
+ * whose Install button is the tap the browser's install dialog needs. "Not
+ * now", or the toast going away, hides it for 30 days; once the app is
+ * installed it never comes back. The menus keep their "Install App" row the
+ * whole time.
  */
 export default function InstallAppPrompt() {
+  const { t } = useTranslation();
   const { canInstallPrompt, promptInstall } = usePwaInstall();
   const { pathname } = useLocation();
   const [ready, setReady] = useState(false);
@@ -67,11 +74,20 @@ export default function InstallAppPrompt() {
         return;
       }
       shownRef.current = true;
-      setKind(k);
+      const ios = k === 'homeScreen';
+      offerToast('Install', {
+        id: TOAST_ID,
+        title: ios ? t('install.iosTitle') : t('install.title'),
+        description: t('install.why'),
+        icon: 'install_mobile',
+        label: t('common.actions.view'),
+        onOpen: () => setKind(k),
+        onGone: () => snoozeInstallPrompt(),
+      });
     };
     tryShow();
     return () => clearTimeout(id);
-  }, [ready, canInstallPrompt]);
+  }, [ready, canInstallPrompt, t]);
 
   const later = () => { snoozeInstallPrompt(); setKind(null); };
   const install = async () => {

@@ -124,6 +124,9 @@
       "activity": "देखना, सुनना और चैट करना",
       "amount_one": "+{{n}} पॉइंट",
       "amount_other": "+{{n}} पॉइंट"
+    },
+    "offers": {
+      "heading": "3Speak की ओर से"
     }
   },
   "search": {

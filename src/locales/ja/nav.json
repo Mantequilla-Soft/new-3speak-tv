@@ -119,6 +119,9 @@
       "history": "ポイント履歴",
       "activity": "視聴、リスニング、チャット",
       "amount_other": "+{{n}} ポイント"
+    },
+    "offers": {
+      "heading": "3Speakから"
     }
   },
   "search": {

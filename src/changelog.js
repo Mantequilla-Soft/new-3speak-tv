@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.259',
+    category: 'general',
+    date: '2026-12-08',
+    summary: 'Updates, the points intro and prompts like installing the app now arrive as small toasts you tap to open, and wait in your notifications.',
+  },
+  {
     version: '2.0.257',
     category: 'shorts',
     date: '2026-12-08',

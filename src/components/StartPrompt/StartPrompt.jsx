@@ -7,10 +7,13 @@ import { blockedNow } from '../InstallAppPrompt/installGate';
 import { isAnyPromptActive, setPromptActive } from '../../utils/welcomeGate';
 import { Button, Dialog } from '../v2/ui';
 import { Icon } from '../v2/Icon';
+import { offerToast, withdrawOffer } from '../../utils/offerToast';
 import {
   ANSWERED_KEY, FIRST_DELAY_MS, RETRY_MS, shouldAsk,
 } from './startPromptGate';
 import './StartPrompt.scss';
+
+const TOAST_ID = 'start-prompt';
 
 const readAnswered = () => {
   try { return localStorage.getItem(ANSWERED_KEY) === '1'; } catch { return false; }
@@ -19,13 +22,13 @@ const readAnswered = () => {
 /**
  * "Pick up where you left off?" (owner 2026-11-16): asks someone who used 3Speak
  * before and is logged in (owner 2026-12-01), once, whether to turn on Continue where I left off (Settings, General;
- * a first visit has it on already). Comes after the changelog popup (it waits
- * while `appUpdatedFrom` is set), never over another dialog, the cookie banner or
- * the tour. Turn on, Not now, the X and Escape all count as answered.
+ * a first visit has it on already). Offered as a toast first (owner 2026-12-08,
+ * utils/offerToast), stacked with any other offers; a click opens the question.
+ * Never over another dialog, the cookie banner or the tour. Turn on, Not now,
+ * the X and Escape all count as answered, and so does the toast going away.
  */
 export default function StartPrompt() {
   const { t } = useTranslation();
-  const appUpdatedFrom = useAppStore((s) => s.appUpdatedFrom);
   const loggedIn = useAppStore((s) => !!s.user);
   const setResumeLastPage = useAppStore((s) => s.setResumeLastPage);
   const [open, setOpen] = useState(false);
@@ -38,7 +41,7 @@ export default function StartPrompt() {
   }, []);
 
   useEffect(() => {
-    if (!armed || shownRef.current || appUpdatedFrom || !loggedIn) return undefined;
+    if (!armed || shownRef.current || !loggedIn) return undefined;
     const ask = () => shouldAsk({
       answered: readAnswered(),
       resumeLastPage: useAppStore.getState().resumeLastPage,
@@ -53,11 +56,22 @@ export default function StartPrompt() {
       }
       if (!ask()) return;
       shownRef.current = true;
-      setOpen(true);
+      offerToast('Settings', {
+        id: TOAST_ID,
+        title: t('settings.startPrompt.title'),
+        description: t('settings.startPrompt.intro'),
+        icon: 'history',
+        label: t('common.actions.view'),
+        onOpen: () => setOpen(true),
+        onGone: () => markStartPromptAnswered(),
+      });
     };
     tryShow();
     return () => clearTimeout(id);
-  }, [armed, appUpdatedFrom, loggedIn]);
+  }, [armed, loggedIn, t]);
+
+  // Signed out: the offer leaves the bell.
+  useEffect(() => (loggedIn ? () => withdrawOffer(TOAST_ID) : undefined), [loggedIn]);
 
   // Holds the one-prompt slot while open, so the ad and rewards prompts wait (issue #578).
   useEffect(() => {

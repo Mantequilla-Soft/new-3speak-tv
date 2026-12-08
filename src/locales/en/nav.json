@@ -124,6 +124,9 @@
       "activity": "Watching, listening and chatting",
       "amount_one": "+{{n}} point",
       "amount_other": "+{{n}} points"
+    },
+    "offers": {
+      "heading": "From 3Speak"
     }
   },
   "search": {

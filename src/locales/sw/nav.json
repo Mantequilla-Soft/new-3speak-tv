@@ -124,6 +124,9 @@
       "activity": "Kutazama, kusikiliza na kuchati",
       "amount_one": "+{{n}} pointi",
       "amount_other": "+{{n}} pointi"
+    },
+    "offers": {
+      "heading": "Kutoka 3Speak"
     }
   },
   "search": {

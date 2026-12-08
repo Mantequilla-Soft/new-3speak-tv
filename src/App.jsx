@@ -816,7 +816,9 @@ function App() {
         style={{ '--width': '420px' }}
         containerAriaLabel={t('app.toastsRegion')}
         expand
-        visibleToasts={4}
+        /* 6, not 4: the offers (utils/offerToast.js) can arrive together and
+           each must stay visible, stacked open, to be clicked. */
+        visibleToasts={6}
         gap={8}
         closeButton
         swipeDirections={['top', 'left', 'right']}

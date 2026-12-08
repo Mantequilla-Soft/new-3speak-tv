@@ -124,6 +124,9 @@
       "activity": "Schauen, Hören und Chatten",
       "amount_one": "+{{n}} Punkt",
       "amount_other": "+{{n}} Punkte"
+    },
+    "offers": {
+      "heading": "Von 3Speak"
     }
   },
   "search": {

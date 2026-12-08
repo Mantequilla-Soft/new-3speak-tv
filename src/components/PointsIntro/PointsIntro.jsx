@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button, Dialog, Icon } from '../v2/ui';
 import { formatNumber } from '../../i18n';
 import { useAppStore } from '../../lib/store';
 import { usePointsInfo } from '../Wallet/channelPoints';
+import { offerToast, withdrawOffer } from '../../utils/offerToast';
 import './PointsIntro.scss';
 
 // Pages it never covers (same as the other popups): a landing page for people
@@ -26,6 +27,8 @@ const markSeen = (user) => { try { localStorage.setItem(seenKey(user), '1'); } c
 const otherDialogOpen = () => typeof document !== 'undefined'
   && !!document.querySelector('[role="dialog"]:not(.points-intro), .v2-dialog:not(.points-intro)');
 
+const TOAST_ID = 'points-intro';
+
 const WAIT_MS = 2500;
 const RETRY_MS = 3000;
 
@@ -38,10 +41,14 @@ const TILES = [
 /**
  * A one-time introduction to 3Speak Points for a signed-in account: what they
  * are, the balance, and the three things to do with them (earn, spend, send).
- * "Open my points" goes to the wallet with the points tile open. Shown once
- * per account in this browser, only when the live server has points for them,
- * never on top of another popup ("We shipped an update" goes first) and never
- * on the silent pages. `?pointsintro=1` opens it again (for a look on preview).
+ * "Open my points" goes to the wallet with the points tile open. Offered once
+ * per account in this browser as a toast (owner 2026-12-08: information is no
+ * popup of its own); clicking the toast opens the introduction, and closing the
+ * toast or letting it run out counts as seen. Only when the live server has
+ * points for them, never while a popup is open and never on the silent
+ * pages. Alongside "We shipped an update" it stacks under it (owner 2026-12-08:
+ * offers that arrive together are all visible). `?pointsintro=1` opens the
+ * introduction straight away (for a look on preview).
  */
 export default function PointsIntro() {
   const { t } = useTranslation();
@@ -49,22 +56,38 @@ export default function PointsIntro() {
   const { pathname, search } = useLocation();
   const user = useAppStore((s) => s.user);
   const authenticated = useAppStore((s) => s.authenticated);
-  const changelogPending = useAppStore((s) => !!s.appUpdatedFrom);
   const info = usePointsInfo(authenticated && user ? user : null);
   const [open, setOpen] = useState(false);
+  const offeredRef = useRef(false);
   const forced = new URLSearchParams(search).get('pointsintro') === '1';
 
   useEffect(() => {
-    if (!info || !user || open) return undefined;
-    if (!forced && (isSilentRoute(pathname) || isAutomated() || changelogPending || readSeen(user))) return undefined;
+    if (!info || !user || open || (offeredRef.current && !forced)) return undefined;
+    if (!forced && (isSilentRoute(pathname) || isAutomated() || readSeen(user))) return undefined;
     let timer;
+    const offer = () => {
+      offeredRef.current = true;
+      offerToast('Wallet', {
+        id: TOAST_ID,
+        title: t('shop.intro.title'),
+        // The balance, and what they are for.
+        description: [`${t('shop.intro.balance')} ${formatNumber(info.balance)}`, ...TILES.map((x) => t(`shop.intro.${x.id}.title`))].join(' · '),
+        icon: 'toll',
+        label: t('common.actions.view'),
+        onOpen: () => setOpen(true),
+        onGone: () => markSeen(user),
+      });
+    };
     const tryOpen = () => {
       if (!forced && otherDialogOpen()) { timer = setTimeout(tryOpen, RETRY_MS); return; }
-      setOpen(true);
+      if (forced) setOpen(true); else offer();
     };
     timer = setTimeout(tryOpen, forced ? 300 : WAIT_MS);
     return () => clearTimeout(timer);
-  }, [info, user, pathname, changelogPending, forced, open]);
+  }, [info, user, pathname, forced, open, t]);
+
+  // Signed out or another account: the offer leaves the bell.
+  useEffect(() => () => withdrawOffer(TOAST_ID), [user]);
 
   if (!open || !info) return null;
   const close = () => { markSeen(user); setOpen(false); };

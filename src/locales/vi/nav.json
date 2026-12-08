@@ -119,6 +119,9 @@
       "history": "Lịch sử điểm",
       "activity": "Xem, nghe và trò chuyện",
       "amount_other": "+{{n}} điểm"
+    },
+    "offers": {
+      "heading": "Từ 3Speak"
     }
   },
   "search": {

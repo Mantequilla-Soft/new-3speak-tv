@@ -134,6 +134,9 @@
       "amount_few": "+{{n}} punkty",
       "amount_many": "+{{n}} punktów",
       "amount_other": "+{{n}} punktu"
+    },
+    "offers": {
+      "heading": "Od 3Speak"
     }
   },
   "search": {
