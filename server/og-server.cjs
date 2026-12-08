@@ -106,7 +106,7 @@ function isBot(userAgent) {
 // Nostr apps: Amethyst and Snort name themselves, Damus sends "Damus/<v>",
 // Nostur a bare "Mozilla/5.0" (no browser sends just that), Android apps
 // built on OkHttp "okhttp/<v>".
-const LINK_PREVIEW_BOTS = /facebookexternalhit|facebot|twitterbot|discordbot|telegrambot|whatsapp|linkedinbot|slackbot|embedly|pinterest|vkshare|bluesky|cardyb|mastodon|iframely|redditbot|summalybot|misskey|lemmy|mbin|friendica|pleroma|akkoma|synapse|zulipurlpreview|mattermost|january|amethyst|snort|damus\/|okhttp\/|^mozilla\/5\.0$|wordpress|ghost\/|discourse|skypeuripreview/i;
+const LINK_PREVIEW_BOTS = /facebookexternalhit|facebot|twitterbot|discordbot|telegrambot|whatsapp|linkedinbot|slackbot|embedly|pinterest|vkshare|bluesky|cardyb|mastodon|iframely|redditbot|summalybot|misskey|lemmy|mbin|friendica|pleroma|akkoma|synapse|zulipurlpreview|mattermost|january|amethyst|snort|damus\/|okhttp\/|^mozilla\/5\.0$|wordpress|ghost\/|discourse|piefed|skypeuripreview/i;
 
 // A valid Hive account name. Anything else cannot own a video, so a URL naming
 // it is missing without asking anyone.
@@ -1205,7 +1205,7 @@ function playerSize(video, maxwidth, maxheight) {
 // WhatsApp and X would read it as a broken video file, Amethyst and Stoat play
 // og:video in a <video> tag, and Discord/Telegram get the MP4 teaser instead.
 const PLAYER_OG_VIDEO_BOTS = new RegExp(
-  (process.env.OG_PLAYER_BOTS || 'Lemmy,Mbin,Friendica,Snort,SummalyBot,Misskey,Mastodon,Pleroma,Akkoma,Iframely')
+  (process.env.OG_PLAYER_BOTS || 'Lemmy,Mbin,PieFed,Friendica,Snort,SummalyBot,Misskey,Mastodon,Pleroma,Akkoma,Iframely')
     .split(',').map((s) => s.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).filter(Boolean).join('|'),
   'i',
 );
