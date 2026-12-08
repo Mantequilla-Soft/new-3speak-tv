@@ -1,0 +1,24 @@
+{
+  "title": "Publish your video on 3Speak",
+  "loading": "Loading…",
+  "introNostr": "You uploaded a video from a Nostr app. 3Speak hosts it for free. To publish it, connect a Hive account: we can create one for you, or you link the one you already have.",
+  "introPartner": "You uploaded a video on {{partner}}. 3Speak hosts it for free. To publish it, connect a Hive account: we can create one for you, or you link the one you already have.",
+  "upload": "Your upload: {{title}}",
+  "heldUntil": "We keep your upload until {{date}}.",
+  "nostrHint": "Sign in with the same Nostr key you uploaded with.",
+  "linkOnly": "New accounts are not available for this site right now. You can link a Hive account you already have.",
+  "consent": "I understand that my videos become public posts on Hive and stay there. Deleting the original post on {{source}} does not remove them from Hive.",
+  "continue": "Continue",
+  "working": "Linking your account…",
+  "alreadyLinked": "This identity is already linked to a Hive account. Your upload is published with it.",
+  "done": "Done! Your video is being processed and will be published as @{{account}}.",
+  "doneNoUpload": "Done! Your identity is now linked to @{{account}}. Your next uploads are published right away.",
+  "errors": {
+    "linkInvalid": "This link has expired or was already used. Upload again from your app to get a new one.",
+    "unavailable": "Onboarding is not available right now. Please try again later.",
+    "keyMismatch": "You signed in with a different Nostr key than the one you uploaded with. Sign in again with the same key.",
+    "noAccount": "You do not have a Hive account yet. Create one in the sign-in window, then open this link again.",
+    "identityLinked": "This identity is already linked to a different Hive account.",
+    "generic": "Something went wrong. Please try again."
+  }
+}

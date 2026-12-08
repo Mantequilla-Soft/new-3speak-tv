@@ -1,0 +1,24 @@
+{
+  "title": "Pubblica il tuo video su 3Speak",
+  "loading": "Caricamento…",
+  "introNostr": "Hai caricato un video da un'app Nostr. 3Speak lo ospita gratis. Per pubblicarlo, connetti un account Hive: possiamo crearne uno per te, oppure puoi collegare quello che hai già.",
+  "introPartner": "Hai caricato un video su {{partner}}. 3Speak lo ospita gratis. Per pubblicarlo, connetti un account Hive: possiamo crearne uno per te, oppure puoi collegare quello che hai già.",
+  "upload": "Il tuo caricamento: {{title}}",
+  "heldUntil": "Conserviamo il tuo caricamento fino al {{date}}.",
+  "nostrHint": "Accedi con la stessa chiave Nostr che hai usato per il caricamento.",
+  "linkOnly": "Al momento i nuovi account non sono disponibili per questo sito. Puoi collegare un account Hive che hai già.",
+  "consent": "Capisco che i miei video diventano post pubblici su Hive e ci restano. Eliminare il post originale su {{source}} non li rimuove da Hive.",
+  "continue": "Continua",
+  "working": "Collegamento dell'account…",
+  "alreadyLinked": "Questa identità è già collegata a un account Hive. Il tuo caricamento viene pubblicato con quello.",
+  "done": "Fatto! Il tuo video è in elaborazione e verrà pubblicato come @{{account}}.",
+  "doneNoUpload": "Fatto! La tua identità ora è collegata a @{{account}}. I tuoi prossimi caricamenti vengono pubblicati subito.",
+  "errors": {
+    "linkInvalid": "Questo link è scaduto o è già stato usato. Carica di nuovo dalla tua app per riceverne uno nuovo.",
+    "unavailable": "La configurazione dell'account non è disponibile al momento. Riprova più tardi.",
+    "keyMismatch": "Hai effettuato l'accesso con una chiave Nostr diversa da quella usata per il caricamento. Accedi di nuovo con la stessa chiave.",
+    "noAccount": "Non hai ancora un account Hive. Creane uno nella finestra di accesso, poi apri di nuovo questo link.",
+    "identityLinked": "Questa identità è già collegata a un altro account Hive.",
+    "generic": "Qualcosa è andato storto. Riprova."
+  }
+}

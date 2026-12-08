@@ -1,0 +1,24 @@
+{
+  "title": "Publiez votre vidéo sur 3Speak",
+  "loading": "Chargement…",
+  "introNostr": "Vous avez mis en ligne une vidéo depuis une app Nostr. 3Speak l'héberge gratuitement. Pour la publier, connectez un compte Hive : nous pouvons en créer un pour vous, ou vous pouvez lier celui que vous avez déjà.",
+  "introPartner": "Vous avez mis en ligne une vidéo sur {{partner}}. 3Speak l'héberge gratuitement. Pour la publier, connectez un compte Hive : nous pouvons en créer un pour vous, ou vous pouvez lier celui que vous avez déjà.",
+  "upload": "Votre vidéo : {{title}}",
+  "heldUntil": "Nous conservons votre vidéo jusqu'au {{date}}.",
+  "nostrHint": "Connectez-vous avec la même clé Nostr que celle utilisée pour la mise en ligne.",
+  "linkOnly": "La création de compte n'est pas disponible pour ce site pour le moment. Vous pouvez lier un compte Hive que vous avez déjà.",
+  "consent": "Je comprends que mes vidéos deviennent des publications publiques sur Hive et y restent. Supprimer la publication d'origine sur {{source}} ne les retire pas de Hive.",
+  "continue": "Continuer",
+  "working": "Liaison de votre compte…",
+  "alreadyLinked": "Cette identité est déjà liée à un compte Hive. Votre vidéo est publiée avec celui-ci.",
+  "done": "C'est fait ! Votre vidéo est en cours de traitement et sera publiée en tant que @{{account}}.",
+  "doneNoUpload": "C'est fait ! Votre identité est maintenant liée à @{{account}}. Vos prochaines vidéos seront publiées tout de suite.",
+  "errors": {
+    "linkInvalid": "Ce lien a expiré ou a déjà été utilisé. Remettez une vidéo en ligne depuis votre app pour en obtenir un nouveau.",
+    "unavailable": "La configuration du compte n'est pas disponible pour le moment. Veuillez réessayer plus tard.",
+    "keyMismatch": "Vous vous êtes connecté avec une autre clé Nostr que celle utilisée pour la mise en ligne. Reconnectez-vous avec la même clé.",
+    "noAccount": "Vous n'avez pas encore de compte Hive. Créez-en un dans la fenêtre de connexion, puis rouvrez ce lien.",
+    "identityLinked": "Cette identité est déjà liée à un autre compte Hive.",
+    "generic": "Une erreur s'est produite. Veuillez réessayer."
+  }
+}

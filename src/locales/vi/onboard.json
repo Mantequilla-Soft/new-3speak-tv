@@ -1,0 +1,24 @@
+{
+  "title": "Đăng video của bạn lên 3Speak",
+  "loading": "Đang tải…",
+  "introNostr": "Bạn đã tải lên một video từ ứng dụng Nostr. 3Speak lưu trữ video miễn phí. Để đăng video, hãy kết nối một tài khoản Hive: chúng tôi có thể tạo tài khoản cho bạn, hoặc bạn liên kết tài khoản bạn đã có.",
+  "introPartner": "Bạn đã tải lên một video trên {{partner}}. 3Speak lưu trữ video miễn phí. Để đăng video, hãy kết nối một tài khoản Hive: chúng tôi có thể tạo tài khoản cho bạn, hoặc bạn liên kết tài khoản bạn đã có.",
+  "upload": "Video tải lên của bạn: {{title}}",
+  "heldUntil": "Chúng tôi giữ video tải lên của bạn đến {{date}}.",
+  "nostrHint": "Đăng nhập bằng đúng khóa Nostr bạn đã dùng để tải lên.",
+  "linkOnly": "Hiện chưa thể tạo tài khoản mới cho trang này. Bạn có thể liên kết tài khoản Hive bạn đã có.",
+  "consent": "Tôi hiểu rằng video của tôi sẽ trở thành bài đăng công khai trên Hive và ở lại đó. Xóa bài đăng gốc trên {{source}} không xóa chúng khỏi Hive.",
+  "continue": "Tiếp tục",
+  "working": "Đang liên kết tài khoản của bạn…",
+  "alreadyLinked": "Danh tính này đã được liên kết với một tài khoản Hive. Video tải lên của bạn sẽ được đăng bằng tài khoản đó.",
+  "done": "Xong! Video của bạn đang được xử lý và sẽ được đăng dưới tên @{{account}}.",
+  "doneNoUpload": "Xong! Danh tính của bạn giờ đã liên kết với @{{account}}. Các video tải lên tiếp theo sẽ được đăng ngay.",
+  "errors": {
+    "linkInvalid": "Đường liên kết này đã hết hạn hoặc đã được dùng. Hãy tải lên lại từ ứng dụng của bạn để nhận đường liên kết mới.",
+    "unavailable": "Hiện không thể thiết lập tài khoản. Vui lòng thử lại sau.",
+    "keyMismatch": "Bạn đã đăng nhập bằng một khóa Nostr khác với khóa đã dùng để tải lên. Hãy đăng nhập lại bằng đúng khóa đó.",
+    "noAccount": "Bạn chưa có tài khoản Hive. Hãy tạo một tài khoản trong cửa sổ đăng nhập, rồi mở lại đường liên kết này.",
+    "identityLinked": "Danh tính này đã được liên kết với một tài khoản Hive khác.",
+    "generic": "Đã xảy ra lỗi. Vui lòng thử lại."
+  }
+}

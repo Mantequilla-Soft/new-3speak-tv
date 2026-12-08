@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.277',
+    category: 'account',
+    date: '2026-12-10',
+    summary: "Uploaded from a Nostr app or a partner forum? A new page helps you get your own Hive account for your videos.",
+  },
+  {
     version: '2.0.275',
     category: 'upload',
     date: '2026-12-10',

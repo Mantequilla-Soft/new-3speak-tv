@@ -1,0 +1,24 @@
+{
+  "title": "Videonu 3Speak'te yayınla",
+  "loading": "Yükleniyor…",
+  "introNostr": "Bir Nostr uygulamasından video yükledin. 3Speak onu ücretsiz barındırıyor. Yayınlamak için bir Hive hesabı bağla: senin için bir tane oluşturabiliriz ya da zaten sahip olduğun hesabı bağlayabilirsin.",
+  "introPartner": "{{partner}} üzerinde bir video yükledin. 3Speak onu ücretsiz barındırıyor. Yayınlamak için bir Hive hesabı bağla: senin için bir tane oluşturabiliriz ya da zaten sahip olduğun hesabı bağlayabilirsin.",
+  "upload": "Yüklemen: {{title}}",
+  "heldUntil": "Yüklemeni {{date}} tarihine kadar saklıyoruz.",
+  "nostrHint": "Yükleme yaptığın Nostr anahtarıyla giriş yap.",
+  "linkOnly": "Bu site için şu anda yeni hesap açılamıyor. Zaten sahip olduğun bir Hive hesabını bağlayabilirsin.",
+  "consent": "Videolarımın Hive'da herkese açık gönderilere dönüştüğünü ve orada kaldığını anlıyorum. {{source}} üzerindeki orijinal gönderiyi silmek onları Hive'dan kaldırmaz.",
+  "continue": "Devam",
+  "working": "Hesabın bağlanıyor…",
+  "alreadyLinked": "Bu kimlik zaten bir Hive hesabına bağlı. Yüklemen bu hesapla yayınlanır.",
+  "done": "Tamam! Videon işleniyor ve @{{account}} olarak yayınlanacak.",
+  "doneNoUpload": "Tamam! Kimliğin artık @{{account}} hesabına bağlı. Sonraki yüklemelerin hemen yayınlanır.",
+  "errors": {
+    "linkInvalid": "Bu bağlantının süresi dolmuş ya da zaten kullanılmış. Yeni bir bağlantı almak için uygulamandan tekrar yükle.",
+    "unavailable": "Hesap kurulumu şu anda kullanılamıyor. Lütfen daha sonra tekrar dene.",
+    "keyMismatch": "Yükleme yaptığından farklı bir Nostr anahtarıyla giriş yaptın. Aynı anahtarla tekrar giriş yap.",
+    "noAccount": "Henüz bir Hive hesabın yok. Giriş penceresinde bir tane oluştur, sonra bu bağlantıyı tekrar aç.",
+    "identityLinked": "Bu kimlik zaten başka bir Hive hesabına bağlı.",
+    "generic": "Bir şeyler ters gitti. Lütfen tekrar dene."
+  }
+}

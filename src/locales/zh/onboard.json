@@ -1,0 +1,24 @@
+{
+  "title": "在 3Speak 发布你的视频",
+  "loading": "加载中…",
+  "introNostr": "你从 Nostr 应用上传了一个视频。3Speak 免费托管它。要发布它，请连接一个 Hive 账号：我们可以为你创建一个，你也可以关联已有的账号。",
+  "introPartner": "你在 {{partner}} 上传了一个视频。3Speak 免费托管它。要发布它，请连接一个 Hive 账号：我们可以为你创建一个，你也可以关联已有的账号。",
+  "upload": "你的上传：{{title}}",
+  "heldUntil": "我们会保留你的上传至 {{date}}。",
+  "nostrHint": "请使用上传时所用的同一个 Nostr 密钥登录。",
+  "linkOnly": "该网站目前无法创建新账号。你可以关联已有的 Hive 账号。",
+  "consent": "我了解我的视频会成为 Hive 上的公开帖子并一直保留在那里。删除 {{source}} 上的原帖不会将它们从 Hive 移除。",
+  "continue": "继续",
+  "working": "正在关联你的账号…",
+  "alreadyLinked": "此身份已关联到一个 Hive 账号。你的上传将通过该账号发布。",
+  "done": "完成！你的视频正在处理，将以 @{{account}} 的身份发布。",
+  "doneNoUpload": "完成！你的身份现已关联到 @{{account}}。之后的上传会立即发布。",
+  "errors": {
+    "linkInvalid": "此链接已过期或已被使用。请从你的应用重新上传以获取新链接。",
+    "unavailable": "账号设置暂时不可用。请稍后再试。",
+    "keyMismatch": "你登录所用的 Nostr 密钥与上传时的不同。请使用同一个密钥重新登录。",
+    "noAccount": "你还没有 Hive 账号。请在登录窗口中创建一个，然后重新打开此链接。",
+    "identityLinked": "此身份已关联到另一个 Hive 账号。",
+    "generic": "出了点问题。请重试。"
+  }
+}

@@ -119,6 +119,7 @@ import StartPrompt from "./components/StartPrompt/StartPrompt";
 const Advertise = lazyRoute(() => import("./page/Advertise"), "./page/Advertise");
 const Legal = lazyRoute(() => import("./page/Legal"), "./page/Legal");
 const ManteAuthCallback = lazyRoute(() => import("./page/Login/ManteAuthCallback"), "./page/Login/ManteAuthCallback");
+const Onboard = lazyRoute(() => import("./page/Onboard/Onboard"), "./page/Onboard/Onboard");
 const TipPopup = lazyRoute(() => import("./page/TipPopup"), "./page/TipPopup");
 const Notifications = lazyRoute(() => import("./page/Notifications"), "./page/Notifications");
 const OpenPodPublish = lazyRoute(() => import("./page/OpenPodPublish"), "./page/OpenPodPublish");
@@ -769,6 +770,7 @@ function App() {
       <Suspense fallback={null}>
         <Routes>
           <Route path="/callback" element={<ManteAuthCallback />} />
+          <Route path="/onboard" element={<Onboard />} />
         </Routes>
       </Suspense>
     );

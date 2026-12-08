@@ -1,0 +1,24 @@
+{
+  "title": "Publiceer je video op 3Speak",
+  "loading": "Laden…",
+  "introNostr": "Je hebt een video geüpload vanuit een Nostr-app. 3Speak host hem gratis. Om hem te publiceren, verbind je een Hive-account: we kunnen er een voor je aanmaken, of je koppelt het account dat je al hebt.",
+  "introPartner": "Je hebt een video geüpload op {{partner}}. 3Speak host hem gratis. Om hem te publiceren, verbind je een Hive-account: we kunnen er een voor je aanmaken, of je koppelt het account dat je al hebt.",
+  "upload": "Je upload: {{title}}",
+  "heldUntil": "We bewaren je upload tot {{date}}.",
+  "nostrHint": "Log in met dezelfde Nostr-sleutel waarmee je hebt geüpload.",
+  "linkOnly": "Nieuwe accounts zijn op dit moment niet beschikbaar voor deze site. Je kunt een Hive-account koppelen dat je al hebt.",
+  "consent": "Ik begrijp dat mijn video's openbare berichten op Hive worden en daar blijven. Het oorspronkelijke bericht op {{source}} verwijderen haalt ze niet weg van Hive.",
+  "continue": "Doorgaan",
+  "working": "Je account wordt gekoppeld…",
+  "alreadyLinked": "Deze identiteit is al gekoppeld aan een Hive-account. Je upload wordt daarmee gepubliceerd.",
+  "done": "Klaar! Je video wordt verwerkt en gepubliceerd als @{{account}}.",
+  "doneNoUpload": "Klaar! Je identiteit is nu gekoppeld aan @{{account}}. Je volgende uploads worden meteen gepubliceerd.",
+  "errors": {
+    "linkInvalid": "Deze link is verlopen of al gebruikt. Upload opnieuw vanuit je app om een nieuwe te krijgen.",
+    "unavailable": "Een account instellen is op dit moment niet mogelijk. Probeer het later opnieuw.",
+    "keyMismatch": "Je bent ingelogd met een andere Nostr-sleutel dan die waarmee je hebt geüpload. Log opnieuw in met dezelfde sleutel.",
+    "noAccount": "Je hebt nog geen Hive-account. Maak er een aan in het inlogvenster en open deze link daarna opnieuw.",
+    "identityLinked": "Deze identiteit is al gekoppeld aan een ander Hive-account.",
+    "generic": "Er ging iets mis. Probeer het opnieuw."
+  }
+}

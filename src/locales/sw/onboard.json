@@ -1,0 +1,24 @@
+{
+  "title": "Chapisha video yako kwenye 3Speak",
+  "loading": "Inapakia…",
+  "introNostr": "Umepakia video kutoka kwenye programu ya Nostr. 3Speak inaihifadhi bure. Ili kuichapisha, unganisha akaunti ya Hive: tunaweza kukuundia moja, au uunganishe ile uliyonayo tayari.",
+  "introPartner": "Umepakia video kwenye {{partner}}. 3Speak inaihifadhi bure. Ili kuichapisha, unganisha akaunti ya Hive: tunaweza kukuundia moja, au uunganishe ile uliyonayo tayari.",
+  "upload": "Upakiaji wako: {{title}}",
+  "heldUntil": "Tunahifadhi upakiaji wako hadi {{date}}.",
+  "nostrHint": "Ingia kwa ufunguo ule ule wa Nostr uliotumia kupakia.",
+  "linkOnly": "Akaunti mpya hazipatikani kwa tovuti hii kwa sasa. Unaweza kuunganisha akaunti ya Hive uliyonayo tayari.",
+  "consent": "Ninaelewa kwamba video zangu zinakuwa machapisho ya umma kwenye Hive na zinabaki huko. Kufuta chapisho la asili kwenye {{source}} hakuziondoi kwenye Hive.",
+  "continue": "Endelea",
+  "working": "Tunaunganisha akaunti yako…",
+  "alreadyLinked": "Utambulisho huu tayari umeunganishwa na akaunti ya Hive. Upakiaji wako unachapishwa kupitia akaunti hiyo.",
+  "done": "Imekamilika! Video yako inachakatwa na itachapishwa kama @{{account}}.",
+  "doneNoUpload": "Imekamilika! Utambulisho wako sasa umeunganishwa na @{{account}}. Upakiaji wako unaofuata utachapishwa mara moja.",
+  "errors": {
+    "linkInvalid": "Kiungo hiki kimeisha muda au kimeshatumika. Pakia tena kutoka kwenye programu yako ili upate kipya.",
+    "unavailable": "Kuweka akaunti hakupatikani kwa sasa. Tafadhali jaribu tena baadaye.",
+    "keyMismatch": "Umeingia kwa ufunguo tofauti wa Nostr na ule uliotumia kupakia. Ingia tena kwa ufunguo ule ule.",
+    "noAccount": "Bado huna akaunti ya Hive. Fungua moja kwenye dirisha la kuingia, kisha ufungue kiungo hiki tena.",
+    "identityLinked": "Utambulisho huu tayari umeunganishwa na akaunti nyingine ya Hive.",
+    "generic": "Hitilafu fulani imetokea. Tafadhali jaribu tena."
+  }
+}

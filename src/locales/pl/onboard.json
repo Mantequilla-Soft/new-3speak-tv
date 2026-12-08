@@ -1,0 +1,24 @@
+{
+  "title": "Opublikuj swój film na 3Speak",
+  "loading": "Wczytywanie…",
+  "introNostr": "Twój film został przesłany z aplikacji Nostr. 3Speak hostuje go za darmo. Aby go opublikować, połącz konto Hive: możemy utworzyć je dla ciebie albo możesz powiązać konto, które już masz.",
+  "introPartner": "Twój film został przesłany na {{partner}}. 3Speak hostuje go za darmo. Aby go opublikować, połącz konto Hive: możemy utworzyć je dla ciebie albo możesz powiązać konto, które już masz.",
+  "upload": "Przesłany film: {{title}}",
+  "heldUntil": "Przechowujemy twój film do {{date}}.",
+  "nostrHint": "Zaloguj się tym samym kluczem Nostr, którego użyto do przesłania.",
+  "linkOnly": "Nowe konta nie są teraz dostępne dla tej strony. Możesz powiązać konto Hive, które już masz.",
+  "consent": "Rozumiem, że moje filmy stają się publicznymi postami na Hive i tam pozostają. Usunięcie oryginalnego posta na {{source}} nie usuwa ich z Hive.",
+  "continue": "Kontynuuj",
+  "working": "Łączenie konta…",
+  "alreadyLinked": "Ta tożsamość jest już powiązana z kontem Hive. Twój film zostanie opublikowany z tego konta.",
+  "done": "Gotowe! Twój film jest przetwarzany i zostanie opublikowany jako @{{account}}.",
+  "doneNoUpload": "Gotowe! Twoja tożsamość jest teraz powiązana z @{{account}}. Kolejne filmy będą publikowane od razu.",
+  "errors": {
+    "linkInvalid": "Ten link wygasł lub został już użyty. Prześlij film ponownie ze swojej aplikacji, aby dostać nowy.",
+    "unavailable": "Konfiguracja konta jest teraz niedostępna. Spróbuj ponownie później.",
+    "keyMismatch": "Zalogowano się innym kluczem Nostr niż tym, którego użyto do przesłania. Zaloguj się ponownie tym samym kluczem.",
+    "noAccount": "Nie masz jeszcze konta Hive. Utwórz je w oknie logowania, a potem otwórz ten link ponownie.",
+    "identityLinked": "Ta tożsamość jest już powiązana z innym kontem Hive.",
+    "generic": "Coś poszło nie tak. Spróbuj ponownie."
+  }
+}
