@@ -121,6 +121,7 @@ import ShareEarnNote from '../components/ShareBounty/ShareEarnNote';
 import { soundPathOf } from '../lib/sounds';
 import SourceLink, { SOURCE_LINK_KINDS } from '../components/SourceLink/SourceLink';
 import ChallengeShortPill from '../components/ChallengeBanner/ChallengeShortPill';
+import RawHtml from '../components/common/RawHtml';
 // Every toast from this module is headed "Shorts"; the message becomes the
 // line under it. See utils/toast.js.
 const toast = toastIn('Shorts');
@@ -5050,7 +5051,7 @@ export const CommentItem = ({
             )}
             <button type="button" className="comment-collapse-chevron" onClick={() => setCollapsed(true)} aria-label={t('common.actions.showLess')}><Icon name="expand_less" size={18} /></button>
           </div>
-          <div className="commentText markdown-view" dangerouslySetInnerHTML={{ __html: getCommentHtml() }} />
+          <RawHtml className="commentText markdown-view" html={getCommentHtml()} />
           {comment.onChain !== false && pollFromMeta(comment.jsonMetadata) && (
             <PollCard snap={{ owner: comment.author, permlink: comment.permlink, poll: pollFromMeta(comment.jsonMetadata) }} labels={translatedOptions} />
           )}

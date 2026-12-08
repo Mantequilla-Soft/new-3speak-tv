@@ -24,6 +24,7 @@ import PayoutAmount from '../PayoutAmount/PayoutAmount';
 import CommentVoteTooltip from '../tooltip/CommentVoteTooltip';
 import BlogContent from '../playVideo/BlogContent';
 import TipModal from '../tip-reward/TipModal';
+import RawHtml from '../common/RawHtml';
 
 async function copyLink(url, t) {
   try {
@@ -347,7 +348,7 @@ export default function EpisodeView({ episodeId, user, onOpenShow }) {
           ? <div className="pod-notes"><BlogContent author={hive.author} permlink={hive.permlink} alwaysExpanded hideAudioPlayers /></div>
           : notesHtml
             // Sanitised by sanitizeShowNotes (DOMPurify: links and formatting only).
-            ? <div className="pod-notes" dangerouslySetInnerHTML={{ __html: notesHtml }} />
+            ? <RawHtml className="pod-notes" html={notesHtml} />
             : (
               <div className="pod-notes">
                 {ep.summary && <p>{ep.summary}</p>}

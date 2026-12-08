@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Icon } from '../v2/Icon';
 import { getPostBodyRenderer } from '../../lib/hiveRenderer';
 import './HiveMarkdown.scss';
+import RawHtml from '../common/RawHtml';
 
 /**
  * Renders a Hive markdown/HTML string (post body, community description, …) to
@@ -59,11 +60,11 @@ export default function HiveMarkdown({ body, className = '', collapsible = false
   return (
     <div className={`hive-markdown-block ${className}`.trim()}>
       <div className="hive-markdown-clip">
-        <div
+        <RawHtml
           ref={contentRef}
           className={`hive-markdown markdown-view${collapsed ? ' is-collapsed' : ''}`}
           style={collapsed ? { maxHeight: collapsedHeight } : undefined}
-          dangerouslySetInnerHTML={{ __html: html }}
+          html={html}
         />
       </div>
 

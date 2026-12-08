@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import RawHtml from './RawHtml';
 
 /**
  * Rendered-markdown block (`dangerouslySetInnerHTML`), memoised on the HTML string.
@@ -19,10 +20,10 @@ import { memo } from 'react';
  */
 function MarkdownView({ html, className = '', ...rest }) {
   return (
-    <div
+    <RawHtml
       className={className ? `markdown-view ${className}` : 'markdown-view'}
-      dangerouslySetInnerHTML={{ __html: html || '' }}
       {...rest}
+      html={html || ''}
     />
   );
 }

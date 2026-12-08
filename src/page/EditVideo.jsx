@@ -16,6 +16,7 @@ import { getPostBodyRenderer } from '../lib/hiveRenderer';
 import { setChannelTrailer, fetchChannelTrailer, trailerMatches } from '../utils/channelTrailer';
 import { useTranslation } from 'react-i18next';
 import { t as tNow } from '../i18n';
+import RawHtml from '../components/common/RawHtml';
 
 // Every toast from this module is headed "Video"; the message becomes the
 // line under it. See utils/toast.js.
@@ -341,9 +342,9 @@ const handleSubmit = async (e) => {
               </div>
               <div className="content-pre">
                 <h3 className="title">{title}</h3>
-                <div
+                <RawHtml
                   className="markdown-view"
-                  dangerouslySetInnerHTML={{ __html: renderedHTML }}
+                  html={renderedHTML}
                 />
                 {tagList.length > 0 && (
                   <div className="tags">
