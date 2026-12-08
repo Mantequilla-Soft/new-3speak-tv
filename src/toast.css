@@ -159,10 +159,15 @@
   height: 14px;
 }
 
-/* A toast that opens something ("What's new", the points intro): the whole bar
-   is its action button, the close button stays on top of that. */
+/* A toast that opens something (utils/offerToast.js): a tap anywhere on it
+   opens it, a swipe still sends it away. The tap is handled there rather than
+   by stretching the button over the bar, because sonner starts no swipe from a
+   button. No text selection: a mouse drag would select the text, and sonner
+   does not swipe while text is selected. */
 [data-sonner-toaster] [data-sonner-toast][data-styled].ts-toast.ts-open {
   cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
 }
 /* Its line is a preview, so several stacked stay small: two lines at most,
    the whole text is in the popup and in the bell. */
@@ -171,16 +176,6 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-[data-sonner-toaster] [data-sonner-toast][data-styled].ts-toast.ts-open [data-button]::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-[data-sonner-toaster] [data-sonner-toast][data-styled].ts-toast.ts-open [data-close-button].ts-toast-close {
-  position: relative;
-  z-index: 1;
 }
 
 /* ───────────────────────────────────────────────────────────────────────────

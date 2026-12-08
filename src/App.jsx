@@ -815,10 +815,11 @@ function App() {
         mobileOffset={{ top: 'calc(var(--nav-top-offset, 56px) + 8px)', right: '16px', left: '16px' }}
         style={{ '--width': '420px' }}
         containerAriaLabel={t('app.toastsRegion')}
-        expand
-        /* 6, not 4: the offers (utils/offerToast.js) can arrive together and
-           each must stay visible, stacked open, to be clicked. */
-        visibleToasts={6}
+        /* Toasts that arrive together stack as a deck (owner 2026-12-08): the
+           newest in front, two more peeking out under it, the whole stack
+           spreading out on hover or a tap. Offers further back wait their turn
+           and are in the bell meanwhile (utils/offerToast.js). */
+        visibleToasts={3}
         gap={8}
         closeButton
         swipeDirections={['top', 'left', 'right']}
