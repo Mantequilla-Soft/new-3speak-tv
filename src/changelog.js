@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.256',
+    category: 'chat',
+    date: '2026-12-08',
+    summary: 'Sending a picture in Chat works again: when the main image host is busy, it now goes up to 3Speak\'s own image server instead of failing.',
+  },
+  {
     version: '2.0.255',
     category: 'watch',
     date: '2026-12-07',

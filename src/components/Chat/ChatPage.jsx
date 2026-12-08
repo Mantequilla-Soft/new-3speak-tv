@@ -21,7 +21,7 @@ import { parseChatLink, timeAgo } from './chatLinks'
 import { useChat } from '../../context/ChatContext'
 import { useServerUnread } from '../../hooks/useServerUnread'
 import { useAppStore } from '../../lib/store'
-import { EMBED_API_KEY } from '../../utils/config'
+import { uploadThumbnail } from '../../utils/uploadThumbnail'
 import { getAccounts } from '../../hive-api/hiveApi'
 import './chat.scss'
 import { useTranslation } from 'react-i18next'
@@ -42,20 +42,10 @@ function convTitle(conv) {
 // Unsent draft text per conversation (so switching chats keeps each draft).
 const draftStore = new Map()
 
-// preview-3speak backend base (same as aioha.js uses).
-const THREESPEAK_API = import.meta.env.VITE_THREESPEAK_API || '/api'
-
-// Upload an image via the background @threespeak service; returns its URL.
-async function uploadChatImage(file) {
-  const res = await fetch(`${THREESPEAK_API}/upload-image`, {
-    method: 'POST',
-    headers: { 'Content-Type': file.type || 'image/png', 'X-API-Key': EMBED_API_KEY },
-    body: file,
-  })
-  const data = await res.json().catch(() => ({}))
-  if (!res.ok || !data.url) throw new Error(data?.error || 'Upload failed')
-  return data.url
-}
+// Upload a chat image: the same path as thumbnails (utils/uploadThumbnail.js),
+// so when the @threespeak image host is out of quota it falls back to the
+// 3Speak image server instead of failing. No username: no wallet signing.
+const uploadChatImage = (file) => uploadThumbnail(file)
 
 // Image URLs in a message: SDK detection (by extension) PLUS known image hosts
 // — the upload service returns images.hive.blog URLs without a file extension.
