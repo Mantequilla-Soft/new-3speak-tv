@@ -254,6 +254,11 @@ describe('EditorModal in video mode (unchanged)', () => {
 describe('EditorModal: an own Short edited from its Edit dialog (onVideoResult)', () => {
   const shortUrl = 'https://ipfs.test/ipfs/QmShort/manifest.m3u8'
 
+  it('opens the editor with ?use=video, so its send buttons read "Use this video"', async () => {
+    const { iframe } = await open({ videoUrl: shortUrl, onVideoResult: vi.fn() })
+    expect(iframe.getAttribute('src')).toBe(`${EDITOR}?compact=true&use=video&lang=en`)
+  })
+
   it('loads the Short whole from its start, with no remix and nobody to credit', async () => {
     await open({ videoUrl: shortUrl, videoName: 'Festive', onVideoResult: vi.fn() })
     await ready()

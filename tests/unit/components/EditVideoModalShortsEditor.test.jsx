@@ -8,7 +8,7 @@ import { act, screen, waitFor, fireEvent } from '@testing-library/react'
 import { renderWithProviders, stubMatchMedia } from './_render.jsx'
 import { useAppStore } from '../../../src/lib/store'
 
-const m = vi.hoisted(() => ({ upload: [], target: { found: true, owner: 'badadib' } }))
+const m = vi.hoisted(() => ({ upload: [], target: { found: true, owner: 'badadib' }, meta: null, body: null }))
 vi.mock('sonner', async () => (await import('./_render.jsx')).sonnerModule())
 vi.mock('../../../src/hive-api/aioha', async () => (await import('./_render.jsx')).aiohaModule())
 vi.mock('../../../src/utils/hiveNode', () => ({
@@ -19,8 +19,8 @@ vi.mock('../../../src/utils/hiveNode', () => ({
       parent_author: 'peak.snaps',
       parent_permlink: 'snap-container-1',
       title: '',
-      body: '## Festive\n\nhttps://play.3speak.tv/embed?v=badadib/1tbne9gp\n\nThe Festive atmosphere has begun.',
-      json_metadata: JSON.stringify({ tags: ['shorts'], video: { info: { permlink: '1tbne9gp', author: 'badadib' } } }),
+      body: m.body ?? '## Festive\n\nhttps://play.3speak.tv/embed?v=badadib/1tbne9gp\n\nThe Festive atmosphere has begun.',
+      json_metadata: JSON.stringify(m.meta ?? { tags: ['shorts'], video: { info: { permlink: '1tbne9gp', author: 'badadib' } } }),
     }),
   }),
 }))
@@ -32,7 +32,8 @@ vi.mock('axios', async (importOriginal) => {
 })
 vi.mock('../../../src/utils/channelTrailer', () => ({ setChannelTrailer: vi.fn(), fetchChannelTrailer: async () => null, trailerMatches: () => false }))
 vi.mock('../../../src/lib/advertiseData', () => ({ fetchCreatorAdPrefs: async () => ({}), syncVideoAdChoice: vi.fn() }))
-vi.mock('../../../src/utils/uploadVideoAsset', () => ({
+vi.mock('../../../src/utils/uploadVideoAsset', async (importOriginal) => ({
+  ...(await importOriginal()),
   probeVideoDuration: async () => 12,
   fetchReplaceTarget: async () => m.target,
   registerMediaReplacement: vi.fn(),
@@ -47,6 +48,8 @@ const { default: EditVideoModal } = await import('../../../src/components/playVi
 beforeEach(() => {
   m.upload = []
   m.target = { found: true, owner: 'badadib' }
+  m.meta = null
+  m.body = null
   stubMatchMedia(true)
   useAppStore.setState({ user: 'badadib' })
 })
@@ -81,6 +84,17 @@ describe('EditVideoModal: Shorts editor for an own Short', () => {
     expect(m.upload[0][0]).toBe(file)
     expect(m.upload[0][1]).toMatchObject({ owner: 'badadib', replaces: '1tbne9gp', duration: 12 })
     expect(await screen.findByText('edited-short.mp4')).toBeInTheDocument()
+  })
+
+  it('a Short that names its video only by its embed link (video.url) is replaced too', async () => {
+    m.meta = { tags: ['shorts'], video: { platform: '3speak', url: 'https://play.3speak.tv/embed?v=badadib/zq37ym5l' } }
+    m.body = 'Yooooh\n\nhttps://play.3speak.tv/embed?v=badadib/zq37ym5l'
+    const onOpenEditor = vi.fn()
+    await openMedia({ onOpenEditor })
+    fireEvent.click(await screen.findByRole('button', { name: /Shorts Editor/ }))
+    await act(async () => { await onOpenEditor.mock.calls[0][0](new File(['mp4'], 'edited-short.mp4', { type: 'video/mp4' })) })
+    await waitFor(() => expect(m.upload).toHaveLength(1))
+    expect(m.upload[0][1]).toMatchObject({ replaces: 'zq37ym5l' })
   })
 
   it('a render for a video the service does not know is refused before any upload', async () => {

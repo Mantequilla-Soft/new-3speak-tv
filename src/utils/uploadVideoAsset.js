@@ -123,6 +123,31 @@ export async function registerMediaReplacement(newPermlink, originalPermlink) {
   );
 }
 
+// play.3speak.tv/embed?v=owner/permlink (also /watch, 3speak.tv, &amp; in markdown)
+const EMBED_REF_RE = /(?:play\.)?3speak\.tv\/(?:embed|watch)\?v=([a-z0-9.-]{3,16})\/([a-z0-9-]+)/i;
+
+/**
+ * The embed entry (asset permlink) a post's video lives in, for replacing it.
+ * Posts name it in different ways: `video.info.permlink` (the studio's posts),
+ * `video.url` = the embed link (Shorts from the editor and replies), or only the
+ * embed link in the body. A link to somebody else's video is not this post's
+ * entry, so the owner must be the post's author. Null when there is none.
+ *
+ * @param {object} meta    the post's json_metadata
+ * @param {string} body    the post's body
+ * @param {string} author  the post's author
+ */
+export function videoEntryPermlink(meta, body, author) {
+  const own = String(author || '').toLowerCase();
+  const info = meta?.video?.info?.permlink;
+  if (typeof info === 'string' && info) return info;
+  for (const text of [meta?.video?.url, body]) {
+    const m = typeof text === 'string' ? text.match(EMBED_REF_RE) : null;
+    if (m && m[1].toLowerCase() === own) return m[2];
+  }
+  return null;
+}
+
 /**
  * Ask whether a permlink's media can be replaced, and by whom — BEFORE uploading.
  *

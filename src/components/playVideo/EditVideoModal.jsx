@@ -8,7 +8,7 @@ import { Client } from '@hiveio/dhive';
 import { HIVE_API_NODES, CHECKER_URL, CHECKER_API_KEY } from '../../utils/config';
 import { commentWithAioha } from '../../hive-api/aioha';
 import { uploadThumbnail } from '../../utils/uploadThumbnail';
-import { uploadVideoAsset, probeVideoDuration, registerMediaReplacement, fetchReplaceTarget } from '../../utils/uploadVideoAsset';
+import { uploadVideoAsset, probeVideoDuration, registerMediaReplacement, fetchReplaceTarget, videoEntryPermlink } from '../../utils/uploadVideoAsset';
 import { setChannelTrailer, fetchChannelTrailer, trailerMatches } from '../../utils/channelTrailer';
 import { useAppStore } from '../../lib/store';
 import PromoteModal from '../Promote/PromoteModal';
@@ -628,7 +628,7 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
     // full upload and leave behind an orphan asset (registration is also what
     // delists the carrier, so a refusal leaves it listed in their profile with
     // no Hive post). One request up front turns all of that into a sentence.
-    const originalAssetPermlink = original?.meta?.video?.info?.permlink;
+    const originalAssetPermlink = videoEntryPermlink(original?.meta, original?.post?.body, author);
     if (!originalAssetPermlink) {
       toast.error(t('watch.edit.errors.noVideoEntry'));
       return;
@@ -706,7 +706,7 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
       // original entry once encoding finishes, so the entry keeps its permlink,
       // upload date, view count and feed position — and nothing on-chain moves.
       if (newAsset?.permlink) {
-        const originalAssetPermlink = meta.video?.info?.permlink;
+        const originalAssetPermlink = videoEntryPermlink(meta, post.body, author);
         if (!originalAssetPermlink) {
           throw new Error(t('watch.edit.errors.noEmbedEntry'));
         }
