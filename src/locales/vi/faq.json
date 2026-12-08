@@ -51,12 +51,12 @@
     },
     "formats": {
       "q": "Tôi có thể tải lên những gì, và tệp lớn tối đa bao nhiêu?",
-      "a": "Video định dạng MP4, MOV, AVI hoặc WMV, mỗi video tối đa 5 GB. Video dọc dài tối đa {{shortMinutes}} phút có thể đăng dưới dạng <b>Shorts</b>, xuất hiện trong bảng tin vuốt. Bạn cũng có thể đăng nhạc, âm thanh và podcast. Mọi thứ đều bắt đầu từ nút <b>Tải lên</b> ở phía trên."
+      "a": "Video định dạng MP4, MOV, AVI hoặc WMV, mỗi video tối đa 5 GB. Video dọc dài tối đa {{shortMinutes}} phút có thể đăng dưới dạng <b>Shorts</b>, xuất hiện trong bảng tin vuốt. Bạn cũng có thể đăng nhạc, âm thanh và podcast. Mọi thứ đều bắt đầu từ nút <b>Tạo</b> ở phía trên."
     },
     "import": {
       "q": "Tôi có thể nhập video YouTube hoặc TikTok của mình không?",
-      "a": "Có. Mở <importLink>Nhập video</importLink> trong menu hồ sơ và mang video của bạn sang từ YouTube, TikTok và các nền tảng khác. Tiêu đề, mô tả, thẻ và ảnh thu nhỏ được điền sẵn cho bạn, và bạn có thể nhập nhiều video cùng lúc. Trước tiên bạn liên kết và xác minh kênh của mình để chúng tôi biết đó là kênh của bạn. Nhập video cần tài khoản Hive của riêng bạn.",
-      "aSoon": "Tính năng nhập trực tiếp từ YouTube và TikTok sắp ra mắt. Trong lúc chờ, hãy tải video của bạn về máy rồi tải lên bằng nút <b>Tải lên</b> ở phía trên."
+      "a": "Có. Mở <importLink>Nhập nội dung</importLink> trong menu hồ sơ và mang video của bạn sang từ YouTube, TikTok và các nền tảng khác. Tiêu đề, mô tả, thẻ và ảnh thu nhỏ được điền sẵn cho bạn, và bạn có thể nhập nhiều video cùng lúc. Trước tiên bạn liên kết và xác minh kênh của mình để chúng tôi biết đó là kênh của bạn. Nhập video cần tài khoản Hive của riêng bạn.",
+      "aSoon": "Tính năng nhập trực tiếp từ YouTube và TikTok sắp ra mắt. Trong lúc chờ, hãy tải video của bạn về máy rồi tải lên bằng nút <b>Tạo</b> ở phía trên."
     },
     "edit": {
       "q": "Tôi có thể chỉnh sửa video sau khi đăng không?",
@@ -68,7 +68,7 @@
     },
     "live": {
       "q": "Tôi có thể phát trực tiếp không?",
-      "a": "Có. Mở <b>Studio phát trực tiếp</b> từ menu Tải lên ở phía trên. Bạn có thể mời khách lên sân khấu, phát từ OBS nếu muốn, và bản ghi sẽ được giữ lại trên kênh của bạn sau đó.",
+      "a": "Có, khi tài khoản của bạn đã được bật phát trực tiếp. Lúc đó menu <b>Tạo</b> ở phía trên sẽ hiện mục <b>Phát trực tiếp</b>, gồm <b>Phát trực tiếp!</b> và <b>Chat nhóm</b>. Bạn có thể mời khách lên sân khấu, phát từ OBS nếu muốn, và bản ghi sẽ được giữ lại trên kênh của bạn sau đó.",
       "aSoon": "Phát trực tiếp hiện đang được thử nghiệm với một nhóm nhỏ nhà sáng tạo. Chúng tôi sẽ thông báo ngay khi tính năng mở cho mọi người."
     },
     "talk": {
@@ -101,11 +101,11 @@
     },
     "myData": {
       "q": "Tôi có thể nhận bản sao dữ liệu của mình không?",
-      "a": "Có. Trong Cài đặt (biểu tượng bánh răng), mở <b>Giới thiệu / Phiên bản</b>, vào <b>Dữ liệu của bạn</b> và chọn <b>Lấy dữ liệu của tôi</b>. Chúng tôi sẽ gửi cho bạn một tệp chứa mọi thứ 3Speak lưu về bạn trong cơ sở dữ liệu của chính mình, chậm nhất trong vòng một tháng. Bài đăng, bình luận và lượt bình chọn của bạn trên Hive vốn đã công khai và có thể đọc trong bất kỳ ứng dụng Hive nào."
+      "a": "Có. Trong Cài đặt (biểu tượng bánh răng), mở <b>Giới thiệu</b>, vào <b>Dữ liệu của bạn</b> và chọn <b>Xuất dữ liệu của tôi</b>. Chúng tôi sẽ gửi cho bạn một tệp chứa mọi thứ 3Speak lưu về bạn trong cơ sở dữ liệu của chính mình, chậm nhất trong vòng một tháng. Bài đăng, bình luận và lượt bình chọn của bạn trên Hive vốn đã công khai và có thể đọc trong bất kỳ ứng dụng Hive nào."
     },
     "deleteData": {
       "q": "Tôi có thể yêu cầu 3Speak xóa dữ liệu của mình không?",
-      "a": "Có. Trong Cài đặt (biểu tượng bánh răng), mở <b>Giới thiệu / Phiên bản</b>, vào <b>Dữ liệu của bạn</b> và chọn <b>Xóa dữ liệu tài khoản của tôi</b>. Chúng tôi sẽ xóa mọi thứ 3Speak lưu về bạn trong cơ sở dữ liệu của chính mình và ngừng hiển thị nội dung của bạn trên 3Speak, chậm nhất trong vòng một tháng. Chúng tôi không thể xóa các bài đăng của bạn trên chính Hive. Bạn chỉ có thể tự gỡ một bài đăng khi nó chưa có phản hồi và lượt upvote nào, và ngay cả khi đó nó vẫn còn trong lịch sử của Hive."
+      "a": "Có. Trong Cài đặt (biểu tượng bánh răng), mở <b>Giới thiệu</b>, vào <b>Dữ liệu của bạn</b> và chọn <b>Xóa tài khoản của tôi</b>. Chúng tôi sẽ xóa mọi thứ 3Speak lưu về bạn trong cơ sở dữ liệu của chính mình và ngừng hiển thị nội dung của bạn trên 3Speak, chậm nhất trong vòng một tháng. Chúng tôi không thể xóa các bài đăng của bạn trên chính Hive. Bạn chỉ có thể tự gỡ một bài đăng khi nó chưa có phản hồi và lượt upvote nào, và ngay cả khi đó nó vẫn còn trong lịch sử của Hive."
     },
     "advertise": {
       "q": "Làm sao để quảng cáo trên 3Speak?",

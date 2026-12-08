@@ -51,12 +51,12 @@
     },
     "formats": {
       "q": "Co mogę przesłać i jak duże mogą być pliki?",
-      "a": "Filmy w formacie MP4, MOV, AVI lub WMV, do 5 GB każdy. Pionowe filmy do {{shortMinutes}} minut mogą trafić do <b>Shorts</b>, które pojawiają się w kanale do przewijania. Możesz też publikować muzykę, audio i podcasty. Wszystko zaczyna się od przycisku <b>Prześlij</b> u góry."
+      "a": "Filmy w formacie MP4, MOV, AVI lub WMV, do 5 GB każdy. Pionowe filmy do {{shortMinutes}} minut mogą trafić do <b>Shorts</b>, które pojawiają się w kanale do przewijania. Możesz też publikować muzykę, audio i podcasty. Wszystko zaczyna się od przycisku <b>Utwórz</b> u góry."
     },
     "import": {
       "q": "Czy mogę zaimportować swoje filmy z YouTube lub TikToka?",
-      "a": "Tak. Otwórz <importLink>Importuj filmy</importLink> w menu profilu i przenieś swoje filmy z YouTube, TikToka i innych platform. Tytuł, opis, tagi i miniatura zostaną uzupełnione za ciebie, a wiele filmów możesz zaimportować naraz. Najpierw łączysz i weryfikujesz swój kanał, żebyśmy wiedzieli, że jest twój. Import wymaga własnego konta Hive.",
-      "aSoon": "Import bezpośrednio z YouTube i TikToka pojawi się wkrótce. Do tego czasu pobierz swój film i prześlij go przyciskiem <b>Prześlij</b> u góry."
+      "a": "Tak. Otwórz <importLink>Importuj treści</importLink> w menu profilu i przenieś swoje filmy z YouTube, TikToka i innych platform. Tytuł, opis, tagi i miniatura zostaną uzupełnione za ciebie, a wiele filmów możesz zaimportować naraz. Najpierw łączysz i weryfikujesz swój kanał, żebyśmy wiedzieli, że jest twój. Import wymaga własnego konta Hive.",
+      "aSoon": "Import bezpośrednio z YouTube i TikToka pojawi się wkrótce. Do tego czasu pobierz swój film i prześlij go przyciskiem <b>Utwórz</b> u góry."
     },
     "edit": {
       "q": "Czy mogę edytować film po publikacji?",
@@ -68,7 +68,7 @@
     },
     "live": {
       "q": "Czy mogę prowadzić transmisje na żywo?",
-      "a": "Tak. Otwórz <b>Studio transmisji</b> z menu przesyłania u góry. Możesz zapraszać gości na scenę, nadawać z OBS, jeśli chcesz, a nagranie zostaje potem na twoim kanale.",
+      "a": "Tak, gdy transmisje na żywo zostaną włączone dla twojego konta. Wtedy w menu <b>Utwórz</b> u góry pojawia się sekcja <b>Transmisje</b> z opcjami <b>Nadawaj na żywo!</b> i <b>Czat grupowy</b>. Możesz zapraszać gości na scenę, nadawać z OBS, jeśli chcesz, a nagranie zostaje potem na twoim kanale.",
       "aSoon": "Transmisje na żywo są teraz testowane z małą grupą twórców. Ogłosimy to, gdy tylko zostaną otwarte dla wszystkich."
     },
     "talk": {
@@ -101,11 +101,11 @@
     },
     "myData": {
       "q": "Czy mogę dostać kopię swoich danych?",
-      "a": "Tak. W Ustawieniach (ikona koła zębatego) otwórz <b>Informacje / wersja</b>, przejdź do <b>Twoje dane</b> i wybierz <b>Pobierz moje dane</b>. Wyślemy ci w pliku wszystko, co 3Speak przechowuje o tobie w naszej własnej bazie danych, najpóźniej w ciągu miesiąca. Twoje posty, komentarze i głosy na Hive i tak są publiczne i można je przeczytać w każdej aplikacji Hive."
+      "a": "Tak. W Ustawieniach (ikona koła zębatego) otwórz <b>Informacje</b>, przejdź do <b>Twoje dane</b> i wybierz <b>Eksportuj moje dane</b>. Wyślemy ci w pliku wszystko, co 3Speak przechowuje o tobie w naszej własnej bazie danych, najpóźniej w ciągu miesiąca. Twoje posty, komentarze i głosy na Hive i tak są publiczne i można je przeczytać w każdej aplikacji Hive."
     },
     "deleteData": {
       "q": "Czy mogę poprosić 3Speak o usunięcie moich danych?",
-      "a": "Tak. W Ustawieniach (ikona koła zębatego) otwórz <b>Informacje / wersja</b>, przejdź do <b>Twoje dane</b> i wybierz <b>Usuń dane mojego konta</b>. Usuniemy wszystko, co 3Speak przechowuje o tobie w naszej własnej bazie danych, i przestaniemy pokazywać twoje treści na 3Speak, najpóźniej w ciągu miesiąca. Twoich postów na samym Hive nie możemy usunąć. Post możesz usunąć samodzielnie tylko wtedy, gdy nie ma odpowiedzi ani głosów za, a nawet wtedy pozostaje on w historii Hive."
+      "a": "Tak. W Ustawieniach (ikona koła zębatego) otwórz <b>Informacje</b>, przejdź do <b>Twoje dane</b> i wybierz <b>Usuń moje konto</b>. Usuniemy wszystko, co 3Speak przechowuje o tobie w naszej własnej bazie danych, i przestaniemy pokazywać twoje treści na 3Speak, najpóźniej w ciągu miesiąca. Twoich postów na samym Hive nie możemy usunąć. Post możesz usunąć samodzielnie tylko wtedy, gdy nie ma odpowiedzi ani głosów za, a nawet wtedy pozostaje on w historii Hive."
     },
     "advertise": {
       "q": "Jak reklamować się w 3Speak?",

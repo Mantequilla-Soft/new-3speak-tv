@@ -51,12 +51,12 @@
     },
     "formats": {
       "q": "Neler yükleyebilirim, dosyalar ne kadar büyük olabilir?",
-      "a": "MP4, MOV, AVI veya WMV biçiminde, her biri en fazla 5 GB olan videolar. {{shortMinutes}} dakikaya kadar olan dikey videolar, kaydırmalı akışta görünen <b>Shorts</b> olarak yayınlanabilir. Müzik, ses ve podcast de yayınlayabilirsin. Her şey üstteki <b>Yükle</b> düğmesinden başlar."
+      "a": "MP4, MOV, AVI veya WMV biçiminde, her biri en fazla 5 GB olan videolar. {{shortMinutes}} dakikaya kadar olan dikey videolar, kaydırmalı akışta görünen <b>Shorts</b> olarak yayınlanabilir. Müzik, ses ve podcast de yayınlayabilirsin. Her şey üstteki <b>Oluştur</b> düğmesinden başlar."
     },
     "import": {
       "q": "YouTube veya TikTok videolarımı içe aktarabilir miyim?",
-      "a": "Evet. Profil menüsünden <importLink>Videoları içe aktar</importLink>'ı aç ve videolarını YouTube, TikTok ve diğer platformlardan taşı. Başlık, açıklama, etiketler ve küçük resim senin için doldurulur ve aynı anda birçok video içe aktarabilirsin. Önce kanalını bağlayıp doğrularsın, böylece kanalın sana ait olduğunu biliriz. İçe aktarmak için kendi Hive hesabın gerekir.",
-      "aSoon": "Doğrudan YouTube ve TikTok'tan içe aktarma yakında geliyor. O zamana kadar videonu indir ve üstteki <b>Yükle</b> düğmesiyle yükle."
+      "a": "Evet. Profil menüsünden <importLink>İçerik içe aktar</importLink>'ı aç ve videolarını YouTube, TikTok ve diğer platformlardan taşı. Başlık, açıklama, etiketler ve küçük resim senin için doldurulur ve aynı anda birçok video içe aktarabilirsin. Önce kanalını bağlayıp doğrularsın, böylece kanalın sana ait olduğunu biliriz. İçe aktarmak için kendi Hive hesabın gerekir.",
+      "aSoon": "Doğrudan YouTube ve TikTok'tan içe aktarma yakında geliyor. O zamana kadar videonu indir ve üstteki <b>Oluştur</b> düğmesiyle yükle."
     },
     "edit": {
       "q": "Yayınladıktan sonra videoyu düzenleyebilir miyim?",
@@ -68,7 +68,7 @@
     },
     "live": {
       "q": "Canlı yayın yapabilir miyim?",
-      "a": "Evet. Üstteki yükleme menüsünden <b>Yayın Stüdyosu</b>'nu aç. Konukları sahneye alabilir, istersen OBS ile yayın yapabilirsin; kayıt da sonrasında kanalında kalır.",
+      "a": "Evet, hesabın için canlı yayın açıldığında. O zaman üstteki <b>Oluştur</b> menüsünde <b>Yayınlar</b> görünür; içinde <b>Canlı yayına geç!</b> ve <b>Grup Sohbeti</b> var. Konukları sahneye alabilir, istersen OBS ile yayın yapabilirsin; kayıt da sonrasında kanalında kalır.",
       "aSoon": "Canlı yayın şu anda küçük bir içerik üreticisi grubuyla test ediliyor. Herkese açıldığı anda duyuracağız."
     },
     "talk": {
@@ -101,11 +101,11 @@
     },
     "myData": {
       "q": "Verilerimin bir kopyasını alabilir miyim?",
-      "a": "Evet. Ayarlar'da (dişli simgesi) <b>Hakkında / Sürüm</b>'ü aç, <b>Verilerin</b> bölümüne git ve <b>Verilerimi al</b>'ı seç. 3Speak'in kendi veritabanımızda senin hakkında sakladığı her şeyi en geç bir ay içinde sana bir dosya olarak göndeririz. Hive'daki gönderilerin, yorumların ve oyların zaten herkese açıktır ve herhangi bir Hive uygulamasında okunabilir."
+      "a": "Evet. Ayarlar'da (dişli simgesi) <b>Hakkında</b>'ü aç, <b>Verilerin</b> bölümüne git ve <b>Verilerimi dışa aktar</b>'ı seç. 3Speak'in kendi veritabanımızda senin hakkında sakladığı her şeyi en geç bir ay içinde sana bir dosya olarak göndeririz. Hive'daki gönderilerin, yorumların ve oyların zaten herkese açıktır ve herhangi bir Hive uygulamasında okunabilir."
     },
     "deleteData": {
       "q": "3Speak'ten verilerimi silmesini isteyebilir miyim?",
-      "a": "Evet. Ayarlar'da (dişli simgesi) <b>Hakkında / Sürüm</b>'ü aç, <b>Verilerin</b> bölümüne git ve <b>Hesap verilerimi sil</b>'i seç. 3Speak'in kendi veritabanımızda senin hakkında sakladığı her şeyi siler ve içeriğini 3Speak'te göstermeyi bırakırız, en geç bir ay içinde. Hive'ın kendisindeki gönderilerini biz silemeyiz. Bir gönderiyi ancak hiç yanıtı ve olumlu oyu yokken kendin kaldırabilirsin, o zaman bile gönderi Hive'ın geçmişinde kalır."
+      "a": "Evet. Ayarlar'da (dişli simgesi) <b>Hakkında</b>'ü aç, <b>Verilerin</b> bölümüne git ve <b>Hesabımı sil</b>'i seç. 3Speak'in kendi veritabanımızda senin hakkında sakladığı her şeyi siler ve içeriğini 3Speak'te göstermeyi bırakırız, en geç bir ay içinde. Hive'ın kendisindeki gönderilerini biz silemeyiz. Bir gönderiyi ancak hiç yanıtı ve olumlu oyu yokken kendin kaldırabilirsin, o zaman bile gönderi Hive'ın geçmişinde kalır."
     },
     "advertise": {
       "q": "3Speak'te nasıl reklam veririm?",

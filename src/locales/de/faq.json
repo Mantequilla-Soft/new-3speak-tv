@@ -51,12 +51,12 @@
     },
     "formats": {
       "q": "Was kann ich hochladen, und wie groß dürfen Dateien sein?",
-      "a": "Videos als MP4, MOV, AVI oder WMV, jeweils bis zu 5 GB. Hochkant-Videos bis {{shortMinutes}} Minuten können als <b>Shorts</b> erscheinen, die im Wisch-Feed auftauchen. Du kannst auch Musik, Audio und Podcasts veröffentlichen. Alles startet über den Button <b>Hochladen</b> oben."
+      "a": "Videos als MP4, MOV, AVI oder WMV, jeweils bis zu 5 GB. Hochkant-Videos bis {{shortMinutes}} Minuten können als <b>Shorts</b> erscheinen, die im Wisch-Feed auftauchen. Du kannst auch Musik, Audio und Podcasts veröffentlichen. Alles startet über den Button <b>Erstellen</b> oben."
     },
     "import": {
       "q": "Kann ich meine YouTube- oder TikTok-Videos importieren?",
-      "a": "Ja. Öffne <importLink>Videos importieren</importLink> im Profilmenü und hol deine Videos von YouTube, TikTok und anderen Plattformen rüber. Titel, Beschreibung, Tags und Thumbnail werden für dich ausgefüllt, und du kannst viele Videos auf einmal importieren. Zuerst verknüpfst und bestätigst du deinen Kanal, damit wir wissen, dass er dir gehört. Für den Import brauchst du dein eigenes Hive-Konto.",
-      "aSoon": "Der direkte Import von YouTube und TikTok kommt bald. Bis dahin lade dein Video herunter und lade es über den Button <b>Hochladen</b> oben hoch."
+      "a": "Ja. Öffne <importLink>Inhalte importieren</importLink> im Profilmenü und hol deine Videos von YouTube, TikTok und anderen Plattformen rüber. Titel, Beschreibung, Tags und Thumbnail werden für dich ausgefüllt, und du kannst viele Videos auf einmal importieren. Zuerst verknüpfst und bestätigst du deinen Kanal, damit wir wissen, dass er dir gehört. Für den Import brauchst du dein eigenes Hive-Konto.",
+      "aSoon": "Der direkte Import von YouTube und TikTok kommt bald. Bis dahin lade dein Video herunter und lade es über den Button <b>Erstellen</b> oben hoch."
     },
     "edit": {
       "q": "Kann ich ein Video nach dem Veröffentlichen bearbeiten?",
@@ -68,7 +68,7 @@
     },
     "live": {
       "q": "Kann ich livestreamen?",
-      "a": "Ja. Öffne das <b>Stream-Studio</b> über das Hochladen-Menü oben. Du kannst Gäste auf die Bühne holen, auf Wunsch aus OBS streamen, und die Aufnahme bleibt danach auf deinem Kanal.",
+      "a": "Ja, sobald Livestreaming für dein Konto freigeschaltet ist. Dann zeigt das Menü <b>Erstellen</b> oben den Bereich <b>Streams</b> mit <b>Live gehen!</b> und <b>Gruppenchat</b>. Du kannst Gäste auf die Bühne holen, auf Wunsch aus OBS streamen, und die Aufnahme bleibt danach auf deinem Kanal.",
       "aSoon": "Livestreaming wird gerade mit einer kleinen Gruppe von Creatorn getestet. Wir sagen Bescheid, sobald es für alle freigegeben ist."
     },
     "talk": {
@@ -101,11 +101,11 @@
     },
     "myData": {
       "q": "Kann ich eine Kopie meiner Daten bekommen?",
-      "a": "Ja. Öffne in den Einstellungen (das Zahnrad-Symbol) <b>Info / Version</b>, gehe zu <b>Deine Daten</b> und wähle <b>Meine Daten anfordern</b>. Wir schicken dir alles, was 3Speak in unserer eigenen Datenbank über dich speichert, als Datei, spätestens innerhalb eines Monats. Deine Beiträge, Kommentare und Votes auf Hive sind sowieso öffentlich und in jeder Hive-App lesbar."
+      "a": "Ja. Öffne in den Einstellungen (das Zahnrad-Symbol) <b>Über</b>, gehe zu <b>Deine Daten</b> und wähle <b>Meine Daten exportieren</b>. Wir schicken dir alles, was 3Speak in unserer eigenen Datenbank über dich speichert, als Datei, spätestens innerhalb eines Monats. Deine Beiträge, Kommentare und Votes auf Hive sind sowieso öffentlich und in jeder Hive-App lesbar."
     },
     "deleteData": {
       "q": "Kann ich 3Speak meine Daten löschen lassen?",
-      "a": "Ja. Öffne in den Einstellungen (das Zahnrad-Symbol) <b>Info / Version</b>, gehe zu <b>Deine Daten</b> und wähle <b>Meine Kontodaten löschen</b>. Wir löschen alles, was 3Speak in unserer eigenen Datenbank über dich speichert, und zeigen deine Inhalte auf 3Speak nicht mehr an, spätestens innerhalb eines Monats. Deine Beiträge auf Hive selbst können wir nicht löschen. Du kannst einen Beitrag nur selbst entfernen, solange er keine Antworten und keine Upvotes hat, und auch dann bleibt er in der Hive-Historie erhalten."
+      "a": "Ja. Öffne in den Einstellungen (das Zahnrad-Symbol) <b>Über</b>, gehe zu <b>Deine Daten</b> und wähle <b>Mein Konto löschen</b>. Wir löschen alles, was 3Speak in unserer eigenen Datenbank über dich speichert, und zeigen deine Inhalte auf 3Speak nicht mehr an, spätestens innerhalb eines Monats. Deine Beiträge auf Hive selbst können wir nicht löschen. Du kannst einen Beitrag nur selbst entfernen, solange er keine Antworten und keine Upvotes hat, und auch dann bleibt er in der Hive-Historie erhalten."
     },
     "advertise": {
       "q": "Wie werbe ich auf 3Speak?",

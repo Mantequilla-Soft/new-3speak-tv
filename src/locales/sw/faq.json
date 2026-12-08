@@ -51,12 +51,12 @@
     },
     "formats": {
       "q": "Ninaweza kupakia nini, na faili zinaweza kuwa kubwa kiasi gani?",
-      "a": "Video za MP4, MOV, AVI au WMV, hadi GB 5 kila moja. Video za wima za hadi dakika {{shortMinutes}} zinaweza kuchapishwa kama <b>Shorts</b>, zinazoonekana kwenye mlisho wa kutelezesha. Unaweza pia kuchapisha muziki, sauti na podikasti. Kila kitu huanzia kwenye kitufe cha <b>Pakia</b> juu."
+      "a": "Video za MP4, MOV, AVI au WMV, hadi GB 5 kila moja. Video za wima za hadi dakika {{shortMinutes}} zinaweza kuchapishwa kama <b>Shorts</b>, zinazoonekana kwenye mlisho wa kutelezesha. Unaweza pia kuchapisha muziki, sauti na podikasti. Kila kitu huanzia kwenye kitufe cha <b>Unda</b> juu."
     },
     "import": {
       "q": "Je, ninaweza kuleta video zangu za YouTube au TikTok?",
-      "a": "Ndiyo. Fungua <importLink>Leta video</importLink> kwenye menyu ya wasifu na uhamishe video zako kutoka YouTube, TikTok na majukwaa mengine. Kichwa, maelezo, lebo na picha ndogo hujazwa kwa ajili yako, na unaweza kuleta video nyingi kwa wakati mmoja. Kwanza unaunganisha na kuthibitisha chaneli yako, ili tujue ni yako. Kuleta video kunahitaji akaunti yako mwenyewe ya Hive.",
-      "aSoon": "Kuleta video moja kwa moja kutoka YouTube na TikTok kunakuja hivi karibuni. Hadi wakati huo, pakua video yako kwenye kifaa chako na uipakie kwa kitufe cha <b>Pakia</b> juu."
+      "a": "Ndiyo. Fungua <importLink>Leta maudhui</importLink> kwenye menyu ya wasifu na uhamishe video zako kutoka YouTube, TikTok na majukwaa mengine. Kichwa, maelezo, lebo na picha ndogo hujazwa kwa ajili yako, na unaweza kuleta video nyingi kwa wakati mmoja. Kwanza unaunganisha na kuthibitisha chaneli yako, ili tujue ni yako. Kuleta video kunahitaji akaunti yako mwenyewe ya Hive.",
+      "aSoon": "Kuleta video moja kwa moja kutoka YouTube na TikTok kunakuja hivi karibuni. Hadi wakati huo, pakua video yako kwenye kifaa chako na uipakie kwa kitufe cha <b>Unda</b> juu."
     },
     "edit": {
       "q": "Je, ninaweza kuhariri video baada ya kuichapisha?",
@@ -68,7 +68,7 @@
     },
     "live": {
       "q": "Je, ninaweza kutiririsha moja kwa moja?",
-      "a": "Ndiyo. Fungua <b>Studio ya utiririshaji</b> kutoka kwenye menyu ya kupakia juu. Unaweza kuwaleta wageni jukwaani, kutiririsha kutoka OBS ukipenda, na rekodi inabaki kwenye chaneli yako baadaye.",
+      "a": "Ndiyo, mara utiririshaji mubashara utakapowashwa kwa akaunti yako. Kisha menyu ya <b>Unda</b> juu inaonyesha <b>Matangazo</b>, yenye <b>Nenda mubashara!</b> na <b>Gumzo la kikundi</b>. Unaweza kuwaleta wageni jukwaani, kutiririsha kutoka OBS ukipenda, na rekodi inabaki kwenye chaneli yako baadaye.",
       "aSoon": "Utiririshaji wa moja kwa moja unajaribiwa sasa na kikundi kidogo cha watayarishi. Tutatangaza mara utakapofunguliwa kwa kila mtu."
     },
     "talk": {
@@ -101,11 +101,11 @@
     },
     "myData": {
       "q": "Je, ninaweza kupata nakala ya data yangu?",
-      "a": "Ndiyo. Kwenye Mipangilio (aikoni ya gia), fungua <b>Kuhusu / Toleo</b>, nenda kwenye <b>Data yako</b> na uchague <b>Pata data yangu</b>. Tunakutumia kama faili kila kitu ambacho 3Speak inahifadhi kukuhusu kwenye hifadhidata yetu wenyewe, ndani ya mwezi mmoja hivi karibuni zaidi. Machapisho, maoni na kura zako kwenye Hive ni za umma hata hivyo na zinaweza kusomwa kwenye programu yoyote ya Hive."
+      "a": "Ndiyo. Kwenye Mipangilio (aikoni ya gia), fungua <b>Kuhusu</b>, nenda kwenye <b>Data yako</b> na uchague <b>Pakua data yangu</b>. Tunakutumia kama faili kila kitu ambacho 3Speak inahifadhi kukuhusu kwenye hifadhidata yetu wenyewe, ndani ya mwezi mmoja hivi karibuni zaidi. Machapisho, maoni na kura zako kwenye Hive ni za umma hata hivyo na zinaweza kusomwa kwenye programu yoyote ya Hive."
     },
     "deleteData": {
       "q": "Je, ninaweza kuiomba 3Speak ifute data yangu?",
-      "a": "Ndiyo. Kwenye Mipangilio (aikoni ya gia), fungua <b>Kuhusu / Toleo</b>, nenda kwenye <b>Data yako</b> na uchague <b>Futa data ya akaunti yangu</b>. Tunafuta kila kitu ambacho 3Speak inahifadhi kukuhusu kwenye hifadhidata yetu wenyewe na tunaacha kuonyesha maudhui yako kwenye 3Speak, ndani ya mwezi mmoja hivi karibuni zaidi. Machapisho yako kwenye Hive yenyewe hatuwezi kuyafuta. Unaweza kuondoa chapisho mwenyewe tu wakati halina majibu wala kura za kuunga mkono, na hata hapo linabaki kwenye historia ya Hive."
+      "a": "Ndiyo. Kwenye Mipangilio (aikoni ya gia), fungua <b>Kuhusu</b>, nenda kwenye <b>Data yako</b> na uchague <b>Futa akaunti yangu</b>. Tunafuta kila kitu ambacho 3Speak inahifadhi kukuhusu kwenye hifadhidata yetu wenyewe na tunaacha kuonyesha maudhui yako kwenye 3Speak, ndani ya mwezi mmoja hivi karibuni zaidi. Machapisho yako kwenye Hive yenyewe hatuwezi kuyafuta. Unaweza kuondoa chapisho mwenyewe tu wakati halina majibu wala kura za kuunga mkono, na hata hapo linabaki kwenye historia ya Hive."
     },
     "advertise": {
       "q": "Ninatangazaje kwenye 3Speak?",

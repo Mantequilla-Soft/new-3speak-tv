@@ -51,12 +51,12 @@
     },
     "formats": {
       "q": "Cosa posso caricare, e quanto possono essere grandi i file?",
-      "a": "Video in MP4, MOV, AVI o WMV, fino a 5 GB ciascuno. I video verticali fino a {{shortMinutes}} minuti possono uscire come <b>Shorts</b>, che compaiono nel feed da scorrere. Puoi anche pubblicare musica, audio e podcast. Tutto parte dal pulsante <b>Carica</b> in alto."
+      "a": "Video in MP4, MOV, AVI o WMV, fino a 5 GB ciascuno. I video verticali fino a {{shortMinutes}} minuti possono uscire come <b>Shorts</b>, che compaiono nel feed da scorrere. Puoi anche pubblicare musica, audio e podcast. Tutto parte dal pulsante <b>Crea</b> in alto."
     },
     "import": {
       "q": "Posso importare i miei video da YouTube o TikTok?",
-      "a": "Sì. Apri <importLink>Importa video</importLink> nel menu del profilo e porta qui i tuoi video da YouTube, TikTok e altre piattaforme. Titolo, descrizione, tag e miniatura vengono compilati per te, e puoi importare molti video in una volta. Prima colleghi e verifichi il tuo canale, così sappiamo che è tuo. Per importare ti serve il tuo account Hive.",
-      "aSoon": "L'importazione diretta da YouTube e TikTok arriva presto. Nel frattempo scarica il tuo video e caricalo con il pulsante <b>Carica</b> in alto."
+      "a": "Sì. Apri <importLink>Importa contenuti</importLink> nel menu del profilo e porta qui i tuoi video da YouTube, TikTok e altre piattaforme. Titolo, descrizione, tag e miniatura vengono compilati per te, e puoi importare molti video in una volta. Prima colleghi e verifichi il tuo canale, così sappiamo che è tuo. Per importare ti serve il tuo account Hive.",
+      "aSoon": "L'importazione diretta da YouTube e TikTok arriva presto. Nel frattempo scarica il tuo video e caricalo con il pulsante <b>Crea</b> in alto."
     },
     "edit": {
       "q": "Posso modificare un video dopo averlo pubblicato?",
@@ -68,7 +68,7 @@
     },
     "live": {
       "q": "Posso fare dirette?",
-      "a": "Sì. Apri lo <b>Studio diretta</b> dal menu Carica in alto. Puoi portare ospiti sul palco, trasmettere da OBS se vuoi, e la registrazione resta poi sul tuo canale.",
+      "a": "Sì, una volta attivate le dirette per il tuo account. Allora il menu <b>Crea</b> in alto mostra <b>Dirette</b>, con <b>Vai in diretta!</b> e <b>Chat di gruppo</b>. Puoi portare ospiti sul palco, trasmettere da OBS se vuoi, e la registrazione resta poi sul tuo canale.",
       "aSoon": "Le dirette sono in prova in questo momento con un piccolo gruppo di creator. Lo annunceremo appena saranno aperte a tutti."
     },
     "talk": {
@@ -101,11 +101,11 @@
     },
     "myData": {
       "q": "Posso avere una copia dei miei dati?",
-      "a": "Sì. Nelle Impostazioni (l'icona dell'ingranaggio), apri <b>Informazioni / Versione</b>, vai su <b>I tuoi dati</b> e scegli <b>Ricevi i miei dati</b>. Ti inviamo in un file tutto ciò che 3Speak conserva su di te nel nostro database, entro un mese al massimo. I tuoi post, commenti e voti su Hive sono comunque pubblici e si possono leggere in qualsiasi app di Hive."
+      "a": "Sì. Nelle Impostazioni (l'icona dell'ingranaggio), apri <b>Informazioni</b>, vai su <b>I tuoi dati</b> e scegli <b>Esporta i miei dati</b>. Ti inviamo in un file tutto ciò che 3Speak conserva su di te nel nostro database, entro un mese al massimo. I tuoi post, commenti e voti su Hive sono comunque pubblici e si possono leggere in qualsiasi app di Hive."
     },
     "deleteData": {
       "q": "Posso chiedere a 3Speak di eliminare i miei dati?",
-      "a": "Sì. Nelle Impostazioni (l'icona dell'ingranaggio), apri <b>Informazioni / Versione</b>, vai su <b>I tuoi dati</b> e scegli <b>Elimina i dati del mio account</b>. Eliminiamo tutto ciò che 3Speak conserva su di te nel nostro database e smettiamo di mostrare i tuoi contenuti su 3Speak, entro un mese al massimo. I tuoi post su Hive invece non possiamo cancellarli noi. Puoi rimuovere tu stesso un post solo finché non ha risposte né voti positivi, e anche allora resta nella cronologia di Hive."
+      "a": "Sì. Nelle Impostazioni (l'icona dell'ingranaggio), apri <b>Informazioni</b>, vai su <b>I tuoi dati</b> e scegli <b>Elimina il mio account</b>. Eliminiamo tutto ciò che 3Speak conserva su di te nel nostro database e smettiamo di mostrare i tuoi contenuti su 3Speak, entro un mese al massimo. I tuoi post su Hive invece non possiamo cancellarli noi. Puoi rimuovere tu stesso un post solo finché non ha risposte né voti positivi, e anche allora resta nella cronologia di Hive."
     },
     "advertise": {
       "q": "Come faccio pubblicità su 3Speak?",

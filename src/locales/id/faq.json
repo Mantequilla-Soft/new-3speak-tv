@@ -51,12 +51,12 @@
     },
     "formats": {
       "q": "Apa yang bisa aku unggah, dan seberapa besar file-nya?",
-      "a": "Video dalam format MP4, MOV, AVI, atau WMV, maksimal 5 GB per video. Video vertikal hingga {{shortMinutes}} menit bisa diterbitkan sebagai <b>Shorts</b>, yang muncul di feed geser. Kamu juga bisa menerbitkan musik, audio, dan podcast. Semuanya dimulai dari tombol <b>Unggah</b> di bagian atas."
+      "a": "Video dalam format MP4, MOV, AVI, atau WMV, maksimal 5 GB per video. Video vertikal hingga {{shortMinutes}} menit bisa diterbitkan sebagai <b>Shorts</b>, yang muncul di feed geser. Kamu juga bisa menerbitkan musik, audio, dan podcast. Semuanya dimulai dari tombol <b>Buat</b> di bagian atas."
     },
     "import": {
       "q": "Bisakah aku mengimpor video YouTube atau TikTok-ku?",
-      "a": "Bisa. Buka <importLink>Impor video</importLink> di menu profil dan pindahkan videomu dari YouTube, TikTok, dan platform lainnya. Judul, deskripsi, tag, dan thumbnail diisi otomatis untukmu, dan kamu bisa mengimpor banyak video sekaligus. Kamu menautkan dan memverifikasi channel-mu terlebih dahulu, supaya kami tahu itu milikmu. Impor membutuhkan akun Hive-mu sendiri.",
-      "aSoon": "Impor langsung dari YouTube dan TikTok akan segera hadir. Sampai saat itu, unduh videomu lalu unggah dengan tombol <b>Unggah</b> di bagian atas."
+      "a": "Bisa. Buka <importLink>Impor konten</importLink> di menu profil dan pindahkan videomu dari YouTube, TikTok, dan platform lainnya. Judul, deskripsi, tag, dan thumbnail diisi otomatis untukmu, dan kamu bisa mengimpor banyak video sekaligus. Kamu menautkan dan memverifikasi channel-mu terlebih dahulu, supaya kami tahu itu milikmu. Impor membutuhkan akun Hive-mu sendiri.",
+      "aSoon": "Impor langsung dari YouTube dan TikTok akan segera hadir. Sampai saat itu, unduh videomu lalu unggah dengan tombol <b>Buat</b> di bagian atas."
     },
     "edit": {
       "q": "Bisakah aku mengedit video setelah diterbitkan?",
@@ -68,7 +68,7 @@
     },
     "live": {
       "q": "Bisakah aku melakukan siaran langsung?",
-      "a": "Bisa. Buka <b>Studio Siaran</b> dari menu unggah di bagian atas. Kamu bisa mengajak tamu ke panggung, siaran dari OBS kalau mau, dan rekamannya tetap ada di channel-mu setelahnya.",
+      "a": "Bisa, setelah siaran langsung diaktifkan untuk akunmu. Lalu menu <b>Buat</b> di bagian atas menampilkan <b>Siaran</b>, berisi <b>Siaran langsung!</b> dan <b>Chat Grup</b>. Kamu bisa mengajak tamu ke panggung, siaran dari OBS kalau mau, dan rekamannya tetap ada di channel-mu setelahnya.",
       "aSoon": "Siaran langsung sedang diuji bersama sekelompok kecil kreator. Kami akan mengumumkannya begitu dibuka untuk semua orang."
     },
     "talk": {
@@ -101,11 +101,11 @@
     },
     "myData": {
       "q": "Bisakah saya mendapatkan salinan data saya?",
-      "a": "Bisa. Di Pengaturan (ikon roda gigi), buka <b>Tentang / Versi</b>, masuk ke <b>Datamu</b> lalu pilih <b>Dapatkan dataku</b>. Kami mengirimkan semua yang disimpan 3Speak tentang kamu di database kami sendiri dalam bentuk file, paling lambat dalam satu bulan. Postingan, komentar, dan vote kamu di Hive memang sudah publik dan bisa dibaca di aplikasi Hive mana pun."
+      "a": "Bisa. Di Pengaturan (ikon roda gigi), buka <b>Tentang</b>, masuk ke <b>Datamu</b> lalu pilih <b>Ekspor dataku</b>. Kami mengirimkan semua yang disimpan 3Speak tentang kamu di database kami sendiri dalam bentuk file, paling lambat dalam satu bulan. Postingan, komentar, dan vote kamu di Hive memang sudah publik dan bisa dibaca di aplikasi Hive mana pun."
     },
     "deleteData": {
       "q": "Bisakah saya meminta 3Speak menghapus data saya?",
-      "a": "Bisa. Di Pengaturan (ikon roda gigi), buka <b>Tentang / Versi</b>, masuk ke <b>Datamu</b> lalu pilih <b>Hapus data akunku</b>. Kami menghapus semua yang disimpan 3Speak tentang kamu di database kami sendiri dan berhenti menampilkan kontenmu di 3Speak, paling lambat dalam satu bulan. Postinganmu di Hive sendiri tidak bisa kami hapus. Kamu hanya bisa menghapus postingan sendiri selama postingan itu belum punya balasan dan upvote, dan meski begitu postingan itu tetap tersimpan di riwayat Hive."
+      "a": "Bisa. Di Pengaturan (ikon roda gigi), buka <b>Tentang</b>, masuk ke <b>Datamu</b> lalu pilih <b>Hapus akunku</b>. Kami menghapus semua yang disimpan 3Speak tentang kamu di database kami sendiri dan berhenti menampilkan kontenmu di 3Speak, paling lambat dalam satu bulan. Postinganmu di Hive sendiri tidak bisa kami hapus. Kamu hanya bisa menghapus postingan sendiri selama postingan itu belum punya balasan dan upvote, dan meski begitu postingan itu tetap tersimpan di riwayat Hive."
     },
     "advertise": {
       "q": "Bagaimana cara beriklan di 3Speak?",
