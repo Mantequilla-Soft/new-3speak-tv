@@ -232,7 +232,14 @@
     "replace": "Replace Video",
     "editVideo": "Edit this video",
     "asStory": "Post as a 24h story",
-    "asStoryHint": "Leads the Shorts feed and notifies your followers. While it’s live you can still keep it as a Short."
+    "asStoryHint": "Leads the Shorts feed and notifies your followers. While it’s live you can still keep it as a Short.",
+    "mode": {
+      "label": "Post as",
+      "video": "Video",
+      "short": "Short",
+      "story": "Story (24h)",
+      "detectedShort": "Vertical and short enough, so it goes out as a Short. Pick Video to post it as a regular video."
+    }
   },
   "details": {
     "guests": {

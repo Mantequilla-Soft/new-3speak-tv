@@ -288,12 +288,64 @@ describe('upload step 1: shorts and stories', () => {
 
   it('a story goes straight to posting, its first frame the cover', async () => {
     m.meta = { duration: 30, width: 1080, height: 1920 }
+    m.isStory = true
     const { user } = mount()
     await ready()
-    await user.click(screen.getByRole('switch', { name: /Post as a 24h story/ }))
-    expect(m.calls.setIsStory).toHaveBeenCalledWith(true)
+    expect(screen.getByRole('tab', { name: /Story \(24h\)/ })).toHaveAttribute('aria-selected', 'true')
     await user.upload(input(), video())
     await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio/preview'))
+  })
+
+  it('the Post as switch moves between Short and Story through the URL (deep links keep working)', async () => {
+    const { user } = mount()
+    await ready()
+    expect(screen.getByRole('tab', { name: /Short/ })).toHaveAttribute('aria-selected', 'true')
+    await user.click(screen.getByRole('tab', { name: /Story \(24h\)/ }))
+    expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio?from=story')
+    await user.click(screen.getByRole('tab', { name: /Video/ }))
+    expect(screen.getByTestId('location')).toHaveTextContent(/^\/embed-studio$/)
+  })
+
+  it('a picked clip that cannot be a Short keeps the mode and says why', async () => {
+    m.fromStories = false
+    m.meta = { duration: 42, width: 1920, height: 1080 }
+    const { user } = mount()
+    await ready()
+    await user.upload(input(), video())
+    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    await user.click(screen.getByRole('tab', { name: /Short/ }))
+    await waitFor(() => expect(toastMessages(toast.error)).toEqual([expect.stringMatching(/must be vertical/)]))
+    expect(screen.getByTestId('location')).toHaveTextContent(/^\/embed-studio$/)
+  })
+})
+
+describe('upload step 1: one Upload entry tells a Short from the file', () => {
+  it('a vertical clip short enough goes out as a Short, with Video one tap away', async () => {
+    m.meta = { duration: 30, width: 1080, height: 1920 }
+    const { user } = mount()
+    await ready()
+    expect(screen.getByRole('tab', { name: /Video/ })).toHaveAttribute('aria-selected', 'true')
+    await user.upload(input(), video())
+    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    expect(m.calls.setVideoMode).toHaveBeenLastCalledWith('shorts')
+    expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio?from=shorts')
+  })
+
+  it('a landscape clip, or a vertical one longer than a Short, stays a video', async () => {
+    m.meta = { duration: 30, width: 1920, height: 1080 }
+    const { user, unmount } = mount()
+    await ready()
+    await user.upload(input(), video())
+    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    expect(m.calls.setVideoMode).toHaveBeenLastCalledWith('longform')
+    expect(screen.getByTestId('location')).toHaveTextContent(/^\/embed-studio$/)
+    unmount()
+    m.meta = { duration: 3600, width: 1080, height: 1920 }
+    const again = mount()
+    await ready()
+    await again.user.upload(input(), video())
+    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    expect(m.calls.setVideoMode).toHaveBeenLastCalledWith('longform')
   })
 })
 
@@ -397,7 +449,12 @@ describe('upload step 1: keyboard access', () => {
     const { user } = mount()
     await ready()
     const browse = screen.getByRole('button', { name: /Browse Files/ })
-    // The status line's (i) comes first in the tab order, then the picker.
+    // The Post as switch (Video, Short, Story) and the status line's (i) come
+    // first in the tab order, then the picker.
+    for (const name of [/Video/, /Short/, /Story/]) {
+      await user.tab()
+      expect(screen.getByRole('tab', { name })).toHaveFocus()
+    }
     await user.tab()
     expect(screen.getByRole('button', { name: /^More about Only upload content you made/ })).toHaveFocus()
     await user.tab()
