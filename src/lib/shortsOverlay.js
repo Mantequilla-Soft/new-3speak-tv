@@ -31,6 +31,7 @@ export function pickShortStatus(flags = {}) {
  * used now and then, so the rail keeps Vote, Comments, Reblog, Hype, Share and
  * Save. Each keeps the rule it had as a rail tile:
  *
+ * - Share: always, first; it is on the rail too, so the sheet holds everything.
  * - Tip: somebody else's Short with a Hive post (a warm-up creator has no Hive
  *   account to receive it). Signed out, the tip window opens on Lightning.
  * - Remix: canRemix (showRemixButton in page/Short.jsx).
@@ -39,10 +40,11 @@ export function pickShortStatus(flags = {}) {
  */
 export function shortMoreActions({
   t, user, author, authenticated, hivePostMissing, canRemix, reported,
-  onTip, onRemix, onPromote, onEdit, onReport,
+  onShare, onTip, onRemix, onPromote, onEdit, onReport,
 }) {
   const mine = !!authenticated && !!user && user === author;
   const tiles = [
+    { id: 'share', icon: 'ios_share', label: t('common.actions.share'), onClick: onShare },
     user !== author && !hivePostMissing && { id: 'tip', icon: 'volunteer_activism', label: t('watch.actions.tip'), onClick: onTip },
     canRemix && { id: 'remix', icon: 'movie_edit', label: t('shorts.actions.remix'), onClick: onRemix },
     mine && !hivePostMissing && { id: 'promote', icon: 'campaign', label: t('shorts.actions.promote'), onClick: onPromote },

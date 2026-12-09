@@ -15,21 +15,21 @@ const base = { t, user: 'viewer', author: 'creator', authenticated: true, hivePo
 
 describe('the More sheet of the Shorts rail', () => {
   it('somebody else\'s Short: Tip, Remix when allowed, then Report', () => {
-    expect(ids(shortMoreActions(base))).toEqual(['tip', 'report'])
-    expect(ids(shortMoreActions({ ...base, canRemix: true }))).toEqual(['tip', 'remix', 'report'])
+    expect(ids(shortMoreActions(base))).toEqual(['share', 'tip', 'report'])
+    expect(ids(shortMoreActions({ ...base, canRemix: true }))).toEqual(['share', 'tip', 'remix', 'report'])
   })
 
   it('your own Short: Promote and Edit, never Tip', () => {
-    expect(ids(shortMoreActions({ ...base, user: 'creator', canRemix: false }))).toEqual(['promote', 'edit', 'report'])
+    expect(ids(shortMoreActions({ ...base, user: 'creator', canRemix: false }))).toEqual(['share', 'promote', 'edit', 'report'])
   })
 
   it('no Hive post: no Tip, Promote or Edit, Report stays', () => {
-    expect(ids(shortMoreActions({ ...base, hivePostMissing: true }))).toEqual(['report'])
-    expect(ids(shortMoreActions({ ...base, user: 'creator', hivePostMissing: true }))).toEqual(['report'])
+    expect(ids(shortMoreActions({ ...base, hivePostMissing: true }))).toEqual(['share', 'report'])
+    expect(ids(shortMoreActions({ ...base, user: 'creator', hivePostMissing: true }))).toEqual(['share', 'report'])
   })
 
   it('signed out: Tip (on Lightning) and Report, no owner tools', () => {
-    expect(ids(shortMoreActions({ ...base, user: null, authenticated: false }))).toEqual(['tip', 'report'])
+    expect(ids(shortMoreActions({ ...base, user: null, authenticated: false }))).toEqual(['share', 'tip', 'report'])
   })
 
   it('Report is a danger row, on once reported', () => {

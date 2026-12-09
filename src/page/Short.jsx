@@ -4618,6 +4618,7 @@ const VideoShort = () => {
               hivePostMissing: currentVideo.hivePostMissing,
               canRemix: showRemixButton({ editor: FEATURE_EDITOR, signedIn: authenticated, ownShort: isOwnShort, reusable: currentVideo.reusable }),
               reported: isReportedShort,
+              onShare: () => setShareChooserOpen(true),
               onTip: () => openOverPlayer(setIsTipOpen),
               onRemix: () => handleRemix('video'),
               onPromote: () => openOverPlayer(setIsPromoteOpen),
