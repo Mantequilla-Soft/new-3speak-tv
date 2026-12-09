@@ -504,6 +504,7 @@
     "daysSaving": "Sur {{days}} jours, vous payez environ {{saving}} % de moins par jour que pour un seul jour.",
     "nextStep": "{{days}} jours feraient baisser le prix d'environ {{saving}} %.",
     "optional": "facultatif",
+    "advanced": "Ciblage avancé",
     "datePassed": "Cette date est passée. Choisissez aujourd'hui ou plus tard.",
     "runsTo": "Diffusion jusqu'au {{date}}.",
     "startBlank": "Laissez vide, ou choisissez aujourd'hui, pour démarrer dès l'approbation et le paiement.",
@@ -759,6 +760,7 @@
     "enough": "C'est suffisant pour travailler, merci"
   },
   "tabs": {
+    "create": "Créer une pub",
     "mine": "Mes produits"
   },
   "productTabs": {
@@ -776,10 +778,12 @@
     "websiteHint": "Où arrivent les spectateurs qui cliquent sur votre pub.",
     "contact": "Comment vous joindre",
     "contactPlaceholder": "Discord, Telegram, e-mail, ce que vous lisez vraiment",
+    "contactHint": "Nous utilisons ton compte Hive, sauf si tu nous donnes un autre moyen de te joindre.",
     "category": "Catégorie",
     "markets": "Marchés",
     "marketsHint": "Ne sélectionnez rien pour diffuser partout.",
     "concept": "Que voulez-vous diffuser ?",
+    "conceptOptional": "Facultatif si tu apportes ta propre pub : tu la mets en ligne à l'étape suivante, et c'est elle que nous examinons.",
     "conceptPlaceholder": "Le spot lui-même, le public visé, et à peu près quand vous voudriez qu'il soit en ligne.",
     "moreChars_one": "Encore {{count}} caractère",
     "moreChars_many": "Encore {{count}} caractères",
@@ -796,12 +800,14 @@
     "haveVideo": "Vous avez déjà la vidéo ? Laissez cette case décochée. Vous pourrez l'envoyer dès que vous aurez votre référence, sans attendre l'approbation.",
     "sending": "Envoi…",
     "register": "Enregistrer ce produit",
-    "reviewedByPerson": "Examiné par une vraie personne. Nous n'acceptons pas tous les produits."
+    "reviewedByPerson": "Examiné par une vraie personne. Nous n'acceptons pas tous les produits.",
+    "advanced": "Avancé : contact, catégorie et marchés"
   },
   "page": {
     "title": "Faites de la pub sur les vidéos 3Speak",
     "description": "Placez une courte pub dans les vidéos de 3Speak, payée en HBD ou en HIVE. Chaque annonceur est examiné manuellement.",
     "lede": "Votre pub est diffusée <b>dans</b> la vidéo et non dans un encadré à côté : elle touche donc les gens, qu'ils utilisent un bloqueur de pub ou non.",
+    "howItWorks": "Comment fonctionnent les pubs",
     "tablistLabel": "Publicité"
   },
   "general": {

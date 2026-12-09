@@ -137,6 +137,8 @@
     "content": "Content",
     "connections": "Koppelingen",
     "rewards": "Advertenties & beloningen",
+    "money": "Geld",
+    "privacy": "Privacy & gegevens",
     "about": "Over"
   },
   "contentTabs": {
@@ -310,6 +312,8 @@
     "saved": "Steunlinks opgeslagen",
     "publicNote": "Deze links worden opgeslagen in je Hive-account, waar iedereen ze kan zien."
   },
+  "linksMoved": "Links en uitbetalingen staan nu in Profiel bewerken: je gekoppelde profielen, steunpagina's en Lightning-adres.",
+  "earnMoved": "Je verwijslink en de instelling Delen & verdienen voor je video's staan op de pagina Verdienen.",
   "referrals": {
     "title": "Nodig mensen uit voor 3Speak",
     "intro": "We willen nieuwe makers, kijkers en luisteraars naar 3Speak halen. Deel je link met mensen die hier graag video's en podcasts zouden maken, bekijken of beluisteren, en word daarvoor beloond.",

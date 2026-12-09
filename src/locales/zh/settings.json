@@ -137,6 +137,8 @@
     "content": "内容",
     "connections": "关联",
     "rewards": "广告与奖励",
+    "money": "资金",
+    "privacy": "隐私与数据",
     "about": "关于"
   },
   "contentTabs": {
@@ -310,6 +312,8 @@
     "saved": "支持链接已保存",
     "publicNote": "这些链接保存在你的 Hive 账户中，任何人都可以看到。"
   },
+  "linksMoved": "链接与收款现在位于“编辑资料”中：你关联的资料、支持页面和 Lightning 地址。",
+  "earnMoved": "你的推荐链接和视频的“分享赚钱”设置在“赚钱”页面。",
   "referrals": {
     "title": "邀请大家来 3Speak",
     "intro": "我们希望为 3Speak 带来新的创作者、观众和听众。把你的链接分享给会喜欢在这里制作、观看或收听视频和播客的人，并为此获得奖励。",

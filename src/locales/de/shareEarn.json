@@ -90,7 +90,8 @@
   },
   "wallet": {
     "title": "Einnahmen durch Teilen",
-    "sub": "Aus deinen Teilen-&-verdienen-Links"
+    "sub": "Aus deinen Teilen-&-verdienen-Links",
+    "earnSub": "Aus deinen Teilen-Links. Deine Empfehlungs- und Einladungslinks sind ebenfalls unter Verdienen."
   },
   "strip": {
     "aria": "Videos, die fürs Teilen HBD zahlen",
@@ -110,5 +111,11 @@
   },
   "notif": {
     "funded": "@{{user}} hat {{amount}} HBD für Teilen & verdienen auf dein Video gelegt"
+  },
+  "earn": {
+    "title": "Verdienen",
+    "sub": "Teile Videos, lade Leute zu 3Speak ein und sieh, was es dir eingebracht hat.",
+    "menuEntry": "Verdienen",
+    "open": "Zu Verdienen"
   }
 }

@@ -39,7 +39,8 @@
     },
     "viewersEarn": {
       "q": "Je, watazamaji wanaweza kupata mapato pia?",
-      "a": "Ndiyo. Washa <b>Zawadi za watazamaji</b> kwenye Mipangilio (ikoni ya gia) chini ya <b>Matangazo na zawadi</b>, na utapata sehemu ya mapato ya matangazo kwa video unazotazama. Maoni yako yanaweza kupata zawadi watu wanapoyapigia kura, na kupigia kura video nzuri mapema pia hukupa sehemu ya zawadi zake. Yote haya yanahitaji akaunti yako mwenyewe ya Hive."
+      "a": "Ndiyo. Washa <b>Zawadi za watazamaji</b> kwenye Mipangilio (ikoni ya gia) chini ya <b>Matangazo na zawadi</b>, na utapata sehemu ya mapato ya matangazo kwa video unazotazama. Maoni yako yanaweza kupata zawadi watu wanapoyapigia kura, na kupigia kura video nzuri mapema pia hukupa sehemu ya zawadi zake. Yote haya yanahitaji akaunti yako mwenyewe ya Hive.",
+      "aLinked": "Ndiyo. Washa <b>Zawadi za watazamaji</b> kwenye <settingsMoney>Mipangilio, Pesa</settingsMoney>, na utapata sehemu ya mapato ya matangazo kwa video unazotazama. Maoni yako yanaweza kupata zawadi watu wanapoyapigia kura, na kupigia kura video nzuri mapema pia hukupa sehemu ya zawadi zake. Yote haya yanahitaji akaunti yako mwenyewe ya Hive."
     },
     "tokens": {
       "q": "HIVE, HBD na Hive Power ni nini?",
@@ -89,11 +90,13 @@
     },
     "nsfw": {
       "q": "Je, maudhui ya NSFW yanaruhusiwa?",
-      "a": "Maudhui ya watu wazima yanaruhusiwa mradi yamewekwa alama ya <b>NSFW</b>, iwe unapopakia au baadaye kwa kuhariri video. Video zenye alama hufichwa kwenye milisho na utafutaji kwa kila mtu ambaye hajawasha <b>Onyesha maudhui ya NSFW</b> kwenye Mipangilio chini ya <b>Maudhui</b>. Maudhui ya ponografia hayaruhusiwi, hata yakiwa yamewekwa alama, na maudhui haramu hayaruhusiwi kamwe."
+      "a": "Maudhui ya watu wazima yanaruhusiwa mradi yamewekwa alama ya <b>NSFW</b>, iwe unapopakia au baadaye kwa kuhariri video. Video zenye alama hufichwa kwenye milisho na utafutaji kwa kila mtu ambaye hajawasha <b>Onyesha maudhui ya NSFW</b> kwenye Mipangilio chini ya <b>Maudhui</b>. Maudhui ya ponografia hayaruhusiwi, hata yakiwa yamewekwa alama, na maudhui haramu hayaruhusiwi kamwe.",
+      "aLinked": "Maudhui ya watu wazima yanaruhusiwa mradi yamewekwa alama ya <b>NSFW</b>, iwe unapopakia au baadaye kwa kuhariri video. Video zenye alama hufichwa kwenye milisho na utafutaji kwa kila mtu ambaye hajawasha <b>Onyesha maudhui ya NSFW</b> kwenye <settingsFeed>Mipangilio, Mlisho</settingsFeed>. Maudhui ya ponografia hayaruhusiwi, hata yakiwa yamewekwa alama, na maudhui haramu hayaruhusiwi kamwe."
     },
     "ai": {
       "q": "Je, maudhui yaliyotengenezwa na AI yanaruhusiwa?",
-      "a": "Video na shorts zilizotengenezwa na AI zinaruhusiwa mradi uziwekee alama kwa uaminifu, kwa mfano kwenye lebo au maelezo. Zinapata lebo ya <b>AI</b> na hufichwa kwenye milisho na utafutaji kwa kila mtu ambaye hajazima <b>Ficha video zilizotengenezwa na AI</b> kwenye Mipangilio chini ya <b>Maudhui</b>."
+      "a": "Video na shorts zilizotengenezwa na AI zinaruhusiwa mradi uziwekee alama kwa uaminifu, kwa mfano kwenye lebo au maelezo. Zinapata lebo ya <b>AI</b> na hufichwa kwenye milisho na utafutaji kwa kila mtu ambaye hajazima <b>Ficha video zilizotengenezwa na AI</b> kwenye Mipangilio chini ya <b>Maudhui</b>.",
+      "aLinked": "Video na shorts zilizotengenezwa na AI zinaruhusiwa mradi uziwekee alama kwa uaminifu, kwa mfano kwenye lebo au maelezo. Zinapata lebo ya <b>AI</b> na hufichwa kwenye milisho na utafutaji kwa kila mtu ambaye hajazima <b>Ficha video zilizotengenezwa na AI</b> kwenye <settingsFeed>Mipangilio, Mlisho</settingsFeed>."
     },
     "deleteVideos": {
       "q": "Je, ninaweza kufuta video zangu?",
@@ -101,11 +104,13 @@
     },
     "myData": {
       "q": "Je, ninaweza kupata nakala ya data yangu?",
-      "a": "Ndiyo. Kwenye Mipangilio (aikoni ya gia), fungua <b>Kuhusu</b>, nenda kwenye <b>Data yako</b> na uchague <b>Pakua data yangu</b>. Tunakutumia kama faili kila kitu ambacho 3Speak inahifadhi kukuhusu kwenye hifadhidata yetu wenyewe, ndani ya mwezi mmoja hivi karibuni zaidi. Machapisho, maoni na kura zako kwenye Hive ni za umma hata hivyo na zinaweza kusomwa kwenye programu yoyote ya Hive."
+      "a": "Ndiyo. Kwenye Mipangilio (aikoni ya gia), fungua <b>Kuhusu</b>, nenda kwenye <b>Data yako</b> na uchague <b>Pakua data yangu</b>. Tunakutumia kama faili kila kitu ambacho 3Speak inahifadhi kukuhusu kwenye hifadhidata yetu wenyewe, ndani ya mwezi mmoja hivi karibuni zaidi. Machapisho, maoni na kura zako kwenye Hive ni za umma hata hivyo na zinaweza kusomwa kwenye programu yoyote ya Hive.",
+      "aLinked": "Ndiyo. Fungua <settingsPrivacy>Mipangilio, Faragha na data</settingsPrivacy>, nenda kwenye <b>Data yako</b> na uchague <b>Pakua data yangu</b>. Tunakutumia kama faili kila kitu ambacho 3Speak inahifadhi kukuhusu kwenye hifadhidata yetu wenyewe, ndani ya mwezi mmoja hivi karibuni zaidi. Machapisho, maoni na kura zako kwenye Hive ni za umma hata hivyo na zinaweza kusomwa kwenye programu yoyote ya Hive."
     },
     "deleteData": {
       "q": "Je, ninaweza kuiomba 3Speak ifute data yangu?",
-      "a": "Ndiyo. Kwenye Mipangilio (aikoni ya gia), fungua <b>Kuhusu</b>, nenda kwenye <b>Data yako</b> na uchague <b>Futa akaunti yangu</b>. Tunafuta kila kitu ambacho 3Speak inahifadhi kukuhusu kwenye hifadhidata yetu wenyewe na tunaacha kuonyesha maudhui yako kwenye 3Speak, ndani ya mwezi mmoja hivi karibuni zaidi. Machapisho yako kwenye Hive yenyewe hatuwezi kuyafuta. Unaweza kuondoa chapisho mwenyewe tu wakati halina majibu wala kura za kuunga mkono, na hata hapo linabaki kwenye historia ya Hive."
+      "a": "Ndiyo. Kwenye Mipangilio (aikoni ya gia), fungua <b>Kuhusu</b>, nenda kwenye <b>Data yako</b> na uchague <b>Futa akaunti yangu</b>. Tunafuta kila kitu ambacho 3Speak inahifadhi kukuhusu kwenye hifadhidata yetu wenyewe na tunaacha kuonyesha maudhui yako kwenye 3Speak, ndani ya mwezi mmoja hivi karibuni zaidi. Machapisho yako kwenye Hive yenyewe hatuwezi kuyafuta. Unaweza kuondoa chapisho mwenyewe tu wakati halina majibu wala kura za kuunga mkono, na hata hapo linabaki kwenye historia ya Hive.",
+      "aLinked": "Ndiyo. Fungua <settingsPrivacy>Mipangilio, Faragha na data</settingsPrivacy>, nenda kwenye <b>Data yako</b> na uchague <b>Futa akaunti yangu</b>. Tunafuta kila kitu ambacho 3Speak inahifadhi kukuhusu kwenye hifadhidata yetu wenyewe na tunaacha kuonyesha maudhui yako kwenye 3Speak, ndani ya mwezi mmoja hivi karibuni zaidi. Machapisho yako kwenye Hive yenyewe hatuwezi kuyafuta. Unaweza kuondoa chapisho mwenyewe tu wakati halina majibu wala kura za kuunga mkono, na hata hapo linabaki kwenye historia ya Hive."
     },
     "advertise": {
       "q": "Ninatangazaje kwenye 3Speak?",

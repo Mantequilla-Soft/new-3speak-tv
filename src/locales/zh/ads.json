@@ -484,6 +484,7 @@
     "daysSaving": "投放 {{days}} 天时，每天的费用比单日约便宜 {{saving}}%。",
     "nextStep": "投放 {{days}} 天可便宜约 {{saving}}%。",
     "optional": "可选",
+    "advanced": "高级定向",
     "datePassed": "该日期已过。请选择今天或之后的日期。",
     "runsTo": "投放至 {{date}}。",
     "startBlank": "留空或选择今天，即可在批准并付款后尽快开始。",
@@ -709,6 +710,7 @@
     "enough": "信息足够了，谢谢"
   },
   "tabs": {
+    "create": "创建广告",
     "mine": "我的产品"
   },
   "productTabs": {
@@ -726,10 +728,12 @@
     "websiteHint": "观众点击你的广告后跳转的页面。",
     "contact": "我们如何联系你",
     "contactPlaceholder": "Discord、Telegram、邮箱，任何你真正会看的方式",
+    "contactHint": "除非你提供其他联系方式，我们会使用你的 Hive 账户。",
     "category": "类别",
     "markets": "市场",
     "marketsHint": "全部不选则在所有地区投放。",
     "concept": "你想投放什么？",
+    "conceptOptional": "如果你自带广告则可不填：你会在下一步上传，我们审核的就是那个文件。",
     "conceptPlaceholder": "广告本身、目标受众，以及你大概希望什么时候上线。",
     "moreChars_other": "还需要 {{count}} 个字符",
     "enough": "信息足够了，谢谢",
@@ -742,12 +746,14 @@
     "haveVideo": "已经有视频了？不要勾选此项。拿到参考编号后你就可以上传，无需等待审核通过。",
     "sending": "发送中…",
     "register": "登记此产品",
-    "reviewedByPerson": "由人工审核。我们不会接受所有产品。"
+    "reviewedByPerson": "由人工审核。我们不会接受所有产品。",
+    "advanced": "高级：联系方式、类别和市场"
   },
   "page": {
     "title": "在 3Speak 视频中投放广告",
     "description": "在 3Speak 的视频中投放简短的广告，以 HBD 或 HIVE 支付。每位广告主都经过人工审核。",
     "lede": "你的广告在视频<b>之中</b>播放，而不是在旁边的框里，所以无论观众是否使用广告拦截器都能触达。",
+    "howItWorks": "广告如何运作",
     "tablistLabel": "广告投放"
   },
   "general": {

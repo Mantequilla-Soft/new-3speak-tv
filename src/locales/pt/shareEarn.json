@@ -90,7 +90,8 @@
   },
   "wallet": {
     "title": "Ganhos com compartilhamento",
-    "sub": "Dos seus links de Compartilhe e ganhe"
+    "sub": "Dos seus links de Compartilhe e ganhe",
+    "earnSub": "Dos seus links de compartilhamento. Seus links de indicação e convite também estão em Ganhar."
   },
   "strip": {
     "aria": "Vídeos que pagam HBD por compartilhar",
@@ -111,5 +112,11 @@
   },
   "notif": {
     "funded": "@{{user}} colocou {{amount}} HBD no seu vídeo para o Compartilhe e ganhe"
+  },
+  "earn": {
+    "title": "Ganhar",
+    "sub": "Compartilhe vídeos, convide pessoas para o 3Speak e veja quanto isso rendeu.",
+    "menuEntry": "Ganhar",
+    "open": "Ir para Ganhar"
   }
 }

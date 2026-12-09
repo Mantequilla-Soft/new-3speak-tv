@@ -137,6 +137,8 @@
     "content": "Contenuti",
     "connections": "Connessioni",
     "rewards": "Annunci e ricompense",
+    "money": "Denaro",
+    "privacy": "Privacy e dati",
     "about": "Informazioni"
   },
   "contentTabs": {
@@ -310,6 +312,8 @@
     "saved": "Link di sostegno salvati",
     "publicNote": "Questi link vengono salvati nel tuo account Hive, dove chiunque può vederli."
   },
+  "linksMoved": "Link e pagamenti ora sono in Modifica profilo: i tuoi profili collegati, le pagine di supporto e l'indirizzo Lightning.",
+  "earnMoved": "Il tuo link di invito e l'impostazione Condividi e guadagna per i tuoi video sono nella pagina Guadagna.",
   "referrals": {
     "title": "Invita persone su 3Speak",
     "intro": "Vogliamo portare nuovi creator, spettatori e ascoltatori su 3Speak. Condividi il tuo link con chi si divertirebbe a creare, guardare o ascoltare video e podcast qui, e vieni premiato per questo.",

@@ -504,6 +504,7 @@
     "daysSaving": "Com {{days}} dias, você paga cerca de {{saving}}% a menos por dia do que com um único dia.",
     "nextStep": "Com {{days}} dias, sairia cerca de {{saving}}% mais barato.",
     "optional": "opcional",
+    "advanced": "Segmentação avançada",
     "datePassed": "Essa data já passou. Escolha hoje ou depois.",
     "runsTo": "Roda até {{date}}.",
     "startBlank": "Deixe em branco, ou escolha hoje, para começar assim que for aprovado e pago.",
@@ -759,6 +760,7 @@
     "enough": "Já dá para trabalhar, obrigado"
   },
   "tabs": {
+    "create": "Criar anúncio",
     "mine": "Meus produtos"
   },
   "productTabs": {
@@ -776,10 +778,12 @@
     "websiteHint": "Para onde vão os espectadores que clicam no seu anúncio.",
     "contact": "Como falamos com você",
     "contactPlaceholder": "Discord, Telegram, e-mail, o que você realmente lê",
+    "contactHint": "Usamos sua conta Hive, a menos que você nos dê outra forma de contato.",
     "category": "Categoria",
     "markets": "Mercados",
     "marketsHint": "Deixe tudo desmarcado para rodar em todos os lugares.",
     "concept": "O que você quer veicular?",
+    "conceptOptional": "Opcional se você trouxer seu próprio anúncio: você o envia no próximo passo, e é ele que analisamos.",
     "conceptPlaceholder": "O spot em si, para quem ele é e mais ou menos quando você quer que ele entre no ar.",
     "moreChars_one": "Falta {{count}} caractere",
     "moreChars_many": "Faltam {{count}} caracteres",
@@ -796,12 +800,14 @@
     "haveVideo": "Já tem o vídeo? Deixe isto desmarcado. Você pode enviá-lo assim que tiver sua referência, sem esperar a aprovação.",
     "sending": "Enviando…",
     "register": "Cadastrar este produto",
-    "reviewedByPerson": "Analisado por uma pessoa. Não aceitamos todos os produtos."
+    "reviewedByPerson": "Analisado por uma pessoa. Não aceitamos todos os produtos.",
+    "advanced": "Avançado: contato, categoria e mercados"
   },
   "page": {
     "title": "Anuncie nos vídeos do 3Speak",
     "description": "Coloque um anúncio curto dentro dos vídeos do 3Speak, pago em HBD ou HIVE. Todo anunciante é analisado manualmente.",
     "lede": "Seu anúncio toca <b>dentro</b> do vídeo, e não em uma caixa ao lado, então alcança as pessoas mesmo que usem bloqueador de anúncios.",
+    "howItWorks": "Como os anúncios funcionam",
     "tablistLabel": "Publicidade"
   },
   "general": {

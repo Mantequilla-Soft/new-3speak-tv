@@ -494,6 +494,7 @@
     "daysSaving": "Sa {{days}} araw, mga {{saving}}% na mas mura bawat araw ang babayaran mo kaysa sa iisang araw.",
     "nextStep": "Sa {{days}} araw, mga {{saving}}% na mas mura ito.",
     "optional": "opsyonal",
+    "advanced": "Advanced na pag-target",
     "datePassed": "Lumipas na ang petsang iyon. Pumili ng ngayon o mas huli.",
     "runsTo": "Tatakbo hanggang {{date}}.",
     "startBlank": "Iwanang blangko, o piliin ang ngayon, para magsimula agad kapag naaprubahan at nabayaran na.",
@@ -734,6 +735,7 @@
     "enough": "Sapat na para makapagsimula, salamat"
   },
   "tabs": {
+    "create": "Gumawa ng ad",
     "mine": "Mga product ko"
   },
   "productTabs": {
@@ -751,10 +753,12 @@
     "websiteHint": "Kung saan mapupunta ang mga viewer kapag na-click nila ang ad mo.",
     "contact": "Paano ka namin makokontak",
     "contactPlaceholder": "Discord, Telegram, email, kung ano ang talagang binabasa mo",
+    "contactHint": "Gagamitin namin ang Hive account mo maliban kung magbigay ka ng ibang paraan para maabot ka.",
     "category": "Category",
     "markets": "Mga Market",
     "marketsHint": "Iwanang walang napili para tumakbo kahit saan.",
     "concept": "Ano ang gusto mong patakbuhin?",
+    "conceptOptional": "Opsyonal kung sarili mong ad ang dala mo: ia-upload mo ito sa susunod na hakbang, at iyon ang rerepasuhin namin.",
     "conceptPlaceholder": "Ang mismong spot, para kanino ito, at kung kailan mo ito gustong maging live.",
     "moreChars_one": "{{count}} character pa",
     "moreChars_other": "{{count}} characters pa",
@@ -769,12 +773,14 @@
     "haveVideo": "May video ka na? Huwag itong i-tick. Puwede mo itong i-upload sa sandaling makuha mo ang reference mo, nang hindi naghihintay na maaprubahan.",
     "sending": "Ipinapadala…",
     "register": "I-register ang product na ito",
-    "reviewedByPerson": "Nire-review ng isang tao. Hindi namin tinatanggap ang bawat product."
+    "reviewedByPerson": "Nire-review ng isang tao. Hindi namin tinatanggap ang bawat product.",
+    "advanced": "Advanced: contact, kategorya at mga market"
   },
   "page": {
     "title": "Mag-advertise sa mga video ng 3Speak",
     "description": "Maglagay ng maikling ad sa loob ng mga video sa 3Speak, bayad sa HBD o HIVE. Mano-manong nire-review ang bawat advertiser.",
     "lede": "Nagpe-play ang ad mo <b>sa loob</b> ng video at hindi sa kahon sa tabi nito, kaya naaabot nito ang mga tao gumagamit man sila ng ad blocker o hindi.",
+    "howItWorks": "Paano gumagana ang ads",
     "tablistLabel": "Advertising"
   },
   "general": {

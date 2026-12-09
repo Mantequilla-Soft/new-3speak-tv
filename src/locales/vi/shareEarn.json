@@ -90,7 +90,8 @@
   },
   "wallet": {
     "title": "Thu nhập chia sẻ",
-    "sub": "Từ các liên kết Chia sẻ & kiếm tiền của bạn"
+    "sub": "Từ các liên kết Chia sẻ & kiếm tiền của bạn",
+    "earnSub": "Từ các liên kết chia sẻ của bạn. Liên kết giới thiệu và lời mời cũng nằm ở Kiếm tiền."
   },
   "strip": {
     "aria": "Video trả HBD khi chia sẻ",
@@ -109,5 +110,11 @@
   },
   "notif": {
     "funded": "@{{user}} đã đặt {{amount}} HBD vào video của bạn cho Chia sẻ & kiếm tiền"
+  },
+  "earn": {
+    "title": "Kiếm tiền",
+    "sub": "Chia sẻ video, mời mọi người đến 3Speak và xem bạn đã kiếm được gì.",
+    "menuEntry": "Kiếm tiền",
+    "open": "Đến Kiếm tiền"
   }
 }

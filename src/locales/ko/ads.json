@@ -484,6 +484,7 @@
     "daysSaving": "{{days}}일이면 하루 단위보다 하루당 약 {{saving}}% 저렴해요.",
     "nextStep": "{{days}}일이면 약 {{saving}}% 저렴해져요.",
     "optional": "선택",
+    "advanced": "고급 타기팅",
     "datePassed": "이미 지난 날짜예요. 오늘 또는 이후 날짜를 선택하세요.",
     "runsTo": "{{date}}까지 게재돼요.",
     "startBlank": "승인 및 결제되는 즉시 시작하려면 비워 두거나 오늘을 선택하세요.",
@@ -709,6 +710,7 @@
     "enough": "충분해요, 감사합니다"
   },
   "tabs": {
+    "create": "광고 만들기",
     "mine": "내 제품"
   },
   "productTabs": {
@@ -726,10 +728,12 @@
     "websiteHint": "시청자가 광고를 클릭하면 이동할 곳.",
     "contact": "연락 방법",
     "contactPlaceholder": "Discord, Telegram, 이메일 등 실제로 확인하는 곳",
+    "contactHint": "다른 연락 방법을 알려 주지 않으면 Hive 계정을 사용합니다.",
     "category": "카테고리",
     "markets": "시장",
     "marketsHint": "모든 곳에 게재하려면 아무것도 선택하지 마세요.",
     "concept": "어떤 광고를 게재하고 싶나요?",
+    "conceptOptional": "직접 만든 광고가 있다면 선택 사항입니다. 다음 단계에서 업로드하면 그 파일을 검토합니다.",
     "conceptPlaceholder": "광고 내용, 대상, 그리고 대략 언제 게재하고 싶은지.",
     "moreChars_other": "{{count}}자 더 필요해요",
     "enough": "충분해요, 감사합니다",
@@ -742,12 +746,14 @@
     "haveVideo": "이미 동영상이 있나요? 체크하지 마세요. 참조 번호를 받으면 승인을 기다리지 않고 바로 업로드할 수 있어요.",
     "sending": "보내는 중…",
     "register": "이 제품 등록",
-    "reviewedByPerson": "사람이 직접 검토해요. 모든 제품을 승인하지는 않아요."
+    "reviewedByPerson": "사람이 직접 검토해요. 모든 제품을 승인하지는 않아요.",
+    "advanced": "고급: 연락처, 카테고리, 시장"
   },
   "page": {
     "title": "3Speak 동영상에 광고하기",
     "description": "3Speak 동영상 안에 짧은 광고를 넣고 HBD 또는 HIVE로 결제하세요. 모든 광고주는 직접 검토해요.",
     "lede": "광고가 옆 상자가 아니라 동영상 <b>안에서</b> 재생되므로, 광고 차단기 사용 여부와 관계없이 사람들에게 도달해요.",
+    "howItWorks": "광고 작동 방식",
     "tablistLabel": "광고"
   },
   "general": {

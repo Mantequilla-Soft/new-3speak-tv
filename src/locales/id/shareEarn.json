@@ -90,7 +90,8 @@
   },
   "wallet": {
     "title": "Penghasilan berbagi",
-    "sub": "Dari tautan Bagikan & dapatkan milikmu"
+    "sub": "Dari tautan Bagikan & dapatkan milikmu",
+    "earnSub": "Dari tautan bagikanmu. Tautan referal dan undanganmu juga ada di Hasilkan."
   },
   "strip": {
     "aria": "Video yang membayar HBD untuk dibagikan",
@@ -109,5 +110,11 @@
   },
   "notif": {
     "funded": "@{{user}} menaruh {{amount}} HBD pada videomu untuk Bagikan & dapatkan"
+  },
+  "earn": {
+    "title": "Hasilkan",
+    "sub": "Bagikan video, undang orang ke 3Speak, dan lihat hasilnya untukmu.",
+    "menuEntry": "Hasilkan",
+    "open": "Buka Hasilkan"
   }
 }

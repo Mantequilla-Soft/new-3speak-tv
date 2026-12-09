@@ -494,6 +494,7 @@
     "daysSaving": "Kwa siku {{days}} unalipa takriban {{saving}}% chini kwa siku kuliko siku moja.",
     "nextStep": "Siku {{days}} zingefanya iwe takriban {{saving}}% chini.",
     "optional": "si lazima",
+    "advanced": "Ulengaji wa hali ya juu",
     "datePassed": "Tarehe hiyo imepita. Chagua leo au baadaye.",
     "runsTo": "Linaonyeshwa hadi {{date}}.",
     "startBlank": "Acha tupu, au chagua leo, ili lianze mara tu likiidhinishwa na kulipiwa.",
@@ -734,6 +735,7 @@
     "enough": "Inatosha kufanyia kazi, asante"
   },
   "tabs": {
+    "create": "Unda tangazo",
     "mine": "Bidhaa zangu"
   },
   "productTabs": {
@@ -751,10 +753,12 @@
     "websiteHint": "Mahali watazamaji wanapofika wakibofya tangazo lako.",
     "contact": "Jinsi ya kukufikia",
     "contactPlaceholder": "Discord, Telegram, barua pepe, chochote unachosoma kweli",
+    "contactHint": "Tunatumia akaunti yako ya Hive isipokuwa utupe njia nyingine ya kukufikia.",
     "category": "Kategoria",
     "markets": "Masoko",
     "marketsHint": "Acha yote bila kuchaguliwa ili kuonyesha kila mahali.",
     "concept": "Unataka kuonyesha nini?",
+    "conceptOptional": "Si lazima ukileta tangazo lako mwenyewe: utalipakia katika hatua inayofuata, na hilo ndilo tutakalokagua.",
     "conceptPlaceholder": "Tangazo lenyewe, linalenga nani, na takriban lini ungetaka lianze.",
     "moreChars_one": "Herufi {{count}} zaidi",
     "moreChars_other": "Herufi {{count}} zaidi",
@@ -769,12 +773,14 @@
     "haveVideo": "Tayari una video? Usiweke tiki hapa. Unaweza kuipakia mara tu unapopata namba yako ya kumbukumbu, bila kusubiri kuidhinishwa.",
     "sending": "Inatuma…",
     "register": "Sajili bidhaa hii",
-    "reviewedByPerson": "Hukaguliwa na mtu. Hatukubali kila bidhaa."
+    "reviewedByPerson": "Hukaguliwa na mtu. Hatukubali kila bidhaa.",
+    "advanced": "Hali ya juu: mawasiliano, aina na masoko"
   },
   "page": {
     "title": "Tangaza kwenye video za 3Speak",
     "description": "Weka tangazo fupi ndani ya video kwenye 3Speak, linalolipwa kwa HBD au HIVE. Kila mtangazaji hukaguliwa kwa mkono.",
     "lede": "Tangazo lako linacheza <b>ndani</b> ya video badala ya kwenye kisanduku kando yake, kwa hivyo linawafikia watu iwe wanatumia kizuia matangazo au la.",
+    "howItWorks": "Jinsi matangazo yanavyofanya kazi",
     "tablistLabel": "Utangazaji"
   },
   "general": {

@@ -494,6 +494,7 @@
     "daysSaving": "Bij {{days}} dagen betaal je ongeveer {{saving}}% minder per dag dan voor één dag.",
     "nextStep": "Met {{days}} dagen wordt het ongeveer {{saving}}% goedkoper.",
     "optional": "optioneel",
+    "advanced": "Geavanceerde targeting",
     "datePassed": "Die datum is al voorbij. Kies vandaag of later.",
     "runsTo": "Loopt tot {{date}}.",
     "startBlank": "Laat leeg, of kies vandaag, om te starten zodra het is goedgekeurd en betaald.",
@@ -734,6 +735,7 @@
     "enough": "Genoeg om mee aan de slag te gaan, bedankt"
   },
   "tabs": {
+    "create": "Advertentie maken",
     "mine": "Mijn producten"
   },
   "productTabs": {
@@ -751,10 +753,12 @@
     "websiteHint": "Waar kijkers terechtkomen als ze op je advertentie klikken.",
     "contact": "Hoe we je bereiken",
     "contactPlaceholder": "Discord, Telegram, e-mail, wat je ook echt leest",
+    "contactHint": "We gebruiken je Hive-account, tenzij je ons een andere manier geeft om je te bereiken.",
     "category": "Categorie",
     "markets": "Markten",
     "marketsHint": "Laat alles leeg om overal te draaien.",
     "concept": "Wat wil je laten draaien?",
+    "conceptOptional": "Optioneel als je je eigen advertentie meebrengt: je uploadt die in de volgende stap, en die beoordelen we.",
     "conceptPlaceholder": "De spot zelf, op wie hij gericht is, en ongeveer wanneer je hem live wilt hebben.",
     "moreChars_one": "Nog {{count}} teken",
     "moreChars_other": "Nog {{count}} tekens",
@@ -769,12 +773,14 @@
     "haveVideo": "Heb je de video al? Laat dit dan uitgevinkt. Je kunt hem uploaden zodra je je referentie hebt, zonder te wachten op goedkeuring.",
     "sending": "Versturen…",
     "register": "Dit product registreren",
-    "reviewedByPerson": "Beoordeeld door een mens. We accepteren niet elk product."
+    "reviewedByPerson": "Beoordeeld door een mens. We accepteren niet elk product.",
+    "advanced": "Geavanceerd: contact, categorie en markten"
   },
   "page": {
     "title": "Adverteren in 3Speak-video's",
     "description": "Plaats een korte advertentie in video's op 3Speak, betaald in HBD of HIVE. Elke adverteerder wordt met de hand beoordeeld.",
     "lede": "Je advertentie speelt <b>in</b> de video in plaats van in een vak ernaast, dus hij bereikt mensen, of ze nu een adblocker gebruiken of niet.",
+    "howItWorks": "Zo werken advertenties",
     "tablistLabel": "Adverteren"
   },
   "general": {

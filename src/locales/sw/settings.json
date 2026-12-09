@@ -137,6 +137,8 @@
     "content": "Maudhui",
     "connections": "Miunganisho",
     "rewards": "Matangazo na zawadi",
+    "money": "Pesa",
+    "privacy": "Faragha na data",
     "about": "Kuhusu"
   },
   "contentTabs": {
@@ -310,6 +312,8 @@
     "saved": "Viungo vya usaidizi vimehifadhiwa",
     "publicNote": "Viungo hivi huhifadhiwa kwenye akaunti yako ya Hive, ambapo mtu yeyote anaweza kuviona."
   },
+  "linksMoved": "Viungo na malipo sasa viko katika Hariri wasifu: wasifu wako uliounganishwa, kurasa za usaidizi na anwani ya Lightning.",
+  "earnMoved": "Kiungo chako cha rufaa na mpangilio wa Shiriki upate wa video zako viko kwenye ukurasa wa Pata mapato.",
   "referrals": {
     "title": "Alika watu kwenye 3Speak",
     "intro": "Tunataka kuleta waundaji, watazamaji na wasikilizaji wapya kwenye 3Speak. Shiriki kiungo chako na watu ambao wangefurahia kutengeneza, kutazama au kusikiliza video na podikasti hapa, na upate zawadi kwa hilo.",

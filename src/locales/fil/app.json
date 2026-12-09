@@ -102,6 +102,7 @@
     "title": "May YouTube o iba ka pang channel?",
     "body": "I-link ang iyong mga social media profile sa iyong 3Speak account at i-import ang iyong content mula roon.",
     "note": "Puwede mong i-unlink ang isang profile anumang oras sa Settings.",
+    "noteEditProfile": "Puwede mong i-unlink ang isang profile anumang oras sa I-edit ang profile, sa ilalim ng Links at payouts.",
     "link": "I-link ang mga profile"
   },
   "emojiGif": {
@@ -195,7 +196,9 @@
     "subtitle": "Lumalabas ang larawan, pangalan at bio mo sa profile mo at katabi ng lahat ng pino-post mo.",
     "loading": "Naglo-load ng profile mo…",
     "fineprint": "Naka-save sa Hive account mo, kaya pareho ang profile na makikita sa lahat ng Hive app.",
-    "saveChanges": "I-save ang mga pagbabago"
+    "saveChanges": "I-save ang mga pagbabago",
+    "linksTitle": "Links at payouts",
+    "linksNote": "Ang mga naka-link mong profile, support page at Lightning address. Bawat isa ay nase-save nang hiwalay, hindi sa I-save ang mga pagbabago."
   },
   "profileFields": {
     "chooseImage": "Pumili ng image file",

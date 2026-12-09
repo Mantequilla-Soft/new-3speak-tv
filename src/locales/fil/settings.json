@@ -137,6 +137,8 @@
     "content": "Content",
     "connections": "Mga koneksyon",
     "rewards": "Ads at rewards",
+    "money": "Pera",
+    "privacy": "Privacy at data",
     "about": "Tungkol"
   },
   "contentTabs": {
@@ -310,6 +312,8 @@
     "saved": "Na-save ang mga support link",
     "publicNote": "Naka-save ang mga link na ito sa iyong Hive account, kung saan makikita ito ng kahit sino."
   },
+  "linksMoved": "Nasa I-edit ang profile na ang links at payouts: ang mga naka-link mong profile, support page at Lightning address.",
+  "earnMoved": "Nasa pahinang Kumita ang referral link mo at ang setting na Ibahagi at kumita para sa mga video mo.",
   "referrals": {
     "title": "Mag-imbita ng mga tao sa 3Speak",
     "intro": "Gusto naming magdala ng mga bagong creator, manonood at tagapakinig sa 3Speak. Ibahagi ang link mo sa mga taong gugustuhing gumawa, manood o makinig ng mga video at podcast dito, at magkaroon ng gantimpala para dito.",

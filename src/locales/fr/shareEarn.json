@@ -90,7 +90,8 @@
   },
   "wallet": {
     "title": "Gains de partage",
-    "sub": "De vos liens Partager et gagner"
+    "sub": "De vos liens Partager et gagner",
+    "earnSub": "Grâce à tes liens de partage. Tes liens de parrainage et d'invitation sont aussi sur Gagner."
   },
   "strip": {
     "aria": "Vidéos qui rapportent des HBD quand on les partage",
@@ -111,5 +112,11 @@
   },
   "notif": {
     "funded": "@{{user}} a mis {{amount}} HBD sur votre vidéo pour Partager et gagner"
+  },
+  "earn": {
+    "title": "Gagner",
+    "sub": "Partage des vidéos, invite des gens sur 3Speak et vois ce que cela t'a rapporté.",
+    "menuEntry": "Gagner",
+    "open": "Aller à Gagner"
   }
 }

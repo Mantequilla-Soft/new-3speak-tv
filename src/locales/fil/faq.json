@@ -39,7 +39,8 @@
     },
     "viewersEarn": {
       "q": "Puwede rin bang kumita ang mga viewer?",
-      "a": "Oo. I-on ang <b>Viewer rewards</b> sa Settings (ang icon na gear) sa ilalim ng <b>Ads at rewards</b>, at kikita ka ng bahagi ng ad revenue para sa mga video na pinapanood mo. Puwede ring kumita ng rewards ang mga comment mo kapag ina-upvote ng mga tao, at ang maagang pag-upvote sa magagandang video ay nagbibigay rin sa iyo ng bahagi ng rewards nila. Kailangan ng sarili mong Hive account para sa lahat ng ito."
+      "a": "Oo. I-on ang <b>Viewer rewards</b> sa Settings (ang icon na gear) sa ilalim ng <b>Ads at rewards</b>, at kikita ka ng bahagi ng ad revenue para sa mga video na pinapanood mo. Puwede ring kumita ng rewards ang mga comment mo kapag ina-upvote ng mga tao, at ang maagang pag-upvote sa magagandang video ay nagbibigay rin sa iyo ng bahagi ng rewards nila. Kailangan ng sarili mong Hive account para sa lahat ng ito.",
+      "aLinked": "Oo. I-on ang <b>Viewer rewards</b> sa <settingsMoney>Settings, Pera</settingsMoney>, at kikita ka ng bahagi ng ad revenue para sa mga video na pinapanood mo. Puwede ring kumita ng rewards ang mga comment mo kapag ina-upvote ng mga tao, at ang maagang pag-upvote sa magagandang video ay nagbibigay rin sa iyo ng bahagi ng rewards nila. Kailangan ng sarili mong Hive account para sa lahat ng ito."
     },
     "tokens": {
       "q": "Ano ang HIVE, HBD at Hive Power?",
@@ -89,11 +90,13 @@
     },
     "nsfw": {
       "q": "Pinapayagan ba ang NSFW content?",
-      "a": "Pinapayagan ang adult content basta naka-mark ito bilang <b>NSFW</b>, kapag nag-upload ka o mamaya sa pag-edit ng video. Nakatago ang mga naka-mark na video sa mga feed at search para sa lahat ng hindi nag-on ng <b>Ipakita ang NSFW content</b> sa Settings sa ilalim ng <b>Content</b>. Hindi pinapayagan ang pornographic content, kahit naka-mark pa ito, at hindi kailanman pinapayagan ang ilegal na content."
+      "a": "Pinapayagan ang adult content basta naka-mark ito bilang <b>NSFW</b>, kapag nag-upload ka o mamaya sa pag-edit ng video. Nakatago ang mga naka-mark na video sa mga feed at search para sa lahat ng hindi nag-on ng <b>Ipakita ang NSFW content</b> sa Settings sa ilalim ng <b>Content</b>. Hindi pinapayagan ang pornographic content, kahit naka-mark pa ito, at hindi kailanman pinapayagan ang ilegal na content.",
+      "aLinked": "Pinapayagan ang adult content basta naka-mark ito bilang <b>NSFW</b>, kapag nag-upload ka o mamaya sa pag-edit ng video. Nakatago ang mga naka-mark na video sa mga feed at search para sa lahat ng hindi nag-on ng <b>Ipakita ang NSFW content</b> sa <settingsFeed>Settings, Feed</settingsFeed>. Hindi pinapayagan ang pornographic content, kahit naka-mark pa ito, at hindi kailanman pinapayagan ang ilegal na content."
     },
     "ai": {
       "q": "Pinapayagan ba ang AI-generated na content?",
-      "a": "Pinapayagan ang mga AI-generated na video at short basta tapat mo itong mina-mark, halimbawa sa tags o sa description. May label silang <b>AI</b> at nakatago sila sa mga feed at search para sa lahat ng hindi nag-off ng <b>Itago ang mga AI-generated na video</b> sa Settings sa ilalim ng <b>Content</b>."
+      "a": "Pinapayagan ang mga AI-generated na video at short basta tapat mo itong mina-mark, halimbawa sa tags o sa description. May label silang <b>AI</b> at nakatago sila sa mga feed at search para sa lahat ng hindi nag-off ng <b>Itago ang mga AI-generated na video</b> sa Settings sa ilalim ng <b>Content</b>.",
+      "aLinked": "Pinapayagan ang mga AI-generated na video at short basta tapat mo itong mina-mark, halimbawa sa tags o sa description. May label silang <b>AI</b> at nakatago sila sa mga feed at search para sa lahat ng hindi nag-off ng <b>Itago ang mga AI-generated na video</b> sa <settingsFeed>Settings, Feed</settingsFeed>."
     },
     "deleteVideos": {
       "q": "Puwede ko bang i-delete ang mga video ko?",
@@ -101,11 +104,13 @@
     },
     "myData": {
       "q": "Puwede ba akong makakuha ng kopya ng data ko?",
-      "a": "Oo. Sa Settings (ang gear icon), buksan ang <b>Tungkol</b>, pumunta sa <b>Ang data mo</b> at piliin ang <b>I-export ang data ko</b>. Ipapadala namin sa iyo bilang file ang lahat ng iniimbak ng 3Speak tungkol sa iyo sa sarili naming database, sa loob ng isang buwan sa pinakamatagal. Ang mga post, comment at vote mo sa Hive ay pampubliko na at mababasa sa kahit anong Hive app."
+      "a": "Oo. Sa Settings (ang gear icon), buksan ang <b>Tungkol</b>, pumunta sa <b>Ang data mo</b> at piliin ang <b>I-export ang data ko</b>. Ipapadala namin sa iyo bilang file ang lahat ng iniimbak ng 3Speak tungkol sa iyo sa sarili naming database, sa loob ng isang buwan sa pinakamatagal. Ang mga post, comment at vote mo sa Hive ay pampubliko na at mababasa sa kahit anong Hive app.",
+      "aLinked": "Oo. Buksan ang <settingsPrivacy>Settings, Privacy at data</settingsPrivacy>, pumunta sa <b>Ang data mo</b> at piliin ang <b>I-export ang data ko</b>. Ipapadala namin sa iyo bilang file ang lahat ng iniimbak ng 3Speak tungkol sa iyo sa sarili naming database, sa loob ng isang buwan sa pinakamatagal. Ang mga post, comment at vote mo sa Hive ay pampubliko na at mababasa sa kahit anong Hive app."
     },
     "deleteData": {
       "q": "Puwede ko bang ipabura sa 3Speak ang data ko?",
-      "a": "Oo. Sa Settings (ang gear icon), buksan ang <b>Tungkol</b>, pumunta sa <b>Ang data mo</b> at piliin ang <b>Burahin ang account ko</b>. Buburahin namin ang lahat ng iniimbak ng 3Speak tungkol sa iyo sa sarili naming database at hihinto kaming ipakita ang content mo sa 3Speak, sa loob ng isang buwan sa pinakamatagal. Hindi namin mabubura ang mga post mo sa Hive mismo. Maaalis mo lang ang isang post nang ikaw mismo habang wala pa itong reply at upvote, at kahit noon ay nananatili pa rin ito sa history ng Hive."
+      "a": "Oo. Sa Settings (ang gear icon), buksan ang <b>Tungkol</b>, pumunta sa <b>Ang data mo</b> at piliin ang <b>Burahin ang account ko</b>. Buburahin namin ang lahat ng iniimbak ng 3Speak tungkol sa iyo sa sarili naming database at hihinto kaming ipakita ang content mo sa 3Speak, sa loob ng isang buwan sa pinakamatagal. Hindi namin mabubura ang mga post mo sa Hive mismo. Maaalis mo lang ang isang post nang ikaw mismo habang wala pa itong reply at upvote, at kahit noon ay nananatili pa rin ito sa history ng Hive.",
+      "aLinked": "Oo. Buksan ang <settingsPrivacy>Settings, Privacy at data</settingsPrivacy>, pumunta sa <b>Ang data mo</b> at piliin ang <b>Burahin ang account ko</b>. Buburahin namin ang lahat ng iniimbak ng 3Speak tungkol sa iyo sa sarili naming database at hihinto kaming ipakita ang content mo sa 3Speak, sa loob ng isang buwan sa pinakamatagal. Hindi namin mabubura ang mga post mo sa Hive mismo. Maaalis mo lang ang isang post nang ikaw mismo habang wala pa itong reply at upvote, at kahit noon ay nananatili pa rin ito sa history ng Hive."
     },
     "advertise": {
       "q": "Paano ako mag-a-advertise sa 3Speak?",

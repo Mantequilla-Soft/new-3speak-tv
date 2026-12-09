@@ -39,7 +39,8 @@
     },
     "viewersEarn": {
       "q": "Czy widzowie też mogą zarabiać?",
-      "a": "Tak. Włącz <b>Nagrody dla widzów</b> w Ustawieniach (ikona koła zębatego) w sekcji <b>Reklamy i nagrody</b>, a dostaniesz część przychodu z reklam za filmy, które oglądasz. Twoje komentarze mogą zdobywać nagrody, gdy ludzie na nie głosują, a wczesne głosowanie na dobre filmy też daje ci część ich nagród. Do tego wszystkiego potrzebujesz własnego konta Hive."
+      "a": "Tak. Włącz <b>Nagrody dla widzów</b> w Ustawieniach (ikona koła zębatego) w sekcji <b>Reklamy i nagrody</b>, a dostaniesz część przychodu z reklam za filmy, które oglądasz. Twoje komentarze mogą zdobywać nagrody, gdy ludzie na nie głosują, a wczesne głosowanie na dobre filmy też daje ci część ich nagród. Do tego wszystkiego potrzebujesz własnego konta Hive.",
+      "aLinked": "Tak. Włącz <b>Nagrody dla widzów</b> w sekcji <settingsMoney>Ustawienia, Pieniądze</settingsMoney>, a dostaniesz część przychodu z reklam za filmy, które oglądasz. Twoje komentarze mogą zdobywać nagrody, gdy ludzie na nie głosują, a wczesne głosowanie na dobre filmy też daje ci część ich nagród. Do tego wszystkiego potrzebujesz własnego konta Hive."
     },
     "tokens": {
       "q": "Czym są HIVE, HBD i Hive Power?",
@@ -89,11 +90,13 @@
     },
     "nsfw": {
       "q": "Czy treści NSFW są dozwolone?",
-      "a": "Treści dla dorosłych są dozwolone, o ile są oznaczone jako <b>NSFW</b>, podczas przesyłania albo później przez edycję filmu. Oznaczone filmy są ukryte w kanałach i wyszukiwaniu dla wszystkich, którzy nie włączyli opcji <b>Pokazuj treści NSFW</b> w Ustawieniach w sekcji <b>Treści</b>. Treści pornograficzne są niedozwolone, nawet jeśli są oznaczone, a nielegalne treści nigdy nie są dozwolone."
+      "a": "Treści dla dorosłych są dozwolone, o ile są oznaczone jako <b>NSFW</b>, podczas przesyłania albo później przez edycję filmu. Oznaczone filmy są ukryte w kanałach i wyszukiwaniu dla wszystkich, którzy nie włączyli opcji <b>Pokazuj treści NSFW</b> w Ustawieniach w sekcji <b>Treści</b>. Treści pornograficzne są niedozwolone, nawet jeśli są oznaczone, a nielegalne treści nigdy nie są dozwolone.",
+      "aLinked": "Treści dla dorosłych są dozwolone, o ile są oznaczone jako <b>NSFW</b>, podczas przesyłania albo później przez edycję filmu. Oznaczone filmy są ukryte w kanałach i wyszukiwaniu dla wszystkich, którzy nie włączyli opcji <b>Pokazuj treści NSFW</b> w sekcji <settingsFeed>Ustawienia, Kanał</settingsFeed>. Treści pornograficzne są niedozwolone, nawet jeśli są oznaczone, a nielegalne treści nigdy nie są dozwolone."
     },
     "ai": {
       "q": "Czy treści wygenerowane przez AI są dozwolone?",
-      "a": "Filmy i Shorts wygenerowane przez AI są dozwolone, o ile uczciwie je oznaczysz, na przykład w tagach lub opisie. Dostają etykietę <b>AI</b> i są ukryte w kanałach i wyszukiwaniu dla wszystkich, którzy nie wyłączyli opcji <b>Ukryj filmy wygenerowane przez AI</b> w Ustawieniach w sekcji <b>Treści</b>."
+      "a": "Filmy i Shorts wygenerowane przez AI są dozwolone, o ile uczciwie je oznaczysz, na przykład w tagach lub opisie. Dostają etykietę <b>AI</b> i są ukryte w kanałach i wyszukiwaniu dla wszystkich, którzy nie wyłączyli opcji <b>Ukryj filmy wygenerowane przez AI</b> w Ustawieniach w sekcji <b>Treści</b>.",
+      "aLinked": "Filmy i Shorts wygenerowane przez AI są dozwolone, o ile uczciwie je oznaczysz, na przykład w tagach lub opisie. Dostają etykietę <b>AI</b> i są ukryte w kanałach i wyszukiwaniu dla wszystkich, którzy nie wyłączyli opcji <b>Ukryj filmy wygenerowane przez AI</b> w sekcji <settingsFeed>Ustawienia, Kanał</settingsFeed>."
     },
     "deleteVideos": {
       "q": "Czy mogę usunąć swoje filmy?",
@@ -101,11 +104,13 @@
     },
     "myData": {
       "q": "Czy mogę dostać kopię swoich danych?",
-      "a": "Tak. W Ustawieniach (ikona koła zębatego) otwórz <b>Informacje</b>, przejdź do <b>Twoje dane</b> i wybierz <b>Eksportuj moje dane</b>. Wyślemy ci w pliku wszystko, co 3Speak przechowuje o tobie w naszej własnej bazie danych, najpóźniej w ciągu miesiąca. Twoje posty, komentarze i głosy na Hive i tak są publiczne i można je przeczytać w każdej aplikacji Hive."
+      "a": "Tak. W Ustawieniach (ikona koła zębatego) otwórz <b>Informacje</b>, przejdź do <b>Twoje dane</b> i wybierz <b>Eksportuj moje dane</b>. Wyślemy ci w pliku wszystko, co 3Speak przechowuje o tobie w naszej własnej bazie danych, najpóźniej w ciągu miesiąca. Twoje posty, komentarze i głosy na Hive i tak są publiczne i można je przeczytać w każdej aplikacji Hive.",
+      "aLinked": "Tak. Otwórz <settingsPrivacy>Ustawienia, Prywatność i dane</settingsPrivacy>, przejdź do <b>Twoje dane</b> i wybierz <b>Eksportuj moje dane</b>. Wyślemy ci w pliku wszystko, co 3Speak przechowuje o tobie w naszej własnej bazie danych, najpóźniej w ciągu miesiąca. Twoje posty, komentarze i głosy na Hive i tak są publiczne i można je przeczytać w każdej aplikacji Hive."
     },
     "deleteData": {
       "q": "Czy mogę poprosić 3Speak o usunięcie moich danych?",
-      "a": "Tak. W Ustawieniach (ikona koła zębatego) otwórz <b>Informacje</b>, przejdź do <b>Twoje dane</b> i wybierz <b>Usuń moje konto</b>. Usuniemy wszystko, co 3Speak przechowuje o tobie w naszej własnej bazie danych, i przestaniemy pokazywać twoje treści na 3Speak, najpóźniej w ciągu miesiąca. Twoich postów na samym Hive nie możemy usunąć. Post możesz usunąć samodzielnie tylko wtedy, gdy nie ma odpowiedzi ani głosów za, a nawet wtedy pozostaje on w historii Hive."
+      "a": "Tak. W Ustawieniach (ikona koła zębatego) otwórz <b>Informacje</b>, przejdź do <b>Twoje dane</b> i wybierz <b>Usuń moje konto</b>. Usuniemy wszystko, co 3Speak przechowuje o tobie w naszej własnej bazie danych, i przestaniemy pokazywać twoje treści na 3Speak, najpóźniej w ciągu miesiąca. Twoich postów na samym Hive nie możemy usunąć. Post możesz usunąć samodzielnie tylko wtedy, gdy nie ma odpowiedzi ani głosów za, a nawet wtedy pozostaje on w historii Hive.",
+      "aLinked": "Tak. Otwórz <settingsPrivacy>Ustawienia, Prywatność i dane</settingsPrivacy>, przejdź do <b>Twoje dane</b> i wybierz <b>Usuń moje konto</b>. Usuniemy wszystko, co 3Speak przechowuje o tobie w naszej własnej bazie danych, i przestaniemy pokazywać twoje treści na 3Speak, najpóźniej w ciągu miesiąca. Twoich postów na samym Hive nie możemy usunąć. Post możesz usunąć samodzielnie tylko wtedy, gdy nie ma odpowiedzi ani głosów za, a nawet wtedy pozostaje on w historii Hive."
     },
     "advertise": {
       "q": "Jak reklamować się w 3Speak?",

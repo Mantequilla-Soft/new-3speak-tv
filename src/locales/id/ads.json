@@ -484,6 +484,7 @@
     "daysSaving": "Dengan {{days}} hari, kamu membayar sekitar {{saving}}% lebih murah per hari dibanding satu hari.",
     "nextStep": "{{days}} hari akan membuatnya sekitar {{saving}}% lebih murah.",
     "optional": "opsional",
+    "advanced": "Penargetan lanjutan",
     "datePassed": "Tanggal itu sudah lewat. Pilih hari ini atau setelahnya.",
     "runsTo": "Tayang hingga {{date}}.",
     "startBlank": "Kosongkan, atau pilih hari ini, untuk mulai begitu disetujui dan dibayar.",
@@ -709,6 +710,7 @@
     "enough": "Sudah cukup untuk dikerjakan, terima kasih"
   },
   "tabs": {
+    "create": "Buat iklan",
     "mine": "Produkku"
   },
   "productTabs": {
@@ -726,10 +728,12 @@
     "websiteHint": "Tujuan penonton saat mengklik iklanmu.",
     "contact": "Cara kami menghubungimu",
     "contactPlaceholder": "Discord, Telegram, email, apa pun yang benar-benar kamu baca",
+    "contactHint": "Kami memakai akun Hive-mu, kecuali kamu memberi cara lain untuk menghubungimu.",
     "category": "Kategori",
     "markets": "Pasar",
     "marketsHint": "Biarkan semuanya tidak dipilih untuk tayang di mana saja.",
     "concept": "Apa yang ingin kamu tayangkan?",
+    "conceptOptional": "Opsional jika kamu membawa iklan sendiri: kamu mengunggahnya di langkah berikutnya, dan itulah yang kami tinjau.",
     "conceptPlaceholder": "Spot-nya sendiri, siapa sasarannya, dan kira-kira kapan kamu ingin iklan itu tayang.",
     "moreChars_other": "{{count}} karakter lagi",
     "enough": "Sudah cukup, terima kasih",
@@ -742,12 +746,14 @@
     "haveVideo": "Sudah punya videonya? Biarkan ini tidak dicentang. Kamu bisa mengunggahnya begitu mendapat nomor referensi, tanpa menunggu disetujui.",
     "sending": "Mengirim…",
     "register": "Daftarkan produk ini",
-    "reviewedByPerson": "Ditinjau oleh manusia. Kami tidak menerima semua produk."
+    "reviewedByPerson": "Ditinjau oleh manusia. Kami tidak menerima semua produk.",
+    "advanced": "Lanjutan: kontak, kategori, dan pasar"
   },
   "page": {
     "title": "Pasang iklan di video 3Speak",
     "description": "Tampilkan iklan singkat di dalam video di 3Speak, dibayar dengan HBD atau HIVE. Setiap pengiklan ditinjau secara manual.",
     "lede": "Iklanmu diputar <b>di dalam</b> video, bukan di kotak di sampingnya, jadi tetap menjangkau orang baik mereka memakai ad blocker maupun tidak.",
+    "howItWorks": "Cara kerja iklan",
     "tablistLabel": "Periklanan"
   },
   "general": {

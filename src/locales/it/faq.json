@@ -39,7 +39,8 @@
     },
     "viewersEarn": {
       "q": "Anche gli spettatori possono guadagnare?",
-      "a": "Sì. Attiva <b>Ricompense per gli spettatori</b> nelle Impostazioni (l'icona a forma di ingranaggio), in <b>Annunci e ricompense</b>, e guadagni una parte delle entrate pubblicitarie dei video che guardi. I tuoi commenti possono guadagnare ricompense quando le persone li votano, e votare presto i video belli ti fa guadagnare anche una parte delle loro ricompense. Per tutto questo ti serve il tuo account Hive."
+      "a": "Sì. Attiva <b>Ricompense per gli spettatori</b> nelle Impostazioni (l'icona a forma di ingranaggio), in <b>Annunci e ricompense</b>, e guadagni una parte delle entrate pubblicitarie dei video che guardi. I tuoi commenti possono guadagnare ricompense quando le persone li votano, e votare presto i video belli ti fa guadagnare anche una parte delle loro ricompense. Per tutto questo ti serve il tuo account Hive.",
+      "aLinked": "Sì. Attiva <b>Ricompense per gli spettatori</b> in <settingsMoney>Impostazioni, Denaro</settingsMoney>, e guadagni una parte delle entrate pubblicitarie dei video che guardi. I tuoi commenti possono guadagnare ricompense quando le persone li votano, e votare presto i video belli ti fa guadagnare anche una parte delle loro ricompense. Per tutto questo ti serve il tuo account Hive."
     },
     "tokens": {
       "q": "Cosa sono HIVE, HBD e Hive Power?",
@@ -89,11 +90,13 @@
     },
     "nsfw": {
       "q": "I contenuti NSFW sono consentiti?",
-      "a": "I contenuti per adulti sono consentiti purché siano contrassegnati come <b>NSFW</b>, al caricamento o in seguito modificando il video. I video contrassegnati sono nascosti da feed e ricerca per chi non ha attivato <b>Mostra contenuti NSFW</b> nelle Impostazioni, in <b>Contenuti</b>. I contenuti pornografici non sono consentiti, nemmeno se contrassegnati, e i contenuti illegali non lo sono mai."
+      "a": "I contenuti per adulti sono consentiti purché siano contrassegnati come <b>NSFW</b>, al caricamento o in seguito modificando il video. I video contrassegnati sono nascosti da feed e ricerca per chi non ha attivato <b>Mostra contenuti NSFW</b> nelle Impostazioni, in <b>Contenuti</b>. I contenuti pornografici non sono consentiti, nemmeno se contrassegnati, e i contenuti illegali non lo sono mai.",
+      "aLinked": "I contenuti per adulti sono consentiti purché siano contrassegnati come <b>NSFW</b>, al caricamento o in seguito modificando il video. I video contrassegnati sono nascosti da feed e ricerca per chi non ha attivato <b>Mostra contenuti NSFW</b> in <settingsFeed>Impostazioni, Feed</settingsFeed>. I contenuti pornografici non sono consentiti, nemmeno se contrassegnati, e i contenuti illegali non lo sono mai."
     },
     "ai": {
       "q": "I contenuti generati dall'IA sono consentiti?",
-      "a": "Video e shorts generati dall'IA sono consentiti purché tu li segnali con onestà, ad esempio nei tag o nella descrizione. Ricevono un'etichetta <b>IA</b> e sono nascosti da feed e ricerca per chi non ha disattivato <b>Nascondi video generati dall'IA</b> nelle Impostazioni, in <b>Contenuti</b>."
+      "a": "Video e shorts generati dall'IA sono consentiti purché tu li segnali con onestà, ad esempio nei tag o nella descrizione. Ricevono un'etichetta <b>IA</b> e sono nascosti da feed e ricerca per chi non ha disattivato <b>Nascondi video generati dall'IA</b> nelle Impostazioni, in <b>Contenuti</b>.",
+      "aLinked": "Video e shorts generati dall'IA sono consentiti purché tu li segnali con onestà, ad esempio nei tag o nella descrizione. Ricevono un'etichetta <b>IA</b> e sono nascosti da feed e ricerca per chi non ha disattivato <b>Nascondi video generati dall'IA</b> in <settingsFeed>Impostazioni, Feed</settingsFeed>."
     },
     "deleteVideos": {
       "q": "Posso eliminare i miei video?",
@@ -101,11 +104,13 @@
     },
     "myData": {
       "q": "Posso avere una copia dei miei dati?",
-      "a": "Sì. Nelle Impostazioni (l'icona dell'ingranaggio), apri <b>Informazioni</b>, vai su <b>I tuoi dati</b> e scegli <b>Esporta i miei dati</b>. Ti inviamo in un file tutto ciò che 3Speak conserva su di te nel nostro database, entro un mese al massimo. I tuoi post, commenti e voti su Hive sono comunque pubblici e si possono leggere in qualsiasi app di Hive."
+      "a": "Sì. Nelle Impostazioni (l'icona dell'ingranaggio), apri <b>Informazioni</b>, vai su <b>I tuoi dati</b> e scegli <b>Esporta i miei dati</b>. Ti inviamo in un file tutto ciò che 3Speak conserva su di te nel nostro database, entro un mese al massimo. I tuoi post, commenti e voti su Hive sono comunque pubblici e si possono leggere in qualsiasi app di Hive.",
+      "aLinked": "Sì. Apri <settingsPrivacy>Impostazioni, Privacy e dati</settingsPrivacy>, vai su <b>I tuoi dati</b> e scegli <b>Esporta i miei dati</b>. Ti inviamo in un file tutto ciò che 3Speak conserva su di te nel nostro database, entro un mese al massimo. I tuoi post, commenti e voti su Hive sono comunque pubblici e si possono leggere in qualsiasi app di Hive."
     },
     "deleteData": {
       "q": "Posso chiedere a 3Speak di eliminare i miei dati?",
-      "a": "Sì. Nelle Impostazioni (l'icona dell'ingranaggio), apri <b>Informazioni</b>, vai su <b>I tuoi dati</b> e scegli <b>Elimina il mio account</b>. Eliminiamo tutto ciò che 3Speak conserva su di te nel nostro database e smettiamo di mostrare i tuoi contenuti su 3Speak, entro un mese al massimo. I tuoi post su Hive invece non possiamo cancellarli noi. Puoi rimuovere tu stesso un post solo finché non ha risposte né voti positivi, e anche allora resta nella cronologia di Hive."
+      "a": "Sì. Nelle Impostazioni (l'icona dell'ingranaggio), apri <b>Informazioni</b>, vai su <b>I tuoi dati</b> e scegli <b>Elimina il mio account</b>. Eliminiamo tutto ciò che 3Speak conserva su di te nel nostro database e smettiamo di mostrare i tuoi contenuti su 3Speak, entro un mese al massimo. I tuoi post su Hive invece non possiamo cancellarli noi. Puoi rimuovere tu stesso un post solo finché non ha risposte né voti positivi, e anche allora resta nella cronologia di Hive.",
+      "aLinked": "Sì. Apri <settingsPrivacy>Impostazioni, Privacy e dati</settingsPrivacy>, vai su <b>I tuoi dati</b> e scegli <b>Elimina il mio account</b>. Eliminiamo tutto ciò che 3Speak conserva su di te nel nostro database e smettiamo di mostrare i tuoi contenuti su 3Speak, entro un mese al massimo. I tuoi post su Hive invece non possiamo cancellarli noi. Puoi rimuovere tu stesso un post solo finché non ha risposte né voti positivi, e anche allora resta nella cronologia di Hive."
     },
     "advertise": {
       "q": "Come faccio pubblicità su 3Speak?",

@@ -39,7 +39,8 @@
     },
     "viewersEarn": {
       "q": "Os espectadores também podem ganhar?",
-      "a": "Sim. Ative <b>Recompensas para espectadores</b> em Configurações (o ícone de engrenagem), em <b>Anúncios e recompensas</b>, e você ganha uma parte da receita dos anúncios dos vídeos que assiste. Seus comentários podem ganhar recompensas quando as pessoas votam neles, e votar cedo em bons vídeos também rende uma parte das recompensas deles. Tudo isso exige sua própria conta Hive."
+      "a": "Sim. Ative <b>Recompensas para espectadores</b> em Configurações (o ícone de engrenagem), em <b>Anúncios e recompensas</b>, e você ganha uma parte da receita dos anúncios dos vídeos que assiste. Seus comentários podem ganhar recompensas quando as pessoas votam neles, e votar cedo em bons vídeos também rende uma parte das recompensas deles. Tudo isso exige sua própria conta Hive.",
+      "aLinked": "Sim. Ative <b>Recompensas para espectadores</b> em <settingsMoney>Configurações, Dinheiro</settingsMoney>, e você ganha uma parte da receita dos anúncios dos vídeos que assiste. Seus comentários podem ganhar recompensas quando as pessoas votam neles, e votar cedo em bons vídeos também rende uma parte das recompensas deles. Tudo isso exige sua própria conta Hive."
     },
     "tokens": {
       "q": "O que são HIVE, HBD e Hive Power?",
@@ -89,11 +90,13 @@
     },
     "nsfw": {
       "q": "Conteúdo NSFW é permitido?",
-      "a": "Conteúdo adulto é permitido desde que esteja marcado como <b>NSFW</b>, no envio ou depois, editando o vídeo. Vídeos marcados ficam ocultos nos feeds e na busca para quem não ativou <b>Mostrar conteúdo NSFW</b> em Configurações, em <b>Conteúdo</b>. Conteúdo pornográfico não é permitido, mesmo quando marcado, e conteúdo ilegal nunca é."
+      "a": "Conteúdo adulto é permitido desde que esteja marcado como <b>NSFW</b>, no envio ou depois, editando o vídeo. Vídeos marcados ficam ocultos nos feeds e na busca para quem não ativou <b>Mostrar conteúdo NSFW</b> em Configurações, em <b>Conteúdo</b>. Conteúdo pornográfico não é permitido, mesmo quando marcado, e conteúdo ilegal nunca é.",
+      "aLinked": "Conteúdo adulto é permitido desde que esteja marcado como <b>NSFW</b>, no envio ou depois, editando o vídeo. Vídeos marcados ficam ocultos nos feeds e na busca para quem não ativou <b>Mostrar conteúdo NSFW</b> em <settingsFeed>Configurações, Feed</settingsFeed>. Conteúdo pornográfico não é permitido, mesmo quando marcado, e conteúdo ilegal nunca é."
     },
     "ai": {
       "q": "Conteúdo gerado por IA é permitido?",
-      "a": "Vídeos e shorts gerados por IA são permitidos desde que você os marque com honestidade, por exemplo nas tags ou na descrição. Eles recebem um selo <b>IA</b> e ficam ocultos nos feeds e na busca para quem não desativou <b>Ocultar vídeos gerados por IA</b> em Configurações, em <b>Conteúdo</b>."
+      "a": "Vídeos e shorts gerados por IA são permitidos desde que você os marque com honestidade, por exemplo nas tags ou na descrição. Eles recebem um selo <b>IA</b> e ficam ocultos nos feeds e na busca para quem não desativou <b>Ocultar vídeos gerados por IA</b> em Configurações, em <b>Conteúdo</b>.",
+      "aLinked": "Vídeos e shorts gerados por IA são permitidos desde que você os marque com honestidade, por exemplo nas tags ou na descrição. Eles recebem um selo <b>IA</b> e ficam ocultos nos feeds e na busca para quem não desativou <b>Ocultar vídeos gerados por IA</b> em <settingsFeed>Configurações, Feed</settingsFeed>."
     },
     "deleteVideos": {
       "q": "Posso apagar meus vídeos?",
@@ -101,11 +104,13 @@
     },
     "myData": {
       "q": "Posso receber uma cópia dos meus dados?",
-      "a": "Sim. Em Configurações (o ícone de engrenagem), abra <b>Sobre</b>, vá até <b>Seus dados</b> e escolha <b>Exportar meus dados</b>. Enviamos para você, em um arquivo, tudo o que o 3Speak guarda sobre você no nosso próprio banco de dados, em no máximo um mês. Seus posts, comentários e votos no Hive já são públicos e podem ser lidos em qualquer app do Hive."
+      "a": "Sim. Em Configurações (o ícone de engrenagem), abra <b>Sobre</b>, vá até <b>Seus dados</b> e escolha <b>Exportar meus dados</b>. Enviamos para você, em um arquivo, tudo o que o 3Speak guarda sobre você no nosso próprio banco de dados, em no máximo um mês. Seus posts, comentários e votos no Hive já são públicos e podem ser lidos em qualquer app do Hive.",
+      "aLinked": "Sim. Abra <settingsPrivacy>Configurações, Privacidade e dados</settingsPrivacy>, vá até <b>Seus dados</b> e escolha <b>Exportar meus dados</b>. Enviamos para você, em um arquivo, tudo o que o 3Speak guarda sobre você no nosso próprio banco de dados, em no máximo um mês. Seus posts, comentários e votos no Hive já são públicos e podem ser lidos em qualquer app do Hive."
     },
     "deleteData": {
       "q": "Posso pedir ao 3Speak para apagar meus dados?",
-      "a": "Sim. Em Configurações (o ícone de engrenagem), abra <b>Sobre</b>, vá até <b>Seus dados</b> e escolha <b>Excluir minha conta</b>. Apagamos tudo o que o 3Speak guarda sobre você no nosso próprio banco de dados e deixamos de mostrar seu conteúdo no 3Speak, em no máximo um mês. Seus posts no próprio Hive não podem ser apagados por nós. Você mesmo pode remover um post apenas enquanto ele não tiver respostas nem votos positivos, e mesmo assim ele continua no histórico do Hive."
+      "a": "Sim. Em Configurações (o ícone de engrenagem), abra <b>Sobre</b>, vá até <b>Seus dados</b> e escolha <b>Excluir minha conta</b>. Apagamos tudo o que o 3Speak guarda sobre você no nosso próprio banco de dados e deixamos de mostrar seu conteúdo no 3Speak, em no máximo um mês. Seus posts no próprio Hive não podem ser apagados por nós. Você mesmo pode remover um post apenas enquanto ele não tiver respostas nem votos positivos, e mesmo assim ele continua no histórico do Hive.",
+      "aLinked": "Sim. Abra <settingsPrivacy>Configurações, Privacidade e dados</settingsPrivacy>, vá até <b>Seus dados</b> e escolha <b>Excluir minha conta</b>. Apagamos tudo o que o 3Speak guarda sobre você no nosso próprio banco de dados e deixamos de mostrar seu conteúdo no 3Speak, em no máximo um mês. Seus posts no próprio Hive não podem ser apagados por nós. Você mesmo pode remover um post apenas enquanto ele não tiver respostas nem votos positivos, e mesmo assim ele continua no histórico do Hive."
     },
     "advertise": {
       "q": "Como anuncio no 3Speak?",

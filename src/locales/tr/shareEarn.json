@@ -90,7 +90,8 @@
   },
   "wallet": {
     "title": "Paylaşım kazançları",
-    "sub": "Paylaş ve kazan bağlantılarından"
+    "sub": "Paylaş ve kazan bağlantılarından",
+    "earnSub": "Paylaşım bağlantılarından. Davet ve referans bağlantıların da Kazan'da."
   },
   "strip": {
     "aria": "Paylaşınca HBD kazandıran videolar",
@@ -110,5 +111,11 @@
   },
   "notif": {
     "funded": "@{{user}}, Paylaş ve kazan için videona {{amount}} HBD koydu"
+  },
+  "earn": {
+    "title": "Kazan",
+    "sub": "Video paylaş, insanları 3Speak'e davet et ve sana ne kazandırdığını gör.",
+    "menuEntry": "Kazan",
+    "open": "Kazan'a git"
   }
 }

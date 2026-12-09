@@ -90,7 +90,8 @@
   },
   "wallet": {
     "title": "Mapato ya kushiriki",
-    "sub": "Kutoka viungo vyako vya Shiriki upate"
+    "sub": "Kutoka viungo vyako vya Shiriki upate",
+    "earnSub": "Kutoka kwa viungo vyako vya kushiriki. Viungo vyako vya rufaa na mwaliko pia viko kwenye Pata mapato."
   },
   "strip": {
     "aria": "Video zinazolipa HBD kwa kushiriki",
@@ -110,5 +111,11 @@
   },
   "notif": {
     "funded": "@{{user}} ameweka HBD {{amount}} kwenye video yako kwa Shiriki upate"
+  },
+  "earn": {
+    "title": "Pata mapato",
+    "sub": "Shiriki video, alika watu kwenye 3Speak na uone ulichopata.",
+    "menuEntry": "Pata mapato",
+    "open": "Nenda kwenye Pata mapato"
   }
 }

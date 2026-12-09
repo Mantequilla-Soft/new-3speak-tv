@@ -102,6 +102,7 @@
     "title": "你有 YouTube 或其他频道吗？",
     "body": "将你的社交媒体资料关联到 3Speak 账户，并从那里导入你的内容。",
     "note": "你可以随时在设置中取消关联。",
+    "noteEditProfile": "你可以随时在“编辑资料”的“链接与收款”中解除关联的资料。",
     "link": "关联资料"
   },
   "emojiGif": {
@@ -195,7 +196,9 @@
     "subtitle": "你的头像、名字和简介会显示在你的主页上，以及你发布的所有内容旁边。",
     "loading": "正在加载你的个人资料…",
     "fineprint": "保存到你的 Hive 账号，因此所有 Hive 应用都会显示相同的个人资料。",
-    "saveChanges": "保存更改"
+    "saveChanges": "保存更改",
+    "linksTitle": "链接与收款",
+    "linksNote": "你关联的资料、支持页面和 Lightning 地址。每项单独保存，不随“保存更改”一起保存。"
   },
   "profileFields": {
     "chooseImage": "请选择一个图片文件",
