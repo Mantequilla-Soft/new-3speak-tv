@@ -25,13 +25,17 @@ const norm = (s) => String(s || '').trim().toLowerCase().replace(/^@/, '');
  * (lib/walletOps.js); `onDone` reloads it after a broadcast. Everything here is
  * an active-key operation through broadcastWithAioha, so a Butter Auth login is
  * asked to approve it with a Hive wallet or the active key (ActiveAuthModal).
+ * `coin` ('HBD' | 'HIVE') and `sub` (Savings: 'deposit' | 'withdraw'; Convert:
+ * 'hbd' | 'hive') pick where the sheet opens; both can still be changed in it.
  */
-export default function WalletOpModal({ mode, user, state, onClose, onDone }) {
+export default function WalletOpModal({ mode, user, state, onClose, onDone, coin: initialCoin = 'HBD', sub: initialSub }) {
   const { t } = useTranslation();
   const [amount, setAmount] = useState('');
   const [to, setTo] = useState(mode === 'delegate' ? '' : user);
-  const [sub, setSub] = useState(mode === 'convert' ? 'hbd' : 'deposit');
-  const [coin, setCoin] = useState('HBD');
+  // Opened from a coin's menu (Wallet): Savings on that coin, Convert from it,
+  // or the savings card's Withdraw.
+  const [sub, setSub] = useState(initialSub || (mode === 'convert' ? 'hbd' : 'deposit'));
+  const [coin, setCoin] = useState(initialCoin);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(null);
   // One broadcast at a time: set before the first await, so a second tap while
