@@ -39,7 +39,9 @@ import { prefetchVideoTagsV2 } from '../utils/tagsV2';
 import AiBadge from '../components/AiBadge/AiBadge';
 import AudiogramEpisodeLink from '../components/AudiogramEpisodeLink/AudiogramEpisodeLink';
 import ShortSeriesBar from '../components/Episodes/ShortSeriesBar';
-import SourceSeriesBar from '../components/Episodes/SourceSeriesBar';
+import SourceSeriesBar, { useSourceSeriesPosition } from '../components/Episodes/SourceSeriesBar';
+import { useVideoPlaylists } from '../hooks/useVideoPlaylists';
+import { seriesOf, seriesPosition } from '../lib/series';
 import ShortPollPill from '../components/Polls/ShortPollPill';
 import { useShortPolls, pollFromMeta, translatePollOptions } from '../lib/polls';
 import PollCard from '../components/Polls/PollCard';
@@ -107,7 +109,9 @@ import { markStorySeen, useInvalidateStories, useStoryClock } from '../lib/stori
 import StoryOwnerTools from '../components/StoryOwnerTools/StoryOwnerTools';
 import ModalHeader from '../components/ModalHeader/ModalHeader';
 import { Icon } from '../components/v2/Icon';
-import { Button, IconButton, EmptyState, MenuRow, Segmented } from '../components/v2/ui';
+import { Button, IconButton, EmptyState, MenuRow, Segmented, Dialog } from '../components/v2/ui';
+import { WatchMoreMenu } from '../components/playVideo/WatchDock';
+import { pickShortStatus, shortMoreActions } from '../lib/shortsOverlay';
 import useReblog from '../hooks/useReblog';
 import useLayoutMediaQuery from '../hooks/useLayoutMediaQuery';
 
@@ -121,6 +125,7 @@ import ShareEarnNote from '../components/ShareBounty/ShareEarnNote';
 import { soundPathOf } from '../lib/sounds';
 import SourceLink, { SOURCE_LINK_KINDS } from '../components/SourceLink/SourceLink';
 import ChallengeShortPill from '../components/ChallengeBanner/ChallengeShortPill';
+import { challengeWeekOfTags, useShortsChallenge } from '../lib/shortsChallenge';
 import RawHtml from '../components/common/RawHtml';
 // Every toast from this module is headed "Shorts"; the message becomes the
 // line under it. See utils/toast.js.
@@ -277,7 +282,7 @@ async function startShortWatch(video, watchRef, duration, position) {
 // a JSON body (not CORS-safelisted), which a beacon can drop; keepalive survives
 // unload and does a proper CORS request.
 /**
- * The Remix button on the Shorts rail: the editor is on, the viewer is signed
+ * Remix in the Shorts rail's More sheet: the editor is on, the viewer is signed
  * in, the creator allows reuse, and it is somebody else's Short. Your own Short
  * is edited from Edit -> Shorts editor, which replaces its video instead.
  */
@@ -432,6 +437,8 @@ const VideoShort = () => {
   const [isEditShortOpen, setIsEditShortOpen] = useState(false);
   const [isPromoteOpen, setIsPromoteOpen] = useState(false);
   const [isTipOpen, setIsTipOpen] = useState(false);
+  // The rail's More sheet: Tip, Remix, Promote, Edit and Report (lib/shortsOverlay.js).
+  const [moreOpen, setMoreOpen] = useState(false);
   const [editorVideoUrl, setEditorVideoUrl] = useState(null);
   const [editorVideoName, setEditorVideoName] = useState(null);
   const [editorOriginalAuthor, setEditorOriginalAuthor] = useState(null);
@@ -2162,6 +2169,19 @@ const VideoShort = () => {
   const pollItems = useMemo(() => videos.map((v) => ({ author: v.author, permlink: v.hivePermlink || v.permlink })), [videos]);
   const shortPolls = useShortPolls(pollItems);
   const currentPoll = currentVideo ? shortPolls.get(`${currentVideo.author}/${currentVideo.hivePermlink || currentVideo.permlink}`) : null;
+  // The caption shows ONE status card (lib/shortsOverlay.js pickShortStatus).
+  // The challenge pill and the series bars load their own data; the same
+  // queries here (shared cache, no second request) say whether they will show,
+  // so the next card in line can take the slot meanwhile.
+  const challengeWeek = challengeWeekOfTags(currentVideo?.tags);
+  const { data: currentChallenge } = useShortsChallenge(challengeWeek, { enabled: !!challengeWeek });
+  const seriesPermlink = currentVideo ? (currentVideo.hivePermlink || currentVideo.permlink) : null;
+  const { data: seriesPlaylists, isLoading: seriesLoading } = useVideoPlaylists(currentVideo?.author, seriesPermlink);
+  const ownSeries = seriesOf(seriesPlaylists, currentVideo?.author);
+  const inOwnSeries = !!(ownSeries && seriesPosition(ownSeries, currentVideo?.author, seriesPermlink));
+  const seriesSource = currentVideo?.madeFrom || (currentVideo?.audiogramOf ? { kind: 'audiogram', ...currentVideo.audiogramOf } : null);
+  // Only asked once the Short is known to be in no series of its own, as ShortSeriesBar does.
+  const sourceSeriesAt = useSourceSeriesPosition(currentVideo?.author, seriesPermlink, inOwnSeries || seriesLoading ? null : seriesSource);
   // Share & earn: an active pool on this short (the shared list, no request of its own).
   const shareBountyHive = useShareBounty(currentVideo?.author, currentVideo?.hivePermlink);
   const shareBountyOwn = useShareBounty(currentVideo?.author, currentVideo?.permlink);
@@ -2662,6 +2682,12 @@ const VideoShort = () => {
       toast.error(t('shorts.remix.loadFailed'));
     }
   }, [videos, currentIndex, t, user, isPremium]);
+
+  // A window from the rail's More sheet (tip, promote, edit) pauses the short first.
+  const openOverPlayer = useCallback((open) => {
+    try { playerRef.current?.pause?.(); } catch { /* not fatal */ }
+    open(true);
+  }, []);
 
   // "Shorts editor" in an own Short's Edit dialog: the editor opens with this
   // Short's own video (no remix, nobody to credit) and its render comes back to
@@ -4308,67 +4334,83 @@ const VideoShort = () => {
               </div>
             )}
             <div className={`caption${captionExpanded ? ' caption--expanded' : ''}`} onClick={(e) => { e.stopPropagation(); setCaptionExpanded(prev => !prev); }}>
-              {!captionExpanded && !currentVideo.caption?.trim() && (
-                <button
-                  type="button"
-                  className={`captionReportBtn${isReportedShort ? ' reported' : ''}`}
-                  onClick={openReport}
-                  title={t('common.actions.report')}
-                  aria-label={t('common.actions.report')}
-                >
-                  <Icon name="flag" size={14} fill={isReportedShort} />
-                </button>
-              )}
-              {/* A live 24h story: what it is and how long it stays. */}
-              {storyHoursLeft > 0 && (
-                <span className="shortsStoryBadge">
-                  <span className="shortsStoryBadge__dot" aria-hidden="true" />
-                  {t('nav.notifications.stories.type')} · {t('nav.notifications.stories.hoursLeft', { count: storyHoursLeft })}
-                </span>
-              )}
-              {/* The poster's own live story: who saw it, and keeping it as a short. */}
-              {storyHoursLeft > 0 && user && currentVideo.author === user && currentVideo.hivePermlink && !isStoryView && (
-                <StoryOwnerTools
-                  author={currentVideo.author}
-                  hivePermlink={currentVideo.hivePermlink}
-                  onKept={() => {
-                    // Now an ordinary short: the badge and these tools go, it stays.
-                    const kept = currentVideo;
-                    setVideos((list) => list.map((v) => (v === kept ? { ...v, storyExpiresAt: null } : v)));
-                  }}
-                />
-              )}
-              {/* Made from an audiogram: the episode it is a piece of, as a card
-                  (from its metadata, so it holds whatever the text says) */}
-              {currentVideo.audiogramOf && (
-                <AudiogramEpisodeLink author={currentVideo.audiogramOf.author} permlink={currentVideo.audiogramOf.permlink} />
-              )}
-              {!currentVideo.audiogramOf && currentVideo.madeFrom && SOURCE_LINK_KINDS.has(currentVideo.madeFrom.kind) && (
-                <SourceLink source={currentVideo.madeFrom} />
-              )}
-              {/* A video reaction: the comment it answers (a quote that opens it), or the
-                  Short or video it answers (a link pill). hiveApi.replyTargetOf */}
-              {currentVideo.replyTo && <ShortReplyTo replyTo={currentVideo.replyTo} />}
-              {/* 🏁 Posted for a weekly Shorts challenge (its week's tag): the theme, to that week's page */}
-              {currentVideo.tags?.length > 0 && <ChallengeShortPill tags={currentVideo.tags} />}
-              {/* A poll on the Short (ours, or one made on PeakD or Ecency): a pill that opens it */}
-              {currentPoll && (
-                <ShortPollPill author={currentVideo.author} permlink={currentVideo.hivePermlink || currentVideo.permlink} poll={currentPoll.poll} question={currentPoll.question} />
-              )}
-              {/* A part of its creator's series: "Part 3 of 7 · title" and Next part (lib/series.js) */}
-              {currentVideo.author && (currentVideo.hivePermlink || currentVideo.permlink) && (
-                <ShortSeriesBar
-                  author={currentVideo.author}
-                  permlink={currentVideo.hivePermlink || currentVideo.permlink}
-                  fallback={(currentVideo.madeFrom || currentVideo.audiogramOf) ? (
-                    <SourceSeriesBar
-                      author={currentVideo.author}
-                      permlink={currentVideo.hivePermlink || currentVideo.permlink}
-                      source={currentVideo.madeFrom || { kind: 'audiogram', ...currentVideo.audiogramOf }}
-                    />
-                  ) : null}
-                />
-              )}
+              {/* ONE status card over the caption, the first that applies in
+                  lib/shortsOverlay.js: story, challenge, poll, series, reply-to,
+                  source, curated. */}
+              {(() => {
+                const sourceCard = currentVideo.audiogramOf || (currentVideo.madeFrom && SOURCE_LINK_KINDS.has(currentVideo.madeFrom.kind));
+                const status = pickShortStatus({
+                  story: storyHoursLeft > 0,
+                  challenge: !!(challengeWeek && currentChallenge),
+                  poll: !!currentPoll,
+                  series: !!seriesPermlink && (inOwnSeries || (!seriesLoading && !!sourceSeriesAt)),
+                  replyTo: !!(currentVideo.replyTo?.author && currentVideo.replyTo.href),
+                  source: !!sourceCard,
+                  curated: !!currentVideo.mantecurated,
+                });
+                switch (status) {
+                  case 'story':
+                    // A live 24h story: what it is and how long it stays, and on
+                    // the poster's own (outside the story viewer, whose foot has
+                    // them) who saw it and keeping it as a short.
+                    return (
+                      <>
+                        <span className="shortsStoryBadge">
+                          <span className="shortsStoryBadge__dot" aria-hidden="true" />
+                          {t('nav.notifications.stories.type')} · {t('nav.notifications.stories.hoursLeft', { count: storyHoursLeft })}
+                        </span>
+                        {user && currentVideo.author === user && currentVideo.hivePermlink && !isStoryView && (
+                          <StoryOwnerTools
+                            author={currentVideo.author}
+                            hivePermlink={currentVideo.hivePermlink}
+                            onKept={() => {
+                              // Now an ordinary short: the badge and these tools go, it stays.
+                              const kept = currentVideo;
+                              setVideos((list) => list.map((v) => (v === kept ? { ...v, storyExpiresAt: null } : v)));
+                            }}
+                          />
+                        )}
+                      </>
+                    );
+                  case 'challenge':
+                    // Posted for a weekly Shorts challenge (its week's tag): the theme, to that week's page
+                    return <ChallengeShortPill tags={currentVideo.tags} />;
+                  case 'poll':
+                    // A poll on the Short (ours, or one made on PeakD or Ecency): a pill that opens it
+                    return <ShortPollPill author={currentVideo.author} permlink={seriesPermlink} poll={currentPoll.poll} question={currentPoll.question} />;
+                  case 'series':
+                    // A part of its creator's series ("Part 3 of 7 · title", Next part;
+                    // lib/series.js), else of the virtual series of its source
+                    return (
+                      <ShortSeriesBar
+                        author={currentVideo.author}
+                        permlink={seriesPermlink}
+                        fallback={seriesSource ? (
+                          <SourceSeriesBar author={currentVideo.author} permlink={seriesPermlink} source={seriesSource} />
+                        ) : null}
+                      />
+                    );
+                  case 'replyTo':
+                    // A video reaction: the comment it answers (a quote that opens it), or the
+                    // Short or video it answers (a link pill). hiveApi.replyTargetOf
+                    return <ShortReplyTo replyTo={currentVideo.replyTo} />;
+                  case 'source':
+                    // Made from an audiogram: the episode it is a piece of, as a card
+                    // (from its metadata, so it holds whatever the text says); else the full video
+                    return currentVideo.audiogramOf
+                      ? <AudiogramEpisodeLink author={currentVideo.audiogramOf.author} permlink={currentVideo.audiogramOf.permlink} />
+                      : <SourceLink source={currentVideo.madeFrom} />;
+                  case 'curated':
+                    return (
+                      <span className="shortsCuratedBadge" title={t('shorts.caption.curatedBy')} onClick={(e) => { e.stopPropagation(); navigate('/t/mantecurated'); }}>
+                        <img src={mantequillaLogo} alt="" />
+                        {t('shorts.caption.curated')}
+                      </span>
+                    );
+                  default:
+                    return null;
+                }
+              })()}
               {/* The creator's `## Title` (utils/shortTitle.js), above the caption. */}
               {currentVideo.heading && <p className="captionTitle">{currentVideo.heading}</p>}
               <p className="captionText">
@@ -4376,12 +4418,6 @@ const VideoShort = () => {
                     its caption; don't say it twice. */}
                 {/* without the "🎧 Full episode" line of a Short made from an audiogram: the card above shows it */}
                 {renderCaption(stripEpisodeLine(translatedCaption || (currentVideo.caption !== currentVideo.heading ? currentVideo.caption : '')))}
-                {!captionExpanded && currentVideo.mantecurated && (
-                  <span className="shortsCuratedBadge shortsCuratedBadge--inline" title={t('shorts.caption.curatedBy')} onClick={(e) => { e.stopPropagation(); navigate('/t/mantecurated'); }}>
-                    <img src={mantequillaLogo} alt="" />
-                    {t('shorts.caption.curated')}
-                  </span>
-                )}
               </p>
               {/* Date + payout: the payout is info, not an action, so it reads better
                   here than as a button in the action rail. */}
@@ -4396,18 +4432,22 @@ const VideoShort = () => {
                   )}
                 </span>
               )}
-              {captionExpanded && (
+              {/* Report lives in the rail's More sheet; the phone story viewer has
+                  no rail, so there it stays here, always in reach. */}
+              {(captionExpanded || isStoryView) && (
                 <div className="captionActions" onClick={(e) => e.stopPropagation()}>
-                  <button
-                    type="button"
-                    className={`captionReportBtn${isReportedShort ? ' reported' : ''}`}
-                    onClick={openReport}
-                    title={t('common.actions.report')}
-                    aria-label={t('common.actions.report')}
-                  >
-                    <Icon name="flag" size={14} fill={isReportedShort} />
-                  </button>
-                  {translatedCaption ? (
+                  {isStoryView && (
+                    <button
+                      type="button"
+                      className={`captionReportBtn${isReportedShort ? ' reported' : ''}`}
+                      onClick={openReport}
+                      title={t('common.actions.report')}
+                      aria-label={t('common.actions.report')}
+                    >
+                      <Icon name="flag" size={14} fill={isReportedShort} />
+                    </button>
+                  )}
+                  {captionExpanded && (translatedCaption ? (
                     <button type="button" className="captionDismissTranslation" onClick={() => setTranslatedCaption(null)}>
                       <Icon name="undo" size={14} />
                       <span>{t('shorts.caption.showOriginal')}</span>
@@ -4418,13 +4458,7 @@ const VideoShort = () => {
                       onTranslate={handleCaptionTranslate}
                       isTranslating={!!translating?.[currentVideo.permlink]}
                     />
-                  )}
-                  {currentVideo.mantecurated && (
-                    <span className="shortsCuratedBadge" title={t('shorts.caption.curatedBy')} onClick={(e) => { e.stopPropagation(); navigate('/t/mantecurated'); }}>
-                      <img src={mantequillaLogo} alt="" />
-                      {t('shorts.caption.curated')}
-                    </span>
-                  )}
+                  ))}
                 </div>
               )}
               {captionExpanded && currentVideo.tags?.length > 0 && (
@@ -4534,40 +4568,6 @@ const VideoShort = () => {
             </button>
           )}
 
-          {/* Watch Later: one tap adds/removes this short from the playlist. */}
-          <button
-            type="button"
-            className={`actionItem${isInWatchLater ? ' saved' : ''}`}
-            aria-pressed={!!isInWatchLater}
-            onClick={(e) => { e.stopPropagation(); toggleWatchLater(); }}
-          >
-            <Icon name="bookmark" size={24} fill={!!isInWatchLater} />
-            <span className="actionLabel">{isInWatchLater ? t('common.actions.saved') : t('common.actions.save')}</span>
-          </button>
-
-          {/* Tip: not on your own short, and only with a Hive post: a warm-up
-              creator has no Hive account to receive it. Signed out, the tip window
-              opens on Lightning, which needs no Hive account. */}
-          {user !== currentVideo.author && !currentVideo.hivePostMissing && (
-            <button
-              type="button"
-              className="actionItem"
-              onClick={(e) => { e.stopPropagation(); try { playerRef.current?.pause?.(); } catch { /* not fatal */ } setIsTipOpen(true); }}
-            >
-              <Icon name="volunteer_activism" size={24} />
-              <span className="actionLabel">{t('watch.actions.tip')}</span>
-            </button>
-          )}
-
-          <button
-            type="button"
-            className="actionItem"
-            onClick={(e) => { e.stopPropagation(); setShareChooserOpen(true); }}
-          >
-            <Icon name="ios_share" size={24} />
-            <span className="actionLabel">{t('common.actions.share')}</span>
-          </button>
-
           {/* Hype (3Speak only, not a Hive reblog) */}
           <button
             type="button"
@@ -4581,43 +4581,63 @@ const VideoShort = () => {
             <span className="actionLabel">{reshareCount || 0}</span>
           </button>
 
-          {/* Remix: somebody else's Short only (your own: Edit -> Shorts editor) */}
+          <button
+            type="button"
+            className="actionItem"
+            onClick={(e) => { e.stopPropagation(); setShareChooserOpen(true); }}
+          >
+            <Icon name="ios_share" size={24} />
+            <span className="actionLabel">{t('common.actions.share')}</span>
+          </button>
+
+          {/* Watch Later: one tap adds/removes this short from the playlist. */}
+          <button
+            type="button"
+            className={`actionItem${isInWatchLater ? ' saved' : ''}`}
+            aria-pressed={!!isInWatchLater}
+            onClick={(e) => { e.stopPropagation(); toggleWatchLater(); }}
+          >
+            <Icon name="bookmark" size={24} fill={!!isInWatchLater} />
+            <span className="actionLabel">{isInWatchLater ? t('common.actions.saved') : t('common.actions.save')}</span>
+          </button>
+
+          {/* More: Tip, Remix, Promote, Edit and Report, in the watch page's
+              More sheet (WatchMoreMenu), each with the rule it had on the rail
+              (lib/shortsOverlay.js). The sheet is a portal; its clicks still
+              bubble to this rail, which stops them. */}
           {(() => {
-            const vid = videos[currentIndex];
-            return showRemixButton({ editor: FEATURE_EDITOR, signedIn: authenticated, ownShort: isOwnShort, reusable: vid?.reusable }) ? (
-              <button type="button" className="actionItem" onClick={(e) => { e.stopPropagation(); handleRemix('video'); }}>
-                <Icon name="movie_edit" size={24} />
-                <span className="actionLabel">{t('shorts.actions.remix')}</span>
-              </button>
-            ) : null;
+            const { tiles, rows } = shortMoreActions({
+              t,
+              user,
+              author: currentVideo.author,
+              authenticated,
+              hivePostMissing: currentVideo.hivePostMissing,
+              canRemix: showRemixButton({ editor: FEATURE_EDITOR, signedIn: authenticated, ownShort: isOwnShort, reusable: currentVideo.reusable }),
+              reported: isReportedShort,
+              onTip: () => openOverPlayer(setIsTipOpen),
+              onRemix: () => handleRemix('video'),
+              onPromote: () => openOverPlayer(setIsPromoteOpen),
+              onEdit: () => openOverPlayer(setIsEditShortOpen),
+              onReport: openReport,
+            });
+            return (
+              <>
+                <button
+                  type="button"
+                  className={`actionItem actionItem--more${moreOpen ? ' active' : ''}`}
+                  aria-haspopup="menu"
+                  aria-expanded={moreOpen}
+                  onClick={(e) => { e.stopPropagation(); setMoreOpen(true); }}
+                >
+                  <Icon name="more_horiz" size={24} />
+                  <span className="actionLabel">{t('spotlight.icons.plus')}</span>
+                </button>
+                <Dialog open={moreOpen} onClose={() => setMoreOpen(false)} title={t('spotlight.icons.plus')} closeLabel={t('common.actions.close')} className="wv2-more-sheet">
+                  <WatchMoreMenu tiles={tiles} rows={rows} close={() => setMoreOpen(false)} />
+                </Dialog>
+              </>
+            );
           })()}
-
-          {/* Promote: own shorts only, same rule as Edit. Boosting somebody else's
-              short is allowed elsewhere, but the rail is narrow and the thing people
-              come here to do is promote their own. Needs a Hive post: both the boost
-              and the ad point at one. */}
-          {authenticated && user === currentVideo.author && !currentVideo.hivePostMissing && (
-            <button
-              type="button"
-              className="actionItem"
-              onClick={(e) => { e.stopPropagation(); try { playerRef.current?.pause?.(); } catch { /* not fatal */ } setIsPromoteOpen(true); }}
-            >
-              <Icon name="campaign" size={24} />
-              <span className="actionLabel">{t('shorts.actions.promote')}</span>
-            </button>
-          )}
-
-          {/* Edit: own shorts only, and only when there's a Hive post to edit. */}
-          {authenticated && user === currentVideo.author && !currentVideo.hivePostMissing && (
-            <button
-              type="button"
-              className="actionItem"
-              onClick={(e) => { e.stopPropagation(); try { playerRef.current?.pause?.(); } catch { /* not fatal */ } setIsEditShortOpen(true); }}
-            >
-              <Icon name="edit" size={24} />
-              <span className="actionLabel">{t('common.actions.edit')}</span>
-            </button>
-          )}
 
         </div>
 

@@ -16,8 +16,12 @@ import './Series.scss';
 /** The kinds whose Shorts form a series of their source. */
 const SERIES_KINDS = new Set(['audiogram', 'clip', 'stream_clip']);
 
-export default function SourceSeriesBar({ author, permlink, source, className = '' }) {
-  const { t } = useTranslation();
+/**
+ * Where this Short sits in the virtual series of its source ({ part, total,
+ * next }), or null (not cut from a series kind, loading, or the only part).
+ * Shared with the Shorts player, which shows one status card at a time.
+ */
+export function useSourceSeriesPosition(author, permlink, source) {
   const ok = !!(author && permlink && source?.author && source?.permlink && SERIES_KINDS.has(source.kind));
   const { data: parts } = useQuery({
     queryKey: ['source-series', source?.author, source?.permlink, author],
@@ -25,7 +29,12 @@ export default function SourceSeriesBar({ author, permlink, source, className = 
     staleTime: 5 * 60 * 1000,
     enabled: ok,
   });
-  const at = ok ? sourceSeriesPosition(parts, author, permlink) : null;
+  return ok ? sourceSeriesPosition(parts, author, permlink) : null;
+}
+
+export default function SourceSeriesBar({ author, permlink, source, className = '' }) {
+  const { t } = useTranslation();
+  const at = useSourceSeriesPosition(author, permlink, source);
   const { data: title } = useQuery({
     queryKey: ['derived-source-title', source?.author, source?.permlink],
     queryFn: async () => (await getPostDetails(source.author, source.permlink).catch(() => null))?.title || '',
