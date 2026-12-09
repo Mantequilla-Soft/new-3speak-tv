@@ -9,7 +9,7 @@ import { hasConsent } from '../../lib/consent';
 import { getPlayerUrl } from '../../utils/playerUrl';
 import { withGatewayFallback } from '../../lib/hlsGatewayFallback.js';
 import './MiniPlayer.scss';
-import { isProfilePath, isWatchPath } from '../../utils/urls';
+import { miniPlayerHiddenOn } from './miniPlayerRoutes';
 
 const MiniPlayer = () => {
   const { t } = useTranslation();
@@ -19,10 +19,10 @@ const MiniPlayer = () => {
   const clearMiniPlayer = useAppStore((s) => s.clearMiniPlayer);
   const [, setLoaded] = useState(false);
 
-  // Hide mini player on the watch page, shorts, upload, and profile pages
-  const hiddenPaths = ['/shorts', '/upload', '/upload-video', '/studio'];
-  const pathname = location.pathname;
-  const shouldHide = hiddenPaths.includes(pathname) || isWatchPath(pathname) || isProfilePath(pathname);
+  // Not on the pages listed in miniPlayerRoutes, and not while the global audio
+  // player is up (it holds the same bottom corner).
+  const audioOpen = useAppStore((s) => !!s.audioCurrent);
+  const shouldHide = miniPlayerHiddenOn(location.pathname) || audioOpen;
 
   const {
     ref: videoRef,
