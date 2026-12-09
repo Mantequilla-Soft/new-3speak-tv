@@ -1,74 +1,11 @@
 @use "../styles/v2" as v2;
 
-// Shared by the plain feed pages (First Uploads, New Videos, Trending, Follow Feed,
-// tag feeds): a header with a cyan icon well, then the card grid, 12px apart (49c).
+// The plain feed page frame (tag feeds): the card grid, 12px apart (49c).
 .firstupload-container {
   display: flex;
   flex-direction: column;
   gap: 12px;
   min-width: 0;
-
-  .feed-page-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-
-    h1 {
-      flex: 1;
-      margin: 0;
-      min-width: 0;
-      @include v2.text(heading);
-      font-weight: 700; // 49c: 24 bold beside the icon well
-      color: var(--text);
-    }
-
-    @include v2.mobile { h1 { font-size: 20px; } }
-  }
-
-  .feed-page-header__icon {
-    width: 40px;
-    height: 40px;
-    flex: none;
-    display: grid;
-    place-items: center;
-    border-radius: var(--r-md);
-    background: var(--cyan-tint-strong);
-    color: var(--cyan);
-  }
-
-  // The Follow Feed's "Sort by" select, at the end of the header row. Same look
-  // as the comment sort on the watch page: icon inside, label for screen readers.
-  .feed-sort {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    flex: none;
-
-    > .material-symbols-rounded {
-      position: absolute;
-      left: 10px;
-      color: var(--muted);
-      pointer-events: none;
-    }
-
-    select {
-      width: auto;
-      padding-left: 32px;
-      font-size: 12px;
-      font-weight: 700;
-      background-color: var(--surface);
-    }
-  }
-
-  .feed-sort-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
 
   // "Loading more…" under the grid, and the fetch error
   .feed-loading-more {

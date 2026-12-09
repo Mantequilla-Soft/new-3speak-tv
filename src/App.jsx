@@ -113,9 +113,6 @@ function OldImportRedirect() {
   const { search } = useLocation();
   return <Navigate to={`/import${search}`} replace />;
 }
-const Feed = lazyRoute(() => import("./components/Feed/Feed"), "./components/Feed/Feed");
-const FirstUploads = lazyRoute(() => import("./page/FirstUploads"), "./page/FirstUploads");
-const FollowFeed = lazyRoute(() => import("./page/FollowFeed"), "./page/FollowFeed");
 const HiveImageUploader = lazyRoute(() => import("./page/HiveImageUploader"), "./page/HiveImageUploader");
 const Leaderboard = lazyRoute(() => import("./page/Leaderboard"), "./page/Leaderboard");
 const Recap = lazyRoute(() => import("./page/Recap"), "./page/Recap");
@@ -130,7 +127,6 @@ const Legal = lazyRoute(() => import("./page/Legal"), "./page/Legal");
 const LoginNew = lazyRoute(() => import("./page/Login/LoginNew"), "./page/Login/LoginNew");
 const ManteAuthCallback = lazyRoute(() => import("./page/Login/ManteAuthCallback"), "./page/Login/ManteAuthCallback");
 const TipPopup = lazyRoute(() => import("./page/TipPopup"), "./page/TipPopup");
-const NewVideos = lazyRoute(() => import("./page/NewVideos"), "./page/NewVideos");
 const Notifications = lazyRoute(() => import("./page/Notifications"), "./page/Notifications");
 const OpenPodPublish = lazyRoute(() => import("./page/OpenPodPublish"), "./page/OpenPodPublish");
 const OpenPods = lazyRoute(() => import("./page/OpenPods"), "./page/OpenPods");
@@ -149,7 +145,6 @@ const Spotlight = lazyRoute(() => import("./page/Spotlight"), "./page/Spotlight"
 const Surf = lazyRoute(() => import("./page/Surf"), "./page/Surf");
 const TagFeed = lazyRoute(() => import("./page/TagFeed"), "./page/TagFeed");
 const ShortsChallenge = lazyRoute(() => import("./page/ShortsChallenge"), "./page/ShortsChallenge");
-const Trend = lazyRoute(() => import("./page/Trend"), "./page/Trend");
 const UploadVideo = lazyRoute(() => import("./page/UploadVideo"), "./page/UploadVideo");
 const PublishBacklog = lazyRoute(() => import("./page/PublishBacklog"), "./page/PublishBacklog");
 const UserProfilePage = lazyRoute(() => import("./components/Userprofilepage/UserProfilePage"), "./components/Userprofilepage/UserProfilePage");
@@ -216,6 +211,7 @@ import { rememberButrauthAccount } from "./utils/butrauthAccounts";
 import useCardSize from "./hooks/useCardSize";
 import useHoverPeek from "./hooks/useHoverPeek";
 import MountWhenOpened, { LazyBoundary } from "./components/common/LazyMount";
+import { FeedTabRedirect, TrendRedirect } from "./components/FeedTabRedirect";
 
 // Kept out of the first download so the home page draws as early as it can.
 // Dialogs load when first opened (MountWhenOpened); the rest are always on the
@@ -877,8 +873,12 @@ function App() {
             <BlacklistGate>
             <Routes>
               <Route path="/" element={<HomeGrouped />} />
-              <Route path="/home-feed" element={<Feed />} />
-              <Route path="/follow-feed" element={<FollowFeed />} />
+              {/* The standalone feed pages were the Home tabs again: they open the tab. */}
+              <Route path="/home-feed" element={<FeedTabRedirect tab="home" />} />
+              <Route path="/follow-feed" element={<FeedTabRedirect tab="following" />} />
+              <Route path="/new" element={<FeedTabRedirect tab="new" />} />
+              <Route path="/firstupload" element={<FeedTabRedirect tab="new" />} />
+              <Route path="/trend" element={<TrendRedirect />} />
               <Route path="/watch" element={<LegacyWatchRedirect />} />
               {/* Live OpenPods stream at /watch/<roomName> (path param, distinct
                   from the ?v= VOD route above). */}
@@ -898,7 +898,6 @@ function App() {
               <Route path="/upload" element={uploadRoute(<UploadVideo />)} />
               {/* Publish the backlog someone made before they had a Hive account. */}
               <Route path="/publish-backlog" element={<PublishBacklog />} />
-              <Route path="/firstupload" element={<FirstUploads />} />
               {VIDEO_IMPORT_ENABLED && <Route path="/import" element={uploadRoute(<YoutubeImportPage />)} />}
               {/* The importer's old address (until 2026-11-15): links keep working, query included. */}
               {VIDEO_IMPORT_ENABLED && <Route path="/youtube-import" element={<OldImportRedirect />} />}
@@ -908,7 +907,6 @@ function App() {
               <Route path="/memberships" element={<Memberships />} />
               <Route path="/narrate" element={<Narrate />} />
               <Route path="/narrate/:permlink" element={<Narrate />} />
-              <Route path="/trend" element={<Trend />} />
               <Route path="/discover" element={<Discover />} />
               <Route path="/topic/:slug" element={<TopicBrowse />} />
               <Route path="/explore" element={<TopicBrowse />} />
@@ -919,7 +917,6 @@ function App() {
               <Route path="/audio/:author/:permlink" element={<AudioPost />} />
               <Route path="/downloads" element={<Downloads />} />
               <Route path="/sound/:id" element={<SoundPage />} />
-              <Route path="/new" element={<NewVideos />} />
               <Route path="/login" element={<LoginRedirect openLoginModal={openLoginModal} />} />
               <Route path="/auth/login" element={<LoginRedirect openLoginModal={openLoginModal} />} />
                <Route path="/auth/callback" element={<AuthCallback />} />
