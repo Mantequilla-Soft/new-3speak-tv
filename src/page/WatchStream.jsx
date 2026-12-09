@@ -7,9 +7,8 @@ import {
 import '@snapie/hangouts-react/src/styles/hangouts.css';
 import StreamBoostButton from '../components/openpods/StreamBoostButton';
 import StreamPointsButton from '../components/openpods/StreamPointsButton';
-import StreamReportButton from '../components/openpods/StreamReportButton';
-import StreamClipButton from '../components/openpods/StreamClipButton';
-import { StreamRewindButton, StreamRewindPlayer } from '../components/openpods/StreamRewind';
+import StreamMoreMenu from '../components/openpods/StreamMoreMenu';
+import { StreamRewindPlayer } from '../components/openpods/StreamRewind';
 import { useStreamRewind } from '../hooks/useStreamRewind';
 import CroppableStreamVideo from '../components/openpods/CroppableStreamVideo';
 import LiveAdLayer from '../components/openpods/LiveAdLayer';
@@ -18,7 +17,7 @@ import StreamWatermark from '../components/openpods/StreamWatermark';
 import StreamSignInButton from '../components/openpods/StreamSignInButton';
 import StreamBoostGoalBar from '../components/openpods/StreamBoostGoalBar';
 import StreamVolumeControl, { useStreamVolume } from '../components/openpods/StreamVolume';
-import { LiveCaptionsOverlay, LiveCaptionsToggle, useCaptionsPref } from '../components/openpods/LiveCaptions';
+import { LiveCaptionsOverlay, useCaptionsPref } from '../components/openpods/LiveCaptions';
 import { useBoostLabels } from '../components/openpods/boostLabels';
 import { useBattleLabels } from '../components/openpods/battleLabels';
 import { useLiveLabels, raidPath } from '../components/openpods/liveLabels';
@@ -574,15 +573,6 @@ export default function WatchStream() {
                       <StreamBoostButton variant="rail" />
                       <StreamPointsButton variant="rail" />
                       <StreamVolumeControl variant="rail" volume={vol.volume} muted={vol.muted} onVolume={vol.setVolume} onToggleMute={vol.toggleMute} />
-                      <LiveCaptionsToggle variant="rail" on={captionsOn} onToggle={toggleCaptions} />
-                      {canCrop && (
-                        <div className="actionItem" onClick={toggleVertical}>
-                          <div className="actionButton">
-                            <Icon name={verticalPref ? 'crop_landscape' : 'crop_portrait'} size={24} />
-                          </div>
-                          <span className="actionLabel">{verticalPref ? t('misc.watchStream.fullView') : t('misc.watchStream.verticalView')}</span>
-                        </div>
-                      )}
                       {streamLandscape === true && (
                         <div className="actionItem" onClick={toggleFullscreen} role="button" aria-pressed={phoneFull}>
                           <div className="actionButton"><Icon name={phoneFull ? 'fullscreen_exit' : 'fullscreen'} size={24} /></div>
@@ -593,13 +583,25 @@ export default function WatchStream() {
                         <div className="actionButton"><Icon name={copied ? 'check' : 'share'} size={24} /></div>
                         <span className="actionLabel">{copied ? t('common.actions.copied') : t('common.actions.share')}</span>
                       </div>
-                      <StreamRewindButton rewind={rewind} variant="sidebar" />
-                      <StreamClipButton roomName={streamId} variant="sidebar" />
-                      <StreamReportButton roomName={streamId} host={host} variant="sidebar" />
-                      <div className="actionItem" onClick={() => setControlsHidden(true)}>
-                        <div className="actionButton"><Icon name="visibility_off" size={24} /></div>
-                        <span className="actionLabel">{t('misc.watchStream.hideControls')}</span>
-                      </div>
+                      {/* Rewind, clip, captions, the crop switch, "Hide controls"
+                          and Report: in More, so the rail keeps the main actions. */}
+                      <StreamMoreMenu
+                        variant="rail"
+                        roomName={streamId}
+                        host={host}
+                        rewind={rewind}
+                        captionsOn={captionsOn}
+                        onToggleCaptions={toggleCaptions}
+                        extraTiles={[
+                          canCrop && {
+                            id: 'crop',
+                            icon: verticalPref ? 'crop_landscape' : 'crop_portrait',
+                            label: verticalPref ? t('misc.watchStream.fullView') : t('misc.watchStream.verticalView'),
+                            onClick: toggleVertical,
+                          },
+                          { id: 'hide-controls', icon: 'visibility_off', label: t('misc.watchStream.hideControls'), onClick: () => setControlsHidden(true) },
+                        ]}
+                      />
                     </div>
 
                     {controlsHidden && (
@@ -654,7 +656,6 @@ export default function WatchStream() {
     );
   }
 
-  const notLiveTitle = t('misc.watchStream.notAvailableLive');
   const startedAt = room.liveAt || state.hivePost?.created_at || null;
 
   // Logged out: the chat's composer slot invites a log in (30b). Signed in to
@@ -724,21 +725,17 @@ export default function WatchStream() {
                   </div>
                 </div>
 
-                {/* Tile dock (18c, 30b): vote, taking part, clip, boost, share,
-                    report, fullscreen. */}
+                {/* Tile dock (18c, 30b): taking part, boost, points, share,
+                    fullscreen, then More (rewind, clip, captions, report). */}
                 <div className="ws-dock">
-                  <DockTile icon="arrow_upward" label={t('misc.watchStream.vote')} disabled title={notLiveTitle} />
                   {needsSignIn
                     ? <StreamSignInButton variant="dock" label={t('misc.watchStream.signInRaiseHand')} onSignIn={signIn} busy={signingIn} />
                     : <CollabRequest canRequest={canInteract} />}
-                  <StreamRewindButton rewind={rewind} />
-                  <StreamClipButton roomName={streamId} />
                   <StreamBoostButton />
                   <StreamPointsButton />
-                  <LiveCaptionsToggle on={captionsOn} onToggle={toggleCaptions} />
                   <DockTile icon={copied ? 'check' : 'ios_share'} label={copied ? t('common.actions.copied') : t('common.actions.share')} onClick={copyLink} title={t('misc.watchStream.copyLink')} />
-                  <StreamReportButton roomName={streamId} host={host} />
                   <StreamFullscreenButton variant="dock" label={t('misc.watchStream.full')} />
+                  <StreamMoreMenu roomName={streamId} host={host} rewind={rewind} captionsOn={captionsOn} onToggleCaptions={toggleCaptions} />
                 </div>
               </div>
             </div>

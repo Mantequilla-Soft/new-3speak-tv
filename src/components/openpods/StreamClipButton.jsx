@@ -20,7 +20,12 @@ const toast = toastIn('Live');
 // The room's own hangouts deployment (VITE_apiUrlS): DVR runs there.
 import { findRoomEndpoint } from '../../utils/hangoutsEndpoints';
 
-export default function StreamClipButton({ roomName, variant = 'inline' }) {
+/**
+ * The clip state for a room: whether clipping is on, `busy` while a clip is cut,
+ * `clip()` (resolves when done) and the `modal` to render (ClipReadyModal).
+ * Used by the button below and by the live page's More menu.
+ */
+export function useStreamClip(roomName) {
   const { t } = useTranslation();
   const [available, setAvailable] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -68,6 +73,12 @@ export default function StreamClipButton({ roomName, variant = 'inline' }) {
   }, [busy, roomName, apiUrl, apiClient, t]);
 
   const modal = <ClipReadyModal open={!!ready} url={ready?.url} clip={ready?.clip} room={roomName} api={apiUrl} token={apiClient?.getSessionToken?.() || null} onClose={() => setReady(null)} />;
+  return { available, busy, clip, modal, ready: !!ready };
+}
+
+export default function StreamClipButton({ roomName, variant = 'inline' }) {
+  const { t } = useTranslation();
+  const { available, busy, clip, modal, ready } = useStreamClip(roomName);
   if (!available) return ready ? modal : null;
 
   if (variant === 'sidebar') {
