@@ -45,7 +45,11 @@ vi.mock('../../../src/components/Wallet/channelPoints', () => ({ usePointsInfo: 
 vi.mock('../../../src/utils/scheduledPosts', () => ({ fetchScheduledPosts: async () => [], normalizeScheduledForCard: (x) => x }))
 vi.mock('../../../src/components/Userprofilepage/useLinksPageHref', () => ({ useLinksPageHref: () => h.linksHref }))
 // The header: just its action row, so the test reads what the viewer can do.
-vi.mock('../../../src/components/ProfileHeader/ProfileHeader', () => ({ default: ({ nameActions }) => <div data-testid="actions">{nameActions}</div> }))
+vi.mock('../../../src/components/ProfileHeader/ProfileHeader', () => ({ default: ({ nameActions, aside }) => <><div data-testid="actions">{nameActions}</div><div data-testid="aside">{aside}</div></> }))
+// Edit profile: whether it is open, and at which section (Links & payouts).
+vi.mock('../../../src/components/WelcomePrompt/ProfileEditModal', () => ({
+  default: ({ open, section }) => (open ? <div role="dialog" aria-label="Edit your profile" data-section={section || ''} /> : null),
+}))
 vi.mock('../../../src/components/memberships/JoinMembershipButton', () => ({ default: () => null }))
 vi.mock('../../../src/components/NotifyLevel/NotifyLevelButton', () => ({ default: ({ open }) => (open ? <div role="dialog">notify levels</div> : null) }))
 vi.mock('../../../src/components/modal/ReportModal', () => ({ default: () => null, isReported: () => false }))
@@ -66,7 +70,7 @@ for (const p of [
   'Userprofilepage/ProfileEmptyState', 'Episodes/ChannelSeries', 'tip-reward/TipModal',
   'Spotlight/SpotlightEditor', 'Premiere/UpcomingPremieres', 'LeaderboardBadges/LeaderboardBadges',
   'Supporters/SupportersList', 'Shop/ShopDialog', 'HiveBadges/HiveBadges',
-  'ProfileHeader/ProfileStats', 'Collabs/CollabInvites', 'WelcomePrompt/ProfileEditModal',
+  'ProfileHeader/ProfileStats', 'Collabs/CollabInvites',
   'modal/EditVideoHintModal', 'PlaylistTypePicker/PlaylistTypePicker',
 ]) vi.doMock(`../../../src/components/${p}`, () => ({ default: () => null }))
 
@@ -223,6 +227,25 @@ describe('your own channel', () => {
   it('?create=playlist opens the create dialog on Playlists', async () => {
     own('/profile?create=playlist')
     expect(await screen.findByRole('dialog', { name: 'Create New Playlist' })).toBeInTheDocument()
+    expect(where()).toBe('/profile?tab=playlists')
+  })
+
+  it('Edit profile opens the profile form at its top', async () => {
+    const { user } = own()
+    const actions = await screen.findByTestId('actions')
+    await user.click(within(actions).getByRole('button', { name: /Edit profile/ }))
+    expect(screen.getByRole('dialog', { name: 'Edit your profile' })).toHaveAttribute('data-section', '')
+  })
+
+  it('the "+" tile beside the linked profiles opens Edit profile at Links & payouts', async () => {
+    const { user } = own()
+    await user.click(within(await screen.findByTestId('aside')).getByRole('button', { name: 'Add profile' }))
+    expect(screen.getByRole('dialog', { name: 'Edit your profile' })).toHaveAttribute('data-section', 'links')
+  })
+
+  it('?edit=links (Settings\' pointer) opens Edit profile at Links & payouts, then drops the param', async () => {
+    own('/profile?edit=links&tab=playlists')
+    expect(await screen.findByRole('dialog', { name: 'Edit your profile' })).toHaveAttribute('data-section', 'links')
     expect(where()).toBe('/profile?tab=playlists')
   })
 

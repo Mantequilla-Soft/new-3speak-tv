@@ -37,12 +37,12 @@ const PLATFORM_ICONS = {
 // channel" task. Everything goes through warmupSocial (3Speak's API, keyed by the
 // session) and the platform list comes from the server, NOT the profile link
 // switches (SOCIAL_LINK_ENABLED), so it works on prod while those are off.
-// `inline`: Settings > Connections renders the same panel as a page section.
+// `inline`: Edit profile's Links & payouts renders the same panel as a section.
 // A change there tells an open own-profile page (SOCIAL_LINKS_CHANGED) to reload
 // its link chips, since nothing else would.
 export const SOCIAL_LINKS_CHANGED = '3speak:social-links-changed';
 
-// `onNavigate`: called when a row's link leaves for another page (Settings closes itself).
+// `onNavigate`: called when a row's link leaves for another page (the dialog closes itself).
 export default function AddSocialLink_modal({ isOpen, onClose, hiveUsername, onChange, warmup = false, inline = false, onNavigate }) {
   const { t } = useTranslation();
   const [warmupPlatforms, setWarmupPlatforms] = useState([]);
@@ -375,7 +375,7 @@ export default function AddSocialLink_modal({ isOpen, onClose, hiveUsername, onC
     </>
   );
 
-  // Settings > Connections: the same panel as a section of the page, no popup.
+  // Edit profile's Links & payouts: the same panel as a section, no popup.
   if (inline) {
     return (
       <div className="settings-section social-link-inline">

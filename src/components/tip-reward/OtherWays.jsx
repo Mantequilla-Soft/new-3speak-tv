@@ -4,7 +4,7 @@ import { SiKofi, SiPatreon, SiBuymeacoffee, SiPaypal, SiGithubsponsors, SiLibera
 import { readSupportLinks } from '../../lib/supportLinks';
 import { Icon } from '../v2/Icon';
 
-// Shared with Settings > Connections (SupportLinksSection).
+// Shared with Edit profile's Links & payouts (LinksPayouts.jsx SupportLinksSection).
 export const SUPPORT_SITE_ICONS = {
   kofi: SiKofi,
   patreon: SiPatreon,

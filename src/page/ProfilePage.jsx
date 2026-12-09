@@ -54,7 +54,7 @@ import PointsSupporters from "../components/Supporters/PointsSupporters";
 import HiveBadges from "../components/HiveBadges/HiveBadges";
 import UpcomingPremieres from "../components/Premiere/UpcomingPremieres";
 import ChannelSeries from "../components/Episodes/ChannelSeries";
-import AddSocialLink_modal, { SOCIAL_LINKS_CHANGED } from "../components/modal/AddSocialLink_modal";
+import { SOCIAL_LINKS_CHANGED } from "../components/modal/AddSocialLink_modal";
 import ReportModal, { isReported } from "../components/modal/ReportModal";
 import TipModal from "../components/tip-reward/TipModal";
 import PlaylistTypePicker from "../components/PlaylistTypePicker/PlaylistTypePicker";
@@ -184,15 +184,17 @@ function ProfilePage({ user: userProp }) {
   const [newPlaylistType, setNewPlaylistType] = useState({ type: 'video', kind: null });
   const [tagInput, setTagInput] = useState('');
   const [isCreating, setIsCreating] = useState(false);
-  const [showSocialLinkModal, setShowSocialLinkModal] = useState(false);
   const [socialLinksRefreshKey, setSocialLinksRefreshKey] = useState(0);
-  // Links added or removed in Settings > Connections while this page is open.
+  // Links added or removed in Edit profile's Links & payouts while this page is open.
   useEffect(() => {
     const bump = () => setSocialLinksRefreshKey((k) => k + 1);
     window.addEventListener(SOCIAL_LINKS_CHANGED, bump);
     return () => window.removeEventListener(SOCIAL_LINKS_CHANGED, bump);
   }, []);
   const [editProfileOpen, setEditProfileOpen] = useState(false);
+  // 'links': Edit profile opened at Links & payouts (the "+" tile, ?edit=links).
+  const [editSection, setEditSection] = useState(null);
+  const openEditProfile = (section = null) => { setEditSection(section); setEditProfileOpen(true); };
   // Bumped after a profile save so the header re-reads the bio from Hive.
   const [profileRefreshKey, setProfileRefreshKey] = useState(0);
 
@@ -203,6 +205,17 @@ function ProfilePage({ user: userProp }) {
     setShowCreateModal(true);
     navigate('/profile?tab=playlists', { replace: true });
   }, [isOwn, searchParams, navigate]);
+
+  // Settings' "Links and payouts are now in Edit profile" lands here with
+  // ?edit=links: open Edit profile at that section, then drop the param.
+  useEffect(() => {
+    if (!isOwn || channel || searchParams.get('edit') !== 'links') return;
+    openEditProfile('links');
+    const rest = new URLSearchParams(searchParams);
+    rest.delete('edit');
+    const qs = rest.toString();
+    navigate(qs ? `/profile?${qs}` : '/profile', { replace: true });
+  }, [isOwn, channel, searchParams, navigate]);
 
   /* ===============================
      VISITOR: DIALOGS
@@ -747,7 +760,7 @@ function ProfilePage({ user: userProp }) {
         variant="secondary"
         size={64}
         className="ph-follow"
-        onClick={() => setEditProfileOpen(true)}
+        onClick={() => openEditProfile()}
         title={t('profile.page.editTitle')}
         trailing={<Icon name="edit" size={24} />}
       >
@@ -863,7 +876,7 @@ function ProfilePage({ user: userProp }) {
         showHandle
         meta={<ProfileStats username={user} followers={follower?.follower_count} onFollowersClick={() => setShow("follower")} />}
         refreshKey={isOwn ? profileRefreshKey : undefined}
-        onAvatarClick={isOwn ? () => setEditProfileOpen(true) : undefined}
+        onAvatarClick={isOwn ? () => openEditProfile() : undefined}
         nameActions={isOwn ? ownActions : visitorActions}
         badges={
           <>
@@ -888,7 +901,7 @@ function ProfilePage({ user: userProp }) {
             <button
               type="button"
               className="social-links__add"
-              onClick={() => setShowSocialLinkModal(true)}
+              onClick={() => openEditProfile('links')}
               title={`${t('profile.page.addProfile')}: ${t('profile.page.linkExternalTitle')}`}
               aria-label={t('profile.page.addProfile')}
             >
@@ -1158,15 +1171,9 @@ function ProfilePage({ user: userProp }) {
             </Field>
           </Dialog>
 
-          <AddSocialLink_modal
-            isOpen={showSocialLinkModal}
-            onClose={() => setShowSocialLinkModal(false)}
-            hiveUsername={user}
-            onChange={() => setSocialLinksRefreshKey((k) => k + 1)}
-          />
-
           <ProfileEditModal
             open={editProfileOpen}
+            section={editSection}
             username={user}
             onClose={() => setEditProfileOpen(false)}
             onSaved={() => setProfileRefreshKey((k) => k + 1)}

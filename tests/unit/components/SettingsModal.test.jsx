@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
 // The settings window (components/SettingsModal/SettingsModal.jsx): its tabs and
 // what each one changes. Switches write straight to the app store; the account
-// settings (posting authority, Lightning address, support links, push
-// notifications, ad and reward preferences, interests) go through their own
-// modules, mocked here so each answer and failure can be chosen. The Referrals
-// panel shows the member's own link with a copy button.
+// settings (posting authority, push notifications, ad and reward preferences,
+// interests) go through their own modules, mocked here so each answer and
+// failure can be chosen. The Referrals panel shows the member's own link with a
+// copy button. Links & payouts moved to Edit profile (LinksPayouts.test.jsx).
+import { useState } from 'react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act, screen, within, waitFor } from '@testing-library/react'
 import { renderWithProviders, stubClipboard, stubMatchMedia, toastMessages } from './_render.jsx'
@@ -49,17 +50,6 @@ vi.mock('../../../src/utils/postingAuthority', () => ({
   removeThreespeakFromPostingAuth: (...a) => m.removeAuth(...a),
   waitForThreespeakPostingAuth: (...a) => m.waitAuth(...a),
 }))
-vi.mock('../../../src/lib/lightningTip', async (importOriginal) => ({
-  ...(await importOriginal()),
-  checkLightningAddress: (...a) => m.checkLn(...a),
-  readOwnLightningAddress: (...a) => m.readLn(...a),
-  saveOwnLightningAddress: (...a) => m.saveLn(...a),
-}))
-vi.mock('../../../src/lib/supportLinks', async (importOriginal) => ({
-  ...(await importOriginal()),
-  readSupportLinks: (...a) => m.readLinks(...a),
-  saveSupportLinks: (...a) => m.saveLinks(...a),
-}))
 vi.mock('../../../src/hooks/useCardSize', () => ({ default: () => 'small', useIsCardSizeMobile: () => m.cardMobile }))
 vi.mock('../../../src/utils/hiveNode', () => ({ getHiveUrl: () => 'https://api.hive.example', KNOWN_NODES: ['https://api.hive.example'], getNodeChoice: () => null, checkNode: async () => ({ ok: true, ms: 1 }), setNodeChoice: () => {} }))
 vi.mock('../../../src/hooks/getUserDetails', () => ({ useGetMyQuery: () => undefined }))
@@ -67,7 +57,6 @@ vi.mock('../../../src/version', () => ({ APP_VERSION: '9.8.7' }))
 vi.mock('../../../src/components/tip-reward/OtherWays', () => ({ SUPPORT_SITE_ICONS: {} }))
 vi.mock('../../../src/components/LanguagePicker/LanguagePicker', () => ({ default: () => <p>Language picker</p> }))
 vi.mock('../../../src/components/SettingsModal/DataRequestForm', () => ({ default: () => <p>Data request form</p> }))
-vi.mock('../../../src/components/modal/AddSocialLink_modal', () => ({ default: ({ hiveUsername }) => <p>Linked profiles of {hiveUsername}</p> }))
 
 const { toast } = await import('sonner')
 const { useAppStore } = await import('../../../src/lib/store')
@@ -110,11 +99,6 @@ beforeEach(() => {
     addAuth: vi.fn(async () => {}),
     removeAuth: vi.fn(async () => {}),
     waitAuth: vi.fn(async (_u, expected) => expected),
-    checkLn: vi.fn(async () => ({})),
-    readLn: vi.fn(async () => ''),
-    saveLn: vi.fn(async () => {}),
-    readLinks: vi.fn(async () => []),
-    saveLinks: vi.fn(async () => {}),
   })
   useAppStore.setState({
     user: null, authenticated: false, theme: 'light', showNsfw: false, hideWatched: true, hideAi: true, hideWarmup: false,
@@ -159,7 +143,7 @@ describe('the settings window', () => {
     signIn()
     mount({ initialTab: 'privacy' })
     expect(screen.getByRole('tab', { name: 'Privacy & data' })).toHaveAttribute('aria-selected', 'true')
-    expect(screen.getByText('Linked profiles of listener')).toBeInTheDocument()
+    expect(screen.getByText('Data request form')).toBeInTheDocument()
   })
 
   it.each([
@@ -180,13 +164,18 @@ describe('the settings window', () => {
 
   it('moves to the asked tab when opened again with another one', () => {
     signIn()
-    const onClose = vi.fn()
-    const r = renderWithProviders(<SettingsModal isOpen onClose={onClose} initialTab="feed" />)
+    let set
+    function Host() {
+      const [p, setP] = useState({ isOpen: true, initialTab: 'feed' })
+      set = setP
+      return <SettingsModal onClose={() => {}} {...p} />
+    }
+    renderWithProviders(<Host />)
     expect(screen.getByRole('tab', { name: 'Feed' })).toHaveAttribute('aria-selected', 'true')
-    r.rerender(<SettingsModal isOpen={false} onClose={onClose} initialTab="feed" />)
-    r.rerender(<SettingsModal isOpen onClose={onClose} initialTab="money" />)
+    act(() => set({ isOpen: false, initialTab: 'feed' }))
+    act(() => set({ isOpen: true, initialTab: 'money' }))
     expect(screen.getByRole('tab', { name: 'Money' })).toHaveAttribute('aria-selected', 'true')
-    r.rerender(<SettingsModal isOpen onClose={onClose} initialTab={null} />)
+    act(() => set({ isOpen: true, initialTab: null }))
     expect(screen.getByRole('tab', { name: 'General' })).toHaveAttribute('aria-selected', 'true')
   })
 
@@ -468,7 +457,7 @@ describe('settings: posting authority', () => {
   })
 })
 
-describe('settings: Money (referrals, Lightning, support links)', () => {
+describe('settings: Money (referrals, the pointer to Links & payouts)', () => {
   beforeEach(() => signIn('listener'))
 
   // Every card of the tab shows at once (38c), so there is no sub-tab to pick.
@@ -512,101 +501,16 @@ describe('settings: Money (referrals, Lightning, support links)', () => {
     expect(screen.getByRole('textbox', { name: 'Your referral link' })).toHaveValue(`${window.location.host}/?ref=a%20b%26c`)
   })
 
-  it('Linked profiles (Privacy & data) shows the profile links of the account', async () => {
-    const { user } = mount()
-    await user.click(screen.getByRole('tab', { name: 'Privacy & data' }))
-    expect(screen.getByText('Linked profiles of listener')).toBeInTheDocument()
-  })
-
-  describe('Support: the Lightning address', () => {
-    it('tips go to v4v.app by default', async () => {
-      const { user } = mount()
-      await openMoney(user)
-      expect(await screen.findByText('Tips go to listener@v4v.app')).toBeInTheDocument()
-      expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled()
-    })
-
-    it('refuses something that is not a Lightning address', async () => {
-      const { user } = mount()
-      await openMoney(user)
-      const input = await screen.findByRole('textbox', { name: 'Your Lightning address' })
-      await waitFor(() => expect(input).toBeEnabled())
-      await user.type(input, 'not-an-address{Enter}')
-      expect(screen.getByText(/That's not a Lightning address/)).toBeInTheDocument()
-      expect(m.saveLn).not.toHaveBeenCalled()
-    })
-
-    it('checks an address answers before saving it, lower-cased', async () => {
-      const { user } = mount()
-      await openMoney(user)
-      const input = await screen.findByRole('textbox', { name: 'Your Lightning address' })
-      await waitFor(() => expect(input).toBeEnabled())
-      await user.type(input, 'Me@Wallet.example')
-      await user.click(screen.getByRole('button', { name: 'Save' }))
-      expect(m.checkLn).toHaveBeenCalledWith('me@wallet.example')
-      expect(m.saveLn).toHaveBeenCalledWith('listener', 'me@wallet.example')
-      expect(await screen.findByText('Tips go to me@wallet.example')).toBeInTheDocument()
-      expect(toastMessages(toast.success)).toContain('Lightning tips now go to your own address')
-    })
-
-    it('does not save an address that does not answer', async () => {
-      m.checkLn = vi.fn(async () => { throw new Error('404') })
-      const { user } = mount()
-      await openMoney(user)
-      const input = await screen.findByRole('textbox', { name: 'Your Lightning address' })
-      await waitFor(() => expect(input).toBeEnabled())
-      await user.type(input, 'me@wallet.example{Enter}')
-      expect(await screen.findByText(/did not answer as a Lightning address/)).toBeInTheDocument()
-      expect(m.saveLn).not.toHaveBeenCalled()
-    })
-
-    it('goes back to v4v.app from an own address', async () => {
-      m.readLn = vi.fn(async () => 'me@wallet.example')
-      const { user } = mount()
-      await openMoney(user)
-      await user.click(await screen.findByRole('button', { name: 'Use v4v.app again' }))
-      expect(m.checkLn).not.toHaveBeenCalled()
-      expect(m.saveLn).toHaveBeenCalledWith('listener', '')
-      expect(await screen.findByText('Tips go to listener@v4v.app')).toBeInTheDocument()
-    })
-  })
-
-  describe('Support: other ways to support', () => {
-    it('adds a supported page, normalised, and clears the box', async () => {
-      const { user } = mount()
-      await openMoney(user)
-      const input = await screen.findByRole('textbox', { name: 'Support links' })
-      await waitFor(() => expect(input).toBeEnabled())
-      await user.type(input, 'www.ko-fi.com/badadib/')
-      await user.click(screen.getByRole('button', { name: 'Add' }))
-      expect(m.saveLinks).toHaveBeenCalledWith('listener', ['https://ko-fi.com/badadib'])
-      expect(await screen.findByRole('link', { name: 'ko-fi.com/badadib' })).toHaveAttribute('href', 'https://ko-fi.com/badadib')
-      expect(input).toHaveValue('')
-      expect(toastMessages(toast.success)).toContain('Support links saved')
-    })
-
-    it('refuses a link to a site it does not know, and a duplicate', async () => {
-      m.readLinks = vi.fn(async () => [{ site: { id: 'kofi', label: 'Ko-fi' }, url: 'https://ko-fi.com/badadib' }])
-      const { user } = mount()
-      await openMoney(user)
-      const input = await screen.findByRole('textbox', { name: 'Support links' })
-      await waitFor(() => expect(input).toBeEnabled())
-      await user.type(input, 'https://example.com/me{Enter}')
-      expect(screen.getByText(/Paste the full link to your page/)).toBeInTheDocument()
-      await user.clear(input)
-      await user.type(input, 'ko-fi.com/badadib{Enter}')
-      expect(screen.getByText('That link is already on the list.')).toBeInTheDocument()
-      expect(m.saveLinks).not.toHaveBeenCalled()
-    })
-
-    it('removes a link from its named button', async () => {
-      m.readLinks = vi.fn(async () => [{ site: { id: 'kofi', label: 'Ko-fi' }, url: 'https://ko-fi.com/badadib' }])
-      const { user } = mount()
-      await openMoney(user)
-      await user.click(await screen.findByRole('button', { name: 'Remove the Ko-fi link' }))
-      expect(m.saveLinks).toHaveBeenCalledWith('listener', [])
-      await waitFor(() => expect(screen.queryByRole('link', { name: 'ko-fi.com/badadib' })).not.toBeInTheDocument())
-    })
+  it('points to Edit profile for the Lightning address and support links, and closes on the way', async () => {
+    const { user, onClose } = mount()
+    await openMoney(user)
+    expect(screen.queryByRole('textbox', { name: 'Your Lightning address' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('textbox', { name: 'Support links' })).not.toBeInTheDocument()
+    expect(screen.getByText(/Links and payouts are now in Edit profile/)).toBeInTheDocument()
+    const go = screen.getByRole('link', { name: 'Edit profile' })
+    expect(go).toHaveAttribute('href', '/profile?edit=links')
+    await user.click(go)
+    expect(onClose).toHaveBeenCalled()
   })
 })
 

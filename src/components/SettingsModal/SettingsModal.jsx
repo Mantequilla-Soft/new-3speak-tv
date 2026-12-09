@@ -19,7 +19,6 @@ import {
   hasThreespeakPostingAuth, addThreespeakToPostingAuth, removeThreespeakFromPostingAuth,
   waitForThreespeakPostingAuth,
 } from '../../utils/postingAuthority';
-import { LIGHTNING_ADDRESS_RE, checkLightningAddress, readOwnLightningAddress, saveOwnLightningAddress } from '../../lib/lightningTip';
 import { TAG_OPTIONS, TAG_CATEGORIES, getTagLabel } from '../../utils/tagsV2';
 import TagsV2Picker from '../tooltip/TagsV2Picker';
 import { friendlyProviderName } from '../../utils/aiohaProviderUi';
@@ -27,12 +26,11 @@ import { useGetMyQuery } from '../../hooks/getUserDetails';
 import DataRequestForm from './DataRequestForm';
 import LanguagePicker from '../LanguagePicker/LanguagePicker';
 import useDialog from '../../hooks/useDialog';
-import AddSocialLink_modal from '../modal/AddSocialLink_modal';
 import AccountImg from '../HiveAvatar/AccountImg';
 import PremiumBadge from '../PremiumBadge/PremiumBadge';
-import { parseSupportLink, readSupportLinks, saveSupportLinks, SUPPORT_LINK_MAX, SUPPORT_SITE_NAMES } from '../../lib/supportLinks';
 import { Banner, Button, Icon, IconButton, Segmented, SettingRow, Toggle } from '../v2/ui';
 import { cx } from '../v2/helpers';
+import { Section, Row, Status } from './settingsParts';
 import './SettingsModal.scss';
 import useCardSize, { useIsCardSizeMobile } from '../../hooks/useCardSize';
 import { useDataSaver } from '../../lib/dataSaver';
@@ -45,54 +43,6 @@ const toast = toastIn('Settings');
 
 const sameSet = (a, b) =>
   JSON.stringify([...(a || [])].sort()) === JSON.stringify([...(b || [])].sort());
-
-// One card of settings (38a-c): a 4px bar in the section's tone and its title,
-// then the rows. On/off rows are SettingRow + Toggle, divided by 1px lines
-// (STYLE_GUIDE §11). `aside` sits at the right of the title.
-function Section({ title, tone = 'accent', aside, children, className, id }) {
-  return (
-    <section className={cx('settings-section', className)} id={id}>
-      {(title || aside) && (
-        <div className="settings-section-head">
-          {title && <h3 className={cx('settings-section-title', tone === 'cyan' && 'is-cyan')}>{title}</h3>}
-          {aside}
-        </div>
-      )}
-      {children}
-    </section>
-  );
-}
-
-// A switch row: the title doubles as the switch's accessible name (or `label`).
-// `variant`: rows divided by 1px lines (default, 38b), each row in its own well
-// ('well', the ads card in 38a), or title-only rows without lines ('plain', the
-// notification kinds in 38b). `tone="cyan"` for the feed and notification
-// switches the boards draw in cyan.
-function Row({ title, desc, checked, onChange, disabled, icon, tone, variant, label }) {
-  return (
-    <SettingRow
-      title={title}
-      sub={desc}
-      icon={icon}
-      className={cx('settings-row', variant && `is-${variant}`)}
-      control={<Toggle checked={!!checked} onChange={onChange} label={label || title} disabled={disabled} tone={tone} />}
-    />
-  );
-}
-
-// Loading / saving, or why a save failed (an accent wash with the reason, 38c).
-function Status({ error, children }) {
-  if (error) {
-    return (
-      <div className="settings-error" role="alert">
-        <Icon name="error" size={18} className="settings-error-icon" />
-        <span>{error}</span>
-      </div>
-    );
-  }
-  if (!children) return null;
-  return <p className="settings-status">{children}</p>;
-}
 
 // Interests picker — canonical copy lives in the user's Hive posting_json_metadata.
 // Rendered only while the modal is open, so its hooks mount/unmount with it.
@@ -588,115 +538,6 @@ function PostingAuthoritySection() {
   );
 }
 
-/**
- * Where sats tipped over Lightning go. Default: the creator's v4v.app address,
- * which pays out on Hive. Or a Lightning address of their own, kept in their
- * posting_json_metadata (`3speak.lightning.address`), so any app can read it and
- * our API sends tippers' invoices there (server/lightning-tip.cjs).
- */
-function LightningReceiveSection() {
-  const { t } = useTranslation();
-  const user = useAppStore((s) => s.user);
-  // null = loading, '' = v4v.app, else the saved address; 'unavailable' = no Hive account
-  const [saved, setSaved] = useState(null);
-  const [draft, setDraft] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    if (!user) return undefined;
-    let alive = true;
-    setSaved(null);
-    readOwnLightningAddress(user)
-      .then((a) => { if (alive) { setSaved(a); setDraft(a); } })
-      .catch(() => { if (alive) setSaved('unavailable'); });
-    return () => { alive = false; };
-  }, [user]);
-
-  if (!user || saved === 'unavailable') return null;
-
-  const next = draft.trim().toLowerCase();
-  const changed = saved !== null && next !== saved;
-
-  async function save(address) {
-    if (busy) return;
-    setError(null);
-    if (address && !LIGHTNING_ADDRESS_RE.test(address)) {
-      setError(t('settings.lightning.badAddress'));
-      return;
-    }
-    setBusy(true);
-    try {
-      if (address) {
-        try { await checkLightningAddress(address); } catch {
-          setError(t('settings.lightning.unreachable'));
-          return;
-        }
-      }
-      await saveOwnLightningAddress(user, address);
-      setSaved(address);
-      setDraft(address);
-      toast.success(address ? t('settings.lightning.savedOwn') : t('settings.lightning.savedV4v'));
-    } catch (err) {
-      setError(t('settings.lightning.saveFailed'));
-      console.warn('[settings] lightning address not saved:', err?.message || err);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  // 38c / 31e: the address in a well with its label inside, outlined in accent
-  // when it is wrong and in cyan while it is the saved own address; under it
-  // either why it was refused or where tips go now.
-  return (
-    <Section title={t('settings.lightning.title')}>
-      <p className="settings-note">{saved ? t('settings.lightning.ownDesc') : t('settings.lightning.v4vDesc')}</p>
-      <form
-        className="settings-inline-form"
-        onSubmit={(e) => { e.preventDefault(); if (changed) save(next); }}
-      >
-        <label className={cx('settings-addr', error && 'is-error', saved && !changed && !error && 'is-ok')} htmlFor="settings-ln-address">
-          <span className="settings-addr-label">{t('settings.lightning.inputLabel')}</span>
-          <input
-            id="settings-ln-address"
-            className="settings-addr-input"
-            type="text"
-            inputMode="email"
-            autoComplete="off"
-            autoCapitalize="none"
-            spellCheck={false}
-            aria-label={t('settings.lightning.inputLabel')}
-            aria-invalid={!!error}
-            placeholder={t('settings.lightning.placeholder')}
-            value={draft}
-            onChange={(e) => { setDraft(e.target.value); setError(null); }}
-            disabled={busy || saved === null}
-          />
-        </label>
-        {error ? <Status error={error} /> : (
-          <p className="settings-ok-line">
-            <Icon name={saved === null ? 'progress_activity' : 'check_circle'} size={18} className={cx(saved === null && 'v2-spin')} />
-            <span className="settings-ln-where">
-              {saved === null ? t('settings.lightning.checking')
-                : saved ? t('settings.lightning.toOwn', { address: saved })
-                : t('settings.lightning.toV4v', { account: user })}
-            </span>
-          </p>
-        )}
-        <Button type="submit" variant="primary" size={44} block className="is-next" trailing={busy ? null : 'check'} disabled={busy || !changed} loading={busy}>
-          {busy ? t('common.actions.saving') : t('common.actions.save')}
-        </Button>
-      </form>
-      <p className="settings-hint">{t('settings.lightning.publicNote')} {t('settings.lightning.supportersNote')}</p>
-      {saved && (
-        <Button variant="secondary" size={44} block trailing="swap_horiz" className="is-next" onClick={() => save('')} disabled={busy}>
-          {t('settings.lightning.useV4v')}
-        </Button>
-      )}
-    </Section>
-  );
-}
-
 // What a referral earns. Mirrors the checker's payout settings
 // (AD_EARNER_REFERRAL_PCT / _DAYS and AD_REFERRAL_POOL_PCT in 3speakchecks);
 // change them together.
@@ -819,124 +660,6 @@ function ReferralSection() {
     </Section>
   );
 }
-
-/**
- * "Other ways to support you": the creator's pages on payment sites, shown in
- * their tip window (lib/supportLinks.js). Every add or remove is saved to the
- * Hive account right away.
- */
-function SupportLinksSection() {
-  const { t } = useTranslation();
-  const user = useAppStore((s) => s.user);
-  // null = loading; 'unavailable' = no Hive account
-  const [links, setLinks] = useState(null);
-  const [draft, setDraft] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    if (!user) return undefined;
-    let alive = true;
-    setLinks(null);
-    readSupportLinks(user)
-      .then((l) => { if (alive) setLinks(l); })
-      .catch(() => { if (alive) setLinks('unavailable'); });
-    return () => { alive = false; };
-  }, [user]);
-
-  if (!user || links === 'unavailable') return null;
-
-  async function save(nextLinks) {
-    setBusy(true);
-    setError(null);
-    try {
-      await saveSupportLinks(user, nextLinks.map((l) => l.url));
-      setLinks(nextLinks);
-      toast.success(t('settings.supportLinks.saved'));
-      return true;
-    } catch (err) {
-      setError(t('settings.lightning.saveFailed'));
-      console.warn('[settings] support links not saved:', err?.message || err);
-      return false;
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function add() {
-    if (busy || !Array.isArray(links)) return;
-    const parsed = parseSupportLink(draft);
-    if (!parsed) { setError(t('settings.supportLinks.badLink')); return; }
-    if (links.some((l) => l.url === parsed.url)) { setError(t('settings.supportLinks.duplicate')); return; }
-    if (links.length >= SUPPORT_LINK_MAX) { setError(t('settings.supportLinks.max', { max: SUPPORT_LINK_MAX })); return; }
-    if (await save([...links, parsed])) setDraft('');
-  }
-
-  const loading = links === null;
-  return (
-    <Section tone="cyan" title={t('settings.supportLinks.title')}>
-      <p className="settings-note">
-        {t('settings.supportLinks.desc', { sites: SUPPORT_SITE_NAMES.join(', ') })}
-      </p>
-      {Array.isArray(links) && links.length > 0 && (
-        <ul className="settings-support-links">
-          {links.map((l) => (
-            <li key={l.url} className="v2-well">
-              <Icon name={SUPPORT_SITE_ICON[l.site.id] || 'link'} size={20} className="settings-support-icon" />
-              <b className="settings-support-site">{l.site.label}</b>
-              <a className="settings-support-url" href={l.url} target="_blank" rel="noopener noreferrer">{l.url.replace(/^https:\/\//, '')}</a>
-              <IconButton
-                icon="close"
-                size={32}
-                variant="ghost"
-                round
-                onClick={() => save(links.filter((x) => x.url !== l.url))}
-                disabled={busy}
-                label={t('settings.supportLinks.remove', { site: l.site.label })}
-              />
-            </li>
-          ))}
-        </ul>
-      )}
-      {(loading || links.length < SUPPORT_LINK_MAX) && (
-        <form className="settings-inline-form" onSubmit={(e) => { e.preventDefault(); add(); }}>
-          <div className="settings-inline-form-row">
-            <input
-              className={cx('v2-input', error && 'is-error')}
-              type="text"
-              inputMode="url"
-              autoComplete="off"
-              autoCapitalize="none"
-              spellCheck={false}
-              aria-label={t('settings.supportLinks.title')}
-              aria-invalid={!!error}
-              placeholder={t('settings.supportLinks.placeholder')}
-              value={draft}
-              onChange={(e) => { setDraft(e.target.value); setError(null); }}
-              disabled={busy || loading}
-            />
-            <Button type="submit" variant="secondary" size={40} icon="add" disabled={busy || loading || !draft.trim()}>
-              {busy ? t('common.actions.saving') : t('settings.supportLinks.add')}
-            </Button>
-          </div>
-        </form>
-      )}
-      {error && <Status error={error} />}
-      <p className="settings-hint">{t('settings.supportLinks.publicNote')}</p>
-    </Section>
-  );
-}
-
-// Material Symbols for the payment sites (lib/supportLinks.js); `link` otherwise.
-const SUPPORT_SITE_ICON = {
-  kofi: 'local_cafe',
-  buymeacoffee: 'coffee',
-  patreon: 'favorite',
-  paypal: 'payments',
-  github: 'code',
-  liberapay: 'volunteer_activism',
-  opencollective: 'groups',
-};
 
 /**
  * Browser push notifications.
@@ -1438,14 +1161,20 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
         {rewardsVisible && <ViewerRewardsSection />}
         <ShareEarnSection />
         <ReferralSection />
-        <SupportLinksSection />
-        <LightningReceiveSection />
+        {/* The Lightning address and support links moved to Edit profile. */}
+        {settingsUser && (
+          <Section title={t('app.profileEdit.linksTitle')}>
+            <p className="settings-note">{t('settings.linksMoved')}</p>
+            <Button as={Link} to="/profile?edit=links" variant="secondary" size={44} block className="is-next" trailing="edit" onClick={onClose}>
+              {t('profile.page.editProfile')}
+            </Button>
+          </Section>
+        )}
       </>
     ),
     privacy: (
       <>
         <PostingAuthoritySection />
-        {settingsUser && <AddSocialLink_modal isOpen inline hiveUsername={settingsUser} onClose={() => {}} onNavigate={onClose} />}
         <Section tone="cyan" title={t('settings.about.yourData')} className="settings-data" id="settings-your-data">
           <DataRequestForm />
           <Button
