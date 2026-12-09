@@ -26,7 +26,7 @@ export default function EmbedTimeline() {
   const navigate = useNavigate();
   const {
     step, setStep,
-    title, description,
+    description,
     fromStories,
     completed,
     videoFile, prevVideoFile, videoDuration,
@@ -83,7 +83,11 @@ export default function EmbedTimeline() {
   }, [videoDuration]);
 
   if (fromStories) return <Navigate to="/embed-studio/preview" replace />;
-  if (!completed && !devStep && (!selectedThumbnail || !description || !title)) {
+  // The same guard as Details (no picked upload behind it: back to the start).
+  // Not the title or description: this page opens from its tile on Details,
+  // often before either is typed, and asking for them here sent the creator
+  // back to step 1 instead (2026-12-09). Review still asks for both.
+  if (!completed && !devStep && !selectedThumbnail) {
     return <Navigate to="/embed-studio" replace />;
   }
 
