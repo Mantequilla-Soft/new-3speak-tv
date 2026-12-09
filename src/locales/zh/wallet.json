@@ -12,6 +12,7 @@
     "mine": "我的钱包",
     "ofUser": "{{user}} 的钱包"
   },
+  "coinMenu": "{{coin}} 操作",
   "assets": "资产",
   "transfer": "转账",
   "transferModal": {

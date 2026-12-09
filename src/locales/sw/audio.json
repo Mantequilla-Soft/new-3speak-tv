@@ -332,7 +332,9 @@
       "thumbAlt": "Picha ndogo ya albamu",
       "removeThumb": "Ondoa picha ndogo",
       "creating": "Inaunda…",
-      "create": "Unda"
+      "create": "Unda",
+      "pick": "Chagua orodha ya kucheza",
+      "requiredError": "Albamu inahitaji orodha ya kucheza: chagua moja au unda mpya."
     },
     "thumb": {
       "uploading": "Inapakia…",
@@ -366,7 +368,8 @@
       "pplDesc": "Programu ya 3Speak inakulipa kwa kila usikilizaji katika maisha yote ya wimbo. Zawadi za chapisho huenda kwa @{{account}}.",
       "adsTitle": "Matangazo kwenye sauti hii",
       "adsHint": "Ujumbe mfupi wa mdhamini unaosomwa kwa sauti unaweza kucheza wakati wa sauti hii, na unapata sehemu. Huanza na mpangilio wa akaunti yako; ubadilishe hapa kwa upakiaji huu tu.",
-      "adsSpoken": "Ujumbe wa mdhamini unaosomwa kwa sauti ndani ya sauti hii"
+      "adsSpoken": "Ujumbe wa mdhamini unaosomwa kwa sauti ndani ya sauti hii",
+      "fitHint": "Chapisho moja lina faili moja, albamu mbili au zaidi."
     },
     "reward": {
       "distribution": "Mgawanyo wa zawadi",

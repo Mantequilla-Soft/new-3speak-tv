@@ -515,5 +515,9 @@
     "emptyScheduledSub": "已开放但尚未开播的房间会显示在这里。",
     "standby": "待机",
     "emptyStandby": "目前没有待机中的房间。"
+  },
+  "createMode": {
+    "solo": "单人",
+    "group": "群组"
   }
 }

@@ -237,6 +237,34 @@
       "short": "쇼츠",
       "story": "스토리 (24시간)",
       "detectedShort": "세로이고 충분히 짧아서 쇼츠로 게시됩니다. 일반 동영상으로 올리려면 동영상을 선택하세요."
+    },
+    "type": {
+      "title": "무엇을 게시하시나요?",
+      "videoSub": "채널용 일반 동영상",
+      "shortSub": "세로, 최대 {{max}}",
+      "storySub": "24시간 동안 쇼츠 피드 맨 앞에 표시",
+      "looksLikeShort": "쇼츠처럼 보입니다. 쇼츠로 게시할까요?",
+      "postAsShort": "쇼츠로 게시"
+    },
+    "chooseFileAs": {
+      "video": "동영상 파일 선택",
+      "short": "쇼츠 파일 선택",
+      "story": "스토리 파일 선택"
+    },
+    "dragHintAs": {
+      "video": "클릭해서 찾아보거나 동영상을 여기로 끌어다 놓으세요",
+      "short": "클릭해서 찾아보거나 쇼츠를 여기로 끌어다 놓으세요",
+      "story": "클릭해서 찾아보거나 스토리를 여기로 끌어다 놓으세요"
+    },
+    "pickOrRecordAs": {
+      "video": "동영상 선택 또는 녹화",
+      "short": "쇼츠 선택 또는 녹화",
+      "story": "스토리 선택 또는 녹화"
+    },
+    "selectFileAs": {
+      "video": "동영상 선택",
+      "short": "쇼츠 선택",
+      "story": "스토리 선택"
     }
   },
   "details": {

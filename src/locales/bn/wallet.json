@@ -12,6 +12,7 @@
     "mine": "আমার ওয়ালেট",
     "ofUser": "{{user}}-এর ওয়ালেট"
   },
+  "coinMenu": "{{coin}} অ্যাকশন",
   "assets": "সম্পদ",
   "transfer": "ট্রান্সফার",
   "transferModal": {

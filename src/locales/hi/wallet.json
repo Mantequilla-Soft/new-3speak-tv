@@ -12,6 +12,7 @@
     "mine": "मेरा वॉलेट",
     "ofUser": "{{user}} का वॉलेट"
   },
+  "coinMenu": "{{coin}} कार्रवाइयाँ",
   "assets": "एसेट्स",
   "transfer": "ट्रांसफ़र",
   "transferModal": {

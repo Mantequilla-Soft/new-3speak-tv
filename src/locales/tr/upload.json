@@ -237,6 +237,34 @@
       "short": "Shorts",
       "story": "Hikâye (24 sa)",
       "detectedShort": "Dikey ve yeterince kısa, bu yüzden Shorts olarak yayınlanır. Normal video olarak paylaşmak için Video'yu seç."
+    },
+    "type": {
+      "title": "Ne paylaşıyorsun?",
+      "videoSub": "Kanalın için normal bir video",
+      "shortSub": "Dikey, en fazla {{max}}",
+      "storySub": "24 saat boyunca Shorts akışının başında",
+      "looksLikeShort": "Bu bir Shorts gibi görünüyor. Shorts olarak paylaşılsın mı?",
+      "postAsShort": "Shorts olarak paylaş"
+    },
+    "chooseFileAs": {
+      "video": "Video dosyası seç",
+      "short": "Shorts dosyası seç",
+      "story": "Hikâye dosyası seç"
+    },
+    "dragHintAs": {
+      "video": "Göz atmak için tıkla ya da videonu buraya sürükle",
+      "short": "Göz atmak için tıkla ya da Shorts'unu buraya sürükle",
+      "story": "Göz atmak için tıkla ya da Hikâyeni buraya sürükle"
+    },
+    "pickOrRecordAs": {
+      "video": "Video seç ya da kaydet",
+      "short": "Shorts seç ya da kaydet",
+      "story": "Hikâye seç ya da kaydet"
+    },
+    "selectFileAs": {
+      "video": "Video seç",
+      "short": "Shorts seç",
+      "story": "Hikâye seç"
     }
   },
   "details": {

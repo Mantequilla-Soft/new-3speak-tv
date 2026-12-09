@@ -519,5 +519,9 @@
     "emptyScheduledSub": "Le stanze aperte ma non ancora in diretta compaiono qui.",
     "standby": "In attesa",
     "emptyStandby": "Nessuna stanza è in attesa in questo momento."
+  },
+  "createMode": {
+    "solo": "Solo",
+    "group": "Gruppo"
   }
 }

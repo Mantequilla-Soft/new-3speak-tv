@@ -12,6 +12,7 @@
     "mine": "Мій гаманець",
     "ofUser": "Гаманець {{user}}"
   },
+  "coinMenu": "Дії з {{coin}}",
   "assets": "Активи",
   "transfer": "Переказ",
   "transferModal": {

@@ -519,5 +519,9 @@
     "emptyScheduledSub": "Les salons ouverts mais pas encore en direct apparaissent ici.",
     "standby": "En attente",
     "emptyStandby": "Aucune salle n'est en attente pour le moment."
+  },
+  "createMode": {
+    "solo": "Solo",
+    "group": "Groupe"
   }
 }

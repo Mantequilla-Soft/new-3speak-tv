@@ -237,6 +237,34 @@
       "short": "Short",
       "story": "Story (24h)",
       "detectedShort": "Patayo at sapat na maikli, kaya lalabas ito bilang Short. Piliin ang Video para i-post ito bilang regular na video."
+    },
+    "type": {
+      "title": "Ano ang ipo-post mo?",
+      "videoSub": "Isang regular na video para sa channel mo",
+      "shortSub": "Patayo, hanggang {{max}}",
+      "storySub": "Nasa unahan ng Shorts feed sa loob ng 24 oras",
+      "looksLikeShort": "Mukhang Short ito. I-post bilang Short?",
+      "postAsShort": "I-post bilang Short"
+    },
+    "chooseFileAs": {
+      "video": "Pumili ng video file",
+      "short": "Pumili ng Short file",
+      "story": "Pumili ng Story file"
+    },
+    "dragHintAs": {
+      "video": "I-click para mag-browse, o i-drag dito ang video mo",
+      "short": "I-click para mag-browse, o i-drag dito ang Short mo",
+      "story": "I-click para mag-browse, o i-drag dito ang Story mo"
+    },
+    "pickOrRecordAs": {
+      "video": "Pumili o mag-record ng video",
+      "short": "Pumili o mag-record ng Short",
+      "story": "Pumili o mag-record ng Story"
+    },
+    "selectFileAs": {
+      "video": "Pumili ng video",
+      "short": "Pumili ng Short",
+      "story": "Pumili ng Story"
     }
   },
   "details": {

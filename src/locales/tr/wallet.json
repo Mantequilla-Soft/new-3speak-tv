@@ -12,6 +12,7 @@
     "mine": "Cüzdanım",
     "ofUser": "{{user}} cüzdanı"
   },
+  "coinMenu": "{{coin}} işlemleri",
   "assets": "Varlıklar",
   "transfer": "Transfer",
   "transferModal": {

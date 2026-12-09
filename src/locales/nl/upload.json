@@ -237,6 +237,34 @@
       "short": "Short",
       "story": "Story (24 u)",
       "detectedShort": "Verticaal en kort genoeg, dus het gaat als Short online. Kies Video om het als gewone video te plaatsen."
+    },
+    "type": {
+      "title": "Wat ga je plaatsen?",
+      "videoSub": "Een gewone video voor je kanaal",
+      "shortSub": "Verticaal, tot {{max}}",
+      "storySub": "Staat 24 uur bovenaan de Shorts-feed",
+      "looksLikeShort": "Dit lijkt op een Short. Als Short plaatsen?",
+      "postAsShort": "Plaatsen als Short"
+    },
+    "chooseFileAs": {
+      "video": "Kies een videobestand",
+      "short": "Kies een Short-bestand",
+      "story": "Kies een Story-bestand"
+    },
+    "dragHintAs": {
+      "video": "Klik om te bladeren of sleep je video hierheen",
+      "short": "Klik om te bladeren of sleep je Short hierheen",
+      "story": "Klik om te bladeren of sleep je Story hierheen"
+    },
+    "pickOrRecordAs": {
+      "video": "Kies of neem een video op",
+      "short": "Kies of neem een Short op",
+      "story": "Kies of neem een Story op"
+    },
+    "selectFileAs": {
+      "video": "Selecteer een video",
+      "short": "Selecteer een Short",
+      "story": "Selecteer een Story"
     }
   },
   "details": {

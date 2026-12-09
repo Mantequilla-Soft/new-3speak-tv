@@ -12,6 +12,7 @@
     "mine": "Mój portfel",
     "ofUser": "Portfel {{user}}"
   },
+  "coinMenu": "Akcje: {{coin}}",
   "assets": "Aktywa",
   "transfer": "Przelew",
   "transferModal": {

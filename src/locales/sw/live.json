@@ -517,5 +517,9 @@
     "emptyScheduledSub": "Vyumba vilivyo wazi lakini bado si mubashara huonekana hapa.",
     "standby": "Inasubiri",
     "emptyStandby": "Hakuna chumba kinachosubiri sasa hivi."
+  },
+  "createMode": {
+    "solo": "Peke yako",
+    "group": "Kikundi"
   }
 }

@@ -515,5 +515,9 @@
     "emptyScheduledSub": "열려 있지만 아직 라이브가 아닌 방이 여기에 표시돼요.",
     "standby": "대기 중",
     "emptyStandby": "지금 대기 중인 방이 없습니다."
+  },
+  "createMode": {
+    "solo": "솔로",
+    "group": "그룹"
   }
 }

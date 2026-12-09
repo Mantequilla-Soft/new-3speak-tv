@@ -237,6 +237,34 @@
       "short": "Short",
       "story": "Story (24 h)",
       "detectedShort": "Verticale et assez courte, elle part donc en Short. Choisis Vidéo pour la publier comme une vidéo classique."
+    },
+    "type": {
+      "title": "Que publies-tu ?",
+      "videoSub": "Une vidéo classique pour ta chaîne",
+      "shortSub": "Verticale, jusqu'à {{max}}",
+      "storySub": "En tête du fil Shorts pendant 24 heures",
+      "looksLikeShort": "Ça ressemble à un Short. Le publier en Short ?",
+      "postAsShort": "Publier en Short"
+    },
+    "chooseFileAs": {
+      "video": "Choisir un fichier vidéo",
+      "short": "Choisir un fichier Short",
+      "story": "Choisir un fichier Story"
+    },
+    "dragHintAs": {
+      "video": "Clique pour parcourir ou glisse ta vidéo ici",
+      "short": "Clique pour parcourir ou glisse ton Short ici",
+      "story": "Clique pour parcourir ou glisse ta Story ici"
+    },
+    "pickOrRecordAs": {
+      "video": "Choisir ou enregistrer une vidéo",
+      "short": "Choisir ou enregistrer un Short",
+      "story": "Choisir ou enregistrer une Story"
+    },
+    "selectFileAs": {
+      "video": "Sélectionner une vidéo",
+      "short": "Sélectionner un Short",
+      "story": "Sélectionner une Story"
     }
   },
   "details": {

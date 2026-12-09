@@ -521,5 +521,9 @@
     "emptyScheduledSub": "Pokoje otwarte, ale jeszcze nie na żywo, pojawiają się tutaj.",
     "standby": "W gotowości",
     "emptyStandby": "Żaden pokój nie jest teraz w gotowości."
+  },
+  "createMode": {
+    "solo": "Solo",
+    "group": "Grupa"
   }
 }

@@ -12,6 +12,7 @@
     "mine": "Mon portefeuille",
     "ofUser": "Portefeuille de {{user}}"
   },
+  "coinMenu": "Actions {{coin}}",
   "assets": "Actifs",
   "transfer": "Transférer",
   "transferModal": {

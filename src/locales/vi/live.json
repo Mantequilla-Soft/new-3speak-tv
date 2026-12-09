@@ -515,5 +515,9 @@
     "emptyScheduledSub": "Các phòng đang mở nhưng chưa phát trực tiếp sẽ hiện ở đây.",
     "standby": "Chờ",
     "emptyStandby": "Hiện không có phòng nào đang chờ."
+  },
+  "createMode": {
+    "solo": "Đơn",
+    "group": "Nhóm"
   }
 }

@@ -517,5 +517,9 @@
     "emptyScheduledSub": "Açık ama henüz canlı olmayan odalar burada görünür.",
     "standby": "Beklemede",
     "emptyStandby": "Şu anda beklemede olan oda yok."
+  },
+  "createMode": {
+    "solo": "Solo",
+    "group": "Grup"
   }
 }

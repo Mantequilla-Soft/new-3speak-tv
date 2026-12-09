@@ -12,6 +12,7 @@
     "mine": "Ví của tôi",
     "ofUser": "Ví của {{user}}"
   },
+  "coinMenu": "Thao tác {{coin}}",
   "assets": "Tài sản",
   "transfer": "Chuyển",
   "transferModal": {

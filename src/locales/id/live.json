@@ -515,5 +515,9 @@
     "emptyScheduledSub": "Ruang yang sudah terbuka tetapi belum live muncul di sini.",
     "standby": "Siaga",
     "emptyStandby": "Tidak ada ruang yang sedang siaga saat ini."
+  },
+  "createMode": {
+    "solo": "Solo",
+    "group": "Grup"
   }
 }

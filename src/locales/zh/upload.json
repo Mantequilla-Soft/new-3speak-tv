@@ -237,6 +237,34 @@
       "short": "短视频",
       "story": "快拍(24小时)",
       "detectedShort": "竖屏且足够短，因此将作为短视频发布。选择“视频”可作为普通视频发布。"
+    },
+    "type": {
+      "title": "你要发布什么？",
+      "videoSub": "发到你频道的普通视频",
+      "shortSub": "竖屏，最长 {{max}}",
+      "storySub": "在短视频信息流顶部展示 24 小时",
+      "looksLikeShort": "这看起来像短视频。要作为短视频发布吗？",
+      "postAsShort": "作为短视频发布"
+    },
+    "chooseFileAs": {
+      "video": "选择视频文件",
+      "short": "选择短视频文件",
+      "story": "选择快拍文件"
+    },
+    "dragHintAs": {
+      "video": "点击浏览，或把视频拖到这里",
+      "short": "点击浏览，或把短视频拖到这里",
+      "story": "点击浏览，或把快拍拖到这里"
+    },
+    "pickOrRecordAs": {
+      "video": "选择或录制视频",
+      "short": "选择或录制短视频",
+      "story": "选择或录制快拍"
+    },
+    "selectFileAs": {
+      "video": "选择视频",
+      "short": "选择短视频",
+      "story": "选择快拍"
     }
   },
   "details": {

@@ -517,5 +517,9 @@
     "emptyScheduledSub": "Räume, die offen, aber noch nicht live sind, erscheinen hier.",
     "standby": "Standby",
     "emptyStandby": "Gerade ist kein Raum im Standby."
+  },
+  "createMode": {
+    "solo": "Solo",
+    "group": "Gruppe"
   }
 }

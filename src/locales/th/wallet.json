@@ -12,6 +12,7 @@
     "mine": "กระเป๋าเงินของฉัน",
     "ofUser": "กระเป๋าเงินของ {{user}}"
   },
+  "coinMenu": "การทำงานของ {{coin}}",
   "assets": "สินทรัพย์",
   "transfer": "โอน",
   "transferModal": {

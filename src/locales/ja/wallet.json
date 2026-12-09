@@ -12,6 +12,7 @@
     "mine": "マイウォレット",
     "ofUser": "{{user}} のウォレット"
   },
+  "coinMenu": "{{coin}} の操作",
   "assets": "資産",
   "transfer": "送金",
   "transferModal": {

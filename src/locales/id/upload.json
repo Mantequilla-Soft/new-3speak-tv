@@ -237,6 +237,34 @@
       "short": "Shorts",
       "story": "Story (24 jam)",
       "detectedShort": "Vertikal dan cukup pendek, jadi tayang sebagai Shorts. Pilih Video untuk mempostingnya sebagai video biasa."
+    },
+    "type": {
+      "title": "Apa yang kamu posting?",
+      "videoSub": "Video biasa untuk kanalmu",
+      "shortSub": "Vertikal, hingga {{max}}",
+      "storySub": "Di urutan teratas feed Shorts selama 24 jam",
+      "looksLikeShort": "Ini terlihat seperti Shorts. Posting sebagai Shorts?",
+      "postAsShort": "Posting sebagai Shorts"
+    },
+    "chooseFileAs": {
+      "video": "Pilih file video",
+      "short": "Pilih file Shorts",
+      "story": "Pilih file Story"
+    },
+    "dragHintAs": {
+      "video": "Klik untuk menjelajah, atau seret videomu ke sini",
+      "short": "Klik untuk menjelajah, atau seret Shorts-mu ke sini",
+      "story": "Klik untuk menjelajah, atau seret Story-mu ke sini"
+    },
+    "pickOrRecordAs": {
+      "video": "Pilih atau rekam video",
+      "short": "Pilih atau rekam Shorts",
+      "story": "Pilih atau rekam Story"
+    },
+    "selectFileAs": {
+      "video": "Pilih video",
+      "short": "Pilih Shorts",
+      "story": "Pilih Story"
     }
   },
   "details": {

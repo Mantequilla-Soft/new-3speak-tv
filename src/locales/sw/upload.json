@@ -237,6 +237,34 @@
       "short": "Short",
       "story": "Hadithi (saa 24)",
       "detectedShort": "Ni wima na fupi vya kutosha, kwa hiyo itatoka kama Short. Chagua Video kuichapisha kama video ya kawaida."
+    },
+    "type": {
+      "title": "Unachapisha nini?",
+      "videoSub": "Video ya kawaida kwa chaneli yako",
+      "shortSub": "Wima, hadi {{max}}",
+      "storySub": "Inaongoza mlisho wa Shorts kwa saa 24",
+      "looksLikeShort": "Hii inaonekana kama Short. Ichapishe kama Short?",
+      "postAsShort": "Chapisha kama Short"
+    },
+    "chooseFileAs": {
+      "video": "Chagua faili la video",
+      "short": "Chagua faili la Short",
+      "story": "Chagua faili la Hadithi"
+    },
+    "dragHintAs": {
+      "video": "Bofya kuvinjari, au buruta video yako hapa",
+      "short": "Bofya kuvinjari, au buruta Short yako hapa",
+      "story": "Bofya kuvinjari, au buruta Hadithi yako hapa"
+    },
+    "pickOrRecordAs": {
+      "video": "Chagua au rekodi video",
+      "short": "Chagua au rekodi Short",
+      "story": "Chagua au rekodi Hadithi"
+    },
+    "selectFileAs": {
+      "video": "Chagua video",
+      "short": "Chagua Short",
+      "story": "Chagua Hadithi"
     }
   },
   "details": {

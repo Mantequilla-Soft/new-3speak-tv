@@ -343,7 +343,9 @@
       "thumbAlt": "Miniatura del álbum",
       "removeThumb": "Quitar miniatura",
       "creating": "Creando…",
-      "create": "Crear"
+      "create": "Crear",
+      "pick": "Elige una playlist",
+      "requiredError": "Un álbum necesita una playlist: elige una o crea una nueva."
     },
     "thumb": {
       "uploading": "Subiendo…",
@@ -378,7 +380,8 @@
       "pplDesc": "Un programa de 3Speak te paga por cada escucha durante toda la vida de la pista. Las recompensas de la publicación van a @{{account}}.",
       "adsTitle": "Anuncios en este audio",
       "adsHint": "Un breve mensaje hablado de un patrocinador puede sonar durante este audio, y recibes una parte. Empieza con la configuración de tu cuenta; cámbialo aquí solo para esta subida.",
-      "adsSpoken": "Mensaje de patrocinio hablado en este audio"
+      "adsSpoken": "Mensaje de patrocinio hablado en este audio",
+      "fitHint": "Una publicación individual tiene un archivo; un álbum, dos o más."
     },
     "reward": {
       "distribution": "Distribución de recompensas",

@@ -515,5 +515,9 @@
     "emptyScheduledSub": "開いているけれどまだライブではないルームがここに表示されます。",
     "standby": "待機中",
     "emptyStandby": "現在待機中のルームはありません。"
+  },
+  "createMode": {
+    "solo": "ソロ",
+    "group": "グループ"
   }
 }

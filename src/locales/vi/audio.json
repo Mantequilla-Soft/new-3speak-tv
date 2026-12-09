@@ -321,7 +321,9 @@
       "thumbAlt": "Hình thu nhỏ album",
       "removeThumb": "Gỡ hình thu nhỏ",
       "creating": "Đang tạo…",
-      "create": "Tạo"
+      "create": "Tạo",
+      "pick": "Chọn danh sách phát",
+      "requiredError": "Album cần một danh sách phát: hãy chọn hoặc tạo mới."
     },
     "thumb": {
       "uploading": "Đang tải lên…",
@@ -354,7 +356,8 @@
       "pplDesc": "Một chương trình của 3Speak trả bạn theo từng lượt nghe trong suốt vòng đời của bản nhạc. Phần thưởng bài đăng được chuyển cho @{{account}}.",
       "adsTitle": "Quảng cáo trong âm thanh này",
       "adsHint": "Một thông điệp ngắn được đọc từ nhà tài trợ có thể phát trong âm thanh này, và bạn nhận một phần doanh thu. Mặc định theo cài đặt tài khoản; đổi ở đây chỉ cho lượt tải lên này.",
-      "adsSpoken": "Thông điệp tài trợ đọc trong âm thanh này"
+      "adsSpoken": "Thông điệp tài trợ đọc trong âm thanh này",
+      "fitHint": "Bài đăng đơn chứa một tệp, album chứa hai tệp trở lên."
     },
     "reward": {
       "distribution": "Phân chia phần thưởng",

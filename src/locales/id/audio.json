@@ -321,7 +321,9 @@
       "thumbAlt": "Thumbnail album",
       "removeThumb": "Hapus thumbnail",
       "creating": "Membuat…",
-      "create": "Buat"
+      "create": "Buat",
+      "pick": "Pilih playlist",
+      "requiredError": "Album memerlukan playlist: pilih satu atau buat yang baru."
     },
     "thumb": {
       "uploading": "Mengunggah…",
@@ -354,7 +356,8 @@
       "pplDesc": "Program 3Speak membayarmu per dengar sepanjang umur lagu. Reward postingan masuk ke @{{account}}.",
       "adsTitle": "Iklan di audio ini",
       "adsHint": "Pesan sponsor singkat bersuara bisa diputar selama audio ini, dan kamu dapat bagian. Mengikuti pengaturan akunmu; ubah di sini hanya untuk unggahan ini.",
-      "adsSpoken": "Pesan sponsor bersuara di audio ini"
+      "adsSpoken": "Pesan sponsor bersuara di audio ini",
+      "fitHint": "Postingan tunggal berisi satu file, album dua atau lebih."
     },
     "reward": {
       "distribution": "Distribusi reward",

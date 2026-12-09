@@ -12,6 +12,7 @@
     "mine": "Minha carteira",
     "ofUser": "Carteira de {{user}}"
   },
+  "coinMenu": "Ações de {{coin}}",
   "assets": "Ativos",
   "transfer": "Transferir",
   "transferModal": {

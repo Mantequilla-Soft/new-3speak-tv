@@ -517,5 +517,9 @@
     "emptyScheduledSub": "Lumalabas dito ang mga room na bukas pero hindi pa live.",
     "standby": "Naka-standby",
     "emptyStandby": "Walang room na naka-standby ngayon."
+  },
+  "createMode": {
+    "solo": "Solo",
+    "group": "Grupo"
   }
 }
