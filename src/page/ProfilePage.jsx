@@ -1003,9 +1003,9 @@ function ProfilePage({ user: userProp }) {
             <ProfileEmptyState kind="shorts" isOwnProfile={isOwn} username={user} />
           ) : (
             <>
-              {/* The channel's series of Shorts (lib/series.js), for visitors:
-                  the owner's Shorts never had the shelf. */}
-              {!isOwn && <ChannelSeries owner={user} playlists={playlists} isOwnProfile={false} />}
+              {/* The channel's series of Shorts (lib/series.js); the owner also
+                  gets the button to start a new series. */}
+              <ChannelSeries owner={user} playlists={playlists} isOwnProfile={isOwn} />
               <Card3 windowed videos={shortsVideos} loading={isFetchingNextShortsPage} linkPrefix="/shorts" linkQuery={`&user=${user}`} getViewCount={getViewCount} shortsGrid />
             </>
           )
@@ -1021,8 +1021,8 @@ function ProfilePage({ user: userProp }) {
           )
         ) : show === "supports" ? (
           <>
-            {/* Points supporters: on a visitor's view of the channel only. */}
-            {!isOwn && <PointsSupporters channel={user} />}
+            {/* Points supporters: shown to visitors and to the owner. */}
+            <PointsSupporters channel={user} />
             <SupportersList user={user} isOwnProfile={isOwn} />
           </>
         ) : show === "streams" ? (

@@ -59,12 +59,13 @@ vi.mock('../../../src/components/memberships/MembersWall', () => ({ default: () 
 vi.mock('../../../src/page/Curation', () => ({ CurationView: () => <p>curation view</p> }))
 vi.mock('../../../src/components/CreatorStats/CreatorStats', () => ({ default: () => <p>analytics view</p> }))
 vi.mock('../../../src/components/CommentInbox/CommentInbox', () => ({ default: () => <p>comment inbox</p> }))
+vi.mock('../../../src/components/Supporters/PointsSupporters', () => ({ default: ({ channel }) => <p>points supporters of {channel}</p> }))
 for (const p of [
   'Cards/Card3', 'Cards/CardSkeleton', 'Cards/WatchedPlaylistCard', 'Cards/WatchLaterPlaylistCard',
   'Userprofilepage/Follower', 'Userprofilepage/ProfileSkeleton', 'Userprofilepage/SocialLinks',
   'Userprofilepage/ProfileEmptyState', 'Episodes/ChannelSeries', 'tip-reward/TipModal',
   'Spotlight/SpotlightEditor', 'Premiere/UpcomingPremieres', 'LeaderboardBadges/LeaderboardBadges',
-  'Supporters/SupportersList', 'Supporters/PointsSupporters', 'Shop/ShopDialog', 'HiveBadges/HiveBadges',
+  'Supporters/SupportersList', 'Shop/ShopDialog', 'HiveBadges/HiveBadges',
   'ProfileHeader/ProfileStats', 'Collabs/CollabInvites', 'WelcomePrompt/ProfileEditModal',
   'modal/EditVideoHintModal', 'PlaylistTypePicker/PlaylistTypePicker',
 ]) vi.doMock(`../../../src/components/${p}`, () => ({ default: () => null }))
@@ -207,6 +208,11 @@ describe('your own channel', () => {
     expect(within(actions).queryByRole('button', { name: 'Tip' })).toBeNull()
     expect(within(actions).queryByRole('button', { name: 'Message' })).toBeNull()
     expect(inProgressCalls().length).toBeGreaterThan(0)
+  })
+
+  it('Supporters shows the points supporters to the owner too', async () => {
+    own('/profile?tab=supporters')
+    expect(await screen.findByText('points supporters of badadib')).toBeInTheDocument()
   })
 
   it('Playlists has Create Playlist', async () => {
