@@ -127,7 +127,6 @@ import StartPrompt from "./components/StartPrompt/StartPrompt";
 const InviteLinks = lazyRoute(() => import("./page/Invite/InviteLinks"), "./page/Invite/InviteLinks");
 const Advertise = lazyRoute(() => import("./page/Advertise"), "./page/Advertise");
 const Legal = lazyRoute(() => import("./page/Legal"), "./page/Legal");
-const LoginNew = lazyRoute(() => import("./page/Login/LoginNew"), "./page/Login/LoginNew");
 const ManteAuthCallback = lazyRoute(() => import("./page/Login/ManteAuthCallback"), "./page/Login/ManteAuthCallback");
 const TipPopup = lazyRoute(() => import("./page/TipPopup"), "./page/TipPopup");
 const NewVideos = lazyRoute(() => import("./page/NewVideos"), "./page/NewVideos");
@@ -514,7 +513,7 @@ function App() {
     if (!location) return;
     const path = `${location.pathname}${location.search || ''}`;
     // don't overwrite when on login or auth callback routes
-    if (path.startsWith('/login') || path.startsWith('/auth/callback') || path.startsWith('/newlogin')) return;
+    if (path.startsWith('/login') || path.startsWith('/auth/callback')) return;
     try {
       sessionStorage.setItem('preLoginPath', path);
     } catch {
@@ -925,7 +924,6 @@ function App() {
                <Route path="/auth/callback" element={<AuthCallback />} />
               <Route path="/callback" element={<ManteAuthCallback />} />
               {/* <Route path="/email" element={<Email/>} />  */}
-              <Route path="/newlogin" element={<LoginNew />} />
               {/* Legacy /studio retired — redirect to the embed-studio non-short uploader.
                   The embed-studio defaults to non-short mode when no ?from=stories|shorts
                   query string is present, which is the case for these plain redirects. */}
