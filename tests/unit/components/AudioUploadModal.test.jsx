@@ -5,6 +5,9 @@
 //    and the edited MP3 that comes back (audio-editor-result) takes the place of
 //    that track's audio, marked "Edited"; audio made in the editor from the share
 //    menu arrives as a new, edited track
+//  - the mode starts from the track count (one = standalone post, more =
+//    album) and is a field on the step after the source; the playlist is a
+//    field on the review step, required for an album only
 //  - the chosen playlist's cover starts as the post cover and follows the
 //    playlist until the creator picks, designs or clears one; track covers are
 //    left to fall back to the playlist art
@@ -98,12 +101,14 @@ const aioha = await import('../../../src/hive-api/aioha')
 const { uploadThumbnail } = await import('../../../src/utils/uploadThumbnail')
 const { useAppStore } = await import('../../../src/lib/store')
 const { default: AudioUploadModal } = await import('../../../src/components/AudioUploadModal/AudioUploadModal.jsx')
+const { modeForTracks, modeFits } = await import('../../../src/components/AudioUploadModal/publishMode.js')
 const { publishAudiogramShorts } = await import('../../../src/utils/audiogramShorts')
 const { markImportPublished } = await import('../../../src/lib/youtubeImport')
 const { saveScheduledPost } = await import('../../../src/utils/scheduledPosts')
 const { uploadAudioTo3Speak } = await import('../../../src/utils/audioUpload')
 const { reportClientError } = await import('../../../src/utils/reportClientError')
 const derived = await import('../../../src/lib/derived')
+const { default: axios } = await import('axios')
 
 // jsdom reads no media: every <audio> reports m.duration as soon as it gets a src.
 let savedSrc
@@ -173,19 +178,34 @@ const next = (user) => user.click(screen.getByRole('button', { name: /Next/ }))
 const back = (user) => user.click(screen.getByRole('button', { name: /Back/ }))
 // The category has no default: the uploader picks one before Next works.
 const pickKind = (user, name = 'Podcast') => user.click(screen.getAllByRole('radio', { name })[0])
+// Each track card on the tracks step gets its category
+const pickEachKind = async (user, name) => {
+  for (const h of document.querySelectorAll('.audio-upload-track-head')) await user.click(within(h.closest('.audio-upload-title-card')).getByRole('radio', { name }))
+}
 const row = (name) => screen.getByText(name).closest('.audio-upload-track-row')
 const cover = () => document.querySelector('.audio-upload-post-form .audio-upload-album-thumb')
 
-// source -> mode (Standalone post) -> playlist (name) -> post; the modes and the
-// playlists are choice cards (role "radio")
+// The playlist field on the review step: one select
+const playlistSelect = () => screen.getByRole('combobox', { name: /^Playlist/ })
+const pickPlaylist = (user, name) => user.selectOptions(playlistSelect(), name)
+// One track: source -> post (a standalone post by default). A playlist is
+// picked on the review step, then Back to the post.
 async function toPostStep(user, playlistName) {
-  await next(user)
-  await user.click(screen.getByRole('radio', { name: /Standalone post/ }))
-  await next(user)
-  if (playlistName) await user.click(screen.getByRole('radio', { name: new RegExp(playlistName) }))
   await next(user)
   await screen.findByPlaceholderText('Title (required)')
   await pickKind(user)
+  if (playlistName) {
+    await next(user)
+    await pickPlaylist(user, playlistName)
+    await back(user)
+    await screen.findByPlaceholderText('Title (required)')
+  }
+}
+// Snap comments: picked in the mode field on the step after the source, which
+// then is the tracks step
+async function toSnapTracks(user) {
+  await next(user)
+  await user.click(screen.getByRole('tab', { name: /Snap comments/ }))
 }
 
 const result = (detail) => act(async () => {
@@ -255,9 +275,6 @@ describe('AudioUploadModal: Edit audio', () => {
     const { user } = openModal()
     await addFile(user)
     await next(user)
-    await user.click(screen.getByRole('radio', { name: /Standalone post/ }))
-    await next(user)
-    await next(user)
     await screen.findByPlaceholderText('Title (required)')
     expect(screen.getByText('Pick a category so your audio shows up on the right tab.')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Next/ })).toBeDisabled()
@@ -269,10 +286,7 @@ describe('AudioUploadModal: Edit audio', () => {
   it('snap comments: every track needs its category before review', async () => {
     const { user } = openModal()
     await addFile(user)
-    await next(user)
-    await user.click(screen.getByRole('radio', { name: /Snap comments/ }))
-    await next(user)
-    await next(user) // tracks
+    await toSnapTracks(user) // tracks
     expect(screen.getByRole('button', { name: /Next/ })).toBeDisabled()
     await pickKind(user, 'Music')
     expect(screen.getByRole('button', { name: /Next/ })).toBeEnabled()
@@ -286,12 +300,152 @@ describe('AudioUploadModal: Edit audio', () => {
   })
 })
 
+describe('modeForTracks / modeFits', () => {
+  it('one track is a standalone post, more are an album', () => {
+    expect(modeForTracks(0)).toBe('single')
+    expect(modeForTracks(1)).toBe('single')
+    expect(modeForTracks(2)).toBe('album')
+    expect(modeForTracks(5)).toBe('album')
+  })
+
+  it('keeps a picked mode while the track count allows it', () => {
+    expect(modeForTracks(3, 'snaps')).toBe('snaps')
+    expect(modeForTracks(1, 'snaps')).toBe('snaps')
+    expect(modeForTracks(1, 'single')).toBe('single')
+    expect(modeForTracks(2, 'single')).toBe('album')
+    expect(modeForTracks(1, 'album')).toBe('single')
+  })
+
+  it('a standalone post holds exactly one track, an album two or more', () => {
+    expect(modeFits('single', 1)).toBe(true)
+    expect(modeFits('single', 2)).toBe(false)
+    expect(modeFits('album', 1)).toBe(false)
+    expect(modeFits('album', 2)).toBe(true)
+    expect(modeFits('snaps', 1)).toBe(true)
+    expect(modeFits('snaps', 0)).toBe(false)
+  })
+})
+
+describe('AudioUploadModal: the mode follows the tracks, the playlist is on the review step', () => {
+  const steps = () => [...document.querySelectorAll('.audio-upload-step-label')].map((el) => el.textContent)
+  const modeTab = (name) => screen.getByRole('tab', { name: new RegExp(name) })
+
+  it('one track: a standalone post in three steps, the mode a field on the post step', async () => {
+    const { user } = openModal()
+    await addFile(user)
+    expect(steps()).toEqual(['Source', 'Post', 'Review'])
+    expect(screen.getByRole('button', { name: 'Next: Post' })).toBeInTheDocument()
+    await next(user)
+    await screen.findByPlaceholderText('Title (required)')
+    expect(modeTab('Standalone post')).toHaveAttribute('aria-selected', 'true')
+    expect(modeTab('Album post')).toBeDisabled()
+    expect(screen.getByText('A standalone post holds one file, an album two or more.')).toBeInTheDocument()
+  })
+
+  it('two tracks: an album (main post, tracks, review); switching to snaps stays on this step', async () => {
+    const { user } = openModal()
+    await addFile(user, 'One.wav')
+    await addFile(user, 'Two.wav')
+    expect(steps()).toEqual(['Source', 'Main post', 'Tracks', 'Review'])
+    await next(user)
+    expect(modeTab('Album post')).toHaveAttribute('aria-selected', 'true')
+    expect(modeTab('Standalone post')).toBeDisabled()
+    await user.click(modeTab('Snap comments'))
+    expect(steps()).toEqual(['Source', 'Tracks', 'Review'])
+    expect(screen.getByPlaceholderText('Shared description (optional)')).toBeInTheDocument()
+    expect(modeTab('Snap comments')).toHaveAttribute('aria-selected', 'true')
+    // Back goes to the source, and the picked mode stays
+    await back(user)
+    expect(screen.getByRole('button', { name: 'Next: Tracks' })).toBeInTheDocument()
+  })
+
+  it('a picked mode stays when a track is added; an untouched one follows the count', async () => {
+    const { user } = openModal()
+    await addFile(user, 'One.wav')
+    await addFile(user, 'Two.wav')
+    expect(screen.getByRole('button', { name: 'Next: Main post' })).toBeInTheDocument()
+    await user.click(within(row('Two.wav')).getByRole('button', { name: /Remove/ }))
+    expect(screen.getByRole('button', { name: 'Next: Post' })).toBeInTheDocument()
+    await next(user)
+    await user.click(modeTab('Snap comments'))
+    await back(user)
+    await addFile(user, 'Three.wav')
+    expect(screen.getByRole('button', { name: 'Next: Tracks' })).toBeInTheDocument()
+  })
+
+  it('a standalone post: the playlist is optional, Publish works without one', async () => {
+    const { user } = openModal()
+    await addFile(user)
+    await toPostStep(user, null)
+    await next(user) // review
+    expect(playlistSelect()).toHaveValue('')
+    expect(within(playlistSelect()).getByRole('option', { name: 'No playlist' })).toBeInTheDocument()
+    expect(screen.queryByText(/An album needs a playlist/)).toBeNull()
+    expect(screen.getByRole('button', { name: 'Publish' })).toBeEnabled()
+  })
+
+  it('an album: Publish waits for a playlist and says so on the review step', async () => {
+    const { user } = openModal()
+    await addFile(user, 'One.wav')
+    await addFile(user, 'Two.wav')
+    await next(user) // main post
+    await user.type(screen.getByPlaceholderText('Title (required)'), 'My album')
+    await next(user) // tracks
+    await pickEachKind(user, 'Music')
+    await next(user) // review
+    expect(screen.getByText('An album needs a playlist: pick one or create a new one.')).toHaveAttribute('role', 'alert')
+    expect(within(playlistSelect()).queryByRole('option', { name: 'No playlist' })).toBeNull()
+    expect(screen.getByRole('button', { name: /Publish album/ })).toBeDisabled()
+    await pickPlaylist(user, 'Show A')
+    expect(screen.queryByText(/An album needs a playlist/)).toBeNull()
+    expect(screen.getByRole('button', { name: /Publish album/ })).toBeEnabled()
+  })
+
+  it('an album still goes out main post first, then each track as a reply under it, in order, into the playlist', async () => {
+    // The node knows the main post at once (waitForPost)
+    const hive = vi.spyOn(axios, 'post').mockResolvedValue({ data: { result: { author: 'alice' } } })
+    try {
+      const { user } = openModal()
+      await addFile(user, 'One.wav')
+      await addFile(user, 'Two.wav')
+      await next(user)
+      await user.type(screen.getByPlaceholderText('Title (required)'), 'My album')
+      await next(user)
+      await pickEachKind(user, 'Music')
+      await next(user)
+      await pickPlaylist(user, 'Show A')
+      await user.click(screen.getByRole('button', { name: /Publish album/ }))
+      await waitFor(() => expect(screen.getByText('All done! Your audio is published.')).toBeInTheDocument(), { timeout: 15000 })
+      const comments = aioha.broadcastWithAioha.mock.calls.map(([o]) => o.find((op) => op[0] === 'comment')?.[1]).filter(Boolean)
+      const [main, ...tracks] = comments
+      expect(main).toMatchObject({ parent_author: '', title: 'My album' })
+      expect(tracks.slice(0, 2).map((c) => [c.parent_author, c.parent_permlink, c.title])).toEqual([
+        ['alice', main.permlink, 'One'],
+        ['alice', main.permlink, 'Two'],
+      ])
+      // only the tracks go into the playlist, in order
+      const adds = aioha.broadcastWithAioha.mock.calls.flatMap(([o]) => o).filter((op) => op[0] === 'custom_json' && /playlist/.test(op[1].id))
+      expect(adds).toHaveLength(2)
+    } finally {
+      hive.mockRestore()
+    }
+  }, 20000)
+
+  it('a playlist picked on review never replaces a category the creator picked', async () => {
+    m.playlists = [{ id: 'pm', name: 'My songs', audio_kind: 'music', type: 'audio', items: [] }]
+    const { user } = openModal()
+    await addFile(user)
+    await toPostStep(user, null) // picks Podcast
+    await next(user)
+    await pickPlaylist(user, 'My songs')
+    await back(user)
+    expect(screen.getAllByRole('radio', { name: 'Podcast' })[0]).toHaveAttribute('aria-checked', 'true')
+  })
+})
+
 describe('AudioUploadModal: one track vs many on the tracks step', () => {
   const toTracks = async (user) => {
-    await next(user)
-    await user.click(screen.getByRole('radio', { name: /Snap comments/ }))
-    await next(user)
-    await next(user) // tracks
+    await toSnapTracks(user) // tracks
   }
 
   it('one track: no apply-to-all box, and its own rewards are always there to change', async () => {
@@ -356,14 +510,14 @@ describe('AudioUploadModal: covers', () => {
     expect(within(cover()).getByRole('img')).toHaveAttribute('src', 'https://images.hive.blog/DQmA/a.jpg')
     expect(within(cover()).getByText('From playlist')).toBeInTheDocument()
 
-    await back(user)
-    await user.click(screen.getByRole('radio', { name: /Show B/ }))
     await next(user)
+    await pickPlaylist(user, 'Show B')
+    await back(user)
     expect(within(cover()).getByRole('img')).toHaveAttribute('src', 'https://images.hive.blog/DQmB/b.jpg')
 
-    await back(user)
-    await user.click(screen.getByRole('radio', { name: /No cover/ }))
     await next(user)
+    await pickPlaylist(user, 'No cover')
+    await back(user)
     expect(within(cover()).queryByRole('img')).toBeNull()
     expect(within(cover()).getByText('Add cover image')).toBeInTheDocument()
   })
@@ -377,9 +531,9 @@ describe('AudioUploadModal: covers', () => {
     await waitFor(() => expect(within(cover()).getByRole('img')).toHaveAttribute('src', 'https://images.hive.blog/DQmMine/mine.jpg'))
     expect(within(cover()).queryByText('From playlist')).toBeNull()
 
-    await back(user)
-    await user.click(screen.getByRole('radio', { name: /Show B/ }))
     await next(user)
+    await pickPlaylist(user, 'Show B')
+    await back(user)
     expect(within(cover()).getByRole('img')).toHaveAttribute('src', 'https://images.hive.blog/DQmMine/mine.jpg')
   })
 
@@ -388,9 +542,9 @@ describe('AudioUploadModal: covers', () => {
     await addFile(user)
     await toPostStep(user, 'Show A')
     await user.click(within(cover()).getByRole('button', { name: 'Remove cover' }))
-    await back(user)
-    await user.click(screen.getByRole('radio', { name: /Show B/ }))
     await next(user)
+    await pickPlaylist(user, 'Show B')
+    await back(user)
     expect(within(cover()).queryByRole('img')).toBeNull()
   })
 
@@ -437,10 +591,11 @@ describe('AudioUploadModal: covers', () => {
     const { user } = openModal()
     await addFile(user, 'one.wav')
     await addFile(user, 'two.wav')
-    await next(user) // mode: snaps by default
-    await next(user)
-    await user.click(screen.getByRole('radio', { name: /Show A/ }))
-    await next(user) // tracks
+    await toSnapTracks(user)
+    await pickEachKind(user, 'Music')
+    await next(user) // review
+    await pickPlaylist(user, 'Show A')
+    await back(user) // tracks
     const cards = await waitFor(() => {
       const list = [...document.querySelectorAll('.audio-upload-title-card')].filter((c) => c.querySelector('.audio-upload-track-text'))
       if (list.length !== 2) throw new Error('no track cards yet')
@@ -480,10 +635,7 @@ describe('AudioUploadModal: chapters from the editor', () => {
     await result({ trackId, file: new File(['ID3'], 'Episode 12.mp3', { type: 'audio/mpeg' }), durationSec: 120, chapters })
     await waitFor(() => row('Episode 12.mp3'))
     // Snap comments: each track's own text, on the tracks step
-    await next(user)
-    await user.click(screen.getByRole('radio', { name: /Snap comments/ }))
-    await next(user)
-    await next(user)
+    await toSnapTracks(user)
     const text = () => screen.getByPlaceholderText('Text for this snap (optional)')
     await waitFor(() => expect(text()).toHaveValue('0:00 Intro\n1:15 Questions'))
     await user.clear(text())
@@ -575,10 +727,7 @@ describe('AudioUploadModal: a podcast episode from the import page', () => {
     try {
       const { user } = openModal({ initialTrack: episode() })
       await waitFor(() => screen.getByText('import-rss-AAAAAAAAAAAAAAAA.mp3'))
-      await next(user)
-      await user.click(screen.getByRole('radio', { name: /Snap comments/ }))
-      await next(user)
-      await next(user) // tracks: the episode's own title and notes on the track
+      await toSnapTracks(user) // tracks: the episode's own title and notes on the track
       expect(screen.getByDisplayValue('Episode 7: Hello')).toBeInTheDocument()
       await next(user)
       await user.click(screen.getByRole('button', { name: /Publish/ }))
@@ -654,10 +803,7 @@ describe('AudioUploadModal: audiograms as Shorts', () => {
     const { trackId } = opened[0]
     await result({ trackId, file: new File(['ID3'], 'Episode 12.mp3', { type: 'audio/mpeg' }), durationSec: 120, audiograms: [ag(1), ag(2)] })
     await waitFor(() => row('Episode 12.mp3'))
-    await next(user)
-    await user.click(screen.getByRole('radio', { name: /Snap comments/ }))
-    await next(user)
-    await next(user) // tracks
+    await toSnapTracks(user) // tracks
     const section = await screen.findByTestId('audiogram-shorts')
     expect(within(section).getByLabelText('Title of Short 1')).toHaveValue('Teaser 1')
     fireEvent.change(within(section).getByLabelText('Title of Short 1'), { target: { value: 'The best bit' } })
@@ -775,10 +921,7 @@ describe('AudioUploadModal: transcripts', () => {
     const runs = controlledTranscribe()
     const { user } = openModal()
     await addFile(user)
-    await next(user)
-    await user.click(screen.getByRole('radio', { name: /Snap comments/ }))
-    await next(user)
-    await next(user)
+    await toSnapTracks(user)
     const text = () => screen.getByPlaceholderText('Text for this snap (optional)')
     await user.type(text(), 'My notes')
     await user.click(await screen.findByRole('button', { name: /Make a transcript/ }))
