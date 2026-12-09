@@ -100,7 +100,7 @@ const video = (name = 'clip.mp4', type = 'video/mp4', size) => {
   return f
 }
 const input = () => document.getElementById('embed-video-upload')
-const proceed = () => screen.getAllByRole('button', { name: 'Proceed to Thumbnails' })[0]
+const proceed = () => screen.getAllByRole('button', { name: 'Next: Add Details' })[0]
 
 function mount() {
   return renderWithProviders(<Step1 />, { route: '/embed-studio' })
@@ -150,7 +150,7 @@ describe('upload step 1: picking a video', () => {
     await ready()
     const file = video()
     await user.upload(input(), file)
-    expect(await screen.findByText('Video Selected. Proceed to upload thumbnail')).toBeInTheDocument()
+    expect(await screen.findByText('Video selected')).toBeInTheDocument()
     expect(m.thumbs).toHaveBeenCalledWith(file)
     expect(m.calls.setGeneratedThumbnail).toHaveBeenCalledWith(['data:image/jpeg;base64,AAA'])
     expect(m.calls.setVideoFile).toHaveBeenCalledWith(file)
@@ -161,11 +161,23 @@ describe('upload step 1: picking a video', () => {
     expect(proceed()).toBeEnabled()
   })
 
-  it('Proceed goes on to the thumbnail step', async () => {
+  it('Next goes straight on to Details, the first frame as the thumbnail', async () => {
+    m.calls.pickFirst = vi.fn(() => true)
     const { user } = mount()
     await ready()
     await user.upload(input(), video())
-    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    await screen.findByText('Video selected')
+    await user.click(proceed())
+    expect(m.calls.pickFirst).toHaveBeenCalledWith(['data:image/jpeg;base64,AAA'])
+    expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio/details')
+  })
+
+  it('with no frame read from the file, the thumbnail page asks for one first', async () => {
+    m.thumbs = vi.fn(async () => [])
+    const { user } = mount()
+    await ready()
+    await user.upload(input(), video())
+    await screen.findByText('Video selected')
     await user.click(proceed())
     expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio/thumbnail')
   })
@@ -192,7 +204,7 @@ describe('upload step 1: picking a video', () => {
     const { user } = mount()
     await ready()
     await user.upload(input(), video('iphone.mov', 'video/quicktime'))
-    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    await screen.findByText('Video selected')
     expect(toast).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ description: expect.stringMatching(/Couldn't auto-generate a thumbnail/) }))
     expect(m.calls.setGeneratedThumbnail).toHaveBeenCalledWith([])
   })
@@ -202,7 +214,7 @@ describe('upload step 1: picking a video', () => {
     const { user } = mount()
     await ready()
     await user.upload(input(), video())
-    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    await screen.findByText('Video selected')
     expect(m.calls.setVideoDuration).toHaveBeenCalledWith(0)
   })
 
@@ -215,7 +227,7 @@ describe('upload step 1: picking a video', () => {
     expect(box).toHaveClass('is-dragging')
     fireEvent.drop(box, { dataTransfer: { files: [file] } })
     expect(box).not.toHaveClass('is-dragging')
-    expect(await screen.findByText('Video Selected. Proceed to upload thumbnail')).toBeInTheDocument()
+    expect(await screen.findByText('Video selected')).toBeInTheDocument()
   })
 
   it('replacing a chosen video drops what belonged to the old one', async () => {
@@ -282,18 +294,70 @@ describe('upload step 1: shorts and stories', () => {
     const { user } = mount()
     await ready()
     await user.upload(input(), video())
-    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    await screen.findByText('Video selected')
     expect(m.calls.setVideoMode).toHaveBeenCalledWith('shorts')
   })
 
   it('a story goes straight to posting, its first frame the cover', async () => {
     m.meta = { duration: 30, width: 1080, height: 1920 }
+    m.isStory = true
     const { user } = mount()
     await ready()
-    await user.click(screen.getByRole('switch', { name: /Post as a 24h story/ }))
-    expect(m.calls.setIsStory).toHaveBeenCalledWith(true)
+    expect(screen.getByRole('tab', { name: /Story \(24h\)/ })).toHaveAttribute('aria-selected', 'true')
     await user.upload(input(), video())
     await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio/preview'))
+  })
+
+  it('the Post as switch moves between Short and Story through the URL (deep links keep working)', async () => {
+    const { user } = mount()
+    await ready()
+    expect(screen.getByRole('tab', { name: /Short/ })).toHaveAttribute('aria-selected', 'true')
+    await user.click(screen.getByRole('tab', { name: /Story \(24h\)/ }))
+    expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio?from=story')
+    await user.click(screen.getByRole('tab', { name: /Video/ }))
+    expect(screen.getByTestId('location')).toHaveTextContent(/^\/embed-studio$/)
+  })
+
+  it('a picked clip that cannot be a Short keeps the mode and says why', async () => {
+    m.fromStories = false
+    m.meta = { duration: 42, width: 1920, height: 1080 }
+    const { user } = mount()
+    await ready()
+    await user.upload(input(), video())
+    await screen.findByText('Video selected')
+    await user.click(screen.getByRole('tab', { name: /Short/ }))
+    await waitFor(() => expect(toastMessages(toast.error)).toEqual([expect.stringMatching(/must be vertical/)]))
+    expect(screen.getByTestId('location')).toHaveTextContent(/^\/embed-studio$/)
+  })
+})
+
+describe('upload step 1: one Upload entry tells a Short from the file', () => {
+  it('a vertical clip short enough goes out as a Short, with Video one tap away', async () => {
+    m.meta = { duration: 30, width: 1080, height: 1920 }
+    const { user } = mount()
+    await ready()
+    expect(screen.getByRole('tab', { name: /Video/ })).toHaveAttribute('aria-selected', 'true')
+    await user.upload(input(), video())
+    await screen.findByText('Video selected')
+    expect(m.calls.setVideoMode).toHaveBeenLastCalledWith('shorts')
+    expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio?from=shorts')
+  })
+
+  it('a landscape clip, or a vertical one longer than a Short, stays a video', async () => {
+    m.meta = { duration: 30, width: 1920, height: 1080 }
+    const { user, unmount } = mount()
+    await ready()
+    await user.upload(input(), video())
+    await screen.findByText('Video selected')
+    expect(m.calls.setVideoMode).toHaveBeenLastCalledWith('longform')
+    expect(screen.getByTestId('location')).toHaveTextContent(/^\/embed-studio$/)
+    unmount()
+    m.meta = { duration: 3600, width: 1080, height: 1920 }
+    const again = mount()
+    await ready()
+    await again.user.upload(input(), video())
+    await screen.findByText('Video selected')
+    expect(m.calls.setVideoMode).toHaveBeenLastCalledWith('longform')
   })
 })
 
@@ -397,8 +461,36 @@ describe('upload step 1: keyboard access', () => {
     const { user } = mount()
     await ready()
     const browse = screen.getByRole('button', { name: /Browse Files/ })
+    // The Post as switch (Video, Short, Story) and the status line's (i) come
+    // first in the tab order, then the picker.
+    for (const name of [/Video/, /Short/, /Story/]) {
+      await user.tab()
+      expect(screen.getByRole('tab', { name })).toHaveFocus()
+    }
+    await user.tab()
+    expect(screen.getByRole('button', { name: /^More about Only upload content you made/ })).toHaveFocus()
     await user.tab()
     expect(browse).toHaveFocus()
+  })
+})
+
+describe('upload step 1: the status line', () => {
+  it('says the original content rule in one line, the full rule behind its (i)', async () => {
+    const { user } = mount()
+    await ready()
+    const line = document.querySelector('.upload-status-line')
+    expect(line).toHaveTextContent('Only upload content you made.')
+    expect(document.querySelector('.original-notice')).toBeNull()
+    await user.click(within(line).getByRole('button', { name: 'More about Only upload content you made.' }))
+    expect(await screen.findByRole('dialog')).toHaveTextContent(/Copyrighted material must not earn rewards/)
+  })
+
+  it('gives way to the full warning once picking is blocked', async () => {
+    m.quota.video = { limit: 1, used: 1, remaining: 0, nextAt: null }
+    mount()
+    await ready()
+    expect(document.querySelector('.upload-status-line')).toBeNull()
+    expect(document.querySelector('.upload-quota-note.is-used-up')).not.toBeNull()
   })
 })
 
@@ -422,7 +514,7 @@ describe('upload step 1: the free plan\'s daily limit', () => {
     expect(within(note).getByRole('link', { name: 'Get 3Speak Pro' })).toHaveAttribute('href', '/wallet/uploader#pro')
     expect(input()).toBeEnabled()
     await user.upload(input(), video())
-    expect(await screen.findByText('Video Selected. Proceed to upload thumbnail')).toBeInTheDocument()
+    expect(await screen.findByText('Video selected')).toBeInTheDocument()
   })
 
   it('used up: says when the next one frees up, and picking is off (button, input, drop)', async () => {
@@ -496,23 +588,29 @@ describe('upload step 1: the free plan\'s daily publish limit is a warning, neve
     m.publish.video = taken('video', 1, [{ permlink: 'my-trip', title: 'My trip', at: publishedAt, scheduled: false }], nextFreeAt)
     const { user } = mount()
     await ready()
+    // One compact part of the status line, the full warning behind its (i)
+    expect(document.querySelector('.upload-status-line__publish')).toHaveTextContent(`Daily publish limit: Earliest free time: ${fmt(nextFreeAt)}.`)
+    expect(document.querySelector('.publish-limit-note')).toBeNull()
+    await user.click(screen.getByRole('button', { name: 'More about Daily publish limit' }))
     const note = document.querySelector('.publish-limit-note')
     expect(note).toHaveTextContent(`On the free plan you can publish 1 video per 24 hours. "My trip" was published at ${fmt(publishedAt)}. You can still upload it and schedule it. Earliest free time: ${fmt(nextFreeAt)}.`)
     expect(within(note).getByRole('link', { name: 'Get 3Speak Pro' })).toHaveAttribute('href', '/wallet/uploader#pro')
+    await user.keyboard('{Escape}')
     expect(m.publishAsked).toHaveBeenCalledWith(expect.objectContaining({ kind: 'video' }))
     // Not a block: picking and proceeding work as usual.
     expect(screen.getByRole('button', { name: 'Browse Files' })).toBeEnabled()
     expect(input()).toBeEnabled()
     await user.upload(input(), video())
-    expect(await screen.findByText('Video Selected. Proceed to upload thumbnail')).toBeInTheDocument()
+    expect(await screen.findByText('Video selected')).toBeInTheDocument()
     expect(proceed()).toBeEnabled()
   })
 
   it('a video scheduled within a day of now names it too', async () => {
     const scheduledAt = Date.now() + 5 * 3600 * 1000
     m.publish.video = taken('video', 1, [{ permlink: 'soon', title: 'Soon', at: scheduledAt, scheduled: true }], scheduledAt + DAY)
-    mount()
+    const { user } = mount()
     await ready()
+    await user.click(screen.getByRole('button', { name: 'More about Daily publish limit' }))
     expect(document.querySelector('.publish-limit-note')).toHaveTextContent(`"Soon" is scheduled for ${fmt(scheduledAt)}.`)
   })
 
@@ -521,8 +619,10 @@ describe('upload step 1: the free plan\'s daily publish limit is a warning, neve
     m.meta = { duration: 20, width: 1080, height: 1920 }
     const at = Date.now() - 3600 * 1000
     m.publish.short = taken('short', 3, [1, 2, 3].map((i) => ({ permlink: `s${i}`, title: '', at: at - i * 60000, scheduled: false })), at - 3 * 60000 + DAY)
-    mount()
+    const { user } = mount()
     await ready()
+    expect(document.querySelector('.upload-status-line__publish')).toHaveTextContent(`It can be posted from ${fmt(at - 3 * 60000 + DAY)}.`)
+    await user.click(screen.getByRole('button', { name: 'More about Daily publish limit' }))
     const note = document.querySelector('.publish-limit-note')
     expect(note).toHaveTextContent('On the free plan you can publish 3 Shorts per 24 hours.')
     expect(note).toHaveTextContent(`A post was published at ${fmt(at - 60000)}.`)
@@ -540,6 +640,7 @@ describe('upload step 1: the free plan\'s daily publish limit is a warning, neve
     await ready()
     expect(document.querySelector('.upload-quota-note')).toHaveTextContent("You have reached today's video limit for the warm-up.")
     expect(document.querySelector('.publish-limit-note')).toBeNull()
+    expect(document.querySelector('.upload-status-line__publish')).toBeNull()
     expect(input()).toBeDisabled()
   })
 })
@@ -552,7 +653,7 @@ describe('upload step 1: Edit video opens the landscape editor, Pro only', () =>
     const { user } = mount()
     await ready()
     await user.upload(input(), video())
-    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    await screen.findByText('Video selected')
     expect(editButton().querySelector('.pro-lock-badge')).not.toBeNull()
     await user.click(editButton())
     expect(asked).toHaveBeenCalledTimes(1)
@@ -564,7 +665,7 @@ describe('upload step 1: Edit video opens the landscape editor, Pro only', () =>
     const { user, unmount } = mount()
     await ready()
     await user.upload(input(), video())
-    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    await screen.findByText('Video selected')
     expect(editButton().querySelector('.pro-lock-badge')).toBeNull()
     unmount()
     m.premium = { premium: false }
@@ -573,7 +674,7 @@ describe('upload step 1: Edit video opens the landscape editor, Pro only', () =>
     const second = mount()
     await ready()
     await second.user.upload(input(), video())
-    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    await screen.findByText('Video selected')
     expect(editButton().querySelector('.pro-lock-badge')).toBeNull()
   })
 })

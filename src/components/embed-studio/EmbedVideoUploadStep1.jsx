@@ -3,7 +3,7 @@ import "../legacy-studio/VideoUploadStep1.scss"
 import { generateVideoThumbnailsAt } from "../../utils/videoThumbnails";
 import { toastIn } from '../../utils/toast';
 import { useEmbedUpload } from '../../context/EmbedUploadContext';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { getCurrentProvider, Providers } from '../../hive-api/aioha';
 import { hasThreespeakPostingAuth, addThreespeakToPostingAuth } from '../../utils/postingAuthority';
 import { useAppStore } from '../../lib/store';
@@ -14,17 +14,16 @@ import useCanImportVideos from '../../hooks/useCanImportVideos';
 import StepActions from './StepActions';
 import { StepProgress } from '../legacy-studio/StepProgress';
 import EmbedUploadProgressBar from './EmbedUploadProgressBar';
-import { Button, Icon, StatusPill, Toggle } from '../v2/ui';
+import { Button, Icon, Segmented, StatusPill } from '../v2/ui';
 import { EDITOR_VIDEO_MAX_SEC } from '../../utils/editorFormat';
 import ChallengeBanner from '../ChallengeBanner/ChallengeBanner';
 import { SHORTS_MAX_DURATION_SEC, shortsMaxDurationLabel, cameraRecordEnabledFor, VIDEO_IMPORT_ENABLED, FEATURE_EDITOR, storiesEnabledFor } from '../../utils/config';
 import { isChromium } from '../../utils/browser';
 import { useTranslation, Trans } from 'react-i18next';
 import useUploadQuota from '../../hooks/useUploadQuota';
-import UploadQuotaNote from '../UploadQuota/UploadQuotaNote';
+import UploadStatusLine from './UploadStatusLine';
 import { isUsedUp, uploadLimitMessage, usedUpInfo } from '../../lib/uploadQuota';
 import usePublishQuota from '../../hooks/usePublishQuota';
-import PublishLimitNote from '../PublishLimit/PublishLimitNote';
 import { usePremiumStatus } from '../../hooks/usePremiumStatus';
 import { landscapeEditorAllowed } from '../../utils/editorFormat';
 import ProLockBadge from '../ProUpsell/ProLockBadge';
@@ -46,13 +45,14 @@ function EmbedVideoUploadStep1() {
     clearVideoSelection,
     fromStories,
     isStory,
-    setIsStory,
     generatedThumbnail,
+    selectedThumbnail,
     pickFirstThumbnail,
     user,
     step,
     uploadLimit,
   } = useEmbedUpload()
+  const location = useLocation()
 
   // ⏳ The free plan's daily limit for what this studio uploads: a Short (a
   // story is one too) or a regular video. Nothing is known for Pro, warm-up or
@@ -231,6 +231,56 @@ function EmbedVideoUploadStep1() {
     });
   };
 
+  // 📐 What the picked file is, for the Video / Short / Story switch: a Short
+  // has to be vertical and no longer than SHORTS_MAX_DURATION_SEC. Read again
+  // when coming Back here with a file already picked (this step remounts).
+  const [pickedMeta, setPickedMeta] = useState(null)
+  useEffect(() => {
+    if (!videoFile) { setPickedMeta(null); return undefined; }
+    if (pickedMeta?.file === videoFile) return undefined;
+    let alive = true;
+    getVideoMetadata(videoFile).then((meta) => { if (alive) setPickedMeta({ ...meta, file: videoFile }); });
+    return () => { alive = false; };
+  }, [videoFile]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Why this clip cannot go out as a Short, or null. Unknown metadata never
+  // blocks (the server validates too).
+  const shortMismatch = (meta) => {
+    if (!meta) return null;
+    const { duration, width, height } = meta;
+    if (isFinite(duration) && duration > SHORTS_MAX_DURATION_SEC) {
+      return t('upload.select.shortTooLong', { max: shortsMaxDurationLabel(), seconds: Math.round(duration) });
+    }
+    if (width > 0 && height > 0 && width > height) return t('upload.select.shortNotVertical');
+    return null;
+  };
+  const fitsShort = (meta) => !!meta && isFinite(meta.duration) && meta.duration > 0
+    && meta.width > 0 && meta.height > meta.width && meta.duration <= SHORTS_MAX_DURATION_SEC;
+
+  // The mode lives in the URL (?from=shorts|story, deep links keep working);
+  // EmbedStudioPage reads it into fromStories / isStory. The picked file's mode
+  // goes first, so switching keeps the file instead of clearing it as stale.
+  const mode = fromStories ? (isStory ? 'story' : 'short') : 'video'
+  const storiesOn = storiesEnabledFor(user)
+  const [autoShort, setAutoShort] = useState(false)
+  const switchMode = (next, { file = videoFile } = {}) => {
+    if (next === mode) return;
+    if (file) setVideoMode(next === 'video' ? 'longform' : 'shorts');
+    const params = new URLSearchParams(location.search);
+    if (next === 'video') params.delete('from');
+    else params.set('from', next === 'story' ? 'story' : 'shorts');
+    const qs = params.toString();
+    navigate({ pathname: location.pathname, search: qs ? `?${qs}` : '' }, { replace: true });
+  };
+  const pickMode = (next) => {
+    if (next !== 'video' && videoFile) {
+      const why = shortMismatch(pickedMeta);
+      if (why) { toast.error(why); return; }
+    }
+    setAutoShort(false);
+    switchMode(next);
+  };
+
   const handleVideoSelect = (e) => {
     processVideoFile(e.target.files[0]);
   };
@@ -308,7 +358,13 @@ function EmbedVideoUploadStep1() {
       setVideoFile(file);
       setPrevVideoFile(file);
       setVideoDuration(hasDuration ? duration : 0);
-      setVideoMode(fromStories ? 'shorts' : 'longform');
+      setPickedMeta({ duration, width, height, file });
+      // 📐 One Upload entry: a vertical clip short enough for a Short goes out
+      // as one, with the switch above to post it as a regular video instead.
+      const detected = !fromStories && fitsShort({ duration, width, height });
+      setVideoMode(fromStories || detected ? 'shorts' : 'longform');
+      setAutoShort(detected);
+      if (detected) switchMode('short', { file });
 
       // A story goes straight to Post: the first frame is its cover and the
       // caption is optional, so there is nothing for the two steps between to ask.
@@ -336,6 +392,14 @@ function EmbedVideoUploadStep1() {
       navigate("/embed-studio/preview");
       return;
     }
+    // Three steps (2026-12): the first frame is the thumbnail until the
+    // creator changes it from its tile on Details. A thumbnail chosen before
+    // (Back from Details, same file) stays. No frame could be read (some
+    // phones, some files): the thumbnail page asks for one first.
+    if (selectedThumbnail || pickFirstThumbnail(generatedThumbnail)) {
+      navigate("/embed-studio/details");
+      return;
+    }
     navigate("/embed-studio/thumbnail");
   };
 
@@ -344,7 +408,7 @@ function EmbedVideoUploadStep1() {
   const actions = {
     primary: [{
       key: 'proceed',
-      label: t("upload.select.proceed"),
+      label: t('upload.details.nextStep', { step: t('upload.steps.addDetails') }),
       onClick: uploadVideo,
       disabled: !videoFile || loading || quotaBlocked,
       title: !videoFile ? t("upload.select.selectFirst") : undefined,
@@ -388,28 +452,44 @@ function EmbedVideoUploadStep1() {
           only shows after coming Back here, where it keeps going. */}
       <EmbedUploadProgressBar />
 
-      {/* A short can go out as a 24h story instead: it leads the shorts feed and
-          reaches followers as a notification, and the creator can still keep it. */}
-      {fromStories && storiesEnabledFor(user) && (
-        <div className={`v2-card upload-story-card${isStory ? ' is-on' : ''}`}>
-          {/* 35b: a cyan tone bar, the title and the switch, the hint under it. */}
-          <div className="upload-story-card__head">
-            <span className="upload-story-card__bar" aria-hidden="true" />
-            <b className="upload-story-card__title">{t("upload.select.asStory")}</b>
-            <Toggle checked={!!isStory} onChange={setIsStory} label={t("upload.select.asStory")} />
-          </div>
-          <p className="upload-story-card__hint">{t("upload.select.asStoryHint")}</p>
+      {/* 📐 Video, Short or 24h Story: one uploader with a switch (the Create
+          menu has one Upload entry). A vertical clip short enough is taken as
+          a Short by itself; a Story leads the Shorts feed and reaches
+          followers as a notification, and can still be kept as a Short. */}
+      <div className={`v2-card upload-story-card upload-mode-card${mode !== 'video' ? ' is-on' : ''}`}>
+        <div className="upload-story-card__head">
+          <span className="upload-story-card__bar" aria-hidden="true" />
+          <b className="upload-story-card__title">{t('upload.select.mode.label')}</b>
         </div>
-      )}
+        <Segmented
+          label={t('upload.select.mode.label')}
+          value={mode}
+          onChange={pickMode}
+          size={36}
+          options={[
+            { value: 'video', label: t('upload.select.mode.video'), icon: 'smart_display' },
+            { value: 'short', label: t('upload.select.mode.short'), icon: 'view_day' },
+            storiesOn && { value: 'story', label: t('upload.select.mode.story'), icon: 'history_toggle_off' },
+          ].filter(Boolean)}
+        />
+        {mode === 'story' && <p className="upload-story-card__hint">{t('upload.select.asStoryHint')}</p>}
+        {mode === 'short' && autoShort && <p className="upload-story-card__hint">{t('upload.select.mode.detectedShort')}</p>}
+      </div>
 
       {/* 🏁 This week's Shorts challenge, for a Short (a Story lasts a day) */}
       {fromStories && !isStory && <ChallengeBanner />}
 
-      {/* ⏳ Before a file is picked: what the free plan allows today. */}
-      <UploadQuotaNote kind={quotaKind} entry={quotaEntry} refusal={quotaRefusal} user={user} className="upload-quota-note--studio" />
-      {!quotaBlocked && (
-        <PublishLimitNote mode="upload" info={publishQuota.quota} user={user} className="publish-limit-note--studio" />
-      )}
+      {/* ⏳ One compact line: what the free plan allows today, when the publish
+          limit lets this go out, and the original content rule (owner
+          2026-11-12). A full warning only once picking is blocked. */}
+      <UploadStatusLine
+        kind={quotaKind}
+        entry={quotaEntry}
+        refusal={quotaRefusal}
+        blocked={quotaBlocked}
+        publish={publishQuota.quota}
+        user={user}
+      />
 
       <div className="upload-step">
         <div
@@ -454,7 +534,7 @@ function EmbedVideoUploadStep1() {
 
               <div className='isselected-wrap'>
                 <span className="upload-picked__check"><Icon name="check" size={24} /></span>
-                <h3 className="upload-picked__title">{t("upload.select.selected")}</h3>
+                <h3 className="upload-picked__title">{t("upload.select.selectedNext")}</h3>
                 <p className="video-preview-name num">{videoFile.name}</p>
                 <div className="upload-info-note">
                   <Icon name="cloud_upload" size={18} />
@@ -558,7 +638,7 @@ function EmbedVideoUploadStep1() {
                     </Button>
                   )}
                   <Button variant="inverse" size={44} next onClick={uploadVideo} disabled={quotaBlocked}>
-                    {t("upload.select.proceed")}
+                    {t('upload.details.nextStep', { step: t('upload.steps.addDetails') })}
                   </Button>
                 </div>
               </div>

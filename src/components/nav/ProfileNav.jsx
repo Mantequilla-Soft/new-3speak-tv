@@ -11,8 +11,7 @@ import { useServerUnread } from '../../hooks/useServerUnread';
 import useLayoutMediaQuery from '../../hooks/useLayoutMediaQuery';
 import { getVotePower } from '../../utils/hiveUtils';
 import { getHiveUrl, ensureHealthyNode } from '../../utils/hiveNode';
-import { adsEnabledFor, automationsEnabledFor, narrationEnabledFor, VIDEO_IMPORT_ENABLED, isTestUser } from '../../utils/config';
-import useCanImportVideos from '../../hooks/useCanImportVideos';
+import { adsEnabledFor, automationsEnabledFor, narrationEnabledFor, isTestUser } from '../../utils/config';
 import MountWhenOpened from '../common/LazyMount';
 import { useAvatarUrl } from '../../utils/avatarCache';
 import { useCosmeticLook } from '../../hooks/useCosmetics';
@@ -75,7 +74,6 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
   const shareEarnOpen = useShareEarnOpen();
   const warmup = useWarmupProgress(isIncubating);
   const warmupNums = warmupFigures(warmup);
-  const canImport = useCanImportVideos(VIDEO_IMPORT_ENABLED ? user : null);
 
   // How many off-chain posts are still waiting to be published to Hive.
   //
@@ -205,9 +203,7 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
     !isIncubating && { key: 'curation', to: '/profile?tab=curation', icon: 'thumb_up', label: t('curation.page.title') },
     // Channel memberships: the same test accounts as members-only uploads for now.
     !isIncubating && isTestUser(user) && { key: 'memberships', to: '/memberships', icon: 'stars', label: t('memberships.menuEntry') },
-    // Your own videos from YouTube & co.: needs a Hive account to publish and
-    // a verified link to a platform we import from.
-    VIDEO_IMPORT_ENABLED && !isIncubating && canImport && { key: 'import', to: '/import', icon: 'move_to_inbox', label: t('ytimport.menuEntry') },
+    // Import content: a primary tile of the Create menu now (UploadLinks.jsx).
     // Closed betas: the same gates as their pages, so no link ends in a 404.
     !isIncubating && automationsEnabledFor(user) && { key: 'automations', to: '/automations', icon: 'account_tree', label: t('automations.menuEntry') },
     !isIncubating && narrationEnabledFor(user) && { key: 'narrate', to: '/narrate', icon: 'record_voice_over', label: t('narrate.menuEntry') },

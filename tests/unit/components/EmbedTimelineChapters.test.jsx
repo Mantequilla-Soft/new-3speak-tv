@@ -93,3 +93,13 @@ describe('EmbedTimeline: chapters from the description', () => {
     expect(screen.queryByText(/new chapter list/)).toBeNull()
   })
 })
+
+describe('EmbedTimeline: a page of the Details step (three-step wizard)', () => {
+  it('Done goes back to Details, and there is no Skip', async () => {
+    const { user } = mount()
+    await screen.findByText('Chapters and links')
+    expect(screen.queryByRole('button', { name: 'Skip' })).toBeNull()
+    await user.click(screen.getAllByRole('button', { name: 'Done' })[0])
+    expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio/details')
+  })
+})

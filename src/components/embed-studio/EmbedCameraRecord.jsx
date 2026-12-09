@@ -794,8 +794,10 @@ function EmbedCameraRecord() {
     setPrevVideoFile(file);
     setVideoDuration(duration);
     setVideoMode(fromStories ? 'shorts' : 'longform');
-    // A story goes straight to Post (see EmbedVideoUploadStep1).
-    navigate(isStory && pickFirstThumbnail(thumbs) ? '/embed-studio/preview' : '/embed-studio/thumbnail');
+    // A story goes straight to Post, anything else to Details with the first
+    // frame as its thumbnail (see EmbedVideoUploadStep1); no frame: pick one.
+    const cover = pickFirstThumbnail(thumbs);
+    navigate(cover ? (isStory ? '/embed-studio/preview' : '/embed-studio/details') : '/embed-studio/thumbnail');
   }, [recordedBlob, mimeType, fileExt, fromStories, isStory, pickFirstThumbnail, navigate, setGeneratedThumbnail, setVideoFile, setPrevVideoFile, setVideoDuration, setVideoMode, stopStream]);
 
   const requestClose = () => setConfirmClose(true);

@@ -90,8 +90,6 @@ const TopicBrowse = lazyRoute(() => import("./page/TopicBrowse"), "./page/TopicB
 const ShareEarn = lazyRoute(() => import("./page/ShareEarn"), "./page/ShareEarn");
 const Witnesses = lazyRoute(() => import("./page/Witnesses"), "./page/Witnesses");
 const DraftStudio = lazyRoute(() => import("./components/studio/DraftStudio"), "./components/studio/DraftStudio");
-const EditScheduledPost = lazyRoute(() => import("./page/EditScheduledPost"), "./page/EditScheduledPost");
-const EditVideo = lazyRoute(() => import("./page/EditVideo"), "./page/EditVideo");
 const EgressStream = lazyRoute(() => import("./page/EgressStream"), "./page/EgressStream");
 const EmbedCameraRecord = lazyRoute(() => import("./components/embed-studio/EmbedCameraRecord"), "./components/embed-studio/EmbedCameraRecord");
 const EmbedDetails = lazyRoute(() => import("./components/embed-studio/EmbedDetails"), "./components/embed-studio/EmbedDetails");
@@ -139,7 +137,6 @@ const Spotlight = lazyRoute(() => import("./page/Spotlight"), "./page/Spotlight"
 const Surf = lazyRoute(() => import("./page/Surf"), "./page/Surf");
 const TagFeed = lazyRoute(() => import("./page/TagFeed"), "./page/TagFeed");
 const ShortsChallenge = lazyRoute(() => import("./page/ShortsChallenge"), "./page/ShortsChallenge");
-const UploadVideo = lazyRoute(() => import("./page/UploadVideo"), "./page/UploadVideo");
 const PublishBacklog = lazyRoute(() => import("./page/PublishBacklog"), "./page/PublishBacklog");
 const UserProfilePage = lazyRoute(() => import("./components/Userprofilepage/UserProfilePage"), "./components/Userprofilepage/UserProfilePage");
 // Routes a profile URL to the Hive page or, for someone who has no Hive
@@ -883,7 +880,9 @@ function App() {
               <Route path="/egress-stream" element={<EgressStream />} />
               <Route path="/notifications" element={<Notifications />} />
               <Route path="/post/:author/:permlink" element={<PostView />} />
-              <Route path="/upload" element={uploadRoute(<UploadVideo />)} />
+              {/* The old upload chooser: the Create menu and the uploader's own
+                  Video / Short / Story switch replaced it. */}
+              <Route path="/upload" element={<Navigate to="/embed-studio" replace />} />
               {/* Publish the backlog someone made before they had a Hive account. */}
               <Route path="/publish-backlog" element={<PublishBacklog />} />
               {VIDEO_IMPORT_ENABLED && <Route path="/import" element={uploadRoute(<YoutubeImportPage />)} />}
@@ -924,8 +923,10 @@ function App() {
               <Route path="/embed-studio/timeline" element={uploadRoute(<EmbedTimeline />)} />
               <Route path="/embed-studio/preview" element={uploadRoute(<EmbedPreview />)} />
               <Route path="/draft" element={<DraftStudio />} />
-              <Route path="/editvideo/:d" element={<EditVideo />} />
-              <Route path="/edit-scheduled/:permlink" element={<EditScheduledPost />} />
+              {/* Retired pages: the studio opens both editors as popups now
+                  (EditVideoModal, EditScheduledModal). */}
+              <Route path="/editvideo/:d" element={<Navigate to="/draft" replace />} />
+              <Route path="/edit-scheduled/:permlink" element={<Navigate to="/draft?show=scheduled" replace />} />
               <Route path="/groups" element={<Groups />} />
               {/* Both pages are tabs of /groups now. The old addresses are kept
                   as redirects rather than removed: they are linked from posts,

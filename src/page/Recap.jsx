@@ -876,7 +876,7 @@ function Slide({ slide, user, isOwner, fans, onPickRank }) {
           <h1 className="recap-empty-title">{t('recap.empty.title')}</h1>
           <p className="recap-empty-sub">{t('recap.empty.sub')}</p>
           {isOwner && (
-            <Button as={Link} target="_blank" rel="noopener noreferrer" variant="primary" size={40} icon="upload" className="recap-btn" to="/upload">
+            <Button as={Link} target="_blank" rel="noopener noreferrer" variant="primary" size={40} icon="upload" className="recap-btn" to="/embed-studio">
               {t('recap.empty.upload')}
             </Button>
           )}

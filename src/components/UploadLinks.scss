@@ -2,9 +2,9 @@
 
 // The Create menu's contents (UploadLinks.jsx).
 
-// Categories first, then one category's entries, both as tiles two to a row
-// (owner 2026-11-18). The container (desktop flyout, narrow-screen sheet) is
-// styled by the nav (nav/nav.scss).
+// Four primary tiles two to a row, then small rows of compact entries under a
+// heading ("Edit", "Others"). The container (desktop flyout, narrow-screen
+// sheet) is styled by the nav (nav/nav.scss).
 .share-menu-layout {
   display: flex;
   flex-direction: column;
@@ -45,34 +45,60 @@
   }
 }
 
-.share-menu-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 36px;
-  padding-left: 4px;
-}
-
-.share-menu-back {
-  @include v2.btn(ghost, 36);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-left: auto;
-  padding: 0 10px 0 6px;
-}
-
 .share-menu-layout .share-menu-heading {
   @include v2.text(eyebrow);
   color: var(--muted);
   user-select: none;
 }
 
-// A heading inside a category's tiles ("Edit"): the whole row, so the tiles
-// after it start on a new one.
-.share-menu-grid .share-menu-subheading {
-  grid-column: 1 / -1;
-  padding: 10px 4px 2px;
+// A small section under the tiles: its heading, then compact rows two to a row.
+.share-menu-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+
+  .share-menu-subheading { padding: 8px 4px 0; }
+}
+
+.share-menu-rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+// Classes doubled: the nav's row rules reach an entry at (0,2,0).
+.share-menu-layout .share-menu-row.share-menu-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: v2.radius-for(44);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease);
+
+  &:hover,
+  &:focus-visible {
+    background: var(--bg-hover);
+    color: var(--text);
+  }
+
+  .share-menu-row__icon { flex: none; color: var(--muted); }
+  .share-menu-row__label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 13px;
+    font-weight: 500;
+  }
 }
 
 // Classes doubled: the nav's row rules reach the icon at (0,3,0).

@@ -6,7 +6,7 @@ import { toastIn } from '../../utils/toast';
 import { StepProgress } from "../legacy-studio/StepProgress";
 import EmbedUploadProgressBar from "./EmbedUploadProgressBar";
 import StepActions from "./StepActions";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useEmbedUpload } from "../../context/EmbedUploadContext";
 import { useTranslation } from "react-i18next";
 import ThumbnailCanvas from "./thumbnail-editor/ThumbnailCanvas";
@@ -66,6 +66,10 @@ function EmbedThumbnail() {
   const outputEdit = useDesign ? edit : NO_EDIT;
 
   const navigate = useNavigate();
+  // Opened from the Thumbnail tile on Details (three-step wizard, 2026-12):
+  // Done and Back both return there. Without it this page is the fallback for
+  // a clip with no readable frame (or a prefilled upload) on the way to Details.
+  const fromDetails = !!useLocation().state?.fromDetails;
   const { width, height } = OUTPUT_SIZE[fromStories ? 'portrait' : 'landscape'];
   const outputImage = useLoadedImage(outputSrc);
   const designImage = useLoadedImage(designSrc);
@@ -81,6 +85,7 @@ function EmbedThumbnail() {
   }, [designSrc, edit, useDesign, plainSrc, setThumbnailFile, setEditedThumbnail, setThumbnailDesign]);
   const flushExport = useThumbnailExport({ image: outputImage, edit: outputEdit, width, height, assetsVersion, onExport });
 
+  // Part of the Details step now (Pick, Details, Review).
   useEffect(() => {
     setStep(2);
   }, []);
@@ -227,11 +232,15 @@ function EmbedThumbnail() {
   // reads as "long-form" and would drop a Short's selection. A prefilled upload
   // (Hangouts recording) never had a select step, so it gets no Back.
   const actions = {
-    back: prefilled ? null : {
+    back: prefilled || fromDetails ? null : {
       label: t("common.actions.back"),
       onClick: () => navigate(fromStories ? `/embed-studio?from=${isStory ? "story" : "stories"}` : "/embed-studio"),
     },
-    primary: [{ key: "proceed", label: t("upload.thumbnail.proceed"), onClick: uploadThumbnail }],
+    primary: [{
+      key: "proceed",
+      label: fromDetails ? t("common.actions.done") : t("upload.thumbnail.proceed"),
+      onClick: uploadThumbnail,
+    }],
   };
 
   return (

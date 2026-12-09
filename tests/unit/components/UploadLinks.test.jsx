@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
-// The Create menu (components/UploadLinks.jsx): category tiles first, a
-// category's entries as tiles behind them. Then the Audio editor: it sits
-// right after "Music / Audio" in the Audio category, only exists with the
-// editor feature on,
-// goes through the same upload gate as every upload entry and then asks App.jsx
-// to open the editor in audio mode (open-audio-editor, no file).
+// The Create menu (components/UploadLinks.jsx): four primary tiles (Upload,
+// Audio, Go live, Import), then small rows under "Edit" (the editors) and
+// "Others" (group chat, challenge, snap, playlist). The Audio editor only
+// exists with the editor feature on, goes through the same upload gate as
+// every upload entry and then asks App.jsx to open the editor in audio mode
+// (open-audio-editor, no file).
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import { renderWithProviders, stubMatchMedia } from './_render.jsx'
 
-const m = vi.hoisted(() => ({ editor: true, settings: {}, premium: { premium: false }, challenge: null }))
+const m = vi.hoisted(() => ({ editor: true, settings: {}, premium: { premium: false }, challenge: null, streams: false, canImport: false }))
 // 🔒 The viewer's Pro status (the landscape video editor is Pro only)
 vi.mock('../../../src/hooks/usePremiumStatus', () => ({ usePremiumStatus: () => m.premium }))
 // The weekly Shorts challenge depends on the date: none unless a test sets one
@@ -23,10 +23,12 @@ vi.mock('../../../src/utils/config', async (importOriginal) => {
   return {
     ...real,
     get FEATURE_EDITOR() { return m.editor },
-    openpodsEnabledFor: () => false,
+    VIDEO_IMPORT_ENABLED: true,
+    openpodsEnabledFor: () => m.streams,
     storiesEnabledFor: (u) => !!u,
   }
 })
+vi.mock('../../../src/hooks/useCanImportVideos', () => ({ default: (u) => !!u && m.canImport }))
 vi.mock('../../../src/utils/creatorSettings', async (importOriginal) => ({
   creatorKey: (await importOriginal()).creatorKey,
   getCreatorSettings: vi.fn(async () => m.settings),
@@ -46,6 +48,8 @@ beforeEach(() => {
   m.settings = {}
   m.premium = { premium: false }
   m.challenge = null
+  m.streams = false
+  m.canImport = false
   events = []
   useSupportBlock.setState({ block: null })
   useAppStore.setState({ user: null, incubationHandle: null })
@@ -56,102 +60,83 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-const entry = () => screen.queryByTitle('Audio Editor')
-const titles = () => [...document.querySelectorAll('.share-link')].map((a) => a.getAttribute('title'))
-const cats = () => [...document.querySelectorAll('.share-menu-cat .share-menu-label')].map((el) => el.textContent)
-// Opens a category tile: its entries replace the categories.
-async function openCat(user, name) {
-  await user.click(screen.getByRole('button', { name: new RegExp(`^${name}`) }))
-}
-// Renders the menu and opens the Audio category, where the editor lives.
+const entry = () => document.querySelector('[data-entry="audioEditor"]')
+const keys = (sel = '.share-link') => [...document.querySelectorAll(sel)].map((a) => a.dataset.entry)
+const tiles = () => keys('.share-link.share-menu-tile')
+const rows = (section) => keys(`[data-section="${section}"] .share-link`)
+const byKey = (key) => document.querySelector(`[data-entry="${key}"]`)
 async function renderAudio(props = {}) {
-  const r = renderWithProviders(<UploadLinks linkClass="share-link" {...props} />)
-  await openCat(r.user, 'Audio')
-  return r
+  return renderWithProviders(<UploadLinks linkClass="share-link" {...props} />)
 }
 
-describe('UploadLinks: category tiles', () => {
-  it('starts with the categories as tiles, no entries yet', () => {
-    useAppStore.setState({ user: 'badadib' })
+describe('UploadLinks: four primary tiles, then small rows', () => {
+  it('signed out: Upload and Audio as tiles, the editors under Edit, nothing under Others', () => {
     renderWithProviders(<UploadLinks linkClass="share-link" />)
-    expect(cats()).toEqual(['Video', 'Audio', 'Others']) // no streams: openpods off in this test
-    expect(titles()).toEqual([])
-    expect(screen.getByRole('button', { name: /^Video/ })).toHaveTextContent('Upload, record or edit a video')
+    expect(tiles()).toEqual(['upload', 'musicAudio'])
+    expect(rows('edit')).toEqual(['shortsEditor', 'videoEditor', 'audioEditor'])
+    expect(document.querySelector('[data-section="others"]')).toBeNull()
   })
 
-  it('leaves out a category with nothing in it (signed out: no Others)', () => {
-    renderWithProviders(<UploadLinks linkClass="share-link" />)
-    expect(cats()).toEqual(['Video', 'Audio'])
-  })
-
-  it('shows a category\'s entries as tiles with a Back button to the categories', async () => {
-    const onStep = vi.fn()
-    const { user } = renderWithProviders(<UploadLinks linkClass="share-link" onStep={onStep} />)
-    await openCat(user, 'Video')
-    expect(titles()).toEqual(['Regular Video', 'Vertical Short', 'Shorts Editor', 'Video Editor'])
-    expect(cats()).toEqual([])
-    const back = screen.getByRole('button', { name: 'Back' })
-    expect(back).toHaveFocus()
-    await user.click(back)
-    expect(cats()).toEqual(['Video', 'Audio'])
-    expect(screen.getByRole('button', { name: /^Video/ })).toHaveFocus()
-    expect(onStep).toHaveBeenCalledTimes(2)
-  })
-
-  it('keeps a click on a tile or Back from reaching the menu around it (the flyout closes on clicks)', async () => {
-    const outer = vi.fn()
-    const { user } = renderWithProviders(<div onClick={outer}><UploadLinks linkClass="share-link" /></div>)
-    await openCat(user, 'Audio')
-    await user.click(screen.getByRole('button', { name: 'Back' }))
-    expect(outer).not.toHaveBeenCalled()
-  })
-
-  it('puts the 24h story under Video for a Hive account, Snap and Playlist under Others', async () => {
+  it('one Upload entry for a video, Short or Story, into the uploader', async () => {
     useAppStore.setState({ user: 'badadib' })
     const { user } = renderWithProviders(<UploadLinks linkClass="share-link" />)
-    await openCat(user, 'Video')
-    // the story gets its own row, the editors below under an "Edit" heading
-    expect(titles()).toEqual(['Regular Video', 'Vertical Short', 'Story (24h)', 'Shorts Editor', 'Video Editor'])
-    const cells = [...document.querySelector('.share-menu-grid').children]
-    expect(cells[3]).toHaveClass('share-menu-subheading')
-    expect(cells[3]).toHaveTextContent('Edit')
-    await user.click(screen.getByRole('button', { name: 'Back' }))
-    await openCat(user, 'Others')
-    expect(titles()).toEqual(['Community Snap', 'Playlist'])
+    expect(byKey('upload')).toHaveTextContent('Upload')
+    expect(byKey('upload')).toHaveTextContent('A video, Short or Story')
+    expect(byKey('upload')).toHaveAttribute('href', '/embed-studio')
+    await user.click(byKey('upload'))
+    await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio'))
   })
 
-  it('this week\'s Shorts challenge sits after the uploads, with its theme under it, and links to /challenge', async () => {
+  it('Go live and Import are tiles when they are open to the user; group chat sits under Others', () => {
+    useAppStore.setState({ user: 'badadib' })
+    m.streams = true
+    m.canImport = true
+    renderWithProviders(<UploadLinks linkClass="share-link" />)
+    expect(tiles()).toEqual(['upload', 'musicAudio', 'goLiveNow', 'import'])
+    expect(byKey('goLiveNow')).toHaveAttribute('href', '/openpods?create=1&mode=standalone')
+    expect(byKey('import')).toHaveAttribute('href', '/import')
+    expect(byKey('import')).toHaveTextContent('Import content')
+    expect(rows('others')).toEqual(['groupChat', 'communitySnap', 'playlist'])
+    expect(byKey('groupChat')).toHaveAttribute('href', '/openpods?create=1&mode=conference')
+  })
+
+  it('no Import tile without a verified link to a platform the importer reads', () => {
+    useAppStore.setState({ user: 'badadib' })
+    renderWithProviders(<UploadLinks linkClass="share-link" />)
+    expect(byKey('import')).toBeNull()
+  })
+
+  it('this week\'s Shorts challenge sits under Others, with its theme in its tooltip, and links to /challenge', () => {
     m.challenge = { week: '2026-W48', tag: 'challenge2026w48', theme: 'workspace', texts: { en: { title: 'Your workspace', prompt: 'Show where you create.' } } }
     useAppStore.setState({ user: 'badadib' })
-    const { user } = renderWithProviders(<UploadLinks linkClass="share-link" />)
-    await openCat(user, 'Video')
-    expect(titles()).toEqual(['Regular Video', 'Vertical Short', 'Story (24h)', 'Weekly challenge', 'Shorts Editor', 'Video Editor'])
-    expect(screen.getByTitle('Weekly challenge')).toHaveTextContent('Your workspace')
-    expect(screen.getByTitle('Weekly challenge').closest('a')).toHaveAttribute('href', '/challenge')
+    renderWithProviders(<UploadLinks linkClass="share-link" />)
+    expect(rows('others')).toEqual(['challenge', 'communitySnap', 'playlist'])
+    expect(byKey('challenge')).toHaveTextContent('Weekly challenge')
+    expect(byKey('challenge')).toHaveAttribute('title', 'Weekly challenge: Your workspace')
+    expect(byKey('challenge')).toHaveAttribute('href', '/challenge')
   })
 })
 
 describe('UploadLinks: Audio editor entry', () => {
-  it('sits right after Music / Audio in the Audio category, with what it does under it', async () => {
+  it('sits last under Edit, with what it does in its tooltip', async () => {
     await renderAudio()
-    expect(titles()).toEqual(['Music / Audio', 'Audio Editor'])
-    expect(entry()).toHaveTextContent('Cut, clean up and level')
+    expect(rows('edit').at(-1)).toBe('audioEditor')
+    expect(entry()).toHaveTextContent('Audio Editor')
+    expect(entry().getAttribute('title')).toMatch(/Cut, clean up and level/)
   })
 
-  it('keeps the Audio category for the audio upload without the editor feature', async () => {
+  it('keeps the Audio tile for the audio upload without the editor feature', async () => {
     m.editor = false
     await renderAudio()
-    expect(titles()).toEqual(['Music / Audio'])
+    expect(tiles()).toEqual(['upload', 'musicAudio'])
   })
 
-  it('is not there without the editor feature', async () => {
+  it('is not there without the editor feature, nor is the Edit row', async () => {
     m.editor = false
-    const { user } = await renderAudio()
+    await renderAudio()
     expect(entry()).toBeNull()
-    await user.click(screen.getByRole('button', { name: 'Back' }))
-    await openCat(user, 'Video')
-    expect(screen.queryByTitle('Shorts Editor')).toBeNull()
-    expect(document.querySelector('.share-menu-subheading')).toBeNull()
+    expect(byKey('shortsEditor')).toBeNull()
+    expect(document.querySelector('[data-section="edit"]')).toBeNull()
   })
 
   it('opens the editor in audio mode without a file, and closes the menu', async () => {
@@ -203,17 +188,16 @@ describe('UploadLinks: Audio editor entry', () => {
     audio.remove()
   })
 
-  it('offers the video editor for a landscape video under Video, after the Shorts Editor', async () => {
+  it('offers the video editor for a landscape video under Edit, after the Shorts Editor', async () => {
     const opened = []
     const onVideo = (e) => opened.push(e)
     window.addEventListener('open-video-editor', onVideo)
     try {
       const { user } = renderWithProviders(<UploadLinks linkClass="share-link" />)
-      await openCat(user, 'Video')
-      const order = titles()
-      expect(order.indexOf('Video Editor')).toBe(order.indexOf('Shorts Editor') + 1)
-      expect(screen.getByTitle('Video Editor')).toHaveTextContent('Edit a landscape video up to 10 minutes')
-      await user.click(screen.getByTitle('Video Editor'))
+      const order = rows('edit')
+      expect(order.indexOf('videoEditor')).toBe(order.indexOf('shortsEditor') + 1)
+      expect(byKey('videoEditor').getAttribute('title')).toMatch(/Edit a landscape video up to 10 minutes/)
+      await user.click(byKey('videoEditor'))
       await waitFor(() => expect(opened).toHaveLength(1))
     } finally {
       window.removeEventListener('open-video-editor', onVideo)
@@ -222,11 +206,9 @@ describe('UploadLinks: Audio editor entry', () => {
 })
 
 describe('UploadLinks: the landscape Video Editor is Pro only', () => {
-  const tile = (title) => screen.getByTitle(title)
+  const tile = (title) => byKey(title === 'Video Editor' ? 'videoEditor' : 'shortsEditor')
   async function renderVideo() {
-    const r = renderWithProviders(<UploadLinks linkClass="share-link" />)
-    await openCat(r.user, 'Video')
-    return r
+    return renderWithProviders(<UploadLinks linkClass="share-link" />)
   }
 
   it('a free account sees it with a Pro badge; the Shorts Editor has none', async () => {
