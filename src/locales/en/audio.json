@@ -332,7 +332,9 @@
       "thumbAlt": "Album thumbnail",
       "removeThumb": "Remove thumbnail",
       "creating": "Creating…",
-      "create": "Create"
+      "create": "Create",
+      "pick": "Pick a playlist",
+      "requiredError": "An album needs a playlist: pick one or create a new one."
     },
     "thumb": {
       "uploading": "Uploading…",
@@ -366,7 +368,8 @@
       "pplDesc": "A 3Speak program pays you per listen for the life of the track. The post rewards go to @{{account}}.",
       "adsTitle": "Ads on this audio",
       "adsHint": "A short spoken sponsor message can play during this audio, and you get a share. Starts at your account setting; change it here for this upload only.",
-      "adsSpoken": "Spoken sponsor message in this audio"
+      "adsSpoken": "Spoken sponsor message in this audio",
+      "fitHint": "A standalone post holds one file, an album two or more."
     },
     "reward": {
       "distribution": "Rewards distribution",

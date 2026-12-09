@@ -37,7 +37,7 @@ import { withTranscript, TRANSCRIPT_MAX_CHARS } from '../../utils/transcribe';
 import { fetchCreatorAdPrefs, syncAudioAdChoice } from '../../lib/advertiseData';
 import './AudioUploadModal.scss';
 import AccountImg from '../HiveAvatar/AccountImg';
-import { Banner, Button, ChoiceCard, Icon, IconButton, Segmented, SettingRow, StatusPill, Toggle } from '../v2/ui';
+import { Banner, Button, Field, Icon, IconButton, Segmented, SettingRow, StatusPill, Toggle } from '../v2/ui';
 import { cx } from '../v2/helpers';
 import { getHiveUrl } from '../../utils/hiveNode';
 import UploadGate from '../ads/UploadGate';
@@ -49,6 +49,7 @@ import { saveScheduledPost } from '../../utils/scheduledPosts';
 import { scheduledPostWriteError } from '../../utils/scheduledPostProof';
 import EpisodeNumberFields from '../Episodes/EpisodeNumberFields';
 import AudioPublishWhen, { scheduleTooSoon, SCHEDULE_MIN_LEAD_MIN } from './AudioPublishWhen';
+import { modeForTracks, modeFits } from './publishMode';
 import PlaylistTypePicker from '../PlaylistTypePicker/PlaylistTypePicker';
 import MarkdownComposer from '../studio/MarkdownComposer';
 import { sanitizeAudiograms, publishAudiogramShorts } from '../../utils/audiogramShorts';
@@ -88,12 +89,13 @@ function generatePermlink(title) {
 
 // The wizard's step sequence depends on the publish mode. `step` is an
 // index into the active flow (not a fixed number) so the same Back/Next
-// machinery works for every mode.
+// machinery works for every mode. The mode itself is no step: it starts from
+// the track count and is a field on the step after the source (DETAILS_STEP,
+// the same index in every flow, so changing it there stays on that step). The
+// playlist is a field on the review step.
 // i18n keys, translated at render.
 const STEP_LABEL_KEYS = {
   source: 'audio.upload.steps.source',
-  mode: 'audio.upload.steps.mode',
-  playlist: 'audio.upload.steps.playlist',
   post: 'audio.upload.steps.post',
   mainpost: 'audio.upload.steps.mainpost',
   tracks: 'audio.upload.steps.tracks',
@@ -101,16 +103,17 @@ const STEP_LABEL_KEYS = {
 };
 const FLOWS = {
   // each audio → a reply under the latest peak.snaps container
-  snaps: ['source', 'mode', 'playlist', 'tracks', 'review'],
+  snaps: ['source', 'tracks', 'review'],
   // exactly one audio → its own top-level Hive post (audio embedded)
-  single: ['source', 'mode', 'playlist', 'post', 'review'],
+  single: ['source', 'post', 'review'],
   // 2+ audios → one main post (no audio) + each track as a comment reply
-  album: ['source', 'mode', 'playlist', 'mainpost', 'tracks', 'review'],
+  album: ['source', 'mainpost', 'tracks', 'review'],
   // A warm-up account (no Hive account yet): one audio, its own post, kept by the
   // warm-up service until they graduate. Playlists work (through our server);
   // there is no mode or payout to choose.
-  warmup: ['source', 'playlist', 'post', 'review'],
+  warmup: ['source', 'post', 'review'],
 };
+const DETAILS_STEP = 1;
 
 const MAX_RECORD_SEC = 300;
 // What the recorder is asked for, first one the browser has (as the editor's)
@@ -387,15 +390,18 @@ function AudioUploadModal({ isOpen, onClose, initialTrack }) {
   //   'snaps'  → each audio = a comment under the latest peak.snaps container
   //   'single' → 1 audio embedded in a standalone Hive post (1 track only)
   //   'album'  → a main post (no audio) + each audio as a comment reply
-  const [mode, setMode] = useState('snaps');
-  // Keep mode valid for the current track count.
+  const [mode, setMode] = useState('single');
+  // Set once the creator picks a mode themselves; until then it follows the
+  // track count (modeForTracks).
+  const [modeChosen, setModeChosen] = useState(false);
   useEffect(() => {
-    setMode((m) => {
-      if (warmup) return 'single';
-      if (tracks.length <= 1) return m === 'album' ? 'single' : m;
-      return m === 'single' ? 'album' : m;
-    });
-  }, [tracks.length, warmup]);
+    setMode((m) => (warmup ? 'single' : modeForTracks(tracks.length, modeChosen ? m : null)));
+  }, [tracks.length, warmup, modeChosen]);
+  const chooseMode = useCallback((m) => {
+    if (!modeFits(m, tracksRef.current.length)) return;
+    setModeChosen(true);
+    setMode(m);
+  }, []);
 
   // Main/single-post composer (the standalone post, or the album's parent
   // post). post* fields = this composer; tracks carry their own per-track
@@ -630,8 +636,10 @@ function AudioUploadModal({ isOpen, onClose, initialTrack }) {
 
   // The chosen playlist's kind decides what its tracks are (a recording into
   // a podcast playlist is a podcast, not a voice note). Only a kind the owner
-  // picked counts. Choosing the playlist retypes the tracks there are; tracks
-  // added afterwards start with it. The type stays editable per track.
+  // picked counts. The playlist is picked on the review step, after the
+  // categories: choosing it fills in tracks that have none yet but never
+  // replaces one the creator picked; tracks added afterwards start with it.
+  // The type stays editable per track.
   const playlistTrackType = useMemo(() => {
     const p = playlists.find((pl) => pl.id === playlistChoice)
       || (pendingPlaylist && pendingPlaylist.id === playlistChoice ? pendingPlaylist : null);
@@ -651,7 +659,7 @@ function AudioUploadModal({ isOpen, onClose, initialTrack }) {
   const playlistTrackTypeRef = useRef(null);
   useEffect(() => {
     playlistTrackTypeRef.current = playlistTrackType;
-    if (playlistTrackType) setTracks((prev) => prev.map((tr) => (tr.type === playlistTrackType ? tr : { ...tr, type: playlistTrackType })));
+    if (playlistTrackType) setTracks((prev) => (prev.some((tr) => !tr.type) ? prev.map((tr) => (tr.type ? tr : { ...tr, type: playlistTrackType })) : prev));
   }, [playlistTrackType]);
 
   // source: 'file' | 'record' | 'editor' (made in the audio editor)
@@ -1558,6 +1566,7 @@ function AudioUploadModal({ isOpen, onClose, initialTrack }) {
       return [];
     });
     setPlaylistChoice(null);
+    setModeChosen(false);
     replaceStatuses({});
     setMainTitle('');
     setPostDescription('');
@@ -1754,6 +1763,8 @@ function AudioUploadModal({ isOpen, onClose, initialTrack }) {
   const quotaMinutes = Math.round((audioQuota?.maxSeconds || 0) / 60);
   const canNext = (() => {
     if (stepKey === 'source') return tracks.length > 0 && !isRecording && (!warmup || tracks.length === 1) && !quotaCheck.blocked;
+    // The mode field sits on this step: it has to fit the tracks there are.
+    if (!modeFits(mode, tracks.length)) return false;
     if (stepKey === 'post') {
       return (tracks[0]?.title || mainTitle || '').trim().length > 0 && !!tracks[0]?.type
         && (warmup || publishWhen !== 'schedule' || !scheduleTooSoon(scheduleAt));
@@ -1761,11 +1772,14 @@ function AudioUploadModal({ isOpen, onClose, initialTrack }) {
     // Every track needs its category picked before review.
     if (stepKey === 'tracks') return tracks.every((tr) => !!tr.type);
     if (stepKey === 'mainpost') return (mainTitle || '').trim().length > 0;
-    // Album posts must live inside a playlist so the main post + track
-    // comments stay grouped as a single album.
-    if (stepKey === 'playlist' && mode === 'album') return !!playlistChoice;
-    return true; // mode / playlist (snaps/single) / tracks — defaults are valid
+    return true;
   })();
+  // Album posts must live inside a playlist so the main post + track comments
+  // stay grouped as a single album: the review step's playlist field says so
+  // and Publish waits for it.
+  const playlistMissing = mode === 'album' && !warmup && !playlistChoice;
+  // Once anything went out, the mode and the playlist stay as they are.
+  const publishLocked = isPublishing || !!published || tracks.some((tr) => publishStatus[tr.id]?.state);
 
   const goNext = () => setStep(s => Math.min(s + 1, flow.length - 1));
   const goBack = () => setStep(s => Math.max(s - 1, 0));
@@ -1775,6 +1789,7 @@ function AudioUploadModal({ isOpen, onClose, initialTrack }) {
     // The button is swapped while a spot is outstanding; this is the publish path itself.
     if (!gateSatisfied) return;
     if (tracks.length === 0) return;
+    if (!modeFits(mode, tracks.length) || playlistMissing) return;
     if (transcripts.running) { toast.error(t('audio.upload.transcript.waitPublish')); return; }
     // ⏳ Never send what the free plan's limit would refuse (the source step
     // already holds it back; a track edited since may have grown).
@@ -1976,30 +1991,17 @@ function AudioUploadModal({ isOpen, onClose, initialTrack }) {
               editLocked={(id) => isPublishing || ['success', 'uploading', 'posting'].includes(publishStatus[id]?.state)}
             />
           )}
-          {stepKey === 'mode' && (
-            <ModeStep
-              tracks={tracks}
+          {step === DETAILS_STEP && !warmup && (
+            <PublishModeField
+              count={tracks.length}
               mode={mode}
-              setMode={setMode}
+              setMode={chooseMode}
               rewardMode={rewardMode}
               setRewardMode={setRewardMode}
-              isPublishing={isPublishing}
-              publishStatus={publishStatus}
+              locked={publishLocked}
               adsVisible={adsVisible}
               audioAdsOn={audioAdsOn}
               setAudioAdsOn={setAudioAdsOn}
-            />
-          )}
-          {stepKey === 'playlist' && (
-            <PlaylistStep
-              playlists={playlists}
-              loading={playlistsLoading}
-              choice={playlistChoice}
-              onChoose={setPlaylistChoice}
-              pendingPlaylist={pendingPlaylist}
-              onCreate={handleCreatePlaylist}
-              required={mode === 'album'}
-              defaultKind={mode === 'snaps' ? 'voice' : mode === 'album' ? 'music' : trackCategoryToKind(tracks[0]?.type || 'podcast')}
             />
           )}
           {(stepKey === 'post' || stepKey === 'mainpost') && (
@@ -2085,6 +2087,18 @@ function AudioUploadModal({ isOpen, onClose, initialTrack }) {
               onRetryShort={retryShort}
               showShorts={!warmup}
               rewards={warmup ? null : reviewRewards}
+              playlistField={publishLocked ? null : (
+                <PlaylistField
+                  playlists={playlists}
+                  loading={playlistsLoading}
+                  choice={playlistChoice}
+                  onChoose={setPlaylistChoice}
+                  pendingPlaylist={pendingPlaylist}
+                  onCreate={handleCreatePlaylist}
+                  required={mode === 'album' && !warmup}
+                  defaultKind={mode === 'snaps' ? 'voice' : mode === 'album' ? 'music' : trackCategoryToKind(tracks[0]?.type || 'podcast')}
+                />
+              )}
             />
           )}
           {communityOpen && (
@@ -2195,7 +2209,7 @@ function AudioUploadModal({ isOpen, onClose, initialTrack }) {
               trailing="send"
               className="audio-upload-primary is-next"
               onClick={onPublish}
-              disabled={isPublishing}
+              disabled={isPublishing || playlistMissing}
               loading={isPublishing}
             >
               {isPublishing ? t('audio.upload.publishing') : publishLabel}
@@ -2424,8 +2438,12 @@ function TitlesStep({ tracks, setTitle, patchTrack, onRemove }) {
   );
 }
 
-function PlaylistStep({ playlists, loading, choice, onChoose, pendingPlaylist, onCreate, required = false, defaultKind = 'podcast' }) {
+// The playlist field on the review step: one select and "New playlist", with
+// an inline error while an album has none. Optional for snaps and a standalone
+// post.
+function PlaylistField({ playlists, loading, choice, onChoose, pendingPlaylist, onCreate, required = false, defaultKind = 'podcast' }) {
   const { t } = useTranslation();
+  const selectId = useId();
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [newName, setNewName] = useState('');
   const [newAccess, setNewAccess] = useState('public');
@@ -2497,82 +2515,63 @@ function PlaylistStep({ playlists, loading, choice, onChoose, pendingPlaylist, o
     if (ok) resetForm();
   };
 
-  // One playlist (or none) as a choice card: cyan, the secondary selection (36a)
-  const accessSub = (access, text) => (
-    <span className="audio-upload-playlist-sub">
-      <Icon name={access === 'private' ? 'lock' : 'public'} size={12} />
-      {text}
-    </span>
+  const missing = required && !choice;
+  // A select's value is a string: find the playlist it names
+  const pickById = (value) => {
+    const p = [...playlists, ...(showPending ? [pendingPlaylist] : [])].find((pl) => String(pl.id) === value);
+    onChoose(p ? p.id : null);
+  };
+  const createButton = !showCreateForm && (
+    <Button
+      variant="secondary"
+      size={44}
+      icon="add"
+      className="audio-upload-playlist-create-btn"
+      onClick={() => setShowCreateForm(true)}
+    >
+      {t('audio.upload.playlist.newPlaylist')}
+    </Button>
   );
 
   return (
     <div className="audio-upload-playlist-step">
-      <section className="audio-upload-card">
-      <h3 className="audio-upload-card-title">{t('audio.upload.steps.playlist')}</h3>
-      <p className="audio-upload-step-help">
-        {required
-          ? t('audio.upload.playlist.helpRequired')
-          : t('audio.upload.playlist.helpOptional')}
-        {' '}{t('audio.upload.playlist.onlyOn3Speak')}
-      </p>
-
-      <div className="v2-choices audio-upload-playlist-list" role="radiogroup" aria-label={t('audio.upload.steps.playlist')}>
-        {!required && (
-          <ChoiceCard
-            tone="cyan"
-            className="audio-upload-playlist-item"
-            icon="playlist_remove"
-            selected={choice === null}
-            onClick={() => onChoose(null)}
-            title={t('audio.upload.playlist.none')}
-            sub={t('audio.upload.playlist.noneHint')}
-          />
-        )}
-
-        {showPending && (
-          <ChoiceCard
-            tone="cyan"
-            className="audio-upload-playlist-item audio-upload-playlist-pending"
-            icon="playlist_add_check"
-            selected={choice === pendingPlaylist.id}
-            onClick={() => onChoose(pendingPlaylist.id)}
-            title={pendingPlaylist.name}
-            sub={accessSub(pendingPlaylist.access, t('audio.upload.playlist.creatingPending'))}
-          />
-        )}
-
-        {loading ? (
-          <div className="audio-upload-playlist-loading"><Icon name="progress_activity" size={18} className="v2-spin" /> {t('audio.upload.playlist.loading')}</div>
-        ) : playlists.length === 0 && !showPending ? (
-          <div className="audio-upload-playlist-empty">{t('audio.upload.playlist.empty')}</div>
-        ) : (
-          playlists.map(p => (
-            <ChoiceCard
-              key={p.id}
-              tone="cyan"
-              className="audio-upload-playlist-item"
-              icon={choice === p.id ? 'playlist_add_check' : 'queue_music'}
-              selected={choice === p.id}
-              onClick={() => onChoose(p.id)}
-              title={p.name}
-              sub={accessSub(p.access, t('audio.upload.playlist.items', { count: p.items?.length || 0 }))}
-            />
-          ))
-        )}
-      </div>
-
-      {!showCreateForm && (
-        <Button
-          variant="secondary"
-          size={44}
-          block
-          icon="add"
-          className="audio-upload-playlist-create-btn"
-          onClick={() => setShowCreateForm(true)}
+      <section className="audio-upload-card audio-upload-playlist-field">
+        <Field
+          id={selectId}
+          label={t('audio.upload.steps.playlist')}
+          optional={!required}
+          optionalLabel={t('app.profileFields.optional')}
+          error={missing ? t('audio.upload.playlist.requiredError') : null}
+          hint={t('audio.upload.playlist.onlyOn3Speak')}
         >
-          {t('audio.upload.playlist.newPlaylist')}
-        </Button>
-      )}
+          <div className="audio-upload-playlist-row">
+            <select
+              id={selectId}
+              className="v2-input is-select"
+              value={choice == null ? '' : String(choice)}
+              onChange={(e) => pickById(e.target.value)}
+              disabled={loading}
+              aria-invalid={missing}
+            >
+              {loading ? (
+                <option value="">{t('audio.upload.playlist.loading')}</option>
+              ) : required ? (
+                !choice && <option value="" disabled>{playlists.length || showPending ? t('audio.upload.playlist.pick') : t('audio.upload.playlist.empty')}</option>
+              ) : (
+                <option value="">{t('audio.upload.playlist.none')}</option>
+              )}
+              {!loading && showPending && (
+                <option value={String(pendingPlaylist.id)}>{pendingPlaylist.name} ({t('audio.upload.playlist.creatingPending')})</option>
+              )}
+              {!loading && playlists.map((p) => (
+                <option key={p.id} value={String(p.id)}>
+                  {p.access === 'private' ? `${p.name} (${t('audio.upload.playlist.private')})` : p.name}
+                </option>
+              ))}
+            </select>
+            {createButton}
+          </div>
+        </Field>
       </section>
 
       {showCreateForm && (
@@ -2961,61 +2960,52 @@ function TrackCard({ track }) {
   );
 }
 
-// ─── Step: Mode (how the audio is published + how it earns) ───
-function ModeStep({
-  tracks, mode, setMode, rewardMode, setRewardMode, isPublishing, publishStatus = {},
+// ─── The mode field (on the step after the source): how the audio is published + how it earns ───
+// It starts from the track count (modeForTracks); a mode the tracks do not fit
+// is greyed out and the line under it says why (fitHint).
+function PublishModeField({
+  count, mode, setMode, rewardMode, setRewardMode, locked = false,
   adsVisible = false, audioAdsOn = true, setAudioAdsOn,
 }) {
   const { t } = useTranslation();
-  const locked = isPublishing || tracks.some(tr => publishStatus[tr.id]?.state);
-  const count = tracks.length;
-  const opt = (id, enabled, icon, title, desc) => (
-    <ChoiceCard
-      className="audio-upload-mode-opt"
-      icon={icon}
-      selected={mode === id}
-      onClick={() => enabled && setMode(id)}
-      disabled={locked || !enabled}
-      title={title}
-      sub={desc}
-    />
-  );
-  // 36a: one card: how it is published, how it earns, the spoken sponsor switch.
+  const desc = { snaps: 'audio.upload.mode.snapsDesc', single: 'audio.upload.mode.singleDesc', album: 'audio.upload.mode.albumDesc' };
   return (
-    <section className="audio-upload-card audio-upload-mode" aria-label={t('audio.upload.mode.help', { count })}>
-      <h3 className="audio-upload-card-title" id="audio-upload-mode-label">{t('audio.upload.mode.howPublished')}</h3>
-      <div className="v2-choices audio-upload-mode-list" role="radiogroup" aria-labelledby="audio-upload-mode-label">
-        {opt('snaps', true, 'bolt', t('audio.upload.mode.snapsTitle'),
-          t('audio.upload.mode.snapsDesc'))}
-        {opt('single', count === 1, 'article', count !== 1 ? t('audio.upload.mode.singleTitleSingleOnly') : t('audio.upload.mode.singleTitle'),
-          t('audio.upload.mode.singleDesc'))}
-        {opt('album', count >= 2, 'album', count < 2 ? t('audio.upload.mode.albumTitleNeeds2') : t('audio.upload.mode.albumTitle'),
-          t('audio.upload.mode.albumDesc'))}
-      </div>
+    <section className="audio-upload-card audio-upload-mode is-compact">
+      <span className="v2-eyebrow">{t('audio.upload.mode.howPublished')}</span>
+      <Segmented
+        size={40}
+        scroll
+        className="audio-upload-mode-seg"
+        label={t('audio.upload.mode.howPublished')}
+        value={mode}
+        onChange={(m) => { if (!locked) setMode(m); }}
+        options={[
+          { value: 'single', icon: 'article', label: t('audio.upload.mode.singleTitle'), disabled: locked || !modeFits('single', count) },
+          { value: 'album', icon: 'album', label: t('audio.upload.mode.albumTitle'), disabled: locked || !modeFits('album', count) },
+          { value: 'snaps', icon: 'bolt', label: t('audio.upload.mode.snapsTitle'), disabled: locked },
+        ]}
+      />
+      <p className="audio-upload-step-help audio-upload-mode-desc">
+        {t(desc[mode] || desc.snaps)} <span className="audio-upload-mode-why">{t('audio.upload.mode.fitHint')}</span>
+      </p>
 
       {ENABLE_PPL && (
         <>
-          <h4 className="audio-upload-mode-earn" id="audio-upload-earn-label">{t('audio.upload.mode.howEarn')}</h4>
-          <div className="v2-choices audio-upload-earn-grid" role="radiogroup" aria-labelledby="audio-upload-earn-label">
-            <ChoiceCard
-              tone="cyan"
-              className="audio-upload-earn-opt"
-              selected={rewardMode === 'post'}
-              onClick={() => setRewardMode('post')}
-              disabled={locked}
-              title={t('audio.upload.mode.postRewardsTitle')}
-              sub={t('audio.upload.mode.postRewardsDesc')}
-            />
-            <ChoiceCard
-              tone="cyan"
-              className="audio-upload-earn-opt"
-              selected={rewardMode === 'ppl'}
-              onClick={() => setRewardMode('ppl')}
-              disabled={locked}
-              title={t('audio.upload.mode.pplTitle')}
-              sub={t('audio.upload.mode.pplDesc', { account: PPL_BENEFICIARY })}
-            />
-          </div>
+          <span className="v2-eyebrow audio-upload-mode-earn">{t('audio.upload.mode.howEarn')}</span>
+          <Segmented
+            size={36}
+            className="audio-upload-earn-seg"
+            label={t('audio.upload.mode.howEarn')}
+            value={rewardMode}
+            onChange={(r) => { if (!locked) setRewardMode(r); }}
+            options={[
+              { value: 'post', label: t('audio.upload.mode.postRewardsTitle'), disabled: locked },
+              { value: 'ppl', label: t('audio.upload.mode.pplTitle'), disabled: locked },
+            ]}
+          />
+          <p className="audio-upload-step-help">
+            {rewardMode === 'ppl' ? t('audio.upload.mode.pplDesc', { account: PPL_BENEFICIARY }) : t('audio.upload.mode.postRewardsDesc')}
+          </p>
         </>
       )}
 
@@ -3400,11 +3390,13 @@ function TracksStep({
   );
 }
 
-// ─── Step 5: Review (summary + publish) ───
+// ─── Step: Review (summary, the playlist field, publish) ───
+// `playlistField`: the playlist picker, until anything went out; then the
+// summary names the playlist instead.
 function ReviewStep({
   tracks, playlists, playlistChoice, pendingPlaylist, publishStatus = {}, onRetry, onRetryAll, isPublishing,
   mode, rewardMode, community, mainError, onRetryMain, published, onNavigate, shortsCount = 0,
-  shortStatus = {}, onRetryShort = null, showShorts = true, rewards = null,
+  shortStatus = {}, onRetryShort = null, showShorts = true, rewards = null, playlistField = null,
 }) {
   const chosen = playlists.find(p => p.id === playlistChoice)
     || (pendingPlaylist && pendingPlaylist.id === playlistChoice ? pendingPlaylist : null);
@@ -3457,7 +3449,7 @@ function ReviewStep({
             </div>
           </>
         )}
-        {chosen && (
+        {chosen && !playlistField && (
           <div className="audio-upload-review-kv">
             <Icon name="queue_music" size={18} />
             <strong>{t('audio.upload.review.playlist')}</strong> <span>{chosen.name}</span>
@@ -3472,6 +3464,8 @@ function ReviewStep({
         )}
       </div>
       </section>
+
+      {playlistField}
 
       {published && (
         <div className="audio-upload-done v2-success">
