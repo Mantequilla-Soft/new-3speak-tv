@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // "Do you have YouTube or other channels?" (components/SocialLinksPrompt): asks
 // a Hive account with no linked social profiles, once, to link them; "Link
-// profiles" opens Settings on Connections. Warm-up accounts are never asked.
+// profiles" opens Settings on Privacy & data. Warm-up accounts are never asked.
 // Offered as a toast first (owner 2026-12-08); mountAndWait clicks it.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act, screen, fireEvent } from '@testing-library/react'
@@ -125,12 +125,12 @@ describe('the popup', () => {
     expect(dialog()).toBeNull()
   })
 
-  it('Link profiles opens Settings on Connections and does not ask again', async () => {
+  it('Link profiles opens Settings on Privacy & data and does not ask again', async () => {
     await mountAndWait()
     fireEvent.click(screen.getByRole('button', { name: 'Link profiles' }))
     expect(dialog()).toBeNull()
     const settings = await screen.findByTestId('settings')
-    expect(settings).toHaveAttribute('data-tab', 'connections')
+    expect(settings).toHaveAttribute('data-tab', 'privacy')
     expect(JSON.parse(localStorage.getItem(PROMPTED_KEY))).toEqual(['badadib'])
     fireEvent.click(screen.getByRole('button', { name: 'shut' }))
     expect(screen.queryByTestId('settings')).toBeNull()

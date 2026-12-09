@@ -36,6 +36,7 @@ import { fetchPlaySource } from "./lib/videoData";
 import { useQueryClient } from "@tanstack/react-query";
 import RouteTitle from "./components/RouteTitle";
 import ResumeLastPage from "./components/ResumeLastPage";
+import { SettingsRoute } from "./components/SettingsModal/SettingsLink";
 import GlobalPullToRefresh from "./components/PullToRefresh/GlobalPullToRefresh";
 import RouteFallback from "./components/RouteFallback";
 import { Toaster } from 'sonner';
@@ -976,8 +977,9 @@ function App() {
               <Route path="/curation/:user" element={<CurationRedirect />} />
               <Route path="/wallet" element={<OwnWalletRoute openLoginModal={openLoginModal} />} />
               {/* Settings is a dialog, not a page: a typed or bookmarked /settings goes
-                  Home and the nav opens Settings there (issue #579). */}
-              <Route path="/settings" element={<Navigate to="/" replace state={{ openSettings: true }} />} />
+                  Home and the nav opens Settings there (issue #579), /settings/<tab>
+                  on that tab (lib/settingsLinks.js). */}
+              <Route path="/settings/:tab?" element={<SettingsRoute />} />
               <Route path="/wallet/:user" element={<Wallet />} />
               <Route path="/live" element={<Live />} />
               <Route path="/openpods" element={<OpenPods />} />

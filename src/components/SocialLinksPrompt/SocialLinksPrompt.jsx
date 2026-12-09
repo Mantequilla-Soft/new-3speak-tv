@@ -30,7 +30,7 @@ const markPrompted = (username) => {
 /**
  * One-time nudge for a Hive account with no linked social profiles: link
  * YouTube and the others and import from them. "Link profiles" opens Settings
- * on Connections, where the linking is. Warm-up accounts are not asked.
+ * on Privacy & data, where the linking is. Warm-up accounts are not asked.
  * Offered as a toast first (owner 2026-12-08, utils/offerToast): a click opens
  * the popup; the toast going away unclicked counts as asked.
  * Mounted once at the app root, after the other prompts (utils/welcomeGate).
@@ -123,7 +123,7 @@ export default function SocialLinksPrompt() {
         </Dialog>
       )}
       <MountWhenOpened when={settingsOpen} name="settings">
-        <SettingsModal isOpen={settingsOpen} initialTab="connections" onClose={closeSettings} />
+        <SettingsModal isOpen={settingsOpen} initialTab="privacy" onClose={closeSettings} />
       </MountWhenOpened>
     </>
   );

@@ -37,8 +37,8 @@ vi.mock('../../../src/components/nav/NotificationBell', () => ({ default: () => 
 vi.mock('../../../src/components/Chat/ChatButton', () => ({ default: () => null }))
 vi.mock('../../../src/components/PremiumBadge/PremiumBadge', () => ({ default: () => null }))
 vi.mock('../../../src/components/SettingsModal/SettingsModal', () => ({
-  default: ({ isOpen, dropdown, onClose }) => (isOpen ? (
-    <div role="dialog" aria-label={dropdown ? (dropdown.held ? 'Settings (held under the gear)' : 'Settings (peek under the gear)') : 'Settings'}>
+  default: ({ isOpen, dropdown, onClose, initialTab }) => (isOpen ? (
+    <div role="dialog" data-tab={initialTab || ''} aria-label={dropdown ? (dropdown.held ? 'Settings (held under the gear)' : 'Settings (peek under the gear)') : 'Settings'}>
       <button type="button" onClick={onClose}>Close settings</button>
     </div>
   ) : null),
@@ -173,6 +173,24 @@ describe('the top bar for a member', () => {
     await user.click(screen.getByRole('button', { name: 'Close settings' }))
     expect(screen.queryByRole('dialog', { name: 'Settings' })).not.toBeInTheDocument()
     expect(screen.getByTestId('location')).toHaveTextContent(/^\/$/)
+  })
+
+  it('opens Settings on the tab /settings/<tab> asked for', async () => {
+    mount({}, { route: { pathname: '/', state: { openSettings: 'money' } } })
+    expect(await screen.findByRole('dialog', { name: 'Settings' })).toHaveAttribute('data-tab', 'money')
+  })
+
+  it('a Settings link inside the app opens the dialog on its tab over the current page; one without a tab opens it plain', async () => {
+    const { openSettings } = await import('../../../src/lib/settingsLinks')
+    const { user } = mount({}, { route: '/faq' })
+    let handled
+    act(() => { handled = openSettings('feed') })
+    expect(handled).toBe(true)
+    expect(await screen.findByRole('dialog', { name: 'Settings' })).toHaveAttribute('data-tab', 'feed')
+    expect(screen.getByTestId('location')).toHaveTextContent(/^\/faq$/)
+    await user.click(screen.getByRole('button', { name: 'Close settings' }))
+    act(() => { openSettings() })
+    expect(await screen.findByRole('dialog', { name: 'Settings' })).toHaveAttribute('data-tab', '')
   })
 
   it('shows the Hive bell, or the incubation bell for an account still incubating', () => {

@@ -37,6 +37,7 @@ import './SettingsModal.scss';
 import useCardSize, { useIsCardSizeMobile } from '../../hooks/useCardSize';
 import { useDataSaver } from '../../lib/dataSaver';
 import { useShareEarnOpen, fetchShareEarnPrefs, saveShareEarnPrefs } from '../../lib/shareBountyApi';
+import { settingsTab } from '../../lib/settingsLinks';
 
 // Every toast from this module is headed "Settings"; the message becomes the
 // line under it. See utils/toast.js.
@@ -383,9 +384,7 @@ function AdsSection() {
  * is really "may we store your username against what you watch" — and the copy
  * says that plainly rather than hiding it behind the word "rewards".
  */
-// `children`: the posting authority row, which the board (38a) draws inside this
-// card: the switches here are saved without a wallet prompt once it is granted.
-function ViewerRewardsSection({ children }) {
+function ViewerRewardsSection() {
   const { t } = useTranslation();
   const user = useAppStore((s) => s.user);
   const [enabled, setEnabled] = useState(false);
@@ -479,7 +478,6 @@ function ViewerRewardsSection({ children }) {
           disabled={!enabled || loading || saving}
         />
       </div>
-      {children}
       {(loading || saving || error) && (
         <Status error={error}>{saving ? t('common.actions.saving') : t('settings.ads.loadingSetting')}</Status>
       )}
@@ -494,10 +492,10 @@ function ViewerRewardsSection({ children }) {
  *
  * Both directions are an account_update2 signed with the ACTIVE key.
  *
- * `variant="row"`: one well row inside the rewards card (38a). Otherwise its own
- * card, "Let 3Speak post for you" with what it can and cannot do (32g).
+ * Its own card on Privacy & data, "Let 3Speak post for you" with what it can
+ * and cannot do (32g).
  */
-function PostingAuthoritySection({ variant = 'card' }) {
+function PostingAuthoritySection() {
   const { t } = useTranslation();
   const user = useAppStore((s) => s.user);
   // null = checking, true/false = on chain, 'unavailable' = no Hive account to read
@@ -559,26 +557,6 @@ function PostingAuthoritySection({ variant = 'card' }) {
     </Button>
   );
   const addLabel = busy === 'confirming' ? t('settings.postingAuth.checking') : busy ? t('settings.postingAuth.adding') : t('common.actions.add');
-
-  if (variant === 'row') {
-    return (
-      <>
-        <div className="settings-well-row v2-well">
-          <Icon name="verified_user" size={20} className="settings-well-icon" />
-          <div className="settings-well-body">
-            <b>{t('settings.postingAuth.title')}</b>
-            <span className={cx(granted === true && 'is-cyan')}>{status}</span>
-          </div>
-          {removeButton}
-          {granted === false && (
-            <Button variant="cyan" size={36} onClick={() => change(true)} disabled={!!busy} loading={!!busy}>{addLabel}</Button>
-          )}
-        </div>
-        <p className="settings-hint">{t('settings.postingAuth.desc')}</p>
-        {error && <Status error={error} />}
-      </>
-    );
-  }
 
   // The wallet the grant is signed with, named on the button when we know it.
   const wallet = friendlyProviderName(getCurrentProvider());
@@ -1106,18 +1084,21 @@ function NotificationsSection() {
   );
 }
 
-// The tabs as in 38a. Notifications sit on General (38b), next to Appearance
-// and Language. `tone` colours the section tile on a phone (18d).
+// Five FIXED tabs (owner 2026-12-09): a section always sits on the same tab,
+// whatever the account may see. A section behind a flag keeps its flag, on its
+// own tab. Each has an address, /settings/<id> (lib/settingsLinks.js), so keep
+// the ids in step with SETTINGS_TABS there. `tone` colours the section tile on
+// a phone (18d).
 const TABS = [
+  // Language, "continue where I left off", appearance, notifications.
   { id: 'general', labelKey: 'settings.tabs.general', icon: 'tune', tone: 'accent' },
-  // Shorts, Feed and Interests: what shows up in my feeds.
-  { id: 'content', labelKey: 'settings.tabs.content', icon: 'play_circle', tone: 'accent' },
-  // What the Hive account is tied to outside 3Speak: the Lightning address tips
-  // go to, other ways to support, and verified channels. Hive accounts only.
-  { id: 'connections', labelKey: 'settings.tabs.connections', icon: 'link', tone: 'cyan' },
-  // Its own page: both halves are about money moving between advertisers,
-  // creators and viewers. Only shown to those who have it.
-  { id: 'rewards', labelKey: 'settings.tabs.rewards', icon: 'account_balance_wallet', tone: 'accent' },
+  // What shows up in my feeds: the Feed card, the Shorts comment bar, Interests.
+  { id: 'feed', labelKey: 'settings.contentTabs.feed', icon: 'play_circle', tone: 'accent' },
+  // Money moving between advertisers, creators, viewers and sharers. Signed-in
+  // accounts only: every card on it belongs to an account.
+  { id: 'money', labelKey: 'settings.tabs.money', icon: 'account_balance_wallet', tone: 'accent' },
+  // What 3Speak may do on the account and what it keeps about you.
+  { id: 'privacy', labelKey: 'settings.tabs.privacy', icon: 'shield', tone: 'cyan' },
   { id: 'about', labelKey: 'settings.tabs.about', icon: 'info', tone: 'muted' },
 ];
 
@@ -1147,8 +1128,8 @@ const DROPDOWN_GAP = 8;
 const DROPDOWN_EDGE = 8;
 const DROPDOWN_WIDTH = 600;
 
-// `initialTab`: open on that tab (on a phone straight into that section), as the
-// linked-profiles prompt does with 'connections' (components/SocialLinksPrompt).
+// `initialTab`: open on that tab (on a phone straight into that section), as
+// /settings/<tab> does (lib/settingsLinks.js). Old tab names still resolve.
 export default function SettingsModal({ isOpen, onClose, dropdown = null, leaving = false, hoverProps, typingProps, initialTab = null }) {
   const { t } = useTranslation();
   const { theme, showNsfw, setShowNsfw, toggleTheme, homeCardSize, setHomeCardSize, previewEnabled, setPreviewEnabled, shortsCommentBar, setShortsCommentBar, resumeLastPage, setResumeLastPage, inlineShorts, setInlineShorts, hideWatched, setHideWatched, hideAi, setHideAi, hideWarmup, setHideWarmup, privateMode, setPrivateMode, heroPreviewEnabled, setHeroPreviewEnabled, setDataSaver, searchHideSensitive, setSearchHideSensitive, searchKidsSafe, setSearchKidsSafe } = useAppStore();
@@ -1156,7 +1137,7 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
   const dataSaver = useDataSaver();
   const cardSize = useCardSize();
   const cardSizeMobile = useIsCardSizeMobile();
-  /* Whether the Ads & rewards page exists at all.
+  /* Whether the ads and viewer rewards cards show on Money at all.
    *
    * 🚨 THE CHECKER DECIDES, not the build flag. adsEnabledFor() is true for everybody
    * whenever VITE_ENABLE_ADS is set, which it is on preview — so gating on it showed the
@@ -1182,25 +1163,20 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
     && adsEnabledFor(settingsUser)
     && adAccess?.account === settingsUser
     && adAccess.allowed === true;
-  // Notifications are read from the chain against a Hive account. Someone signed
-  // in without one -- incubating, or a wallet-less session -- had a tab of
-  // switches that could not take effect.
-  const notificationsVisible = !!settingsUser;
+  // Money is all about an account. Someone signed in without a Hive account --
+  // incubating, or a wallet-less session -- or signed out has nothing there.
+  const moneyVisible = !!settingsUser;
   const visibleTabs = useMemo(
-    () => TABS.filter((tb) => {
-      if (tb.id === 'rewards') return rewardsVisible;
-      if (tb.id === 'connections') return notificationsVisible;
-      return true;
-    }),
-    [rewardsVisible, notificationsVisible],
+    () => TABS.filter((tb) => (tb.id === 'money' ? moneyVisible : true)),
+    [moneyVisible],
   );
-  const [tab, setTab] = useState(initialTab || 'general');
-  // Losing the group (or logging out) while standing on that page would leave the modal
-  // with no tab selected and nothing rendered.
+  const startTab = settingsTab(initialTab);
+  const [tab, setTab] = useState(startTab || 'general');
+  // Logging out while standing on Money would leave the modal with no tab
+  // selected and nothing rendered.
   useEffect(() => {
-    if (tab === 'rewards' && !rewardsVisible) setTab('general');
-    if (tab === 'connections' && !notificationsVisible) setTab('general');
-  }, [tab, rewardsVisible, notificationsVisible]);
+    if (!visibleTabs.some((tb) => tb.id === tab)) setTab('general');
+  }, [tab, visibleTabs]);
   // The phone's account card (18d): the name on the Hive profile, the handle and
   // the wallet the session signs with.
   const my = useGetMyQuery();
@@ -1211,11 +1187,18 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
   // starts on the tiles again.
   const phone = useSyncExternalStore(subscribePhone, readPhone, () => false);
   const tiles = phone && !dropdown;
-  const [sectionOpen, setSectionOpen] = useState(!!initialTab);
-  const [wasOpen, setWasOpen] = useState(isOpen);
-  if (wasOpen !== isOpen) {
-    setWasOpen(isOpen);
-    if (!isOpen) setSectionOpen(false);
+  // Every opening starts on its tab (the tiles on a phone when none was asked
+  // for); a link to another tab while it is open moves there.
+  const [sectionOpen, setSectionOpen] = useState(!!startTab);
+  const openKey = isOpen ? (startTab || '') : null;
+  const [seenKey, setSeenKey] = useState(openKey);
+  if (seenKey !== openKey) {
+    setSeenKey(openKey);
+    if (openKey === null) setSectionOpen(false);
+    else {
+      setTab(startTab || 'general');
+      setSectionOpen(!!startTab);
+    }
   }
   const openSection = (id) => { setTab(id); setSectionOpen(true); };
 
@@ -1260,19 +1243,14 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
   // The centred window is a dialog of its own, Escape included.
   const dialog = useDialog(onClose, { active: isOpen && !dropdown, ref: modalRef });
 
-  // About: copy the version (for bug reports), and "Your data" brings the
-  // request card into view (it is the next card on a desktop, below on a phone).
+  // About: copy the version (for bug reports); "Your data" opens Privacy & data.
   const copyVersion = async () => {
     try {
       await navigator.clipboard.writeText(`v${APP_VERSION}`);
       toast.success(t('common.actions.copied'));
     } catch { /* nothing to copy into; the version stays readable */ }
   };
-  const showDataCard = () => {
-    const card = modalRef.current?.querySelector('#settings-your-data');
-    card?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
-    card?.querySelector('input, button')?.focus({ preventScroll: true });
-  };
+  const showDataCard = () => openSection('privacy');
 
   if (!isOpen) return null;
 
@@ -1310,9 +1288,8 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
   const closable = !(dropdown && !dropdown.held);
 
   // Each tab is a grid of cards (38a-c): three across on a desktop window, two on
-  // a tablet, one in the peek and on a phone. Posting authority sits in the
-  // rewards card when that tab exists (38a), else on General as its own card
-  // (32g); the referral card likewise on Ads & rewards, else on Connections.
+  // a tablet, one in the peek and on a phone. Every card has ONE tab; a card
+  // behind a flag (ads, viewer rewards, Share & earn) stays on its tab.
   const panels = {
     general: (
       <>
@@ -1372,10 +1349,9 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
           )}
         </Section>
         {settingsUser && <NotificationsSection />}
-        {!rewardsVisible && <PostingAuthoritySection />}
       </>
     ),
-    content: (
+    feed: (
       <>
         {/* Order (owner 2026-11-12): feed, shorts (phone only), interests. */}
         <Section tone="cyan" title={t('settings.contentTabs.feed')}>
@@ -1455,24 +1431,37 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
         <InterestsSection />
       </>
     ),
-    connections: (
+    money: (
       <>
-        {/* Order (owner 2026-11-12): linked profiles, support links, Lightning. */}
-        {settingsUser && <AddSocialLink_modal isOpen inline hiveUsername={settingsUser} onClose={() => {}} onNavigate={onClose} />}
+        {/* Ads and viewer rewards only for accounts the checker lets in. */}
+        {rewardsVisible && <AdsSection />}
+        {rewardsVisible && <ViewerRewardsSection />}
+        <ShareEarnSection />
+        <ReferralSection />
         <SupportLinksSection />
         <LightningReceiveSection />
-        {!rewardsVisible && <ShareEarnSection />}
-        {!rewardsVisible && <ReferralSection />}
       </>
     ),
-    rewards: (
+    privacy: (
       <>
-        <AdsSection />
-        <ShareEarnSection />
-        <ViewerRewardsSection>
-          <PostingAuthoritySection variant="row" />
-        </ViewerRewardsSection>
-        <ReferralSection />
+        <PostingAuthoritySection />
+        {settingsUser && <AddSocialLink_modal isOpen inline hiveUsername={settingsUser} onClose={() => {}} onNavigate={onClose} />}
+        <Section tone="cyan" title={t('settings.about.yourData')} className="settings-data" id="settings-your-data">
+          <DataRequestForm />
+          <Button
+            as="a"
+            href="/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="secondary"
+            size={44}
+            block
+            className="is-next"
+            trailing="open_in_new"
+          >
+            {t('settings.about.privacyLink')}
+          </Button>
+        </Section>
       </>
     ),
     about: (
@@ -1489,23 +1478,6 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
             <b>{t('settings.about.getOrDelete')}</b>
             <Icon name="chevron_right" size={16} />
           </button>
-          <Button
-            as="a"
-            href="/privacy"
-            target="_blank"
-            rel="noopener noreferrer"
-            variant="secondary"
-            size={44}
-            block
-            className="is-next"
-            trailing="open_in_new"
-          >
-            {t('settings.about.privacyLink')}
-          </Button>
-        </Section>
-
-        <Section tone="cyan" title={t('settings.about.yourData')} className="settings-data" id="settings-your-data">
-          <DataRequestForm />
         </Section>
       </>
     ),

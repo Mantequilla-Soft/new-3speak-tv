@@ -5,6 +5,7 @@ import { useAppStore } from '../lib/store';
 import { openpodsEnabledFor, VIDEO_IMPORT_ENABLED, SHORTS_MAX_DURATION_SEC } from '../utils/config';
 import { toastIn } from '../utils/toast';
 import { startWelcomeTour } from '../components/WelcomeTour/welcomeState';
+import SettingsLink from '../components/SettingsModal/SettingsLink';
 import { Button, Icon, IconButton } from '../components/v2/ui';
 import { cx } from '../components/v2/helpers';
 import './Faq.scss';
@@ -35,7 +36,15 @@ const TAGS = {
   importLink: <Link to="/import" />,
   advertiseLink: <Link to="/advertise" />,
   aboutLink: <Link to="/about" />,
+  // Open Settings on that tab over the FAQ (lib/settingsLinks.js).
+  settingsFeed: <SettingsLink tab="feed" />,
+  settingsMoney: <SettingsLink tab="money" />,
+  settingsPrivacy: <SettingsLink tab="privacy" />,
 };
+
+// Answers that name a Settings tab: their `aLinked` text links straight to it
+// (the tabs were renamed 2026-12-09, so the old `a` text names old tabs).
+const LINKED_ANSWERS = new Set(['viewersEarn', 'nsfw', 'ai', 'myData', 'deleteData']);
 
 export default function Faq() {
   const { t } = useTranslation();
@@ -48,6 +57,7 @@ export default function Faq() {
   const answerKey = (id) => {
     if (id === 'import' && !VIDEO_IMPORT_ENABLED) return 'aSoon';
     if (id === 'live' && !openpodsEnabledFor(user)) return 'aSoon';
+    if (LINKED_ANSWERS.has(id)) return 'aLinked';
     return 'a';
   };
 
