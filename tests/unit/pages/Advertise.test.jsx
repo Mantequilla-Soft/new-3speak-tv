@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
 // The advertiser page (src/page/Advertise.jsx), simplified: two tabs (Create ad, My
-// products) with the explainer folded under "How ads work", and a product form that
-// asks for the name and little else (contact from the signed-in account, category
-// "Other", no budget, the pitch and brief only when 3Speak makes the ad). The checker
-// is answered here, nothing goes on the network.
+// products) with the explainer folded under "How ads work"; a product form that asks
+// for the name and little else (contact from the signed-in account, category "Other",
+// no budget, the pitch and brief only when 3Speak makes the ad); and one booking
+// flow, so "Book a spot" and "Book again" in My products open the wizard on that
+// product. The checker is answered here, nothing goes on the network.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { screen, waitFor, fireEvent } from '@testing-library/react'
+import { screen, waitFor, within, fireEvent } from '@testing-library/react'
 import { renderWithProviders } from '../components/_render.jsx'
 
 const api = vi.hoisted(() => ({
@@ -144,5 +145,64 @@ describe('the product form', () => {
       creativeConcept: 'A swap app for Hive tokens.',
       production: { requested: true, brief: 'Swapping two tokens in one second.' },
     })
+  })
+})
+
+describe('one booking flow', () => {
+  beforeEach(() => {
+    api.fetchMyApplications.mockResolvedValue([PRODUCT])
+    api.fetchCampaigns.mockResolvedValue({ campaigns: [FLIGHT], balanceHbd: 0 })
+  })
+
+  async function openProduct(user) {
+    await user.click(screen.getByRole('tab', { name: /My products/ }))
+    await user.click(await screen.findByRole('button', { name: /Meno Swap/ }))
+  }
+
+  it('has no booking form inside My products, only Active spots and Booking history', async () => {
+    const { user } = renderPage()
+    await openProduct(user)
+    const panel = document.getElementById('mkt-panel-mine')
+    expect(within(panel).getAllByRole('tab').map((b) => b.textContent)).toEqual(['Active spots', 'Booking history'])
+    expect(within(panel).queryByLabelText('Days')).toBeNull()
+    expect(within(panel).queryByText('What are you running?')).toBeNull()
+  })
+
+  it('"Book a spot" opens the wizard on that product at Your ad', async () => {
+    const { user } = renderPage()
+    await openProduct(user)
+    await user.click(screen.getByRole('button', { name: 'Book a spot' }))
+
+    expect(screen.getByRole('tab', { name: 'Create ad' })).toHaveAttribute('aria-selected', 'true')
+    const wizard = document.getElementById('mkt-panel-wizard')
+    expect(within(wizard).getByRole('heading', { name: 'Your ad' })).toBeInTheDocument()
+    expect(wizard.querySelector('.mkt-wiz-cancel')).toHaveTextContent('Working on Meno Swap')
+    // An existing, reviewed product is not an enrollment to cancel and delete.
+    expect(within(wizard).queryByRole('button', { name: 'Cancel and delete' })).toBeNull()
+    await waitFor(() => expect(api.fetchCreatives).toHaveBeenCalledWith('ref9'))
+  })
+
+  it('"Book again" opens the wizard at the booking, filled in from that flight', async () => {
+    const { user } = renderPage()
+    await openProduct(user)
+    await user.click(screen.getByRole('tab', { name: 'Booking history' }))
+    await user.click(await screen.findByRole('button', { name: /Book again/ }))
+
+    expect(screen.getByRole('tab', { name: 'Create ad' })).toHaveAttribute('aria-selected', 'true')
+    const wizard = document.getElementById('mkt-panel-wizard')
+    expect(within(wizard).getByRole('heading', { name: 'Book a slot' })).toBeInTheDocument()
+    expect(within(wizard).getByText(/Booking "Spring flight" again/)).toBeInTheDocument()
+    expect(within(wizard).getByLabelText('Days')).toHaveValue(14)
+    expect(within(wizard).getByLabelText('Ad length')).toHaveValue(12)
+    expect(wizard.querySelector('[data-slot="50"]')).toHaveAttribute('aria-checked', 'true')
+    // The length range it ran on is a choice they made, so Advanced opens to show it.
+    expect(within(wizard).getByText('Advanced targeting').closest('details')).toHaveAttribute('open')
+    expect(within(wizard).getByLabelText('Shortest video')).toHaveValue(120)
+    // Its ad is offered for reattaching.
+    expect(within(wizard).getByRole('checkbox', { name: /Attach your ad to this booking/ })).toBeChecked()
+
+    // Back to the ad keeps the rebooking in view.
+    await user.click(within(wizard).getByRole('button', { name: 'Back to your ad' }))
+    expect(within(wizard).getByText(/Change your ad, its label or your ticker here/)).toBeInTheDocument()
   })
 })

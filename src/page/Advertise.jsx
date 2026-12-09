@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation, Trans } from 'react-i18next';
 import { Icon } from '../components/v2/Icon';
 import { toastIn } from '../utils/toast';
@@ -77,10 +77,6 @@ const INVENTORY_STALE_MS = 10 * 60 * 1000;
 
 /** The enrollment steps, in the order they have to happen. */
 const WIZARD_STEPS = ['ads.wizardSteps.product', 'ads.wizardSteps.ad', 'ads.wizardSteps.book']; // i18n keys
-
-/* Booking, for a product that already exists. Same three things the enrollment
-   wizard ends on, minus registering the product itself. */
-const BOOK_STEPS = ['ads.bookSteps.ad', 'ads.bookSteps.booking', 'ads.bookSteps.pay']; // i18n keys
 
 const EMPTY_FORM = {
   projectName: '',
@@ -273,8 +269,6 @@ const ownAdPanel = (t) => t === 'ticker' || t === 'audio';
 const AD_TYPE_ICON = { video: 'smart_display', banner: 'wallpaper', shorts: 'view_day', ticker: 'subtitles', upload: 'upload', audio: 'graphic_eq' };
 // The other way round, for "Book again": a finished flight knows its format, the page asks for a type.
 const FORMAT_AD_TYPE = Object.fromEntries(Object.entries(AD_TYPE_FORMAT).map(([k, v]) => [v, k]));
-// Types that run a video spot, and so carry the label overlay and the "we make it" offer.
-const isSpotType = (t) => t === 'video' || t === 'shorts' || t === 'upload';
 
 /* "Have us make it", priced by the kind of ad. The table is the server's
    (pricing.productionTiers), and this is the same sum productionFeeFor() in
@@ -2787,13 +2781,22 @@ export default function Advertise({ openLoginModal }) {
   // up. localStorage is not reactive and `user` does not change when it is written,
   // so without this the list would keep showing the pre-apply set until a reload.
   const [refsVersion, setRefsVersion] = useState(0);
-  // Lifted so the flight panel can offer the spots the creative panel has loaded.
-  /* Two lists, not one. Both panels stay MOUNTED — the tabs hide with `hidden`, they do
-     not unmount — so a single shared list is written by whichever panel fetched last.
-     It was only ever fed by the My-products panel, which is why the wizard's booking
-     step saw no creatives at all and could not offer the automatic length. */
-  const [creativeList, setCreativeList] = useState([]);
-  const [wizCreativeList, setWizCreativeList] = useState([]);
+  /* A product's ads, keyed by its reference. One cache entry per product rather than
+     one list per panel: the wizard's "Your ad" panels write into it as they load or
+     upload (see feedWizCreatives), its booking step reads it, and My products reads
+     the same entry for the attach pickers on Active spots. Keyed, so the wizard and
+     My products looking at two different products can never overwrite each other. */
+  const queryClient = useQueryClient();
+  const creativesQuery = (ref) => ({
+    queryKey: ['advertise-creatives', ref || null],
+    queryFn: () => fetchCreatives(ref).then((r) => r.creatives || []),
+    enabled: !!ref,
+    staleTime: 15 * 1000,
+    retry: false,
+    // While something is encoding or waiting on review, so "still encoding" moves on
+    // its own. Stops the moment nothing is unsettled.
+    refetchInterval: (q) => ((q.state.data || []).some(isUnsettled) ? CREATIVE_POLL_MS : false),
+  });
 
   const { data: inventory, isLoading, error } = useQuery({
     queryKey: ['advertise-inventory'],
@@ -2863,6 +2866,15 @@ export default function Advertise({ openLoginModal }) {
   // is what unlocks the later steps: there is nothing to upload to, or book against,
   // until it exists.
   const [wizStep, setWizStep] = useState(1);
+  /* The wizard opened on a product that already exists, from My products ("Book a
+     spot", "Book again"). Same wizard, same panels: this only means step 1 is done
+     already, the product may hold several ads, and none of it is an enrollment to
+     remember on this device or to offer for deletion. */
+  const [wizBooking, setWizBooking] = useState(false);
+  // The finished flight "Book again" was pressed on, as the booking step's prefill.
+  const [rebook, setRebook] = useState(null);
+  // The top of the wizard, to bring it into view when My products opens it.
+  const wizTopRef = useRef(null);
   // Seeded from storage the first time a saved enrollment is seen, then left alone
   // so the user can move freely. `seededFor` is the reference it was seeded for, so
   // a different product seeds again but the same one never re-snaps.
@@ -2912,8 +2924,18 @@ export default function Advertise({ openLoginModal }) {
   /** Move the wizard, remembering where it got to and what it is making. */
   const goStep = (n, type) => {
     setWizStep(n);
-    if (wizRef?.reference) rememberWizard(user, wizRef.reference, n, type || wizType);
+    if (wizRef?.reference && !wizBooking) rememberWizard(user, wizRef.reference, n, type || wizType);
   };
+
+  const wizRefId = wizRef?.reference || null;
+  const { data: wizCreatives = [] } = useQuery(creativesQuery(wizRefId));
+  // The product open under My products, for the attach pickers on its live flights.
+  const { data: mineCreatives = [] } = useQuery(creativesQuery(lookupRef.trim() || null));
+  // Stable, because the panels refetch whenever their onCreatives changes.
+  const feedWizCreatives = useCallback(
+    (list) => queryClient.setQueryData(['advertise-creatives', wizRefId], list || []),
+    [queryClient, wizRefId],
+  );
 
   // The rate card also carries the slot length, which is the limit the upload
   // control enforces. One source for it rather than a number typed into the UI.
@@ -2952,39 +2974,40 @@ export default function Advertise({ openLoginModal }) {
   // The "How ads work" fold. Its contents render only while open: the rate card, the
   // audience and the price chart are a lot of page for a closed disclosure.
   const [howOpen, setHowOpen] = useState(false);
-  /* Which part of ONE product you are looking at. Booking, the flights that are live
-     and the ones that are done are three different jobs, and a single scroll made you
-     hunt for whichever one you came for. */
-  const [ptab, setPtab] = useState('book');
-  /* Where Book a spot has got to. It was one page holding an upload panel, a booking
-     form and every flight ever booked, which asked somebody to work out the order for
-     themselves. */
-  const [bookStep, setBookStep] = useState(1);
-  // What a product's "Book a spot" is booking, chosen first in step 1. See AdTypePicker.
-  const [bookType, setBookType] = useState('video');
-  // The finished flight "Book again" was pressed on, as the booking form's prefill.
-  const [rebook, setRebook] = useState(null);
-  const ptabsRef = useRef(null);
-  const onRebook = useCallback((c) => {
-    setBookType(FORMAT_AD_TYPE[c.format] || 'video');
-    setRebook({
-      key: `${c.id}:${Date.now()}`,
-      name: c.name,
-      format: c.format,
-      days: c.days,
-      slotPercent: c.slotPercent,
-      spotSeconds: c.spotSeconds,
-      minVideoSeconds: c.minVideoSeconds,
-      maxVideoSeconds: c.maxVideoSeconds,
-      creative: c.creative,
-    });
-    // On "Your ad" first, so the label, the ticker and the file can all be changed
-    // before the booking, which is filled in already.
-    setPtab('book');
-    setBookStep(1);
-    // The History list can be long; bring the form into view rather than leave
-    // somebody scrolled past it.
-    requestAnimationFrame(() => ptabsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  /* Which part of ONE product you are looking at: the flights that are live and the
+     ones that are done. Booking is not a third part any more: "Book a spot" and "Book
+     again" open the wizard on this product, so there is one booking flow, not two. */
+  const [ptab, setPtab] = useState('active');
+
+  /**
+   * Book for a product that already exists: the wizard, on that product, past step 1.
+   * Without a flight it opens on "Your ad"; with one ("Book again") it opens on the
+   * booking, filled in from that flight, with its ad offered for reattaching. "Back to
+   * your ad" is still there to change the ad first.
+   */
+  const openBooking = useCallback((product, flight = null) => {
+    if (!product?.reference) return;
+    const type = flight ? (FORMAT_AD_TYPE[flight.format] || 'video') : null;
+    setReceipt({ ...product });
+    setWizBooking(true);
+    setWizExit(false);
+    setWizKill(false);
+    setBookProduction({ wanted: false, tier: null, brief: '' });
+    if (type) setWizType(type);
+    setRebook(flight ? {
+      key: `${flight.id}:${Date.now()}`,
+      name: flight.name,
+      format: flight.format,
+      days: flight.days,
+      slotPercent: flight.slotPercent,
+      spotSeconds: flight.spotSeconds,
+      minVideoSeconds: flight.minVideoSeconds,
+      maxVideoSeconds: flight.maxVideoSeconds,
+      creative: flight.creative,
+    } : null);
+    setWizStep(flight ? 3 : 2);
+    setTab('wizard');
+    requestAnimationFrame(() => wizTopRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }));
   }, []);
   const TABS = [
     { id: 'wizard', label: t('ads.tabs.create') },
@@ -2992,7 +3015,6 @@ export default function Advertise({ openLoginModal }) {
   ];
 
   const PRODUCT_TABS = [
-    { id: 'book', label: t('ads.productTabs.book') },
     { id: 'active', label: t('ads.productTabs.active') },
     { id: 'history', label: t('ads.productTabs.history') },
   ];
@@ -3415,7 +3437,7 @@ export default function Advertise({ openLoginModal }) {
         aria-labelledby="mkt-tab-wizard"
         hidden={tab !== 'wizard'}
       >
-        <section className="mkt-section">
+        <section className="mkt-section" ref={wizTopRef}>
           {/* One flow instead of three places to be. Each step is a thing the
               advertiser has to produce anyway; the wizard only decides the order and
               refuses to ask for the next one before the last one exists. */}
@@ -3436,9 +3458,14 @@ export default function Advertise({ openLoginModal }) {
               <span className="mkt-fine">
                 <Trans i18nKey="ads.wiz.workingOn" values={{ name: wizRef.projectName || t('ads.wiz.yourProduct') }} components={{ b: <strong /> }} />
               </span>
-              <button type="button" className="mkt-linkish" onClick={() => setWizKill(true)}>
-                {t('ads.wiz.cancelDelete')}
-              </button>
+              {/* Only for an enrollment still under review: the checker refuses to
+                  discard a reviewed product, and a product opened from My products to
+                  book on is not an enrollment to cancel. */}
+              {!wizBooking && (!wizRef.status || wizRef.status === 'pending') && (
+                <button type="button" className="mkt-linkish" onClick={() => setWizKill(true)}>
+                  {t('ads.wiz.cancelDelete')}
+                </button>
+              )}
             </div>
           )}
 
@@ -3460,6 +3487,8 @@ export default function Advertise({ openLoginModal }) {
                       await discardProduct(wizRef.reference);
                       clearWizard(user);
                       setReceipt(null);
+                      setWizBooking(false);
+                      setRebook(null);
                       setForm(EMPTY_FORM);
                       setWizStep(1);
                       setRefsVersion((v) => v + 1);
@@ -3521,22 +3550,30 @@ export default function Advertise({ openLoginModal }) {
               {wizAt === 2 && wizRef && (
                 <>
                   <h2>{t('ads.wizardSteps.ad')}</h2>
+                  {rebook && (
+                    <p className="mkt-note">
+                      <Icon name="replay" size={18} />
+                      <span>{t('ads.rebook.stepAd', { name: rebook.name })}</span>
+                    </p>
+                  )}
 
                   <AdTypePicker
                     value={wizType}
                     pricing={pricing}
                     onChange={(type) => {
                       setWizType(type);
+                      // A different kind of ad is a different booking, not that one again.
+                      setRebook(null);
                       // A tier belongs to one kind of ad; the brief is still worth keeping.
                       setBookProduction((p) => ({ ...p, wanted: false, tier: null }));
-                      if (wizRef?.reference) rememberWizard(user, wizRef.reference, wizAt, type);
+                      if (wizRef?.reference && !wizBooking) rememberWizard(user, wizRef.reference, wizAt, type);
                     }}
                   />
                   {wizType === 'audio' ? (
                     <AudioSpotPanel
                       reference={wizRef.reference}
                       format={pricing?.formats?.find((f) => f.key === 'audio_spot')}
-                      onCreatives={setWizCreativeList}
+                      onCreatives={feedWizCreatives}
                     />
                   ) : wizType === 'ticker' ? (
                     <TickerPanel
@@ -3544,7 +3581,10 @@ export default function Advertise({ openLoginModal }) {
                       account={wizRef.hiveAccount}
                       productName={wizRef.projectName}
                       format={pricing?.formats?.find((f) => f.key === 'video_ticker')}
-                      onCreatives={setWizCreativeList}
+                      onCreatives={feedWizCreatives}
+                      prefill={rebook}
+                      // An edited ticker is a new one: the rebooking attaches that, not the old.
+                      onSaved={(cr) => setRebook((r) => (r ? { ...r, creative: cr } : r))}
                     />
                   ) : (
                   <CreativePanel
@@ -3555,18 +3595,23 @@ export default function Advertise({ openLoginModal }) {
                     pending={wizRef.status !== 'approved'}
                     production={!!wizRef.production}
                     adType={wizType}
-                    single
+                    // One file while enrolling; a product booked on again may hold several.
+                    single={!wizBooking}
                     /* A banner carries no disclosure overlay of its own — the label is
                        part of the burned image — so asking for a logo and slogan here
                        would collect something that is never drawn. */
-                    brand={wizType === 'banner' ? null : { productName: wizRef.projectName, logoUrl: null, slogan: null }}
+                    brand={wizType === 'banner' ? null : {
+                      productName: wizRef.projectName,
+                      logoUrl: wizRef.logoUrl || null,
+                      slogan: wizRef.slogan || null,
+                    }}
                     offer={{
                       ...bookProduction,
                       feeHbd: pricing?.productionFeeHbd,
                       tiers: tiersFor(pricing, WIZ_FORMAT[wizType] || 'video_roll'),
                       onChange: setBookProduction,
                     }}
-                    onCreatives={setWizCreativeList}
+                    onCreatives={feedWizCreatives}
                   />
                   )}
                   <div className="mkt-wiz-actions">
@@ -3574,13 +3619,13 @@ export default function Advertise({ openLoginModal }) {
                     <button
                       type="button"
                       className="mkt-primary"
-                      disabled={!!adStepMissing(wizType, wizCreativeList, bookProduction)}
+                      disabled={!!adStepMissing(wizType, wizCreatives, bookProduction)}
                       onClick={() => goStep(3)}
                     >
                       {t('ads.wiz.nextBook')}
                     </button>
-                    {adStepMissing(wizType, wizCreativeList, bookProduction)
-                      ? <span className="mkt-hint">{t(adStepMissing(wizType, wizCreativeList, bookProduction))}</span>
+                    {adStepMissing(wizType, wizCreatives, bookProduction)
+                      ? <span className="mkt-hint">{t(adStepMissing(wizType, wizCreatives, bookProduction))}</span>
                       : null}
                     {/* Stopping here is a legitimate ending, not a failure — but it is
                         not a booked ad, and saying so now is kinder than letting them
@@ -3598,7 +3643,7 @@ export default function Advertise({ openLoginModal }) {
                   <CampaignPanel
                     reference={wizRef.reference}
                     pricing={pricing}
-                    creatives={wizCreativeList}
+                    creatives={wizCreatives}
                     // A ticker has no video for us to make, so a production request ticked
                     // earlier for a video ad must not ride along and charge its fee.
                     production={ownAdPanel(wizType) ? null : bookProduction}
@@ -3606,6 +3651,9 @@ export default function Advertise({ openLoginModal }) {
                     lockFormat={WIZ_FORMAT[wizType] || 'video_roll'}
                     account={wizRef.hiveAccount}
                     productName={wizRef.projectName}
+                    // "Book again": the finished flight's choices, filled in once.
+                    prefill={rebook}
+                    onBooked={() => setRebook(null)}
                   />
                   <div className="mkt-wiz-actions">
                     <button type="button" className="mkt-secondary" onClick={() => goStep(2)}>
@@ -3683,6 +3731,8 @@ export default function Advertise({ openLoginModal }) {
                        you just finished instead of starting a new one. */
                     clearWizard(user);
                     setReceipt(null);
+                    setWizBooking(false);
+                    setRebook(null);
                     setRefsVersion((v) => v + 1);
                     setWizStep(1);
                     setLookupRef('');
@@ -3746,7 +3796,7 @@ export default function Advertise({ openLoginModal }) {
                       type="button"
                       className={`mkt-mine-item${a.reference === lookupRef.trim() ? ' selected' : ''}`}
                       aria-current={a.reference === lookupRef.trim() ? 'true' : undefined}
-                      onClick={() => { setLookupRef(a.reference); setLookup(a); setRebook(null); }}
+                      onClick={() => { setLookupRef(a.reference); setLookup(a); }}
                     >
                       <span className="mkt-mine-body">
                         <strong>{a.projectName}</strong>
@@ -3803,171 +3853,44 @@ export default function Advertise({ openLoginModal }) {
                 {lookup.note ? <p className="mkt-lookup-note">{lookup.note}</p> : null}
 
                 {(lookup.status === 'pending' || lookup.status === 'approved') && (
-                  <div className="v2-seg is-scroll mkt-ptabs" role="tablist" aria-label={t('ads.mine.thisProduct')} ref={ptabsRef}>
-                    {PRODUCT_TABS.map((tb) => (
-                      <button
-                        key={tb.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={ptab === tb.id}
-                        className={`v2-seg__opt mkt-ptab${ptab === tb.id ? ' is-on selected' : ''}`}
-                        onClick={() => setPtab(tb.id)}
-                      >
-                        {tb.label}
+                  <>
+                    {/* The one way to book, for a product that exists: the wizard, on
+                        this product. Open before approval too; nothing reaches a viewer
+                        until a person has approved the product AND the ad, which the
+                        server enforces at serving time. */}
+                    <div className="mkt-wiz-actions">
+                      <button type="button" className="mkt-primary" onClick={() => openBooking(lookup)}>
+                        {t('ads.productTabs.book')}
                       </button>
-                    ))}
-                  </div>
-                )}
-
-                {ptab === 'book' && (lookup.status === 'pending' || lookup.status === 'approved') && (
-                  <ol className="mkt-wiz-nav">
-                    {BOOK_STEPS.map((label, i) => {
-                      const n = i + 1;
-                      const state = n < bookStep ? ' done' : (n === bookStep ? ' current' : '');
-                      return (
-                        <li
-                          key={label}
-                          className={`mkt-wiz-step${state}`}
-                          aria-current={n === bookStep ? 'step' : undefined}
+                    </div>
+                    <div className="v2-seg is-scroll mkt-ptabs" role="tablist" aria-label={t('ads.mine.thisProduct')}>
+                      {PRODUCT_TABS.map((tb) => (
+                        <button
+                          key={tb.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={ptab === tb.id}
+                          className={`v2-seg__opt mkt-ptab${ptab === tb.id ? ' is-on selected' : ''}`}
+                          onClick={() => setPtab(tb.id)}
                         >
-                          <span>{t(label)}</span>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                )}
-
-                {/* Uploading is open to a pending applicant; booking is not. Nothing can
-                    run either way until the product is approved and a booking is paid for,
-                    so the split is where it belongs.
-
-                    Kept MOUNTED on every tab rather than rendered only on its own: this
-                    panel owns the creative list, and the attach pickers on a flight under
-                    Active spots are filled from it. Rendering it conditionally left them
-                    empty for anyone who opened a product straight into another tab. */}
-                {(lookup.status === 'pending' || lookup.status === 'approved') && (
-                  <div style={{ display: ptab === 'book' && bookStep === 1 ? undefined : 'none' }}>
-                  {rebook && (
-                    <p className="mkt-note">
-                      <Icon name="replay" size={18} />
-                      <span>{t('ads.rebook.stepAd', { name: rebook.name })}</span>
-                    </p>
-                  )}
-                  <AdTypePicker
-                    value={bookType}
-                    onChange={(v) => { setBookType(v); setRebook(null); setBookProduction((p) => ({ ...p, wanted: false, tier: null })); }}
-                    pricing={pricing}
-                  />
-                  {/* The upload panel stays MOUNTED for the ticker too (hidden), because it
-                      owns the creative list the Active spots pickers are filled from. */}
-                  <div style={{ display: ownAdPanel(bookType) ? 'none' : undefined }}>
-                  <CreativePanel
-                    reference={lookupRef.trim()}
-                    account={lookup.hiveAccount}
-                    maxSeconds={pricing?.maxCreativeSeconds}
-                    bannerSpec={pricing?.formats?.find((f) => f.key === 'video_banner')?.creativeSpec}
-                    onCreatives={setCreativeList}
-                    pending={lookup.status !== 'approved'}
-                    production={!!lookup.production?.requested}
-                    adType={bookType}
-                    // The label overlay and "we make it" belong to video spots only. A
-                    // banner carries its own disclosure in the picture.
-                    brand={isSpotType(bookType) ? {
-                      productName: lookup.projectName,
-                      logoUrl: lookup.logoUrl,
-                      slogan: lookup.slogan,
-                    } : null}
-                    offer={!ownAdPanel(bookType) && lookup.status === 'approved' && !lookup.production?.requested ? {
-                      ...bookProduction,
-                      feeHbd: pricing?.productionFeeHbd,
-                      tiers: tiersFor(pricing, AD_TYPE_FORMAT[bookType] || 'video_roll'),
-                      onChange: setBookProduction,
-                    } : null}
-                  />
-                  </div>
-                  {bookType === 'audio' && (
-                    <AudioSpotPanel
+                          {tb.label}
+                        </button>
+                      ))}
+                    </div>
+                    {/* Live flights and finished ones. The attach pickers on a live
+                        flight are filled from this product's ads, read here rather than
+                        from an upload panel kept mounted out of sight for the purpose. */}
+                    <CampaignPanel
                       reference={lookupRef.trim()}
-                      format={pricing?.formats?.find((f) => f.key === 'audio_spot')}
-                      onCreatives={setCreativeList}
-                    />
-                  )}
-                  {bookType === 'ticker' && (
-                    <TickerPanel
-                      reference={lookupRef.trim()}
+                      pricing={pricing}
+                      creatives={mineCreatives}
+                      awaitingApproval={lookup.status !== 'approved'}
+                      view={ptab}
                       account={lookup.hiveAccount}
                       productName={lookup.projectName}
-                      format={pricing?.formats?.find((f) => f.key === 'video_ticker')}
-                      onCreatives={setCreativeList}
-                      prefill={rebook}
-                      // An edited ticker is a new one: the rebooking attaches that, not the old.
-                      onSaved={(cr) => setRebook((r) => (r ? { ...r, creative: cr } : r))}
+                      onRebook={(c) => openBooking(lookup, c)}
                     />
-                  )}
-                  </div>
-                )}
-                {/* Booking is open before approval now. The whole thing can be filled
-                    in one sitting and reviewed afterwards; nothing reaches a viewer
-                    until a person has approved the product AND the ad video, which
-                    the server enforces at serving time rather than here. */}
-                {(lookup.status === 'pending' || lookup.status === 'approved') && (
-                  <CampaignPanel
-                    reference={lookupRef.trim()}
-                    pricing={pricing}
-                    creatives={creativeList}
-                    // A ticker is text they type, so there is nothing for us to make.
-                    production={!ownAdPanel(bookType) ? bookProduction : null}
-                    awaitingApproval={lookup.status !== 'approved'}
-                    // Settled in "Your ad", so the booking form does not ask again.
-                    lockFormat={AD_TYPE_FORMAT[bookType] || 'video_roll'}
-                    view={ptab}
-                    step={ptab === 'book' ? bookStep : null}
-                    onBooked={() => { setBookStep(3); setRebook(null); }}
-                    account={lookup.hiveAccount}
-                    productName={lookup.projectName}
-                    prefill={rebook}
-                    onRebook={onRebook}
-                  />
-                )}
-
-                {ptab === 'book' && (lookup.status === 'pending' || lookup.status === 'approved') && (
-                  <div className="mkt-wiz-actions">
-                    {bookStep === 1 && (() => {
-                      const missing = adStepMissing(bookType, creativeList, bookProduction);
-                      return (
-                        <>
-                          <button
-                            type="button"
-                            className="mkt-primary"
-                            disabled={!!missing}
-                            onClick={() => setBookStep(2)}
-                          >
-                            {t('ads.mine.nextBooking')}
-                          </button>
-                          {missing ? <span className="mkt-hint">{t(missing)}</span> : null}
-                        </>
-                      );
-                    })()}
-                    {bookStep === 2 && (
-                      <button type="button" className="mkt-outline" onClick={() => setBookStep(1)}>
-                        {t('ads.wiz.backToAd')}
-                      </button>
-                    )}
-                    {bookStep === 3 && (
-                      <>
-                        <button
-                          type="button"
-                          className="mkt-primary"
-                          onClick={() => { setPtab('active'); setBookStep(1); }}
-                        >
-                          {t('common.actions.done')}
-                        </button>
-                        <button type="button" className="mkt-outline" onClick={() => setBookStep(2)}>
-                          {t('ads.mine.bookAnother')}
-                        </button>
-                      </>
-                    )}
-                  </div>
+                  </>
                 )}
               </div>
             ) : (
