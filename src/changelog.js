@@ -18,6 +18,42 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.273',
+    category: 'profile',
+    date: '2026-12-09',
+    summary: "Edit profile is now split into tabs: Profile, Linked profiles, Support links and Lightning.",
+  },
+  {
+    version: '2.0.272',
+    category: 'ads',
+    date: '2026-12-09',
+    summary: "Creating an ad on /advertise is shorter: the pitch is only needed when 3Speak makes the ad, and Book again starts from your last booking.",
+  },
+  {
+    version: '2.0.271',
+    category: 'sharing',
+    date: '2026-12-09',
+    summary: "The new Earn page gathers share pools, your referral and invite links, and the Share & earn switch. Open it from Earn in your account menu or wallet.",
+  },
+  {
+    version: '2.0.270',
+    category: 'profile',
+    date: '2026-12-09',
+    summary: "Your linked profiles, support pages and Lightning address are now edited in one place: Edit profile on your channel.",
+  },
+  {
+    version: '2.0.269',
+    category: 'settings',
+    date: '2026-12-09',
+    summary: "Settings has five clear tabs (General, Feed, Money, Privacy & data, About), and links like /settings/feed open a tab directly.",
+  },
+  {
+    version: '2.0.268',
+    category: 'shorts',
+    date: '2026-12-09',
+    summary: "The Shorts side buttons are tidier: Tip, Remix, Promote, Edit and Report now sit under More, and one info card shows at a time.",
+  },
+  {
     version: '2.0.267',
     category: 'audio',
     date: '2026-12-09',
