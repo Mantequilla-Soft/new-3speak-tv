@@ -1548,7 +1548,7 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
           {showTiles && (
             <>
               {settingsUser && (
-                <Link to={`/p/${encodeURIComponent(settingsUser)}`} className="settings-account" onClick={onClose}>
+                <Link to="/profile" className="settings-account" onClick={onClose}>
                   <span className="v2-avatar settings-account-avatar"><AccountImg account={settingsUser} alt="" /></span>
                   <span className="settings-account-text">
                     <b>{profileName}<PremiumBadge username={settingsUser} size={13} /></b>

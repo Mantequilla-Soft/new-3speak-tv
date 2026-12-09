@@ -211,7 +211,7 @@ import useCardSize from "./hooks/useCardSize";
 import useHoverPeek from "./hooks/useHoverPeek";
 import MountWhenOpened, { LazyBoundary } from "./components/common/LazyMount";
 import { FeedTabRedirect, TrendRedirect } from "./components/FeedTabRedirect";
-import { CurationRedirect } from "./components/AliasRedirects";
+import { CurationRedirect, BadgeAliasRedirect, LinksAliasRedirect } from "./components/AliasRedirects";
 
 // Kept out of the first download so the home page draws as early as it can.
 // Dialogs load when first opened (MountWhenOpened); the rest are always on the
@@ -959,9 +959,9 @@ function App() {
               <Route path="/badges" element={<Navigate to="/groups?tab=badges" replace />} />
               {/* /b/:account is the path PeakD uses for a badge, so links to a
                   badge page carry over between the two sites unchanged.
-                  /badge/:account is the spelled-out alias. */}
+                  /badge/:account is the spelled-out alias: it moves there. */}
               <Route path="/b/:account" element={<BadgePage />} />
-              <Route path="/badge/:account" element={<BadgePage />} />
+              <Route path="/badge/:account" element={<BadgeAliasRedirect />} />
               <Route path="/t/:tag" element={<TagFeed />} />
               {/* Weekly Shorts challenge (lib/shortsChallenge.js) */}
               <Route path="/challenge" element={<ShortsChallenge />} />
@@ -981,9 +981,9 @@ function App() {
               <Route path="/invite-links" element={<InviteLinks openLoginModal={openLoginModal} />} />
               <Route path="/profile" element={<OwnProfileRoute />} />
               {/* Spotlight — creator link page. Canonical: 3speak.tv/links/username (no @).
-                  Legacy /@handle/links still resolves (nginx 301s it to /links/ in prod). */}
+                  Legacy /@handle/links moves there (nginx 301s it to /links/ in prod). */}
               <Route path="/links/:handle" element={<Spotlight />} />
-              <Route path="/:handle/links" element={<Spotlight />} />
+              <Route path="/:handle/links" element={<LinksAliasRedirect />} />
               <Route path="/p/:user" element={<LegacyProfileRedirect />} />
               <Route path="/user/:user" element={<LegacyProfileRedirect />} />
               <Route path="/playlist/:playlistId" element={<PlaylistView />} />

@@ -16,3 +16,17 @@ export function CurationRedirect() {
   params.set('tab', 'curation');
   return <Navigate to={profilePath(name, params.toString())} state={location.state} replace />;
 }
+
+/** /badge/:account, the spelled-out alias: /b/:account, the path PeakD uses for a badge. */
+export function BadgeAliasRedirect() {
+  const { account } = useParams();
+  const location = useLocation();
+  return <Navigate to={`/b/${encodeURIComponent(String(account || '').replace(/^@/, ''))}${location.search}`} state={location.state} replace />;
+}
+
+/** /@handle/links (and /handle/links): the links page's canonical /links/handle. */
+export function LinksAliasRedirect() {
+  const { handle } = useParams();
+  const location = useLocation();
+  return <Navigate to={`/links/${encodeURIComponent(String(handle || '').replace(/^@/, ''))}${location.search}`} state={location.state} replace />;
+}
