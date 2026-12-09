@@ -2611,3 +2611,60 @@ $mkt-sub: 12px;
     }
   }
 }
+
+/* ── folded options ─────────────────────────────────────────
+   Advanced on the product form and the booking, and "How ads work" under the
+   header. Native <details>, so it opens from the keyboard and is announced
+   without any state of ours. Same chevron as the rate card's Details. */
+.mkt-page {
+  .mkt-disclosure {
+    min-width: 0;
+
+    > summary {
+      list-style: none;
+      cursor: pointer;
+      width: fit-content;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+
+      &:hover { color: var(--text); }
+      &::-webkit-details-marker { display: none; }
+
+      &::after {
+        content: '';
+        display: inline-block;
+        width: 5px;
+        height: 5px;
+        margin-left: 8px;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: translateY(-2px) rotate(45deg);
+        transition: transform var(--t-fast) var(--ease);
+      }
+    }
+
+    &[open] > summary { margin-bottom: 12px; }
+    &[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+  }
+
+  .mkt-disclosure-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+
+    @include mix.respond(phone) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .mkt-howto {
+    margin-bottom: 14px;
+  }
+
+  .mkt-howto-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+}

@@ -387,9 +387,7 @@
     "book": "Đặt vị trí"
   },
   "bookSteps": {
-    "ad": "Quảng cáo của bạn",
-    "booking": "Lượt đặt",
-    "pay": "Thanh toán"
+    "booking": "Lượt đặt"
   },
   "form": {
     "whatBuying": "Bạn đang mua gì",
@@ -711,8 +709,6 @@
     "enough": "Đủ để bắt tay vào làm rồi, cảm ơn bạn"
   },
   "tabs": {
-    "general": "Chung",
-    "wizard": "Đăng ký quảng cáo",
     "mine": "Sản phẩm của tôi"
   },
   "productTabs": {
@@ -731,8 +727,6 @@
     "contact": "Cách chúng tôi liên hệ với bạn",
     "contactPlaceholder": "Discord, Telegram, email, bất cứ thứ gì bạn thực sự đọc",
     "category": "Danh mục",
-    "budget": "Ngân sách bằng HBD",
-    "budgetHint": "Một con số ước chừng là đủ.",
     "markets": "Thị trường",
     "marketsHint": "Không chọn mục nào để chạy ở mọi nơi.",
     "concept": "Bạn muốn chạy gì?",
@@ -776,7 +770,6 @@
       "detail": "Đặt bao nhiêu tùy thích. Mỗi lượt đặt chạy một trong các quảng cáo đã được duyệt của bạn và bắt đầu khi thanh toán của bạn đến nơi."
     },
     "pricedNote": "Giá tính theo mỗi giây quảng cáo, mỗi ngày. Không có gì chạy cho đến khi cả sản phẩm và quảng cáo của bạn đều được duyệt.",
-    "enrollCta": "Đăng ký quảng cáo của bạn trên 3Speak",
     "formatsTitle": "Chọn định dạng phù hợp với thông điệp của bạn",
     "pricingIntro": "Mỗi đoạn quảng cáo được tính giá theo mỗi giây quảng cáo, mỗi ngày chạy, và giá theo ngày giảm khi bạn đặt càng lâu.",
     "pricingIntroSaving": "Mỗi đoạn quảng cáo được tính giá theo mỗi giây quảng cáo, mỗi ngày chạy, và giá theo ngày giảm khi bạn đặt càng lâu — một tuần rẻ hơn khoảng {{week}}% mỗi ngày so với một ngày, một tháng rẻ hơn khoảng {{month}}%.",
@@ -840,8 +833,6 @@
     "otherBrowser": "Đã đăng ký trên trình duyệt khác?",
     "fetchFull": "Tải toàn bộ danh sách",
     "thisProduct": "Sản phẩm này",
-    "nextBooking": "Tiếp theo: lượt đặt",
-    "bookAnother": "Đặt thêm",
     "pickProduct": "Chọn một sản phẩm để xem video quảng cáo và lượt đặt của nó.",
     "showUpHere": "Sản phẩm, video quảng cáo và lượt đặt của bạn sẽ hiện ở đây khi tải xong."
   },

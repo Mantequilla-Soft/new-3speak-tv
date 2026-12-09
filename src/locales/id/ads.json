@@ -387,9 +387,7 @@
     "book": "Pesan slot"
   },
   "bookSteps": {
-    "ad": "Iklanmu",
-    "booking": "Pemesanan",
-    "pay": "Bayar"
+    "booking": "Pemesanan"
   },
   "form": {
     "whatBuying": "Yang kamu beli",
@@ -711,8 +709,6 @@
     "enough": "Sudah cukup untuk dikerjakan, terima kasih"
   },
   "tabs": {
-    "general": "Umum",
-    "wizard": "Daftarkan iklanmu",
     "mine": "Produkku"
   },
   "productTabs": {
@@ -731,8 +727,6 @@
     "contact": "Cara kami menghubungimu",
     "contactPlaceholder": "Discord, Telegram, email, apa pun yang benar-benar kamu baca",
     "category": "Kategori",
-    "budget": "Anggaran dalam HBD",
-    "budgetHint": "Perkiraan kasar sudah cukup.",
     "markets": "Pasar",
     "marketsHint": "Biarkan semuanya tidak dipilih untuk tayang di mana saja.",
     "concept": "Apa yang ingin kamu tayangkan?",
@@ -776,7 +770,6 @@
       "detail": "Pesan sebanyak yang kamu mau. Masing-masing menayangkan salah satu iklanmu yang sudah disetujui dan dimulai saat pembayaranmu masuk."
     },
     "pricedNote": "Harga per detik iklan, per hari. Tidak ada yang tayang sampai produk dan iklanmu sama-sama disetujui.",
-    "enrollCta": "Daftarkan iklanmu di 3Speak",
     "formatsTitle": "Pilih format yang cocok dengan pesanmu",
     "pricingIntro": "Setiap spot dihargai per detik iklan, per hari tayang, dan tarif harian turun makin lama kamu memesan.",
     "pricingIntroSaving": "Setiap spot dihargai per detik iklan, per hari tayang, dan tarif harian turun makin lama kamu memesan — seminggu sekitar {{week}}% lebih murah per hari dibanding satu hari, sebulan sekitar {{month}}% lebih murah.",
@@ -840,8 +833,6 @@
     "otherBrowser": "Mendaftarkan produk di browser lain?",
     "fetchFull": "Ambil daftar lengkap",
     "thisProduct": "Produk ini",
-    "nextBooking": "Berikutnya: pemesanan",
-    "bookAnother": "Pesan lagi",
     "pickProduct": "Pilih produk untuk melihat video iklan dan pemesanannya.",
     "showUpHere": "Produkmu, video iklan, dan pemesanannya tampil di sini setelah dimuat."
   },

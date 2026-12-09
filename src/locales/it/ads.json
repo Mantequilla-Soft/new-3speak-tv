@@ -407,9 +407,7 @@
     "book": "Prenota uno spazio"
   },
   "bookSteps": {
-    "ad": "Il tuo annuncio",
-    "booking": "La prenotazione",
-    "pay": "Pagamento"
+    "booking": "La prenotazione"
   },
   "form": {
     "whatBuying": "Cosa stai acquistando",
@@ -761,8 +759,6 @@
     "enough": "Abbastanza per iniziare, grazie"
   },
   "tabs": {
-    "general": "Generale",
-    "wizard": "Registra il tuo annuncio",
     "mine": "I miei prodotti"
   },
   "productTabs": {
@@ -781,8 +777,6 @@
     "contact": "Come contattarti",
     "contactPlaceholder": "Discord, Telegram, email, quello che leggi davvero",
     "category": "Categoria",
-    "budget": "Budget in HBD",
-    "budgetHint": "Basta una cifra indicativa.",
     "markets": "Mercati",
     "marketsHint": "Lascia tutto deselezionato per mostrarlo ovunque.",
     "concept": "Cosa vuoi mostrare?",
@@ -830,7 +824,6 @@
       "detail": "Prenotane quante vuoi. Ognuna mostra uno dei tuoi annunci approvati e parte quando arriva il tuo pagamento."
     },
     "pricedNote": "Prezzo per secondo di annuncio, al giorno. Nulla va in onda finché il prodotto e l'annuncio non sono entrambi approvati.",
-    "enrollCta": "Registra il tuo annuncio su 3Speak",
     "formatsTitle": "Scegli il formato adatto al tuo messaggio",
     "pricingIntro": "Ogni spot ha un prezzo per secondo di annuncio, per ogni giorno in cui va in onda, e la tariffa giornaliera scende più a lungo prenoti.",
     "pricingIntroSaving": "Ogni spot ha un prezzo per secondo di annuncio, per ogni giorno in cui va in onda, e la tariffa giornaliera scende più a lungo prenoti — una settimana costa circa il {{week}}% in meno al giorno rispetto a un singolo giorno, un mese circa il {{month}}% in meno.",
@@ -898,8 +891,6 @@
     "otherBrowser": "Ne hai registrato uno da un altro browser?",
     "fetchFull": "Recupera l'elenco completo",
     "thisProduct": "Questo prodotto",
-    "nextBooking": "Avanti: la prenotazione",
-    "bookAnother": "Prenotane un altro",
     "pickProduct": "Scegli un prodotto per vedere i suoi video pubblicitari e le sue prenotazioni.",
     "showUpHere": "I tuoi prodotti, i loro video pubblicitari e le prenotazioni compariranno qui una volta caricati."
   },

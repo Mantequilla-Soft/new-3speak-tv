@@ -387,9 +387,7 @@
     "book": "슬롯 예약"
   },
   "bookSteps": {
-    "ad": "내 광고",
-    "booking": "예약",
-    "pay": "결제"
+    "booking": "예약"
   },
   "form": {
     "whatBuying": "구매 항목",
@@ -711,8 +709,6 @@
     "enough": "충분해요, 감사합니다"
   },
   "tabs": {
-    "general": "일반",
-    "wizard": "광고 등록",
     "mine": "내 제품"
   },
   "productTabs": {
@@ -731,8 +727,6 @@
     "contact": "연락 방법",
     "contactPlaceholder": "Discord, Telegram, 이메일 등 실제로 확인하는 곳",
     "category": "카테고리",
-    "budget": "예산(HBD)",
-    "budgetHint": "대략적인 금액이면 충분해요.",
     "markets": "시장",
     "marketsHint": "모든 곳에 게재하려면 아무것도 선택하지 마세요.",
     "concept": "어떤 광고를 게재하고 싶나요?",
@@ -776,7 +770,6 @@
       "detail": "원하는 만큼 예약하세요. 각 예약은 승인된 광고 하나를 게재하며 결제가 도착하면 시작돼요."
     },
     "pricedNote": "광고 초당, 하루 단위로 가격이 책정돼요. 제품과 광고가 모두 승인되기 전에는 아무것도 게재되지 않아요.",
-    "enrollCta": "3Speak에 광고 등록",
     "formatsTitle": "메시지에 맞는 형식을 고르세요",
     "pricingIntro": "모든 광고는 광고 초당, 게재 일당 가격이 책정되며, 오래 예약할수록 하루 요금이 내려가요.",
     "pricingIntroSaving": "모든 광고는 광고 초당, 게재 일당 가격이 책정되며, 오래 예약할수록 하루 요금이 내려가요. 일주일은 하루 단위보다 하루당 약 {{week}}%, 한 달은 약 {{month}}% 저렴해요.",
@@ -840,8 +833,6 @@
     "otherBrowser": "다른 브라우저에서 등록했나요?",
     "fetchFull": "전체 목록 가져오기",
     "thisProduct": "이 제품",
-    "nextBooking": "다음: 예약",
-    "bookAnother": "추가 예약",
     "pickProduct": "광고 동영상과 예약을 보려면 제품을 선택하세요.",
     "showUpHere": "제품, 광고 동영상, 예약을 불러오면 여기에 표시돼요."
   },

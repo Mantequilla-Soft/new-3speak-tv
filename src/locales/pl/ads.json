@@ -417,9 +417,7 @@
     "book": "Zarezerwuj miejsce"
   },
   "bookSteps": {
-    "ad": "Twoja reklama",
-    "booking": "Rezerwacja",
-    "pay": "Płatność"
+    "booking": "Rezerwacja"
   },
   "form": {
     "whatBuying": "Co kupujesz",
@@ -786,8 +784,6 @@
     "enough": "Wystarczy do pracy, dziękujemy"
   },
   "tabs": {
-    "general": "Ogólne",
-    "wizard": "Zgłoś reklamę",
     "mine": "Moje produkty"
   },
   "productTabs": {
@@ -806,8 +802,6 @@
     "contact": "Jak się z tobą skontaktować",
     "contactPlaceholder": "Discord, Telegram, e-mail, cokolwiek naprawdę czytasz",
     "category": "Kategoria",
-    "budget": "Budżet w HBD",
-    "budgetHint": "Wystarczy przybliżona kwota.",
     "markets": "Rynki",
     "marketsHint": "Nie zaznaczaj żadnego, aby emitować wszędzie.",
     "concept": "Co chcesz emitować?",
@@ -857,7 +851,6 @@
       "detail": "Rezerwuj, ile chcesz. Każda emituje jedną z twoich zatwierdzonych reklam i startuje, gdy dotrze płatność."
     },
     "pricedNote": "Cena za sekundę reklamy dziennie. Nic nie jest emitowane, dopóki produkt i reklama nie zostaną zatwierdzone.",
-    "enrollCta": "Zgłoś reklamę na 3Speak",
     "formatsTitle": "Wybierz format pasujący do twojego przekazu",
     "pricingIntro": "Każdy spot jest wyceniany za sekundę reklamy za każdy dzień emisji, a stawka dzienna spada, im dłużej rezerwujesz.",
     "pricingIntroSaving": "Każdy spot jest wyceniany za sekundę reklamy za każdy dzień emisji, a stawka dzienna spada, im dłużej rezerwujesz — tydzień kosztuje dziennie około {{week}}% mniej niż jeden dzień, miesiąc około {{month}}% mniej.",
@@ -927,8 +920,6 @@
     "otherBrowser": "Rejestracja w innej przeglądarce?",
     "fetchFull": "Pobierz pełną listę",
     "thisProduct": "Ten produkt",
-    "nextBooking": "Dalej: rezerwacja",
-    "bookAnother": "Zarezerwuj kolejną",
     "pickProduct": "Wybierz produkt, aby zobaczyć jego filmy reklamowe i rezerwacje.",
     "showUpHere": "Twoje produkty, ich filmy reklamowe i rezerwacje pojawią się tutaj po wczytaniu."
   },

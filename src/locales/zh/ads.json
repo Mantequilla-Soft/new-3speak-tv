@@ -387,9 +387,7 @@
     "book": "预订广告位"
   },
   "bookSteps": {
-    "ad": "你的广告",
-    "booking": "预订",
-    "pay": "付款"
+    "booking": "预订"
   },
   "form": {
     "whatBuying": "你要购买的内容",
@@ -711,8 +709,6 @@
     "enough": "信息足够了，谢谢"
   },
   "tabs": {
-    "general": "概览",
-    "wizard": "登记你的广告",
     "mine": "我的产品"
   },
   "productTabs": {
@@ -731,8 +727,6 @@
     "contact": "我们如何联系你",
     "contactPlaceholder": "Discord、Telegram、邮箱，任何你真正会看的方式",
     "category": "类别",
-    "budget": "预算（HBD）",
-    "budgetHint": "大概的数字就可以。",
     "markets": "市场",
     "marketsHint": "全部不选则在所有地区投放。",
     "concept": "你想投放什么？",
@@ -776,7 +770,6 @@
       "detail": "想预订多少都可以。每个预订投放你一个已批准的广告，并在你的付款到账后开始。"
     },
     "pricedNote": "按每秒广告、每天计价。在你的产品和广告都通过审核之前，不会投放任何内容。",
-    "enrollCta": "在 3Speak 登记你的广告",
     "formatsTitle": "选择适合你信息的广告形式",
     "pricingIntro": "每个广告位都按每秒广告、每投放一天计价，预订时间越长，日费率越低。",
     "pricingIntroSaving": "每个广告位都按每秒广告、每投放一天计价，预订时间越长，日费率越低——一周的每日费用比单日约便宜 {{week}}%，一个月约便宜 {{month}}%。",
@@ -840,8 +833,6 @@
     "otherBrowser": "在其他浏览器上登记过？",
     "fetchFull": "获取完整列表",
     "thisProduct": "此产品",
-    "nextBooking": "下一步：预订",
-    "bookAnother": "再预订一个",
     "pickProduct": "选择一个产品，查看它的广告视频和预订。",
     "showUpHere": "加载完成后，你的产品及其广告视频和预订会显示在这里。"
   },

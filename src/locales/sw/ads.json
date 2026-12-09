@@ -397,9 +397,7 @@
     "book": "Weka nafasi"
   },
   "bookSteps": {
-    "ad": "Tangazo lako",
-    "booking": "Agizo",
-    "pay": "Lipa"
+    "booking": "Agizo"
   },
   "form": {
     "whatBuying": "Unachonunua",
@@ -736,8 +734,6 @@
     "enough": "Inatosha kufanyia kazi, asante"
   },
   "tabs": {
-    "general": "Jumla",
-    "wizard": "Sajili tangazo lako",
     "mine": "Bidhaa zangu"
   },
   "productTabs": {
@@ -756,8 +752,6 @@
     "contact": "Jinsi ya kukufikia",
     "contactPlaceholder": "Discord, Telegram, barua pepe, chochote unachosoma kweli",
     "category": "Kategoria",
-    "budget": "Bajeti kwa HBD",
-    "budgetHint": "Takwimu ya kukadiria inatosha.",
     "markets": "Masoko",
     "marketsHint": "Acha yote bila kuchaguliwa ili kuonyesha kila mahali.",
     "concept": "Unataka kuonyesha nini?",
@@ -803,7 +797,6 @@
       "detail": "Weka maagizo mengi kadiri unavyotaka. Kila moja linaonyesha mojawapo ya matangazo yako yaliyoidhinishwa na linaanza malipo yako yakifika."
     },
     "pricedNote": "Bei ni kwa kila sekunde ya tangazo, kwa siku. Hakuna kinachoonyeshwa hadi bidhaa yako na tangazo lako viidhinishwe vyote viwili.",
-    "enrollCta": "Sajili tangazo lako kwenye 3Speak",
     "formatsTitle": "Chagua muundo unaofaa ujumbe wako",
     "pricingIntro": "Kila tangazo lina bei kwa kila sekunde ya tangazo, kwa kila siku linaloonyeshwa, na kiwango cha siku hushuka kadiri unavyoweka agizo la muda mrefu zaidi.",
     "pricingIntroSaving": "Kila tangazo lina bei kwa kila sekunde ya tangazo, kwa kila siku linaloonyeshwa, na kiwango cha siku hushuka kadiri unavyoweka agizo la muda mrefu zaidi — wiki moja inagharimu takriban {{week}}% chini kwa siku kuliko siku moja, mwezi takriban {{month}}% chini.",
@@ -869,8 +862,6 @@
     "otherBrowser": "Ulisajili moja kwenye kivinjari kingine?",
     "fetchFull": "Leta orodha kamili",
     "thisProduct": "Bidhaa hii",
-    "nextBooking": "Inayofuata: agizo",
-    "bookAnother": "Weka jingine",
     "pickProduct": "Chagua bidhaa ili uone video zake za tangazo na maagizo.",
     "showUpHere": "Bidhaa zako, video zao za tangazo na maagizo vinaonekana hapa vikishapakia."
   },
