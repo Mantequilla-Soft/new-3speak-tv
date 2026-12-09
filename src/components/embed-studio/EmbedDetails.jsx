@@ -25,7 +25,8 @@ import './EmbedDetails.scss';
 import '../memberships/memberships.scss';
 import { useTranslation, Trans } from 'react-i18next';
 import { SHORT_TITLE_MAX } from '../../utils/shortTitle';
-import { chaptersFromText } from '../../utils/videoTimeline';
+import { chaptersFromText, descriptionChapterSync } from '../../utils/videoTimeline';
+import { chapterIssues, withTimelineKeys } from '../timeline/TimelineEditor';
 import { Button, Icon, IconButton, Toggle } from '../v2/ui';
 import PremiereSwitch from '../Premiere/PremiereSwitch';
 import ShortSeriesSelect from '../Episodes/ShortSeriesSelect';
@@ -146,6 +147,13 @@ function EmbedDetails() {
     collaborator, setCollaborator,
     originalAuthor, originalPermlink,
     startEarlyUpload,
+    // The thumbnail and the chapters: tiles on this step (three-step wizard).
+    generatedThumbnail = [],
+    thumbnailDesign,
+    chapters = [], setChapters = NOOP,
+    timelineLinks = [],
+    timelineSeeded, setTimelineSeeded = NOOP,
+    videoDuration,
   } = useEmbedUpload();
 
   // 🔐 Pro status decides whether the supporters-only control is offered. The
@@ -322,8 +330,9 @@ function EmbedDetails() {
     setDescription(val);
   };
 
+  // Step 2 of 3: Pick, Details, Review.
   useEffect(() => {
-    setStep(3)
+    setStep(2)
   }, [])
   // "Add a collaborator" dialog (CollabModal.jsx). Above the early return below.
   const [collabOpen, setCollabOpen] = useState(false);
@@ -381,21 +390,36 @@ function EmbedDetails() {
       return;
     }
 
-    // Long-form videos get the Timeline step (chapters + link toasters) before
-    // the preview; shorts go straight on, they have no such step.
-    if (fromStories) {
-      navigate("/embed-studio/preview");
-    } else {
-      navigate("/embed-studio/timeline");
+    // Long-form: a chapter list in the description becomes the chapters, as
+    // the Chapters page does on a visit (EmbedTimeline.jsx). A changed list over
+    // chapters edited by hand, or chapters that do not fit the video, go to that
+    // page first, where it asks or says what to fix.
+    if (!fromStories) {
+      const sync = descriptionChapterSync(description, chapters, timelineSeeded);
+      let next = chapters;
+      if (sync.action === 'apply') {
+        next = withTimelineKeys(sync.chapters);
+        setChapters(next);
+        setTimelineSeeded(sync.key);
+      }
+      const duration = Number(videoDuration) > 0 ? Number(videoDuration) : 0;
+      if (sync.action === 'ask' || chapterIssues(next, duration).length) {
+        if (sync.action !== 'ask') toast.error(t('upload.timeline.fixChapters'));
+        navigate('/embed-studio/timeline');
+        return;
+      }
     }
-    setStep(4);
+    navigate("/embed-studio/preview");
+    setStep(3);
   };
 
   // Rendered above and below the form from this one object; validation stays in
   // process(), so either Next shows the same single message. Back keeps every
   // field: they live in the upload state, not in this page.
+  // Back is the pick step, in this upload's mode (its URL says which).
+  const backToPick = fromStories ? `/embed-studio?from=${isStory ? 'story' : 'shorts'}` : '/embed-studio';
   const actions = {
-    back: { label: t('common.actions.back'), onClick: () => navigate('/embed-studio/thumbnail') },
+    back: { label: t('common.actions.back'), onClick: () => navigate(backToPick) },
     primary: [{ key: 'proceed', label: t('upload.details.proceed'), onClick: process }],
   };
 
@@ -709,7 +733,12 @@ function EmbedDetails() {
   const communityName = community
     ? (community === 'hive-181335' ? 'Threespeak' : (community.title || community.name))
     : t('upload.details.community.select');
-  const nextLabel = t('upload.details.nextStep', { step: fromStories ? t('upload.steps.previewUpload') : t('upload.steps.timeline') });
+  const nextLabel = t('upload.details.nextStep', { step: t('upload.steps.previewUpload') });
+  // The thumbnail tile: the first frame until another picture or a design is
+  // chosen on the thumbnail page.
+  const customThumb = !!thumbnailDesign?.active
+    || (!!selectedThumbnail && generatedThumbnail.length > 0 && selectedThumbnail !== generatedThumbnail[0]);
+  const timelineCount = (chapters?.length || 0) + (timelineLinks?.length || 0);
   actions.primary = [{ key: 'proceed', label: nextLabel, onClick: process }];
 
   // "Add a collaborator" (lib/collabs.js): the creator's own share now, for the
@@ -814,7 +843,7 @@ function EmbedDetails() {
                 {!fromStories && (
                   <p className={`details-chapters-hint${descHasChapters ? ' is-found' : ''}`} aria-live="polite">
                     <Icon name={descHasChapters ? 'check_circle' : 'info'} size={16} />
-                    <span>{t(descHasChapters ? 'upload.details.chaptersFound' : 'upload.details.chaptersHint')}</span>
+                    <span>{t(descHasChapters ? 'upload.details.chaptersFoundTile' : 'upload.details.chaptersHintTile')}</span>
                   </p>
                 )}
                 {fromStories && (
@@ -885,6 +914,20 @@ function EmbedDetails() {
                   <span className="details-meta__label">{t('upload.review.tags')}</span>
                   <b className="details-meta__value">{t('upload.details.tagsCount', { count: allTags.length })}</b>
                 </button>
+                {/* Three steps (2026-12): the thumbnail and the chapters were steps
+                    of their own; now tiles that open those pages and come back. */}
+                <button type="button" className="details-meta__tile details-meta__tile--thumb" onClick={() => navigate('/embed-studio/thumbnail', { state: { fromDetails: true } })}>
+                  <Icon name="image" size={24} />
+                  <span className="details-meta__label">{t('upload.details.thumbTile.label')}</span>
+                  <b className="details-meta__value">{t(customThumb ? 'upload.details.thumbTile.custom' : 'upload.details.thumbTile.auto')}</b>
+                </button>
+                {!fromStories && (
+                  <button type="button" className="details-meta__tile details-meta__tile--timeline" onClick={() => navigate('/embed-studio/timeline')}>
+                    <Icon name="timeline" size={24} />
+                    <span className="details-meta__label">{t('upload.timeline.title')}</span>
+                    <b className="details-meta__value">{timelineCount > 0 ? t('upload.details.timelineTile.count', { count: timelineCount }) : t('upload.details.timelineTile.none')}</b>
+                  </button>
+                )}
               </div>
             </div>
 

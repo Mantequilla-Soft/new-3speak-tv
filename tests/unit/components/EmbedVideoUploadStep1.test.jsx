@@ -100,7 +100,7 @@ const video = (name = 'clip.mp4', type = 'video/mp4', size) => {
   return f
 }
 const input = () => document.getElementById('embed-video-upload')
-const proceed = () => screen.getAllByRole('button', { name: 'Proceed to Thumbnails' })[0]
+const proceed = () => screen.getAllByRole('button', { name: 'Next: Add Details' })[0]
 
 function mount() {
   return renderWithProviders(<Step1 />, { route: '/embed-studio' })
@@ -150,7 +150,7 @@ describe('upload step 1: picking a video', () => {
     await ready()
     const file = video()
     await user.upload(input(), file)
-    expect(await screen.findByText('Video Selected. Proceed to upload thumbnail')).toBeInTheDocument()
+    expect(await screen.findByText('Video selected')).toBeInTheDocument()
     expect(m.thumbs).toHaveBeenCalledWith(file)
     expect(m.calls.setGeneratedThumbnail).toHaveBeenCalledWith(['data:image/jpeg;base64,AAA'])
     expect(m.calls.setVideoFile).toHaveBeenCalledWith(file)
@@ -161,11 +161,23 @@ describe('upload step 1: picking a video', () => {
     expect(proceed()).toBeEnabled()
   })
 
-  it('Proceed goes on to the thumbnail step', async () => {
+  it('Next goes straight on to Details, the first frame as the thumbnail', async () => {
+    m.calls.pickFirst = vi.fn(() => true)
     const { user } = mount()
     await ready()
     await user.upload(input(), video())
-    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    await screen.findByText('Video selected')
+    await user.click(proceed())
+    expect(m.calls.pickFirst).toHaveBeenCalledWith(['data:image/jpeg;base64,AAA'])
+    expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio/details')
+  })
+
+  it('with no frame read from the file, the thumbnail page asks for one first', async () => {
+    m.thumbs = vi.fn(async () => [])
+    const { user } = mount()
+    await ready()
+    await user.upload(input(), video())
+    await screen.findByText('Video selected')
     await user.click(proceed())
     expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio/thumbnail')
   })
@@ -192,7 +204,7 @@ describe('upload step 1: picking a video', () => {
     const { user } = mount()
     await ready()
     await user.upload(input(), video('iphone.mov', 'video/quicktime'))
-    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    await screen.findByText('Video selected')
     expect(toast).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ description: expect.stringMatching(/Couldn't auto-generate a thumbnail/) }))
     expect(m.calls.setGeneratedThumbnail).toHaveBeenCalledWith([])
   })
@@ -202,7 +214,7 @@ describe('upload step 1: picking a video', () => {
     const { user } = mount()
     await ready()
     await user.upload(input(), video())
-    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    await screen.findByText('Video selected')
     expect(m.calls.setVideoDuration).toHaveBeenCalledWith(0)
   })
 
@@ -215,7 +227,7 @@ describe('upload step 1: picking a video', () => {
     expect(box).toHaveClass('is-dragging')
     fireEvent.drop(box, { dataTransfer: { files: [file] } })
     expect(box).not.toHaveClass('is-dragging')
-    expect(await screen.findByText('Video Selected. Proceed to upload thumbnail')).toBeInTheDocument()
+    expect(await screen.findByText('Video selected')).toBeInTheDocument()
   })
 
   it('replacing a chosen video drops what belonged to the old one', async () => {
@@ -282,7 +294,7 @@ describe('upload step 1: shorts and stories', () => {
     const { user } = mount()
     await ready()
     await user.upload(input(), video())
-    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    await screen.findByText('Video selected')
     expect(m.calls.setVideoMode).toHaveBeenCalledWith('shorts')
   })
 
@@ -312,7 +324,7 @@ describe('upload step 1: shorts and stories', () => {
     const { user } = mount()
     await ready()
     await user.upload(input(), video())
-    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    await screen.findByText('Video selected')
     await user.click(screen.getByRole('tab', { name: /Short/ }))
     await waitFor(() => expect(toastMessages(toast.error)).toEqual([expect.stringMatching(/must be vertical/)]))
     expect(screen.getByTestId('location')).toHaveTextContent(/^\/embed-studio$/)
@@ -326,7 +338,7 @@ describe('upload step 1: one Upload entry tells a Short from the file', () => {
     await ready()
     expect(screen.getByRole('tab', { name: /Video/ })).toHaveAttribute('aria-selected', 'true')
     await user.upload(input(), video())
-    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    await screen.findByText('Video selected')
     expect(m.calls.setVideoMode).toHaveBeenLastCalledWith('shorts')
     expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio?from=shorts')
   })
@@ -336,7 +348,7 @@ describe('upload step 1: one Upload entry tells a Short from the file', () => {
     const { user, unmount } = mount()
     await ready()
     await user.upload(input(), video())
-    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    await screen.findByText('Video selected')
     expect(m.calls.setVideoMode).toHaveBeenLastCalledWith('longform')
     expect(screen.getByTestId('location')).toHaveTextContent(/^\/embed-studio$/)
     unmount()
@@ -344,7 +356,7 @@ describe('upload step 1: one Upload entry tells a Short from the file', () => {
     const again = mount()
     await ready()
     await again.user.upload(input(), video())
-    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    await screen.findByText('Video selected')
     expect(m.calls.setVideoMode).toHaveBeenLastCalledWith('longform')
   })
 })
@@ -502,7 +514,7 @@ describe('upload step 1: the free plan\'s daily limit', () => {
     expect(within(note).getByRole('link', { name: 'Get 3Speak Pro' })).toHaveAttribute('href', '/wallet/uploader#pro')
     expect(input()).toBeEnabled()
     await user.upload(input(), video())
-    expect(await screen.findByText('Video Selected. Proceed to upload thumbnail')).toBeInTheDocument()
+    expect(await screen.findByText('Video selected')).toBeInTheDocument()
   })
 
   it('used up: says when the next one frees up, and picking is off (button, input, drop)', async () => {
@@ -589,7 +601,7 @@ describe('upload step 1: the free plan\'s daily publish limit is a warning, neve
     expect(screen.getByRole('button', { name: 'Browse Files' })).toBeEnabled()
     expect(input()).toBeEnabled()
     await user.upload(input(), video())
-    expect(await screen.findByText('Video Selected. Proceed to upload thumbnail')).toBeInTheDocument()
+    expect(await screen.findByText('Video selected')).toBeInTheDocument()
     expect(proceed()).toBeEnabled()
   })
 
@@ -641,7 +653,7 @@ describe('upload step 1: Edit video opens the landscape editor, Pro only', () =>
     const { user } = mount()
     await ready()
     await user.upload(input(), video())
-    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    await screen.findByText('Video selected')
     expect(editButton().querySelector('.pro-lock-badge')).not.toBeNull()
     await user.click(editButton())
     expect(asked).toHaveBeenCalledTimes(1)
@@ -653,7 +665,7 @@ describe('upload step 1: Edit video opens the landscape editor, Pro only', () =>
     const { user, unmount } = mount()
     await ready()
     await user.upload(input(), video())
-    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    await screen.findByText('Video selected')
     expect(editButton().querySelector('.pro-lock-badge')).toBeNull()
     unmount()
     m.premium = { premium: false }
@@ -662,7 +674,7 @@ describe('upload step 1: Edit video opens the landscape editor, Pro only', () =>
     const second = mount()
     await ready()
     await second.user.upload(input(), video())
-    await screen.findByText('Video Selected. Proceed to upload thumbnail')
+    await screen.findByText('Video selected')
     expect(editButton().querySelector('.pro-lock-badge')).toBeNull()
   })
 })

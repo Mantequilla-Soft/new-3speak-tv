@@ -46,6 +46,7 @@ function EmbedVideoUploadStep1() {
     fromStories,
     isStory,
     generatedThumbnail,
+    selectedThumbnail,
     pickFirstThumbnail,
     user,
     step,
@@ -391,6 +392,14 @@ function EmbedVideoUploadStep1() {
       navigate("/embed-studio/preview");
       return;
     }
+    // Three steps (2026-12): the first frame is the thumbnail until the
+    // creator changes it from its tile on Details. A thumbnail chosen before
+    // (Back from Details, same file) stays. No frame could be read (some
+    // phones, some files): the thumbnail page asks for one first.
+    if (selectedThumbnail || pickFirstThumbnail(generatedThumbnail)) {
+      navigate("/embed-studio/details");
+      return;
+    }
     navigate("/embed-studio/thumbnail");
   };
 
@@ -399,7 +408,7 @@ function EmbedVideoUploadStep1() {
   const actions = {
     primary: [{
       key: 'proceed',
-      label: t("upload.select.proceed"),
+      label: t('upload.details.nextStep', { step: t('upload.steps.addDetails') }),
       onClick: uploadVideo,
       disabled: !videoFile || loading || quotaBlocked,
       title: !videoFile ? t("upload.select.selectFirst") : undefined,
@@ -525,7 +534,7 @@ function EmbedVideoUploadStep1() {
 
               <div className='isselected-wrap'>
                 <span className="upload-picked__check"><Icon name="check" size={24} /></span>
-                <h3 className="upload-picked__title">{t("upload.select.selected")}</h3>
+                <h3 className="upload-picked__title">{t("upload.select.selectedNext")}</h3>
                 <p className="video-preview-name num">{videoFile.name}</p>
                 <div className="upload-info-note">
                   <Icon name="cloud_upload" size={18} />
@@ -629,7 +638,7 @@ function EmbedVideoUploadStep1() {
                     </Button>
                   )}
                   <Button variant="inverse" size={44} next onClick={uploadVideo} disabled={quotaBlocked}>
-                    {t("upload.select.proceed")}
+                    {t('upload.details.nextStep', { step: t('upload.steps.addDetails') })}
                   </Button>
                 </div>
               </div>

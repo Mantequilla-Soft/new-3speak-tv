@@ -693,11 +693,12 @@ function EditorModal({ isOpen, onClose, videoUrl, videoName, videoType, clipStar
       const usedPercent = lockedBeneficiaries.reduce((sum, b) => sum + b.percent, 0);
       setRemaingPercent(100 - usedPercent);
 
-      // Navigate to embed-studio thumbnail step (video uploads at publish time).
-      // A story goes straight to Post, like one picked in the uploader.
-      if (asVideo) navigate('/embed-studio/thumbnail');
-      else if (asStory && pickFirstThumbnail(thumbs)) navigate('/embed-studio/preview');
-      else navigate('/embed-studio/thumbnail?from=stories');
+      // On to the uploader (video uploads at publish time). A story goes
+      // straight to Post, like one picked in the uploader; anything else to
+      // Details with the first frame as its thumbnail (three-step wizard,
+      // changeable from its tile there). No frame: the thumbnail page first.
+      if (pickFirstThumbnail(thumbs)) navigate(asStory && !asVideo ? '/embed-studio/preview' : '/embed-studio/details');
+      else navigate(asVideo ? '/embed-studio/thumbnail' : '/embed-studio/thumbnail?from=stories');
     } catch (err) {
       console.error('[EditorModal] Post to 3Speak failed:', err);
       setRenderStatus('post-error');

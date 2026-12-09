@@ -218,6 +218,7 @@
     "formats": "Supports: MP4, AVI, MOV, WMV (Max size: 5GB)",
     "shortHint": "Shorts must be under {{max}} and recorded vertically.",
     "selected": "Video Selected. Proceed to upload thumbnail",
+    "selectedNext": "Video selected",
     "backgroundInfo": "Info: Your video starts uploading in the background once you reach the details step.",
     "noRc": "Your account doesn't have enough <b>Resource Credits</b> to publish a post right now.",
     "whyCantUpload": "Why can't I upload?",
@@ -251,6 +252,16 @@
       "checking": "Checking…",
       "remove": "Remove {{name}}"
     },
+    "thumbTile": {
+      "label": "Thumbnail",
+      "auto": "First frame",
+      "custom": "Your pick"
+    },
+    "timelineTile": {
+      "none": "Optional",
+      "count_one": "{{count}} added",
+      "count_other": "{{count}} added"
+    },
     "shortDescLimit": "Maximum 240 characters reached for short descriptions.",
     "errors": {
       "titleRequired": "Title is required",
@@ -264,6 +275,8 @@
     "descriptionPlaceholderShort": "Describe your short...",
     "chaptersHint": "Add chapters by pasting them here, one per line like \"0:00 Intro\" (at least 3). They show up on the next step, where you can still change them.",
     "chaptersFound": "Chapters found. They show up on the next step, where you can still change them.",
+    "chaptersHintTile": "Add chapters by pasting them here, one per line like \"0:00 Intro\" (at least 3). They fill the Chapters and links tile below, where you can still change them.",
+    "chaptersFoundTile": "Chapters found. They fill the Chapters and links tile below, where you can still change them.",
     "descriptionPlaceholder": "Write your video description here... Supports markdown formatting!",
     "tag": "Tag",
     "tagCount": "{{n}}/10 tags",
