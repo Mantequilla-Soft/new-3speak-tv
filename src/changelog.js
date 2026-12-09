@@ -18,6 +18,48 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.267',
+    category: 'audio',
+    date: '2026-12-09',
+    summary: "Uploading audio skips the separate mode and playlist steps; you pick both while filling in the post.",
+  },
+  {
+    version: '2.0.266',
+    category: 'general',
+    date: '2026-12-09',
+    summary: "Wallet actions sit on each coin, and going live asks Solo or Group in one place.",
+  },
+  {
+    version: '2.0.265',
+    category: 'home',
+    date: '2026-12-09',
+    summary: "Home's first tab is now called \"For you\", and the old Trending, New and Following pages open the matching Home tab.",
+  },
+  {
+    version: '2.0.264',
+    category: 'watch',
+    date: '2026-12-09',
+    summary: "Each action on the watch page shows up once, and announced live streams can be voted on from the stream page.",
+  },
+  {
+    version: '2.0.263',
+    category: 'profile',
+    date: '2026-12-09',
+    summary: "Profiles have six tabs instead of up to fourteen. Videos, Shorts, Audio and Streams sit together under Content.",
+  },
+  {
+    version: '2.0.262',
+    category: 'upload',
+    date: '2026-12-09',
+    summary: "Uploading takes three steps instead of five, with the thumbnail preview and chapters right on the details step.",
+  },
+  {
+    version: '2.0.261',
+    category: 'upload',
+    date: '2026-12-09',
+    summary: "The Create menu now has four choices, and uploading starts by picking Video, Short or Story, so each lands in the right place.",
+  },
+  {
     version: '2.0.259',
     category: 'general',
     date: '2026-12-08',
