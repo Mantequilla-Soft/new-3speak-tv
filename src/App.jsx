@@ -127,8 +127,7 @@ const OpenPods = lazyRoute(() => import("./page/OpenPods"), "./page/OpenPods");
 const Live = lazyRoute(() => import("./page/Live"), "./page/Live");
 const PlaylistView = lazyRoute(() => import("./page/PlaylistView"), "./page/PlaylistView");
 const PostView = lazyRoute(() => import("./page/PostView"), "./page/PostView");
-const ProfilePage = lazyRoute(() => import("./page/ProfilePage"), "./page/ProfilePage");
-// "My profile" — ProfilePage is built around a Hive account, so someone
+// "My profile": ProfilePage is built around a Hive account, so someone
 // incubating gets their own page instead of an empty channel.
 const OwnProfileRoute = lazyRoute(() => import("./components/Incubation/OwnProfileRoute"), "./components/Incubation/OwnProfileRoute");
 const Short = lazyRoute(() => import("./page/Short"), "./page/Short");
@@ -138,10 +137,8 @@ const Surf = lazyRoute(() => import("./page/Surf"), "./page/Surf");
 const TagFeed = lazyRoute(() => import("./page/TagFeed"), "./page/TagFeed");
 const ShortsChallenge = lazyRoute(() => import("./page/ShortsChallenge"), "./page/ShortsChallenge");
 const PublishBacklog = lazyRoute(() => import("./page/PublishBacklog"), "./page/PublishBacklog");
-const UserProfilePage = lazyRoute(() => import("./components/Userprofilepage/UserProfilePage"), "./components/Userprofilepage/UserProfilePage");
-// Routes a profile URL to the Hive page or, for someone who has no Hive
-// account yet, to the incubating one. See ProfileRouter for why it wraps
-// rather than modifies UserProfilePage.
+// Routes a profile URL to the Hive page (page/ProfilePage, the same page as
+// /profile) or, for someone who has no Hive account yet, to the incubating one.
 const ProfileRouter = lazyRoute(() => import("./components/Incubation/ProfileRouter"), "./components/Incubation/ProfileRouter");
 const Wallet = lazyRoute(() => import("./page/Wallet"), "./page/Wallet");
 // /wallet with no name: the signed-in user's own wallet (keeps ?query and #hash).

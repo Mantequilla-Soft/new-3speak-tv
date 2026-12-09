@@ -8,7 +8,7 @@
   position: fixed;
   inset: 0;
   // Must clear the page FABs, which sit far above the old 2000: the profile FAB is
-  // 9998/9999 (UserProfilePage.scss) and the watch FAB is 49-51 (PlayVideo.scss).
+  // 9998/9999 (the profile page's, since retired) and the watch FAB is 49-51 (PlayVideo.scss).
   // At 2000 the profile FAB punched straight through this sheet.
   //
   // Deliberately BELOW 100000: LoginModal / ActiveAuthModal live there, and saving
