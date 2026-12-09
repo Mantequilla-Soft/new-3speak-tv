@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // "Do you have YouTube or other channels?" (components/SocialLinksPrompt): asks
 // a Hive account with no linked social profiles, once, to link them; "Link
-// profiles" opens Settings on Connections. Warm-up accounts are never asked.
+// profiles" opens Edit profile at Links & payouts. Warm-up accounts are never asked.
 // Offered as a toast first (owner 2026-12-08); mountAndWait clicks it.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act, screen, fireEvent } from '@testing-library/react'
@@ -16,9 +16,9 @@ const toasts = vi.hoisted(() => [])
 vi.mock('../../../src/utils/toast', () => ({
   toastIn: () => Object.assign((title, opts) => { toasts.push({ title, ...opts }) }, { dismiss: () => {} }),
 }))
-vi.mock('../../../src/components/SettingsModal/SettingsModal', () => ({
-  default: ({ isOpen, initialTab, onClose }) => (isOpen ? (
-    <div data-testid="settings" data-tab={initialTab}><button type="button" onClick={onClose}>shut</button></div>
+vi.mock('../../../src/components/WelcomePrompt/ProfileEditModal', () => ({
+  default: ({ open, username, section, onClose }) => (open ? (
+    <div data-testid="edit-profile" data-user={username} data-section={section}><button type="button" onClick={onClose}>shut</button></div>
   ) : null),
 }))
 
@@ -125,14 +125,15 @@ describe('the popup', () => {
     expect(dialog()).toBeNull()
   })
 
-  it('Link profiles opens Settings on Connections and does not ask again', async () => {
+  it('Link profiles opens Edit profile at Links & payouts and does not ask again', async () => {
     await mountAndWait()
     fireEvent.click(screen.getByRole('button', { name: 'Link profiles' }))
     expect(dialog()).toBeNull()
-    const settings = await screen.findByTestId('settings')
-    expect(settings).toHaveAttribute('data-tab', 'connections')
+    const edit = await screen.findByTestId('edit-profile')
+    expect(edit).toHaveAttribute('data-section', 'links')
+    expect(edit).toHaveAttribute('data-user', 'badadib')
     expect(JSON.parse(localStorage.getItem(PROMPTED_KEY))).toEqual(['badadib'])
     fireEvent.click(screen.getByRole('button', { name: 'shut' }))
-    expect(screen.queryByTestId('settings')).toBeNull()
+    expect(screen.queryByTestId('edit-profile')).toBeNull()
   })
 })

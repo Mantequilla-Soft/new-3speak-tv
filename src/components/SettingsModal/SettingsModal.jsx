@@ -19,7 +19,6 @@ import {
   hasThreespeakPostingAuth, addThreespeakToPostingAuth, removeThreespeakFromPostingAuth,
   waitForThreespeakPostingAuth,
 } from '../../utils/postingAuthority';
-import { LIGHTNING_ADDRESS_RE, checkLightningAddress, readOwnLightningAddress, saveOwnLightningAddress } from '../../lib/lightningTip';
 import { TAG_OPTIONS, TAG_CATEGORIES, getTagLabel } from '../../utils/tagsV2';
 import TagsV2Picker from '../tooltip/TagsV2Picker';
 import { friendlyProviderName } from '../../utils/aiohaProviderUi';
@@ -27,16 +26,15 @@ import { useGetMyQuery } from '../../hooks/getUserDetails';
 import DataRequestForm from './DataRequestForm';
 import LanguagePicker from '../LanguagePicker/LanguagePicker';
 import useDialog from '../../hooks/useDialog';
-import AddSocialLink_modal from '../modal/AddSocialLink_modal';
 import AccountImg from '../HiveAvatar/AccountImg';
 import PremiumBadge from '../PremiumBadge/PremiumBadge';
-import { parseSupportLink, readSupportLinks, saveSupportLinks, SUPPORT_LINK_MAX, SUPPORT_SITE_NAMES } from '../../lib/supportLinks';
 import { Banner, Button, Icon, IconButton, Segmented, SettingRow, Toggle } from '../v2/ui';
 import { cx } from '../v2/helpers';
+import { Section, Row, Status } from './settingsParts';
 import './SettingsModal.scss';
 import useCardSize, { useIsCardSizeMobile } from '../../hooks/useCardSize';
 import { useDataSaver } from '../../lib/dataSaver';
-import { useShareEarnOpen, fetchShareEarnPrefs, saveShareEarnPrefs } from '../../lib/shareBountyApi';
+import { settingsTab } from '../../lib/settingsLinks';
 
 // Every toast from this module is headed "Settings"; the message becomes the
 // line under it. See utils/toast.js.
@@ -44,54 +42,6 @@ const toast = toastIn('Settings');
 
 const sameSet = (a, b) =>
   JSON.stringify([...(a || [])].sort()) === JSON.stringify([...(b || [])].sort());
-
-// One card of settings (38a-c): a 4px bar in the section's tone and its title,
-// then the rows. On/off rows are SettingRow + Toggle, divided by 1px lines
-// (STYLE_GUIDE §11). `aside` sits at the right of the title.
-function Section({ title, tone = 'accent', aside, children, className, id }) {
-  return (
-    <section className={cx('settings-section', className)} id={id}>
-      {(title || aside) && (
-        <div className="settings-section-head">
-          {title && <h3 className={cx('settings-section-title', tone === 'cyan' && 'is-cyan')}>{title}</h3>}
-          {aside}
-        </div>
-      )}
-      {children}
-    </section>
-  );
-}
-
-// A switch row: the title doubles as the switch's accessible name (or `label`).
-// `variant`: rows divided by 1px lines (default, 38b), each row in its own well
-// ('well', the ads card in 38a), or title-only rows without lines ('plain', the
-// notification kinds in 38b). `tone="cyan"` for the feed and notification
-// switches the boards draw in cyan.
-function Row({ title, desc, checked, onChange, disabled, icon, tone, variant, label }) {
-  return (
-    <SettingRow
-      title={title}
-      sub={desc}
-      icon={icon}
-      className={cx('settings-row', variant && `is-${variant}`)}
-      control={<Toggle checked={!!checked} onChange={onChange} label={label || title} disabled={disabled} tone={tone} />}
-    />
-  );
-}
-
-// Loading / saving, or why a save failed (an accent wash with the reason, 38c).
-function Status({ error, children }) {
-  if (error) {
-    return (
-      <div className="settings-error" role="alert">
-        <Icon name="error" size={18} className="settings-error-icon" />
-        <span>{error}</span>
-      </div>
-    );
-  }
-  if (!children) return null;
-  return <p className="settings-status">{children}</p>;
-}
 
 // Interests picker — canonical copy lives in the user's Hive posting_json_metadata.
 // Rendered only while the modal is open, so its hooks mount/unmount with it.
@@ -383,9 +333,7 @@ function AdsSection() {
  * is really "may we store your username against what you watch" — and the copy
  * says that plainly rather than hiding it behind the word "rewards".
  */
-// `children`: the posting authority row, which the board (38a) draws inside this
-// card: the switches here are saved without a wallet prompt once it is granted.
-function ViewerRewardsSection({ children }) {
+function ViewerRewardsSection() {
   const { t } = useTranslation();
   const user = useAppStore((s) => s.user);
   const [enabled, setEnabled] = useState(false);
@@ -479,7 +427,6 @@ function ViewerRewardsSection({ children }) {
           disabled={!enabled || loading || saving}
         />
       </div>
-      {children}
       {(loading || saving || error) && (
         <Status error={error}>{saving ? t('common.actions.saving') : t('settings.ads.loadingSetting')}</Status>
       )}
@@ -494,10 +441,10 @@ function ViewerRewardsSection({ children }) {
  *
  * Both directions are an account_update2 signed with the ACTIVE key.
  *
- * `variant="row"`: one well row inside the rewards card (38a). Otherwise its own
- * card, "Let 3Speak post for you" with what it can and cannot do (32g).
+ * Its own card on Privacy & data, "Let 3Speak post for you" with what it can
+ * and cannot do (32g).
  */
-function PostingAuthoritySection({ variant = 'card' }) {
+function PostingAuthoritySection() {
   const { t } = useTranslation();
   const user = useAppStore((s) => s.user);
   // null = checking, true/false = on chain, 'unavailable' = no Hive account to read
@@ -560,26 +507,6 @@ function PostingAuthoritySection({ variant = 'card' }) {
   );
   const addLabel = busy === 'confirming' ? t('settings.postingAuth.checking') : busy ? t('settings.postingAuth.adding') : t('common.actions.add');
 
-  if (variant === 'row') {
-    return (
-      <>
-        <div className="settings-well-row v2-well">
-          <Icon name="verified_user" size={20} className="settings-well-icon" />
-          <div className="settings-well-body">
-            <b>{t('settings.postingAuth.title')}</b>
-            <span className={cx(granted === true && 'is-cyan')}>{status}</span>
-          </div>
-          {removeButton}
-          {granted === false && (
-            <Button variant="cyan" size={36} onClick={() => change(true)} disabled={!!busy} loading={!!busy}>{addLabel}</Button>
-          )}
-        </div>
-        <p className="settings-hint">{t('settings.postingAuth.desc')}</p>
-        {error && <Status error={error} />}
-      </>
-    );
-  }
-
   // The wallet the grant is signed with, named on the button when we know it.
   const wallet = friendlyProviderName(getCurrentProvider());
   return (
@@ -609,356 +536,6 @@ function PostingAuthoritySection({ variant = 'card' }) {
     </section>
   );
 }
-
-/**
- * Where sats tipped over Lightning go. Default: the creator's v4v.app address,
- * which pays out on Hive. Or a Lightning address of their own, kept in their
- * posting_json_metadata (`3speak.lightning.address`), so any app can read it and
- * our API sends tippers' invoices there (server/lightning-tip.cjs).
- */
-function LightningReceiveSection() {
-  const { t } = useTranslation();
-  const user = useAppStore((s) => s.user);
-  // null = loading, '' = v4v.app, else the saved address; 'unavailable' = no Hive account
-  const [saved, setSaved] = useState(null);
-  const [draft, setDraft] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    if (!user) return undefined;
-    let alive = true;
-    setSaved(null);
-    readOwnLightningAddress(user)
-      .then((a) => { if (alive) { setSaved(a); setDraft(a); } })
-      .catch(() => { if (alive) setSaved('unavailable'); });
-    return () => { alive = false; };
-  }, [user]);
-
-  if (!user || saved === 'unavailable') return null;
-
-  const next = draft.trim().toLowerCase();
-  const changed = saved !== null && next !== saved;
-
-  async function save(address) {
-    if (busy) return;
-    setError(null);
-    if (address && !LIGHTNING_ADDRESS_RE.test(address)) {
-      setError(t('settings.lightning.badAddress'));
-      return;
-    }
-    setBusy(true);
-    try {
-      if (address) {
-        try { await checkLightningAddress(address); } catch {
-          setError(t('settings.lightning.unreachable'));
-          return;
-        }
-      }
-      await saveOwnLightningAddress(user, address);
-      setSaved(address);
-      setDraft(address);
-      toast.success(address ? t('settings.lightning.savedOwn') : t('settings.lightning.savedV4v'));
-    } catch (err) {
-      setError(t('settings.lightning.saveFailed'));
-      console.warn('[settings] lightning address not saved:', err?.message || err);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  // 38c / 31e: the address in a well with its label inside, outlined in accent
-  // when it is wrong and in cyan while it is the saved own address; under it
-  // either why it was refused or where tips go now.
-  return (
-    <Section title={t('settings.lightning.title')}>
-      <p className="settings-note">{saved ? t('settings.lightning.ownDesc') : t('settings.lightning.v4vDesc')}</p>
-      <form
-        className="settings-inline-form"
-        onSubmit={(e) => { e.preventDefault(); if (changed) save(next); }}
-      >
-        <label className={cx('settings-addr', error && 'is-error', saved && !changed && !error && 'is-ok')} htmlFor="settings-ln-address">
-          <span className="settings-addr-label">{t('settings.lightning.inputLabel')}</span>
-          <input
-            id="settings-ln-address"
-            className="settings-addr-input"
-            type="text"
-            inputMode="email"
-            autoComplete="off"
-            autoCapitalize="none"
-            spellCheck={false}
-            aria-label={t('settings.lightning.inputLabel')}
-            aria-invalid={!!error}
-            placeholder={t('settings.lightning.placeholder')}
-            value={draft}
-            onChange={(e) => { setDraft(e.target.value); setError(null); }}
-            disabled={busy || saved === null}
-          />
-        </label>
-        {error ? <Status error={error} /> : (
-          <p className="settings-ok-line">
-            <Icon name={saved === null ? 'progress_activity' : 'check_circle'} size={18} className={cx(saved === null && 'v2-spin')} />
-            <span className="settings-ln-where">
-              {saved === null ? t('settings.lightning.checking')
-                : saved ? t('settings.lightning.toOwn', { address: saved })
-                : t('settings.lightning.toV4v', { account: user })}
-            </span>
-          </p>
-        )}
-        <Button type="submit" variant="primary" size={44} block className="is-next" trailing={busy ? null : 'check'} disabled={busy || !changed} loading={busy}>
-          {busy ? t('common.actions.saving') : t('common.actions.save')}
-        </Button>
-      </form>
-      <p className="settings-hint">{t('settings.lightning.publicNote')} {t('settings.lightning.supportersNote')}</p>
-      {saved && (
-        <Button variant="secondary" size={44} block trailing="swap_horiz" className="is-next" onClick={() => save('')} disabled={busy}>
-          {t('settings.lightning.useV4v')}
-        </Button>
-      )}
-    </Section>
-  );
-}
-
-// What a referral earns. Mirrors the checker's payout settings
-// (AD_EARNER_REFERRAL_PCT / _DAYS and AD_REFERRAL_POOL_PCT in 3speakchecks);
-// change them together.
-const REFERRAL_BONUS_PCT = 10;
-const REFERRAL_BONUS_MONTHS = 3;
-const ADVERTISER_REFERRAL_PCT = 2;
-
-/**
- * The user's own `?ref=` link (utils/referral.js) with a copy button, and what a
- * referral earns. Only link and invite referrals are paid (the signup screens no
- * longer ask "who referred you?"), so this link is the way to be credited.
- */
-/**
- * Share & earn on the creator's videos: anyone may put HBD on them so people earn
- * by sharing them (owner, 2026-12-01: on by default). Off, the checker sends a
- * transfer from anyone but the creator back. Pools already running stay; the
- * creator can end one from its funding sheet. Shown only while Share & earn is on.
- */
-function ShareEarnSection() {
-  const { t } = useTranslation();
-  const user = useAppStore((s) => s.user);
-  const open = useShareEarnOpen();
-  const [acceptOthers, setAcceptOthers] = useState(true);
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    if (!user || !open) return undefined;
-    let alive = true;
-    setLoading(true);
-    fetchShareEarnPrefs(user)
-      .then((r) => { if (alive) setAcceptOthers(r?.acceptOthers !== false); })
-      .catch(() => { /* unreadable: show the default */ })
-      .finally(() => { if (alive) setLoading(false); });
-    return () => { alive = false; };
-  }, [user, open]);
-
-  if (!user || !open) return null;
-
-  async function onToggle(next) {
-    if (saving) return;
-    const previous = acceptOthers;
-    setAcceptOthers(next);
-    setSaving(true);
-    setError(null);
-    try {
-      const r = await saveShareEarnPrefs(user, next);
-      setAcceptOthers(r?.acceptOthers !== false);
-      toast.success(t('shareEarn.settings.saved'));
-    } catch {
-      setAcceptOthers(previous);
-      setError(t('shareEarn.settings.saveFailed'));
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  return (
-    <Section title={t('shareEarn.title')}>
-      <Row
-        variant="well"
-        title={t('shareEarn.settings.acceptOthers')}
-        desc={t('shareEarn.settings.acceptOthersDesc')}
-        checked={acceptOthers}
-        onChange={onToggle}
-        disabled={loading || saving}
-      />
-      <Status error={error}>{loading ? t('common.status.loading') : null}</Status>
-    </Section>
-  );
-}
-
-function ReferralSection() {
-  const { t } = useTranslation();
-  const user = useAppStore((s) => s.user);
-  if (!user) return null;
-  const link = `${window.location.origin}/?ref=${encodeURIComponent(user)}`;
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(link);
-      toast.success(t('settings.referrals.copied'));
-    } catch {
-      toast.error(t('settings.referrals.copyFailed'));
-    }
-  }
-
-  // 38a: the link in a well with Copy, what a referral earns as three tiles,
-  // and the fine print.
-  return (
-    <Section title={t('settings.referrals.title')}>
-      <div className="settings-copy-well v2-well">
-        <input
-          id="settings-referral-link"
-          type="text"
-          readOnly
-          value={link.replace(/^https?:\/\//, '')}
-          aria-label={t('settings.referrals.linkLabel')}
-          title={t('settings.referrals.shareTip')}
-          onFocus={(e) => e.target.select()}
-        />
-        <Button variant="primary" size={36} onClick={copy}>
-          {t('settings.referrals.copy')}
-        </Button>
-      </div>
-      <ul className="settings-referral-tiles" aria-label={t('settings.referrals.earnTitle')}>
-        {[
-          { tone: 'accent', value: t('settings.referrals.bonusValue', { pct: REFERRAL_BONUS_PCT }), label: t('settings.referrals.bonusLabel') },
-          { tone: 'cyan', value: t('settings.referrals.timeValue', { months: REFERRAL_BONUS_MONTHS }), label: t('settings.referrals.timeLabel') },
-          { tone: 'accent', value: t('settings.referrals.adsValue', { pct: ADVERTISER_REFERRAL_PCT }), label: t('settings.referrals.adsLabel') },
-        ].map(({ tone, value, label }) => (
-          <li key={value + label} className={cx('settings-referral-tile', `is-${tone}`)}>
-            <b className="settings-referral-tile-value">{value}</b>
-            <span className="settings-referral-tile-label">{label}</span>
-          </li>
-        ))}
-      </ul>
-      <p className="settings-hint">{t('settings.referrals.earnOnTop')}</p>
-    </Section>
-  );
-}
-
-/**
- * "Other ways to support you": the creator's pages on payment sites, shown in
- * their tip window (lib/supportLinks.js). Every add or remove is saved to the
- * Hive account right away.
- */
-function SupportLinksSection() {
-  const { t } = useTranslation();
-  const user = useAppStore((s) => s.user);
-  // null = loading; 'unavailable' = no Hive account
-  const [links, setLinks] = useState(null);
-  const [draft, setDraft] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    if (!user) return undefined;
-    let alive = true;
-    setLinks(null);
-    readSupportLinks(user)
-      .then((l) => { if (alive) setLinks(l); })
-      .catch(() => { if (alive) setLinks('unavailable'); });
-    return () => { alive = false; };
-  }, [user]);
-
-  if (!user || links === 'unavailable') return null;
-
-  async function save(nextLinks) {
-    setBusy(true);
-    setError(null);
-    try {
-      await saveSupportLinks(user, nextLinks.map((l) => l.url));
-      setLinks(nextLinks);
-      toast.success(t('settings.supportLinks.saved'));
-      return true;
-    } catch (err) {
-      setError(t('settings.lightning.saveFailed'));
-      console.warn('[settings] support links not saved:', err?.message || err);
-      return false;
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function add() {
-    if (busy || !Array.isArray(links)) return;
-    const parsed = parseSupportLink(draft);
-    if (!parsed) { setError(t('settings.supportLinks.badLink')); return; }
-    if (links.some((l) => l.url === parsed.url)) { setError(t('settings.supportLinks.duplicate')); return; }
-    if (links.length >= SUPPORT_LINK_MAX) { setError(t('settings.supportLinks.max', { max: SUPPORT_LINK_MAX })); return; }
-    if (await save([...links, parsed])) setDraft('');
-  }
-
-  const loading = links === null;
-  return (
-    <Section tone="cyan" title={t('settings.supportLinks.title')}>
-      <p className="settings-note">
-        {t('settings.supportLinks.desc', { sites: SUPPORT_SITE_NAMES.join(', ') })}
-      </p>
-      {Array.isArray(links) && links.length > 0 && (
-        <ul className="settings-support-links">
-          {links.map((l) => (
-            <li key={l.url} className="v2-well">
-              <Icon name={SUPPORT_SITE_ICON[l.site.id] || 'link'} size={20} className="settings-support-icon" />
-              <b className="settings-support-site">{l.site.label}</b>
-              <a className="settings-support-url" href={l.url} target="_blank" rel="noopener noreferrer">{l.url.replace(/^https:\/\//, '')}</a>
-              <IconButton
-                icon="close"
-                size={32}
-                variant="ghost"
-                round
-                onClick={() => save(links.filter((x) => x.url !== l.url))}
-                disabled={busy}
-                label={t('settings.supportLinks.remove', { site: l.site.label })}
-              />
-            </li>
-          ))}
-        </ul>
-      )}
-      {(loading || links.length < SUPPORT_LINK_MAX) && (
-        <form className="settings-inline-form" onSubmit={(e) => { e.preventDefault(); add(); }}>
-          <div className="settings-inline-form-row">
-            <input
-              className={cx('v2-input', error && 'is-error')}
-              type="text"
-              inputMode="url"
-              autoComplete="off"
-              autoCapitalize="none"
-              spellCheck={false}
-              aria-label={t('settings.supportLinks.title')}
-              aria-invalid={!!error}
-              placeholder={t('settings.supportLinks.placeholder')}
-              value={draft}
-              onChange={(e) => { setDraft(e.target.value); setError(null); }}
-              disabled={busy || loading}
-            />
-            <Button type="submit" variant="secondary" size={40} icon="add" disabled={busy || loading || !draft.trim()}>
-              {busy ? t('common.actions.saving') : t('settings.supportLinks.add')}
-            </Button>
-          </div>
-        </form>
-      )}
-      {error && <Status error={error} />}
-      <p className="settings-hint">{t('settings.supportLinks.publicNote')}</p>
-    </Section>
-  );
-}
-
-// Material Symbols for the payment sites (lib/supportLinks.js); `link` otherwise.
-const SUPPORT_SITE_ICON = {
-  kofi: 'local_cafe',
-  buymeacoffee: 'coffee',
-  patreon: 'favorite',
-  paypal: 'payments',
-  github: 'code',
-  liberapay: 'volunteer_activism',
-  opencollective: 'groups',
-};
 
 /**
  * Browser push notifications.
@@ -1106,18 +683,21 @@ function NotificationsSection() {
   );
 }
 
-// The tabs as in 38a. Notifications sit on General (38b), next to Appearance
-// and Language. `tone` colours the section tile on a phone (18d).
+// Five FIXED tabs (owner 2026-12-09): a section always sits on the same tab,
+// whatever the account may see. A section behind a flag keeps its flag, on its
+// own tab. Each has an address, /settings/<id> (lib/settingsLinks.js), so keep
+// the ids in step with SETTINGS_TABS there. `tone` colours the section tile on
+// a phone (18d).
 const TABS = [
+  // Language, "continue where I left off", appearance, notifications.
   { id: 'general', labelKey: 'settings.tabs.general', icon: 'tune', tone: 'accent' },
-  // Shorts, Feed and Interests: what shows up in my feeds.
-  { id: 'content', labelKey: 'settings.tabs.content', icon: 'play_circle', tone: 'accent' },
-  // What the Hive account is tied to outside 3Speak: the Lightning address tips
-  // go to, other ways to support, and verified channels. Hive accounts only.
-  { id: 'connections', labelKey: 'settings.tabs.connections', icon: 'link', tone: 'cyan' },
-  // Its own page: both halves are about money moving between advertisers,
-  // creators and viewers. Only shown to those who have it.
-  { id: 'rewards', labelKey: 'settings.tabs.rewards', icon: 'account_balance_wallet', tone: 'accent' },
+  // What shows up in my feeds: the Feed card, the Shorts comment bar, Interests.
+  { id: 'feed', labelKey: 'settings.contentTabs.feed', icon: 'play_circle', tone: 'accent' },
+  // Money moving between advertisers, creators, viewers and sharers. Signed-in
+  // accounts only: every card on it belongs to an account.
+  { id: 'money', labelKey: 'settings.tabs.money', icon: 'account_balance_wallet', tone: 'accent' },
+  // What 3Speak may do on the account and what it keeps about you.
+  { id: 'privacy', labelKey: 'settings.tabs.privacy', icon: 'shield', tone: 'cyan' },
   { id: 'about', labelKey: 'settings.tabs.about', icon: 'info', tone: 'muted' },
 ];
 
@@ -1147,8 +727,8 @@ const DROPDOWN_GAP = 8;
 const DROPDOWN_EDGE = 8;
 const DROPDOWN_WIDTH = 600;
 
-// `initialTab`: open on that tab (on a phone straight into that section), as the
-// linked-profiles prompt does with 'connections' (components/SocialLinksPrompt).
+// `initialTab`: open on that tab (on a phone straight into that section), as
+// /settings/<tab> does (lib/settingsLinks.js). Old tab names still resolve.
 export default function SettingsModal({ isOpen, onClose, dropdown = null, leaving = false, hoverProps, typingProps, initialTab = null }) {
   const { t } = useTranslation();
   const { theme, showNsfw, setShowNsfw, toggleTheme, homeCardSize, setHomeCardSize, previewEnabled, setPreviewEnabled, shortsCommentBar, setShortsCommentBar, resumeLastPage, setResumeLastPage, inlineShorts, setInlineShorts, hideWatched, setHideWatched, hideAi, setHideAi, hideWarmup, setHideWarmup, privateMode, setPrivateMode, heroPreviewEnabled, setHeroPreviewEnabled, setDataSaver, searchHideSensitive, setSearchHideSensitive, searchKidsSafe, setSearchKidsSafe } = useAppStore();
@@ -1156,7 +736,7 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
   const dataSaver = useDataSaver();
   const cardSize = useCardSize();
   const cardSizeMobile = useIsCardSizeMobile();
-  /* Whether the Ads & rewards page exists at all.
+  /* Whether the ads and viewer rewards cards show on Money at all.
    *
    * 🚨 THE CHECKER DECIDES, not the build flag. adsEnabledFor() is true for everybody
    * whenever VITE_ENABLE_ADS is set, which it is on preview — so gating on it showed the
@@ -1182,25 +762,20 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
     && adsEnabledFor(settingsUser)
     && adAccess?.account === settingsUser
     && adAccess.allowed === true;
-  // Notifications are read from the chain against a Hive account. Someone signed
-  // in without one -- incubating, or a wallet-less session -- had a tab of
-  // switches that could not take effect.
-  const notificationsVisible = !!settingsUser;
+  // Money is all about an account. Someone signed in without a Hive account --
+  // incubating, or a wallet-less session -- or signed out has nothing there.
+  const moneyVisible = !!settingsUser;
   const visibleTabs = useMemo(
-    () => TABS.filter((tb) => {
-      if (tb.id === 'rewards') return rewardsVisible;
-      if (tb.id === 'connections') return notificationsVisible;
-      return true;
-    }),
-    [rewardsVisible, notificationsVisible],
+    () => TABS.filter((tb) => (tb.id === 'money' ? moneyVisible : true)),
+    [moneyVisible],
   );
-  const [tab, setTab] = useState(initialTab || 'general');
-  // Losing the group (or logging out) while standing on that page would leave the modal
-  // with no tab selected and nothing rendered.
+  const startTab = settingsTab(initialTab);
+  const [tab, setTab] = useState(startTab || 'general');
+  // Logging out while standing on Money would leave the modal with no tab
+  // selected and nothing rendered.
   useEffect(() => {
-    if (tab === 'rewards' && !rewardsVisible) setTab('general');
-    if (tab === 'connections' && !notificationsVisible) setTab('general');
-  }, [tab, rewardsVisible, notificationsVisible]);
+    if (!visibleTabs.some((tb) => tb.id === tab)) setTab('general');
+  }, [tab, visibleTabs]);
   // The phone's account card (18d): the name on the Hive profile, the handle and
   // the wallet the session signs with.
   const my = useGetMyQuery();
@@ -1211,11 +786,18 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
   // starts on the tiles again.
   const phone = useSyncExternalStore(subscribePhone, readPhone, () => false);
   const tiles = phone && !dropdown;
-  const [sectionOpen, setSectionOpen] = useState(!!initialTab);
-  const [wasOpen, setWasOpen] = useState(isOpen);
-  if (wasOpen !== isOpen) {
-    setWasOpen(isOpen);
-    if (!isOpen) setSectionOpen(false);
+  // Every opening starts on its tab (the tiles on a phone when none was asked
+  // for); a link to another tab while it is open moves there.
+  const [sectionOpen, setSectionOpen] = useState(!!startTab);
+  const openKey = isOpen ? (startTab || '') : null;
+  const [seenKey, setSeenKey] = useState(openKey);
+  if (seenKey !== openKey) {
+    setSeenKey(openKey);
+    if (openKey === null) setSectionOpen(false);
+    else {
+      setTab(startTab || 'general');
+      setSectionOpen(!!startTab);
+    }
   }
   const openSection = (id) => { setTab(id); setSectionOpen(true); };
 
@@ -1260,19 +842,14 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
   // The centred window is a dialog of its own, Escape included.
   const dialog = useDialog(onClose, { active: isOpen && !dropdown, ref: modalRef });
 
-  // About: copy the version (for bug reports), and "Your data" brings the
-  // request card into view (it is the next card on a desktop, below on a phone).
+  // About: copy the version (for bug reports); "Your data" opens Privacy & data.
   const copyVersion = async () => {
     try {
       await navigator.clipboard.writeText(`v${APP_VERSION}`);
       toast.success(t('common.actions.copied'));
     } catch { /* nothing to copy into; the version stays readable */ }
   };
-  const showDataCard = () => {
-    const card = modalRef.current?.querySelector('#settings-your-data');
-    card?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
-    card?.querySelector('input, button')?.focus({ preventScroll: true });
-  };
+  const showDataCard = () => openSection('privacy');
 
   if (!isOpen) return null;
 
@@ -1310,9 +887,8 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
   const closable = !(dropdown && !dropdown.held);
 
   // Each tab is a grid of cards (38a-c): three across on a desktop window, two on
-  // a tablet, one in the peek and on a phone. Posting authority sits in the
-  // rewards card when that tab exists (38a), else on General as its own card
-  // (32g); the referral card likewise on Ads & rewards, else on Connections.
+  // a tablet, one in the peek and on a phone. Every card has ONE tab; a card
+  // behind a flag (ads, viewer rewards, Share & earn) stays on its tab.
   const panels = {
     general: (
       <>
@@ -1372,10 +948,9 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
           )}
         </Section>
         {settingsUser && <NotificationsSection />}
-        {!rewardsVisible && <PostingAuthoritySection />}
       </>
     ),
-    content: (
+    feed: (
       <>
         {/* Order (owner 2026-11-12): feed, shorts (phone only), interests. */}
         <Section tone="cyan" title={t('settings.contentTabs.feed')}>
@@ -1455,24 +1030,50 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
         <InterestsSection />
       </>
     ),
-    connections: (
+    money: (
       <>
-        {/* Order (owner 2026-11-12): linked profiles, support links, Lightning. */}
-        {settingsUser && <AddSocialLink_modal isOpen inline hiveUsername={settingsUser} onClose={() => {}} onNavigate={onClose} />}
-        <SupportLinksSection />
-        <LightningReceiveSection />
-        {!rewardsVisible && <ShareEarnSection />}
-        {!rewardsVisible && <ReferralSection />}
+        {/* Ads and viewer rewards only for accounts the checker lets in. */}
+        {rewardsVisible && <AdsSection />}
+        {rewardsVisible && <ViewerRewardsSection />}
+        {/* The referral link and the Share & earn setting moved to the Earn page. */}
+        {settingsUser && (
+          <Section title={t('shareEarn.earn.title')}>
+            <p className="settings-note">{t('settings.earnMoved')}</p>
+            <Button as={Link} to="/share-earn" variant="secondary" size={44} block className="is-next" trailing="arrow_forward" onClick={onClose}>
+              {t('shareEarn.earn.open')}
+            </Button>
+          </Section>
+        )}
+        {/* The Lightning address and support links moved to Edit profile. */}
+        {settingsUser && (
+          <Section title={t('app.profileEdit.linksTitle')}>
+            <p className="settings-note">{t('settings.linksMoved')}</p>
+            <Button as={Link} to="/profile?edit=links" variant="secondary" size={44} block className="is-next" trailing="edit" onClick={onClose}>
+              {t('profile.page.editProfile')}
+            </Button>
+          </Section>
+        )}
       </>
     ),
-    rewards: (
+    privacy: (
       <>
-        <AdsSection />
-        <ShareEarnSection />
-        <ViewerRewardsSection>
-          <PostingAuthoritySection variant="row" />
-        </ViewerRewardsSection>
-        <ReferralSection />
+        <PostingAuthoritySection />
+        <Section tone="cyan" title={t('settings.about.yourData')} className="settings-data" id="settings-your-data">
+          <DataRequestForm />
+          <Button
+            as="a"
+            href="/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="secondary"
+            size={44}
+            block
+            className="is-next"
+            trailing="open_in_new"
+          >
+            {t('settings.about.privacyLink')}
+          </Button>
+        </Section>
       </>
     ),
     about: (
@@ -1489,23 +1090,6 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
             <b>{t('settings.about.getOrDelete')}</b>
             <Icon name="chevron_right" size={16} />
           </button>
-          <Button
-            as="a"
-            href="/privacy"
-            target="_blank"
-            rel="noopener noreferrer"
-            variant="secondary"
-            size={44}
-            block
-            className="is-next"
-            trailing="open_in_new"
-          >
-            {t('settings.about.privacyLink')}
-          </Button>
-        </Section>
-
-        <Section tone="cyan" title={t('settings.about.yourData')} className="settings-data" id="settings-your-data">
-          <DataRequestForm />
         </Section>
       </>
     ),

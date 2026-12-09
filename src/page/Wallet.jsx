@@ -422,7 +422,7 @@ function Wallet() {
                     ? <div className="wallet-v2__card-sub">{t('wallet.earnings.sub')}</div>
                     : <div className="wallet-v2__card-sub" aria-busy="true" aria-label={t('common.status.loading')}><span className="v2-skeleton is-line" /></div>}
                 </div>
-                {/* Share & earn: what your share links earned, opens /share-earn. */}
+                {/* Earn: what your share links earned, opens the Earn page. */}
                 {own && <ShareEarningsTile user={user} />}
                 {!rc && user && !IS_VSC_TESTNET && rcDoneFor !== user && (
                   <div className="wallet-v2__card wallet-v2__card-skel" aria-busy="true" aria-label={t('common.status.loading')}>

@@ -1,10 +1,16 @@
-import { useEffect, useState } from 'react';
+import { lazy, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useAppStore } from '../../lib/store';
+import { LazyBoundary } from '../common/LazyMount';
 import { fetchProfile } from '../../utils/profileMeta';
 import { reconcileAvatarOverride } from '../../utils/avatarCache';
 import ProfileFields, { useProfileEditor } from './ProfileFields';
 import { Button, Dialog } from '../v2/ui';
 import './WelcomePrompt.scss';
+
+// Links & payouts (linked profiles, support links, Lightning): their own module,
+// loaded with the dialog's first open on the owner's own profile.
+const LinksPayoutsSection = lazy(() => import('../LinksPayouts/LinksPayouts'));
 
 /**
  * "Edit" on your own profile page: the same picture / name / bio / location
@@ -12,6 +18,10 @@ import './WelcomePrompt.scss';
  *
  * `onSaved` fires after a successful broadcast so the page can refresh whatever
  * it renders from the profile.
+ *
+ * Under the form, for the signed-in account's own Hive profile only: Links &
+ * payouts (components/LinksPayouts), each part saved on its own. `section="links"`
+ * opens the dialog scrolled to it (the profile's "+" tile, /profile?edit=links).
  */
 export default function ProfileEditModal({
   open, username, onClose, onSaved,
@@ -21,8 +31,13 @@ export default function ProfileEditModal({
   loadProfile = null,
   onSave = null,
   fineprint = null,
+  section = null,
 }) {
   const { t } = useTranslation();
+  const me = useAppStore((s) => s.user);
+  // Hive profiles only (an incubating account passes its own loadProfile), and
+  // only the owner's: every part of it writes to the signed-in account.
+  const showLinks = !loadProfile && !!username && !!me && me.toLowerCase() === String(username).toLowerCase();
   const { form, seed, setField, pickImage, uploading, saving, save } = useProfileEditor(username, { onSave });
   const [loading, setLoading] = useState(false);
 
@@ -100,6 +115,13 @@ export default function ProfileEditModal({
       )}
 
       <p className="welcome-fineprint">{fineprint ?? t('app.profileEdit.fineprint')}</p>
+
+      {/* After the form has loaded, so a scroll to the links lands where they stay. */}
+      {showLinks && !loading && (
+        <LazyBoundary name="links & payouts">
+          <LinksPayoutsSection scrollIntoView={section === 'links'} onNavigate={onClose} />
+        </LazyBoundary>
+      )}
     </Dialog>
   );
 }

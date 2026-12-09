@@ -62,7 +62,7 @@ const ROUTES = [
   { path: '/follow-feed', titleKey: 'app.routes.followFeed' },
   { path: '/trend', titleKey: 'common.nav.trending' },
   { path: '/discover', titleKey: 'app.routes.discover' },
-  { path: '/share-earn', titleKey: 'shareEarn.title' },
+  { path: '/share-earn', titleKey: 'shareEarn.earn.title' },
   { path: '/witnesses', titleKey: 'witnesses.title' },
   { path: '/new', titleKey: 'app.routes.newVideos' },
   { path: '/firstupload', titleKey: 'app.routes.firstUploads' },

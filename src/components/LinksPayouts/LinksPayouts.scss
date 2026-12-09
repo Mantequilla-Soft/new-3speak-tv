@@ -1,0 +1,27 @@
+// Links & payouts inside Edit profile: a titled block under the profile form,
+// its parts as the bordered Settings cards they were (SettingsModal.scss), whose
+// wells stand out on the dialog's surface. Tokens only.
+@use "../../styles/v2" as v2;
+
+.links-payouts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 12px;
+}
+
+.links-payouts__title {
+  margin: 0;
+  @include v2.text(title-sm);
+  color: var(--text);
+}
+
+.links-payouts__note {
+  margin: -6px 0 0;
+  @include v2.text(meta);
+  color: var(--muted);
+  line-height: 1.5;
+}

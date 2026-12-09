@@ -7,9 +7,10 @@ import { formatNumber } from '../../i18n';
 const hbd = (n) => formatNumber(Number(n) || 0, { maximumFractionDigits: 3 });
 
 /**
- * The wallet's "Share earnings" card (Share & earn): HBD pending from pools that
- * are still running and HBD already paid for your links. The whole card opens
- * /share-earn. Same card shape as the earnings and RC cards beside it
+ * The wallet's one card for the Earn page: what your Share & earn links earned
+ * (HBD pending from pools still running, HBD already paid), compact, and the
+ * whole card opens Earn (/share-earn), where the referral and invite links are
+ * too. Same card shape as the earnings and RC cards beside it
  * (Wallet.scss .wallet-v2__card).
  */
 export default function ShareEarningsTile({ user }) {
@@ -19,7 +20,7 @@ export default function ShareEarningsTile({ user }) {
   return (
     <Link to="/share-earn" className="wallet-v2__card wallet-v2__share-earn">
       <div className="wallet-v2__card-head">
-        <b>{t('shareEarn.wallet.title')}</b>
+        <b>{t('shareEarn.earn.title')}</b>
         <Icon name="chevron_right" size={20} />
       </div>
       {isLoading ? (
@@ -30,7 +31,7 @@ export default function ShareEarningsTile({ user }) {
           <div><dt>{t('shareEarn.earnings.paid')}</dt><dd className="money">{amount(data?.totals?.paid)}</dd></div>
         </dl>
       )}
-      <div className="wallet-v2__card-sub">{t('shareEarn.wallet.sub')}</div>
+      <div className="wallet-v2__card-sub">{t('shareEarn.wallet.earnSub')}</div>
     </Link>
   );
 }

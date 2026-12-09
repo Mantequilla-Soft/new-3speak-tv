@@ -9,7 +9,7 @@ import { Button, Dialog } from '../v2/ui';
 import { Icon } from '../v2/Icon';
 import './SocialLinksPrompt.scss';
 
-const SettingsModal = lazy(() => import('../SettingsModal/SettingsModal'));
+const ProfileEditModal = lazy(() => import('../WelcomePrompt/ProfileEditModal'));
 
 // Per-account "already asked" flag (browser storage): the prompt shows once,
 // however it was closed (owner 2026-11-17).
@@ -29,8 +29,8 @@ const markPrompted = (username) => {
 
 /**
  * One-time nudge for a Hive account with no linked social profiles: link
- * YouTube and the others and import from them. "Link profiles" opens Settings
- * on Connections, where the linking is. Warm-up accounts are not asked.
+ * YouTube and the others and import from them. "Link profiles" opens Edit
+ * profile at Links & payouts, where the linking is. Warm-up accounts are not asked.
  * Offered as a toast first (owner 2026-12-08, utils/offerToast): a click opens
  * the popup; the toast going away unclicked counts as asked.
  * Mounted once at the app root, after the other prompts (utils/welcomeGate).
@@ -79,7 +79,7 @@ export default function SocialLinksPrompt() {
     setPromptActive('socialLinks', false);
   };
 
-  // The slot stays claimed while Settings is up, so no other prompt opens on it.
+  // The slot stays claimed while Edit profile is up, so no other prompt opens on it.
   const linkProfiles = () => {
     markPrompted(user);
     setOpen(false);
@@ -119,11 +119,11 @@ export default function SocialLinksPrompt() {
             <span><Icon name="music_note" size={22} /></span>
           </div>
           <p className="social-links-prompt__lede">{t('app.socialLinks.body')}</p>
-          <p className="v2-meta-sm">{t('app.socialLinks.note')}</p>
+          <p className="v2-meta-sm">{t('app.socialLinks.noteEditProfile')}</p>
         </Dialog>
       )}
-      <MountWhenOpened when={settingsOpen} name="settings">
-        <SettingsModal isOpen={settingsOpen} initialTab="connections" onClose={closeSettings} />
+      <MountWhenOpened when={settingsOpen} name="edit profile">
+        <ProfileEditModal open={settingsOpen} username={user} section="links" onClose={closeSettings} />
       </MountWhenOpened>
     </>
   );

@@ -1,9 +1,10 @@
 @use "../styles/v2" as v2;
 
-// Share & earn (/share-earn): the page head, three steps, the videos with a pool
-// as rows (thumbnail, title, facts, Copy my link) and the signed-in account's
-// earnings. Built like the curator page: board head with the accent bar, cards
-// on the surface, rows inside one list card.
+// The Earn page (/share-earn): the page head; Share & earn's three steps, the
+// videos with a pool as rows (thumbnail, title, facts, Copy my link) and the
+// signed-in account's earnings; the referral card; invite links. Built like the
+// curator page: board head with the accent bar, cards on the surface, rows
+// inside one list card.
 .share-earn {
   max-width: 960px;
   margin: 0 auto;
@@ -70,8 +71,25 @@
 
   &__signin { margin-bottom: 16px; }
 
+  // The Earn page's parts (Share & earn, the cards from Settings, invite
+  // links): a title and a line under it, then their content.
+  &__part { scroll-margin-top: 72px; }
+  &__part-title { margin: 8px 0 2px; @include v2.text(title); color: var(--text); }
+  &__part-sub { margin: 0 0 12px; @include v2.text(body-sm); color: var(--muted); }
+
+  // The referral card and the Share & earn switch, side by side on a wide screen.
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 12px;
+    margin-top: 24px;
+    align-items: start;
+    scroll-margin-top: 72px;
+  }
+
   &__section {
     margin-top: 24px;
+    scroll-margin-top: 72px;
     h2 { margin: 0 0 12px; @include v2.text(title); color: var(--text); }
     h3 { margin: 16px 0 8px; @include v2.text(eyebrow); color: var(--muted); }
   }

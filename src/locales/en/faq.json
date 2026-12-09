@@ -39,7 +39,8 @@
     },
     "viewersEarn": {
       "q": "Can viewers earn too?",
-      "a": "Yes. Turn on <b>Viewer rewards</b> in Settings (the gear icon) under <b>Ads & rewards</b>, and you earn a share of ad revenue for the videos you watch. Your comments can earn rewards when people upvote them, and upvoting good videos early earns you a part of their rewards too. All of this needs your own Hive account."
+      "a": "Yes. Turn on <b>Viewer rewards</b> in Settings (the gear icon) under <b>Ads & rewards</b>, and you earn a share of ad revenue for the videos you watch. Your comments can earn rewards when people upvote them, and upvoting good videos early earns you a part of their rewards too. All of this needs your own Hive account.",
+      "aLinked": "Yes. Turn on <b>Viewer rewards</b> in <settingsMoney>Settings, Money</settingsMoney>, and you earn a share of ad revenue for the videos you watch. Your comments can earn rewards when people upvote them, and upvoting good videos early earns you a part of their rewards too. All of this needs your own Hive account."
     },
     "tokens": {
       "q": "What are HIVE, HBD and Hive Power?",
@@ -89,11 +90,13 @@
     },
     "nsfw": {
       "q": "Is NSFW content allowed?",
-      "a": "Adult content is allowed as long as it is marked <b>NSFW</b>, either when you upload or later by editing the video. Marked videos are hidden from feeds and search for everyone who has not turned on <b>Show NSFW content</b> in Settings under <b>Content</b>. Pornographic content is not allowed, even when marked, and illegal content never is."
+      "a": "Adult content is allowed as long as it is marked <b>NSFW</b>, either when you upload or later by editing the video. Marked videos are hidden from feeds and search for everyone who has not turned on <b>Show NSFW content</b> in Settings under <b>Content</b>. Pornographic content is not allowed, even when marked, and illegal content never is.",
+      "aLinked": "Adult content is allowed as long as it is marked <b>NSFW</b>, either when you upload or later by editing the video. Marked videos are hidden from feeds and search for everyone who has not turned on <b>Show NSFW content</b> in <settingsFeed>Settings, Feed</settingsFeed>. Pornographic content is not allowed, even when marked, and illegal content never is."
     },
     "ai": {
       "q": "Is AI-generated content allowed?",
-      "a": "AI-generated videos and shorts are allowed as long as you mark them honestly, for example in the tags or the description. They get an <b>AI</b> label and are hidden from feeds and search for everyone who has not turned off <b>Hide AI-generated videos</b> in Settings under <b>Content</b>."
+      "a": "AI-generated videos and shorts are allowed as long as you mark them honestly, for example in the tags or the description. They get an <b>AI</b> label and are hidden from feeds and search for everyone who has not turned off <b>Hide AI-generated videos</b> in Settings under <b>Content</b>.",
+      "aLinked": "AI-generated videos and shorts are allowed as long as you mark them honestly, for example in the tags or the description. They get an <b>AI</b> label and are hidden from feeds and search for everyone who has not turned off <b>Hide AI-generated videos</b> in <settingsFeed>Settings, Feed</settingsFeed>."
     },
     "deleteVideos": {
       "q": "Can I delete my videos?",
@@ -101,11 +104,13 @@
     },
     "myData": {
       "q": "Can I get a copy of my data?",
-      "a": "Yes. In Settings (the gear icon), open <b>About</b>, go to <b>Your data</b> and choose <b>Export my data</b>. We send you everything 3Speak stores about you in our own database as a file, within one month at the latest. Your posts, comments and votes on Hive are public anyway and can be read in any Hive app."
+      "a": "Yes. In Settings (the gear icon), open <b>About</b>, go to <b>Your data</b> and choose <b>Export my data</b>. We send you everything 3Speak stores about you in our own database as a file, within one month at the latest. Your posts, comments and votes on Hive are public anyway and can be read in any Hive app.",
+      "aLinked": "Yes. Open <settingsPrivacy>Settings, Privacy & data</settingsPrivacy>, go to <b>Your data</b> and choose <b>Export my data</b>. We send you everything 3Speak stores about you in our own database as a file, within one month at the latest. Your posts, comments and votes on Hive are public anyway and can be read in any Hive app."
     },
     "deleteData": {
       "q": "Can I have 3Speak delete my data?",
-      "a": "Yes. In Settings (the gear icon), open <b>About</b>, go to <b>Your data</b> and choose <b>Delete my account</b>. We delete everything 3Speak stores about you in our own database and stop showing your content on 3Speak, within one month at the latest. Your posts on Hive itself cannot be erased by us. You can remove a post yourself only while it has no replies and no upvotes, and even then it stays in Hive's history."
+      "a": "Yes. In Settings (the gear icon), open <b>About</b>, go to <b>Your data</b> and choose <b>Delete my account</b>. We delete everything 3Speak stores about you in our own database and stop showing your content on 3Speak, within one month at the latest. Your posts on Hive itself cannot be erased by us. You can remove a post yourself only while it has no replies and no upvotes, and even then it stays in Hive's history.",
+      "aLinked": "Yes. Open <settingsPrivacy>Settings, Privacy & data</settingsPrivacy>, go to <b>Your data</b> and choose <b>Delete my account</b>. We delete everything 3Speak stores about you in our own database and stop showing your content on 3Speak, within one month at the latest. Your posts on Hive itself cannot be erased by us. You can remove a post yourself only while it has no replies and no upvotes, and even then it stays in Hive's history."
     },
     "advertise": {
       "q": "How do I advertise on 3Speak?",

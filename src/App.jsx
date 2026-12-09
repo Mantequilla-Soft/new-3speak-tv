@@ -36,6 +36,7 @@ import { fetchPlaySource } from "./lib/videoData";
 import { useQueryClient } from "@tanstack/react-query";
 import RouteTitle from "./components/RouteTitle";
 import ResumeLastPage from "./components/ResumeLastPage";
+import { SettingsRoute } from "./components/SettingsModal/SettingsLink";
 import GlobalPullToRefresh from "./components/PullToRefresh/GlobalPullToRefresh";
 import RouteFallback from "./components/RouteFallback";
 import { Toaster } from 'sonner';
@@ -115,7 +116,6 @@ const InvitePage = lazyRoute(() => import("./page/Invite/InvitePage"), "./page/I
 import InvitePopup from "./components/InvitePopup/InvitePopup";
 import InstallAppPrompt from "./components/InstallAppPrompt/InstallAppPrompt";
 import StartPrompt from "./components/StartPrompt/StartPrompt";
-const InviteLinks = lazyRoute(() => import("./page/Invite/InviteLinks"), "./page/Invite/InviteLinks");
 const Advertise = lazyRoute(() => import("./page/Advertise"), "./page/Advertise");
 const Legal = lazyRoute(() => import("./page/Legal"), "./page/Legal");
 const ManteAuthCallback = lazyRoute(() => import("./page/Login/ManteAuthCallback"), "./page/Login/ManteAuthCallback");
@@ -895,6 +895,7 @@ function App() {
               <Route path="/topic/:slug" element={<TopicBrowse />} />
               <Route path="/explore" element={<TopicBrowse />} />
               {/* Share & earn: videos with a pool to share, your links and earnings. */}
+              {/* Earn: Share & earn, the referral link and invite links (page/ShareEarn.jsx). */}
               <Route path="/share-earn" element={<ShareEarn openLoginModal={openLoginModal} />} />
               <Route path="/witnesses" element={<Witnesses openLoginModal={openLoginModal} />} />
               <Route path="/audio" element={<Audio />} />
@@ -960,9 +961,10 @@ function App() {
               <Route path="/surf" element={<Surf />} />
               <Route path="/advertise" element={<Advertise openLoginModal={openLoginModal} />} />
               {/* Invite links (Butter Auth referral fast-track): the landing page a
-                  referrer's link opens, and the referrer's own list of links. */}
+                  referrer's link opens. The referrer's own list of links is a
+                  section of the Earn page now. */}
               <Route path="/invite/:code" element={<InvitePage />} />
-              <Route path="/invite-links" element={<InviteLinks openLoginModal={openLoginModal} />} />
+              <Route path="/invite-links" element={<Navigate to={{ pathname: '/share-earn', hash: '#invites' }} replace />} />
               <Route path="/profile" element={<OwnProfileRoute />} />
               {/* Spotlight — creator link page. Canonical: 3speak.tv/links/username (no @).
                   Legacy /@handle/links moves there (nginx 301s it to /links/ in prod). */}
@@ -976,8 +978,9 @@ function App() {
               <Route path="/curation/:user" element={<CurationRedirect />} />
               <Route path="/wallet" element={<OwnWalletRoute openLoginModal={openLoginModal} />} />
               {/* Settings is a dialog, not a page: a typed or bookmarked /settings goes
-                  Home and the nav opens Settings there (issue #579). */}
-              <Route path="/settings" element={<Navigate to="/" replace state={{ openSettings: true }} />} />
+                  Home and the nav opens Settings there (issue #579), /settings/<tab>
+                  on that tab (lib/settingsLinks.js). */}
+              <Route path="/settings/:tab?" element={<SettingsRoute />} />
               <Route path="/wallet/:user" element={<Wallet />} />
               <Route path="/live" element={<Live />} />
               <Route path="/openpods" element={<OpenPods />} />
