@@ -3,12 +3,13 @@
 // what each one changes. Switches write straight to the app store; the account
 // settings (posting authority, push notifications, ad and reward preferences,
 // interests) go through their own modules, mocked here so each answer and
-// failure can be chosen. The Referrals panel shows the member's own link with a
-// copy button. Links & payouts moved to Edit profile (LinksPayouts.test.jsx).
+// failure can be chosen. Links & payouts moved to Edit profile
+// (LinksPayouts.test.jsx); the referral link and the Share & earn switch to the
+// Earn page (EarnSections.test.jsx).
 import { useState } from 'react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act, screen, within, waitFor } from '@testing-library/react'
-import { renderWithProviders, stubClipboard, stubMatchMedia, toastMessages } from './_render.jsx'
+import { renderWithProviders, stubMatchMedia, toastMessages } from './_render.jsx'
 
 const m = vi.hoisted(() => ({ adsFor: () => false, betaFor: () => false }))
 vi.mock('sonner', async () => (await import('./_render.jsx')).sonnerModule())
@@ -28,11 +29,6 @@ vi.mock('../../../src/lib/advertiseData', () => ({
   fetchViewerAdPrefs: (...a) => m.fetchViewerAdPrefs(...a),
   setViewerAdPrefs: (...a) => m.setViewerAdPrefs(...a),
   setListenerAdPrefs: (...a) => m.setListenerAdPrefs(...a),
-}))
-vi.mock('../../../src/lib/shareBountyApi', () => ({
-  useShareEarnOpen: () => m.shareEarnOpen === true,
-  fetchShareEarnPrefs: (...a) => m.fetchShareEarnPrefs(...a),
-  saveShareEarnPrefs: (...a) => m.saveShareEarnPrefs(...a),
 }))
 vi.mock('../../../src/utils/viewerRewards', () => ({ resetViewerRewards: () => m.resetViewerRewards() }))
 vi.mock('../../../src/utils/adSettings', () => ({ saveCreatorAdSettings: (...a) => m.saveCreatorAdSettings(...a) }))
@@ -74,9 +70,6 @@ const signIn = (user = 'listener') => act(() => useAppStore.setState({ user, aut
 beforeEach(() => {
   stubMatchMedia((q) => q === '(hover: hover)')
   Object.assign(m, {
-    shareEarnOpen: false,
-    fetchShareEarnPrefs: vi.fn(async () => ({ success: true, acceptOthers: true })),
-    saveShareEarnPrefs: vi.fn(async (u, v) => ({ success: true, acceptOthers: v })),
     adsFor: () => false,
     betaFor: () => false,
     cardMobile: false,
@@ -457,7 +450,7 @@ describe('settings: posting authority', () => {
   })
 })
 
-describe('settings: Money (referrals, the pointer to Links & payouts)', () => {
+describe('settings: Money (the pointers to Earn and to Links & payouts)', () => {
   beforeEach(() => signIn('listener'))
 
   // Every card of the tab shows at once (38c), so there is no sub-tab to pick.
@@ -465,40 +458,16 @@ describe('settings: Money (referrals, the pointer to Links & payouts)', () => {
     await user.click(screen.getByRole('tab', { name: 'Money' }))
   }
 
-  it('shows the referral card, with the member\'s own link and what it earns', async () => {
-    const { user } = mount()
+  it('points to the Earn page for the referral link and the Share & earn setting, and closes on the way', async () => {
+    const { user, onClose } = mount()
     await openMoney(user)
-    expect(screen.getByRole('heading', { name: 'Invite people to 3Speak' })).toBeInTheDocument()
-    expect(screen.getByRole('textbox', { name: 'Your referral link' })).toHaveValue(`${window.location.host}/?ref=listener`)
-    expect(screen.getByText('3 months')).toBeInTheDocument()
-  })
-
-  it('copies the referral link and confirms it', async () => {
-    const { user } = mount()
-    await openMoney(user)
-    const clipboard = stubClipboard()
-    try {
-      await user.click(screen.getByRole('button', { name: 'Copy' }))
-      expect(clipboard.writeText).toHaveBeenCalledWith(`${window.location.origin}/?ref=listener`)
-      expect(toastMessages(toast.success)).toContain('Referral link copied')
-    } finally { clipboard.restore() }
-  })
-
-  it('says when the link could not be copied', async () => {
-    const { user } = mount()
-    await openMoney(user)
-    const clipboard = stubClipboard({ fail: true })
-    try {
-      await user.click(screen.getByRole('button', { name: 'Copy' }))
-      expect(toastMessages(toast.error)).toContain('Could not copy the link')
-    } finally { clipboard.restore() }
-  })
-
-  it('encodes an unusual account name in the link', async () => {
-    signIn('a b&c')
-    const { user } = mount()
-    await openMoney(user)
-    expect(screen.getByRole('textbox', { name: 'Your referral link' })).toHaveValue(`${window.location.host}/?ref=a%20b%26c`)
+    expect(screen.queryByRole('textbox', { name: 'Your referral link' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('switch', { name: 'Let others fund Share & earn on my videos' })).not.toBeInTheDocument()
+    expect(screen.getByText(/Your referral link and the Share & earn setting/)).toBeInTheDocument()
+    const go = screen.getByRole('link', { name: 'Go to Earn' })
+    expect(go).toHaveAttribute('href', '/share-earn')
+    await user.click(go)
+    expect(onClose).toHaveBeenCalled()
   })
 
   it('points to Edit profile for the Lightning address and support links, and closes on the way', async () => {
@@ -681,7 +650,7 @@ describe('settings: Money, ads and viewer rewards', () => {
     await waitFor(() => expect(m.fetchAdAccess).toHaveBeenCalled())
     expect(screen.queryByRole('switch', { name: 'Allow ads on your videos' })).not.toBeInTheDocument()
     expect(screen.queryByRole('switch', { name: 'Earn a share of ad revenue for what you watch' })).not.toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Invite people to 3Speak' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Go to Earn' })).toBeInTheDocument()
   })
 
   it('falls back to General when the account signs out while on Money', async () => {
@@ -689,43 +658,5 @@ describe('settings: Money, ads and viewer rewards', () => {
     await openRewards(user)
     act(() => useAppStore.setState({ user: null }))
     await waitFor(() => expect(screen.getByRole('tab', { name: 'General' })).toHaveAttribute('aria-selected', 'true'))
-  })
-})
-
-describe('settings: Share & earn on my videos', () => {
-  beforeEach(() => signIn('listener'))
-  const label = 'Let others fund Share & earn on my videos'
-
-  it('is hidden while Share & earn is switched off', async () => {
-    const { user } = mount()
-    await user.click(screen.getByRole('tab', { name: 'Money' }))
-    expect(screen.queryByRole('switch', { name: label })).not.toBeInTheDocument()
-    expect(m.fetchShareEarnPrefs).not.toHaveBeenCalled()
-  })
-
-  it('reads the setting (on by default) and saves a change', async () => {
-    m.shareEarnOpen = true
-    const { user } = mount()
-    await user.click(screen.getByRole('tab', { name: 'Money' }))
-    await waitFor(() => expect(sw(label)).toBeEnabled())
-    expect(sw(label)).toBeChecked()
-    expect(m.fetchShareEarnPrefs).toHaveBeenCalledWith('listener')
-    await user.click(sw(label))
-    expect(m.saveShareEarnPrefs).toHaveBeenCalledWith('listener', false)
-    await waitFor(() => expect(sw(label)).not.toBeChecked())
-    expect(toastMessages(toast.success)).toContain('Setting saved.')
-  })
-
-  it('shows a stored "no", and puts the switch back when a save fails', async () => {
-    m.shareEarnOpen = true
-    m.fetchShareEarnPrefs.mockResolvedValue({ success: true, acceptOthers: false })
-    m.saveShareEarnPrefs.mockRejectedValue(new Error('nope'))
-    const { user } = mount()
-    await user.click(screen.getByRole('tab', { name: 'Money' }))
-    await waitFor(() => expect(sw(label)).toBeEnabled())
-    expect(sw(label)).not.toBeChecked()
-    await user.click(sw(label))
-    expect(await screen.findByRole('alert')).toHaveTextContent('Could not save the setting.')
-    expect(sw(label)).not.toBeChecked()
   })
 })

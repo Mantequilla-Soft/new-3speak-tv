@@ -4,6 +4,12 @@
   "sub": "Share videos that have a pool and earn HBD for real views.",
   "hbd": "{{amount}} HBD",
   "copied": "Link copied. Share it anywhere.",
+  "earn": {
+    "title": "Earn",
+    "sub": "Share videos, invite people to 3Speak and see what it earned you.",
+    "menuEntry": "Earn",
+    "open": "Go to Earn"
+  },
   "how": {
     "title": "How it works",
     "step1Title": "Pick a video",
@@ -90,7 +96,8 @@
   },
   "wallet": {
     "title": "Share earnings",
-    "sub": "From your Share & earn links"
+    "sub": "From your Share & earn links",
+    "earnSub": "From your share links. Your referral and invite links are on Earn too."
   },
   "strip": {
     "aria": "Videos that pay HBD for sharing",
