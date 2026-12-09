@@ -198,7 +198,7 @@ import { rememberButrauthAccount } from "./utils/butrauthAccounts";
 import useCardSize from "./hooks/useCardSize";
 import useHoverPeek from "./hooks/useHoverPeek";
 import MountWhenOpened, { LazyBoundary } from "./components/common/LazyMount";
-import { FeedTabRedirect, TrendRedirect } from "./components/FeedTabRedirect";
+import { FeedTabRedirect, TrendRoute, NewRoute } from "./components/FeedTabRedirect";
 import { CurationRedirect, BadgeAliasRedirect, LinksAliasRedirect } from "./components/AliasRedirects";
 
 // Kept out of the first download so the home page draws as early as it can.
@@ -858,9 +858,9 @@ function App() {
               {/* The standalone feed pages were the Home tabs again: they open the tab. */}
               <Route path="/home-feed" element={<FeedTabRedirect tab="home" />} />
               <Route path="/follow-feed" element={<FeedTabRedirect tab="following" />} />
-              <Route path="/new" element={<FeedTabRedirect tab="new" />} />
+              <Route path="/new" element={<NewRoute />} />
               <Route path="/firstupload" element={<FeedTabRedirect tab="new" />} />
-              <Route path="/trend" element={<TrendRedirect />} />
+              <Route path="/trend" element={<TrendRoute />} />
               <Route path="/watch" element={<LegacyWatchRedirect />} />
               {/* Live OpenPods stream at /watch/<roomName> (path param, distinct
                   from the ?v= VOD route above). */}

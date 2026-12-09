@@ -613,7 +613,7 @@ function useVisibleKeys(rootRef, sig, count) {
   return keys;
 }
 
-const HomeGrouped = () => {
+const HomeGrouped = ({ tab: routeTab = null } = {}) => {
   const { t } = useTranslation();
   const { authenticated, user, showNsfw, hideWatched, hideAi, hideWarmup, interests } = useAppStore();
   const navigate = useNavigate();
@@ -634,11 +634,18 @@ const HomeGrouped = () => {
   // redirect here) wins over the remembered one until another tab is picked.
   // Resolved on every render: "trending" means a different tab once sign-in is known.
   const [searchParams, setSearchParams] = useSearchParams();
-  const urlTab = resolveHomeTab(searchParams.get('tab'), { authenticated });
+  // /trend and /new show their tab under their own address (no redirect, so
+  // search engines keep the page); picking another tab moves to /.
+  const urlTab = resolveHomeTab(searchParams.get('tab') || routeTab, { authenticated });
   const selectTab = (key) => {
     setActiveKey(key);
     saveActiveTab(key);
-    if (searchParams.has('tab')) {
+    if (routeTab) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('tab');
+      const qs = next.toString();
+      navigate(qs ? `/?${qs}` : '/', { replace: true });
+    } else if (searchParams.has('tab')) {
       const next = new URLSearchParams(searchParams);
       next.delete('tab');
       setSearchParams(next, { replace: true });

@@ -1,7 +1,7 @@
 /**
  * Home feed tabs addressed from the URL (/?tab=...). The ids are the Home
  * section keys (page/HomeGrouped); the other names are the retired standalone
- * feed pages (/trend, /home-feed, /follow-feed, /new, /firstupload), which now
+ * feed pages (/home-feed, /follow-feed, /firstupload), which now
  * redirect here, plus a spelled-out "for you" for the renamed first tab.
  */
 const ALIASES = {
