@@ -71,6 +71,7 @@ import { recordReshare, getResharesForVideo, deleteReshare } from '../utils/resh
 import axios from 'axios';
 import { Helmet } from 'react-helmet-async';
 import { toastIn } from '../utils/toast';
+import { openSettings, settingsPath } from '../lib/settingsLinks';
 import CommentVoteTooltip from '../components/tooltip/CommentVoteTooltip';
 import { FEATURE_EDITOR } from '../utils/config';
 import { getHiveRenderer } from '../lib/hiveRenderer';
@@ -3554,7 +3555,10 @@ const VideoShort = () => {
         onClick={(e) => {
           e.stopPropagation();
           if (!hasInterests) {
-            toast.error(t('shorts.feed.noInterests'));
+            toast.error(t('shorts.feed.noInterests'), {
+              // Straight to the Feed tab of Settings, where the interests are.
+              action: { label: t('common.nav.settings'), onClick: () => { if (!openSettings('feed')) navigate(settingsPath('feed')); } },
+            });
             return;
           }
           switchFeedMode('interests');
