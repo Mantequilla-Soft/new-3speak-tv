@@ -53,7 +53,8 @@ import ProfileEmptyState from "../components/Userprofilepage/ProfileEmptyState";
 import ProfileEditModal from "../components/WelcomePrompt/ProfileEditModal";
 import { Button, Dialog, Field, Segmented, Progress } from "../components/v2/ui";
 import { Icon } from "../components/v2/Icon";
-import { ProfileTile, ProfileMoreMenu, ProfileTabs, ProfileSearch, ProfileSearchResults } from "../components/Userprofilepage/ProfileActions";
+import { ProfileTile, ProfileMoreMenu, ProfileTabs, ProfileChips, ProfileSearch, ProfileSearchResults } from "../components/Userprofilepage/ProfileActions";
+import { parseProfileTab, buildProfileTabs, profileViewForTab } from "../components/Userprofilepage/profileTabs";
 import { requestLayoutEdit } from "../lib/profileLayout";
 import { useTranslation } from "react-i18next";
 import MembersWall from "../components/memberships/MembersWall";
@@ -80,43 +81,12 @@ function ProfilePage() {
   const [follower, setFollower] = useState(null);
   // "Search this channel" (20b): filters the uploads this page has loaded.
   const [channelQuery, setChannelQuery] = useState('');
-  const [show, setShow] = useState(() => {
-    // Initialize show based on URL tab parameter
-    const tab = searchParams.get('tab');
-    if (tab === 'playlists') return 'playlists';
-    if (tab === 'shorts') return 'shorts';
-    if (tab === 'members') return 'members';
-    if (tab === 'wall') return 'wall';
-    // `supporters` was the members-only shelf's old id; it now means tippers.
-    if (tab === 'supports' || tab === 'supporters') return 'supports';
-    if (tab === 'audio') return 'audio';
-    if (tab === 'community') return 'community';
-    if (tab === 'streams') return 'streams';
-    if (tab === 'links') return 'links';
-    if (tab === 'stats') return 'stats';
-    if (tab === 'comments') return 'comments';
-    if (tab === 'curation') return 'curation';
-    if (tab === 'video') return 'video';
-    // Same landing tab as the public profile — one profile screen, one behaviour.
-    return 'overview';
-  });
-  // Sync tab state when URL search params change (e.g. navigating from sidebar)
+  // The view on screen, from ?tab= (components/Userprofilepage/profileTabs):
+  // Overview when there is none, the same landing tab as a public profile.
+  const [show, setShow] = useState(() => parseProfileTab(searchParams.get('tab')));
+  // Sync tab state when URL search params change (e.g. navigating from the account menu)
   useEffect(() => {
-    const tab = searchParams.get('tab');
-    if (tab === 'playlists') setShow('playlists');
-    else if (tab === 'shorts') setShow('shorts');
-    else if (tab === 'members') setShow('members');
-    else if (tab === 'wall') setShow('wall');
-    else if (tab === 'supports' || tab === 'supporters') setShow('supports');
-    else if (tab === 'audio') setShow('audio');
-    else if (tab === 'community') setShow('community');
-    else if (tab === 'streams') setShow('streams');
-    else if (tab === 'links') setShow('links');
-    else if (tab === 'stats') setShow('stats');
-    else if (tab === 'comments') setShow('comments');
-    else if (tab === 'curation') setShow('curation');
-    else if (tab === 'video') setShow('video');
-    else if (!tab) setShow('overview');
+    setShow(parseProfileTab(searchParams.get('tab')));
   }, [searchParams]);
 
   // Switch tab AND reflect it in the URL so browser back-navigation
@@ -549,24 +519,13 @@ function ProfilePage() {
     }
   };
 
-  // The order of the boards (37a), no counts on the tabs (20b).
-  const tabs = [
-    { value: 'overview', label: t('profile.tabs.overview') },
-    { value: 'video', label: t('profile.tabs.videos') },
-    { value: 'shorts', label: t('profile.tabs.shorts') },
-    { value: 'audio', label: t('profile.tabs.audio') },
-    { value: 'playlists', label: t('profile.tabs.playlists') },
-    { value: 'community', label: t('profile.tabs.community') },
-    streamCount > 0 && { value: 'streams', label: t('profile.tabs.streams') },
-    { value: 'supports', label: t('profile.tabs.supporters') },
-    hasGated && { value: 'members', label: t('profile.tabs.members') },
-    hasWall && { value: 'wall', label: t('memberships.wall.tab') },
-    { value: 'curation', label: t('curation.page.title') },
-    { value: 'links', label: t('profile.tabs.links') },
-    { value: 'stats', label: t('profile.tabs.analytics') },
-    // The comment inbox (the account menu's "Comment inbox" opens it here)
-    { value: 'comments', label: t('creator.inbox.tab') },
-  ].filter(Boolean);
+  // The tab bar and the open tab's chips (profileTabs.js). Analytics, the
+  // comment inbox and Curation are in the account menu, not the bar.
+  const { tabs, tab: activeTab, chips } = buildProfileTabs({
+    t,
+    view: show,
+    has: { streams: streamCount > 0, members: hasGated, wall: hasWall, supports: true, links: true },
+  });
 
   const uploads = inProgress?.count > 0 ? inProgress.videos : [];
   const newestUploadMin = uploads.length
@@ -665,11 +624,14 @@ function ProfilePage() {
       {/* ================= TABS ================= */}
       <ProfileTabs
         tabs={tabs}
-        value={show}
-        onChange={(v) => selectTab(v)}
+        value={activeTab}
+        onChange={(v) => selectTab(profileViewForTab(v))}
         label={t('profile.layout.title')}
         search={<ProfileSearch value={channelQuery} onChange={setChannelQuery} />}
       />
+      {!channelQuery.trim() && (
+        <ProfileChips chips={chips} value={show} onChange={(v) => selectTab(v)} label={tabs.find((x) => x.value === activeTab)?.label} />
+      )}
 
       {/* Uploads still encoding (37a): one card, a cyan spinner and a bar each. */}
       {uploads.length > 0 && (

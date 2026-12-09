@@ -160,7 +160,6 @@ const WatchStream = lazyRoute(() => import("./page/WatchStream"), "./page/WatchS
 const StreamClipsPage = lazyRoute(() => import("./page/StreamClipsPage"), "./page/StreamClipsPage");
 const StreamClipsHome = lazyRoute(() => import("./page/StreamClipsHome"), "./page/StreamClipsHome");
 const WatchedView = lazyRoute(() => import("./page/WatchedView"), "./page/WatchedView");
-const Curation = lazyRoute(() => import("./page/Curation"), "./page/Curation");
 const Translate = lazyRoute(() => import("./page/Translate/Translate"), "./page/Translate/Translate");
 
 function OpenPodModalMounter() {
@@ -212,6 +211,7 @@ import useCardSize from "./hooks/useCardSize";
 import useHoverPeek from "./hooks/useHoverPeek";
 import MountWhenOpened, { LazyBoundary } from "./components/common/LazyMount";
 import { FeedTabRedirect, TrendRedirect } from "./components/FeedTabRedirect";
+import { CurationRedirect } from "./components/AliasRedirects";
 
 // Kept out of the first download so the home page draws as early as it can.
 // Dialogs load when first opened (MountWhenOpened); the rest are always on the
@@ -988,7 +988,8 @@ function App() {
               <Route path="/user/:user" element={<LegacyProfileRedirect />} />
               <Route path="/playlist/:playlistId" element={<PlaylistView />} />
               <Route path="/watched/:username" element={<WatchedView />} />
-              <Route path="/curation/:user" element={<Curation />} />
+              {/* The Curation view of the profile now (profileTabs.js). */}
+              <Route path="/curation/:user" element={<CurationRedirect />} />
               <Route path="/wallet" element={<OwnWalletRoute openLoginModal={openLoginModal} />} />
               {/* Settings is a dialog, not a page: a typed or bookmarked /settings goes
                   Home and the nav opens Settings there (issue #579). */}

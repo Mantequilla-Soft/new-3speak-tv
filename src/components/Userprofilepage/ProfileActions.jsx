@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, Dialog, DockTile, EmptyState, Menu, MenuRow, Segmented } from '../v2/ui';
+import { Button, Chip, Dialog, DockTile, EmptyState, Menu, MenuRow, Segmented } from '../v2/ui';
 import Card3 from '../Cards/Card3';
 import { Icon } from '../v2/Icon';
 import { cx } from '../v2/helpers';
@@ -126,6 +126,24 @@ export function ProfileTabs({ tabs, value, onChange, label, search }) {
         className="ph-tabs__track"
       />
       {search}
+    </div>
+  );
+}
+
+/**
+ * The views inside one tab as a row of chips (Videos: Shorts, Audio, Streams;
+ * Community: Posts, Wall, Members). The chips are { value, label }; nothing is
+ * drawn for fewer than two.
+ */
+export function ProfileChips({ chips, value, onChange, label }) {
+  if (!chips || chips.length < 2) return null;
+  return (
+    <div className="ph-chips" role="group" aria-label={label}>
+      {chips.map((c) => (
+        <Chip key={c.value} selected={c.value === value} onClick={() => onChange(c.value)}>
+          {c.label}
+        </Chip>
+      ))}
     </div>
   );
 }

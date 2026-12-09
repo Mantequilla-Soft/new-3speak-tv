@@ -58,7 +58,8 @@ import { useLinksPageHref } from './useLinksPageHref';
 import ProfileEmptyState from './ProfileEmptyState';
 import { Button, Dialog, Field, Segmented, EmptyState } from '../v2/ui';
 import { Icon } from '../v2/Icon';
-import { ProfileTile, ProfileMoreMenu, ProfileTabs, ProfileSearch, ProfileSearchResults } from './ProfileActions';
+import { ProfileTile, ProfileMoreMenu, ProfileTabs, ProfileChips, ProfileSearch, ProfileSearchResults } from './ProfileActions';
+import { parseProfileTab, buildProfileTabs, profileViewForTab } from './profileTabs';
 import JoinMembershipButton from '../memberships/JoinMembershipButton';
 import MembersWall from '../memberships/MembersWall';
 import { useMembershipSettings } from '../../hooks/useMemberships';
@@ -91,44 +92,14 @@ function UserProfilePage({ user: userProp }) {
     const [follower, setFollower] = useState(null)
     const [isFollowing, setIsFollowing] = useState(false);
     const [followLoading, setFollowLoading] = useState(false);
-    const [show, setShow] = useState(() => {
-      const tab = searchParams.get('tab');
-      if (tab === 'playlists') return 'playlists';
-      if (tab === 'shorts') return 'shorts';
-      if (tab === 'audio') return 'audio';
-      if (tab === 'community') return 'community';
-      if (tab === 'streams') return 'streams';
-      if (tab === 'links') return 'links';
-      if (tab === 'stats') return 'stats';
-      if (tab === 'comments') return 'comments';
-      if (tab === 'curation') return 'curation';
-      if (tab === 'video') return 'video';
-      if (tab === 'members') return 'members';
-      if (tab === 'wall') return 'wall';
-      // `supporters` was the members-only shelf's old id; it now means tippers.
-      if (tab === 'supports' || tab === 'supporters') return 'supports';
-      // Overview is the landing tab: it shows what KIND of channel this is
-      // before dropping the visitor into one endless list.
-      return 'overview';
-    });
+    // The view on screen, from ?tab= (profileTabs.js). Overview is the landing
+    // tab: it shows what KIND of channel this is before dropping the visitor
+    // into one endless list.
+    const [show, setShow] = useState(() => parseProfileTab(searchParams.get('tab')));
 
     // Keep tab state in sync with the URL (browser back/forward, sidebar links)
     useEffect(() => {
-      const tab = searchParams.get('tab');
-      if (tab === 'playlists') setShow('playlists');
-      else if (tab === 'shorts') setShow('shorts');
-      else if (tab === 'audio') setShow('audio');
-      else if (tab === 'community') setShow('community');
-      else if (tab === 'streams') setShow('streams');
-      else if (tab === 'links') setShow('links');
-      else if (tab === 'stats') setShow('stats');
-      else if (tab === 'comments') setShow('comments');
-      else if (tab === 'curation') setShow('curation');
-      else if (tab === 'video') setShow('video');
-      else if (tab === 'members') setShow('members');
-      else if (tab === 'wall') setShow('wall');
-      else if (tab === 'supports' || tab === 'supporters') setShow('supports');
-      else if (!tab) setShow('overview');
+      setShow(parseProfileTab(searchParams.get('tab')));
     }, [searchParams]);
 
     // Switch tab AND reflect it in the URL so browser back-navigation
@@ -172,6 +143,9 @@ function UserProfilePage({ user: userProp }) {
     // Stats are own-profile-only, except these admins who can view any profile's stats.
     const STATS_ADMINS = ['tibfox', 'badadib'];
     const canSeeStats = isOwnProfile || STATS_ADMINS.includes(authenticatedUser?.toLowerCase());
+    // What this account voted for on 3Speak: Hive votes, so not for your own warm-up account.
+    const canSeeCuration = !(isOwnProfile && incubationHandle);
+    const canSeeInbox = isOwnProfile && !incubationHandle;
 
     // ── "Don't show this creator" (same suppression as the card ⋮ menu) ──
     const rqClient = useReactQueryClient();
@@ -583,27 +557,24 @@ const {
     );
   }
 
-  // The order of the boards (37a): what a channel makes first, then the
-  // people around it, then the owner's own pages.
-  const tabs = [
-    { value: 'overview', label: t('profile.tabs.overview') },
-    { value: 'video', label: t('profile.tabs.videos') },
-    { value: 'shorts', label: t('profile.tabs.shorts') },
-    { value: 'audio', label: t('profile.tabs.audio') },
-    { value: 'playlists', label: t('profile.tabs.playlists') },
-    { value: 'community', label: t('profile.tabs.community') },
-    streamCount > 0 && { value: 'streams', label: t('profile.tabs.streams') },
-    (supporterCount > 0 || hasGivenTips || isOwnProfile) && { value: 'supports', label: t('profile.tabs.supporters') },
-    hasGated && { value: 'members', label: t('profile.tabs.members') },
-    hasWall && { value: 'wall', label: t('memberships.wall.tab') },
-    isOwnProfile && { value: 'links', label: t('profile.tabs.links') },
-    canSeeStats && { value: 'stats', label: t('profile.tabs.analytics') },
-    // What this account voted for on 3Speak (the /curation/:user page): Hive votes,
-    // so not for your own warm-up account.
-    !(isOwnProfile && incubationHandle) && { value: 'curation', label: t('curation.page.title') },
-    // The comment inbox: the creator's own, and only for a Hive account (a reply is a Hive post).
-    isOwnProfile && !incubationHandle && { value: 'comments', label: t('creator.inbox.tab') },
-  ].filter(Boolean);
+  // The tab bar and the open tab's chips (profileTabs.js). Analytics and
+  // Curation are in More, the comment inbox in the owner's account menu.
+  const { tabs, tab: activeTab, chips } = buildProfileTabs({
+    t,
+    view: show,
+    has: {
+      streams: streamCount > 0,
+      members: hasGated,
+      wall: hasWall,
+      supports: supporterCount > 0 || hasGivenTips || isOwnProfile,
+      links: isOwnProfile,
+      stats: canSeeStats,
+      // Your own warm-up account has no Hive votes to show.
+      curation: canSeeCuration,
+      // The creator's own inbox, and only for a Hive account (a reply is a Hive post).
+      comments: canSeeInbox,
+    },
+  });
 
   return (
     <div className="profile-page-container">
@@ -670,6 +641,10 @@ const {
                 // Wallet left the tab row for "Search this channel" (20b).
                 { icon: 'account_balance_wallet', label: t('common.nav.wallet'), onClick: () => handleWalletNavigate(user) },
                 { icon: 'rss_feed', label: t('profile.page.podcastFeed'), href: `/rss/${user}.xml`, external: true, title: t('profile.page.podcastFeedTitle', { user }) },
+                // What this account voted for on 3Speak (the Curation view; /curation/:user leads there too).
+                { icon: 'thumb_up', label: t('curation.page.title'), onClick: () => selectTab('curation'), hidden: !canSeeCuration },
+                // Analytics: the stats admins' way to any channel's numbers.
+                { icon: 'monitoring', label: t('profile.tabs.analytics'), onClick: () => selectTab('stats'), hidden: !canSeeStats },
                 // This channel's Hive galaxy: who they follow and who those follow (page/Galaxy.jsx).
                 { icon: 'hub', label: t('galaxy.profileButton', { user }), href: `/galaxy/${user}`, hidden: !galaxyFits },
                 {
@@ -703,11 +678,14 @@ const {
       )}
       <ProfileTabs
         tabs={tabs}
-        value={show}
-        onChange={(v) => selectTab(v)}
+        value={activeTab}
+        onChange={(v) => selectTab(profileViewForTab(v))}
         label={t('profile.layout.title')}
         search={<ProfileSearch value={channelQuery} onChange={setChannelQuery} />}
       />
+      {!channelQuery.trim() && (
+        <ProfileChips chips={chips} value={show} onChange={(v) => selectTab(v)} label={tabs.find((x) => x.value === activeTab)?.label} />
+      )}
       <div className="container-video">
   {channelQuery.trim() ? (
     <ProfileSearchResults
@@ -785,9 +763,9 @@ const {
   ) : show === "stats" ? (
     canSeeStats ? <CreatorStats user={user} /> : null
   ) : show === "comments" ? (
-    isOwnProfile && !incubationHandle ? <React.Suspense fallback={<BarLoader />}><CommentInbox user={user} /></React.Suspense> : null
+    canSeeInbox ? <React.Suspense fallback={<BarLoader />}><CommentInbox user={user} /></React.Suspense> : null
   ) : show === "curation" ? (
-    <div className="watched-view-container curation-page is-tab">
+    canSeeCuration && <div className="watched-view-container curation-page is-tab">
       <React.Suspense fallback={<BarLoader />}><CurationView user={user} withSub /></React.Suspense>
     </div>
   ) : show === "playlists" ? (
