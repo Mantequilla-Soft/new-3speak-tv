@@ -1452,10 +1452,10 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
   const hypeDisabled = !authenticated || (!isLoggedIn() && !incubationHandle);
   const needPlaylistLogin = () => toast.error(t('playlists.loginToAdd'));
 
-  // The dock (02): vote, comments, reblog, save, tip, More. Vote is the dock's
+  // The dock (02): vote, comments, reblog, save, More. Vote is the dock's
   // primary, always in the accent tint; Reblog falls back to Share when this
-  // viewer can't reblog (signed out, their own video). On a phone the dock is
-  // five tiles: Tip moves into More.
+  // viewer can't reblog (signed out, their own video). Every action has ONE
+  // place: what the dock shows, the More menu doesn't repeat.
   const reblogInDock = !!reblog.canReblog;
   const reblogTile = reblogInDock && {
     id: 'reblog',
@@ -1497,6 +1497,10 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
   // Share & earn wears the vote tile's accent tint (`primary`, owner 2026-12-01).
   const earnTile = earnsFromSharing(shareBounty, user, author);
   const shareTile = { id: earnTile ? 'shareEarn' : 'share', icon: 'share', label: earnTile ? t('shareEarn.watch.shareAndEarn') : t('common.actions.share'), primary: !!earnTile, onClick: () => setShareChooserOpen(true) };
+  // The owner's Edit: in the dock on a wide screen, in More on a phone. A
+  // viewer's Tip is the "Support @creator" button under the supporters (credits
+  // card on a wide screen, Supporters tab on a phone), so it only gets a tile
+  // of its own on a premiere, which shows no supporters.
   const tipTile = isOwner ? {
     id: 'edit',
     icon: 'edit',
@@ -1513,6 +1517,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
     lock: lockProps,
     onClick: () => setIsTipModalOpen(true),
   };
+  const tipOrEditTile = (isOwner || scheduled) ? tipTile : null;
 
   // Hype: in the dock on a wide screen (owner 2026-12-02), in More on a phone
   // (the phone dock stays five tiles).
@@ -1526,6 +1531,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
     onClick: handleReshare,
   };
 
+  const shareInDock = !!earnTile || !reblogTile;
   const dockTiles = [
     {
       id: 'vote',
@@ -1548,7 +1554,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
       onClick: openDiscussion,
     },
     // With a Share & earn pool, Share takes Reblog's place (Reblog stays in the share sheet).
-    (!earnTile && reblogTile) || shareTile,
+    shareInDock ? shareTile : reblogTile,
     { ...hypeTile, wideOnly: true },
     {
       id: 'save',
@@ -1560,11 +1566,12 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
       lock: loggedInOnChain ? lockProps : undefined,
       onClick: loggedInOnChain ? () => setIsPlaylistModalOpen(true) : needPlaylistLogin,
     },
-    { ...tipTile, wideOnly: true },
+    tipOrEditTile && { ...tipOrEditTile, wideOnly: true },
   ].filter(Boolean);
 
-  // The video action menu (07d): Save and Share first, with their keys, then
-  // the extras as tiles; then the feed-tuning rows and Report.
+  // The video action menu (07d): the extras as tiles, then the feed-tuning rows
+  // and Report. Save and Share live in the dock; their keys (S, Shift+S) work
+  // all the same.
   const saveAction = loggedInOnChain ? () => setIsPlaylistModalOpen(true) : needPlaylistLogin;
   menuKeysRef.current = {
     save: () => {
@@ -1600,18 +1607,9 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
   // Listen (the global audio player) and Download (offline), for every viewer.
   const [listenTile, downloadTile] = listenSaveTiles;
   const moreTiles = [
-    {
-      id: 'save',
-      icon: 'playlist_add',
-      label: t('common.actions.save'),
-      kbd: isLive ? null : 'S',
-      keys: isLive ? null : 'S',
-      title: t('watch.actions.addToPlaylist'),
-      lock: loggedInOnChain ? lockProps : undefined,
-      onClick: saveAction,
-    },
-    { ...shareTile, kbd: isLive ? null : '⇧S', keys: isLive ? null : 'Shift+S' },
-    { ...tipTile, narrowOnly: true },
+    // Share sits in More only while Reblog holds its place in the dock.
+    !shareInDock && { ...shareTile, kbd: isLive ? null : '⇧S', keys: isLive ? null : 'Shift+S' },
+    tipOrEditTile && { ...tipOrEditTile, narrowOnly: true },
     listenTile,
     downloadTile,
     !isLive && { id: 'react', icon: 'videocam', label: t('comments.section.reactTab'), title: t('player.controls.reactToMoment'), onClick: () => { openSide('discussion'); onReact?.(); } },
@@ -1664,7 +1662,8 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
       disabled: audioVersionBusy,
       onClick: handlePublishAudio,
     },
-    loggedInOnChain && isFollowingCreator === false && !isOwner && {
+    // Follow is on the creator badge over the video; a live stream has none.
+    isLive && loggedInOnChain && isFollowingCreator === false && !isOwner && {
       id: 'follow',
       icon: 'person_add',
       label: t('common.actions.follow'),

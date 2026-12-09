@@ -286,10 +286,11 @@ function Wallet() {
   const earned = bars.reduce((a, b) => a + b, 0);
   const onLoaded = useCallback((list) => setTxns({ list, at: Date.now() }), []);
 
+  // Activity is the clock in the top bar (every wallet, own or not), so it is
+  // not repeated here.
   const acts = own ? [
     { id: 'send', icon: 'send', label: t('common.actions.send'), onClick: () => handleTransfer(balances.hbd > 0 ? 'HBD' : 'HIVE'), primary: true },
     { id: 'receive', icon: 'qr_code_2', label: t('wallet.receive.title'), onClick: () => setShowReceive(true) },
-    { id: 'history', icon: 'history', label: t('wallet.activity.title'), onClick: () => scrollTo('wallet-activity') },
     ...(ENABLE_SUBS ? [{ id: 'pro', icon: 'workspace_premium', label: t('wallet.pro'), onClick: () => scrollTo('pro') }] : []),
   ] : [];
 

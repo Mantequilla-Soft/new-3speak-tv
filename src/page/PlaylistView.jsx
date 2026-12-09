@@ -34,7 +34,7 @@ import { fetchVideosForPlaylist } from '../utils/playlistVideos';
 import useHoverPreview from '../hooks/useHoverPreview';
 import { uploadThumbnail } from '../utils/uploadThumbnail';
 import { DATE_FILTERS, getSinceTimestamp, formatRelativeDate } from '../utils/dateFilters';
-import { Button, ConfirmBar, Dialog, EmptyState, Field, StatusPill } from '../components/v2/ui';
+import { Button, ConfirmBar, Dialog, EmptyState, Field, MenuRow, StatusPill } from '../components/v2/ui';
 import { Icon } from '../components/v2/Icon';
 import { cx } from '../components/v2/helpers';
 import AccountImg from '../components/HiveAvatar/AccountImg';
@@ -130,6 +130,9 @@ function PlaylistView() {
 
   // State for edit mode
   const [editableVideos, setEditableVideos] = useState(null);
+  // A public playlist's Share opens a small sheet: the link, the podcast feed
+  // and, with videos in it, the embed code. A private one only has the link.
+  const [shareSheetOpen, setShareSheetOpen] = useState(false);
   const [pendingChanges, setPendingChanges] = useState([]);
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -1083,8 +1086,7 @@ function PlaylistView() {
             </div>
           )}
 
-          {/* Four tiles beside Play all leave it no room: it then takes its own row. */}
-          <div className={`pv-actions${(shuffleable.length > 1 ? 1 : 0) + 1 + (isPrivate ? 0 : 1) + (!isPrivate && hasVideoItems ? 1 : 0) > 3 ? ' pv-actions--wrap' : ''}`}>
+          <div className="pv-actions">
             {firstVideo ? (
               <Button
                 as={Link}
@@ -1104,42 +1106,49 @@ function PlaylistView() {
             {shuffleable.length > 1 ? (
               <ProfileTile icon="shuffle" label={t('playlists.view.shuffle')} onClick={playShuffled} />
             ) : null}
-            <ProfileTile icon="ios_share" label={t('common.actions.share')} onClick={sharePlaylist} />
+            <ProfileTile icon="ios_share" label={t('common.actions.share')} onClick={isPrivate ? sharePlaylist : () => setShareSheetOpen(true)} />
             {/* Podcast / RSS feed for this playlist (checker routes/rss.js), so
                 people can follow one series in a podcast app. The <link> is
-                hoisted into <head> for feed readers, as on profiles. */}
+                hoisted into <head> for feed readers, as on profiles; the feed
+                itself is in the Share sheet. */}
             {!isPrivate && (
-              <>
-                <link
-                  rel="alternate"
-                  type="application/rss+xml"
-                  title={playlist.name}
-                  href={`${window.location.origin}${feedHref}`}
-                />
-                {/* "RSS" fits the 64px tile; the full name is its accessible name. */}
-                <ProfileTile
+              <link
+                rel="alternate"
+                type="application/rss+xml"
+                title={playlist.name}
+                href={`${window.location.origin}${feedHref}`}
+              />
+            )}
+          </div>
+          {!isPrivate && (
+            <Dialog open={shareSheetOpen} onClose={() => setShareSheetOpen(false)} title={t('common.actions.share')} closeLabel={t('common.actions.close')}>
+              <div className="pv-share-menu" role="menu">
+                <MenuRow icon="link" onClick={() => { setShareSheetOpen(false); sharePlaylist(); }}>
+                  {typeof navigator !== 'undefined' && navigator.share ? t('common.actions.share') : t('common.actions.copyLink')}
+                </MenuRow>
+                <MenuRow
                   as="a"
                   icon="rss_feed"
-                  label="RSS"
-                  aria-label={t('playlists.view.podcastFeed')}
-                  className="playlist-feed-link"
                   href={feedHref}
                   target="_blank"
                   rel="noreferrer"
                   title={t('playlists.view.podcastFeedTitle', { name: playlist.name })}
-                />
+                  onClick={() => setShareSheetOpen(false)}
+                >
+                  {t('playlists.view.podcastFeed')}
+                </MenuRow>
                 {/* The playlist's videos in one player, on another site or in a Hive post */}
                 {hasVideoItems && (
-                  <ProfileTile
+                  <MenuRow
                     icon="code"
-                    label={t('misc.embed.embed')}
-                    aria-label={t('chat.share.embedOnWebsite')}
-                    onClick={() => openEmbedCode({ kind: 'playlist', id: playlistId, title: playlist.name, owner: playlist.owner, video: true })}
-                  />
+                    onClick={() => { setShareSheetOpen(false); openEmbedCode({ kind: 'playlist', id: playlistId, title: playlist.name, owner: playlist.owner, video: true }); }}
+                  >
+                    {t('chat.share.embedOnWebsite')}
+                  </MenuRow>
                 )}
-              </>
-            )}
-          </div>
+              </div>
+            </Dialog>
+          )}
         </aside>
 
         <section className="pv-main">

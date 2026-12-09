@@ -69,7 +69,8 @@
   &__acts {
     display: flex;
     gap: 8px;
-    @include v2.mobile { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    // Phones: the buttons share the width, however many there are.
+    @include v2.mobile { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   }
   &__act {
     width: 72px;

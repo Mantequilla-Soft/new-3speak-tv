@@ -7,7 +7,6 @@ import "./App.css";
 import Nav from "./components/nav/Nav";
 import { useState } from "react";
 import HomeGrouped from "./page/HomeGrouped";
-// KeyChainLogin replaced by LoginRedirect (opens aioha modal)
 import { useAppStore } from "./lib/store";
 import { useSupportBlock } from "./lib/supportBlockStore";
 import { blockIfUploadsPaused, uploadRoute } from "./lib/uploadsPaused";
@@ -39,7 +38,6 @@ import RouteTitle from "./components/RouteTitle";
 import ResumeLastPage from "./components/ResumeLastPage";
 import GlobalPullToRefresh from "./components/PullToRefresh/GlobalPullToRefresh";
 import RouteFallback from "./components/RouteFallback";
-// import TestingLogin from "./page/Login/TestingLogin";
 import { Toaster } from 'sonner';
 import { toastIn } from './utils/toast';
 import { useTranslation } from 'react-i18next';
@@ -83,7 +81,6 @@ const Audio = lazyRoute(() => import("./page/Audio"), "./page/Audio");
 const AudioPost = lazyRoute(() => import("./page/AudioPost"), "./page/AudioPost");
 const Downloads = lazyRoute(() => import("./page/Downloads"), "./page/Downloads");
 const SoundPage = lazyRoute(() => import("./page/SoundPage"), "./page/SoundPage");
-const AuthCallback = lazyRoute(() => import("./page/Login/AuthCallback"), "./page/Login/AuthCallback");
 const ChatPage = lazyRoute(() => import("./components/Chat/ChatPage"), "./components/Chat/ChatPage");
 const CommunityPage = lazyRoute(() => import("./components/Communities/CommunityPage"), "./components/Communities/CommunityPage");
 const Groups = lazyRoute(() => import("./page/Groups"), "./page/Groups");
@@ -116,7 +113,6 @@ function OldImportRedirect() {
 const Feed = lazyRoute(() => import("./components/Feed/Feed"), "./components/Feed/Feed");
 const FirstUploads = lazyRoute(() => import("./page/FirstUploads"), "./page/FirstUploads");
 const FollowFeed = lazyRoute(() => import("./page/FollowFeed"), "./page/FollowFeed");
-const HiveImageUploader = lazyRoute(() => import("./page/HiveImageUploader"), "./page/HiveImageUploader");
 const Leaderboard = lazyRoute(() => import("./page/Leaderboard"), "./page/Leaderboard");
 const Recap = lazyRoute(() => import("./page/Recap"), "./page/Recap");
 const Galaxy = lazyRoute(() => import("./page/Galaxy"), "./page/Galaxy");
@@ -127,7 +123,6 @@ import StartPrompt from "./components/StartPrompt/StartPrompt";
 const InviteLinks = lazyRoute(() => import("./page/Invite/InviteLinks"), "./page/Invite/InviteLinks");
 const Advertise = lazyRoute(() => import("./page/Advertise"), "./page/Advertise");
 const Legal = lazyRoute(() => import("./page/Legal"), "./page/Legal");
-const LoginNew = lazyRoute(() => import("./page/Login/LoginNew"), "./page/Login/LoginNew");
 const ManteAuthCallback = lazyRoute(() => import("./page/Login/ManteAuthCallback"), "./page/Login/ManteAuthCallback");
 const TipPopup = lazyRoute(() => import("./page/TipPopup"), "./page/TipPopup");
 const NewVideos = lazyRoute(() => import("./page/NewVideos"), "./page/NewVideos");
@@ -138,7 +133,6 @@ const OpenPods = lazyRoute(() => import("./page/OpenPods"), "./page/OpenPods");
 const Live = lazyRoute(() => import("./page/Live"), "./page/Live");
 const PlaylistView = lazyRoute(() => import("./page/PlaylistView"), "./page/PlaylistView");
 const PostView = lazyRoute(() => import("./page/PostView"), "./page/PostView");
-const ProfileModal = lazyRoute(() => import("./components/modal/ProfileModal"), "./components/modal/ProfileModal");
 const ProfilePage = lazyRoute(() => import("./page/ProfilePage"), "./page/ProfilePage");
 // "My profile" — ProfilePage is built around a Hive account, so someone
 // incubating gets their own page instead of an empty channel.
@@ -227,7 +221,6 @@ const GlobalAudioPlayer = lazy(() => import("./components/GlobalAudioPlayer/Glob
 // "Notify me" for premieres: a toast when one the viewer asked about starts.
 const PremiereReminders = lazy(() => import("./components/Premiere/PremiereReminders"));
 const AudioUploadModal = lazy(() => import("./components/AudioUploadModal/AudioUploadModal"));
-const AddAccount_modal = lazy(() => import("./components/modal/AddAccount_modal"));
 const EditorModal = lazy(() => import("./components/modal/EditorModal"));
 // 🔒 What a free account gets instead of the landscape video editor (SDK upsell, lazy)
 const LandscapeEditorUpsell = lazy(() => import("./components/ProUpsell/LandscapeEditorUpsell"));
@@ -377,7 +370,6 @@ function App() {
   const profileNavVisible = profileMenu.shown;
 
   const [globalCloseRender, setGlobalCloseRender] = useState(false)
-  const [toggle, setToggle] = useState(false);
   const [loginModalOpen, setLoginModalOpen] = useState(false);
   const [loginIntent, setLoginIntent] = useState(null); // 'login' | 'signup' from the nav
   const [loginProof, setLoginProof] = useState(() => Math.floor(Date.now() / 1000));
@@ -514,7 +506,7 @@ function App() {
     if (!location) return;
     const path = `${location.pathname}${location.search || ''}`;
     // don't overwrite when on login or auth callback routes
-    if (path.startsWith('/login') || path.startsWith('/auth/callback') || path.startsWith('/newlogin')) return;
+    if (path.startsWith('/login') || path.startsWith('/auth/callback')) return;
     try {
       sessionStorage.setItem('preLoginPath', path);
     } catch {
@@ -673,10 +665,6 @@ function App() {
   //   setProfileNavVisible(!profileNavVisible)
   // }
   const toggleProfileNav = profileMenu.toggle;
-
-  const toggleAddAccount = () => {
-    setToggle((prev) => !prev);
-  }
 
   // `mode` is 'login' | 'signup' from the nav buttons (opens the modal straight
   // to that action). Other callers pass no string, so intent stays null.
@@ -922,10 +910,8 @@ function App() {
               <Route path="/new" element={<NewVideos />} />
               <Route path="/login" element={<LoginRedirect openLoginModal={openLoginModal} />} />
               <Route path="/auth/login" element={<LoginRedirect openLoginModal={openLoginModal} />} />
-               <Route path="/auth/callback" element={<AuthCallback />} />
               <Route path="/callback" element={<ManteAuthCallback />} />
               {/* <Route path="/email" element={<Email/>} />  */}
-              <Route path="/newlogin" element={<LoginNew />} />
               {/* Legacy /studio retired — redirect to the embed-studio non-short uploader.
                   The embed-studio defaults to non-short mode when no ?from=stories|shorts
                   query string is present, which is the case for these plain redirects. */}
@@ -997,8 +983,6 @@ function App() {
                   Home and the nav opens Settings there (issue #579). */}
               <Route path="/settings" element={<Navigate to="/" replace state={{ openSettings: true }} />} />
               <Route path="/wallet/:user" element={<Wallet />} />
-              <Route path="/test" element={<ProfileModal />} />
-              <Route path="/image" element={<HiveImageUploader />} />
               <Route path="/live" element={<Live />} />
               <Route path="/openpods" element={<OpenPods />} />
               <Route path="/openpods/publish" element={<OpenPodPublish />} />
@@ -1015,7 +999,7 @@ function App() {
           <OpenPodModalMounter />
         </div>
         {!hideNavOnMobile && (
-          <ProfileNav isVisible={profileMenu.rendered} pinned={profileMenu.open} leaving={profileMenu.leaving} hoverProps={profileMenu.hoverProps} onclose={profileMenu.close} toggleAddAccount={toggleAddAccount} openLoginModal={openLoginModal} />
+          <ProfileNav isVisible={profileMenu.rendered} pinned={profileMenu.open} leaving={profileMenu.leaving} hoverProps={profileMenu.hoverProps} onclose={profileMenu.close} openLoginModal={openLoginModal} />
         )}
         <MountWhenOpened when={miniPlayerOn} name="mini player"><MiniPlayer /></MountWhenOpened>
         <LazyBoundary name="audio player"><GlobalAudioPlayer /></LazyBoundary>
@@ -1030,7 +1014,6 @@ function App() {
         {!hideNavOnMobile && <BottomNav openLoginModal={openLoginModal} onOpenProfileMenu={toggleProfileNav} profileMenuOpen={profileNavVisible} />}
         {/* Speaky AI chat bot: the corner button, only while the checker has it on. */}
         {!hideNavOnMobile && <LazyBoundary name="ask bot"><AskBot /></LazyBoundary>}
-        {toggle && <LazyBoundary name="add account"><AddAccount_modal close={toggleAddAccount} isOpen={toggle} /></LazyBoundary>}
         {/* After a 3speak.tv/invite/<code> link: "@alice invited you" over
             the home page. The code stays for any later sign-up. */}
         <InvitePopup openLoginModal={openLoginModal} />

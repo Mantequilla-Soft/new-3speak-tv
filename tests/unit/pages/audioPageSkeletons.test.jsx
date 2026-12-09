@@ -115,12 +115,10 @@ describe('an audio post page', () => {
     expect(host.querySelector('.audio-post-page.audio-post-skel')).toBeNull()
     expect(host.querySelector('.audio-post-title').textContent).toContain('My audio post')
 
-    // The notes tab while the comments load: rows of skeletons, then the empty note.
-    const notesTab = [...host.querySelectorAll('.audio-post-side__tabs [role="tab"]')].find((b) => /Notes/.test(b.textContent))
-    await act(async () => { notesTab.click() })
-    expect(host.querySelectorAll('.audio-post-side .audio-post-skel .audio-post-note')).toHaveLength(3)
-    await act(async () => { held.replies({ data: { result: [] } }) })
-    await flush()
+    // The side card is the queue only: the comments are in the comment
+    // section under the post, not in a Notes tab beside the player.
+    expect(host.querySelector('.audio-post-side__title').textContent).toContain('Queue')
+    expect(host.querySelector('.audio-post-side [role="tab"]')).toBeNull()
     expect(host.querySelector('.audio-post-side .audio-post-skel')).toBeNull()
     expect(host.querySelector('.audio-post-side__note')).not.toBeNull()
     act(() => root.unmount())

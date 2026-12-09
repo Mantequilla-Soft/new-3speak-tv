@@ -6,6 +6,7 @@ import { Icon } from '../v2/Icon';
 import TranslateButton from '../TranslateButton/TranslateButton';
 import { translateText, TITLE_LANGUAGES } from '../../utils/translate';
 import { useAppStore } from '../../lib/store';
+import { usePromptsActive, setPromptActive } from '../../utils/welcomeGate';
 import {
   readSeenAnnouncement,
   markAnnouncementSeen,
@@ -93,7 +94,23 @@ export default function AnnouncementModal() {
   // Filtered here rather than trusted from the fetch: after an account switch the
   // old account's personal message must not show for a moment to the new one.
   const current = queue.find((a) => !a.personalFor || a.personalFor === user);
-  const visible = !!current && authenticated && !silenced && !changelogPending;
+  const ready = !!current && authenticated && !silenced && !changelogPending;
+
+  // One prompt at a time (utils/welcomeGate): wait while another prompt holds
+  // the slot, then hold it while on screen so none opens on top of this one.
+  const othersActive = usePromptsActive('announcement-popup');
+  const [holding, setHolding] = useState(false);
+  useEffect(() => {
+    if (ready && !holding && !othersActive) {
+      setPromptActive('announcement-popup', true);
+      setHolding(true);
+    } else if (!ready && holding) {
+      setPromptActive('announcement-popup', false);
+      setHolding(false);
+    }
+  }, [ready, holding, othersActive]);
+  useEffect(() => () => setPromptActive('announcement-popup', false), []);
+  const visible = ready && holding;
 
   // Lock the page behind the popup, only while it is actually on screen.
   useEffect(() => {
@@ -105,7 +122,8 @@ export default function AnnouncementModal() {
 
   if (!visible) return null;
 
-  // The only way out. Clicking the backdrop or pressing Escape does nothing on purpose.
+  // Its own button or Escape, like the other popups. A backdrop click does
+  // nothing, and neither does Escape while an unsent reply is in the box.
   const close = () => {
     markAnnouncementSeen(current.number, current.personalFor || null);
     setQueue((q) => q.filter((a) => a.number !== current.number));
@@ -192,14 +210,16 @@ function AnnouncementCard({ announcement, user, onClose }) {
     </button>
   );
 
-  // The v2 Dialog (a bottom sheet on phones). Not dismissible from outside: the
-  // message is seen once, so it closes only with its own button.
+  // The v2 Dialog (a bottom sheet on phones). The message is seen once, so a
+  // stray backdrop click does not close it; Escape does, unless a reply waits.
   return (
     <Dialog
       open
+      onClose={onClose}
       title={t('announcement.ariaLabel')}
       head={false}
-      dismissible={false}
+      dismissible={!mustSend}
+      backdropClose={false}
       width={480}
       className="announcement-modal"
       bodyClassName="announcement-body"

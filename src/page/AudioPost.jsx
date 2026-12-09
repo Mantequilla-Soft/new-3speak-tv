@@ -24,7 +24,7 @@ import FollowChip from '../components/GlobalAudioPlayer/FollowChip';
 import useAudioComments from '../components/GlobalAudioPlayer/useAudioComments';
 import { AudioShareDropdown } from '../components/GlobalAudioPlayer/GlobalAudioPlayer';
 import { SKIP_BACK, SKIP_FORWARD } from '../components/GlobalAudioPlayer/playerMath';
-import { Button, DockTile, Segmented } from '../components/v2/ui';
+import { Button, DockTile } from '../components/v2/ui';
 import { cx } from '../components/v2/helpers';
 import { canSubscribe, setCommunitySubscription } from '../components/Communities/communitySubscribe';
 import { fixVideoThumbnail, fallbackImg } from '../utils/fixThumbnails';
@@ -69,8 +69,8 @@ function audioCover(item) {
 
 const range = (n) => [...Array(n).keys()];
 
-/** Notes (comments) beside the player while they load: avatar and two lines each. */
-function NotesSkeleton({ count = 3 }) {
+/** The side card's rows while the page loads: a picture and two lines each. */
+function SideRowsSkeleton({ count = 3 }) {
   const { t } = useTranslation();
   return (
     <ul className="audio-post-notes audio-post-skel" aria-busy="true" aria-label={t('common.status.loading')}>
@@ -90,7 +90,7 @@ function NotesSkeleton({ count = 3 }) {
 /**
  * The page while the post loads, in its own layout (18b): the community strip,
  * the player card (cover, eyebrow, title, the creator, the waveform, the
- * controls) and the side card with a few notes.
+ * controls) and the side card (the queue).
  */
 function AudioPostSkeleton() {
   const { t } = useTranslation();
@@ -124,7 +124,7 @@ function AudioPostSkeleton() {
         </section>
         <aside className="audio-post-side">
           <div className="v2-skeleton audio-post-skel__tabs" />
-          <div className="audio-post-side__body"><NotesSkeleton /></div>
+          <div className="audio-post-side__body"><SideRowsSkeleton /></div>
         </aside>
       </div>
     </div>
@@ -170,8 +170,6 @@ function AudioPost() {
   const [playlistOpen, setPlaylistOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
-  // The panel beside the player (18b): the queue, or the notes (comments).
-  const [sideTab, setSideTab] = useState('queue');
   // The community it was posted in, for the strip on top (18b).
   const [communityState, setCommunity] = useState(null);
   const [joinBusy, setJoinBusy] = useState(false);
@@ -308,7 +306,8 @@ function AudioPost() {
     return () => { live = false; };
   }, [communityId, user]);
 
-  // Comments tied to a moment: pins on the waveform and the Notes panel.
+  // Comments tied to a moment: pins on the waveform. (All the comments are in
+  // the comment section below the post.)
   const comments = useAudioComments(author, permlink, !!post);
 
   // The waveform reads the playhead from the global player's state.
@@ -489,7 +488,7 @@ function AudioPost() {
                     currentTime={elapsed}
                     playhead={isThisCurrent}
                     pins={pins}
-                    onPin={(p) => { seekTo(p.at); setSideTab('notes'); }}
+                    onPin={(p) => seekTo(p.at)}
                     onSeek={seekFraction}
                   />
                 ) : (
@@ -548,71 +547,42 @@ function AudioPost() {
           )}
         </section>
 
-        {/* Beside it (18b): what plays next, and the notes left at a moment. */}
+        {/* Beside it (18b): what plays next. The comments, timed ones too, are
+            in the comment section under the post. */}
         <aside className="audio-post-side">
-          <Segmented
-            className="audio-post-side__tabs"
-            size={36}
-            label={t('audio.player.queue')}
-            value={sideTab}
-            onChange={setSideTab}
-            options={[
-              { value: 'queue', label: t('audio.player.queue'), count: audioQueue.length || undefined },
-              { value: 'notes', label: t('audio.post.notes'), count: comments.items.length || undefined },
-            ]}
-          />
+          <h2 className="audio-post-side__title">
+            {t('audio.player.queue')}
+            {audioQueue.length > 0 && <span className="num">{audioQueue.length}</span>}
+          </h2>
           <div className="audio-post-side__body">
-            {sideTab === 'queue' ? (
-              <>
-                {audioQueue.length === 0 ? (
-                  <p className="audio-post-side__note"><Icon name="queue_music" size={20} />{t('audio.player.queueEmpty')}</p>
-                ) : (
-                  <ul className="audio-post-queue">
-                    {audioQueue.map((item) => {
-                      const current = audioCurrent?._id === item._id;
-                      return (
-                        <li key={item._id}>
-                          <button type="button" className={cx('audio-post-queue__row', current && 'is-current')} onClick={() => audioPlay(item, audioQueue)}>
-                            <span className="audio-post-queue__thumb">
-                              <img src={audioCover(item)} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
-                              {current && <span className="audio-post-queue__now" aria-hidden="true"><Icon name="graphic_eq" size={20} /></span>}
-                            </span>
-                            <span className="audio-post-queue__text">
-                              <b>{item.title || t('audio.untitled')}</b>
-                              <span>@{item.owner}</span>
-                            </span>
-                            <span className="audio-post-queue__dur num">{fmt(item.duration)}</span>
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-                {audioDoc && !queued && (
-                  <Button size={40} icon="queue_music" block className="audio-post-side__add" onClick={addToQueue}>
-                    {t('audio.podcasts.addToQueue')}
-                  </Button>
-                )}
-              </>
-            ) : comments.items.length ? (
-              <ul className="audio-post-notes">
-                {comments.items.map((c) => (
-                  <li key={c.permlink} className="audio-post-note">
-                    <img className="audio-post-note__avatar" src={`/img/u/${c.author}/avatar/small`} alt="" loading="lazy" />
-                    <div className="audio-post-note__body">
-                      <div className="audio-post-note__who">
-                        <b>{c.author}<PremiumBadge username={c.author} size={11} /></b>
-                        {c.at != null && <button type="button" className="audio-post-note__time num" onClick={() => seekTo(c.at)}>{fmt(c.at)}</button>}
-                      </div>
-                      <p>{c.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            ) : comments.loading ? (
-              <NotesSkeleton />
+            {audioQueue.length === 0 ? (
+              <p className="audio-post-side__note"><Icon name="queue_music" size={20} />{t('audio.player.queueEmpty')}</p>
             ) : (
-              <p className="audio-post-side__note">{t('comments.section.empty')}</p>
+              <ul className="audio-post-queue">
+                {audioQueue.map((item) => {
+                  const current = audioCurrent?._id === item._id;
+                  return (
+                    <li key={item._id}>
+                      <button type="button" className={cx('audio-post-queue__row', current && 'is-current')} onClick={() => audioPlay(item, audioQueue)}>
+                        <span className="audio-post-queue__thumb">
+                          <img src={audioCover(item)} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
+                          {current && <span className="audio-post-queue__now" aria-hidden="true"><Icon name="graphic_eq" size={20} /></span>}
+                        </span>
+                        <span className="audio-post-queue__text">
+                          <b>{item.title || t('audio.untitled')}</b>
+                          <span>@{item.owner}</span>
+                        </span>
+                        <span className="audio-post-queue__dur num">{fmt(item.duration)}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            {audioDoc && !queued && (
+              <Button size={40} icon="queue_music" block className="audio-post-side__add" onClick={addToQueue}>
+                {t('audio.podcasts.addToQueue')}
+              </Button>
             )}
           </div>
         </aside>

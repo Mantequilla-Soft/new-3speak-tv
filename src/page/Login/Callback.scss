@@ -1,7 +1,7 @@
 @use "../../styles/v2" as v2;
 
-// The sign-in callback pages (19j): /callback (Butter Auth, also its popup)
-// and /auth/callback (email login). On the page ground, flush left: the mark
+// The sign-in callback page (19j): /callback (Butter Auth, also its popup).
+// On the page ground, flush left: the mark
 // at the top; at the bottom a 40/900 status line, the steps as cards and,
 // when it drags on, "Taking too long? Try again".
 .signin-cb {

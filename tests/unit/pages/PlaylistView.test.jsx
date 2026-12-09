@@ -130,17 +130,24 @@ describe('a playlist page', () => {
     signIn('BadAdib')
     mount()
     expect(await screen.findByRole('heading', { name: 'Best of badadib' })).toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: /Podcast feed/ })).not.toBeInTheDocument()
+    // Share copies the link straight away: no sheet with a feed or an embed.
+    fireEvent.click(screen.getByRole('button', { name: 'Share' }))
+    expect(screen.queryByRole('dialog', { name: 'Share' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('menuitem', { name: /Podcast feed/ })).not.toBeInTheDocument()
   })
 
   it('shows the name, owner, count, tags, feed and the videos linked into the playlist', async () => {
-    mount()
+    const { user } = mount()
     expect(await screen.findByRole('heading', { name: 'Best of badadib' })).toBeInTheDocument()
     expect(m.get).toHaveBeenCalledWith(expect.stringMatching(/\/playlists\/pl-1$/))
     expect(screen.getByRole('link', { name: '@badadib' })).toHaveAttribute('href', '/@badadib')
     expect(await screen.findByText('2 items')).toBeInTheDocument()
     expect(screen.getByText('music')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /Podcast feed/ })).toHaveAttribute('href', '/rss/playlist/pl-1.xml')
+    // The feed is in the Share sheet, not a tile of its own.
+    expect(screen.queryByRole('menuitem', { name: /Podcast feed/ })).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Share' }))
+    expect(within(screen.getByRole('dialog', { name: 'Share' })).getByRole('menuitem', { name: /Podcast feed/ })).toHaveAttribute('href', '/rss/playlist/pl-1.xml')
+    await user.click(within(screen.getByRole('dialog', { name: 'Share' })).getByRole('button', { name: 'Close' }))
     const first = await screen.findByRole('link', { name: /First video/ })
     expect(first).toHaveAttribute('href', '/@badadib/v1?playlist=pl-1&pos=0')
     expect(within(first).getByText('2:05')).toBeInTheDocument()
@@ -165,9 +172,10 @@ describe('a playlist page', () => {
 })
 
 describe('a playlist of videos: embed', () => {
-  it('has an Embed tile that gives the For Hive link and the 16:9 video player snippet', async () => {
+  it('has an Embed entry in the Share sheet that gives the For Hive link and the 16:9 video player snippet', async () => {
     const { user } = mount()
-    await user.click(await screen.findByRole('button', { name: 'Embed on a website' }))
+    await user.click(await screen.findByRole('button', { name: 'Share' }))
+    await user.click(screen.getByRole('menuitem', { name: 'Embed on a website' }))
     const dialog = screen.getByRole('dialog', { name: 'Embed this playlist' })
     expect(within(dialog).getByRole('textbox', { name: 'Link for Hive posts' }).value).toMatch(/\/watch\?v=badadib\/pl-1$/)
     await user.click(within(dialog).getByRole('tab', { name: 'Website' }))
@@ -182,7 +190,8 @@ describe('a playlist of videos: embed', () => {
     signIn('badadib')
     mount()
     await screen.findByText('First video')
-    expect(screen.queryByRole('button', { name: 'Embed on a website' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Share' }))
+    expect(screen.queryByRole('menuitem', { name: 'Embed on a website' })).toBeNull()
   })
 })
 
