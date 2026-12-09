@@ -512,6 +512,12 @@
     "emptySub": "Buổi phát và OpenPods hiện ở đây ngay khi bắt đầu.",
     "emptyRooms": "Hiện không có OpenPods nào đang mở.",
     "emptyScheduled": "Hiện chưa có gì được lên lịch.",
-    "emptyScheduledSub": "Các phòng đang mở nhưng chưa phát trực tiếp sẽ hiện ở đây."
+    "emptyScheduledSub": "Các phòng đang mở nhưng chưa phát trực tiếp sẽ hiện ở đây.",
+    "standby": "Chờ",
+    "emptyStandby": "Hiện không có phòng nào đang chờ."
+  },
+  "createMode": {
+    "solo": "Đơn",
+    "group": "Nhóm"
   }
 }

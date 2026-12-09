@@ -111,7 +111,8 @@
     "repeat": "Diesen Track wiederholen",
     "sleepMinutesShort": "{{minutes}} Min.",
     "swipeUp": "Nach oben wischen für den Player",
-    "commentAt": "Kommentar bei {{time}}…"
+    "commentAt": "Kommentar bei {{time}}…",
+    "playFailed": "Dieser Titel konnte nicht abgespielt werden. Versuch es noch einmal oder wähle einen anderen."
   },
   "share": {
     "failed": "Fehlgeschlagen",
@@ -331,7 +332,9 @@
       "thumbAlt": "Album-Thumbnail",
       "removeThumb": "Thumbnail entfernen",
       "creating": "Wird erstellt…",
-      "create": "Erstellen"
+      "create": "Erstellen",
+      "pick": "Playlist wählen",
+      "requiredError": "Ein Album braucht eine Playlist: Wähle eine aus oder erstelle eine neue."
     },
     "thumb": {
       "uploading": "Wird hochgeladen…",
@@ -365,7 +368,8 @@
       "pplDesc": "Ein 3Speak-Programm bezahlt dich für jedes Anhören, solange es den Track gibt. Die Post-Belohnungen gehen an @{{account}}.",
       "adsTitle": "Werbung in diesem Audio",
       "adsHint": "Eine kurze gesprochene Sponsor-Nachricht kann während dieses Audios laufen, und du bekommst einen Anteil. Startet mit deiner Kontoeinstellung; hier änderst du es nur für diesen Upload.",
-      "adsSpoken": "Gesprochene Sponsorennachricht in diesem Audio"
+      "adsSpoken": "Gesprochene Sponsorennachricht in diesem Audio",
+      "fitHint": "Ein Einzelbeitrag enthält eine Datei, ein Album zwei oder mehr."
     },
     "reward": {
       "distribution": "Verteilung der Belohnungen",

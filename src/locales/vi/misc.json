@@ -205,6 +205,7 @@
     "pageDescription": "{{page}} trên 3Speak, giải pháp thay thế YouTube phi tập trung nơi nhà sáng tạo và người xem cùng kiếm tiền."
   },
   "uploadLinks": {
+    "upload": "Tải lên",
     "regularVideo": "Video thường",
     "verticalShort": "Shorts dọc",
     "story": "Tin (24 giờ)",
@@ -224,6 +225,9 @@
       "edit": "Chỉnh sửa"
     },
     "subtitles": {
+      "upload": "Video, Shorts hoặc Tin",
+      "uploadNoStory": "Video hoặc Shorts",
+      "import": "Video của chính bạn từ các nền tảng khác",
       "regularVideo": "Video truyền thống cho kênh của bạn",
       "verticalShort": "Clip dọc cho bảng tin Shorts",
       "shortsEditor": "Quay và chỉnh sửa short ngay trên trình duyệt",

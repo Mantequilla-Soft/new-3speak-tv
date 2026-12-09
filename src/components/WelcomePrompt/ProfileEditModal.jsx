@@ -1,10 +1,16 @@
-import { useEffect, useState } from 'react';
+import { lazy, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useAppStore } from '../../lib/store';
+import { LazyBoundary } from '../common/LazyMount';
 import { fetchProfile } from '../../utils/profileMeta';
 import { reconcileAvatarOverride } from '../../utils/avatarCache';
 import ProfileFields, { useProfileEditor } from './ProfileFields';
-import { Button, Dialog } from '../v2/ui';
+import { Button, Dialog, Segmented } from '../v2/ui';
 import './WelcomePrompt.scss';
+
+// Links & payouts (linked profiles, support links, Lightning): their own module,
+// loaded with the dialog's first open on the owner's own profile.
+const LinksPayoutsSection = lazy(() => import('../LinksPayouts/LinksPayouts'));
 
 /**
  * "Edit" on your own profile page: the same picture / name / bio / location
@@ -12,7 +18,14 @@ import './WelcomePrompt.scss';
  *
  * `onSaved` fires after a successful broadcast so the page can refresh whatever
  * it renders from the profile.
+ *
+ * For the signed-in account's own Hive profile, the dialog is tabbed: Profile
+ * (this form, Save changes), then the parts of Links & payouts
+ * (components/LinksPayouts): Linked profiles, Support links, Lightning. Those
+ * save on their own, so their tabs only offer Close. `section="links"` opens it
+ * on Linked profiles (the profile's "+" tile, /profile?edit=links).
  */
+const LINK_TABS = ['social', 'support-links', 'lightning'];
 export default function ProfileEditModal({
   open, username, onClose, onSaved,
   // Where the profile comes from and goes to. Both default to Hive; an
@@ -21,10 +34,21 @@ export default function ProfileEditModal({
   loadProfile = null,
   onSave = null,
   fineprint = null,
+  section = null,
 }) {
   const { t } = useTranslation();
+  const me = useAppStore((s) => s.user);
+  // Hive profiles only (an incubating account passes its own loadProfile), and
+  // only the owner's: every part of it writes to the signed-in account.
+  const showLinks = !loadProfile && !!username && !!me && me.toLowerCase() === String(username).toLowerCase();
   const { form, seed, setField, pickImage, uploading, saving, save } = useProfileEditor(username, { onSave });
   const [loading, setLoading] = useState(false);
+  const [tab, setTab] = useState(section === 'links' ? 'social' : 'profile');
+  // Each open starts on the tab it was asked for.
+  useEffect(() => {
+    if (open) setTab(section === 'links' ? 'social' : 'profile');
+  }, [open, section]);
+  const onLinksTab = showLinks && LINK_TABS.includes(tab);
 
   // Load the current profile every time it opens, so the form always reflects
   // what is on chain right now rather than a stale copy from a previous open.
@@ -69,7 +93,11 @@ export default function ProfileEditModal({
       closeLabel={t('common.actions.close')}
       width={560}
       className="welcome-modal profile-edit-modal"
-      footer={(
+      footer={onLinksTab ? (
+        <Button variant="secondary" className="welcome-skip" onClick={() => onClose && onClose()}>
+          {t('common.actions.close')}
+        </Button>
+      ) : (
         <>
           <Button variant="secondary" className="welcome-skip" onClick={() => onClose && onClose()} disabled={saving}>
             {t('common.actions.cancel')}
@@ -86,20 +114,43 @@ export default function ProfileEditModal({
         </>
       )}
     >
-      {loading ? (
-        <p className="welcome-loading">{t('app.profileEdit.loading')}</p>
-      ) : (
-        <ProfileFields
-          username={username}
-          form={form}
-          setField={setField}
-          pickImage={pickImage}
-          uploading={uploading}
-          saving={saving}
+      {showLinks && (
+        <Segmented
+          className="profile-edit-tabs"
+          scroll
+          label={t('app.profileEdit.title')}
+          value={tab}
+          onChange={setTab}
+          options={[
+            { value: 'profile', label: t('app.profileEdit.tabs.profile') },
+            { value: 'social', label: t('app.profileEdit.tabs.linked') },
+            { value: 'support-links', label: t('settings.supportLinks.title') },
+            { value: 'lightning', label: t('settings.lightning.title') },
+          ]}
         />
       )}
 
-      <p className="welcome-fineprint">{fineprint ?? t('app.profileEdit.fineprint')}</p>
+      {onLinksTab ? (
+        <LazyBoundary name="links & payouts">
+          <LinksPayoutsSection part={tab} onNavigate={onClose} />
+        </LazyBoundary>
+      ) : (
+        <>
+          {loading ? (
+            <p className="welcome-loading">{t('app.profileEdit.loading')}</p>
+          ) : (
+            <ProfileFields
+              username={username}
+              form={form}
+              setField={setField}
+              pickImage={pickImage}
+              uploading={uploading}
+              saving={saving}
+            />
+          )}
+          <p className="welcome-fineprint">{fineprint ?? t('app.profileEdit.fineprint')}</p>
+        </>
+      )}
     </Dialog>
   );
 }

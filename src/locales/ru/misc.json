@@ -205,6 +205,7 @@
     "pageDescription": "{{page}} на 3Speak, децентрализованной альтернативе YouTube, где зарабатывают авторы и зрители."
   },
   "uploadLinks": {
+    "upload": "Загрузить",
     "regularVideo": "Обычное видео",
     "verticalShort": "Вертикальный Shorts",
     "story": "История (24 ч)",
@@ -224,6 +225,9 @@
       "edit": "Монтаж"
     },
     "subtitles": {
+      "upload": "Видео, Shorts или История",
+      "uploadNoStory": "Видео или Shorts",
+      "import": "Ваши собственные видео с других платформ",
       "regularVideo": "Обычное видео для вашего канала",
       "verticalShort": "Вертикальный клип для ленты Shorts",
       "shortsEditor": "Запишите и смонтируйте Shorts в браузере",

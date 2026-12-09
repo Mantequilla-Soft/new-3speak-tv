@@ -205,6 +205,7 @@
     "pageDescription": "3Speak 上的{{page}}：创作者和观众都能赚钱的去中心化 YouTube 替代平台。"
   },
   "uploadLinks": {
+    "upload": "上传",
     "regularVideo": "普通视频",
     "verticalShort": "竖屏短视频",
     "story": "快拍(24小时)",
@@ -224,6 +225,9 @@
       "edit": "编辑"
     },
     "subtitles": {
+      "upload": "视频、短视频或快拍",
+      "uploadNoStory": "视频或短视频",
+      "import": "你在其他平台上的视频",
       "regularVideo": "发布到频道的普通视频",
       "verticalShort": "用于短视频流的竖屏片段",
       "shortsEditor": "在浏览器中录制并剪辑短视频",

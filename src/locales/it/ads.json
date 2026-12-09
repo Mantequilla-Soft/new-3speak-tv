@@ -407,9 +407,7 @@
     "book": "Prenota uno spazio"
   },
   "bookSteps": {
-    "ad": "Il tuo annuncio",
-    "booking": "La prenotazione",
-    "pay": "Pagamento"
+    "booking": "La prenotazione"
   },
   "form": {
     "whatBuying": "Cosa stai acquistando",
@@ -506,6 +504,7 @@
     "daysSaving": "Con {{days}} giorni paghi circa il {{saving}}% in meno al giorno rispetto a un singolo giorno.",
     "nextStep": "Con {{days}} giorni risparmieresti circa il {{saving}}%.",
     "optional": "facoltativo",
+    "advanced": "Targeting avanzato",
     "datePassed": "Quella data è passata. Scegli oggi o una data successiva.",
     "runsTo": "Attivo fino al {{date}}.",
     "startBlank": "Lascia vuoto, o scegli oggi, per iniziare non appena è approvato e pagato.",
@@ -761,8 +760,7 @@
     "enough": "Abbastanza per iniziare, grazie"
   },
   "tabs": {
-    "general": "Generale",
-    "wizard": "Registra il tuo annuncio",
+    "create": "Crea annuncio",
     "mine": "I miei prodotti"
   },
   "productTabs": {
@@ -780,12 +778,12 @@
     "websiteHint": "Dove arrivano gli spettatori quando fanno clic sul tuo annuncio.",
     "contact": "Come contattarti",
     "contactPlaceholder": "Discord, Telegram, email, quello che leggi davvero",
+    "contactHint": "Usiamo il tuo account Hive, a meno che tu non ci dia un altro modo per contattarti.",
     "category": "Categoria",
-    "budget": "Budget in HBD",
-    "budgetHint": "Basta una cifra indicativa.",
     "markets": "Mercati",
     "marketsHint": "Lascia tutto deselezionato per mostrarlo ovunque.",
     "concept": "Cosa vuoi mostrare?",
+    "conceptOptional": "Facoltativo se porti il tuo annuncio: lo carichi nel passaggio successivo ed è quello che esaminiamo.",
     "conceptPlaceholder": "Lo spot in sé, a chi è rivolto e, indicativamente, quando vorresti che fosse online.",
     "moreChars_one": "Ancora {{count}} carattere",
     "moreChars_many": "Ancora {{count}} caratteri",
@@ -802,12 +800,14 @@
     "haveVideo": "Hai già il video? Lascia questa casella vuota. Potrai caricarlo non appena avrai il tuo riferimento, senza aspettare l'approvazione.",
     "sending": "Invio…",
     "register": "Registra questo prodotto",
-    "reviewedByPerson": "Esaminato da una persona. Non accettiamo tutti i prodotti."
+    "reviewedByPerson": "Esaminato da una persona. Non accettiamo tutti i prodotti.",
+    "advanced": "Avanzate: contatto, categoria e mercati"
   },
   "page": {
     "title": "Pubblicizza sui video di 3Speak",
     "description": "Inserisci un breve annuncio nei video su 3Speak, pagato in HBD o HIVE. Ogni inserzionista viene esaminato a mano.",
     "lede": "Il tuo annuncio viene riprodotto <b>dentro</b> il video e non in un riquadro accanto, quindi raggiunge le persone che usino o meno un ad blocker.",
+    "howItWorks": "Come funzionano gli annunci",
     "tablistLabel": "Pubblicità"
   },
   "general": {
@@ -830,7 +830,6 @@
       "detail": "Prenotane quante vuoi. Ognuna mostra uno dei tuoi annunci approvati e parte quando arriva il tuo pagamento."
     },
     "pricedNote": "Prezzo per secondo di annuncio, al giorno. Nulla va in onda finché il prodotto e l'annuncio non sono entrambi approvati.",
-    "enrollCta": "Registra il tuo annuncio su 3Speak",
     "formatsTitle": "Scegli il formato adatto al tuo messaggio",
     "pricingIntro": "Ogni spot ha un prezzo per secondo di annuncio, per ogni giorno in cui va in onda, e la tariffa giornaliera scende più a lungo prenoti.",
     "pricingIntroSaving": "Ogni spot ha un prezzo per secondo di annuncio, per ogni giorno in cui va in onda, e la tariffa giornaliera scende più a lungo prenoti — una settimana costa circa il {{week}}% in meno al giorno rispetto a un singolo giorno, un mese circa il {{month}}% in meno.",
@@ -898,8 +897,6 @@
     "otherBrowser": "Ne hai registrato uno da un altro browser?",
     "fetchFull": "Recupera l'elenco completo",
     "thisProduct": "Questo prodotto",
-    "nextBooking": "Avanti: la prenotazione",
-    "bookAnother": "Prenotane un altro",
     "pickProduct": "Scegli un prodotto per vedere i suoi video pubblicitari e le sue prenotazioni.",
     "showUpHere": "I tuoi prodotti, i loro video pubblicitari e le prenotazioni compariranno qui una volta caricati."
   },

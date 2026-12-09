@@ -1,10 +1,12 @@
-import { useRef, useState, useEffect, useMemo, useCallback } from "react";
+import { lazy, Suspense, useRef, useState, useEffect, useMemo, useCallback } from "react";
 import { useQuery, useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
 import InfiniteSentinel from "../components/InfiniteSentinel/InfiniteSentinel";
 import UploadBlockNotice from "../components/UploadBlockNotice/UploadBlockNotice";
 import { spotlightAllowed } from "../utils/spotlightRules";
 import axios from "axios";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { resolveHomeTab, followFeedQuery } from "../lib/homeTabs";
+import FollowFeedSort from "../components/FollowFeedSort/FollowFeedSort";
 import "./HomeGrouped.scss";
 import { SkeletonCard } from "../components/Cards/GridSkeleton";
 import Card3 from "../components/Cards/Card3";
@@ -69,6 +71,9 @@ const feedParams = () => {
   return p;
 };
 
+// Only for the follow feed with nobody followed yet: out of the first download.
+const PopularCreators = lazy(() => import("../components/PopularCreators/PopularCreators"));
+
 // Page sizes per feed — used to decide whether another page exists.
 const PAGE_MAIN = 50;   // trending / follow / new
 const PAGE_POOL = 30;   // discover / interests
@@ -82,8 +87,10 @@ const fetchHome = async (page = 1) => {
   return res.data.videos || res.data.trends || [];
 };
 
+// "Newest first" (the follow feed's sort, kept in the app store) asks for date order.
 const fetchFollowFeed = async (username, page = 1) => {
-  const res = await axios.get(appendNsfw(`${FOLLOW_FEED_URL}/${username}?page=${page}&limit=${PAGE_MAIN}${feedParams()}`, useAppStore.getState().showNsfw));
+  const st = useAppStore.getState();
+  const res = await axios.get(appendNsfw(`${FOLLOW_FEED_URL}/${encodeURIComponent(username)}?page=${page}&limit=${PAGE_MAIN}${feedParams()}${followFeedQuery(st.followFeedSort)}`, st.showNsfw));
   return res.data?.videos || [];
 };
 
@@ -606,7 +613,7 @@ function useVisibleKeys(rootRef, sig, count) {
   return keys;
 }
 
-const HomeGrouped = () => {
+const HomeGrouped = ({ tab: routeTab = null } = {}) => {
   const { t } = useTranslation();
   const { authenticated, user, showNsfw, hideWatched, hideAi, hideWarmup, interests } = useAppStore();
   const navigate = useNavigate();
@@ -623,9 +630,26 @@ const HomeGrouped = () => {
   // have loaded, or after logging out) falls back to the first one without being
   // forgotten, so it comes back once it is there again.
   const [activeKey, setActiveKey] = useState(loadActiveTab);
+  // A tab asked for in the address (/?tab=new, and the old feed pages that
+  // redirect here) wins over the remembered one until another tab is picked.
+  // Resolved on every render: "trending" means a different tab once sign-in is known.
+  const [searchParams, setSearchParams] = useSearchParams();
+  // /trend and /new show their tab under their own address (no redirect, so
+  // search engines keep the page); picking another tab moves to /.
+  const urlTab = resolveHomeTab(searchParams.get('tab') || routeTab, { authenticated });
   const selectTab = (key) => {
     setActiveKey(key);
     saveActiveTab(key);
+    if (routeTab) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('tab');
+      const qs = next.toString();
+      navigate(qs ? `/?${qs}` : '/', { replace: true });
+    } else if (searchParams.has('tab')) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('tab');
+      setSearchParams(next, { replace: true });
+    }
   };
 
   // Persisted custom tab order (set in Customize Home).
@@ -638,9 +662,13 @@ const HomeGrouped = () => {
   // end of the active tab's grid (see the sentinel in renderPanel).
   const INF = { staleTime: 5 * 60 * 1000, gcTime: 10 * 60 * 1000, initialPageParam: 1 };
 
+  // Whose follows the follow feed is of: a warm-up user has a handle and no
+  // Hive name, and the checker answers for the handle too.
+  const followFeedSort = useAppStore((st) => st.followFeedSort);
+  const followFeedOn = authenticated && !!gateViewer;
   const homeQ = useInfiniteQuery({
-    queryKey: authenticated ? ["follow-feed", user, showNsfw, hideWatched] : ["home-grouped", showNsfw, hideWatched, user],
-    queryFn: authenticated ? ({ pageParam }) => fetchFollowFeed(user, pageParam) : ({ pageParam }) => fetchHome(pageParam),
+    queryKey: followFeedOn ? ["follow-feed", gateViewer, showNsfw, hideWatched, followFeedSort] : ["home-grouped", showNsfw, hideWatched, user],
+    queryFn: followFeedOn ? ({ pageParam }) => fetchFollowFeed(gateViewer, pageParam) : ({ pageParam }) => fetchHome(pageParam),
     getNextPageParam: nextPage(),
     ...INF,
   });
@@ -690,7 +718,8 @@ const HomeGrouped = () => {
     queryKey: ["newcontent-grouped", showNsfw, user],
     queryFn: ({ pageParam }) => fetchNewContent(pageParam),
     getNextPageParam: nextPage(),
-    enabled: prefetchReady,
+    // Straight away when the address asked for this tab (/new redirects here).
+    enabled: prefetchReady || urlTab === 'new',
     ...INF,
   });
   const newContentData = useMemo(() => deduplicateVideos(newQ.data?.pages.flat() || []), [newQ.data]);
@@ -702,7 +731,7 @@ const HomeGrouped = () => {
   // isLoading:false, which would render this tab as EMPTY rather than loading for
   // anyone who switches to it within the first moment. Treat "deferred and no data
   // yet" as loading so they get the skeleton they'd have got before.
-  const newContentLoading = newQ.isLoading || (!prefetchReady && !newQ.data);
+  const newContentLoading = newQ.isLoading || (!prefetchReady && urlTab !== 'new' && !newQ.data);
 
   // Promoted videos — prefixed onto EVERY feed below (no dedicated tab any more).
   const { data: promotedData } = useQuery({
@@ -813,9 +842,9 @@ const HomeGrouped = () => {
 
   // ── Build the section list (natural order), then apply the user's saved order ──
   const baseSections = [
-    { key: 'discover', title: 'Discover', label: t('feeds.home.sections.discover'), tab: t('feeds.home.sections.discover'), videos: withFeatured(withLive(liveAll, leadWithPromoted(mixWarmup(discoverData, discoverQ.hasNextPage === false), discoverPick))), isLoading: discoverLoading, priority: true },
-    { key: 'home', title: authenticated ? 'Follow Feed' : 'Home Feed', label: authenticated ? t('feeds.home.sections.follow') : t('feeds.home.sections.home'), tab: authenticated ? t('feeds.home.tabFollowing') : t('common.nav.trending'), videos: withLive(authenticated ? liveFollowing : liveAll, authenticated ? leadWithPromoted(placeByDate(homeData, followedWarmupVideos, homeQ.hasNextPage === false)) : leadWithPromoted(mixWarmup(homeData, homeQ.hasNextPage === false))), linkTo: authenticated ? '/follow-feed' : '/home-feed', isLoading: homeLoading, priority: true },
-    { key: 'new', title: 'New Content', label: t('feeds.home.sections.new'), tab: t('common.nav.new'), videos: withLive(liveAll, leadWithPromoted(placeByDate(newContentData, warmupVideos, newQ.hasNextPage === false))), linkTo: '/new', isLoading: newContentLoading },
+    { key: 'discover', title: 'Discover', label: t('feeds.home.sections.forYou'), tab: t('feeds.home.sections.forYou'), videos: withFeatured(withLive(liveAll, leadWithPromoted(mixWarmup(discoverData, discoverQ.hasNextPage === false), discoverPick))), isLoading: discoverLoading, priority: true },
+    { key: 'home', title: authenticated ? 'Follow Feed' : 'Home Feed', label: authenticated ? t('feeds.home.sections.follow') : t('feeds.home.sections.home'), tab: authenticated ? t('feeds.home.tabFollowing') : t('common.nav.trending'), videos: withLive(authenticated ? liveFollowing : liveAll, authenticated ? leadWithPromoted(placeByDate(homeData, followedWarmupVideos, homeQ.hasNextPage === false)) : leadWithPromoted(mixWarmup(homeData, homeQ.hasNextPage === false))), isLoading: homeLoading, priority: true },
+    { key: 'new', title: 'New Content', label: t('feeds.home.sections.new'), tab: t('common.nav.new'), videos: withLive(liveAll, leadWithPromoted(placeByDate(newContentData, warmupVideos, newQ.hasNextPage === false))), isLoading: newContentLoading },
   ];
   // Interests row (logged-in + has interests): between the follow feed and New.
   if (authenticated && hasInterests) {
@@ -832,7 +861,9 @@ const HomeGrouped = () => {
   const shownSections = tabSections.filter((s) => !hiddenTabs.includes(s.key));
   const visibleSections = shownSections.length ? shownSections : tabSections;
 
-  const activeSection = visibleSections.find((s) => s.key === activeKey) || visibleSections[0] || null;
+  // The address's tab is shown even when it is switched off in Customize Home.
+  const activeSection = (urlTab && tabSections.find((s) => s.key === urlTab))
+    || visibleSections.find((s) => s.key === activeKey) || visibleSections[0] || null;
   const activeVideos = activeSection?.videos || [];
 
   // ── Metadata (payout/votes/views/watch) is fetched only for cards near the
@@ -1102,8 +1133,8 @@ const HomeGrouped = () => {
     // Pull-to-refresh is an explicit "give me something new" gesture, so it DOES
     // reshuffle — same as hitting reload. Plain navigation never does. Shared with
     // the interests prompt's post-save refresh (single source of truth).
-    await refreshHomeFeeds(queryClient, { authenticated, user });
-  }, [queryClient, authenticated, user]);
+    await refreshHomeFeeds(queryClient, { authenticated, user: gateViewer });
+  }, [queryClient, authenticated, gateViewer]);
 
   // The tabs only select (owner 2026-11-12): dragging them to reorder got in
   // the way of scrolling on phones. The order is set in Customize (the tune
@@ -1161,7 +1192,18 @@ const HomeGrouped = () => {
         </div>
       );
     }
+    const followTab = s.key === 'home' && followFeedOn;
     if (!s.videos || s.videos.length === 0) {
+      // The follow feed with nobody followed yet (19j): say what it is for and
+      // offer creators to follow right here.
+      if (followTab) {
+        return (
+          <>
+            <EmptyState className="home-tab-empty" icon="video_library" title={t('misc.followFeed.emptyTitle')}>{t('misc.followFeed.emptyBody')}</EmptyState>
+            <Suspense fallback={null}><PopularCreators /></Suspense>
+          </>
+        );
+      }
       return <EmptyState className="home-tab-empty" icon="video_library" title={t('feeds.home.empty')} />;
     }
     const q = queryByKey[s.key];
@@ -1171,6 +1213,11 @@ const HomeGrouped = () => {
     const creatorsMode = hasInterests && (s.key === 'discover' || s.key === 'interests');
     return (
       <>
+        {followTab && (
+          <div className="home-feed-sort">
+            <FollowFeedSort />
+          </div>
+        )}
         <Card3 windowed
           videos={s.videos}
           surface={s.key === 'home' ? (authenticated ? 'following' : 'trending') : s.key}
@@ -1203,11 +1250,6 @@ const HomeGrouped = () => {
             loading={q.isFetchingNextPage}
             onLoadMore={q.fetchNextPage}
           />
-        )}
-        {(!q || !q.hasNextPage) && s.linkTo && (
-          <div className="home-tab-viewall">
-            <Button as={Link} to={s.linkTo} variant="secondary" size={40} next className="view-all">{t('feeds.home.viewAll')}</Button>
-          </div>
         )}
       </>
     );

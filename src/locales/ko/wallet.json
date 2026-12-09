@@ -12,6 +12,7 @@
     "mine": "내 지갑",
     "ofUser": "{{user}}님의 지갑"
   },
+  "coinMenu": "{{coin}} 작업",
   "assets": "자산",
   "transfer": "송금",
   "transferModal": {

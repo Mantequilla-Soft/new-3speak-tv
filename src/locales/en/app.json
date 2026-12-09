@@ -102,6 +102,7 @@
     "title": "Do you have YouTube or other channels?",
     "body": "Link your social media profiles to your 3Speak account and import your content from there.",
     "note": "You can unlink a profile anytime in Settings.",
+    "noteEditProfile": "You can unlink a profile anytime in Edit profile, under Links & payouts.",
     "link": "Link profiles"
   },
   "emojiGif": {
@@ -195,7 +196,13 @@
     "subtitle": "Your picture, name and bio show on your profile and next to everything you post.",
     "loading": "Loading your profile…",
     "fineprint": "Saved to your Hive account, so every Hive app shows the same profile.",
-    "saveChanges": "Save changes"
+    "saveChanges": "Save changes",
+    "linksTitle": "Links & payouts",
+    "linksNote": "Your linked profiles, support pages and Lightning address. Each one saves on its own, not with Save changes.",
+    "tabs": {
+      "profile": "Profile",
+      "linked": "Linked profiles"
+    }
   },
   "profileFields": {
     "chooseImage": "Please choose an image file",

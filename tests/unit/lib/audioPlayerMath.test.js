@@ -251,6 +251,21 @@ describe('swipes on the phone player', async () => {
     expect(barSwipe(60, 50)).toBe(null)
   })
 
+  // Owner 2026-12-08: a swipe up sometimes moved the track. A thumb swiping up
+  // draws an arc: up a fair way opens, even at a slant; only a flat swipe skips.
+  it('a slanted swipe up opens the player and never skips', () => {
+    expect(barSwipe(80, -40)).toBe('open')
+    expect(barSwipe(-70, -36)).toBe('open')
+    expect(barSwipe(100, -30)).toBe(null)
+    expect(barSwipe(70, -20)).toBe('forward')
+  })
+
+  it('closing (which also clears the queue) needs a clear swipe down', () => {
+    expect(barSwipe(0, 40)).toBe(null)
+    expect(barSwipe(40, 55)).toBe(null)
+    expect(barSwipe(10, 55)).toBe('close')
+  })
+
   it('a live stream cannot be moved sideways', () => {
     expect(barSwipe(-80, 0, { live: true })).toBe(null)
     expect(barSwipe(0, -60, { live: true })).toBe('open')

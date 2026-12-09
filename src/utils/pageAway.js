@@ -32,3 +32,17 @@ export function onPageAwayChange(fn) {
     window.removeEventListener('focus', fn);
   };
 }
+
+// Can a page hand the sound from one <audio> element to another while the
+// listener is away, and back? Android (Chrome, the installed app) can: the page
+// stays awake while something plays, and play() works without a tap. An iPhone
+// or iPad can't: a paused element there stays paused until the listener taps,
+// so with the screen locked nothing may stop the track.
+export function canHandOffAudioAway(nav = typeof navigator !== 'undefined' ? navigator : null) {
+  if (!nav) return false;
+  const ua = nav.userAgent || '';
+  if (/iPhone|iPad|iPod/.test(ua)) return false;
+  // iPadOS asks for desktop pages as a Mac; a Mac with a touch screen is one.
+  if (/Macintosh/.test(ua) && (nav.maxTouchPoints || 0) > 1) return false;
+  return true;
+}

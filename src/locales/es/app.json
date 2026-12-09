@@ -102,6 +102,7 @@
     "title": "¿Tienes YouTube u otros canales?",
     "body": "Vincula tus perfiles de redes sociales a tu cuenta de 3Speak e importa tu contenido desde allí.",
     "note": "Puedes desvincular un perfil en cualquier momento en Ajustes.",
+    "noteEditProfile": "Puedes desvincular un perfil cuando quieras en Editar perfil, en Enlaces y pagos.",
     "link": "Vincular perfiles"
   },
   "emojiGif": {
@@ -195,7 +196,13 @@
     "subtitle": "Tu foto, nombre y biografía aparecen en tu perfil y junto a todo lo que publicas.",
     "loading": "Cargando tu perfil…",
     "fineprint": "Se guarda en tu cuenta de Hive, así que todas las apps de Hive muestran el mismo perfil.",
-    "saveChanges": "Guardar cambios"
+    "saveChanges": "Guardar cambios",
+    "linksTitle": "Enlaces y pagos",
+    "linksNote": "Tus perfiles vinculados, páginas de apoyo y dirección Lightning. Cada uno se guarda por separado, no con Guardar cambios.",
+    "tabs": {
+      "profile": "Perfil",
+      "linked": "Perfiles vinculados"
+    }
   },
   "profileFields": {
     "chooseImage": "Elige un archivo de imagen",

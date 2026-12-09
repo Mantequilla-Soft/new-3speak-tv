@@ -514,6 +514,12 @@
     "emptySub": "Mitiririko na OpenPods huonekana hapa mara tu zinapoanza.",
     "emptyRooms": "Hakuna OpenPods zilizo wazi sasa hivi.",
     "emptyScheduled": "Hakuna kilichoratibiwa sasa hivi.",
-    "emptyScheduledSub": "Vyumba vilivyo wazi lakini bado si mubashara huonekana hapa."
+    "emptyScheduledSub": "Vyumba vilivyo wazi lakini bado si mubashara huonekana hapa.",
+    "standby": "Inasubiri",
+    "emptyStandby": "Hakuna chumba kinachosubiri sasa hivi."
+  },
+  "createMode": {
+    "solo": "Peke yako",
+    "group": "Kikundi"
   }
 }

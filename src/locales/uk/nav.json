@@ -134,6 +134,9 @@
       "amount_few": "+{{n}} бали",
       "amount_many": "+{{n}} балів",
       "amount_other": "+{{n}} бала"
+    },
+    "offers": {
+      "heading": "Від 3Speak"
     }
   },
   "search": {

@@ -3,7 +3,7 @@
 // conversion fee as sats in the creator's v4v.app account). Our API asks v4v.app
 // for the invoice (server/lightning-tip.cjs); the browser can't call it directly.
 //
-// A creator can set a Lightning address of their own instead (Settings > Connections),
+// A creator can set a Lightning address of their own instead (Edit profile, Links & payouts),
 // kept in their Hive posting_json_metadata as `3speak.lightning.address`. The server
 // reads it there and asks that address for the invoice, so v4v.app is left out.
 import { readThreespeakMeta, saveThreespeakMeta } from './threespeakMeta';

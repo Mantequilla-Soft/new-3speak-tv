@@ -205,6 +205,7 @@
     "pageDescription": "{{page}} บน 3Speak ทางเลือกแทน YouTube แบบกระจายศูนย์ ที่ทั้งครีเอเตอร์และผู้ชมมีรายได้"
   },
   "uploadLinks": {
+    "upload": "อัปโหลด",
     "regularVideo": "วิดีโอทั่วไป",
     "verticalShort": "Shorts แนวตั้ง",
     "story": "สตอรี่ (24 ชม.)",
@@ -224,6 +225,9 @@
       "edit": "ตัดต่อ"
     },
     "subtitles": {
+      "upload": "วิดีโอ, Shorts หรือสตอรี่",
+      "uploadNoStory": "วิดีโอหรือ Shorts",
+      "import": "วิดีโอของคุณเองจากแพลตฟอร์มอื่น",
       "regularVideo": "วิดีโอแบบปกติสำหรับช่องของคุณ",
       "verticalShort": "คลิปแนวตั้งสำหรับฟีด Shorts",
       "shortsEditor": "อัดและตัดต่อ Shorts ในเบราว์เซอร์",

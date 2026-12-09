@@ -35,6 +35,52 @@ const actionProps = (item, onClick) => ({
 });
 
 /**
+ * The More menu's contents (07d), the same in the popover and the sheet: a grid
+ * of tiles, then rows. `close` shuts the menu; an item with `keepOpen` gets it
+ * as its handler's second argument instead. Also the live page's More menu.
+ */
+export function WatchMoreMenu({ tiles = [], rows = [], close }) {
+  const runMenu = (item) => (e) => {
+    if (!item.keepOpen) close();
+    item.onClick?.(e, close);
+  };
+
+  return (
+    <div className="wv2-more">
+      {tiles.length > 0 && (
+        <div className="wv2-more__grid">
+          {tiles.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="menuitem"
+              className={cx('wv2-more__tile', item.active && `is-on is-${item.tone || 'accent'}`)}
+              aria-keyshortcuts={item.keys || undefined}
+              {...actionProps(item, runMenu(item))}
+            >
+              <Icon name={item.icon} size={24} fill={!!item.active} />
+              <span className="wv2-more__label">
+                <span>{item.label}</span>
+                {item.kbd && <kbd className="wv2-more__kbd" aria-hidden="true">{item.kbd}</kbd>}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+      {rows.length > 0 && (
+        <div className="wv2-more__rows">
+          {rows.map((item) => (
+            <MenuRow key={item.id} icon={<Icon name={item.icon} size={20} />} danger={item.danger} on={item.active} className={cx(item.muted && 'is-muted')} {...actionProps(item, runMenu(item))}>
+              {item.label}
+            </MenuRow>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
  * The action dock under the player (Watch v2, 02): 60px tiles for the main
  * actions, and a "More" tile that opens the video action menu (07d): a grid of
  * tiles for the extras, then rows, the destructive one in accent. On a wide
@@ -91,44 +137,7 @@ export default function WatchDock({ tiles, moreTiles = [], moreRows = [], wide, 
   const extraRows = moreRows.filter(visible);
   const hasMore = extraTiles.length + extraRows.length > 0;
 
-  const runMenu = (item) => (e) => {
-    if (!item.keepOpen) close();
-    item.onClick?.(e, close);
-  };
-
-  const menu = (
-    <div className="wv2-more">
-      {extraTiles.length > 0 && (
-        <div className="wv2-more__grid">
-          {extraTiles.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              role="menuitem"
-              className={cx('wv2-more__tile', item.active && `is-on is-${item.tone || 'accent'}`)}
-              aria-keyshortcuts={item.keys || undefined}
-              {...actionProps(item, runMenu(item))}
-            >
-              <Icon name={item.icon} size={24} fill={!!item.active} />
-              <span className="wv2-more__label">
-                <span>{item.label}</span>
-                {item.kbd && <kbd className="wv2-more__kbd" aria-hidden="true">{item.kbd}</kbd>}
-              </span>
-            </button>
-          ))}
-        </div>
-      )}
-      {extraRows.length > 0 && (
-        <div className="wv2-more__rows">
-          {extraRows.map((item) => (
-            <MenuRow key={item.id} icon={<Icon name={item.icon} size={20} />} danger={item.danger} on={item.active} className={cx(item.muted && 'is-muted')} {...actionProps(item, runMenu(item))}>
-              {item.label}
-            </MenuRow>
-          ))}
-        </div>
-      )}
-    </div>
-  );
+  const menu = <WatchMoreMenu tiles={extraTiles} rows={extraRows} close={close} />;
 
   return (
     <div className={cx('wv2-dock', className)} ref={wrapRef}>

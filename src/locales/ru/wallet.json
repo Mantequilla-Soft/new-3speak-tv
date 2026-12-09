@@ -12,6 +12,7 @@
     "mine": "Мой кошелёк",
     "ofUser": "Кошелёк {{user}}"
   },
+  "coinMenu": "Действия с {{coin}}",
   "assets": "Активы",
   "transfer": "Перевод",
   "transferModal": {

@@ -33,6 +33,29 @@
   }
 }
 
+// Inside the Earn page (#invites): no page head or frame of its own, the
+// status column narrower beside the links.
+.invite-page.is-embedded {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  grid-template-areas: "main";
+
+  &.has-aside {
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-areas: "main aside";
+    grid-template-rows: none;
+  }
+
+  @include v2.below-wide {
+    &.has-aside {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "aside" "main";
+    }
+  }
+}
+
 .invite-header {
   grid-area: head;
   display: flex;

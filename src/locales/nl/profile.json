@@ -236,6 +236,7 @@
     "linkExternalTitle": "Een extern profiel koppelen",
     "addProfile": "Profiel toevoegen",
     "editTitle": "Bewerk je foto, naam, bio en locatie",
+    "editProfile": "Profiel bewerken",
     "more": "Meer",
     "moreActions": "Meer acties voor @{{user}}",
     "copyProfileLink": "Profiellink kopiëren",
@@ -243,6 +244,7 @@
   },
   "tabs": {
     "overview": "Overzicht",
+    "content": "Inhoud",
     "videos": "Video's",
     "shorts": "Shorts",
     "audio": "Audio",
@@ -250,6 +252,7 @@
     "members": "Leden",
     "streams": "Streams",
     "community": "Community",
+    "posts": "Berichten",
     "playlists": "Playlists",
     "links": "Links",
     "analytics": "Statistieken"

@@ -102,6 +102,7 @@
     "title": "Hai YouTube o altri canali?",
     "body": "Collega i tuoi profili social al tuo account 3Speak e importa i tuoi contenuti da lì.",
     "note": "Puoi scollegare un profilo in qualsiasi momento nelle Impostazioni.",
+    "noteEditProfile": "Puoi scollegare un profilo quando vuoi in Modifica profilo, sotto Link e pagamenti.",
     "link": "Collega profili"
   },
   "emojiGif": {
@@ -195,7 +196,13 @@
     "subtitle": "La tua immagine, il tuo nome e la tua bio compaiono sul tuo profilo e accanto a tutto ciò che pubblichi.",
     "loading": "Caricamento del tuo profilo…",
     "fineprint": "Salvato nel tuo account Hive, così ogni app Hive mostra lo stesso profilo.",
-    "saveChanges": "Salva modifiche"
+    "saveChanges": "Salva modifiche",
+    "linksTitle": "Link e pagamenti",
+    "linksNote": "I tuoi profili collegati, le pagine di supporto e l'indirizzo Lightning. Ognuno si salva da solo, non con Salva modifiche.",
+    "tabs": {
+      "profile": "Profilo",
+      "linked": "Profili collegati"
+    }
   },
   "profileFields": {
     "chooseImage": "Scegli un file immagine",

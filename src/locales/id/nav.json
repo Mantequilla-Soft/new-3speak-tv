@@ -119,6 +119,9 @@
       "history": "Riwayat poin",
       "activity": "Menonton, mendengarkan, dan mengobrol",
       "amount_other": "+{{n}} poin"
+    },
+    "offers": {
+      "heading": "Dari 3Speak"
     }
   },
   "search": {

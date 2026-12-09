@@ -119,6 +119,9 @@
       "history": "포인트 내역",
       "activity": "시청, 듣기, 채팅",
       "amount_other": "+{{n}} 포인트"
+    },
+    "offers": {
+      "heading": "3Speak 소식"
     }
   },
   "search": {

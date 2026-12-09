@@ -512,6 +512,12 @@
     "emptySub": "配信や OpenPods は、始まるとすぐここに表示されます。",
     "emptyRooms": "現在開いている OpenPods はありません。",
     "emptyScheduled": "現在、予定されているものはありません。",
-    "emptyScheduledSub": "開いているけれどまだライブではないルームがここに表示されます。"
+    "emptyScheduledSub": "開いているけれどまだライブではないルームがここに表示されます。",
+    "standby": "待機中",
+    "emptyStandby": "現在待機中のルームはありません。"
+  },
+  "createMode": {
+    "solo": "ソロ",
+    "group": "グループ"
   }
 }

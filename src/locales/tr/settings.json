@@ -137,6 +137,8 @@
     "content": "İçerik",
     "connections": "Bağlantılar",
     "rewards": "Reklamlar ve ödüller",
+    "money": "Para",
+    "privacy": "Gizlilik ve veriler",
     "about": "Hakkında"
   },
   "contentTabs": {
@@ -310,6 +312,8 @@
     "saved": "Destek bağlantıları kaydedildi",
     "publicNote": "Bu bağlantılar Hive hesabına kaydedilir ve orada herkes tarafından görülebilir."
   },
+  "linksMoved": "Bağlantılar ve ödemeler artık Profili düzenle içinde: bağlı profillerin, destek sayfaların ve Lightning adresin.",
+  "earnMoved": "Davet bağlantın ve videoların için Paylaş ve kazan ayarı Kazan sayfasında.",
   "referrals": {
     "title": "İnsanları 3Speak'e davet et",
     "intro": "3Speak'e yeni içerik üreticileri, izleyiciler ve dinleyiciler kazandırmaya çalışıyoruz. Bağlantını burada video ve podcast yapmaktan, izlemekten veya dinlemekten hoşlanacak kişilerle paylaş ve bunun için ödül kazan.",

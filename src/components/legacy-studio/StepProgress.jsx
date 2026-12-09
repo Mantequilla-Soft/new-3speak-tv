@@ -11,8 +11,9 @@ import StepActions from "../embed-studio/StepActions";
 // current tile keeps its name; the others shrink to their icon box (the name
 // stays for screen readers and as a tooltip).
 //
-// `short`: shorts have no Timeline step (chapters and link toasters are for
-// long-form videos), so they keep the original four.
+// Three steps for every upload (simplification pass, 2026-12): pick the file,
+// the details (the thumbnail and the chapters are tiles there), review and
+// post. A Short has the same three (callers may still pass `short`).
 //
 // `labels`: another flow's own steps (the batch import dialog), in order. They
 // have no icons of their own, so their boxes show the step number.
@@ -20,15 +21,12 @@ import StepActions from "../embed-studio/StepActions";
 // `actions`: the step's action row (StepActions props). Given, the top row sits
 // in the same bar as the tiles, Back and Next on the right as in 21c; the page
 // renders the bottom row itself, from the same object.
-const UPLOAD_ICONS = ["upload", "image", "edit_note", "timeline", "send"];
-const SHORT_ICONS = ["upload", "image", "edit_note", "send"];
+const UPLOAD_ICONS = ["upload", "edit_note", "send"];
 
-export const StepProgress = ({ step, short = false, labels = null, actions = null }) => {
+export const StepProgress = ({ step, labels = null, actions = null }) => {
   const { t } = useTranslation();
-  const steps = labels || (short
-    ? [t("upload.steps.selectVideo"), t("upload.steps.chooseThumbnail"), t("upload.steps.addDetails"), t("upload.steps.previewUpload")]
-    : [t("upload.steps.selectVideo"), t("upload.steps.chooseThumbnail"), t("upload.steps.addDetails"), t("upload.steps.timeline"), t("upload.steps.previewUpload")]);
-  const icons = labels ? null : short ? SHORT_ICONS : UPLOAD_ICONS;
+  const steps = labels || [t("upload.steps.selectVideo"), t("upload.steps.addDetails"), t("upload.steps.previewUpload")];
+  const icons = labels ? null : UPLOAD_ICONS;
   const current = step;
   const stateOf = (n) => (n < current ? "done" : n === current ? "active" : "todo");
 

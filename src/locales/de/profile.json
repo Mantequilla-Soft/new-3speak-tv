@@ -236,6 +236,7 @@
     "linkExternalTitle": "Externes Profil verknüpfen",
     "addProfile": "Profil hinzufügen",
     "editTitle": "Bild, Name, Bio und Standort bearbeiten",
+    "editProfile": "Profil bearbeiten",
     "more": "Mehr",
     "moreActions": "Weitere Aktionen für @{{user}}",
     "copyProfileLink": "Profillink kopieren",
@@ -243,6 +244,7 @@
   },
   "tabs": {
     "overview": "Übersicht",
+    "content": "Inhalte",
     "videos": "Videos",
     "shorts": "Shorts",
     "audio": "Audio",
@@ -250,6 +252,7 @@
     "members": "Mitglieder",
     "streams": "Streams",
     "community": "Community",
+    "posts": "Beiträge",
     "playlists": "Playlists",
     "links": "Links",
     "analytics": "Statistiken"

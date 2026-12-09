@@ -1,14 +1,21 @@
 // @vitest-environment jsdom
-// The Share & earn page (src/page/ShareEarn.jsx): placeholders while the pools
-// load, the videos with a pool and a "Copy my link" that copies the personal link,
-// a sign-in prompt instead for someone signed out, an empty state, and the
-// signed-in account's earnings. Plus the wallet's Share earnings card and the
-// share sheet's pool line. The checker is answered here, nothing on the network.
+// The Earn page (src/page/ShareEarn.jsx, /share-earn): Share & earn's
+// placeholders while the pools load, the videos with a pool and a "Copy my link"
+// that copies the personal link, a sign-in prompt instead for someone signed out,
+// an empty state, and the signed-in account's earnings; all of it only while the
+// checker has Share & earn on. Then the referral card and, for referrers, the
+// invite links (#invites, the old /invite-links). Plus the wallet's Earn card and
+// the share sheet's pool line. The checker is answered here, nothing on the network.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { screen, within, waitFor } from '@testing-library/react'
+import { act, screen, within, waitFor } from '@testing-library/react'
 import { renderWithProviders, stubClipboard, toastMessages } from '../components/_render.jsx'
 
 vi.mock('sonner', async () => (await import('../components/_render.jsx')).sonnerModule())
+const inv = vi.hoisted(() => ({ links: null }))
+vi.mock('../../../src/lib/referralLinks', () => ({
+  fetchMyInviteLinks: async () => { if (inv.links instanceof Error) throw inv.links; return { links: inv.links || [] } },
+  fetchInvitePeople: async () => ({ people: [] }),
+}))
 
 const { useAppStore } = await import('../../../src/lib/store')
 const { default: axios } = await import('axios')
@@ -35,19 +42,21 @@ function answer(url) {
 let clip = null
 beforeEach(() => {
   _resetShareBounties()
+  inv.links = null
   answers = {}
   vi.spyOn(axios, 'get').mockImplementation((url) => answer(url))
   useAppStore.setState({ user: null, authenticated: false })
 })
 afterEach(() => { clip?.restore(); clip = null })
 
-const mount = (props = {}) => renderWithProviders(<ShareEarn openLoginModal={vi.fn()} {...props} />, { route: '/share-earn' })
+const mount = (props = {}, route = '/share-earn') => renderWithProviders(<ShareEarn openLoginModal={vi.fn()} {...props} />, { route })
 
-describe('the Share & earn page', () => {
+describe('the Earn page: Share & earn', () => {
   it('explains how it works in three steps, with the days from the checker', async () => {
-    answers['/share-bounties'] = { success: true, days: 7, bounties: [] }
+    answers['/share-bounties'] = { success: true, enabled: true, days: 7, bounties: [] }
     mount()
-    expect(screen.getByRole('heading', { name: 'Share & earn', level: 1 })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Earn', level: 1 })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Share & earn', level: 2 })).toBeInTheDocument()
     expect(screen.getByText('Pick a video')).toBeInTheDocument()
     expect(screen.getByText('Share your link')).toBeInTheDocument()
     expect(screen.getByText('Earn HBD')).toBeInTheDocument()
@@ -63,7 +72,7 @@ describe('the Share & earn page', () => {
   })
 
   it('an empty state when no video has a pool', async () => {
-    answers['/share-bounties'] = { success: true, bounties: [] }
+    answers['/share-bounties'] = { success: true, enabled: true, bounties: [] }
     mount()
     expect(await screen.findByText('No videos to share right now')).toBeInTheDocument()
   })
@@ -71,7 +80,7 @@ describe('the Share & earn page', () => {
   it('lists the pools and copies the signed-in account\'s personal link', async () => {
     useAppStore.setState({ user: 'alice', authenticated: true })
     answers['/share-bounties/sharer/'] = { success: true, totals: { pending: 0, paid: 0 }, active: [], paid: [] }
-    answers['/share-bounties'] = { success: true, bounties: [bounty({ funders: [{ name: 'carol', amount: 10 }, { name: 'badadib', amount: 2.5 }] }), bounty({ id: 'b2', permlink: 'my-short', title: 'My short', short: true, funded: 2 })] }
+    answers['/share-bounties'] = { success: true, enabled: true, bounties: [bounty({ funders: [{ name: 'carol', amount: 10 }, { name: 'badadib', amount: 2.5 }] }), bounty({ id: 'b2', permlink: 'my-short', title: 'My short', short: true, funded: 2 })] }
     const { user } = mount()
     // After the render: user-event puts its own clipboard in place on setup.
     clip = stubClipboard()
@@ -93,7 +102,7 @@ describe('the Share & earn page', () => {
   })
 
   it('signed out: a sign-in prompt and no link to copy', async () => {
-    answers['/share-bounties'] = { success: true, bounties: [bounty()] }
+    answers['/share-bounties'] = { success: true, enabled: true, bounties: [bounty()] }
     const openLoginModal = vi.fn()
     const { user } = mount({ openLoginModal })
     clip = stubClipboard()
@@ -121,7 +130,7 @@ describe('the Share & earn page', () => {
       active: [{ ...bounty(), myViews: 21, myEstimate: 1.234 }],
       paid: [{ author: 'bob', permlink: 'old', title: 'Old one', amount: 3, paidAt: inDays(-3) }],
     }
-    answers['/share-bounties'] = { success: true, bounties: [] }
+    answers['/share-bounties'] = { success: true, enabled: true, bounties: [] }
     mount()
     const section = (await screen.findByRole('heading', { name: 'Your share earnings' })).closest('section')
     expect(await within(section).findByText('1.234 HBD')).toBeInTheDocument()
@@ -132,11 +141,77 @@ describe('the Share & earn page', () => {
   })
 })
 
-describe('the wallet\'s Share earnings card', () => {
-  it('shows pending and paid and opens /share-earn', async () => {
+describe('the Earn page: Share & earn switched off', () => {
+  it('leaves out every part of Share & earn once the checker says it is off', async () => {
+    answers['/share-bounties'] = { success: true, enabled: false, bounties: [] }
+    mount()
+    expect(screen.getByRole('heading', { name: 'Earn', level: 1 })).toBeInTheDocument()
+    await waitFor(() => expect(screen.queryByText('Pick a video')).toBeNull())
+    expect(screen.queryByRole('heading', { name: 'Videos to share' })).toBeNull()
+  })
+
+  it('a signed-in account still has its referral card, but no Share & earn switch', async () => {
+    useAppStore.setState({ user: 'alice', authenticated: true })
+    answers['/share-bounties'] = { success: true, enabled: false, bounties: [] }
+    mount()
+    expect(screen.getByRole('heading', { name: 'Invite people to 3Speak' })).toBeInTheDocument()
+    expect(screen.getByRole('textbox', { name: 'Your referral link' })).toHaveValue(`${window.location.host}/?ref=alice`)
+    await waitFor(() => expect(screen.queryByText('Pick a video')).toBeNull())
+    expect(screen.queryByRole('switch', { name: 'Let others fund Share & earn on my videos' })).toBeNull()
+  })
+})
+
+describe('the Earn page: the cards from Settings and invite links', () => {
+  beforeEach(() => {
+    useAppStore.setState({ user: 'alice', authenticated: true })
+    answers['/share-bounties/sharer/'] = { success: true, totals: { pending: 0, paid: 0 }, active: [], paid: [] }
+    answers['/share-bounties/prefs/'] = { success: true, acceptOthers: true }
+    answers['/share-bounties'] = { success: true, enabled: true, bounties: [] }
+  })
+
+  it('holds the referral card and the Share & earn switch for your own videos', async () => {
+    mount()
+    expect(screen.getByRole('heading', { name: 'Invite people to 3Speak' })).toBeInTheDocument()
+    expect(await screen.findByRole('switch', { name: 'Let others fund Share & earn on my videos' })).toBeInTheDocument()
+  })
+
+  it('no invite links section for someone 3Speak has not made a referrer', async () => {
+    mount()
+    await screen.findByRole('heading', { name: 'Invite people to 3Speak' })
+    await act(async () => {})
+    expect(screen.queryByRole('heading', { name: 'Invite links' })).toBeNull()
+  })
+
+  it('a referrer sees their invite links with this month\'s numbers', async () => {
+    inv.links = [{ id: 'l1', url: 'https://3speak.tv/invite/abc', leftThisMonth: 3, usedThisMonth: 2, limit: 5, accountsCreated: 1, peopleInvited: 2, resetsAt: '2027-01-01', status: 'active' }]
+    mount()
+    const section = (await screen.findByRole('heading', { name: 'Invite links' })).closest('section')
+    expect(section).toHaveAttribute('id', 'invites')
+    expect(within(section).getByRole('textbox', { name: /invite link/i })).toHaveValue('3speak.tv/invite/abc')
+    expect(within(section).getByText('used of 5')).toBeInTheDocument()
+  })
+
+  it('the old /invite-links address (#invites) says when there are no links', async () => {
+    mount({}, '/share-earn#invites')
+    const section = (await screen.findByRole('heading', { name: 'Invite links' })).closest('section')
+    expect(await within(section).findByText('No invite links yet')).toBeInTheDocument()
+  })
+
+  it('signed out: no referral card and no invite links, just the sign-in prompt', async () => {
+    useAppStore.setState({ user: null, authenticated: false })
+    mount({}, '/share-earn#invites')
+    expect(screen.getByText('Sign in to get your links')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Invite people to 3Speak' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Invite links' })).toBeNull()
+  })
+})
+
+describe('the wallet\'s Earn card', () => {
+  it('shows pending and paid from share links and opens the Earn page', async () => {
     answers['/share-bounties/sharer/alice'] = { success: true, totals: { pending: 0.5, paid: 2 }, active: [], paid: [] }
     renderWithProviders(<ShareEarningsTile user="alice" />)
-    const card = screen.getByRole('link', { name: /Share earnings/ })
+    const card = screen.getByRole('link', { name: /^Earn/ })
+    expect(within(card).getByText(/Your referral and invite links are on Earn too/)).toBeInTheDocument()
     expect(card).toHaveAttribute('href', '/share-earn')
     expect(await within(card).findByText('0.5 HBD')).toBeInTheDocument()
     expect(within(card).getByText('2 HBD')).toBeInTheDocument()

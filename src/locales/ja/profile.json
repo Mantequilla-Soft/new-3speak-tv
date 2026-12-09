@@ -218,6 +218,7 @@
     "linkExternalTitle": "外部プロフィールをリンク",
     "addProfile": "プロフィールを追加",
     "editTitle": "写真、名前、自己紹介、場所を編集",
+    "editProfile": "プロフィールを編集",
     "more": "その他",
     "moreActions": "@{{user}} のその他の操作",
     "copyProfileLink": "プロフィールのリンクをコピー",
@@ -225,6 +226,7 @@
   },
   "tabs": {
     "overview": "概要",
+    "content": "コンテンツ",
     "videos": "動画",
     "shorts": "ショート",
     "audio": "音声",
@@ -232,6 +234,7 @@
     "members": "メンバー",
     "streams": "配信",
     "community": "コミュニティ",
+    "posts": "投稿",
     "playlists": "再生リスト",
     "links": "リンク",
     "analytics": "アナリティクス"

@@ -215,6 +215,7 @@
     "formats": "Inakubali: MP4, AVI, MOV, WMV (Ukubwa wa juu: 5GB)",
     "shortHint": "Shorts lazima ziwe chini ya {{max}} na zirekodiwe wima.",
     "selected": "Video imechaguliwa. Endelea kupakia picha ndogo",
+    "selectedNext": "Video imechaguliwa",
     "backgroundInfo": "Taarifa: Video yako inaanza kupakiwa chinichini mara unapofika hatua ya maelezo.",
     "noRc": "Akaunti yako haina <b>Resource Credits</b> za kutosha kuchapisha chapisho kwa sasa.",
     "whyCantUpload": "Kwa nini siwezi kupakia?",
@@ -229,7 +230,42 @@
     "replace": "Badilisha video",
     "editVideo": "Hariri video hii",
     "asStory": "Chapisha kama hadithi ya saa 24",
-    "asStoryHint": "Inaongoza mlisho wa Shorts na kuwaarifu wafuasi wako. Ikiwa bado hewani, bado unaweza kuibakiza kama Short."
+    "asStoryHint": "Inaongoza mlisho wa Shorts na kuwaarifu wafuasi wako. Ikiwa bado hewani, bado unaweza kuibakiza kama Short.",
+    "mode": {
+      "label": "Chapisha kama",
+      "video": "Video",
+      "short": "Short",
+      "story": "Hadithi (saa 24)",
+      "detectedShort": "Ni wima na fupi vya kutosha, kwa hiyo itatoka kama Short. Chagua Video kuichapisha kama video ya kawaida."
+    },
+    "type": {
+      "title": "Unachapisha nini?",
+      "videoSub": "Video ya kawaida kwa chaneli yako",
+      "shortSub": "Wima, hadi {{max}}",
+      "storySub": "Inaongoza mlisho wa Shorts kwa saa 24",
+      "looksLikeShort": "Hii inaonekana kama Short. Ichapishe kama Short?",
+      "postAsShort": "Chapisha kama Short"
+    },
+    "chooseFileAs": {
+      "video": "Chagua faili la video",
+      "short": "Chagua faili la Short",
+      "story": "Chagua faili la Hadithi"
+    },
+    "dragHintAs": {
+      "video": "Bofya kuvinjari, au buruta video yako hapa",
+      "short": "Bofya kuvinjari, au buruta Short yako hapa",
+      "story": "Bofya kuvinjari, au buruta Hadithi yako hapa"
+    },
+    "pickOrRecordAs": {
+      "video": "Chagua au rekodi video",
+      "short": "Chagua au rekodi Short",
+      "story": "Chagua au rekodi Hadithi"
+    },
+    "selectFileAs": {
+      "video": "Chagua video",
+      "short": "Chagua Short",
+      "story": "Chagua Hadithi"
+    }
   },
   "details": {
     "guests": {
@@ -241,6 +277,7 @@
       "checking": "Inakagua…",
       "remove": "Ondoa {{name}}"
     },
+    "splitRewards": "Gawa zawadi",
     "shortDescLimit": "Umefikia kikomo cha herufi 240 kwa maelezo ya short.",
     "errors": {
       "titleRequired": "Kichwa kinahitajika",
@@ -254,6 +291,8 @@
     "descriptionPlaceholderShort": "Eleza short yako...",
     "chaptersHint": "Kuongeza sura, zibandike hapa, moja kwa kila mstari kama \"0:00 Utangulizi\" (angalau 3). Zitaonekana katika hatua inayofuata, ambapo bado unaweza kuzibadilisha.",
     "chaptersFound": "Sura zimepatikana. Zitaonekana katika hatua inayofuata, ambapo bado unaweza kuzibadilisha.",
+    "chaptersHintTile": "Ongeza sura kwa kuzibandika hapa, moja kwa kila mstari kama \"0:00 Utangulizi\" (angalau 3). Zinajaza kisanduku cha Sura na viungo hapa chini, ambapo bado unaweza kuzibadilisha.",
+    "chaptersFoundTile": "Sura zimepatikana. Zinajaza kisanduku cha Sura na viungo hapa chini, ambapo bado unaweza kuzibadilisha.",
     "descriptionPlaceholder": "Andika maelezo ya video yako hapa... Inakubali muundo wa markdown!",
     "tag": "Lebo",
     "tagCount": "lebo {{n}}/10",
@@ -344,6 +383,16 @@
       "hint": "Inayozungumzwa kwenye video",
       "info": "Lugha inayozungumzwa kwenye video. Huhifadhiwa pamoja na chapisho kwenye Hive, ili baadaye watazamaji waweze kupata video kwa lugha yao.",
       "none": "Hakuna mazungumzo (muziki, sauti)"
+    },
+    "thumbTile": {
+      "label": "Picha ndogo",
+      "auto": "Fremu ya kwanza",
+      "custom": "Chaguo lako"
+    },
+    "timelineTile": {
+      "none": "Si lazima",
+      "count_one": "{{count}} zimeongezwa",
+      "count_other": "{{count}} zimeongezwa"
     }
   },
   "review": {
@@ -632,5 +681,8 @@
     "body": "3Speak ni kwa maudhui asilia. Maudhui yenye hakimiliki hayapaswi kupata zawadi, kwa hivyo usiyapakie au weka Zawadi kuwa \"Kataa malipo\".",
     "decline": "Kataa malipo",
     "declined": "Malipo yamekataliwa"
+  },
+  "statusLine": {
+    "publishLimit": "Kikomo cha kuchapisha kwa siku"
   }
 }

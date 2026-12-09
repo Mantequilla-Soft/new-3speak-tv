@@ -3,7 +3,8 @@
 // account with Hive reputation above 60 whose witness votes go to inactive
 // witnesses, or that uses fewer than 30, is asked to check them. It explains
 // what witnesses are, links to /witnesses and after a close waits 14 days, unless more votes
-// went to inactive witnesses or unused since. Only a button closes it.
+// went to inactive witnesses or unused since. Only a button closes it. It is
+// offered as a toast first (owner 2026-12-08); mountAndWait clicks it.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act, screen, fireEvent } from '@testing-library/react'
 import { renderWithProviders, useFakeClock } from './_render.jsx'
@@ -24,25 +25,40 @@ const call = vi.fn(async (api, method) => {
   throw new Error(`unexpected ${api}.${method}`)
 })
 vi.mock('../../../src/utils/hiveNode', async (orig) => ({ ...(await orig()), getHiveClient: () => ({ call }) }))
+// Every toast raised, with its options (action, onDismiss, onAutoClose).
+const toasts = vi.hoisted(() => [])
+vi.mock('../../../src/utils/toast', () => ({
+  toastIn: () => Object.assign((title, opts) => { toasts.push({ title, ...opts }) }, { dismiss: () => {} }),
+}))
 vi.mock('../../../src/utils/reputation', () => ({ getUserReputation: vi.fn(async () => rep) }))
 
+const { useOffers } = await import('../../../src/lib/offers')
 const { default: WitnessVotePrompt } = await import('../../../src/components/WitnessVotePrompt/WitnessVotePrompt.jsx')
 
 const ASKED_KEY = '3speak_witness_prompt_closed'
 const names = (n) => Array.from({ length: n }, (_, i) => `w${i}`)
 const dialog = () => screen.queryByRole('dialog', { name: 'Your witness votes' })
 
-async function mountAndWait(route = '/') {
+// Mounts, waits for the check and clicks the toast it raised, if any.
+async function offered(route = '/') {
+  const before = toasts.length
   const view = renderWithProviders(<WitnessVotePrompt />, { route })
   await act(async () => { vi.advanceTimersByTime(2600) })
   await act(async () => {})
   await act(async () => {})
+  return { view, toast: toasts.length > before ? toasts.at(-1) : null }
+}
+async function mountAndWait(route = '/') {
+  const { view, toast } = await offered(route)
+  if (toast) act(() => toast.action.onClick())
   return view
 }
 
 const decideCookies = () => localStorage.setItem('3speak_cookie_consent', JSON.stringify({ version: 3, essential: true, functional: true, advertising: false, decidedAt: new Date().toISOString() }))
 
 beforeEach(() => {
+  toasts.length = 0
+  useOffers.setState({ offers: [], seen: new Set() })
   localStorage.clear()
   decideCookies()
   call.mockClear()
@@ -55,6 +71,33 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers()
   setPromptActive('other', false)
+})
+
+describe('the toast', () => {
+  it('comes first, says what is off, and opens the popup on a click', async () => {
+    witnesses[3] = { ...live('w3'), signing_key: NULL_KEY }
+    account.witness_votes = names(28)
+    witnesses = witnesses.slice(0, 28)
+    const { toast } = await offered()
+    expect(toast).toMatchObject({
+      title: 'Your witness votes',
+      description: '1 of your witness votes goes to an inactive witness. You use 28 of your 30 witness votes.',
+    })
+    expect(dialog()).toBeNull()
+    expect(useOffers.getState().offers.map((o) => o.id)).toEqual(['witness-votes'])
+    act(() => toast.action.onClick())
+    expect(dialog()).toBeInTheDocument()
+    expect(useOffers.getState().offers).toEqual([])
+  })
+
+  it('gone unclicked counts as a close: the 14 days start, and it stays in the bell', async () => {
+    account.witness_votes = names(20)
+    witnesses = names(20).map(live)
+    const { toast } = await offered()
+    act(() => toast.onAutoClose())
+    expect(JSON.parse(localStorage.getItem(ASKED_KEY)).badadib).toMatchObject({ inactive: 0, unused: 10 })
+    expect(useOffers.getState().offers.map((o) => o.id)).toEqual(['witness-votes'])
+  })
 })
 
 describe('who is asked', () => {
@@ -132,11 +175,12 @@ describe('who is asked', () => {
     await mountAndWait()
     expect(dialog()).toBeNull()
     expect(call).not.toHaveBeenCalled()
+    expect(toasts).toHaveLength(0)
     decideCookies()
     await act(async () => { vi.advanceTimersByTime(2600) })
     await act(async () => {})
     await act(async () => {})
-    expect(dialog()).toBeInTheDocument()
+    expect(toasts.at(-1)).toMatchObject({ title: 'Your witness votes' })
   })
 })
 

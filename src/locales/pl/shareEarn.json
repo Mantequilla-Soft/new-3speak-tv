@@ -90,7 +90,8 @@
   },
   "wallet": {
     "title": "Zarobki z udostępniania",
-    "sub": "Z Twoich linków Udostępniaj i zarabiaj"
+    "sub": "Z Twoich linków Udostępniaj i zarabiaj",
+    "earnSub": "Z twoich linków do udostępniania. Twoje linki polecające i zaproszenia też są w Zarabiaj."
   },
   "strip": {
     "aria": "Filmy, które płacą HBD za udostępnianie",
@@ -112,5 +113,11 @@
   },
   "notif": {
     "funded": "Nowa wpłata od @{{user}}: {{amount}} HBD na Twój film w Udostępniaj i zarabiaj"
+  },
+  "earn": {
+    "title": "Zarabiaj",
+    "sub": "Udostępniaj filmy, zapraszaj ludzi do 3Speak i zobacz, ile na tym zarobiłeś.",
+    "menuEntry": "Zarabiaj",
+    "open": "Przejdź do Zarabiaj"
   }
 }

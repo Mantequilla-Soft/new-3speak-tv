@@ -397,9 +397,7 @@
     "book": "Book a slot"
   },
   "bookSteps": {
-    "ad": "Your ad",
-    "booking": "The booking",
-    "pay": "Pay"
+    "booking": "The booking"
   },
   "form": {
     "whatBuying": "What you are buying",
@@ -496,6 +494,7 @@
     "daysSaving": "At {{days}} days you pay about {{saving}}% less per day than a single day.",
     "nextStep": "{{days}} days would make it about {{saving}}% less.",
     "optional": "optional",
+    "advanced": "Advanced targeting",
     "datePassed": "That date has passed. Pick today or later.",
     "runsTo": "Runs to {{date}}.",
     "startBlank": "Leave blank, or pick today, to start as soon as it is approved and paid.",
@@ -736,8 +735,7 @@
     "enough": "Enough to work from, thanks"
   },
   "tabs": {
-    "general": "General",
-    "wizard": "Enroll your ad",
+    "create": "Create ad",
     "mine": "My products"
   },
   "productTabs": {
@@ -755,12 +753,12 @@
     "websiteHint": "Where viewers land when they click your ad.",
     "contact": "How we reach you",
     "contactPlaceholder": "Discord, Telegram, email, whatever you actually read",
+    "contactHint": "We use your Hive account unless you give us another way to reach you.",
     "category": "Category",
-    "budget": "Budget in HBD",
-    "budgetHint": "A rough figure is enough.",
     "markets": "Markets",
     "marketsHint": "Leave all unselected to run everywhere.",
     "concept": "What do you want to run?",
+    "conceptOptional": "Optional when you bring your own ad: you upload it in the next step, and that is what we review.",
     "conceptPlaceholder": "The spot itself, who it is aimed at, and roughly when you would want it live.",
     "moreChars_one": "{{count}} more character",
     "moreChars_other": "{{count}} more characters",
@@ -775,12 +773,14 @@
     "haveVideo": "Already have the video? Leave this unticked. You can upload it as soon as you have your reference, without waiting to be approved.",
     "sending": "Sending…",
     "register": "Register this product",
-    "reviewedByPerson": "Reviewed by a person. We do not accept every product."
+    "reviewedByPerson": "Reviewed by a person. We do not accept every product.",
+    "advanced": "Advanced: contact, category and markets"
   },
   "page": {
     "title": "Advertise on 3Speak videos",
     "description": "Put a short ad inside videos on 3Speak, paid in HBD or HIVE. Every advertiser is reviewed by hand.",
     "lede": "Your ad plays <b>inside</b> the video rather than in a box beside it, so it reaches people whether or not they run an ad blocker.",
+    "howItWorks": "How ads work",
     "tablistLabel": "Advertising"
   },
   "general": {
@@ -803,7 +803,6 @@
       "detail": "Book as many as you like. Each runs one of your approved ads and starts when your payment lands."
     },
     "pricedNote": "Priced per second of ad, per day. Nothing runs until your product and your ad are both approved.",
-    "enrollCta": "Enroll your ad on 3Speak",
     "formatsTitle": "Pick the format that fits your message",
     "pricingIntro": "Every spot is priced per second of ad, per day it runs, and the day rate falls the longer you book.",
     "pricingIntroSaving": "Every spot is priced per second of ad, per day it runs, and the day rate falls the longer you book — a week costs about {{week}}% less per day than a single day, a month about {{month}}% less.",
@@ -869,8 +868,6 @@
     "otherBrowser": "Registered one on another browser?",
     "fetchFull": "Fetch the full list",
     "thisProduct": "This product",
-    "nextBooking": "Next: the booking",
-    "bookAnother": "Book another",
     "pickProduct": "Pick a product to see its ad videos and bookings.",
     "showUpHere": "Your products, their ad videos and bookings show up here once they load."
   },

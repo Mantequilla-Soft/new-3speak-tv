@@ -124,6 +124,9 @@
       "activity": "দেখা, শোনা ও চ্যাট",
       "amount_one": "+{{n}} পয়েন্ট",
       "amount_other": "+{{n}} পয়েন্ট"
+    },
+    "offers": {
+      "heading": "3Speak থেকে"
     }
   },
   "search": {

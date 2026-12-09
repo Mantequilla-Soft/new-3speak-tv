@@ -64,3 +64,122 @@
     text-wrap: pretty;
   }
 }
+
+// ── Step 1: what is posted (EmbedVideoUploadStep1.jsx) ──────────────────────
+// Video, Short, Story as big tiles, chosen before the picker shows. Flat:
+// surface, border, a tinted icon box; the chosen one gets its tone's ring.
+.upload-select .upload-type {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 16px;
+
+  .upload-type__title {
+    margin: 0;
+    @include v2.text(title);
+    color: var(--text);
+  }
+
+  .upload-type__tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+
+    @include v2.mobile { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  }
+
+  .upload-type__tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+    min-height: 168px;
+    padding: 20px;
+    border-radius: var(--r-2xl);
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+
+    --tone: var(--accent);
+    --tone-tint: var(--accent-tint);
+    &.tone-cyan { --tone: var(--cyan); --tone-tint: var(--cyan-tint); }
+
+    &:hover { background: color-mix(in srgb, var(--text) 4%, var(--surface)); }
+    &:active { transform: scale(.99); }
+    &:focus-visible { outline: 2px solid var(--tone); outline-offset: 2px; }
+    &.is-on {
+      border-color: var(--tone);
+      background: color-mix(in srgb, var(--tone) 6%, var(--surface));
+    }
+
+    @include v2.mobile {
+      min-height: 0;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      column-gap: 14px;
+      row-gap: 2px;
+      align-items: center;
+      .upload-type__icon { grid-row: span 2; margin: 0; }
+    }
+  }
+
+  .upload-type__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: auto;
+    border-radius: var(--r-lg);
+    background: var(--tone-tint);
+    color: var(--tone);
+  }
+
+  .upload-type__label {
+    margin-top: 16px;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.3;
+    @include v2.mobile { margin-top: 0; font-size: 16px; }
+  }
+
+  .upload-type__sub {
+    @include v2.text(meta);
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .upload-type__check {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    color: var(--tone);
+  }
+
+  .upload-type__hint {
+    margin: 0;
+    @include v2.text(meta);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  // A Video that looks like a Short: a hint with a way across, never a switch.
+  .upload-type__suggest {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    padding: 10px 12px;
+    border-radius: var(--r-xl);
+    background: var(--cyan-tint);
+    color: var(--text);
+    > .material-symbols-rounded, > .v2-icon { color: var(--cyan); flex: none; }
+    > span { flex: 1; min-width: 180px; }
+  }
+}

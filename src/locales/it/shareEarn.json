@@ -90,7 +90,8 @@
   },
   "wallet": {
     "title": "Guadagni dalle condivisioni",
-    "sub": "Dai tuoi link di Condividi e guadagna"
+    "sub": "Dai tuoi link di Condividi e guadagna",
+    "earnSub": "Dai tuoi link di condivisione. Anche i tuoi link di referral e di invito sono in Guadagna."
   },
   "strip": {
     "aria": "Video che pagano HBD se li condividi",
@@ -111,5 +112,11 @@
   },
   "notif": {
     "funded": "@{{user}} ha messo {{amount}} HBD sul tuo video per Condividi e guadagna"
+  },
+  "earn": {
+    "title": "Guadagna",
+    "sub": "Condividi video, invita persone su 3Speak e guarda quanto ti ha fruttato.",
+    "menuEntry": "Guadagna",
+    "open": "Vai a Guadagna"
   }
 }

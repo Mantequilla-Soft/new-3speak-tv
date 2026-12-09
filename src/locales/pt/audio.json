@@ -113,7 +113,8 @@
     "repeat": "Repetir esta faixa",
     "sleepMinutesShort": "{{minutes}} min",
     "swipeUp": "Deslize para cima para abrir o player",
-    "commentAt": "Comentar em {{time}}…"
+    "commentAt": "Comentar em {{time}}…",
+    "playFailed": "Não foi possível reproduzir esta faixa. Tente de novo ou escolha outra."
   },
   "share": {
     "failed": "Falhou",
@@ -342,7 +343,9 @@
       "thumbAlt": "Miniatura do álbum",
       "removeThumb": "Remover miniatura",
       "creating": "Criando…",
-      "create": "Criar"
+      "create": "Criar",
+      "pick": "Escolha uma playlist",
+      "requiredError": "Um álbum precisa de uma playlist: escolha uma ou crie uma nova."
     },
     "thumb": {
       "uploading": "Enviando…",
@@ -377,7 +380,8 @@
       "pplDesc": "Um programa do 3Speak paga você por audição durante toda a vida da faixa. As recompensas do post vão para @{{account}}.",
       "adsTitle": "Anúncios neste áudio",
       "adsHint": "Uma breve mensagem falada de um patrocinador pode tocar durante este áudio, e você recebe uma parte. Começa com a configuração da sua conta; mude aqui só para este envio.",
-      "adsSpoken": "Mensagem de patrocínio falada neste áudio"
+      "adsSpoken": "Mensagem de patrocínio falada neste áudio",
+      "fitHint": "Uma publicação avulsa tem um arquivo; um álbum, dois ou mais."
     },
     "reward": {
       "distribution": "Distribuição de recompensas",

@@ -397,9 +397,7 @@
     "book": "Platz buchen"
   },
   "bookSteps": {
-    "ad": "Deine Werbung",
-    "booking": "Die Buchung",
-    "pay": "Bezahlen"
+    "booking": "Die Buchung"
   },
   "form": {
     "whatBuying": "Was du kaufst",
@@ -496,6 +494,7 @@
     "daysSaving": "Bei {{days}} Tagen zahlst du pro Tag etwa {{saving}} % weniger als für einen einzelnen Tag.",
     "nextStep": "Mit {{days}} Tagen wären es etwa {{saving}} % weniger.",
     "optional": "optional",
+    "advanced": "Erweiterte Ausrichtung",
     "datePassed": "Dieses Datum ist vorbei. Wähle heute oder später.",
     "runsTo": "Läuft bis {{date}}.",
     "startBlank": "Leer lassen oder heute wählen, um zu starten, sobald sie freigegeben und bezahlt ist.",
@@ -736,8 +735,7 @@
     "enough": "Genug zum Arbeiten, danke"
   },
   "tabs": {
-    "general": "Allgemein",
-    "wizard": "Werbung einreichen",
+    "create": "Werbung erstellen",
     "mine": "Meine Produkte"
   },
   "productTabs": {
@@ -755,12 +753,12 @@
     "websiteHint": "Wo Zuschauer landen, wenn sie auf deine Werbung klicken.",
     "contact": "Wie wir dich erreichen",
     "contactPlaceholder": "Discord, Telegram, E-Mail, was auch immer du wirklich liest",
+    "contactHint": "Wir nutzen dein Hive-Konto, außer du gibst uns einen anderen Weg, dich zu erreichen.",
     "category": "Kategorie",
-    "budget": "Budget in HBD",
-    "budgetHint": "Ein grober Wert reicht.",
     "markets": "Märkte",
     "marketsHint": "Wähle keine aus, um überall zu laufen.",
     "concept": "Was willst du schalten?",
+    "conceptOptional": "Optional, wenn du deine eigene Werbung mitbringst: Du lädst sie im nächsten Schritt hoch, und die prüfen wir.",
     "conceptPlaceholder": "Der Spot selbst, an wen er sich richtet, und ungefähr, wann er live gehen soll.",
     "moreChars_one": "Noch {{count}} Zeichen",
     "moreChars_other": "Noch {{count}} Zeichen",
@@ -775,12 +773,14 @@
     "haveVideo": "Hast du das Video schon? Lass das hier frei. Du kannst es hochladen, sobald du deine Referenz hast, ohne auf die Freigabe zu warten.",
     "sending": "Wird gesendet…",
     "register": "Dieses Produkt registrieren",
-    "reviewedByPerson": "Wird von einem Menschen geprüft. Wir nehmen nicht jedes Produkt an."
+    "reviewedByPerson": "Wird von einem Menschen geprüft. Wir nehmen nicht jedes Produkt an.",
+    "advanced": "Erweitert: Kontakt, Kategorie und Märkte"
   },
   "page": {
     "title": "Werbung in 3Speak-Videos schalten",
     "description": "Platziere eine kurze Werbung in Videos auf 3Speak, bezahlt in HBD oder HIVE. Jeder Werbekunde wird von Hand geprüft.",
     "lede": "Deine Werbung läuft <b>im</b> Video statt in einem Kasten daneben, sie erreicht die Leute also unabhängig davon, ob sie einen Werbeblocker nutzen.",
+    "howItWorks": "So funktioniert Werbung",
     "tablistLabel": "Werbung"
   },
   "general": {
@@ -803,7 +803,6 @@
       "detail": "Buche so viele, wie du willst. Jede schaltet eine deiner freigegebenen Werbungen und startet, sobald deine Zahlung eingeht."
     },
     "pricedNote": "Preis pro Sekunde Werbung, pro Tag. Nichts läuft, bis sowohl dein Produkt als auch deine Werbung freigegeben sind.",
-    "enrollCta": "Deine Werbung auf 3Speak einreichen",
     "formatsTitle": "Wähle das Format, das zu deiner Botschaft passt",
     "pricingIntro": "Jeder Spot wird pro Sekunde Werbung und pro Lauftag berechnet, und der Tagespreis sinkt, je länger du buchst.",
     "pricingIntroSaving": "Jeder Spot wird pro Sekunde Werbung und pro Lauftag berechnet, und der Tagespreis sinkt, je länger du buchst – eine Woche kostet pro Tag etwa {{week}} % weniger als ein einzelner Tag, ein Monat etwa {{month}} % weniger.",
@@ -869,8 +868,6 @@
     "otherBrowser": "In einem anderen Browser registriert?",
     "fetchFull": "Vollständige Liste abrufen",
     "thisProduct": "Dieses Produkt",
-    "nextBooking": "Weiter: die Buchung",
-    "bookAnother": "Weitere buchen",
     "pickProduct": "Wähle ein Produkt, um seine Werbevideos und Buchungen zu sehen.",
     "showUpHere": "Deine Produkte, ihre Werbevideos und Buchungen erscheinen hier, sobald sie geladen sind."
   },

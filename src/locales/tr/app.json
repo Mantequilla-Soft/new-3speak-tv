@@ -102,6 +102,7 @@
     "title": "YouTube'un veya başka kanalların var mı?",
     "body": "Sosyal medya profillerini 3Speak hesabına bağla ve içeriklerini oradan içe aktar.",
     "note": "Bir profilin bağlantısını istediğin zaman Ayarlar'dan kaldırabilirsin.",
+    "noteEditProfile": "Bir profilin bağlantısını istediğin zaman Profili düzenle, Bağlantılar ve ödemeler bölümünden kaldırabilirsin.",
     "link": "Profilleri bağla"
   },
   "emojiGif": {
@@ -195,7 +196,13 @@
     "subtitle": "Fotoğrafın, adın ve biyografin profilinde ve paylaştığın her şeyin yanında görünür.",
     "loading": "Profilin yükleniyor…",
     "fineprint": "Hive hesabına kaydedilir, böylece tüm Hive uygulamaları aynı profili gösterir.",
-    "saveChanges": "Değişiklikleri kaydet"
+    "saveChanges": "Değişiklikleri kaydet",
+    "linksTitle": "Bağlantılar ve ödemeler",
+    "linksNote": "Bağlı profillerin, destek sayfaların ve Lightning adresin. Her biri ayrı kaydedilir, Değişiklikleri kaydet ile değil.",
+    "tabs": {
+      "profile": "Profil",
+      "linked": "Bağlı profiller"
+    }
   },
   "profileFields": {
     "chooseImage": "Lütfen bir görsel dosyası seç",

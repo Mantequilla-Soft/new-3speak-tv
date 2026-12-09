@@ -111,7 +111,8 @@
     "repeat": "Ulitin ang track na ito",
     "sleepMinutesShort": "{{minutes}} min",
     "swipeUp": "Mag-swipe pataas para sa player",
-    "commentAt": "Mag-comment sa {{time}}…"
+    "commentAt": "Mag-comment sa {{time}}…",
+    "playFailed": "Hindi ma-play ang track na ito. Subukan ulit o pumili ng iba."
   },
   "share": {
     "failed": "Pumalya",
@@ -331,7 +332,9 @@
       "thumbAlt": "Thumbnail ng album",
       "removeThumb": "Alisin ang thumbnail",
       "creating": "Ginagawa…",
-      "create": "Gumawa"
+      "create": "Gumawa",
+      "pick": "Pumili ng playlist",
+      "requiredError": "Kailangan ng album ng playlist: pumili ng isa o gumawa ng bago."
     },
     "thumb": {
       "uploading": "Ina-upload…",
@@ -365,7 +368,8 @@
       "pplDesc": "Babayaran ka ng isang 3Speak program sa bawat pakikinig habang buhay ang track. Mapupunta kay @{{account}} ang post rewards.",
       "adsTitle": "Mga ad sa audio na ito",
       "adsHint": "Puwedeng mag-play ang maikling binibigkas na mensahe ng sponsor habang tumutugtog ang audio na ito, at may bahagi ka. Nagsisimula sa setting ng account mo; baguhin dito para sa upload na ito lang.",
-      "adsSpoken": "Binibigkas na sponsor message sa audio na ito"
+      "adsSpoken": "Binibigkas na sponsor message sa audio na ito",
+      "fitHint": "Isang file ang laman ng hiwalay na post, dalawa o higit pa ang album."
     },
     "reward": {
       "distribution": "Distribusyon ng rewards",

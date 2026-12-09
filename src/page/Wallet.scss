@@ -69,7 +69,8 @@
   &__acts {
     display: flex;
     gap: 8px;
-    @include v2.mobile { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    // Phones: the buttons share the width, however many there are.
+    @include v2.mobile { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   }
   &__act {
     width: 72px;
@@ -181,7 +182,30 @@
     flex-direction: column;
     b { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   }
-  &__coin-send { margin: -4px -4px -4px 0; }
+  // The coin's action menu (CoinActionsMenu): a "more" button at the top right
+  // of the card and a popover under it; on a phone the button ends the row
+  // and the sheet comes up from the bottom.
+  &__coin-menu {
+    position: relative;
+    flex: none;
+    margin: -4px -4px -4px 0;
+  }
+  &__coin-pop {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+  }
+  &__coin-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  @include v2.mobile {
+    &__coin.has-menu { cursor: pointer; }
+    // The head's parts sit straight in the row, so the button can go last.
+    &__coin:has(.wallet-v2__coin-menu) > .wallet-v2__coin-head { display: contents; }
+    &__coin-menu { order: 1; margin: 0; }
+  }
   &__coin-usd {
     font-size: 28px;
     font-weight: 900;
@@ -235,7 +259,6 @@
       &.has-pro { grid-template-columns: minmax(0, 1fr); }
       > .wallet-v2__main, > .wallet-v2__right { display: contents; }
       .wallet-v2__balances { order: 1; }
-      .wallet-v2__ops { order: 2; margin-top: 0; }
       .wallet-v2__pro { order: 3; }
       .wallet-v2__main > .trx { order: 4; margin-top: 4px; }
       .wallet-v2__side { order: 5; }
@@ -438,20 +461,6 @@
   // A still placeholder: neither the dither (data-no-dither in Wallet.jsx) nor the
   // SDK's own shimmer, so nothing moves beside the balances while Pro loads.
   .hh-pro__skeleton { border-radius: var(--r-md); animation: none; background: var(--surface-2); }
-}
-
-// Power up / down, Savings, Convert, Delegate (WalletOpModal): one row of
-// buttons under the balances, wrapping on phones.
-.wallet-v2__ops {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
-  @include v2.mobile {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    .v2-btn { justify-content: flex-start; min-width: 0; }
-  }
 }
 
 // "In progress" rows in Activity (WalletPending): the whole text, wrapped.

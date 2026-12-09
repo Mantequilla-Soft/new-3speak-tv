@@ -102,6 +102,7 @@
     "title": "Heb je YouTube of andere kanalen?",
     "body": "Koppel je socialemediaprofielen aan je 3Speak-account en importeer je content van daaruit.",
     "note": "Je kunt een profiel altijd weer ontkoppelen in Instellingen.",
+    "noteEditProfile": "Je kunt een profiel altijd ontkoppelen in Profiel bewerken, onder Links & uitbetalingen.",
     "link": "Profielen koppelen"
   },
   "emojiGif": {
@@ -195,7 +196,13 @@
     "subtitle": "Je foto, naam en bio staan op je profiel en naast alles wat je plaatst.",
     "loading": "Je profiel laden…",
     "fineprint": "Opgeslagen op je Hive-account, zodat elke Hive-app hetzelfde profiel toont.",
-    "saveChanges": "Wijzigingen opslaan"
+    "saveChanges": "Wijzigingen opslaan",
+    "linksTitle": "Links & uitbetalingen",
+    "linksNote": "Je gekoppelde profielen, steunpagina's en Lightning-adres. Elk wordt apart opgeslagen, niet met Wijzigingen opslaan.",
+    "tabs": {
+      "profile": "Profiel",
+      "linked": "Gekoppelde profielen"
+    }
   },
   "profileFields": {
     "chooseImage": "Kies een afbeeldingsbestand",

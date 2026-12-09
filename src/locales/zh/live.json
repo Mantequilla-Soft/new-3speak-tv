@@ -512,6 +512,12 @@
     "emptySub": "直播和 OpenPods 一开始就会显示在这里。",
     "emptyRooms": "目前没有开放的 OpenPods。",
     "emptyScheduled": "目前没有已安排的内容。",
-    "emptyScheduledSub": "已开放但尚未开播的房间会显示在这里。"
+    "emptyScheduledSub": "已开放但尚未开播的房间会显示在这里。",
+    "standby": "待机",
+    "emptyStandby": "目前没有待机中的房间。"
+  },
+  "createMode": {
+    "solo": "单人",
+    "group": "群组"
   }
 }

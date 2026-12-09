@@ -5,7 +5,7 @@
 // real tiles or the empty state; the watch page's SkeletonLoader keeps the
 // player, title, dock and side panel boxes in the watch grid.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { screen } from '@testing-library/react'
+import { fireEvent, screen } from '@testing-library/react'
 import { renderWithProviders } from '../components/_render.jsx'
 
 const live = vi.hoisted(() => ({ list: [] }))
@@ -49,6 +49,30 @@ describe('/live while the streams load', () => {
   it('a list without the flag (a plain array) is treated as loaded', () => {
     renderWithProviders(<Live />)
     expect(screen.getByText('Nobody is live right now.')).toBeInTheDocument()
+  })
+})
+
+// Each room in one place: OpenPods rooms on their own tab, not again under the
+// streams; the rooms open but not live yet on the Standby tab.
+describe('/live tabs', () => {
+  const room = { _openpodRoom: true, roomName: 'pod1', title: 'Pod talk', views: 2 }
+  const waitingRoom = { _standby: true, roomName: 'w1', owner: 'badadib', title: 'Soon on air' }
+
+  it('Streams lists no OpenPods rooms; the empty state points to the tabs that have some', () => {
+    live.list = withLoading([room, waitingRoom], false)
+    renderWithProviders(<Live />)
+    expect(screen.queryByRole('link', { name: /Pod talk/ })).toBeNull()
+    expect(screen.getByText('Nobody is live right now.')).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: 'OpenPods' }).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('button', { name: 'Standby' }).length).toBeGreaterThan(0)
+  })
+
+  it('the Standby tab lists the rooms open but not live yet', () => {
+    live.list = withLoading([stream, waitingRoom], false)
+    renderWithProviders(<Live />)
+    expect(screen.queryByRole('tab', { name: 'Scheduled' })).toBeNull()
+    fireEvent.click(screen.getByRole('tab', { name: 'Standby' }))
+    expect(screen.getByRole('link', { name: /Soon on air/ })).toHaveAttribute('href', '/watch/w1')
   })
 })
 

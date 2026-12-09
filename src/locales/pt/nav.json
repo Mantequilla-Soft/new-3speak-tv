@@ -129,6 +129,9 @@
       "amount_one": "+{{n}} ponto",
       "amount_many": "+{{n}} pontos",
       "amount_other": "+{{n}} pontos"
+    },
+    "offers": {
+      "heading": "Do 3Speak"
     }
   },
   "search": {

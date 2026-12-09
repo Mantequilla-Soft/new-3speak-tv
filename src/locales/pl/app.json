@@ -102,6 +102,7 @@
     "title": "Masz YouTube lub inne kanały?",
     "body": "Połącz swoje profile w mediach społecznościowych z kontem 3Speak i zaimportuj stamtąd swoje treści.",
     "note": "Profil możesz odłączyć w każdej chwili w Ustawieniach.",
+    "noteEditProfile": "Profil możesz odłączyć w każdej chwili w Edytuj profil, w sekcji Linki i wypłaty.",
     "link": "Połącz profile"
   },
   "emojiGif": {
@@ -195,7 +196,13 @@
     "subtitle": "Twoje zdjęcie, nazwa i opis są widoczne na twoim profilu i obok wszystkiego, co publikujesz.",
     "loading": "Wczytywanie profilu…",
     "fineprint": "Zapisane na twoim koncie Hive, więc każda aplikacja Hive pokazuje ten sam profil.",
-    "saveChanges": "Zapisz zmiany"
+    "saveChanges": "Zapisz zmiany",
+    "linksTitle": "Linki i wypłaty",
+    "linksNote": "Twoje połączone profile, strony wsparcia i adres Lightning. Każde zapisuje się osobno, nie przez Zapisz zmiany.",
+    "tabs": {
+      "profile": "Profil",
+      "linked": "Połączone profile"
+    }
   },
   "profileFields": {
     "chooseImage": "Wybierz plik obrazu",

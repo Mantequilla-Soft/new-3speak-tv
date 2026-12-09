@@ -102,6 +102,7 @@
     "title": "Bạn có YouTube hoặc kênh khác không?",
     "body": "Liên kết hồ sơ mạng xã hội với tài khoản 3Speak và nhập nội dung của bạn từ đó.",
     "note": "Bạn có thể hủy liên kết hồ sơ bất cứ lúc nào trong Cài đặt.",
+    "noteEditProfile": "Bạn có thể hủy liên kết hồ sơ bất cứ lúc nào trong Chỉnh sửa hồ sơ, mục Liên kết & thanh toán.",
     "link": "Liên kết hồ sơ"
   },
   "emojiGif": {
@@ -195,7 +196,13 @@
     "subtitle": "Ảnh, tên và tiểu sử của bạn hiển thị trên hồ sơ và bên cạnh mọi thứ bạn đăng.",
     "loading": "Đang tải hồ sơ của bạn…",
     "fineprint": "Được lưu vào tài khoản Hive của bạn, nên mọi ứng dụng Hive đều hiển thị cùng một hồ sơ.",
-    "saveChanges": "Lưu thay đổi"
+    "saveChanges": "Lưu thay đổi",
+    "linksTitle": "Liên kết & thanh toán",
+    "linksNote": "Các hồ sơ đã liên kết, trang ủng hộ và địa chỉ Lightning của bạn. Mỗi mục được lưu riêng, không qua Lưu thay đổi.",
+    "tabs": {
+      "profile": "Hồ sơ",
+      "linked": "Hồ sơ đã liên kết"
+    }
   },
   "profileFields": {
     "chooseImage": "Vui lòng chọn một tệp hình ảnh",

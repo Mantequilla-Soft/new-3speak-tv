@@ -29,10 +29,14 @@ const REASONS = [
  * @param {string} roomName – the live room / stream id being reported
  * @param {string} host     – the streamer (Hive account) being reported
  * @param {string} [variant] – 'sidebar' (mobile action rail) | 'inline' (default)
+ *   | 'none' (no button: the caller opens it, e.g. from a More menu)
+ * @param {boolean} [open] / {function} [onOpenChange] – optional, to open it from outside
  */
-export default function StreamReportButton({ roomName, host, variant = 'inline' }) {
+export default function StreamReportButton({ roomName, host, variant = 'inline', open: openProp, onOpenChange }) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
+  const [openState, setOpenState] = useState(false);
+  const open = openProp ?? openState;
+  const setOpen = (v) => { setOpenState(v); onOpenChange?.(v); };
   const [reason, setReason] = useState('');
   const [detail, setDetail] = useState('');
   const [sending, setSending] = useState(false);
@@ -66,7 +70,7 @@ export default function StreamReportButton({ roomName, host, variant = 'inline' 
 
   return (
     <>
-      {variant === 'sidebar' ? (
+      {variant === 'none' ? null : variant === 'sidebar' ? (
         <div className="actionItem" onClick={() => setOpen(true)} role="button" title={t('live.report.title')}>
           <div className="actionButton"><Icon name="flag" size={24} /></div>
           <span className="actionLabel">{t('common.actions.report')}</span>

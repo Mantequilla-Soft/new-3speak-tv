@@ -85,9 +85,9 @@ function LiveGridSkeleton({ count = 6 }) {
 /**
  * /live, where the top bar's Live tab leads (20a): the Live grid of 26b. The
  * title with Go live (for the accounts that can host), a Streams | OpenPods |
- * Scheduled track, the live streams as tiles with the OpenPods rooms listed
- * under them, the rooms on their own, and the rooms that are open but not
- * broadcasting yet. An empty state (§11) when nothing is on.
+ * Standby track: the live streams as tiles, the OpenPods rooms (only on their
+ * own tab), and the rooms that are open but not broadcasting yet. An empty
+ * state (§11) when nothing is on, with a way to the other tabs that have some.
  */
 export default function Live() {
   const { t } = useTranslation();
@@ -128,35 +128,26 @@ export default function Live() {
         options={[
           { value: "streams", label: t("profile.tabs.streams") },
           { value: "rooms", label: t("live.grid.openpods") },
-          { value: "scheduled", label: t("cards.status.scheduled") },
+          { value: "standby", label: t("live.grid.standby") },
         ]}
       />
 
       {/* Until the first list is in, tiles in place of the empty state. */}
       {listLoading && <LiveGridSkeleton />}
 
-      {!listLoading && tab === "streams" && (streams.length || rooms.length ? (
-        <>
-          {streams.length > 0 ? (
-            <ul className="live-grid">
-              {streams.map((s) => <StreamTile key={s.roomName} stream={s} />)}
-            </ul>
-          ) : (
-            <EmptyState icon="sensors" title={t("feeds.activity.emptyLive")}>{t("live.grid.emptySub")}</EmptyState>
-          )}
-          {rooms.length > 0 && (
-            <section className="live-section" aria-labelledby="live-openpods-label">
-              <h2 id="live-openpods-label" className="live-eyebrow">{t("live.grid.openpods")}</h2>
-              {roomList}
-            </section>
-          )}
-        </>
+      {!listLoading && tab === "streams" && (streams.length ? (
+        <ul className="live-grid">
+          {streams.map((s) => <StreamTile key={s.roomName} stream={s} />)}
+        </ul>
       ) : (
         <EmptyState
           icon="sensors"
           title={t("feeds.activity.emptyLive")}
-          action={waiting.length > 0 && (
-            <Button variant="secondary" size={40} next onClick={() => setTab("scheduled")}>{t("cards.status.scheduled")}</Button>
+          action={(rooms.length > 0 || waiting.length > 0) && (
+            <>
+              {rooms.length > 0 && <Button variant="secondary" size={40} next onClick={() => setTab("rooms")}>{t("live.grid.openpods")}</Button>}
+              {waiting.length > 0 && <Button variant="secondary" size={40} next onClick={() => setTab("standby")}>{t("live.grid.standby")}</Button>}
+            </>
           )}
         >
           {t("live.grid.emptySub")}
@@ -167,12 +158,12 @@ export default function Live() {
         <EmptyState icon="podcasts" title={t("live.grid.emptyRooms")}>{t("live.grid.emptySub")}</EmptyState>
       ))}
 
-      {!listLoading && tab === "scheduled" && (waiting.length ? (
+      {!listLoading && tab === "standby" && (waiting.length ? (
         <ul className="live-grid">
           {waiting.map((s) => <StreamTile key={s.roomName} stream={s} />)}
         </ul>
       ) : (
-        <EmptyState icon="schedule" title={t("live.grid.emptyScheduled")}>{t("live.grid.emptyScheduledSub")}</EmptyState>
+        <EmptyState icon="schedule" title={t("live.grid.emptyStandby")}>{t("live.grid.emptyScheduledSub")}</EmptyState>
       ))}
     </div>
   );

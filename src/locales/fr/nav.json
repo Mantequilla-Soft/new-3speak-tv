@@ -129,6 +129,9 @@
       "amount_one": "+{{n}} point",
       "amount_many": "+{{n}} points",
       "amount_other": "+{{n}} points"
+    },
+    "offers": {
+      "heading": "De la part de 3Speak"
     }
   },
   "search": {

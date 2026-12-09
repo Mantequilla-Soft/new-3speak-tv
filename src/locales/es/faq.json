@@ -39,7 +39,8 @@
     },
     "viewersEarn": {
       "q": "¿Los espectadores también pueden ganar?",
-      "a": "Sí. Activa <b>Recompensas por ver</b> en Ajustes (el icono del engranaje), en <b>Anuncios y recompensas</b>, y ganarás una parte de los ingresos por anuncios de los videos que ves. Tus comentarios pueden ganar recompensas cuando la gente los vota, y votar pronto por buenos videos también te da una parte de sus recompensas. Para todo esto necesitas tu propia cuenta de Hive."
+      "a": "Sí. Activa <b>Recompensas por ver</b> en Ajustes (el icono del engranaje), en <b>Anuncios y recompensas</b>, y ganarás una parte de los ingresos por anuncios de los videos que ves. Tus comentarios pueden ganar recompensas cuando la gente los vota, y votar pronto por buenos videos también te da una parte de sus recompensas. Para todo esto necesitas tu propia cuenta de Hive.",
+      "aLinked": "Sí. Activa <b>Recompensas por ver</b> en <settingsMoney>Ajustes, Dinero</settingsMoney>, y ganarás una parte de los ingresos por anuncios de los videos que ves. Tus comentarios pueden ganar recompensas cuando la gente los vota, y votar pronto por buenos videos también te da una parte de sus recompensas. Para todo esto necesitas tu propia cuenta de Hive."
     },
     "tokens": {
       "q": "¿Qué son HIVE, HBD y Hive Power?",
@@ -51,12 +52,12 @@
     },
     "formats": {
       "q": "¿Qué puedo subir y qué tamaño pueden tener los archivos?",
-      "a": "Videos en MP4, MOV, AVI o WMV, de hasta 5 GB cada uno. Los videos verticales de hasta {{shortMinutes}} minutos pueden publicarse como <b>Shorts</b>, que aparecen en el feed para deslizar. También puedes publicar música, audio y podcasts. Todo empieza con el botón <b>Subir</b> de arriba."
+      "a": "Videos en MP4, MOV, AVI o WMV, de hasta 5 GB cada uno. Los videos verticales de hasta {{shortMinutes}} minutos pueden publicarse como <b>Shorts</b>, que aparecen en el feed para deslizar. También puedes publicar música, audio y podcasts. Todo empieza con el botón <b>Crear</b> de arriba."
     },
     "import": {
       "q": "¿Puedo importar mis videos de YouTube o TikTok?",
-      "a": "Sí. Abre <importLink>Importar videos</importLink> en el menú del perfil y trae tus videos desde YouTube, TikTok y otras plataformas. El título, la descripción, las etiquetas y la miniatura se completan solos, y puedes importar muchos videos a la vez. Primero vinculas y verificas tu canal, para que sepamos que es tuyo. Para importar necesitas tu propia cuenta de Hive.",
-      "aSoon": "Pronto podrás importar directamente desde YouTube y TikTok. Mientras tanto, descarga tu video y súbelo con el botón <b>Subir</b> de arriba."
+      "a": "Sí. Abre <importLink>Importar contenido</importLink> en el menú del perfil y trae tus videos desde YouTube, TikTok y otras plataformas. El título, la descripción, las etiquetas y la miniatura se completan solos, y puedes importar muchos videos a la vez. Primero vinculas y verificas tu canal, para que sepamos que es tuyo. Para importar necesitas tu propia cuenta de Hive.",
+      "aSoon": "Pronto podrás importar directamente desde YouTube y TikTok. Mientras tanto, descarga tu video y súbelo con el botón <b>Crear</b> de arriba."
     },
     "edit": {
       "q": "¿Puedo editar un video después de publicarlo?",
@@ -68,7 +69,7 @@
     },
     "live": {
       "q": "¿Puedo transmitir en vivo?",
-      "a": "Sí. Abre <b>Estudio de transmisión</b> desde el menú Subir de arriba. Puedes subir invitados al escenario, transmitir desde OBS si quieres, y la grabación se queda en tu canal después.",
+      "a": "Sí, en cuanto se active la transmisión en directo para tu cuenta. Entonces el menú <b>Crear</b> de arriba muestra <b>Directos</b>, con <b>¡Transmite en vivo!</b> y <b>Chat grupal</b>. Puedes subir invitados al escenario, transmitir desde OBS si quieres, y la grabación se queda en tu canal después.",
       "aSoon": "Ahora mismo estamos probando las transmisiones en vivo con un grupo pequeño de creadores. Lo anunciaremos en cuanto se abra para todos."
     },
     "talk": {
@@ -89,11 +90,13 @@
     },
     "nsfw": {
       "q": "¿Se permite el contenido NSFW?",
-      "a": "El contenido para adultos está permitido siempre que esté marcado como <b>NSFW</b>, ya sea al subirlo o después editando el video. Los videos marcados se ocultan de los feeds y las búsquedas para quien no haya activado <b>Mostrar contenido NSFW</b> en Ajustes, en <b>Contenido</b>. El contenido pornográfico no está permitido, aunque esté marcado, y el contenido ilegal nunca lo está."
+      "a": "El contenido para adultos está permitido siempre que esté marcado como <b>NSFW</b>, ya sea al subirlo o después editando el video. Los videos marcados se ocultan de los feeds y las búsquedas para quien no haya activado <b>Mostrar contenido NSFW</b> en Ajustes, en <b>Contenido</b>. El contenido pornográfico no está permitido, aunque esté marcado, y el contenido ilegal nunca lo está.",
+      "aLinked": "El contenido para adultos está permitido siempre que esté marcado como <b>NSFW</b>, ya sea al subirlo o después editando el video. Los videos marcados se ocultan de los feeds y las búsquedas para quien no haya activado <b>Mostrar contenido NSFW</b> en <settingsFeed>Ajustes, Feed</settingsFeed>. El contenido pornográfico no está permitido, aunque esté marcado, y el contenido ilegal nunca lo está."
     },
     "ai": {
       "q": "¿Se permite el contenido generado por IA?",
-      "a": "Los videos y shorts generados por IA están permitidos siempre que los marques con honestidad, por ejemplo en las etiquetas o en la descripción. Llevan una etiqueta <b>IA</b> y se ocultan de los feeds y las búsquedas para quien no haya desactivado <b>Ocultar videos generados por IA</b> en Ajustes, en <b>Contenido</b>."
+      "a": "Los videos y shorts generados por IA están permitidos siempre que los marques con honestidad, por ejemplo en las etiquetas o en la descripción. Llevan una etiqueta <b>IA</b> y se ocultan de los feeds y las búsquedas para quien no haya desactivado <b>Ocultar videos generados por IA</b> en Ajustes, en <b>Contenido</b>.",
+      "aLinked": "Los videos y shorts generados por IA están permitidos siempre que los marques con honestidad, por ejemplo en las etiquetas o en la descripción. Llevan una etiqueta <b>IA</b> y se ocultan de los feeds y las búsquedas para quien no haya desactivado <b>Ocultar videos generados por IA</b> en <settingsFeed>Ajustes, Feed</settingsFeed>."
     },
     "deleteVideos": {
       "q": "¿Puedo borrar mis videos?",
@@ -101,11 +104,13 @@
     },
     "myData": {
       "q": "¿Puedo obtener una copia de mis datos?",
-      "a": "Sí. En Ajustes (el icono del engranaje), abre <b>Acerca de / versión</b>, ve a <b>Tus datos</b> y elige <b>Obtener mis datos</b>. Te enviamos en un archivo todo lo que 3Speak guarda sobre ti en nuestra propia base de datos, como máximo en un mes. Tus publicaciones, comentarios y votos en Hive son públicos de todos modos y se pueden leer en cualquier app de Hive."
+      "a": "Sí. En Ajustes (el icono del engranaje), abre <b>Acerca de</b>, ve a <b>Tus datos</b> y elige <b>Exportar mis datos</b>. Te enviamos en un archivo todo lo que 3Speak guarda sobre ti en nuestra propia base de datos, como máximo en un mes. Tus publicaciones, comentarios y votos en Hive son públicos de todos modos y se pueden leer en cualquier app de Hive.",
+      "aLinked": "Sí. Abre <settingsPrivacy>Ajustes, Privacidad y datos</settingsPrivacy>, ve a <b>Tus datos</b> y elige <b>Exportar mis datos</b>. Te enviamos en un archivo todo lo que 3Speak guarda sobre ti en nuestra propia base de datos, como máximo en un mes. Tus publicaciones, comentarios y votos en Hive son públicos de todos modos y se pueden leer en cualquier app de Hive."
     },
     "deleteData": {
       "q": "¿Puedo pedir a 3Speak que borre mis datos?",
-      "a": "Sí. En Ajustes (el icono del engranaje), abre <b>Acerca de / versión</b>, ve a <b>Tus datos</b> y elige <b>Eliminar los datos de mi cuenta</b>. Borramos todo lo que 3Speak guarda sobre ti en nuestra propia base de datos y dejamos de mostrar tu contenido en 3Speak, como máximo en un mes. Nosotros no podemos borrar tus publicaciones en Hive. Tú mismo puedes eliminar una publicación solo mientras no tenga respuestas ni votos positivos, e incluso entonces queda en el historial de Hive."
+      "a": "Sí. En Ajustes (el icono del engranaje), abre <b>Acerca de</b>, ve a <b>Tus datos</b> y elige <b>Eliminar mi cuenta</b>. Borramos todo lo que 3Speak guarda sobre ti en nuestra propia base de datos y dejamos de mostrar tu contenido en 3Speak, como máximo en un mes. Nosotros no podemos borrar tus publicaciones en Hive. Tú mismo puedes eliminar una publicación solo mientras no tenga respuestas ni votos positivos, e incluso entonces queda en el historial de Hive.",
+      "aLinked": "Sí. Abre <settingsPrivacy>Ajustes, Privacidad y datos</settingsPrivacy>, ve a <b>Tus datos</b> y elige <b>Eliminar mi cuenta</b>. Borramos todo lo que 3Speak guarda sobre ti en nuestra propia base de datos y dejamos de mostrar tu contenido en 3Speak, como máximo en un mes. Nosotros no podemos borrar tus publicaciones en Hive. Tú mismo puedes eliminar una publicación solo mientras no tenga respuestas ni votos positivos, e incluso entonces queda en el historial de Hive."
     },
     "advertise": {
       "q": "¿Cómo me anuncio en 3Speak?",

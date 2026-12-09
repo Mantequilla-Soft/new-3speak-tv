@@ -407,9 +407,7 @@
     "book": "Reservar um horário"
   },
   "bookSteps": {
-    "ad": "Seu anúncio",
-    "booking": "A reserva",
-    "pay": "Pagar"
+    "booking": "A reserva"
   },
   "form": {
     "whatBuying": "O que você está comprando",
@@ -506,6 +504,7 @@
     "daysSaving": "Com {{days}} dias, você paga cerca de {{saving}}% a menos por dia do que com um único dia.",
     "nextStep": "Com {{days}} dias, sairia cerca de {{saving}}% mais barato.",
     "optional": "opcional",
+    "advanced": "Segmentação avançada",
     "datePassed": "Essa data já passou. Escolha hoje ou depois.",
     "runsTo": "Roda até {{date}}.",
     "startBlank": "Deixe em branco, ou escolha hoje, para começar assim que for aprovado e pago.",
@@ -761,8 +760,7 @@
     "enough": "Já dá para trabalhar, obrigado"
   },
   "tabs": {
-    "general": "Geral",
-    "wizard": "Cadastrar seu anúncio",
+    "create": "Criar anúncio",
     "mine": "Meus produtos"
   },
   "productTabs": {
@@ -780,12 +778,12 @@
     "websiteHint": "Para onde vão os espectadores que clicam no seu anúncio.",
     "contact": "Como falamos com você",
     "contactPlaceholder": "Discord, Telegram, e-mail, o que você realmente lê",
+    "contactHint": "Usamos sua conta Hive, a menos que você nos dê outra forma de contato.",
     "category": "Categoria",
-    "budget": "Orçamento em HBD",
-    "budgetHint": "Um valor aproximado é suficiente.",
     "markets": "Mercados",
     "marketsHint": "Deixe tudo desmarcado para rodar em todos os lugares.",
     "concept": "O que você quer veicular?",
+    "conceptOptional": "Opcional se você trouxer seu próprio anúncio: você o envia no próximo passo, e é ele que analisamos.",
     "conceptPlaceholder": "O spot em si, para quem ele é e mais ou menos quando você quer que ele entre no ar.",
     "moreChars_one": "Falta {{count}} caractere",
     "moreChars_many": "Faltam {{count}} caracteres",
@@ -802,12 +800,14 @@
     "haveVideo": "Já tem o vídeo? Deixe isto desmarcado. Você pode enviá-lo assim que tiver sua referência, sem esperar a aprovação.",
     "sending": "Enviando…",
     "register": "Cadastrar este produto",
-    "reviewedByPerson": "Analisado por uma pessoa. Não aceitamos todos os produtos."
+    "reviewedByPerson": "Analisado por uma pessoa. Não aceitamos todos os produtos.",
+    "advanced": "Avançado: contato, categoria e mercados"
   },
   "page": {
     "title": "Anuncie nos vídeos do 3Speak",
     "description": "Coloque um anúncio curto dentro dos vídeos do 3Speak, pago em HBD ou HIVE. Todo anunciante é analisado manualmente.",
     "lede": "Seu anúncio toca <b>dentro</b> do vídeo, e não em uma caixa ao lado, então alcança as pessoas mesmo que usem bloqueador de anúncios.",
+    "howItWorks": "Como os anúncios funcionam",
     "tablistLabel": "Publicidade"
   },
   "general": {
@@ -830,7 +830,6 @@
       "detail": "Reserve quantas quiser. Cada uma roda um dos seus anúncios aprovados e começa quando seu pagamento chega."
     },
     "pricedNote": "Preço por segundo de anúncio, por dia. Nada roda até que seu produto e seu anúncio sejam aprovados.",
-    "enrollCta": "Cadastre seu anúncio no 3Speak",
     "formatsTitle": "Escolha o formato que combina com sua mensagem",
     "pricingIntro": "Todo spot tem preço por segundo de anúncio, por dia em que roda, e a diária cai quanto mais tempo você reserva.",
     "pricingIntroSaving": "Todo spot tem preço por segundo de anúncio, por dia em que roda, e a diária cai quanto mais tempo você reserva — uma semana custa cerca de {{week}}% a menos por dia do que um único dia, um mês cerca de {{month}}% a menos.",
@@ -898,8 +897,6 @@
     "otherBrowser": "Cadastrou um em outro navegador?",
     "fetchFull": "Buscar a lista completa",
     "thisProduct": "Este produto",
-    "nextBooking": "Próximo: a reserva",
-    "bookAnother": "Reservar outro",
     "pickProduct": "Escolha um produto para ver os vídeos de anúncio e as reservas dele.",
     "showUpHere": "Seus produtos, os vídeos de anúncio e as reservas aparecem aqui depois de carregar."
   },

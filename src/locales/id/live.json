@@ -512,6 +512,12 @@
     "emptySub": "Siaran dan OpenPods muncul di sini begitu dimulai.",
     "emptyRooms": "Tidak ada OpenPods yang terbuka saat ini.",
     "emptyScheduled": "Tidak ada yang dijadwalkan saat ini.",
-    "emptyScheduledSub": "Ruang yang sudah terbuka tetapi belum live muncul di sini."
+    "emptyScheduledSub": "Ruang yang sudah terbuka tetapi belum live muncul di sini.",
+    "standby": "Siaga",
+    "emptyStandby": "Tidak ada ruang yang sedang siaga saat ini."
+  },
+  "createMode": {
+    "solo": "Solo",
+    "group": "Grup"
   }
 }

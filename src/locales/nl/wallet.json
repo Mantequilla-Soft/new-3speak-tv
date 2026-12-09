@@ -12,6 +12,7 @@
     "mine": "Mijn wallet",
     "ofUser": "Wallet van {{user}}"
   },
+  "coinMenu": "{{coin}}-acties",
   "assets": "Tegoeden",
   "transfer": "Overmaken",
   "transferModal": {

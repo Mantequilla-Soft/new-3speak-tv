@@ -417,9 +417,7 @@
     "book": "Zarezerwuj miejsce"
   },
   "bookSteps": {
-    "ad": "Twoja reklama",
-    "booking": "Rezerwacja",
-    "pay": "Płatność"
+    "booking": "Rezerwacja"
   },
   "form": {
     "whatBuying": "Co kupujesz",
@@ -516,6 +514,7 @@
     "daysSaving": "Przy {{days}} dniach płacisz dziennie około {{saving}}% mniej niż za jeden dzień.",
     "nextStep": "{{days}} dni dałoby około {{saving}}% mniej.",
     "optional": "opcjonalnie",
+    "advanced": "Zaawansowane targetowanie",
     "datePassed": "Ta data już minęła. Wybierz dzisiejszą lub późniejszą.",
     "runsTo": "Emisja do {{date}}.",
     "startBlank": "Zostaw puste lub wybierz dzisiejszą datę, aby rozpocząć, gdy tylko reklama zostanie zatwierdzona i opłacona.",
@@ -786,8 +785,7 @@
     "enough": "Wystarczy do pracy, dziękujemy"
   },
   "tabs": {
-    "general": "Ogólne",
-    "wizard": "Zgłoś reklamę",
+    "create": "Utwórz reklamę",
     "mine": "Moje produkty"
   },
   "productTabs": {
@@ -805,12 +803,12 @@
     "websiteHint": "Dokąd trafiają widzowie po kliknięciu reklamy.",
     "contact": "Jak się z tobą skontaktować",
     "contactPlaceholder": "Discord, Telegram, e-mail, cokolwiek naprawdę czytasz",
+    "contactHint": "Używamy twojego konta Hive, chyba że podasz nam inny sposób kontaktu.",
     "category": "Kategoria",
-    "budget": "Budżet w HBD",
-    "budgetHint": "Wystarczy przybliżona kwota.",
     "markets": "Rynki",
     "marketsHint": "Nie zaznaczaj żadnego, aby emitować wszędzie.",
     "concept": "Co chcesz emitować?",
+    "conceptOptional": "Opcjonalne, jeśli masz własną reklamę: przesyłasz ją w następnym kroku i to ją sprawdzamy.",
     "conceptPlaceholder": "Sam spot, do kogo jest skierowany i mniej więcej kiedy ma ruszyć.",
     "moreChars_one": "Jeszcze {{count}} znak",
     "moreChars_few": "Jeszcze {{count}} znaki",
@@ -829,12 +827,14 @@
     "haveVideo": "Masz już film? Zostaw to niezaznaczone. Możesz go przesłać, gdy tylko otrzymasz numer referencyjny, bez czekania na zatwierdzenie.",
     "sending": "Wysyłanie…",
     "register": "Zarejestruj ten produkt",
-    "reviewedByPerson": "Weryfikowane przez człowieka. Nie przyjmujemy każdego produktu."
+    "reviewedByPerson": "Weryfikowane przez człowieka. Nie przyjmujemy każdego produktu.",
+    "advanced": "Zaawansowane: kontakt, kategoria i rynki"
   },
   "page": {
     "title": "Reklamuj się w filmach 3Speak",
     "description": "Umieść krótką reklamę w filmach na 3Speak, płatną w HBD lub HIVE. Każdy reklamodawca jest weryfikowany ręcznie.",
     "lede": "Twoja reklama odtwarza się <b>wewnątrz</b> filmu, a nie w ramce obok, więc dociera do ludzi niezależnie od tego, czy używają blokera reklam.",
+    "howItWorks": "Jak działają reklamy",
     "tablistLabel": "Reklama"
   },
   "general": {
@@ -857,7 +857,6 @@
       "detail": "Rezerwuj, ile chcesz. Każda emituje jedną z twoich zatwierdzonych reklam i startuje, gdy dotrze płatność."
     },
     "pricedNote": "Cena za sekundę reklamy dziennie. Nic nie jest emitowane, dopóki produkt i reklama nie zostaną zatwierdzone.",
-    "enrollCta": "Zgłoś reklamę na 3Speak",
     "formatsTitle": "Wybierz format pasujący do twojego przekazu",
     "pricingIntro": "Każdy spot jest wyceniany za sekundę reklamy za każdy dzień emisji, a stawka dzienna spada, im dłużej rezerwujesz.",
     "pricingIntroSaving": "Każdy spot jest wyceniany za sekundę reklamy za każdy dzień emisji, a stawka dzienna spada, im dłużej rezerwujesz — tydzień kosztuje dziennie około {{week}}% mniej niż jeden dzień, miesiąc około {{month}}% mniej.",
@@ -927,8 +926,6 @@
     "otherBrowser": "Rejestracja w innej przeglądarce?",
     "fetchFull": "Pobierz pełną listę",
     "thisProduct": "Ten produkt",
-    "nextBooking": "Dalej: rezerwacja",
-    "bookAnother": "Zarezerwuj kolejną",
     "pickProduct": "Wybierz produkt, aby zobaczyć jego filmy reklamowe i rezerwacje.",
     "showUpHere": "Twoje produkty, ich filmy reklamowe i rezerwacje pojawią się tutaj po wczytaniu."
   },

@@ -236,6 +236,7 @@
     "linkExternalTitle": "Unganisha wasifu wa nje",
     "addProfile": "Ongeza wasifu",
     "editTitle": "Hariri picha, jina, bio na mahali pako",
+    "editProfile": "Hariri wasifu",
     "more": "Zaidi",
     "moreActions": "Vitendo zaidi kwa @{{user}}",
     "copyProfileLink": "Nakili kiungo cha wasifu",
@@ -243,6 +244,7 @@
   },
   "tabs": {
     "overview": "Muhtasari",
+    "content": "Maudhui",
     "videos": "Video",
     "shorts": "Shorts",
     "audio": "Sauti",
@@ -250,6 +252,7 @@
     "members": "Wanachama",
     "streams": "Mitiririko",
     "community": "Jumuiya",
+    "posts": "Machapisho",
     "playlists": "Orodha za kucheza",
     "links": "Viungo",
     "analytics": "Takwimu"

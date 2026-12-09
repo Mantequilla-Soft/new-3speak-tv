@@ -218,6 +218,7 @@
     "linkExternalTitle": "เชื่อมโยงโปรไฟล์ภายนอก",
     "addProfile": "เพิ่มโปรไฟล์",
     "editTitle": "แก้ไขรูปภาพ ชื่อ ไบโอ และที่อยู่ของคุณ",
+    "editProfile": "แก้ไขโปรไฟล์",
     "more": "เพิ่มเติม",
     "moreActions": "การดำเนินการเพิ่มเติมสำหรับ @{{user}}",
     "copyProfileLink": "คัดลอกลิงก์โปรไฟล์",
@@ -225,6 +226,7 @@
   },
   "tabs": {
     "overview": "ภาพรวม",
+    "content": "เนื้อหา",
     "videos": "วิดีโอ",
     "shorts": "Shorts",
     "audio": "เสียง",
@@ -232,6 +234,7 @@
     "members": "สมาชิก",
     "streams": "ไลฟ์",
     "community": "ชุมชน",
+    "posts": "โพสต์",
     "playlists": "เพลย์ลิสต์",
     "links": "ลิงก์",
     "analytics": "การวิเคราะห์"

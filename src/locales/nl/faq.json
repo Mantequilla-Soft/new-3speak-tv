@@ -39,7 +39,8 @@
     },
     "viewersEarn": {
       "q": "Kunnen kijkers ook verdienen?",
-      "a": "Ja. Zet <b>Kijkbeloningen</b> aan in Instellingen (het tandwielicoon) onder <b>Advertenties & beloningen</b>, en je verdient een deel van de advertentie-inkomsten voor de video's die je kijkt. Je reacties kunnen beloningen verdienen als mensen ze upvoten, en als je goede video's vroeg upvote, krijg je ook een deel van hun beloningen. Voor dit alles heb je je eigen Hive-account nodig."
+      "a": "Ja. Zet <b>Kijkbeloningen</b> aan in Instellingen (het tandwielicoon) onder <b>Advertenties & beloningen</b>, en je verdient een deel van de advertentie-inkomsten voor de video's die je kijkt. Je reacties kunnen beloningen verdienen als mensen ze upvoten, en als je goede video's vroeg upvote, krijg je ook een deel van hun beloningen. Voor dit alles heb je je eigen Hive-account nodig.",
+      "aLinked": "Ja. Zet <b>Kijkbeloningen</b> aan in <settingsMoney>Instellingen, Geld</settingsMoney>, en je verdient een deel van de advertentie-inkomsten voor de video's die je kijkt. Je reacties kunnen beloningen verdienen als mensen ze upvoten, en als je goede video's vroeg upvote, krijg je ook een deel van hun beloningen. Voor dit alles heb je je eigen Hive-account nodig."
     },
     "tokens": {
       "q": "Wat zijn HIVE, HBD en Hive Power?",
@@ -51,12 +52,12 @@
     },
     "formats": {
       "q": "Wat kan ik uploaden, en hoe groot mogen bestanden zijn?",
-      "a": "Video's in MP4, MOV, AVI of WMV, tot 5 GB per stuk. Staande video's tot {{shortMinutes}} minuten kunnen als <b>Shorts</b> verschijnen, in de swipe-feed. Je kunt ook muziek, audio en podcasts publiceren. Alles begint bij de knop <b>Uploaden</b> bovenaan."
+      "a": "Video's in MP4, MOV, AVI of WMV, tot 5 GB per stuk. Staande video's tot {{shortMinutes}} minuten kunnen als <b>Shorts</b> verschijnen, in de swipe-feed. Je kunt ook muziek, audio en podcasts publiceren. Alles begint bij de knop <b>Maken</b> bovenaan."
     },
     "import": {
       "q": "Kan ik mijn YouTube- of TikTok-video's importeren?",
-      "a": "Ja. Open <importLink>Video's importeren</importLink> in het profielmenu en haal je video's over van YouTube, TikTok en andere platforms. Titel, beschrijving, tags en thumbnail worden voor je ingevuld, en je kunt veel video's tegelijk importeren. Je koppelt en verifieert eerst je kanaal, zodat we weten dat het van jou is. Voor importeren heb je je eigen Hive-account nodig.",
-      "aSoon": "Direct importeren vanaf YouTube en TikTok komt binnenkort. Download tot die tijd je video en upload hem met de knop <b>Uploaden</b> bovenaan."
+      "a": "Ja. Open <importLink>Content importeren</importLink> in het profielmenu en haal je video's over van YouTube, TikTok en andere platforms. Titel, beschrijving, tags en thumbnail worden voor je ingevuld, en je kunt veel video's tegelijk importeren. Je koppelt en verifieert eerst je kanaal, zodat we weten dat het van jou is. Voor importeren heb je je eigen Hive-account nodig.",
+      "aSoon": "Direct importeren vanaf YouTube en TikTok komt binnenkort. Download tot die tijd je video en upload hem met de knop <b>Maken</b> bovenaan."
     },
     "edit": {
       "q": "Kan ik een video bewerken na het publiceren?",
@@ -68,7 +69,7 @@
     },
     "live": {
       "q": "Kan ik livestreamen?",
-      "a": "Ja. Open <b>Streamstudio</b> via het uploadmenu bovenaan. Je kunt gasten op het podium halen, desgewenst streamen vanuit OBS, en de opname blijft daarna op je kanaal staan.",
+      "a": "Ja, zodra livestreamen voor je account is ingeschakeld. Dan toont het menu <b>Maken</b> bovenaan <b>Streams</b>, met <b>Ga live!</b> en <b>Groepschat</b>. Je kunt gasten op het podium halen, desgewenst streamen vanuit OBS, en de opname blijft daarna op je kanaal staan.",
       "aSoon": "Livestreamen wordt nu getest met een kleine groep makers. We laten het weten zodra het voor iedereen opengaat."
     },
     "talk": {
@@ -89,11 +90,13 @@
     },
     "nsfw": {
       "q": "Is NSFW-content toegestaan?",
-      "a": "Content voor volwassenen is toegestaan, zolang hij als <b>NSFW</b> is gemarkeerd, bij het uploaden of later door de video te bewerken. Gemarkeerde video's zijn verborgen in feeds en zoekresultaten voor iedereen die <b>NSFW-content tonen</b> niet heeft aangezet in Instellingen onder <b>Content</b>. Pornografische content is niet toegestaan, ook niet als hij gemarkeerd is, en illegale content nooit."
+      "a": "Content voor volwassenen is toegestaan, zolang hij als <b>NSFW</b> is gemarkeerd, bij het uploaden of later door de video te bewerken. Gemarkeerde video's zijn verborgen in feeds en zoekresultaten voor iedereen die <b>NSFW-content tonen</b> niet heeft aangezet in Instellingen onder <b>Content</b>. Pornografische content is niet toegestaan, ook niet als hij gemarkeerd is, en illegale content nooit.",
+      "aLinked": "Content voor volwassenen is toegestaan, zolang hij als <b>NSFW</b> is gemarkeerd, bij het uploaden of later door de video te bewerken. Gemarkeerde video's zijn verborgen in feeds en zoekresultaten voor iedereen die <b>NSFW-content tonen</b> niet heeft aangezet in <settingsFeed>Instellingen, Feed</settingsFeed>. Pornografische content is niet toegestaan, ook niet als hij gemarkeerd is, en illegale content nooit."
     },
     "ai": {
       "q": "Is AI-gegenereerde content toegestaan?",
-      "a": "Met AI gegenereerde video's en shorts zijn toegestaan, zolang je ze eerlijk markeert, bijvoorbeeld in de tags of de beschrijving. Ze krijgen een <b>AI</b>-label en zijn verborgen in feeds en zoekresultaten voor iedereen die <b>AI-gegenereerde video's verbergen</b> niet heeft uitgezet in Instellingen onder <b>Content</b>."
+      "a": "Met AI gegenereerde video's en shorts zijn toegestaan, zolang je ze eerlijk markeert, bijvoorbeeld in de tags of de beschrijving. Ze krijgen een <b>AI</b>-label en zijn verborgen in feeds en zoekresultaten voor iedereen die <b>AI-gegenereerde video's verbergen</b> niet heeft uitgezet in Instellingen onder <b>Content</b>.",
+      "aLinked": "Met AI gegenereerde video's en shorts zijn toegestaan, zolang je ze eerlijk markeert, bijvoorbeeld in de tags of de beschrijving. Ze krijgen een <b>AI</b>-label en zijn verborgen in feeds en zoekresultaten voor iedereen die <b>AI-gegenereerde video's verbergen</b> niet heeft uitgezet in <settingsFeed>Instellingen, Feed</settingsFeed>."
     },
     "deleteVideos": {
       "q": "Kan ik mijn video's verwijderen?",
@@ -101,11 +104,13 @@
     },
     "myData": {
       "q": "Kan ik een kopie van mijn gegevens krijgen?",
-      "a": "Ja. Open in Instellingen (het tandwielpictogram) <b>Over / versie</b>, ga naar <b>Je gegevens</b> en kies <b>Mijn gegevens opvragen</b>. We sturen je alles wat 3Speak in onze eigen database over je opslaat als bestand, uiterlijk binnen een maand. Je berichten, reacties en stemmen op Hive zijn sowieso openbaar en kunnen in elke Hive-app worden gelezen."
+      "a": "Ja. Open in Instellingen (het tandwielpictogram) <b>Over</b>, ga naar <b>Je gegevens</b> en kies <b>Mijn gegevens exporteren</b>. We sturen je alles wat 3Speak in onze eigen database over je opslaat als bestand, uiterlijk binnen een maand. Je berichten, reacties en stemmen op Hive zijn sowieso openbaar en kunnen in elke Hive-app worden gelezen.",
+      "aLinked": "Ja. Open <settingsPrivacy>Instellingen, Privacy & gegevens</settingsPrivacy>, ga naar <b>Je gegevens</b> en kies <b>Mijn gegevens exporteren</b>. We sturen je alles wat 3Speak in onze eigen database over je opslaat als bestand, uiterlijk binnen een maand. Je berichten, reacties en stemmen op Hive zijn sowieso openbaar en kunnen in elke Hive-app worden gelezen."
     },
     "deleteData": {
       "q": "Kan ik 3Speak mijn gegevens laten verwijderen?",
-      "a": "Ja. Open in Instellingen (het tandwielpictogram) <b>Over / versie</b>, ga naar <b>Je gegevens</b> en kies <b>Mijn accountgegevens verwijderen</b>. We verwijderen alles wat 3Speak in onze eigen database over je opslaat en tonen je content niet meer op 3Speak, uiterlijk binnen een maand. Je berichten op Hive zelf kunnen wij niet wissen. Je kunt een bericht alleen zelf verwijderen zolang het geen reacties en geen upvotes heeft, en zelfs dan blijft het in de geschiedenis van Hive staan."
+      "a": "Ja. Open in Instellingen (het tandwielpictogram) <b>Over</b>, ga naar <b>Je gegevens</b> en kies <b>Mijn account verwijderen</b>. We verwijderen alles wat 3Speak in onze eigen database over je opslaat en tonen je content niet meer op 3Speak, uiterlijk binnen een maand. Je berichten op Hive zelf kunnen wij niet wissen. Je kunt een bericht alleen zelf verwijderen zolang het geen reacties en geen upvotes heeft, en zelfs dan blijft het in de geschiedenis van Hive staan.",
+      "aLinked": "Ja. Open <settingsPrivacy>Instellingen, Privacy & gegevens</settingsPrivacy>, ga naar <b>Je gegevens</b> en kies <b>Mijn account verwijderen</b>. We verwijderen alles wat 3Speak in onze eigen database over je opslaat en tonen je content niet meer op 3Speak, uiterlijk binnen een maand. Je berichten op Hive zelf kunnen wij niet wissen. Je kunt een bericht alleen zelf verwijderen zolang het geen reacties en geen upvotes heeft, en zelfs dan blijft het in de geschiedenis van Hive staan."
     },
     "advertise": {
       "q": "Hoe adverteer ik op 3Speak?",

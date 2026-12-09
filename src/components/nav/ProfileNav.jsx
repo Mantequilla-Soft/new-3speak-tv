@@ -11,8 +11,7 @@ import { useServerUnread } from '../../hooks/useServerUnread';
 import useLayoutMediaQuery from '../../hooks/useLayoutMediaQuery';
 import { getVotePower } from '../../utils/hiveUtils';
 import { getHiveUrl, ensureHealthyNode } from '../../utils/hiveNode';
-import { adsEnabledFor, automationsEnabledFor, narrationEnabledFor, VIDEO_IMPORT_ENABLED, isTestUser } from '../../utils/config';
-import useCanImportVideos from '../../hooks/useCanImportVideos';
+import { adsEnabledFor, automationsEnabledFor, narrationEnabledFor, isTestUser } from '../../utils/config';
 import MountWhenOpened from '../common/LazyMount';
 import { useAvatarUrl } from '../../utils/avatarCache';
 import { useCosmeticLook } from '../../hooks/useCosmetics';
@@ -75,7 +74,6 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
   const shareEarnOpen = useShareEarnOpen();
   const warmup = useWarmupProgress(isIncubating);
   const warmupNums = warmupFigures(warmup);
-  const canImport = useCanImportVideos(VIDEO_IMPORT_ENABLED ? user : null);
 
   // How many off-chain posts are still waiting to be published to Hive.
   //
@@ -95,10 +93,10 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
       .catch(() => { if (alive) setBacklogPending(0); });
     return () => { alive = false; };
   }, [user]);
-  // Does 3Speak have this account down as a referrer? Only then is there an
-  // "Invite links" entry. Hidden rather than shown empty for everybody else,
-  // the same reasoning as the backlog entry above. Any failure (signed out,
-  // Butter Auth unreachable) just means no entry.
+  // Does 3Speak have this account down as a referrer? Then Earn is listed even
+  // while Share & earn is off: its invite links are there (#invites). Not for
+  // everybody else, the same reasoning as the backlog entry above. Any failure
+  // (signed out, Butter Auth unreachable) just means no reason to list it.
   const [inviteLinkCount, setInviteLinkCount] = useState(0);
   // Translators (TRANSLATORS on the server) get a Translate entry in this menu.
   const [isTranslator, setIsTranslator] = useState(false);
@@ -201,16 +199,15 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
     backlogPending > 0 && { key: 'backlog', to: '/publish-backlog', icon: 'inventory_2', label: t('nav.profile.publishBacklog'), extra: <span className="profilenav-count num">{backlogPending}</span> },
     !isIncubating && { key: 'stats', to: '/profile?tab=stats', icon: 'monitoring', label: t('nav.profile.analytics') },
     !isIncubating && { key: 'inbox', to: '/profile?tab=comments', icon: 'forum', label: t('creator.inbox.menu') },
+    // Your votes on 3Speak and what they earned: off the profile's tab bar, so here.
+    !isIncubating && { key: 'curation', to: '/profile?tab=curation', icon: 'thumb_up', label: t('curation.page.title') },
     // Channel memberships: the same test accounts as members-only uploads for now.
     !isIncubating && isTestUser(user) && { key: 'memberships', to: '/memberships', icon: 'stars', label: t('memberships.menuEntry') },
-    // Your own videos from YouTube & co.: needs a Hive account to publish and
-    // a verified link to a platform we import from.
-    VIDEO_IMPORT_ENABLED && !isIncubating && canImport && { key: 'import', to: '/import', icon: 'move_to_inbox', label: t('ytimport.menuEntry') },
+    // Import content: a primary tile of the Create menu now (UploadLinks.jsx).
     // Closed betas: the same gates as their pages, so no link ends in a 404.
     !isIncubating && automationsEnabledFor(user) && { key: 'automations', to: '/automations', icon: 'account_tree', label: t('automations.menuEntry') },
     !isIncubating && narrationEnabledFor(user) && { key: 'narrate', to: '/narrate', icon: 'record_voice_over', label: t('narrate.menuEntry') },
     !isIncubating && adsEnabledFor(user) && { key: 'advertise', to: '/advertise', icon: 'campaign', label: t('nav.advertise') },
-    inviteLinkCount > 0 && { key: 'invites', to: '/invite-links', icon: 'link', label: t('nav.profile.inviteLinks') },
     isTranslator && { key: 'translate', to: '/translate', icon: 'translate', label: t('translator.title') },
   ].filter(Boolean);
   const communityItems = [
@@ -220,8 +217,9 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
     { key: 'rankings', to: '/leaderboard', icon: 'leaderboard', label: t('app.routes.rankings') },
     // Also the way back to the challenge once its Home strip is hidden
     { key: 'challenge', to: '/challenge', icon: 'emoji_events', label: t('challenges.menuEntry') },
-    // Share & earn: videos with a pool to share and what your links earned.
-    !isIncubating && shareEarnOpen && { key: 'share-earn', to: '/share-earn', icon: 'payments', label: t('shareEarn.menuEntry') },
+    // Earn: Share & earn, the referral link and, for referrers, invite links.
+    // Listed while Share & earn is on, or when the account has invite links.
+    !isIncubating && (shareEarnOpen || inviteLinkCount > 0) && { key: 'earn', to: '/share-earn', icon: 'payments', label: t('shareEarn.earn.menuEntry') },
     // Witness votes: an active-key op, so not for accounts that are not on Hive yet.
     !isIncubating && { key: 'witnesses', to: '/witnesses', icon: 'how_to_vote', label: t('witnesses.menuEntry') },
   ].filter(Boolean);

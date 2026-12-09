@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
 import { toastIn } from '../../utils/toast';
+import { offerToast, withdrawOffer } from '../../utils/offerToast';
 import { useAppStore } from '../../lib/store';
 import { fetchUserInterests, saveInterestsToHive } from '../../utils/interests';
 import { fetchMyIncubationProfile, saveIncubationProfile } from '../../lib/incubation';
@@ -19,6 +20,7 @@ const toast = toastIn('Settings');
 // at most once — set when they save a selection or explicitly decline with
 // "Not now". Clicking the backdrop away does NOT set it; see close/decline.
 const PROMPTED_KEY = '3speak_interests_prompted';
+const TOAST_ID = 'interests';
 const loadPrompted = () => {
   try { return JSON.parse(localStorage.getItem(PROMPTED_KEY) || '[]'); } catch { return []; }
 };
@@ -34,6 +36,9 @@ const markPrompted = (username) => {
 /**
  * One-time, kind nudge for logged-in users who haven't set any interests yet.
  * Mounted once at the app root. Shows at most once per account per browser.
+ * Offered as a toast first (owner 2026-12-08, utils/offerToast): a click opens
+ * the picker. Closing the toast is a "Not now"; a toast that just ran out is
+ * not an answer, so the next visit offers it again.
  */
 export default function InterestsPrompt() {
   const { t } = useTranslation();
@@ -51,12 +56,13 @@ export default function InterestsPrompt() {
   // Whichever app-root prompt is on screen gets it to itself; we re-run once it
   // is done. Was welcome-only, which was enough until the ads prompts existed.
   const promptsActive = usePromptsActive('interests');
+  const offeredRef = useRef(false);
 
   useEffect(() => {
     // Incubating users get asked too. They were skipped entirely, because this
     // reads interests off a Hive account they do not have -- so the people who
     // most need a feed worth scrolling were the only ones never offered one.
-    if (!authenticated || !who || wasPrompted(who)) return;
+    if (!authenticated || !who || wasPrompted(who) || offeredRef.current) return;
     if (promptsActive) return;
     let alive = true;
     // Small delay so we don't collide with the login flow / other modals.
@@ -74,14 +80,29 @@ export default function InterestsPrompt() {
         markPrompted(who);
         return;
       }
-      setSelected([]);
-      // Claim the slot in the same tick we decide to open, so a prompt still
-      // making up its mind cannot open underneath this one.
-      setPromptActive('interests', true);
-      setOpen(true);
+      offeredRef.current = true;
+      offerToast('Settings', {
+        id: TOAST_ID,
+        title: t('app.interests.title'),
+        // The popup's text without its bold markup.
+        description: t('app.interests.body').replace(/<\/?b>/g, ''),
+        icon: 'tune',
+        label: t('common.actions.view'),
+        onOpen: () => {
+          setSelected([]);
+          // Claim the slot in the same tick we open, so a prompt still making
+          // up its mind cannot open underneath this one.
+          setPromptActive('interests', true);
+          setOpen(true);
+        },
+        onGone: (how) => { if (how === 'dismissed') markPrompted(who); },
+      });
     }, 1200);
     return () => { alive = false; clearTimeout(timer); };
-  }, [authenticated, user, incubationHandle, promptsActive]);
+  }, [authenticated, user, incubationHandle, promptsActive, t]);
+
+  // Signed out or another account: the offer leaves the bell.
+  useEffect(() => () => { withdrawOffer(TOAST_ID); offeredRef.current = false; }, [who]);
 
   // Release the slot however this unmounts, so a prompt waiting on it is not
   // left waiting forever by a route change mid-decision.

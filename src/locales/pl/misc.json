@@ -205,6 +205,7 @@
     "pageDescription": "{{page}} na 3Speak, zdecentralizowanej alternatywie dla YouTube, na której zarabiają twórcy i widzowie."
   },
   "uploadLinks": {
+    "upload": "Prześlij",
     "regularVideo": "Zwykły film",
     "verticalShort": "Pionowy short",
     "story": "Relacja (24 h)",
@@ -224,6 +225,9 @@
       "edit": "Edycja"
     },
     "subtitles": {
+      "upload": "Film, Short lub relacja",
+      "uploadNoStory": "Film lub Short",
+      "import": "Twoje własne filmy z innych platform",
       "regularVideo": "Klasyczny film na Twój kanał",
       "verticalShort": "Pionowy klip do kanału Shorts",
       "shortsEditor": "Nagraj i edytuj shorta w przeglądarce",

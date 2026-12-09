@@ -39,7 +39,8 @@
     },
     "viewersEarn": {
       "q": "Können auch Zuschauer verdienen?",
-      "a": "Ja. Schalte <b>Zuschauer-Belohnungen</b> in den Einstellungen (das Zahnrad-Symbol) unter <b>Werbung & Belohnungen</b> ein, dann verdienst du einen Anteil an den Werbeeinnahmen der Videos, die du schaust. Deine Kommentare können Belohnungen verdienen, wenn Leute sie upvoten, und wer gute Videos früh upvotet, bekommt auch einen Teil ihrer Belohnungen. Für all das brauchst du dein eigenes Hive-Konto."
+      "a": "Ja. Schalte <b>Zuschauer-Belohnungen</b> in den Einstellungen (das Zahnrad-Symbol) unter <b>Werbung & Belohnungen</b> ein, dann verdienst du einen Anteil an den Werbeeinnahmen der Videos, die du schaust. Deine Kommentare können Belohnungen verdienen, wenn Leute sie upvoten, und wer gute Videos früh upvotet, bekommt auch einen Teil ihrer Belohnungen. Für all das brauchst du dein eigenes Hive-Konto.",
+      "aLinked": "Ja. Schalte <b>Zuschauer-Belohnungen</b> unter <settingsMoney>Einstellungen, Geld</settingsMoney> ein, dann verdienst du einen Anteil an den Werbeeinnahmen der Videos, die du schaust. Deine Kommentare können Belohnungen verdienen, wenn Leute sie upvoten, und wer gute Videos früh upvotet, bekommt auch einen Teil ihrer Belohnungen. Für all das brauchst du dein eigenes Hive-Konto."
     },
     "tokens": {
       "q": "Was sind HIVE, HBD und Hive Power?",
@@ -51,12 +52,12 @@
     },
     "formats": {
       "q": "Was kann ich hochladen, und wie groß dürfen Dateien sein?",
-      "a": "Videos als MP4, MOV, AVI oder WMV, jeweils bis zu 5 GB. Hochkant-Videos bis {{shortMinutes}} Minuten können als <b>Shorts</b> erscheinen, die im Wisch-Feed auftauchen. Du kannst auch Musik, Audio und Podcasts veröffentlichen. Alles startet über den Button <b>Hochladen</b> oben."
+      "a": "Videos als MP4, MOV, AVI oder WMV, jeweils bis zu 5 GB. Hochkant-Videos bis {{shortMinutes}} Minuten können als <b>Shorts</b> erscheinen, die im Wisch-Feed auftauchen. Du kannst auch Musik, Audio und Podcasts veröffentlichen. Alles startet über den Button <b>Erstellen</b> oben."
     },
     "import": {
       "q": "Kann ich meine YouTube- oder TikTok-Videos importieren?",
-      "a": "Ja. Öffne <importLink>Videos importieren</importLink> im Profilmenü und hol deine Videos von YouTube, TikTok und anderen Plattformen rüber. Titel, Beschreibung, Tags und Thumbnail werden für dich ausgefüllt, und du kannst viele Videos auf einmal importieren. Zuerst verknüpfst und bestätigst du deinen Kanal, damit wir wissen, dass er dir gehört. Für den Import brauchst du dein eigenes Hive-Konto.",
-      "aSoon": "Der direkte Import von YouTube und TikTok kommt bald. Bis dahin lade dein Video herunter und lade es über den Button <b>Hochladen</b> oben hoch."
+      "a": "Ja. Öffne <importLink>Inhalte importieren</importLink> im Profilmenü und hol deine Videos von YouTube, TikTok und anderen Plattformen rüber. Titel, Beschreibung, Tags und Thumbnail werden für dich ausgefüllt, und du kannst viele Videos auf einmal importieren. Zuerst verknüpfst und bestätigst du deinen Kanal, damit wir wissen, dass er dir gehört. Für den Import brauchst du dein eigenes Hive-Konto.",
+      "aSoon": "Der direkte Import von YouTube und TikTok kommt bald. Bis dahin lade dein Video herunter und lade es über den Button <b>Erstellen</b> oben hoch."
     },
     "edit": {
       "q": "Kann ich ein Video nach dem Veröffentlichen bearbeiten?",
@@ -68,7 +69,7 @@
     },
     "live": {
       "q": "Kann ich livestreamen?",
-      "a": "Ja. Öffne das <b>Stream-Studio</b> über das Hochladen-Menü oben. Du kannst Gäste auf die Bühne holen, auf Wunsch aus OBS streamen, und die Aufnahme bleibt danach auf deinem Kanal.",
+      "a": "Ja, sobald Livestreaming für dein Konto freigeschaltet ist. Dann zeigt das Menü <b>Erstellen</b> oben den Bereich <b>Streams</b> mit <b>Live gehen!</b> und <b>Gruppenchat</b>. Du kannst Gäste auf die Bühne holen, auf Wunsch aus OBS streamen, und die Aufnahme bleibt danach auf deinem Kanal.",
       "aSoon": "Livestreaming wird gerade mit einer kleinen Gruppe von Creatorn getestet. Wir sagen Bescheid, sobald es für alle freigegeben ist."
     },
     "talk": {
@@ -89,11 +90,13 @@
     },
     "nsfw": {
       "q": "Sind NSFW-Inhalte erlaubt?",
-      "a": "Inhalte für Erwachsene sind erlaubt, solange sie als <b>NSFW</b> markiert sind, entweder beim Hochladen oder später durch Bearbeiten des Videos. Markierte Videos sind in Feeds und Suche für alle ausgeblendet, die <b>NSFW-Inhalte anzeigen</b> nicht in den Einstellungen unter <b>Inhalte</b> eingeschaltet haben. Pornografische Inhalte sind auch mit Markierung nicht erlaubt, und illegale Inhalte sind es nie."
+      "a": "Inhalte für Erwachsene sind erlaubt, solange sie als <b>NSFW</b> markiert sind, entweder beim Hochladen oder später durch Bearbeiten des Videos. Markierte Videos sind in Feeds und Suche für alle ausgeblendet, die <b>NSFW-Inhalte anzeigen</b> nicht in den Einstellungen unter <b>Inhalte</b> eingeschaltet haben. Pornografische Inhalte sind auch mit Markierung nicht erlaubt, und illegale Inhalte sind es nie.",
+      "aLinked": "Inhalte für Erwachsene sind erlaubt, solange sie als <b>NSFW</b> markiert sind, entweder beim Hochladen oder später durch Bearbeiten des Videos. Markierte Videos sind in Feeds und Suche für alle ausgeblendet, die <b>NSFW-Inhalte anzeigen</b> nicht unter <settingsFeed>Einstellungen, Feed</settingsFeed> eingeschaltet haben. Pornografische Inhalte sind auch mit Markierung nicht erlaubt, und illegale Inhalte sind es nie."
     },
     "ai": {
       "q": "Sind KI-generierte Inhalte erlaubt?",
-      "a": "KI-generierte Videos und Shorts sind erlaubt, solange du sie ehrlich kennzeichnest, zum Beispiel in den Tags oder der Beschreibung. Sie bekommen ein <b>KI</b>-Label und sind in Feeds und Suche für alle ausgeblendet, die <b>KI-generierte Videos ausblenden</b> nicht in den Einstellungen unter <b>Inhalte</b> ausgeschaltet haben."
+      "a": "KI-generierte Videos und Shorts sind erlaubt, solange du sie ehrlich kennzeichnest, zum Beispiel in den Tags oder der Beschreibung. Sie bekommen ein <b>KI</b>-Label und sind in Feeds und Suche für alle ausgeblendet, die <b>KI-generierte Videos ausblenden</b> nicht in den Einstellungen unter <b>Inhalte</b> ausgeschaltet haben.",
+      "aLinked": "KI-generierte Videos und Shorts sind erlaubt, solange du sie ehrlich kennzeichnest, zum Beispiel in den Tags oder der Beschreibung. Sie bekommen ein <b>KI</b>-Label und sind in Feeds und Suche für alle ausgeblendet, die <b>KI-generierte Videos ausblenden</b> nicht unter <settingsFeed>Einstellungen, Feed</settingsFeed> ausgeschaltet haben."
     },
     "deleteVideos": {
       "q": "Kann ich meine Videos löschen?",
@@ -101,11 +104,13 @@
     },
     "myData": {
       "q": "Kann ich eine Kopie meiner Daten bekommen?",
-      "a": "Ja. Öffne in den Einstellungen (das Zahnrad-Symbol) <b>Info / Version</b>, gehe zu <b>Deine Daten</b> und wähle <b>Meine Daten anfordern</b>. Wir schicken dir alles, was 3Speak in unserer eigenen Datenbank über dich speichert, als Datei, spätestens innerhalb eines Monats. Deine Beiträge, Kommentare und Votes auf Hive sind sowieso öffentlich und in jeder Hive-App lesbar."
+      "a": "Ja. Öffne in den Einstellungen (das Zahnrad-Symbol) <b>Über</b>, gehe zu <b>Deine Daten</b> und wähle <b>Meine Daten exportieren</b>. Wir schicken dir alles, was 3Speak in unserer eigenen Datenbank über dich speichert, als Datei, spätestens innerhalb eines Monats. Deine Beiträge, Kommentare und Votes auf Hive sind sowieso öffentlich und in jeder Hive-App lesbar.",
+      "aLinked": "Ja. Öffne <settingsPrivacy>Einstellungen, Datenschutz & Daten</settingsPrivacy>, gehe zu <b>Deine Daten</b> und wähle <b>Meine Daten exportieren</b>. Wir schicken dir alles, was 3Speak in unserer eigenen Datenbank über dich speichert, als Datei, spätestens innerhalb eines Monats. Deine Beiträge, Kommentare und Votes auf Hive sind sowieso öffentlich und in jeder Hive-App lesbar."
     },
     "deleteData": {
       "q": "Kann ich 3Speak meine Daten löschen lassen?",
-      "a": "Ja. Öffne in den Einstellungen (das Zahnrad-Symbol) <b>Info / Version</b>, gehe zu <b>Deine Daten</b> und wähle <b>Meine Kontodaten löschen</b>. Wir löschen alles, was 3Speak in unserer eigenen Datenbank über dich speichert, und zeigen deine Inhalte auf 3Speak nicht mehr an, spätestens innerhalb eines Monats. Deine Beiträge auf Hive selbst können wir nicht löschen. Du kannst einen Beitrag nur selbst entfernen, solange er keine Antworten und keine Upvotes hat, und auch dann bleibt er in der Hive-Historie erhalten."
+      "a": "Ja. Öffne in den Einstellungen (das Zahnrad-Symbol) <b>Über</b>, gehe zu <b>Deine Daten</b> und wähle <b>Mein Konto löschen</b>. Wir löschen alles, was 3Speak in unserer eigenen Datenbank über dich speichert, und zeigen deine Inhalte auf 3Speak nicht mehr an, spätestens innerhalb eines Monats. Deine Beiträge auf Hive selbst können wir nicht löschen. Du kannst einen Beitrag nur selbst entfernen, solange er keine Antworten und keine Upvotes hat, und auch dann bleibt er in der Hive-Historie erhalten.",
+      "aLinked": "Ja. Öffne <settingsPrivacy>Einstellungen, Datenschutz & Daten</settingsPrivacy>, gehe zu <b>Deine Daten</b> und wähle <b>Mein Konto löschen</b>. Wir löschen alles, was 3Speak in unserer eigenen Datenbank über dich speichert, und zeigen deine Inhalte auf 3Speak nicht mehr an, spätestens innerhalb eines Monats. Deine Beiträge auf Hive selbst können wir nicht löschen. Du kannst einen Beitrag nur selbst entfernen, solange er keine Antworten und keine Upvotes hat, und auch dann bleibt er in der Hive-Historie erhalten."
     },
     "advertise": {
       "q": "Wie werbe ich auf 3Speak?",

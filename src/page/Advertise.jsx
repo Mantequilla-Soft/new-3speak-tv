@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation, Trans } from 'react-i18next';
 import { Icon } from '../components/v2/Icon';
 import { toastIn } from '../utils/toast';
@@ -78,17 +78,18 @@ const INVENTORY_STALE_MS = 10 * 60 * 1000;
 /** The enrollment steps, in the order they have to happen. */
 const WIZARD_STEPS = ['ads.wizardSteps.product', 'ads.wizardSteps.ad', 'ads.wizardSteps.book']; // i18n keys
 
-/* Booking, for a product that already exists. Same three things the enrollment
-   wizard ends on, minus registering the product itself. */
-const BOOK_STEPS = ['ads.bookSteps.ad', 'ads.bookSteps.booking', 'ads.bookSteps.pay']; // i18n keys
-
 const EMPTY_FORM = {
   projectName: '',
   website: '',
-  contact: '',
-  category: '',
-  budgetHbd: '',
+  // null until they type: the field shows the signed-in "@account" until then, and an
+  // emptied field falls back to it. A person reading Hive replies is a contact.
+  contact: null,
+  // A default rather than a question. "Other" is honest until they say otherwise, and
+  // the choice sits under Advanced with the markets.
+  category: 'other',
+  // No budget field any more: the price of the booking IS the budget.
   markets: [],
+  // Only required when we are asked to make the ad (see conceptLeft below).
   creativeConcept: '',
   // "Have us make the video for you", asked here rather than only at booking —
   // most applicants have no spot yet, and that changes what we are approving.
@@ -268,8 +269,6 @@ const ownAdPanel = (t) => t === 'ticker' || t === 'audio';
 const AD_TYPE_ICON = { video: 'smart_display', banner: 'wallpaper', shorts: 'view_day', ticker: 'subtitles', upload: 'upload', audio: 'graphic_eq' };
 // The other way round, for "Book again": a finished flight knows its format, the page asks for a type.
 const FORMAT_AD_TYPE = Object.fromEntries(Object.entries(AD_TYPE_FORMAT).map(([k, v]) => [v, k]));
-// Types that run a video spot, and so carry the label overlay and the "we make it" offer.
-const isSpotType = (t) => t === 'video' || t === 'shorts' || t === 'upload';
 
 /* "Have us make it", priced by the kind of ad. The table is the server's
    (pricing.productionTiers), and this is the same sum productionFeeFor() in
@@ -603,6 +602,8 @@ function CampaignPanel({
   // Video-length targeting, entered in seconds and open-ended at both ends.
   const [minVideo, setMinVideo] = useState('');
   const [maxVideo, setMaxVideo] = useState('');
+  // Whether the Advanced fold holding the two is open (see the form).
+  const [advancedOpen, setAdvancedOpen] = useState(false);
 
   /* Fill the form from the flight being booked again. Same render-time pattern as the
      lockFormat reset above, and AFTER it on purpose: "Book again" usually changes the
@@ -625,6 +626,8 @@ function CampaignPanel({
     }
     setMinVideo(prefill.minVideoSeconds ? String(prefill.minVideoSeconds) : '');
     setMaxVideo(prefill.maxVideoSeconds ? String(prefill.maxVideoSeconds) : '');
+    // A length range carried over is a choice they made; show it rather than fold it.
+    if (prefill.minVideoSeconds || prefill.maxVideoSeconds) setAdvancedOpen(true);
     setReuseCreative(true);
   }
   /* The ad that flight ran, if it can run again here: not turned down since, and the
@@ -1279,7 +1282,16 @@ function CampaignPanel({
             "at least three minutes" does not force you to invent a maximum. */}
         {/* Targeting by video length only means anything where there IS a video
             underneath. The pre-upload spot runs in the upload flow. */}
+        {/* Folded under Advanced: "any length" is the right answer for nearly
+            everybody, and two empty number boxes read as two more questions. Open
+            when a value is set, e.g. by Book again, so nothing is hidden that applies. */}
         {fmt?.surface === 'watch' ? (
+        <details
+          className="mkt-disclosure mkt-book-advanced"
+          open={advancedOpen}
+          onToggle={(e) => setAdvancedOpen(e.currentTarget.open)}
+        >
+        <summary>{t('ads.book.advanced')}</summary>
         <fieldset className="mkt-group">
           <legend>{takesAudio ? t('ads.book.tracksToRunOn') : t('ads.book.videosToRunOn')} <span className="mkt-optional">{t('ads.book.optional')}</span></legend>
         <div className="mkt-field">
@@ -1306,6 +1318,7 @@ function CampaignPanel({
           {inMinutes(maxVideo, t) ? <span className="mkt-mins">{inMinutes(maxVideo, t)}</span> : null}
         </div>
         </fieldset>
+        </details>
         ) : null}
         </div>
         {/* What one second of this format costs per day at every flight length, so
@@ -2768,13 +2781,22 @@ export default function Advertise({ openLoginModal }) {
   // up. localStorage is not reactive and `user` does not change when it is written,
   // so without this the list would keep showing the pre-apply set until a reload.
   const [refsVersion, setRefsVersion] = useState(0);
-  // Lifted so the flight panel can offer the spots the creative panel has loaded.
-  /* Two lists, not one. Both panels stay MOUNTED — the tabs hide with `hidden`, they do
-     not unmount — so a single shared list is written by whichever panel fetched last.
-     It was only ever fed by the My-products panel, which is why the wizard's booking
-     step saw no creatives at all and could not offer the automatic length. */
-  const [creativeList, setCreativeList] = useState([]);
-  const [wizCreativeList, setWizCreativeList] = useState([]);
+  /* A product's ads, keyed by its reference. One cache entry per product rather than
+     one list per panel: the wizard's "Your ad" panels write into it as they load or
+     upload (see feedWizCreatives), its booking step reads it, and My products reads
+     the same entry for the attach pickers on Active spots. Keyed, so the wizard and
+     My products looking at two different products can never overwrite each other. */
+  const queryClient = useQueryClient();
+  const creativesQuery = (ref) => ({
+    queryKey: ['advertise-creatives', ref || null],
+    queryFn: () => fetchCreatives(ref).then((r) => r.creatives || []),
+    enabled: !!ref,
+    staleTime: 15 * 1000,
+    retry: false,
+    // While something is encoding or waiting on review, so "still encoding" moves on
+    // its own. Stops the moment nothing is unsettled.
+    refetchInterval: (q) => ((q.state.data || []).some(isUnsettled) ? CREATIVE_POLL_MS : false),
+  });
 
   const { data: inventory, isLoading, error } = useQuery({
     queryKey: ['advertise-inventory'],
@@ -2844,6 +2866,15 @@ export default function Advertise({ openLoginModal }) {
   // is what unlocks the later steps: there is nothing to upload to, or book against,
   // until it exists.
   const [wizStep, setWizStep] = useState(1);
+  /* The wizard opened on a product that already exists, from My products ("Book a
+     spot", "Book again"). Same wizard, same panels: this only means step 1 is done
+     already, the product may hold several ads, and none of it is an enrollment to
+     remember on this device or to offer for deletion. */
+  const [wizBooking, setWizBooking] = useState(false);
+  // The finished flight "Book again" was pressed on, as the booking step's prefill.
+  const [rebook, setRebook] = useState(null);
+  // The top of the wizard, to bring it into view when My products opens it.
+  const wizTopRef = useRef(null);
   // Seeded from storage the first time a saved enrollment is seen, then left alone
   // so the user can move freely. `seededFor` is the reference it was seeded for, so
   // a different product seeds again but the same one never re-snaps.
@@ -2893,8 +2924,18 @@ export default function Advertise({ openLoginModal }) {
   /** Move the wizard, remembering where it got to and what it is making. */
   const goStep = (n, type) => {
     setWizStep(n);
-    if (wizRef?.reference) rememberWizard(user, wizRef.reference, n, type || wizType);
+    if (wizRef?.reference && !wizBooking) rememberWizard(user, wizRef.reference, n, type || wizType);
   };
+
+  const wizRefId = wizRef?.reference || null;
+  const { data: wizCreatives = [] } = useQuery(creativesQuery(wizRefId));
+  // The product open under My products, for the attach pickers on its live flights.
+  const { data: mineCreatives = [] } = useQuery(creativesQuery(lookupRef.trim() || null));
+  // Stable, because the panels refetch whenever their onCreatives changes.
+  const feedWizCreatives = useCallback(
+    (list) => queryClient.setQueryData(['advertise-creatives', wizRefId], list || []),
+    [queryClient, wizRefId],
+  );
 
   // The rate card also carries the slot length, which is the limit the upload
   // control enforces. One source for it rather than a number typed into the UI.
@@ -2926,49 +2967,54 @@ export default function Advertise({ openLoginModal }) {
   // The page was one long scroll that mixed three unrelated jobs: reading what is
   // for sale, filling in a form, and managing work already in flight. Tabs so each
   // one is a place you can be, rather than a stretch of page you have to find.
-  const [tab, setTab] = useState('general');
-  /* Which part of ONE product you are looking at. Booking, the flights that are live
-     and the ones that are done are three different jobs, and a single scroll made you
-     hunt for whichever one you came for. */
-  const [ptab, setPtab] = useState('book');
-  /* Where Book a spot has got to. It was one page holding an upload panel, a booking
-     form and every flight ever booked, which asked somebody to work out the order for
-     themselves. */
-  const [bookStep, setBookStep] = useState(1);
-  // What a product's "Book a spot" is booking, chosen first in step 1. See AdTypePicker.
-  const [bookType, setBookType] = useState('video');
-  // The finished flight "Book again" was pressed on, as the booking form's prefill.
-  const [rebook, setRebook] = useState(null);
-  const ptabsRef = useRef(null);
-  const onRebook = useCallback((c) => {
-    setBookType(FORMAT_AD_TYPE[c.format] || 'video');
-    setRebook({
-      key: `${c.id}:${Date.now()}`,
-      name: c.name,
-      format: c.format,
-      days: c.days,
-      slotPercent: c.slotPercent,
-      spotSeconds: c.spotSeconds,
-      minVideoSeconds: c.minVideoSeconds,
-      maxVideoSeconds: c.maxVideoSeconds,
-      creative: c.creative,
-    });
-    // On "Your ad" first, so the label, the ticker and the file can all be changed
-    // before the booking, which is filled in already.
-    setPtab('book');
-    setBookStep(1);
-    // The History list can be long; bring the form into view rather than leave
-    // somebody scrolled past it.
-    requestAnimationFrame(() => ptabsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  /* Two places: making an ad and what you already have. The long explainer that was a
+     third tab ("General") now folds out of the header as "How ads work", so the page
+     opens on the thing people came to do. */
+  const [tab, setTab] = useState('wizard');
+  // The "How ads work" fold. Its contents render only while open: the rate card, the
+  // audience and the price chart are a lot of page for a closed disclosure.
+  const [howOpen, setHowOpen] = useState(false);
+  /* Which part of ONE product you are looking at: the flights that are live and the
+     ones that are done. Booking is not a third part any more: "Book a spot" and "Book
+     again" open the wizard on this product, so there is one booking flow, not two. */
+  const [ptab, setPtab] = useState('active');
+
+  /**
+   * Book for a product that already exists: the wizard, on that product, past step 1.
+   * Without a flight it opens on "Your ad"; with one ("Book again") it opens on the
+   * booking, filled in from that flight, with its ad offered for reattaching. "Back to
+   * your ad" is still there to change the ad first.
+   */
+  const openBooking = useCallback((product, flight = null) => {
+    if (!product?.reference) return;
+    const type = flight ? (FORMAT_AD_TYPE[flight.format] || 'video') : null;
+    setReceipt({ ...product });
+    setWizBooking(true);
+    setWizExit(false);
+    setWizKill(false);
+    setBookProduction({ wanted: false, tier: null, brief: '' });
+    if (type) setWizType(type);
+    setRebook(flight ? {
+      key: `${flight.id}:${Date.now()}`,
+      name: flight.name,
+      format: flight.format,
+      days: flight.days,
+      slotPercent: flight.slotPercent,
+      spotSeconds: flight.spotSeconds,
+      minVideoSeconds: flight.minVideoSeconds,
+      maxVideoSeconds: flight.maxVideoSeconds,
+      creative: flight.creative,
+    } : null);
+    setWizStep(flight ? 3 : 2);
+    setTab('wizard');
+    requestAnimationFrame(() => wizTopRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }));
   }, []);
   const TABS = [
-    { id: 'general', label: t('ads.tabs.general') },
-    { id: 'wizard', label: t('ads.tabs.wizard') },
+    { id: 'wizard', label: t('ads.tabs.create') },
     { id: 'mine', label: t('ads.tabs.mine') },
   ];
 
   const PRODUCT_TABS = [
-    { id: 'book', label: t('ads.productTabs.book') },
     { id: 'active', label: t('ads.productTabs.active') },
     { id: 'history', label: t('ads.productTabs.history') },
   ];
@@ -2978,10 +3024,12 @@ export default function Advertise({ openLoginModal }) {
     markets: f.markets.includes(code) ? f.markets.filter((m) => m !== code) : [...f.markets, code],
   }));
 
-  const conceptLeft = 20 - form.creativeConcept.trim().length;
-  // Only bites when they actually asked us to make the video — an untouched brief
-  // must not block the button for everyone else. Matches the backend's minimum.
+  // Both only bite when they actually asked us to make the ad. Somebody bringing their
+  // own uploads it in the next step, and the reviewer watches that instead of reading
+  // about it. Same rule and minimum as the checker's /advertise/apply.
+  const conceptLeft = form.wantProduction ? 20 - form.creativeConcept.trim().length : 0;
   const briefLeft = form.wantProduction ? 20 - form.productionBrief.trim().length : 0;
+  const contactValue = form.contact ?? (user ? `@${user}` : '');
 
   // Closed testing. Gated here rather than at the route so a typed-in URL is shut
   // too, not just a link nobody is showing yet. The checker refuses writes from
@@ -3004,13 +3052,12 @@ export default function Advertise({ openLoginModal }) {
         hiveAccount,
         projectName: form.projectName.trim(),
         website: form.website.trim() || undefined,
-        contact: form.contact.trim(),
-        category: form.category,
+        // The signed-in account unless they wrote something else.
+        contact: String(form.contact ?? '').trim() || `@${hiveAccount}`,
+        category: form.category || 'other',
         creativeConcept: form.creativeConcept.trim(),
         markets: form.markets,
       };
-      const budget = parseFloat(form.budgetHbd);
-      if (Number.isFinite(budget) && budget > 0) payload.budgetHbd = budget;
       if (form.wantProduction) {
         payload.production = { requested: true, brief: form.productionBrief.trim() };
       }
@@ -3066,96 +3113,6 @@ export default function Advertise({ openLoginModal }) {
               <span className="mkt-hint">{t('ads.apply.websiteHint')}</span>
             </div>
 
-            <div className="mkt-field">
-              <label htmlFor="mkt-contact">{t('ads.apply.contact')}</label>
-              <input
-                id="mkt-contact"
-                value={form.contact}
-                onChange={set('contact')}
-                placeholder={t('ads.apply.contactPlaceholder')}
-                required
-              />
-            </div>
-
-            <div className="mkt-field">
-              <label htmlFor="mkt-budget">{t('ads.apply.budget')} <span className="mkt-optional">{t('ads.book.optional')}</span></label>
-              <input
-                id="mkt-budget"
-                type="number"
-                min="0"
-                step="1"
-                inputMode="decimal"
-                value={form.budgetHbd}
-                onChange={set('budgetHbd')}
-                placeholder="250"
-              />
-              <span className="mkt-hint">{t('ads.apply.budgetHint')}</span>
-            </div>
-
-            {marketOptions.length > 0 && (
-              <div className="mkt-field mkt-field-wide">
-                <span className="mkt-label">{t('ads.apply.markets')} <span className="mkt-optional">{t('ads.book.optional')}</span></span>
-                <div className="mkt-chips">
-                  {marketOptions.map((c) => (
-                    <button
-                      key={c.code}
-                      type="button"
-                      className={`mkt-chip${form.markets.includes(c.code) ? ' selected' : ''}`}
-                      aria-pressed={form.markets.includes(c.code)}
-                      onClick={() => toggleMarket(c.code)}
-                    >
-                      {countryName(c.code)} <span className="mkt-chip-share">{c.sharePct}%</span>
-                    </button>
-                  ))}
-                </div>
-                <span className="mkt-hint">{t('ads.apply.marketsHint')}</span>
-              </div>
-            )}
-
-            {/* Categories as chips (47b), cyan when picked. The hidden input carries
-                `required`, so the form still refuses to send without one. */}
-            <div className="mkt-field mkt-field-wide">
-              <span className="mkt-label" id="mkt-category-label">{t('ads.apply.category')}</span>
-              <div className="mkt-chips" role="radiogroup" aria-labelledby="mkt-category-label">
-                {AD_CATEGORIES.map((c) => (
-                  <button
-                    key={c.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={form.category === c.id}
-                    className={`mkt-chip${form.category === c.id ? ' selected' : ''}`}
-                    onClick={() => setForm((f) => ({ ...f, category: c.id }))}
-                  >
-                    {t(c.labelKey)}
-                  </button>
-                ))}
-              </div>
-              <input
-                id="mkt-category"
-                className="mkt-visually-hidden"
-                tabIndex={-1}
-                aria-hidden="true"
-                value={form.category}
-                onChange={() => {}}
-                required
-              />
-            </div>
-
-            <div className="mkt-field mkt-field-wide">
-              <label htmlFor="mkt-concept">{t('ads.apply.concept')}</label>
-              <textarea
-                id="mkt-concept"
-                rows={5}
-                value={form.creativeConcept}
-                onChange={set('creativeConcept')}
-                placeholder={t('ads.apply.conceptPlaceholder')}
-                required
-              />
-              <span className={`mkt-hint${conceptLeft > 0 ? ' mkt-hint-short' : ''}`}>
-                {conceptLeft > 0 ? t('ads.apply.moreChars', { count: conceptLeft }) : t('ads.apply.enough')}
-              </span>
-            </div>
-
             <div className="mkt-production">
               <label className="mkt-check">
                 <input
@@ -3171,9 +3128,10 @@ export default function Advertise({ openLoginModal }) {
                     : <Trans i18nKey="ads.apply.production" components={{ b: <strong /> }} />}
                 </span>
               </label>
-              {/* The price list up front, so nobody applies for "we make it" without
-                  knowing roughly what it costs. Which one is picked at booking. */}
-              {pricing?.productionTiers?.length ? (
+              {/* The price list once they ask for it, so nobody applies for "we make
+                  it" without knowing roughly what it costs. Which one is picked at
+                  booking. Folded away for everyone bringing their own ad. */}
+              {form.wantProduction && pricing?.productionTiers?.length ? (
                 <>
                   {/* One row per kind (47b): name and what it is on the left, the
                       price in mono on the right. */}
@@ -3216,8 +3174,91 @@ export default function Advertise({ openLoginModal }) {
               )}
             </div>
 
+            {/* The pitch. Required (20 characters, like the checker) only when we are
+                making the ad; otherwise the file uploaded next says it better. */}
+            <div className="mkt-field mkt-field-wide">
+              <label htmlFor="mkt-concept">
+                {t('ads.apply.concept')}
+                {!form.wantProduction && <> <span className="mkt-optional">{t('ads.book.optional')}</span></>}
+              </label>
+              <textarea
+                id="mkt-concept"
+                rows={form.wantProduction ? 5 : 3}
+                value={form.creativeConcept}
+                onChange={set('creativeConcept')}
+                placeholder={t('ads.apply.conceptPlaceholder')}
+                required={form.wantProduction}
+              />
+              {form.wantProduction ? (
+                <span className={`mkt-hint${conceptLeft > 0 ? ' mkt-hint-short' : ''}`}>
+                  {conceptLeft > 0 ? t('ads.apply.moreChars', { count: conceptLeft }) : t('ads.apply.enough')}
+                </span>
+              ) : (
+                <span className="mkt-hint">{t('ads.apply.conceptOptional')}</span>
+              )}
+            </div>
+
+            {/* Everything with a sensible default, folded away: the contact is the
+                signed-in account, the category "Other", and no markets means
+                everywhere. All still editable for the few who care. */}
+            <details className="mkt-field-wide mkt-disclosure mkt-apply-advanced">
+              <summary>{t('ads.apply.advanced')}</summary>
+              <div className="mkt-disclosure-body">
+                <div className="mkt-field">
+                  <label htmlFor="mkt-contact">{t('ads.apply.contact')}</label>
+                  <input
+                    id="mkt-contact"
+                    value={contactValue}
+                    onChange={set('contact')}
+                    placeholder={t('ads.apply.contactPlaceholder')}
+                  />
+                  <span className="mkt-hint">{t('ads.apply.contactHint')}</span>
+                </div>
+
+                {/* Categories as chips (47b), cyan when picked. Always one picked:
+                    "Other" until they choose. */}
+                <div className="mkt-field mkt-field-wide">
+                  <span className="mkt-label" id="mkt-category-label">{t('ads.apply.category')}</span>
+                  <div className="mkt-chips" role="radiogroup" aria-labelledby="mkt-category-label">
+                    {AD_CATEGORIES.map((c) => (
+                      <button
+                        key={c.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={form.category === c.id}
+                        className={`mkt-chip${form.category === c.id ? ' selected' : ''}`}
+                        onClick={() => setForm((f) => ({ ...f, category: c.id }))}
+                      >
+                        {t(c.labelKey)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {marketOptions.length > 0 && (
+                  <div className="mkt-field mkt-field-wide">
+                    <span className="mkt-label">{t('ads.apply.markets')} <span className="mkt-optional">{t('ads.book.optional')}</span></span>
+                    <div className="mkt-chips">
+                      {marketOptions.map((c) => (
+                        <button
+                          key={c.code}
+                          type="button"
+                          className={`mkt-chip${form.markets.includes(c.code) ? ' selected' : ''}`}
+                          aria-pressed={form.markets.includes(c.code)}
+                          onClick={() => toggleMarket(c.code)}
+                        >
+                          {countryName(c.code)} <span className="mkt-chip-share">{c.sharePct}%</span>
+                        </button>
+                      ))}
+                    </div>
+                    <span className="mkt-hint">{t('ads.apply.marketsHint')}</span>
+                  </div>
+                )}
+              </div>
+            </details>
+
             <div className="mkt-actions">
-              <button type="submit" className="mkt-primary" disabled={submitting || briefLeft > 0}>
+              <button type="submit" className="mkt-primary" disabled={submitting || briefLeft > 0 || conceptLeft > 0}>
                 {submitting ? t('ads.apply.sending') : t('ads.apply.register')}
               </button>
               <span className="mkt-fine">{t('ads.apply.reviewedByPerson')}</span>
@@ -3240,6 +3281,7 @@ export default function Advertise({ openLoginModal }) {
             <h1>{t('ads.page.title')}</h1>
             <p className="mkt-lede">
               <Trans i18nKey="ads.page.lede" components={{ b: <strong /> }} />
+              {' '}{t('ads.general.pricedNote')}
             </p>
           </div>
         </header>
@@ -3268,124 +3310,126 @@ export default function Advertise({ openLoginModal }) {
       {/* Only for a signed-in account with an empty wallet: where HIVE comes from. */}
       <FundsNotice user={user} hbdPerHive={pricing?.hbdPerHive} />
 
-      <div
-        role="tabpanel"
-        id="mkt-panel-general"
-        aria-labelledby="mkt-tab-general"
-        hidden={tab !== 'general'}
+      {/* The explainer, folded. It was the page's first tab and a long read before
+          anyone could start; it is still all here for whoever wants it. */}
+      <details
+        className="mkt-disclosure mkt-howto"
+        open={howOpen}
+        onToggle={(e) => setHowOpen(e.currentTarget.open)}
       >
-      {/* Three cards for the three things this page deals in, in the order you meet
-          them. It replaced a four-step "how it works" list because the steps did not
-          say what the nouns WERE, and the page is full of them: people could not tell
-          whether they were filling in a product, a video or a booking. Numbered
-          because the order is real: no booking without a product. */}
-      <section className="mkt-intro" aria-labelledby="mkt-steps-title">
-        <h2 id="mkt-steps-title" className="mkt-visually-hidden">{t('ads.general.stepsTitle')}</h2>
-        <ol className="mkt-steps">
-          <li>
-            <strong>{t('ads.general.product.title')}</strong>
-            <span>{t('ads.general.product.what')}</span>
-            <span className="mkt-step-detail">
-              {t('ads.general.product.detail')}
-            </span>
-          </li>
-          <li>
-            <strong>{t('ads.general.ads.title')}</strong>
-            <span>
-              {t('ads.general.ads.what')}
-            </span>
-            <span className="mkt-step-detail">
-              {pricing?.maxCreativeSeconds
-                ? t('ads.general.ads.detailMax', { seconds: pricing.maxCreativeSeconds })
-                : t('ads.general.ads.detail')}
-            </span>
-          </li>
-          <li>
-            <strong>{t('ads.general.bookings.title')}</strong>
-            <span>{t('ads.general.bookings.what')}</span>
-            <span className="mkt-step-detail">
-              {t('ads.general.bookings.detail')}
-            </span>
-          </li>
-        </ol>
-      </section>
+        <summary>{t('ads.page.howItWorks')}</summary>
+        {howOpen && (
+        <div className="mkt-howto-body">
+          {/* Three cards for the three things this page deals in, in the order you meet
+              them. It replaced a four-step "how it works" list because the steps did not
+              say what the nouns WERE, and the page is full of them: people could not tell
+              whether they were filling in a product, a video or a booking. Numbered
+              because the order is real: no booking without a product. */}
+          <section className="mkt-intro" aria-labelledby="mkt-steps-title">
+            <h2 id="mkt-steps-title" className="mkt-visually-hidden">{t('ads.general.stepsTitle')}</h2>
+            <ol className="mkt-steps">
+              <li>
+                <strong>{t('ads.general.product.title')}</strong>
+                <span>{t('ads.general.product.what')}</span>
+                <span className="mkt-step-detail">
+                  {t('ads.general.product.detail')}
+                </span>
+              </li>
+              <li>
+                <strong>{t('ads.general.ads.title')}</strong>
+                <span>
+                  {t('ads.general.ads.what')}
+                </span>
+                <span className="mkt-step-detail">
+                  {pricing?.maxCreativeSeconds
+                    ? t('ads.general.ads.detailMax', { seconds: pricing.maxCreativeSeconds })
+                    : t('ads.general.ads.detail')}
+                </span>
+              </li>
+              <li>
+                <strong>{t('ads.general.bookings.title')}</strong>
+                <span>{t('ads.general.bookings.what')}</span>
+                <span className="mkt-step-detail">
+                  {t('ads.general.bookings.detail')}
+                </span>
+              </li>
+            </ol>
+          </section>
 
-      {/* Every format at once, grouped by how the viewer meets it (47a): one card per
-          group in a row. Every number comes from /advertise/pricing rather than the
-          copy: a hardcoded price is a promise the server has no idea it made. */}
-      <section className="mkt-formats-all" aria-labelledby="mkt-formats-title">
-        <h2 id="mkt-formats-title" className="mkt-visually-hidden">{t('ads.general.formatsTitle')}</h2>
-        {pricing?.formats?.length ? (
-          <RateCard pricing={pricing} />
-        ) : pricing?.pricePerSecondDayHbd ? (
-          // Fallback for a checker too old to send the rate card: one product, one price.
-          <p className="mkt-headline-price">
-            <Trans i18nKey="ads.general.headlinePrice" values={{ price: pricing.pricePerSecondDayHbd }} components={{ b: <strong /> }} />
-            {pricing.minDays && pricing.maxCreativeSeconds ? (
-              <span className="mkt-hint">
-                {' '}· {t('ads.general.headlineExample', {
-                  seconds: pricing.maxCreativeSeconds,
-                  minDays: pricing.minDays,
-                  price: flightPrice(pricing.minDays, pricing.pricePerSecondDayHbd, pricing.maxCreativeSeconds, pricing.dayCurveK),
-                  hive: hiveEquivalent(flightPrice(pricing.minDays, pricing.pricePerSecondDayHbd, pricing.maxCreativeSeconds, pricing.dayCurveK), pricing.hbdPerHive) != null
-                    ? ` ${t('ads.book.aboutHive', { hive: hiveEquivalent(flightPrice(pricing.minDays, pricing.pricePerSecondDayHbd, pricing.maxCreativeSeconds, pricing.dayCurveK), pricing.hbdPerHive) })}`
-                    : '',
-                })}
-              </span>
+          {/* Every format at once, grouped by how the viewer meets it (47a): one card per
+              group in a row. Every number comes from /advertise/pricing rather than the
+              copy: a hardcoded price is a promise the server has no idea it made. */}
+          <section className="mkt-formats-all" aria-labelledby="mkt-formats-title">
+            <h2 id="mkt-formats-title" className="mkt-visually-hidden">{t('ads.general.formatsTitle')}</h2>
+            {pricing?.formats?.length ? (
+              <RateCard pricing={pricing} />
+            ) : pricing?.pricePerSecondDayHbd ? (
+              // Fallback for a checker too old to send the rate card: one product, one price.
+              <p className="mkt-headline-price">
+                <Trans i18nKey="ads.general.headlinePrice" values={{ price: pricing.pricePerSecondDayHbd }} components={{ b: <strong /> }} />
+                {pricing.minDays && pricing.maxCreativeSeconds ? (
+                  <span className="mkt-hint">
+                    {' '}· {t('ads.general.headlineExample', {
+                      seconds: pricing.maxCreativeSeconds,
+                      minDays: pricing.minDays,
+                      price: flightPrice(pricing.minDays, pricing.pricePerSecondDayHbd, pricing.maxCreativeSeconds, pricing.dayCurveK),
+                      hive: hiveEquivalent(flightPrice(pricing.minDays, pricing.pricePerSecondDayHbd, pricing.maxCreativeSeconds, pricing.dayCurveK), pricing.hbdPerHive) != null
+                        ? ` ${t('ads.book.aboutHive', { hive: hiveEquivalent(flightPrice(pricing.minDays, pricing.pricePerSecondDayHbd, pricing.maxCreativeSeconds, pricing.dayCurveK), pricing.hbdPerHive) })}`
+                        : '',
+                    })}
+                  </span>
+                ) : null}
+              </p>
             ) : null}
-          </p>
-        ) : null}
-      </section>
+          </section>
 
-      {/* The audience on the left, the price on the right, and the way in at the foot
-          of the price: the one primary action on the page (47a). */}
-      <div className="mkt-general-pair">
-        <section className="mkt-card mkt-audience-card" aria-labelledby="mkt-audience-title">
-          <h2 id="mkt-audience-title">{t('ads.general.audienceTitle')}</h2>
-          <InventoryPanel
-            data={inventory}
-            isLoading={isLoading}
-            error={error}
-            withAudio={!!pricing?.formats?.some((f) => f.key === 'audio_spot')}
-          />
-        </section>
+          {/* The audience on the left, the price on the right, and the way in at the foot
+              of the price: the one primary action on the page (47a). */}
+          <div className="mkt-general-pair">
+            <section className="mkt-card mkt-audience-card" aria-labelledby="mkt-audience-title">
+              <h2 id="mkt-audience-title">{t('ads.general.audienceTitle')}</h2>
+              <InventoryPanel
+                data={inventory}
+                isLoading={isLoading}
+                error={error}
+                withAudio={!!pricing?.formats?.some((f) => f.key === 'audio_spot')}
+              />
+            </section>
 
-        <section className="mkt-card mkt-price-explorer" aria-labelledby="mkt-explorer-title">
-          <h2 id="mkt-explorer-title">{t('ads.general.explorerTitle')}</h2>
-          {pricing?.formats?.length ? <PriceExplorer pricing={pricing} compact /> : null}
-          <p className="mkt-fine">{t('ads.general.flatBookingShort')}</p>
-          <button type="button" className="mkt-enroll-cta" onClick={() => { setWizStep(wizRef ? 2 : 1); setTab('wizard'); }}>
-            <span className="v2-btn__label">{t('ads.general.enrollCta')}</span>
-            <Icon name="arrow_forward" size={18} />
-          </button>
-        </section>
-      </div>
+            <section className="mkt-card mkt-price-explorer" aria-labelledby="mkt-explorer-title">
+              <h2 id="mkt-explorer-title">{t('ads.general.explorerTitle')}</h2>
+              {pricing?.formats?.length ? <PriceExplorer pricing={pricing} compact /> : null}
+              <p className="mkt-fine">{t('ads.general.flatBookingShort')}</p>
+            </section>
+          </div>
 
-      {/* Two audiences who are not buying anything, side by side: the people whose
-          videos carry the ads and the people who watch them. Both are paid, and an
-          advertiser reading this page should see that the money goes somewhere real. */}
-      <div className="mkt-audience-pair">
-        <section className="mkt-section mkt-creators">
-          <h2><Icon name="videocam" size={20} /> {t('ads.general.creatorTitle')}</h2>
-          <p>
-            {t('ads.prompt.lede')}
-          </p>
-          <p className="mkt-fine">
-            {t('ads.general.creatorNote')}
-          </p>
-        </section>
+          {/* Two audiences who are not buying anything, side by side: the people whose
+              videos carry the ads and the people who watch them. Both are paid, and an
+              advertiser reading this page should see that the money goes somewhere real. */}
+          <div className="mkt-audience-pair">
+            <section className="mkt-section mkt-creators">
+              <h2><Icon name="videocam" size={20} /> {t('ads.general.creatorTitle')}</h2>
+              <p>
+                {t('ads.prompt.lede')}
+              </p>
+              <p className="mkt-fine">
+                {t('ads.general.creatorNote')}
+              </p>
+            </section>
 
-        <section className="mkt-section mkt-viewers">
-          <h2><Icon name="tv" size={20} /> {t('ads.general.viewerTitle')}</h2>
-          <p>
-            {t('ads.general.viewerText')}
-          </p>
-          <p className="mkt-fine">
-            {t('ads.general.viewerNote')}
-          </p>
-        </section>
-      </div>
-      </div>
+            <section className="mkt-section mkt-viewers">
+              <h2><Icon name="tv" size={20} /> {t('ads.general.viewerTitle')}</h2>
+              <p>
+                {t('ads.general.viewerText')}
+              </p>
+              <p className="mkt-fine">
+                {t('ads.general.viewerNote')}
+              </p>
+            </section>
+          </div>
+        </div>
+        )}
+      </details>
 
       <div
         role="tabpanel"
@@ -3393,7 +3437,7 @@ export default function Advertise({ openLoginModal }) {
         aria-labelledby="mkt-tab-wizard"
         hidden={tab !== 'wizard'}
       >
-        <section className="mkt-section">
+        <section className="mkt-section" ref={wizTopRef}>
           {/* One flow instead of three places to be. Each step is a thing the
               advertiser has to produce anyway; the wizard only decides the order and
               refuses to ask for the next one before the last one exists. */}
@@ -3414,9 +3458,14 @@ export default function Advertise({ openLoginModal }) {
               <span className="mkt-fine">
                 <Trans i18nKey="ads.wiz.workingOn" values={{ name: wizRef.projectName || t('ads.wiz.yourProduct') }} components={{ b: <strong /> }} />
               </span>
-              <button type="button" className="mkt-linkish" onClick={() => setWizKill(true)}>
-                {t('ads.wiz.cancelDelete')}
-              </button>
+              {/* Only for an enrollment still under review: the checker refuses to
+                  discard a reviewed product, and a product opened from My products to
+                  book on is not an enrollment to cancel. */}
+              {!wizBooking && (!wizRef.status || wizRef.status === 'pending') && (
+                <button type="button" className="mkt-linkish" onClick={() => setWizKill(true)}>
+                  {t('ads.wiz.cancelDelete')}
+                </button>
+              )}
             </div>
           )}
 
@@ -3438,6 +3487,8 @@ export default function Advertise({ openLoginModal }) {
                       await discardProduct(wizRef.reference);
                       clearWizard(user);
                       setReceipt(null);
+                      setWizBooking(false);
+                      setRebook(null);
                       setForm(EMPTY_FORM);
                       setWizStep(1);
                       setRefsVersion((v) => v + 1);
@@ -3499,22 +3550,30 @@ export default function Advertise({ openLoginModal }) {
               {wizAt === 2 && wizRef && (
                 <>
                   <h2>{t('ads.wizardSteps.ad')}</h2>
+                  {rebook && (
+                    <p className="mkt-note">
+                      <Icon name="replay" size={18} />
+                      <span>{t('ads.rebook.stepAd', { name: rebook.name })}</span>
+                    </p>
+                  )}
 
                   <AdTypePicker
                     value={wizType}
                     pricing={pricing}
                     onChange={(type) => {
                       setWizType(type);
+                      // A different kind of ad is a different booking, not that one again.
+                      setRebook(null);
                       // A tier belongs to one kind of ad; the brief is still worth keeping.
                       setBookProduction((p) => ({ ...p, wanted: false, tier: null }));
-                      if (wizRef?.reference) rememberWizard(user, wizRef.reference, wizAt, type);
+                      if (wizRef?.reference && !wizBooking) rememberWizard(user, wizRef.reference, wizAt, type);
                     }}
                   />
                   {wizType === 'audio' ? (
                     <AudioSpotPanel
                       reference={wizRef.reference}
                       format={pricing?.formats?.find((f) => f.key === 'audio_spot')}
-                      onCreatives={setWizCreativeList}
+                      onCreatives={feedWizCreatives}
                     />
                   ) : wizType === 'ticker' ? (
                     <TickerPanel
@@ -3522,7 +3581,10 @@ export default function Advertise({ openLoginModal }) {
                       account={wizRef.hiveAccount}
                       productName={wizRef.projectName}
                       format={pricing?.formats?.find((f) => f.key === 'video_ticker')}
-                      onCreatives={setWizCreativeList}
+                      onCreatives={feedWizCreatives}
+                      prefill={rebook}
+                      // An edited ticker is a new one: the rebooking attaches that, not the old.
+                      onSaved={(cr) => setRebook((r) => (r ? { ...r, creative: cr } : r))}
                     />
                   ) : (
                   <CreativePanel
@@ -3533,18 +3595,23 @@ export default function Advertise({ openLoginModal }) {
                     pending={wizRef.status !== 'approved'}
                     production={!!wizRef.production}
                     adType={wizType}
-                    single
+                    // One file while enrolling; a product booked on again may hold several.
+                    single={!wizBooking}
                     /* A banner carries no disclosure overlay of its own — the label is
                        part of the burned image — so asking for a logo and slogan here
                        would collect something that is never drawn. */
-                    brand={wizType === 'banner' ? null : { productName: wizRef.projectName, logoUrl: null, slogan: null }}
+                    brand={wizType === 'banner' ? null : {
+                      productName: wizRef.projectName,
+                      logoUrl: wizRef.logoUrl || null,
+                      slogan: wizRef.slogan || null,
+                    }}
                     offer={{
                       ...bookProduction,
                       feeHbd: pricing?.productionFeeHbd,
                       tiers: tiersFor(pricing, WIZ_FORMAT[wizType] || 'video_roll'),
                       onChange: setBookProduction,
                     }}
-                    onCreatives={setWizCreativeList}
+                    onCreatives={feedWizCreatives}
                   />
                   )}
                   <div className="mkt-wiz-actions">
@@ -3552,13 +3619,13 @@ export default function Advertise({ openLoginModal }) {
                     <button
                       type="button"
                       className="mkt-primary"
-                      disabled={!!adStepMissing(wizType, wizCreativeList, bookProduction)}
+                      disabled={!!adStepMissing(wizType, wizCreatives, bookProduction)}
                       onClick={() => goStep(3)}
                     >
                       {t('ads.wiz.nextBook')}
                     </button>
-                    {adStepMissing(wizType, wizCreativeList, bookProduction)
-                      ? <span className="mkt-hint">{t(adStepMissing(wizType, wizCreativeList, bookProduction))}</span>
+                    {adStepMissing(wizType, wizCreatives, bookProduction)
+                      ? <span className="mkt-hint">{t(adStepMissing(wizType, wizCreatives, bookProduction))}</span>
                       : null}
                     {/* Stopping here is a legitimate ending, not a failure — but it is
                         not a booked ad, and saying so now is kinder than letting them
@@ -3576,7 +3643,7 @@ export default function Advertise({ openLoginModal }) {
                   <CampaignPanel
                     reference={wizRef.reference}
                     pricing={pricing}
-                    creatives={wizCreativeList}
+                    creatives={wizCreatives}
                     // A ticker has no video for us to make, so a production request ticked
                     // earlier for a video ad must not ride along and charge its fee.
                     production={ownAdPanel(wizType) ? null : bookProduction}
@@ -3584,6 +3651,9 @@ export default function Advertise({ openLoginModal }) {
                     lockFormat={WIZ_FORMAT[wizType] || 'video_roll'}
                     account={wizRef.hiveAccount}
                     productName={wizRef.projectName}
+                    // "Book again": the finished flight's choices, filled in once.
+                    prefill={rebook}
+                    onBooked={() => setRebook(null)}
                   />
                   <div className="mkt-wiz-actions">
                     <button type="button" className="mkt-secondary" onClick={() => goStep(2)}>
@@ -3661,6 +3731,8 @@ export default function Advertise({ openLoginModal }) {
                        you just finished instead of starting a new one. */
                     clearWizard(user);
                     setReceipt(null);
+                    setWizBooking(false);
+                    setRebook(null);
                     setRefsVersion((v) => v + 1);
                     setWizStep(1);
                     setLookupRef('');
@@ -3724,7 +3796,7 @@ export default function Advertise({ openLoginModal }) {
                       type="button"
                       className={`mkt-mine-item${a.reference === lookupRef.trim() ? ' selected' : ''}`}
                       aria-current={a.reference === lookupRef.trim() ? 'true' : undefined}
-                      onClick={() => { setLookupRef(a.reference); setLookup(a); setRebook(null); }}
+                      onClick={() => { setLookupRef(a.reference); setLookup(a); }}
                     >
                       <span className="mkt-mine-body">
                         <strong>{a.projectName}</strong>
@@ -3781,171 +3853,44 @@ export default function Advertise({ openLoginModal }) {
                 {lookup.note ? <p className="mkt-lookup-note">{lookup.note}</p> : null}
 
                 {(lookup.status === 'pending' || lookup.status === 'approved') && (
-                  <div className="v2-seg is-scroll mkt-ptabs" role="tablist" aria-label={t('ads.mine.thisProduct')} ref={ptabsRef}>
-                    {PRODUCT_TABS.map((tb) => (
-                      <button
-                        key={tb.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={ptab === tb.id}
-                        className={`v2-seg__opt mkt-ptab${ptab === tb.id ? ' is-on selected' : ''}`}
-                        onClick={() => setPtab(tb.id)}
-                      >
-                        {tb.label}
+                  <>
+                    {/* The one way to book, for a product that exists: the wizard, on
+                        this product. Open before approval too; nothing reaches a viewer
+                        until a person has approved the product AND the ad, which the
+                        server enforces at serving time. */}
+                    <div className="mkt-wiz-actions">
+                      <button type="button" className="mkt-primary" onClick={() => openBooking(lookup)}>
+                        {t('ads.productTabs.book')}
                       </button>
-                    ))}
-                  </div>
-                )}
-
-                {ptab === 'book' && (lookup.status === 'pending' || lookup.status === 'approved') && (
-                  <ol className="mkt-wiz-nav">
-                    {BOOK_STEPS.map((label, i) => {
-                      const n = i + 1;
-                      const state = n < bookStep ? ' done' : (n === bookStep ? ' current' : '');
-                      return (
-                        <li
-                          key={label}
-                          className={`mkt-wiz-step${state}`}
-                          aria-current={n === bookStep ? 'step' : undefined}
+                    </div>
+                    <div className="v2-seg is-scroll mkt-ptabs" role="tablist" aria-label={t('ads.mine.thisProduct')}>
+                      {PRODUCT_TABS.map((tb) => (
+                        <button
+                          key={tb.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={ptab === tb.id}
+                          className={`v2-seg__opt mkt-ptab${ptab === tb.id ? ' is-on selected' : ''}`}
+                          onClick={() => setPtab(tb.id)}
                         >
-                          <span>{t(label)}</span>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                )}
-
-                {/* Uploading is open to a pending applicant; booking is not. Nothing can
-                    run either way until the product is approved and a booking is paid for,
-                    so the split is where it belongs.
-
-                    Kept MOUNTED on every tab rather than rendered only on its own: this
-                    panel owns the creative list, and the attach pickers on a flight under
-                    Active spots are filled from it. Rendering it conditionally left them
-                    empty for anyone who opened a product straight into another tab. */}
-                {(lookup.status === 'pending' || lookup.status === 'approved') && (
-                  <div style={{ display: ptab === 'book' && bookStep === 1 ? undefined : 'none' }}>
-                  {rebook && (
-                    <p className="mkt-note">
-                      <Icon name="replay" size={18} />
-                      <span>{t('ads.rebook.stepAd', { name: rebook.name })}</span>
-                    </p>
-                  )}
-                  <AdTypePicker
-                    value={bookType}
-                    onChange={(v) => { setBookType(v); setRebook(null); setBookProduction((p) => ({ ...p, wanted: false, tier: null })); }}
-                    pricing={pricing}
-                  />
-                  {/* The upload panel stays MOUNTED for the ticker too (hidden), because it
-                      owns the creative list the Active spots pickers are filled from. */}
-                  <div style={{ display: ownAdPanel(bookType) ? 'none' : undefined }}>
-                  <CreativePanel
-                    reference={lookupRef.trim()}
-                    account={lookup.hiveAccount}
-                    maxSeconds={pricing?.maxCreativeSeconds}
-                    bannerSpec={pricing?.formats?.find((f) => f.key === 'video_banner')?.creativeSpec}
-                    onCreatives={setCreativeList}
-                    pending={lookup.status !== 'approved'}
-                    production={!!lookup.production?.requested}
-                    adType={bookType}
-                    // The label overlay and "we make it" belong to video spots only. A
-                    // banner carries its own disclosure in the picture.
-                    brand={isSpotType(bookType) ? {
-                      productName: lookup.projectName,
-                      logoUrl: lookup.logoUrl,
-                      slogan: lookup.slogan,
-                    } : null}
-                    offer={!ownAdPanel(bookType) && lookup.status === 'approved' && !lookup.production?.requested ? {
-                      ...bookProduction,
-                      feeHbd: pricing?.productionFeeHbd,
-                      tiers: tiersFor(pricing, AD_TYPE_FORMAT[bookType] || 'video_roll'),
-                      onChange: setBookProduction,
-                    } : null}
-                  />
-                  </div>
-                  {bookType === 'audio' && (
-                    <AudioSpotPanel
+                          {tb.label}
+                        </button>
+                      ))}
+                    </div>
+                    {/* Live flights and finished ones. The attach pickers on a live
+                        flight are filled from this product's ads, read here rather than
+                        from an upload panel kept mounted out of sight for the purpose. */}
+                    <CampaignPanel
                       reference={lookupRef.trim()}
-                      format={pricing?.formats?.find((f) => f.key === 'audio_spot')}
-                      onCreatives={setCreativeList}
-                    />
-                  )}
-                  {bookType === 'ticker' && (
-                    <TickerPanel
-                      reference={lookupRef.trim()}
+                      pricing={pricing}
+                      creatives={mineCreatives}
+                      awaitingApproval={lookup.status !== 'approved'}
+                      view={ptab}
                       account={lookup.hiveAccount}
                       productName={lookup.projectName}
-                      format={pricing?.formats?.find((f) => f.key === 'video_ticker')}
-                      onCreatives={setCreativeList}
-                      prefill={rebook}
-                      // An edited ticker is a new one: the rebooking attaches that, not the old.
-                      onSaved={(cr) => setRebook((r) => (r ? { ...r, creative: cr } : r))}
+                      onRebook={(c) => openBooking(lookup, c)}
                     />
-                  )}
-                  </div>
-                )}
-                {/* Booking is open before approval now. The whole thing can be filled
-                    in one sitting and reviewed afterwards; nothing reaches a viewer
-                    until a person has approved the product AND the ad video, which
-                    the server enforces at serving time rather than here. */}
-                {(lookup.status === 'pending' || lookup.status === 'approved') && (
-                  <CampaignPanel
-                    reference={lookupRef.trim()}
-                    pricing={pricing}
-                    creatives={creativeList}
-                    // A ticker is text they type, so there is nothing for us to make.
-                    production={!ownAdPanel(bookType) ? bookProduction : null}
-                    awaitingApproval={lookup.status !== 'approved'}
-                    // Settled in "Your ad", so the booking form does not ask again.
-                    lockFormat={AD_TYPE_FORMAT[bookType] || 'video_roll'}
-                    view={ptab}
-                    step={ptab === 'book' ? bookStep : null}
-                    onBooked={() => { setBookStep(3); setRebook(null); }}
-                    account={lookup.hiveAccount}
-                    productName={lookup.projectName}
-                    prefill={rebook}
-                    onRebook={onRebook}
-                  />
-                )}
-
-                {ptab === 'book' && (lookup.status === 'pending' || lookup.status === 'approved') && (
-                  <div className="mkt-wiz-actions">
-                    {bookStep === 1 && (() => {
-                      const missing = adStepMissing(bookType, creativeList, bookProduction);
-                      return (
-                        <>
-                          <button
-                            type="button"
-                            className="mkt-primary"
-                            disabled={!!missing}
-                            onClick={() => setBookStep(2)}
-                          >
-                            {t('ads.mine.nextBooking')}
-                          </button>
-                          {missing ? <span className="mkt-hint">{t(missing)}</span> : null}
-                        </>
-                      );
-                    })()}
-                    {bookStep === 2 && (
-                      <button type="button" className="mkt-outline" onClick={() => setBookStep(1)}>
-                        {t('ads.wiz.backToAd')}
-                      </button>
-                    )}
-                    {bookStep === 3 && (
-                      <>
-                        <button
-                          type="button"
-                          className="mkt-primary"
-                          onClick={() => { setPtab('active'); setBookStep(1); }}
-                        >
-                          {t('common.actions.done')}
-                        </button>
-                        <button type="button" className="mkt-outline" onClick={() => setBookStep(2)}>
-                          {t('ads.mine.bookAnother')}
-                        </button>
-                      </>
-                    )}
-                  </div>
+                  </>
                 )}
               </div>
             ) : (

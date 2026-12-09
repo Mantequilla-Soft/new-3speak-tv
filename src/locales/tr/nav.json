@@ -124,6 +124,9 @@
       "activity": "İzleme, dinleme ve sohbet",
       "amount_one": "+{{n}} puan",
       "amount_other": "+{{n}} puan"
+    },
+    "offers": {
+      "heading": "3Speak'ten"
     }
   },
   "search": {

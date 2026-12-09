@@ -317,3 +317,6 @@
   .v2-onboard .tagsv2-search { background: var(--surface); }
   .welcome-note { display: none; }
 }
+
+// Edit profile's tabs (Profile, Linked profiles, Support links, Lightning).
+.profile-edit-modal .profile-edit-tabs { margin-bottom: 16px; }

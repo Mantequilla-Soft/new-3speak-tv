@@ -18,6 +18,90 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.273',
+    category: 'profile',
+    date: '2026-12-09',
+    summary: "Edit profile is now split into tabs: Profile, Linked profiles, Support links and Lightning.",
+  },
+  {
+    version: '2.0.272',
+    category: 'ads',
+    date: '2026-12-09',
+    summary: "Creating an ad on /advertise is shorter: the pitch is only needed when 3Speak makes the ad, and Book again starts from your last booking.",
+  },
+  {
+    version: '2.0.271',
+    category: 'sharing',
+    date: '2026-12-09',
+    summary: "The new Earn page gathers share pools, your referral and invite links, and the Share & earn switch. Open it from Earn in your account menu or wallet.",
+  },
+  {
+    version: '2.0.270',
+    category: 'profile',
+    date: '2026-12-09',
+    summary: "Your linked profiles, support pages and Lightning address are now edited in one place: Edit profile on your channel.",
+  },
+  {
+    version: '2.0.269',
+    category: 'settings',
+    date: '2026-12-09',
+    summary: "Settings has five clear tabs (General, Feed, Money, Privacy & data, About), and links like /settings/feed open a tab directly.",
+  },
+  {
+    version: '2.0.268',
+    category: 'shorts',
+    date: '2026-12-09',
+    summary: "The Shorts side buttons are tidier: Tip, Remix, Promote, Edit and Report now sit under More, and one info card shows at a time.",
+  },
+  {
+    version: '2.0.267',
+    category: 'audio',
+    date: '2026-12-09',
+    summary: "Uploading audio skips the separate mode and playlist steps; you pick both while filling in the post.",
+  },
+  {
+    version: '2.0.266',
+    category: 'general',
+    date: '2026-12-09',
+    summary: "Wallet actions sit on each coin, and going live asks Solo or Group in one place.",
+  },
+  {
+    version: '2.0.265',
+    category: 'home',
+    date: '2026-12-09',
+    summary: "Home's first tab is now called \"For you\", and the old Trending, New and Following pages open the matching Home tab.",
+  },
+  {
+    version: '2.0.264',
+    category: 'watch',
+    date: '2026-12-09',
+    summary: "Each action on the watch page shows up once, and announced live streams can be voted on from the stream page.",
+  },
+  {
+    version: '2.0.263',
+    category: 'profile',
+    date: '2026-12-09',
+    summary: "Profiles have six tabs instead of up to fourteen. Videos, Shorts, Audio and Streams sit together under Content.",
+  },
+  {
+    version: '2.0.262',
+    category: 'upload',
+    date: '2026-12-09',
+    summary: "Uploading takes three steps instead of five, with the thumbnail preview and chapters right on the details step.",
+  },
+  {
+    version: '2.0.261',
+    category: 'upload',
+    date: '2026-12-09',
+    summary: "The Create menu now has four choices, and uploading starts by picking Video, Short or Story, so each lands in the right place.",
+  },
+  {
+    version: '2.0.259',
+    category: 'general',
+    date: '2026-12-08',
+    summary: 'Updates, the points intro and prompts like installing the app now arrive as small toasts you tap to open, and wait in your notifications.',
+  },
+  {
     version: '2.0.257',
     category: 'shorts',
     date: '2026-12-08',

@@ -236,6 +236,7 @@
     "linkExternalTitle": "बाहरी प्रोफ़ाइल लिंक करें",
     "addProfile": "प्रोफ़ाइल जोड़ें",
     "editTitle": "अपनी फ़ोटो, नाम, बायो और लोकेशन एडिट करें",
+    "editProfile": "प्रोफ़ाइल बदलें",
     "more": "और",
     "moreActions": "@{{user}} के लिए और विकल्प",
     "copyProfileLink": "प्रोफ़ाइल लिंक कॉपी करें",
@@ -243,6 +244,7 @@
   },
   "tabs": {
     "overview": "ओवरव्यू",
+    "content": "कंटेंट",
     "videos": "वीडियो",
     "shorts": "शॉर्ट्स",
     "audio": "ऑडियो",
@@ -250,6 +252,7 @@
     "members": "सदस्य",
     "streams": "स्ट्रीम",
     "community": "कम्युनिटी",
+    "posts": "पोस्ट",
     "playlists": "प्लेलिस्ट",
     "links": "लिंक",
     "analytics": "एनालिटिक्स"

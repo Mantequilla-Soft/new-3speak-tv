@@ -119,6 +119,9 @@
       "history": "ประวัติแต้ม",
       "activity": "การดู การฟัง และการแชท",
       "amount_other": "+{{n}} แต้ม"
+    },
+    "offers": {
+      "heading": "จาก 3Speak"
     }
   },
   "search": {

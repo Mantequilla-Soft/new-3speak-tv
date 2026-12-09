@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../../lib/store';
@@ -7,6 +7,7 @@ import { getUserReputation } from '../../utils/reputation';
 import { hasDecided } from '../../lib/consent';
 import { usePromptsActive, setPromptActive } from '../../utils/welcomeGate';
 import { isInactiveWitness, MAX_WITNESS_VOTES } from '../../utils/witnesses';
+import { offerToast, withdrawOffer } from '../../utils/offerToast';
 import { Button, Dialog } from '../v2/ui';
 import { Icon } from '../v2/Icon';
 import './WitnessVotePrompt.scss';
@@ -19,6 +20,7 @@ export const MIN_REPUTATION = 60;
 // more votes on inactive witnesses, or more unused votes (owner 2026-12-02).
 const SNOOZE_MS = 14 * 24 * 60 * 60 * 1000;
 const ASKED_KEY = '3speak_witness_prompt_closed';
+const TOAST_ID = 'witness-votes';
 
 const loadAsked = () => {
   try { return JSON.parse(localStorage.getItem(ASKED_KEY) || '{}') || {}; } catch { return {}; }
@@ -61,6 +63,14 @@ export async function checkWitnessVotes(user) {
   return unused || inactive ? { used: votes.length, unused, inactive } : null;
 }
 
+/** What is off, in the words of the popup: the toast's and the bell's line. */
+export function witnessTeaser(found, t) {
+  return [
+    found.inactive > 0 && t('witnesses.prompt.inactive', { count: found.inactive }),
+    found.unused > 0 && t('witnesses.prompt.unused', { used: found.used, max: MAX_WITNESS_VOTES }),
+  ].filter(Boolean).join(' ');
+}
+
 export default function WitnessVotePrompt() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -70,11 +80,12 @@ export default function WitnessVotePrompt() {
   const incubationHandle = useAppStore((s) => s.incubationHandle);
   const promptsActive = usePromptsActive('witnessVotes');
   const [status, setStatus] = useState(null);
+  const offeredRef = useRef(false);
   // Not while they are on the witness page already.
   const onWitnesses = String(pathname || '').toLowerCase().startsWith('/witnesses');
 
   useEffect(() => {
-    if (!authenticated || !user || incubationHandle || onWitnesses || promptsActive || status) return undefined;
+    if (!authenticated || !user || incubationHandle || onWitnesses || promptsActive || status || offeredRef.current) return undefined;
     let alive = true;
     let timer;
     const run = async () => {
@@ -85,15 +96,27 @@ export default function WitnessVotePrompt() {
         if (!alive || !(rep > MIN_REPUTATION)) return;
         const found = await checkWitnessVotes(user);
         if (!alive || !shouldAsk(lastAsked(user), found)) return;
-        setPromptActive('witnessVotes', true);
-        setStatus(found);
+        // Offered as a toast (owner 2026-12-08), the popup opens on a click.
+        // A toast gone unclicked counts as a close: the 14 days start.
+        offeredRef.current = true;
+        offerToast('Vote', {
+          id: TOAST_ID,
+          title: t('witnesses.prompt.title'),
+          description: witnessTeaser(found, t),
+          icon: 'how_to_vote',
+          label: t('common.actions.view'),
+          onOpen: () => { setPromptActive('witnessVotes', true); setStatus(found); },
+          onGone: () => markAsked(user, found),
+        });
       } catch { /* node trouble: ask another time */ }
     };
     timer = setTimeout(run, 2500);
     return () => { alive = false; clearTimeout(timer); };
-  }, [authenticated, user, incubationHandle, onWitnesses, promptsActive, status]);
+  }, [authenticated, user, incubationHandle, onWitnesses, promptsActive, status, t]);
 
   useEffect(() => () => setPromptActive('witnessVotes', false), []);
+  // Signed out or another account: the offer leaves the bell.
+  useEffect(() => () => { withdrawOffer(TOAST_ID); offeredRef.current = false; }, [user]);
 
   if (!status) return null;
 

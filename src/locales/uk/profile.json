@@ -272,6 +272,7 @@
     "linkExternalTitle": "Прив'язати зовнішній профіль",
     "addProfile": "Додати профіль",
     "editTitle": "Змініть фото, ім'я, біо й місцезнаходження",
+    "editProfile": "Редагувати профіль",
     "more": "Ще",
     "moreActions": "Інші дії для @{{user}}",
     "copyProfileLink": "Копіювати посилання на профіль",
@@ -279,6 +280,7 @@
   },
   "tabs": {
     "overview": "Огляд",
+    "content": "Контент",
     "videos": "Відео",
     "shorts": "Shorts",
     "audio": "Аудіо",
@@ -286,6 +288,7 @@
     "members": "Учасники",
     "streams": "Трансляції",
     "community": "Спільнота",
+    "posts": "Дописи",
     "playlists": "Плейлисти",
     "links": "Посилання",
     "analytics": "Аналітика"

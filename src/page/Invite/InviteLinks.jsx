@@ -1,19 +1,21 @@
 import { useEffect, useState } from 'react';
 import HiveAvatar from '../../components/HiveAvatar/HiveAvatar';
-import { useAppStore } from '../../lib/store';
-import { fetchMyInviteLinks, fetchInvitePeople } from '../../lib/referralLinks';
+import { fetchInvitePeople } from '../../lib/referralLinks';
 import { BUTRAUTH_URL } from '../../utils/config';
 import { useTranslation, Trans } from 'react-i18next';
-import { Button, Card, Icon } from '../../components/v2/ui';
+import { Button, Icon } from '../../components/v2/ui';
 import './Invite.scss';
 
 /**
- * /invite-links, the screen for people 3Speak made referrers (42c).
+ * Invite links, for people 3Speak made referrers (42c). A section of the Earn
+ * page now (page/ShareEarn.jsx, #invites); the old /invite-links address
+ * redirects there.
  *
  * Lists the invite links 3Speak gave the signed-in account, with this month's
  * usage. Everything comes from Butter Auth through the SDK (server/index.cjs):
  * the limit is set by 3Speak, the counts are Butter Auth's own ledger, so this
- * screen and Butter Auth's dashboard always show the same numbers.
+ * screen and Butter Auth's dashboard always show the same numbers. The Earn page
+ * fetches them (lib/referralLinks fetchMyInviteLinks) and hands them in.
  *
  * Pausing a link or replacing one that leaked happens on Butter Auth's
  * dashboard, which is linked at the bottom.
@@ -90,54 +92,27 @@ function linkStatus(link, t) {
   return null;
 }
 
-export default function InviteLinks({ openLoginModal }) {
+/**
+ * The signed-in account's invite links. `data`: Butter Auth's answer ({ links }),
+ * null while it loads; `error`: why it could not be read.
+ */
+export default function InviteLinksPanel({ data, error = '' }) {
   const { t, i18n } = useTranslation();
-  const user = useAppStore((s) => s.user);
-  const [data, setData] = useState(null);
-  const [error, setError] = useState('');
   const [open, setOpen] = useState(null);
-
-  useEffect(() => {
-    if (!user) return undefined;
-    let alive = true;
-    fetchMyInviteLinks()
-      .then((d) => { if (alive) setData(d); })
-      .catch((e) => {
-        if (!alive) return;
-        setError(e.status === 401
-          ? t('auth.invite.sessionExpired')
-          : t('auth.invite.loadFailed'));
-      });
-    return () => { alive = false; };
-  }, [user, t]);
 
   const links = data?.links || [];
   const statuses = links.map((l) => ({ link: l, st: linkStatus(l, t) })).filter((x) => x.st);
-  const empty = !!user && !!data && links.length === 0;
+  const empty = !!data && links.length === 0;
   // Paused, used-up and "no links yet" sit in a column of their own (42c).
   const hasAside = statuses.length > 0 || empty;
 
   return (
-    <div className={`invite-page${hasAside ? ' has-aside' : ''}`}>
-      <header className="invite-header">
-        <h1>{t('auth.invite.title')}</h1>
-        <p>{t('auth.invite.subtitle')}</p>
-      </header>
-
+    <div className={`invite-page is-embedded${hasAside ? ' has-aside' : ''}`}>
       <div className="invite-main">
-        {!user && (
-          <Card className="invite-card">
-            <p className="invite-text">{t('auth.invite.signInPrompt')}</p>
-            <div className="invite-actions">
-              <Button variant="primary" icon="login" onClick={() => openLoginModal?.('login')}>{t('common.actions.login')}</Button>
-            </div>
-          </Card>
-        )}
-
-        {user && error && (
+        {error && (
           <div className="v2-failure invite-card" role="alert"><b>{error}</b></div>
         )}
-        {user && !error && data === null && (
+        {!error && data === null && (
           <div className="v2-skeleton invite-skeleton" aria-label={t('common.status.loading')} />
         )}
 
@@ -172,7 +147,7 @@ export default function InviteLinks({ openLoginModal }) {
           </section>
         ))}
 
-        {user && links.length > 0 && (
+        {links.length > 0 && (
           <p className="invite-muted invite-dash">
             <Trans
               i18nKey="auth.invite.dashboardNote"

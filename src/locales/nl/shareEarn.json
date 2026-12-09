@@ -90,7 +90,8 @@
   },
   "wallet": {
     "title": "Verdiensten met delen",
-    "sub": "Van je Delen-&-verdienen-links"
+    "sub": "Van je Delen-&-verdienen-links",
+    "earnSub": "Van je deellinks. Je verwijs- en uitnodigingslinks staan ook op Verdienen."
   },
   "strip": {
     "aria": "Video's die HBD betalen voor delen",
@@ -110,5 +111,11 @@
   },
   "notif": {
     "funded": "@{{user}} heeft {{amount}} HBD op je video gezet voor Delen & verdienen"
+  },
+  "earn": {
+    "title": "Verdienen",
+    "sub": "Deel video's, nodig mensen uit voor 3Speak en zie wat het je opleverde.",
+    "menuEntry": "Verdienen",
+    "open": "Naar Verdienen"
   }
 }

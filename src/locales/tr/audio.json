@@ -111,7 +111,8 @@
     "repeat": "Bu parçayı tekrarla",
     "sleepMinutesShort": "{{minutes}} dk",
     "swipeUp": "Oynatıcı için yukarı kaydır",
-    "commentAt": "{{time}} anında yorum yap…"
+    "commentAt": "{{time}} anında yorum yap…",
+    "playFailed": "Bu parça çalınamadı. Tekrar dene ya da başka birini seç."
   },
   "share": {
     "failed": "Başarısız",
@@ -331,7 +332,9 @@
       "thumbAlt": "Albüm küçük resmi",
       "removeThumb": "Küçük resmi kaldır",
       "creating": "Oluşturuluyor…",
-      "create": "Oluştur"
+      "create": "Oluştur",
+      "pick": "Bir çalma listesi seç",
+      "requiredError": "Albüm için bir çalma listesi gerekir: birini seç ya da yenisini oluştur."
     },
     "thumb": {
       "uploading": "Yükleniyor…",
@@ -365,7 +368,8 @@
       "pplDesc": "Bir 3Speak programı parçanın ömrü boyunca sana dinleme başına ödeme yapar. Gönderi ödülleri @{{account}} hesabına gider.",
       "adsTitle": "Bu seste reklamlar",
       "adsHint": "Bu sesin sırasında kısa, seslendirilmiş bir sponsor mesajı çalabilir ve sen bir pay alırsın. Hesap ayarınla başlar; burada yalnızca bu yükleme için değiştir.",
-      "adsSpoken": "Bu seste seslendirilmiş sponsor mesajı"
+      "adsSpoken": "Bu seste seslendirilmiş sponsor mesajı",
+      "fitHint": "Tekil gönderi bir dosya içerir, albüm iki veya daha fazla."
     },
     "reward": {
       "distribution": "Ödül dağılımı",

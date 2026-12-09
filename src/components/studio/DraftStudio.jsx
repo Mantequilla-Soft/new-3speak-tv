@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, useEffect, useState } from 'react';
 import axios from 'axios';
 import "./DraftStudio.scss";
 import FilterBar from '../Draft/FilterBar';
@@ -10,9 +10,16 @@ import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-quer
 import { fetchDrafts } from '../../utils/scheduledPosts';
 import { MY_VIDEOS_URL } from '../../utils/config';
 import { useTranslation } from 'react-i18next';
-import { fetchCreatorOverview, fetchCreatorFollows, fetchCreatorTimeseries, fmtDuration, fmtCount } from '../../lib/creatorStats';
+import { fetchCreatorOverview } from '../../lib/creatorStats';
 import { Button, EmptyState } from '../v2/ui';
+import MountWhenOpened from '../common/LazyMount';
 import mark from '../../assets/image/3S_mark.svg';
+
+// The editors open as popups over the studio (2026-12): the watch page's
+// full Edit video dialog and the scheduled post editor. They replaced the
+// /editvideo and /edit-scheduled pages, which now redirect here.
+const EditVideoModal = lazy(() => import('../playVideo/EditVideoModal'));
+const EditScheduledModal = lazy(() => import('../modal/EditScheduledModal'));
 
 // The tabs a link can open with ?show= (the upload windows link here).
 const SHOW_TABS = ['unsent', 'scheduled', 'published', 'publish_manual'];
@@ -20,16 +27,6 @@ const showTabOf = (search) => {
   const show = new URLSearchParams(search).get('show');
   return SHOW_TABS.includes(show) ? show : null;
 };
-
-// Hive makes a block every 3 seconds: 28 days of blocks.
-const BLOCKS_28D = 28 * 24 * 1200;
-
-// "+12%" against the 28 days before; null when there is nothing to compare.
-function pctDelta(cur, prev) {
-  if (!Number.isFinite(cur) || !Number.isFinite(prev) || prev <= 0) return null;
-  const p = Math.round(((cur - prev) / prev) * 100);
-  return `${p >= 0 ? '+' : '−'}${Math.abs(p)}%`;
-}
 
 // How many of the studio's rows each filter tab holds (the my-videos API's own
 // count, read with limit=1). Scheduled posts also come from the checker list.
@@ -207,39 +204,22 @@ const DraftStudio = () => {
     setFilter(newFilter);
   };
 
-  const handleEdit = (video) => {
-    // Scheduled posts go to a different editor (Mongo-backed) than published
-    // ones (Hive comment-update).
-    if (video._scheduled) {
-      navigate(`/edit-scheduled/${encodeURIComponent(video.permlink)}`);
-    } else {
-      // my-videos rows carry `video_id`; older API shapes had `_id`.
-      navigate(`/editvideo/${encodeURIComponent(video._id || video.video_id || video.permlink)}`, { state: { video } });
-    }
+  // Scheduled posts have a different editor (Mongo-backed) than published
+  // ones (Hive comment-update); both open as popups here.
+  const [editing, setEditing] = useState(null);
+  const handleEdit = (video) => setEditing(video);
+  const closeEdit = () => setEditing(null);
+  const afterEdit = () => {
+    setEditing(null);
+    queryClient.invalidateQueries({ queryKey: ['ProfilePage', user] });
+    refreshDrafts();
   };
 
-  // Last 28 days at a glance (21d): the same overview the Analytics tab reads,
-  // plus the 28 days before it for the change chip. Shown as "–" until it
-  // answers (or when it can't), so the row never jumps.
+  // Views per video over the last 28 days, for the rows (the Analytics tab
+  // reads the same overview; the studio links there instead of repeating it).
   const { data: overview } = useQuery({
     queryKey: ['studio-overview', user],
     queryFn: () => fetchCreatorOverview(user, { days: 28 }),
-    enabled: !!user,
-    staleTime: 5 * 60 * 1000,
-    retry: false,
-  });
-  // The daily series covers the 28 days before as well (the overview only
-  // knows fixed windows), for the views and watch time change chips.
-  const { data: series } = useQuery({
-    queryKey: ['studio-series', user],
-    queryFn: () => fetchCreatorTimeseries(user, { days: 90 }),
-    enabled: !!user,
-    staleTime: 5 * 60 * 1000,
-    retry: false,
-  });
-  const { data: follows } = useQuery({
-    queryKey: ['studio-follows', user],
-    queryFn: () => fetchCreatorFollows(user, { days: 365 }),
     enabled: !!user,
     staleTime: 5 * 60 * 1000,
     retry: false,
@@ -252,27 +232,6 @@ const DraftStudio = () => {
     retry: false,
   });
 
-  const totals = overview?.totals || null;
-  const prev = (key) => {
-    const days = Array.isArray(series?.series) ? series.series : [];
-    if (days.length < 56) return NaN;
-    return days.slice(-56, -28).reduce((sum, d) => sum + (Number(d[key]) || 0), 0);
-  };
-  const newFollowers = (() => {
-    const head = Number(follows?.headBlock);
-    if (!follows || !Number.isFinite(head)) return null;
-    const list = Array.isArray(follows.followers) ? follows.followers : [];
-    const cur = list.filter((f) => f.block > head - BLOCKS_28D).length;
-    const before = list.filter((f) => f.block <= head - BLOCKS_28D && f.block > head - 2 * BLOCKS_28D).length;
-    return { cur, before };
-  })();
-  const dash = '–';
-  const tiles = [
-    { key: 'views', label: t('studio.drafts.views28'), value: totals ? fmtCount(totals.sessions || 0) : dash, delta: totals ? pctDelta(totals.sessions || 0, prev('views')) : null },
-    { key: 'followers', label: t('studio.drafts.newFollowers'), value: newFollowers ? `+${fmtCount(newFollowers.cur)}` : dash, delta: newFollowers ? pctDelta(newFollowers.cur, newFollowers.before) : null },
-    { key: 'watch', label: t('stats.metrics.watchTime'), value: totals ? fmtDuration(totals.watchSeconds || 0) : dash, delta: totals ? pctDelta(totals.watchSeconds || 0, prev('watchSeconds')) : null },
-    { key: 'comments', label: t('stats.metrics.comments'), value: totals ? fmtCount(totals.comments || 0) : dash, delta: null },
-  ];
   // Views per video over the same 28 days (rows show "–" until this answers).
   const viewsByPermlink = (() => {
     if (!overview) return null;
@@ -296,21 +255,17 @@ const DraftStudio = () => {
       <header className="studio__head">
         <img className="studio__mark" src={mark} alt="" aria-hidden="true" />
         <h1 className="studio__title">{t('studio.drafts.title')}</h1>
-        <Button as={Link} to="/studio" variant="primary" size={56} trailing="add" className="studio__create">
+        <Button as={Link} to="/embed-studio" variant="primary" size={56} trailing="add" className="studio__create">
           {t('studio.drafts.create')}
         </Button>
       </header>
 
-      <div className="studio__tiles">
-        {tiles.map((tile) => (
-          <button type="button" key={tile.key} className="studio-tile" onClick={openStats}>
-            <span className="studio-tile__label">{tile.label}</span>
-            <b className="studio-tile__value">{tile.value}</b>
-            <span className={`studio-tile__delta${tile.delta ? '' : ' is-empty'}${tile.delta?.startsWith('−') ? ' is-down' : ''}`}>
-              {tile.delta || t('stats.ranges.d28')}
-            </span>
-          </button>
-        ))}
+      {/* Views, followers and watch time live on the Analytics tab of the
+          profile: one link instead of a second, smaller copy here. */}
+      <div className="studio__stats-link">
+        <Button as={Link} to="/profile?tab=stats" variant="secondary" size={40} icon="monitoring" trailing="chevron_right">
+          {t('nav.profile.analytics')}
+        </Button>
       </div>
 
       <FilterBar
@@ -339,7 +294,7 @@ const DraftStudio = () => {
           icon="video_library"
           title={t('studio.drafts.empty')}
           action={
-            <Button as={Link} to="/studio" variant="secondary" icon="add">
+            <Button as={Link} to="/embed-studio" variant="secondary" icon="add">
               {t('studio.select.createNew')}
             </Button>
           }
@@ -358,6 +313,26 @@ const DraftStudio = () => {
           {isFetchingNextPage && <div className="studio__ghost v2-skeleton" />}
         </div>
       )}
+
+      <MountWhenOpened when={!!editing && !editing._scheduled} name="edit video">
+        <EditVideoModal
+          isOpen={!!editing && !editing._scheduled}
+          onClose={closeEdit}
+          author={editing?.owner || user}
+          permlink={editing?.permlink}
+          isShort={!!editing?.short}
+          onSaved={afterEdit}
+        />
+      </MountWhenOpened>
+      <MountWhenOpened when={!!editing?._scheduled} name="edit scheduled post">
+        <EditScheduledModal
+          isOpen={!!editing?._scheduled}
+          permlink={editing?.permlink}
+          onClose={closeEdit}
+          onSaved={afterEdit}
+          onCancelled={afterEdit}
+        />
+      </MountWhenOpened>
     </div>
   );
 };

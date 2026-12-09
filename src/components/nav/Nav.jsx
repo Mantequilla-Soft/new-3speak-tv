@@ -25,6 +25,7 @@ import { useAvatarUrl } from "../../utils/avatarCache";
 import { useCosmeticLook } from "../../hooks/useCosmetics";
 import { isRememberedAdvertiser, rememberAdvertiserAccount, hasAdvertiserProduct } from "../../utils/advertiserAccount";
 import { isWatchPath } from '../../utils/urls';
+import { OPEN_SETTINGS_EVENT } from '../../lib/settingsLinks';
 
 // Opened from the gear (click or hover peek): not part of the first download.
 const SettingsModal = lazy(() => import("../SettingsModal/SettingsModal"));
@@ -226,13 +227,30 @@ function Nav({ toggleProfileNav, profileMenuHover, openLoginModal }) {
   const tabsPref = useNavTabsOpen();
   const tabsOpen = authenticated ? tabsPref : true;
   const [settingsOpen, setSettingsOpen] = useState(false);
-  // /settings lands here with { openSettings } in the router state (App.jsx). Opened
-  // once, then the state is dropped so Back or a reload does not open it again.
+  // The tab Settings opens on (null: General, or the tiles on a phone).
+  const [settingsTab, setSettingsTab] = useState(null);
+  const openSettingsOn = (tab) => { setSettingsTab(tab || null); setSettingsOpen(true); };
+  // /settings and /settings/<tab> land here with { openSettings } in the router
+  // state (App.jsx): true, or the tab. Opened once, then the state is dropped so
+  // Back or a reload does not open it again.
   useEffect(() => {
-    if (!location.state?.openSettings) return;
+    const req = location.state?.openSettings;
+    if (!req) return;
+    setSettingsTab(typeof req === 'string' ? req : null);
     setSettingsOpen(true);
     navigate(`${location.pathname}${location.search}${location.hash}`, { replace: true, state: null });
   }, [location.state, location.pathname, location.search, location.hash, navigate]);
+  // A Settings link inside the app (lib/settingsLinks.js openSettings) opens the
+  // dialog over the page the user is on.
+  useEffect(() => {
+    const onOpen = (e) => {
+      e.preventDefault();
+      setSettingsTab(e.detail?.tab || null);
+      setSettingsOpen(true);
+    };
+    window.addEventListener(OPEN_SETTINGS_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_SETTINGS_EVENT, onOpen);
+  }, []);
   // A mouse resting on the gear peeks at Settings, hung under it (SettingsModal
   // `dropdown`); typing in it, or a click on the gear, keeps it there. A click on the gear with nothing
   // showing opens the usual centred dialog. Never at phone widths (bottom sheet).
@@ -242,7 +260,7 @@ function Nav({ toggleProfileNav, profileMenuHover, openLoginModal }) {
   });
   const [settingsRect, setSettingsRect] = useState(null);
   const settingsGearProps = {
-    onClick: () => { if (settingsPeek.shown) settingsPeek.toggle(); else setSettingsOpen(true); },
+    onClick: () => { if (settingsPeek.shown) settingsPeek.toggle(); else openSettingsOn(null); },
     onPointerEnter: (e) => {
       if (!settingsPeek.shown) setSettingsRect(e.currentTarget.getBoundingClientRect());
       settingsPeek.hoverProps.onPointerEnter(e);
@@ -450,7 +468,7 @@ function Nav({ toggleProfileNav, profileMenuHover, openLoginModal }) {
         )}
       </div>
 
-      <MountWhenOpened when={settingsOpen} name="settings"><SettingsModal isOpen={settingsOpen} onClose={() => setSettingsOpen(false)} /></MountWhenOpened>
+      <MountWhenOpened when={settingsOpen} name="settings"><SettingsModal isOpen={settingsOpen} initialTab={settingsTab} onClose={() => setSettingsOpen(false)} /></MountWhenOpened>
       {!settingsOpen && settingsPeek.rendered && settingsRect && (
         <LazyBoundary name="settings">
           <SettingsModal

@@ -90,7 +90,8 @@
   },
   "wallet": {
     "title": "Kita sa pagbabahagi",
-    "sub": "Mula sa mga link mo sa Ibahagi at kumita"
+    "sub": "Mula sa mga link mo sa Ibahagi at kumita",
+    "earnSub": "Mula sa mga share link mo. Nasa Kumita rin ang referral at invite links mo."
   },
   "strip": {
     "aria": "Mga video na nagbabayad ng HBD sa pag-share",
@@ -110,5 +111,11 @@
   },
   "notif": {
     "funded": "Naglagay si @{{user}} ng {{amount}} HBD sa video mo para sa Ibahagi at kumita"
+  },
+  "earn": {
+    "title": "Kumita",
+    "sub": "Magbahagi ng mga video, mag-imbita sa 3Speak at tingnan kung magkano ang kinita mo.",
+    "menuEntry": "Kumita",
+    "open": "Pumunta sa Kumita"
   }
 }

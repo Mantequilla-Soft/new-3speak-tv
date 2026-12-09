@@ -828,28 +828,14 @@
   gap: 12px;
 }
 
-.audio-upload-playlist-list { gap: 6px; }
-
-.audio-upload-playlist-sub {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.audio-upload-playlist-pending { border-style: dashed; }
-
-.audio-upload-playlist-loading,
-.audio-upload-playlist-empty {
+// The review step's playlist field: the select, "New playlist" beside it
+.audio-upload-playlist-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 14px;
-  border-radius: var(--r-lg);
-  background: var(--bg);
-  @include v2.text(body-sm);
-  color: var(--muted);
 
-  .material-symbols-rounded { color: var(--cyan); }
+  .v2-input { flex: 1; min-width: 0; }
+  @include v2.mobile { flex-direction: column; align-items: stretch; }
 }
 
 .audio-upload-playlist-form {
@@ -910,43 +896,16 @@
   color: var(--text);
 }
 
-.audio-upload-mode-list { gap: 8px; }
-
-// Icon and title on one line, the description under both (36a)
-.audio-upload-mode-opt.v2-choice {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  column-gap: 8px;
-  padding: 12px;
-
-  .v2-choice__body { display: contents; }
-  .v2-choice__body > b { grid-column: 2; }
-  .v2-choice__body > span { grid-column: 1 / -1; margin-top: 4px; }
-  .v2-choice__icon { margin: 0; color: var(--text); }
-  &.is-on .v2-choice__icon { color: var(--accent); }
+// The mode field on the details step: compact segmented pickers (how it is
+// published, how it earns), a line under each, the sponsor switch
+.audio-upload-mode.is-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.audio-upload-mode-earn {
-  margin: 6px 0 0;
-  @include v2.text(body);
-  font-weight: 700;
-}
-
-.audio-upload-earn-grid.v2-choices {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-
-  @include v2.mobile { grid-template-columns: 1fr; }
-}
-
-.audio-upload-earn-opt.v2-choice {
-  padding: 10px;
-
-  .v2-choice__body > b { font-size: 12px; }
-  .v2-choice__body > span { font-size: 10px; line-height: 1.3; margin-top: 2px; }
-}
+.audio-upload-mode-earn { margin-top: 4px; }
+.audio-upload-mode-why { display: block; margin-top: 2px; }
 
 // The spoken sponsor switch: one line (36a)
 .audio-upload-sponsor-row {

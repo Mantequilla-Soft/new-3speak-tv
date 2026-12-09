@@ -3,7 +3,7 @@ import "../legacy-studio/VideoUploadStep1.scss"
 import { generateVideoThumbnailsAt } from "../../utils/videoThumbnails";
 import { toastIn } from '../../utils/toast';
 import { useEmbedUpload } from '../../context/EmbedUploadContext';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { getCurrentProvider, Providers } from '../../hive-api/aioha';
 import { hasThreespeakPostingAuth, addThreespeakToPostingAuth } from '../../utils/postingAuthority';
 import { useAppStore } from '../../lib/store';
@@ -14,17 +14,16 @@ import useCanImportVideos from '../../hooks/useCanImportVideos';
 import StepActions from './StepActions';
 import { StepProgress } from '../legacy-studio/StepProgress';
 import EmbedUploadProgressBar from './EmbedUploadProgressBar';
-import { Button, Icon, StatusPill, Toggle } from '../v2/ui';
+import { Button, Icon, StatusPill } from '../v2/ui';
 import { EDITOR_VIDEO_MAX_SEC } from '../../utils/editorFormat';
 import ChallengeBanner from '../ChallengeBanner/ChallengeBanner';
 import { SHORTS_MAX_DURATION_SEC, shortsMaxDurationLabel, cameraRecordEnabledFor, VIDEO_IMPORT_ENABLED, FEATURE_EDITOR, storiesEnabledFor } from '../../utils/config';
 import { isChromium } from '../../utils/browser';
 import { useTranslation, Trans } from 'react-i18next';
 import useUploadQuota from '../../hooks/useUploadQuota';
-import UploadQuotaNote from '../UploadQuota/UploadQuotaNote';
+import UploadStatusLine from './UploadStatusLine';
 import { isUsedUp, uploadLimitMessage, usedUpInfo } from '../../lib/uploadQuota';
 import usePublishQuota from '../../hooks/usePublishQuota';
-import PublishLimitNote from '../PublishLimit/PublishLimitNote';
 import { usePremiumStatus } from '../../hooks/usePremiumStatus';
 import { landscapeEditorAllowed } from '../../utils/editorFormat';
 import ProLockBadge from '../ProUpsell/ProLockBadge';
@@ -32,6 +31,9 @@ import ProLockBadge from '../ProUpsell/ProLockBadge';
 // Every toast from this module is headed "Upload"; the message becomes the
 // line under it. See utils/toast.js.
 const toast = toastIn('Upload');
+
+// The ?from= values that say what is posted (EmbedStudioPage reads them).
+const TYPE_PARAMS = ['video', 'shorts', 'stories', 'story'];
 
 function EmbedVideoUploadStep1() {
   const { t, i18n } = useTranslation();
@@ -46,13 +48,14 @@ function EmbedVideoUploadStep1() {
     clearVideoSelection,
     fromStories,
     isStory,
-    setIsStory,
     generatedThumbnail,
+    selectedThumbnail,
     pickFirstThumbnail,
     user,
     step,
     uploadLimit,
   } = useEmbedUpload()
+  const location = useLocation()
 
   // ⏳ The free plan's daily limit for what this studio uploads: a Short (a
   // story is one too) or a regular video. Nothing is known for Pro, warm-up or
@@ -231,6 +234,67 @@ function EmbedVideoUploadStep1() {
     });
   };
 
+  // 📐 What the picked file is, for the Video / Short / Story switch: a Short
+  // has to be vertical and no longer than SHORTS_MAX_DURATION_SEC. Read again
+  // when coming Back here with a file already picked (this step remounts).
+  const [pickedMeta, setPickedMeta] = useState(null)
+  useEffect(() => {
+    if (!videoFile) { setPickedMeta(null); return undefined; }
+    if (pickedMeta?.file === videoFile) return undefined;
+    let alive = true;
+    getVideoMetadata(videoFile).then((meta) => { if (alive) setPickedMeta({ ...meta, file: videoFile }); });
+    return () => { alive = false; };
+  }, [videoFile]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Why this clip cannot go out as a Short, or null. Unknown metadata never
+  // blocks (the server validates too).
+  const shortMismatch = (meta) => {
+    if (!meta) return null;
+    const { duration, width, height } = meta;
+    if (isFinite(duration) && duration > SHORTS_MAX_DURATION_SEC) {
+      return t('upload.select.shortTooLong', { max: shortsMaxDurationLabel(), seconds: Math.round(duration) });
+    }
+    if (width > 0 && height > 0 && width > height) return t('upload.select.shortNotVertical');
+    return null;
+  };
+  const fitsShort = (meta) => !!meta && isFinite(meta.duration) && meta.duration > 0
+    && meta.width > 0 && meta.height > meta.width && meta.duration <= SHORTS_MAX_DURATION_SEC;
+
+  // 🗂️ What is posted is chosen first, on three big tiles (owner 2026-12-09:
+  // people uploaded Shorts as regular videos). The choice lives in the URL
+  // (?from=video|shorts|story; EmbedStudioPage reads it into fromStories /
+  // isStory), so deep links from the Create menu and elsewhere arrive with it
+  // made. A file already picked (Back from Details, a share or an import) counts
+  // as chosen too. The picked file's mode goes first, so switching keeps the
+  // file instead of clearing it as stale.
+  const mode = fromStories ? (isStory ? 'story' : 'short') : 'video'
+  const storiesOn = storiesEnabledFor(user)
+  const fromParam = new URLSearchParams(location.search).get('from')
+  // A file on its way in (share sheet, OpenPods recording, import): read once
+  // at mount, as EmbedStudioPage takes the hand-off right after.
+  const [incomingFile] = useState(() => typeof window !== 'undefined'
+    && (!!window.__pwaSharedFile || new URLSearchParams(location.search).get('shared') === 'true'))
+  const typeChosen = TYPE_PARAMS.includes(fromParam) || !!videoFile || incomingFile
+  const switchMode = (next) => {
+    if (next === mode && typeChosen) return;
+    if (videoFile) setVideoMode(next === 'video' ? 'longform' : 'shorts');
+    const params = new URLSearchParams(location.search);
+    params.set('from', next === 'story' ? 'story' : next === 'short' ? 'shorts' : 'video');
+    navigate({ pathname: location.pathname, search: `?${params.toString()}` }, { replace: true });
+  };
+  // Changing the type with a file picked runs the same checks as picking it:
+  // a landscape or too long clip is refused for a Short or a Story.
+  const pickMode = (next) => {
+    if (next !== 'video' && videoFile) {
+      const why = shortMismatch(pickedMeta);
+      if (why) { toast.error(why); return; }
+    }
+    switchMode(next);
+  };
+  // Never switched by itself (owner 2026-12-09): a vertical clip short enough
+  // for a Short, picked as a Video, only gets a hint with a way across.
+  const looksLikeShort = mode === 'video' && !!videoFile && fitsShort(pickedMeta);
+
   const handleVideoSelect = (e) => {
     processVideoFile(e.target.files[0]);
   };
@@ -308,6 +372,7 @@ function EmbedVideoUploadStep1() {
       setVideoFile(file);
       setPrevVideoFile(file);
       setVideoDuration(hasDuration ? duration : 0);
+      setPickedMeta({ duration, width, height, file });
       setVideoMode(fromStories ? 'shorts' : 'longform');
 
       // A story goes straight to Post: the first frame is its cover and the
@@ -336,6 +401,14 @@ function EmbedVideoUploadStep1() {
       navigate("/embed-studio/preview");
       return;
     }
+    // Three steps (2026-12): the first frame is the thumbnail until the
+    // creator changes it from its tile on Details. A thumbnail chosen before
+    // (Back from Details, same file) stays. No frame could be read (some
+    // phones, some files): the thumbnail page asks for one first.
+    if (selectedThumbnail || pickFirstThumbnail(generatedThumbnail)) {
+      navigate("/embed-studio/details");
+      return;
+    }
     navigate("/embed-studio/thumbnail");
   };
 
@@ -344,7 +417,7 @@ function EmbedVideoUploadStep1() {
   const actions = {
     primary: [{
       key: 'proceed',
-      label: t("upload.select.proceed"),
+      label: t('upload.details.nextStep', { step: t('upload.steps.addDetails') }),
       onClick: uploadVideo,
       disabled: !videoFile || loading || quotaBlocked,
       title: !videoFile ? t("upload.select.selectFirst") : undefined,
@@ -373,6 +446,13 @@ function EmbedVideoUploadStep1() {
     if (file) processVideoFile(file);
   };
 
+  // The type tiles. Story only where it was offered before (storiesEnabledFor).
+  const typeOptions = [
+    { value: 'video', tone: 'accent', icon: 'smart_display', label: t('upload.select.mode.video'), sub: t('upload.select.type.videoSub') },
+    { value: 'short', tone: 'cyan', icon: 'view_day', label: t('upload.select.mode.short'), sub: t('upload.select.type.shortSub', { max: shortsMaxDurationLabel() }) },
+    storiesOn && { value: 'story', tone: 'cyan', icon: 'history_toggle_off', label: t('upload.select.mode.story'), sub: t('upload.select.type.storySub') },
+  ].filter(Boolean);
+
   // Spinner while a check runs. role=status so assistive tech (and the tests)
   // can tell "still checking" from "ready".
   const spinner = (
@@ -388,298 +468,328 @@ function EmbedVideoUploadStep1() {
           only shows after coming Back here, where it keeps going. */}
       <EmbedUploadProgressBar />
 
-      {/* A short can go out as a 24h story instead: it leads the shorts feed and
-          reaches followers as a notification, and the creator can still keep it. */}
-      {fromStories && storiesEnabledFor(user) && (
-        <div className={`v2-card upload-story-card${isStory ? ' is-on' : ''}`}>
-          {/* 35b: a cyan tone bar, the title and the switch, the hint under it. */}
-          <div className="upload-story-card__head">
-            <span className="upload-story-card__bar" aria-hidden="true" />
-            <b className="upload-story-card__title">{t("upload.select.asStory")}</b>
-            <Toggle checked={!!isStory} onChange={setIsStory} label={t("upload.select.asStory")} />
-          </div>
-          <p className="upload-story-card__hint">{t("upload.select.asStoryHint")}</p>
+      {/* 🗂️ Video, Short or 24h Story: chosen first, on big tiles, before
+          anything else of this step shows. A Story leads the Shorts feed and
+          reaches followers as a notification, and can still be kept as a Short. */}
+      <section className={`upload-type${typeChosen ? ' is-chosen' : ''}`} aria-labelledby="upload-type-title">
+        <h2 id="upload-type-title" className="upload-type__title">{t('upload.select.type.title')}</h2>
+        <div className="upload-type__tiles">
+          {typeOptions.map((o) => {
+            const on = typeChosen && mode === o.value;
+            return (
+              <button
+                key={o.value}
+                type="button"
+                className={`upload-type__tile tone-${o.tone}${on ? ' is-on' : ''}`}
+                aria-pressed={on}
+                onClick={() => pickMode(o.value)}
+              >
+                <span className="upload-type__icon"><Icon name={o.icon} size={28} /></span>
+                <b className="upload-type__label">{o.label}</b>
+                <span className="upload-type__sub">{o.sub}</span>
+                {on && <Icon name="check_circle" size={22} fill className="upload-type__check" />}
+              </button>
+            );
+          })}
         </div>
-      )}
+        {typeChosen && mode === 'story' && <p className="upload-type__hint">{t('upload.select.asStoryHint')}</p>}
+        {looksLikeShort && (
+          <div className="upload-type__hint upload-type__suggest">
+            <Icon name="view_day" size={18} />
+            <span>{t('upload.select.type.looksLikeShort')}</span>
+            <Button variant="secondary" size={32} onClick={() => pickMode('short')}>
+              {t('upload.select.type.postAsShort')}
+            </Button>
+          </div>
+        )}
+      </section>
 
-      {/* 🏁 This week's Shorts challenge, for a Short (a Story lasts a day) */}
-      {fromStories && !isStory && <ChallengeBanner />}
+      {typeChosen && (<>
+        {/* 🏁 This week's Shorts challenge, for a Short (a Story lasts a day) */}
+        {fromStories && !isStory && <ChallengeBanner />}
 
-      {/* ⏳ Before a file is picked: what the free plan allows today. */}
-      <UploadQuotaNote kind={quotaKind} entry={quotaEntry} refusal={quotaRefusal} user={user} className="upload-quota-note--studio" />
-      {!quotaBlocked && (
-        <PublishLimitNote mode="upload" info={publishQuota.quota} user={user} className="publish-limit-note--studio" />
-      )}
+        {/* ⏳ One compact line: what the free plan allows today, when the publish
+            limit lets this go out, and the original content rule (owner
+            2026-11-12). A full warning only once picking is blocked. */}
+        <UploadStatusLine
+          kind={quotaKind}
+          entry={quotaEntry}
+          refusal={quotaRefusal}
+          blocked={quotaBlocked}
+          publish={publishQuota.quota}
+          user={user}
+        />
 
-      <div className="upload-step">
-        <div
-          className={`file-upload${dragging ? ' is-dragging' : ''}${videoFile ? ' has-file' : ''}`}
-          onDragOver={handleDragOver}
-          onDragLeave={handleDragLeave}
-          onDrop={handleDrop}
-        >
-          <input
-            type="file"
-            accept="video/mp4, video/x-m4v, video/*, .mkv, .flv, .mov, .avi, .wmv"
-            ref={videoInputRef}
-            onChange={handleVideoSelect}
-            className="input"
-            id="embed-video-upload"
-            tabIndex={-1}
-            disabled={needsAuth || rcInsufficient || quotaBlocked}
-          />
+        <div className="upload-step">
+          <div
+            className={`file-upload${dragging ? ' is-dragging' : ''}${videoFile ? ' has-file' : ''}`}
+            onDragOver={handleDragOver}
+            onDragLeave={handleDragLeave}
+            onDrop={handleDrop}
+          >
+            <input
+              type="file"
+              accept="video/mp4, video/x-m4v, video/*, .mkv, .flv, .mov, .avi, .wmv"
+              ref={videoInputRef}
+              onChange={handleVideoSelect}
+              className="input"
+              id="embed-video-upload"
+              tabIndex={-1}
+              disabled={needsAuth || rcInsufficient || quotaBlocked}
+            />
 
-          {videoFile ? (
-            // Picked: the clip on the left, what happens next on the right.
-            <div className="upload-picked">
-              {videoPreviewUrl && (
-                <div className="video-preview-container">
-                  {previewError ? (
-                    <div className="video-preview-fallback">
-                      <Icon name="info" size={20} className="video-preview-fallback-icon" />
-                      <p>{t("upload.preview.cannotPreviewHevc")}</p>
-                    </div>
-                  ) : (
-                    <video
-                      src={videoPreviewUrl}
-                      controls
-                      muted
-                      playsInline
-                      className="video-preview"
-                      onError={() => setPreviewError(true)}
-                    />
-                  )}
-                </div>
-              )}
-
-              <div className='isselected-wrap'>
-                <span className="upload-picked__check"><Icon name="check" size={24} /></span>
-                <h3 className="upload-picked__title">{t("upload.select.selected")}</h3>
-                <p className="video-preview-name num">{videoFile.name}</p>
-                <div className="upload-info-note">
-                  <Icon name="cloud_upload" size={18} />
-                  <span>{t("upload.select.backgroundInfo")}</span>
-                </div>
-
-                {faultsAllowed && (
-                  <div className="upload-fault-panel v2-admin" onClick={(e) => e.stopPropagation()}>
-                    <b className="upload-fault-panel__title"><Icon name="science" size={18} /> Upload test mode</b>
-
-                    <label className="v2-check upload-fault-panel__row">
-                      <input
-                        type="checkbox"
-                        checked={!!faults.blockPatch}
-                        onChange={(e) => applyFault({ blockPatch: e.target.checked })}
+            {videoFile ? (
+              // Picked: the clip on the left, what happens next on the right.
+              <div className="upload-picked">
+                {videoPreviewUrl && (
+                  <div className="video-preview-container">
+                    {previewError ? (
+                      <div className="video-preview-fallback">
+                        <Icon name="info" size={20} className="video-preview-fallback-icon" />
+                        <p>{t("upload.preview.cannotPreviewHevc")}</p>
+                      </div>
+                    ) : (
+                      <video
+                        src={videoPreviewUrl}
+                        controls
+                        muted
+                        playsInline
+                        className="video-preview"
+                        onError={() => setPreviewError(true)}
                       />
-                      <span>Block resumable (PATCH) — simulates the carrier that eats TUS. Expect: watchdog trips, &ldquo;switching to a more compatible method&rdquo;, chunked fallback takes over.</span>
-                    </label>
-
-                    <label className="v2-check upload-fault-panel__row">
-                      <input
-                        type="checkbox"
-                        checked={!!faults.blackholeChunks}
-                        onChange={(e) => applyFault({ blackholeChunks: e.target.checked })}
-                      />
-                      <span>Black-hole the chunk protocol — the reported bug. Swallows the session <em>create</em> POST too, not just the data chunks. Expect: &ldquo;Starting upload…&rdquo;, ~50s of &ldquo;Connection unstable — retrying… (n/3)&rdquo;, then it gives up on chunks and <strong>the single-request last resort takes over and finishes the upload</strong>. Before the fix, create had no deadline at all and the bar sat at 0% forever with nothing on screen.</span>
-                    </label>
-
-                    <label className="v2-check upload-fault-panel__row">
-                      <input
-                        type="checkbox"
-                        checked={!!faults.blackholeSimple}
-                        onChange={(e) => applyFault({ blackholeSimple: e.target.checked })}
-                      />
-                      <span>Black-hole the single-request fallback too — total blackout, every transport dead. Only useful with the box above ticked. Expect: all three tiers tried in order, then a clean <em>Request timed out</em> failure. Nothing can upload under this by construction; it verifies we FAIL LOUDLY rather than hang.</span>
-                    </label>
-
-                    <label className="v2-check upload-fault-panel__row">
-                      <input
-                        type="checkbox"
-                        checked={faults.chunkFailRate > 0}
-                        onChange={(e) => applyFault({ chunkFailRate: e.target.checked ? 0.5 : 0 })}
-                      />
-                      <span>Flaky link — drop 50% of chunks. Expect: retries + /status resync, upload still completes.</span>
-                    </label>
-
-                    <label className="v2-check upload-fault-panel__row">
-                      <input
-                        type="checkbox"
-                        checked={!!faults.forceWeakLink}
-                        onChange={(e) => applyFault({ forceWeakLink: e.target.checked })}
-                      />
-                      <span>Weak-link profile — pretend the phone reports a thin uplink. Expect: the chunked path switches to <strong>256KB chunks across 5 parallel POSTs</strong> instead of one at a time (watch the Network tab: five <code>/upload/chunk</code> in flight together). This does <em>not</em> slow anything down; it selects the profile that a real mobile link would get, which is otherwise unreachable on a healthy line. Tick <em>Flaky link</em> too to also exercise retry + resync with several workers running.</span>
-                    </label>
-
-                    <p className="upload-fault-panel__note">
-                      Tick the first two together to reproduce the exact user report — it should now RECOVER via the
-                      single-request tier instead of hanging. Add the third for a total blackout. Clears when the tab closes.
-                      <br />
-                      These simulate 100% loss, not a slow link: under a black-hole nothing gets through no matter how
-                      long you wait, so &ldquo;upload anyway, just slowly&rdquo; is only meaningful for the flaky/throttled cases below.
-                      <br />
-                      For a genuinely SLOW upload (the 408s), DevTools throttling does <strong>not</strong> work —
-                      browser throttling is request-level, so the request body already went out at full speed.
-                      Throttle the socket instead: <code>sudo scripts/throttle-upload.sh on 50kbit</code> on your own machine.
-                    </p>
+                    )}
                   </div>
                 )}
 
-                {/* The way on sits right beside Replace, not only in the action rows
-                    above and below: with a file picked, this box is where people look,
-                    and "Replace Video" alone read as the only thing to do next. */}
-                <div className="button-group button-group--row">
-                  <Button variant="secondary" size={44} icon="swap_horiz" onClick={openPicker}>
-                    {t("upload.select.replace")}
-                  </Button>
-                  {/* Open the picked clip in the editor, already on the timeline: a Short
-                      in the shorts editor, a normal video as a landscape project (up to
-                      10 minutes). A render posted from there replaces this file. */}
-                  {fromStories && FEATURE_EDITOR && (
-                    <Button
-                      variant="secondary"
-                      size={44}
-                      icon="content_cut"
-                      onClick={() => window.dispatchEvent(new CustomEvent('open-shorts-editor', { detail: { file: videoFile } }))}
-                    >
-                      {t("upload.select.editVideo")}
-                    </Button>
-                  )}
-                  {!fromStories && FEATURE_EDITOR && (
-                    <Button
-                      variant="secondary"
-                      size={44}
-                      icon="content_cut"
-                      disabled={videoDuration > EDITOR_VIDEO_MAX_SEC + 1}
-                      trailing={landscapeLocked ? <ProLockBadge /> : undefined}
-                      title={videoDuration > EDITOR_VIDEO_MAX_SEC + 1 ? t('editorFormat.editorTooLong', { minutes: EDITOR_VIDEO_MAX_SEC / 60 }) : undefined}
-                      onClick={() => window.dispatchEvent(new CustomEvent('open-video-editor', { detail: { file: videoFile } }))}
-                    >
-                      {t("upload.select.editVideo")}
-                    </Button>
-                  )}
-                  <Button variant="inverse" size={44} next onClick={uploadVideo} disabled={quotaBlocked}>
-                    {t("upload.select.proceed")}
-                  </Button>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className="content">
-              {(authChecking || rcChecking) ? (
-                spinner
-              ) : rcInsufficient ? (
-                // Not enough Resource Credits to publish: say so, and why on request.
-                <div className="threespeak-auth-gate is-blocked">
-                  <span className="upload-gate__icon is-accent"><Icon name="bolt" size={24} fill /></span>
-                  <b className="upload-gate__title">{t('upload.select.iconTitleNoRc')}</b>
-                  <p className="formats">
-                    <Trans i18nKey="upload.select.noRc" components={{ b: <strong /> }} />
-                  </p>
-                  <Button variant="secondary" size={44} icon="help" onClick={() => setRcModalOpen(true)}>
-                    {t("upload.select.whyCantUpload")}
-                  </Button>
-                </div>
-              ) : needsAuth ? (
-                // 35b: authorize @threespeak first, once.
-                <div className="threespeak-auth-gate">
-                  <span className="upload-gate__icon"><Icon name="verified_user" size={24} /></span>
-                  <b className="upload-gate__title">{t('upload.select.iconTitleNeedsAuth')}</b>
-                  <p className="formats">
-                    <Trans i18nKey="upload.select.needsAuth" components={{ b: <strong /> }} />
-                  </p>
-                  <Button variant="cyan" size={48} trailing="key" className="is-next upload-gate__btn" onClick={handleAuthorize} disabled={authorizing} loading={authorizing}>
-                    {authorizing ? t('upload.select.authorizing') : t('upload.select.authorize')}
-                  </Button>
-                </div>
-              ) : (
-                <>
-                  <div
-                    className="icon"
-                    onClick={() => {
-                      if (rcInsufficient) { setRcModalOpen(true); return; }
-                      if (!needsAuth) openPicker();
-                    }}
-                    title={t('upload.select.iconTitle')}
-                  >
-                    <Icon name="upload" size={32} />
+                <div className='isselected-wrap'>
+                  <span className="upload-picked__check"><Icon name="check" size={24} /></span>
+                  <h3 className="upload-picked__title">{t("upload.select.selectedNext")}</h3>
+                  <p className="video-preview-name num">{videoFile.name}</p>
+                  <div className="upload-info-note">
+                    <Icon name="cloud_upload" size={18} />
+                    <span>{t("upload.select.backgroundInfo")}</span>
                   </div>
 
-                  <div className="text">
-                    <h3 className="title">{isMobile ? t("upload.select.pickOrRecord") : t("upload.select.chooseFile")}</h3>
-                    {!isMobile && (
-                      <p className="formats drag-hint">{t("upload.select.dragHint")}</p>
-                    )}
-                    <p className="formats">
-                      {t("upload.select.formats")}
-                    </p>
-                  </div>
+                  {faultsAllowed && (
+                    <div className="upload-fault-panel v2-admin" onClick={(e) => e.stopPropagation()}>
+                      <b className="upload-fault-panel__title"><Icon name="science" size={18} /> Upload test mode</b>
 
-                  {/* What the file has to be (35b checks): the Shorts rules, and the
-                      last file refused here. */}
-                  {(fromStories || rejected) && (
-                    <div className="upload-checks">
-                      {fromStories && (
-                        <div className="upload-check is-info">
-                          <Icon name="screen_rotation" size={18} />
-                          <span className="formats short-hint">{t("upload.select.shortHint", { max: shortsMaxDurationLabel() })}</span>
-                        </div>
-                      )}
-                      {rejected && (
-                        <div className="upload-check is-error">
-                          <Icon name="error" size={18} />
-                          <span>{rejected}</span>
-                        </div>
-                      )}
+                      <label className="v2-check upload-fault-panel__row">
+                        <input
+                          type="checkbox"
+                          checked={!!faults.blockPatch}
+                          onChange={(e) => applyFault({ blockPatch: e.target.checked })}
+                        />
+                        <span>Block resumable (PATCH) — simulates the carrier that eats TUS. Expect: watchdog trips, &ldquo;switching to a more compatible method&rdquo;, chunked fallback takes over.</span>
+                      </label>
+
+                      <label className="v2-check upload-fault-panel__row">
+                        <input
+                          type="checkbox"
+                          checked={!!faults.blackholeChunks}
+                          onChange={(e) => applyFault({ blackholeChunks: e.target.checked })}
+                        />
+                        <span>Black-hole the chunk protocol — the reported bug. Swallows the session <em>create</em> POST too, not just the data chunks. Expect: &ldquo;Starting upload…&rdquo;, ~50s of &ldquo;Connection unstable — retrying… (n/3)&rdquo;, then it gives up on chunks and <strong>the single-request last resort takes over and finishes the upload</strong>. Before the fix, create had no deadline at all and the bar sat at 0% forever with nothing on screen.</span>
+                      </label>
+
+                      <label className="v2-check upload-fault-panel__row">
+                        <input
+                          type="checkbox"
+                          checked={!!faults.blackholeSimple}
+                          onChange={(e) => applyFault({ blackholeSimple: e.target.checked })}
+                        />
+                        <span>Black-hole the single-request fallback too — total blackout, every transport dead. Only useful with the box above ticked. Expect: all three tiers tried in order, then a clean <em>Request timed out</em> failure. Nothing can upload under this by construction; it verifies we FAIL LOUDLY rather than hang.</span>
+                      </label>
+
+                      <label className="v2-check upload-fault-panel__row">
+                        <input
+                          type="checkbox"
+                          checked={faults.chunkFailRate > 0}
+                          onChange={(e) => applyFault({ chunkFailRate: e.target.checked ? 0.5 : 0 })}
+                        />
+                        <span>Flaky link — drop 50% of chunks. Expect: retries + /status resync, upload still completes.</span>
+                      </label>
+
+                      <label className="v2-check upload-fault-panel__row">
+                        <input
+                          type="checkbox"
+                          checked={!!faults.forceWeakLink}
+                          onChange={(e) => applyFault({ forceWeakLink: e.target.checked })}
+                        />
+                        <span>Weak-link profile — pretend the phone reports a thin uplink. Expect: the chunked path switches to <strong>256KB chunks across 5 parallel POSTs</strong> instead of one at a time (watch the Network tab: five <code>/upload/chunk</code> in flight together). This does <em>not</em> slow anything down; it selects the profile that a real mobile link would get, which is otherwise unreachable on a healthy line. Tick <em>Flaky link</em> too to also exercise retry + resync with several workers running.</span>
+                      </label>
+
+                      <p className="upload-fault-panel__note">
+                        Tick the first two together to reproduce the exact user report — it should now RECOVER via the
+                        single-request tier instead of hanging. Add the third for a total blackout. Clears when the tab closes.
+                        <br />
+                        These simulate 100% loss, not a slow link: under a black-hole nothing gets through no matter how
+                        long you wait, so &ldquo;upload anyway, just slowly&rdquo; is only meaningful for the flaky/throttled cases below.
+                        <br />
+                        For a genuinely SLOW upload (the 408s), DevTools throttling does <strong>not</strong> work —
+                        browser throttling is request-level, so the request body already went out at full speed.
+                        Throttle the socket instead: <code>sudo scripts/throttle-upload.sh on 50kbit</code> on your own machine.
+                      </p>
                     </div>
                   )}
 
-                  {loading ? spinner : (cameraRecordEnabledFor(faultUser) && isMobile && isChromium()) ? (
-                    // Mobile + Chromium only (Web Speech API): record straight from
-                    // the front camera with a voice-driven teleprompter, or pick a file.
-                    <div className="button-group">
-                      <Button variant="inverse" size={48} icon="video_library" onClick={openPicker} disabled={quotaBlocked}>
-                        {t("upload.select.selectVideo")}
-                      </Button>
+                  {/* The way on sits right beside Replace, not only in the action rows
+                      above and below: with a file picked, this box is where people look,
+                      and "Replace Video" alone read as the only thing to do next. */}
+                  <div className="button-group button-group--row">
+                    <Button variant="secondary" size={44} icon="swap_horiz" onClick={openPicker}>
+                      {t("upload.select.replace")}
+                    </Button>
+                    {/* Open the picked clip in the editor, already on the timeline: a Short
+                        in the shorts editor, a normal video as a landscape project (up to
+                        10 minutes). A render posted from there replaces this file. */}
+                    {fromStories && FEATURE_EDITOR && (
                       <Button
                         variant="secondary"
-                        size={48}
-                        icon="videocam"
-                        disabled={quotaBlocked}
-                        onClick={() => navigate(fromStories ? `/embed-studio/record?from=${isStory ? 'story' : 'stories'}` : '/embed-studio/record')}
-                        trailing={<StatusPill tone="cyan">{t("upload.select.beta")}</StatusPill>}
+                        size={44}
+                        icon="content_cut"
+                        onClick={() => window.dispatchEvent(new CustomEvent('open-shorts-editor', { detail: { file: videoFile } }))}
                       >
-                        {t("upload.select.selfieTeleprompter")}
+                        {t("upload.select.editVideo")}
                       </Button>
-                    </div>
-                  ) : (
-                    <Button variant="inverse" size={48} icon="video_library" onClick={openPicker} disabled={quotaBlocked}>
-                      {isMobile ? t("upload.select.selectVideo") : t("upload.select.browseFiles")}
+                    )}
+                    {!fromStories && FEATURE_EDITOR && (
+                      <Button
+                        variant="secondary"
+                        size={44}
+                        icon="content_cut"
+                        disabled={videoDuration > EDITOR_VIDEO_MAX_SEC + 1}
+                        trailing={landscapeLocked ? <ProLockBadge /> : undefined}
+                        title={videoDuration > EDITOR_VIDEO_MAX_SEC + 1 ? t('editorFormat.editorTooLong', { minutes: EDITOR_VIDEO_MAX_SEC / 60 }) : undefined}
+                        onClick={() => window.dispatchEvent(new CustomEvent('open-video-editor', { detail: { file: videoFile } }))}
+                      >
+                        {t("upload.select.editVideo")}
+                      </Button>
+                    )}
+                    <Button variant="inverse" size={44} next onClick={uploadVideo} disabled={quotaBlocked}>
+                      {t('upload.details.nextStep', { step: t('upload.steps.addDetails') })}
                     </Button>
-                  )}
-
-                  {/* ▶️ Import from the creator's own verified YouTube / TikTok. The mode
-                      makes the import page offer only what fits this uploader:
-                      Shorts → YouTube Shorts + TikTok, videos → YouTube videos + streams.
-                      Only shown with a verified link to a platform that fits the mode. */}
-                  {VIDEO_IMPORT_ENABLED && canImport && (
-                    <Button
-                      variant="secondary"
-                      size={44}
-                      icon="download"
-                      disabled={quotaBlocked}
-                      className="yt-import-entry"
-                      onClick={() => navigate(`/import?mode=${fromStories ? 'shorts' : 'videos'}`)}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="content">
+                {(authChecking || rcChecking) ? (
+                  spinner
+                ) : rcInsufficient ? (
+                  // Not enough Resource Credits to publish: say so, and why on request.
+                  <div className="threespeak-auth-gate is-blocked">
+                    <span className="upload-gate__icon is-accent"><Icon name="bolt" size={24} fill /></span>
+                    <b className="upload-gate__title">{t('upload.select.iconTitleNoRc')}</b>
+                    <p className="formats">
+                      <Trans i18nKey="upload.select.noRc" components={{ b: <strong /> }} />
+                    </p>
+                    <Button variant="secondary" size={44} icon="help" onClick={() => setRcModalOpen(true)}>
+                      {t("upload.select.whyCantUpload")}
+                    </Button>
+                  </div>
+                ) : needsAuth ? (
+                  // 35b: authorize @threespeak first, once.
+                  <div className="threespeak-auth-gate">
+                    <span className="upload-gate__icon"><Icon name="verified_user" size={24} /></span>
+                    <b className="upload-gate__title">{t('upload.select.iconTitleNeedsAuth')}</b>
+                    <p className="formats">
+                      <Trans i18nKey="upload.select.needsAuth" components={{ b: <strong /> }} />
+                    </p>
+                    <Button variant="cyan" size={48} trailing="key" className="is-next upload-gate__btn" onClick={handleAuthorize} disabled={authorizing} loading={authorizing}>
+                      {authorizing ? t('upload.select.authorizing') : t('upload.select.authorize')}
+                    </Button>
+                  </div>
+                ) : (
+                  <>
+                    <div
+                      className="icon"
+                      onClick={() => {
+                        if (rcInsufficient) { setRcModalOpen(true); return; }
+                        if (!needsAuth) openPicker();
+                      }}
+                      title={t('upload.select.iconTitle')}
                     >
-                      {t('ytimport.entry')}
-                    </Button>
-                  )}
-                </>
-              )}
-            </div>
-          )}
+                      <Icon name="upload" size={32} />
+                    </div>
+
+                    <div className="text">
+                      <h3 className="title">{isMobile ? t(`upload.select.pickOrRecordAs.${mode}`) : t(`upload.select.chooseFileAs.${mode}`)}</h3>
+                      {!isMobile && (
+                        <p className="formats drag-hint">{t(`upload.select.dragHintAs.${mode}`)}</p>
+                      )}
+                      <p className="formats">
+                        {t("upload.select.formats")}
+                      </p>
+                    </div>
+
+                    {/* What the file has to be (35b checks): the Shorts rules, and the
+                        last file refused here. */}
+                    {(fromStories || rejected) && (
+                      <div className="upload-checks">
+                        {fromStories && (
+                          <div className="upload-check is-info">
+                            <Icon name="screen_rotation" size={18} />
+                            <span className="formats short-hint">{t("upload.select.shortHint", { max: shortsMaxDurationLabel() })}</span>
+                          </div>
+                        )}
+                        {rejected && (
+                          <div className="upload-check is-error">
+                            <Icon name="error" size={18} />
+                            <span>{rejected}</span>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {loading ? spinner : (cameraRecordEnabledFor(faultUser) && isMobile && isChromium()) ? (
+                      // Mobile + Chromium only (Web Speech API): record straight from
+                      // the front camera with a voice-driven teleprompter, or pick a file.
+                      <div className="button-group">
+                        <Button variant="inverse" size={48} icon="video_library" onClick={openPicker} disabled={quotaBlocked}>
+                          {t(`upload.select.selectFileAs.${mode}`)}
+                        </Button>
+                        <Button
+                          variant="secondary"
+                          size={48}
+                          icon="videocam"
+                          disabled={quotaBlocked}
+                          onClick={() => navigate(fromStories ? `/embed-studio/record?from=${isStory ? 'story' : 'stories'}` : '/embed-studio/record')}
+                          trailing={<StatusPill tone="cyan">{t("upload.select.beta")}</StatusPill>}
+                        >
+                          {t("upload.select.selfieTeleprompter")}
+                        </Button>
+                      </div>
+                    ) : (
+                      <Button variant="inverse" size={48} icon="video_library" onClick={openPicker} disabled={quotaBlocked}>
+                        {isMobile ? t(`upload.select.selectFileAs.${mode}`) : t("upload.select.browseFiles")}
+                      </Button>
+                    )}
+
+                    {/* ▶️ Import from the creator's own verified YouTube / TikTok. The mode
+                        makes the import page offer only what fits this uploader:
+                        Shorts → YouTube Shorts + TikTok, videos → YouTube videos + streams.
+                        Only shown with a verified link to a platform that fits the mode. */}
+                    {VIDEO_IMPORT_ENABLED && canImport && (
+                      <Button
+                        variant="secondary"
+                        size={44}
+                        icon="download"
+                        disabled={quotaBlocked}
+                        className="yt-import-entry"
+                        onClick={() => navigate(`/import?mode=${fromStories ? 'shorts' : 'videos'}`)}
+                      >
+                        {t('ytimport.entry')}
+                      </Button>
+                    )}
+                  </>
+                )}
+              </div>
+            )}
+          </div>
         </div>
-      </div>
-      <StepActions placement="bottom" {...actions} />
+        <StepActions placement="bottom" {...actions} />
+      </>)}
 
       <RcInsufficientModal
         isOpen={rcModalOpen}

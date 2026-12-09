@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { HangoutsProvider, RoomLobby } from '@snapie/hangouts-react';
+import { HangoutsProvider, RoomLobby, canBroadcast, isInAppBrowser } from '@snapie/hangouts-react';
 import '@snapie/hangouts-react/src/styles/hangouts.css';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useAioha } from '@aioha/react-ui';
@@ -14,6 +14,7 @@ import { defaultEndpoint, pickLeastLoadedEndpoint, fetchAllEndpoints, findRoomEn
 import { streamViewerPath } from '../utils/openpodUtils';
 import { postOpenPodAnnouncement, setPendingAnnouncement, setAnnounceConfig, getAnnounceConfig } from '../utils/openpodAnnounce';
 import AnnounceOptions from '../components/openpods/AnnounceOptions';
+import LiveModePicker from '../components/openpods/LiveModePicker';
 import MarkdownComposer from '../components/studio/MarkdownComposer';
 import { StreamTemplatesPanel, SaveAsTemplate, TemplatePicker } from '../components/openpods/StreamTemplates';
 import { applyTemplateToSetup } from '../utils/streamTemplates';
@@ -103,7 +104,8 @@ export default function OpenPods() {
   }), [user]);
   const navigate = useNavigate();
   const location = useLocation();
-  // A create request from a menu item ("Group chat" / "Start stream").
+  // A create request: the Create menu's "Go live", or an old link that names a
+  // mode (?mode=standalone / ?mode=conference).
   //
   // REACTIVE, not read-once: clicking one of those while already on /openpods
   // changes the URL but does NOT remount this page, so a ref captured at mount
@@ -312,11 +314,19 @@ export default function OpenPods() {
   // `allowGuestBrowse` / `guestFallback` handle the /listen flow). A hangouts
   // `sessionToken` — handed over from the user's 3Speak wallet session — simply
   // unlocks hosting and speaking on top of that. We never block on it.
+  // What the form creates: a solo stream ('standalone') or a group chat
+  // ('conference'). The Create menu has one "Go live" entry, so with no mode
+  // asked for it is a stream, and the Solo / Group picker above the form
+  // switches it. A browser that cannot broadcast (an in-app browser, no
+  // camera API) only gets group chats, as the SDK form decides too.
+  const cannotBroadcast = useMemo(() => isInAppBrowser() || !canBroadcast(), []);
+  const liveMode = !OPENPODS_STANDALONE || cannotBroadcast ? 'conference' : (createReq.mode ?? 'standalone');
+  const canHost = OPENPODS_STANDALONE && authenticated && !!user && openpodsEnabledFor(user);
+  const setLiveMode = (mode) => setCreateReq((r) => ({ ...r, open: true, mode, seq: r.seq + 1 }));
   // Stream Studio tabs: "New stream" (the create form below) and "Templates"
   // (saved setups that go live from OBS). URL-synced (?tab=templates) so links
-  // and the back button work. Streams only: a group-chat entry gets no tabs.
-  const studioTabs = OPENPODS_STANDALONE && authenticated && !!user && openpodsEnabledFor(user)
-    && createReq.mode !== 'conference';
+  // and the back button work. Streams only: a group chat gets no tabs.
+  const studioTabs = canHost && liveMode === 'standalone';
   const tab = studioTabs && new URLSearchParams(location.search).get('tab') === 'templates' ? 'templates' : 'new';
   // A stream template in the BROWSER studio (no OBS): load it into the New
   // stream form and remount the form (the `seq` in RoomLobby's key) so it reads
@@ -357,6 +367,12 @@ export default function OpenPods() {
         </header>
       )}
 
+      {/* Solo or Group, before anything else in the form (needs the hangouts
+          session the form itself waits for). */}
+      {canHost && !cannotBroadcast && !!sessionToken && tab === 'new' && (
+        <LiveModePicker value={liveMode} onChange={setLiveMode} />
+      )}
+
       {tab === 'templates' ? (
         <div className="openpods-studio-panel">
           <StreamTemplatesPanel token={sessionToken} user={user} isPremium={isPremium} premiumKnown={!!premiumStatus} onUse={loadTemplate} />
@@ -382,7 +398,7 @@ export default function OpenPods() {
         pro={hhPro}
       >
         <RoomLobby
-          key={`create-${createReq.mode ?? 'any'}-${createReq.seq}`}
+          key={`create-${liveMode}-${createReq.seq}`}
           /* "Go Live" links to /openpods?create=1 — open the create form
              straight away instead of making the host find the button. The
              dialog itself stays gated on being authenticated, so it appears
@@ -392,7 +408,7 @@ export default function OpenPods() {
              any later return to this page (closing the studio, a dropped
              connection) must not re-open the create form on top of the lobby. */
           defaultCreateOpen={createReq.open}
-          defaultMode={createReq.mode}
+          defaultMode={liveMode}
           onJoinRoom={handleJoinRoom}
           onRoomCreated={handleRoomCreated}
           fetchRooms={fetchAllRooms}
@@ -425,7 +441,7 @@ export default function OpenPods() {
           ) : undefined}
           /* Streams go through the form step by step (Basics, Details,
              Boosts & sharing, Go live); group chats keep the single page. */
-          stepped={createReq.mode !== 'conference'}
+          stepped={liveMode !== 'conference'}
           /* The whole form in the site language (live.createForm). */
           labels={createForm.labels}
           upsellPerks={createForm.perks}

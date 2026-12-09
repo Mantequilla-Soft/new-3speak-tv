@@ -102,6 +102,7 @@
     "title": "Je, una YouTube au chaneli nyingine?",
     "body": "Unganisha wasifu wako wa mitandao ya kijamii na akaunti yako ya 3Speak na uingize maudhui yako kutoka huko.",
     "note": "Unaweza kutenganisha wasifu wakati wowote kwenye Mipangilio.",
+    "noteEditProfile": "Unaweza kutenganisha wasifu wakati wowote katika Hariri wasifu, chini ya Viungo na malipo.",
     "link": "Unganisha wasifu"
   },
   "emojiGif": {
@@ -195,7 +196,13 @@
     "subtitle": "Picha, jina na bio yako huonekana kwenye wasifu wako na karibu na kila kitu unachochapisha.",
     "loading": "Inapakia wasifu wako…",
     "fineprint": "Huhifadhiwa kwenye akaunti yako ya Hive, kwa hivyo kila programu ya Hive inaonyesha wasifu ule ule.",
-    "saveChanges": "Hifadhi mabadiliko"
+    "saveChanges": "Hifadhi mabadiliko",
+    "linksTitle": "Viungo na malipo",
+    "linksNote": "Wasifu wako uliounganishwa, kurasa za usaidizi na anwani ya Lightning. Kila kimoja huhifadhiwa peke yake, si kwa Hifadhi mabadiliko.",
+    "tabs": {
+      "profile": "Wasifu",
+      "linked": "Wasifu uliounganishwa"
+    }
   },
   "profileFields": {
     "chooseImage": "Tafadhali chagua faili ya picha",

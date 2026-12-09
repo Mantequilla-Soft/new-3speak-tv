@@ -102,6 +102,7 @@
     "title": "Tens YouTube ou outros canais?",
     "body": "Liga os teus perfis de redes sociais à tua conta 3Speak e importa o teu conteúdo a partir deles.",
     "note": "Podes desligar um perfil a qualquer momento nas Definições.",
+    "noteEditProfile": "Você pode desvincular um perfil quando quiser em Editar perfil, em Links e pagamentos.",
     "link": "Ligar perfis"
   },
   "emojiGif": {
@@ -195,7 +196,13 @@
     "subtitle": "Sua foto, nome e bio aparecem no seu perfil e ao lado de tudo o que você publica.",
     "loading": "Carregando seu perfil…",
     "fineprint": "Salvo na sua conta da Hive, então todos os apps da Hive mostram o mesmo perfil.",
-    "saveChanges": "Salvar alterações"
+    "saveChanges": "Salvar alterações",
+    "linksTitle": "Links e pagamentos",
+    "linksNote": "Seus perfis vinculados, páginas de apoio e endereço Lightning. Cada um é salvo separadamente, não com Salvar alterações.",
+    "tabs": {
+      "profile": "Perfil",
+      "linked": "Perfis vinculados"
+    }
   },
   "profileFields": {
     "chooseImage": "Escolha um arquivo de imagem",

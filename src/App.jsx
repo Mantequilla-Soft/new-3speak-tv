@@ -7,7 +7,6 @@ import "./App.css";
 import Nav from "./components/nav/Nav";
 import { useState } from "react";
 import HomeGrouped from "./page/HomeGrouped";
-// KeyChainLogin replaced by LoginRedirect (opens aioha modal)
 import { useAppStore } from "./lib/store";
 import { useSupportBlock } from "./lib/supportBlockStore";
 import { blockIfUploadsPaused, uploadRoute } from "./lib/uploadsPaused";
@@ -37,9 +36,9 @@ import { fetchPlaySource } from "./lib/videoData";
 import { useQueryClient } from "@tanstack/react-query";
 import RouteTitle from "./components/RouteTitle";
 import ResumeLastPage from "./components/ResumeLastPage";
+import { SettingsRoute } from "./components/SettingsModal/SettingsLink";
 import GlobalPullToRefresh from "./components/PullToRefresh/GlobalPullToRefresh";
 import RouteFallback from "./components/RouteFallback";
-// import TestingLogin from "./page/Login/TestingLogin";
 import { Toaster } from 'sonner';
 import { toastIn } from './utils/toast';
 import { useTranslation } from 'react-i18next';
@@ -83,7 +82,6 @@ const Audio = lazyRoute(() => import("./page/Audio"), "./page/Audio");
 const AudioPost = lazyRoute(() => import("./page/AudioPost"), "./page/AudioPost");
 const Downloads = lazyRoute(() => import("./page/Downloads"), "./page/Downloads");
 const SoundPage = lazyRoute(() => import("./page/SoundPage"), "./page/SoundPage");
-const AuthCallback = lazyRoute(() => import("./page/Login/AuthCallback"), "./page/Login/AuthCallback");
 const ChatPage = lazyRoute(() => import("./components/Chat/ChatPage"), "./components/Chat/ChatPage");
 const CommunityPage = lazyRoute(() => import("./components/Communities/CommunityPage"), "./components/Communities/CommunityPage");
 const Groups = lazyRoute(() => import("./page/Groups"), "./page/Groups");
@@ -93,8 +91,6 @@ const TopicBrowse = lazyRoute(() => import("./page/TopicBrowse"), "./page/TopicB
 const ShareEarn = lazyRoute(() => import("./page/ShareEarn"), "./page/ShareEarn");
 const Witnesses = lazyRoute(() => import("./page/Witnesses"), "./page/Witnesses");
 const DraftStudio = lazyRoute(() => import("./components/studio/DraftStudio"), "./components/studio/DraftStudio");
-const EditScheduledPost = lazyRoute(() => import("./page/EditScheduledPost"), "./page/EditScheduledPost");
-const EditVideo = lazyRoute(() => import("./page/EditVideo"), "./page/EditVideo");
 const EgressStream = lazyRoute(() => import("./page/EgressStream"), "./page/EgressStream");
 const EmbedCameraRecord = lazyRoute(() => import("./components/embed-studio/EmbedCameraRecord"), "./components/embed-studio/EmbedCameraRecord");
 const EmbedDetails = lazyRoute(() => import("./components/embed-studio/EmbedDetails"), "./components/embed-studio/EmbedDetails");
@@ -113,10 +109,6 @@ function OldImportRedirect() {
   const { search } = useLocation();
   return <Navigate to={`/import${search}`} replace />;
 }
-const Feed = lazyRoute(() => import("./components/Feed/Feed"), "./components/Feed/Feed");
-const FirstUploads = lazyRoute(() => import("./page/FirstUploads"), "./page/FirstUploads");
-const FollowFeed = lazyRoute(() => import("./page/FollowFeed"), "./page/FollowFeed");
-const HiveImageUploader = lazyRoute(() => import("./page/HiveImageUploader"), "./page/HiveImageUploader");
 const Leaderboard = lazyRoute(() => import("./page/Leaderboard"), "./page/Leaderboard");
 const Recap = lazyRoute(() => import("./page/Recap"), "./page/Recap");
 const Galaxy = lazyRoute(() => import("./page/Galaxy"), "./page/Galaxy");
@@ -124,13 +116,10 @@ const InvitePage = lazyRoute(() => import("./page/Invite/InvitePage"), "./page/I
 import InvitePopup from "./components/InvitePopup/InvitePopup";
 import InstallAppPrompt from "./components/InstallAppPrompt/InstallAppPrompt";
 import StartPrompt from "./components/StartPrompt/StartPrompt";
-const InviteLinks = lazyRoute(() => import("./page/Invite/InviteLinks"), "./page/Invite/InviteLinks");
 const Advertise = lazyRoute(() => import("./page/Advertise"), "./page/Advertise");
 const Legal = lazyRoute(() => import("./page/Legal"), "./page/Legal");
-const LoginNew = lazyRoute(() => import("./page/Login/LoginNew"), "./page/Login/LoginNew");
 const ManteAuthCallback = lazyRoute(() => import("./page/Login/ManteAuthCallback"), "./page/Login/ManteAuthCallback");
 const TipPopup = lazyRoute(() => import("./page/TipPopup"), "./page/TipPopup");
-const NewVideos = lazyRoute(() => import("./page/NewVideos"), "./page/NewVideos");
 const Notifications = lazyRoute(() => import("./page/Notifications"), "./page/Notifications");
 const OpenPodPublish = lazyRoute(() => import("./page/OpenPodPublish"), "./page/OpenPodPublish");
 const OpenPods = lazyRoute(() => import("./page/OpenPods"), "./page/OpenPods");
@@ -138,9 +127,7 @@ const OpenPods = lazyRoute(() => import("./page/OpenPods"), "./page/OpenPods");
 const Live = lazyRoute(() => import("./page/Live"), "./page/Live");
 const PlaylistView = lazyRoute(() => import("./page/PlaylistView"), "./page/PlaylistView");
 const PostView = lazyRoute(() => import("./page/PostView"), "./page/PostView");
-const ProfileModal = lazyRoute(() => import("./components/modal/ProfileModal"), "./components/modal/ProfileModal");
-const ProfilePage = lazyRoute(() => import("./page/ProfilePage"), "./page/ProfilePage");
-// "My profile" — ProfilePage is built around a Hive account, so someone
+// "My profile": ProfilePage is built around a Hive account, so someone
 // incubating gets their own page instead of an empty channel.
 const OwnProfileRoute = lazyRoute(() => import("./components/Incubation/OwnProfileRoute"), "./components/Incubation/OwnProfileRoute");
 const Short = lazyRoute(() => import("./page/Short"), "./page/Short");
@@ -149,13 +136,9 @@ const Spotlight = lazyRoute(() => import("./page/Spotlight"), "./page/Spotlight"
 const Surf = lazyRoute(() => import("./page/Surf"), "./page/Surf");
 const TagFeed = lazyRoute(() => import("./page/TagFeed"), "./page/TagFeed");
 const ShortsChallenge = lazyRoute(() => import("./page/ShortsChallenge"), "./page/ShortsChallenge");
-const Trend = lazyRoute(() => import("./page/Trend"), "./page/Trend");
-const UploadVideo = lazyRoute(() => import("./page/UploadVideo"), "./page/UploadVideo");
 const PublishBacklog = lazyRoute(() => import("./page/PublishBacklog"), "./page/PublishBacklog");
-const UserProfilePage = lazyRoute(() => import("./components/Userprofilepage/UserProfilePage"), "./components/Userprofilepage/UserProfilePage");
-// Routes a profile URL to the Hive page or, for someone who has no Hive
-// account yet, to the incubating one. See ProfileRouter for why it wraps
-// rather than modifies UserProfilePage.
+// Routes a profile URL to the Hive page (page/ProfilePage, the same page as
+// /profile) or, for someone who has no Hive account yet, to the incubating one.
 const ProfileRouter = lazyRoute(() => import("./components/Incubation/ProfileRouter"), "./components/Incubation/ProfileRouter");
 const Wallet = lazyRoute(() => import("./page/Wallet"), "./page/Wallet");
 // /wallet with no name: the signed-in user's own wallet (keeps ?query and #hash).
@@ -165,7 +148,6 @@ const WatchStream = lazyRoute(() => import("./page/WatchStream"), "./page/WatchS
 const StreamClipsPage = lazyRoute(() => import("./page/StreamClipsPage"), "./page/StreamClipsPage");
 const StreamClipsHome = lazyRoute(() => import("./page/StreamClipsHome"), "./page/StreamClipsHome");
 const WatchedView = lazyRoute(() => import("./page/WatchedView"), "./page/WatchedView");
-const Curation = lazyRoute(() => import("./page/Curation"), "./page/Curation");
 const Translate = lazyRoute(() => import("./page/Translate/Translate"), "./page/Translate/Translate");
 
 function OpenPodModalMounter() {
@@ -216,6 +198,8 @@ import { rememberButrauthAccount } from "./utils/butrauthAccounts";
 import useCardSize from "./hooks/useCardSize";
 import useHoverPeek from "./hooks/useHoverPeek";
 import MountWhenOpened, { LazyBoundary } from "./components/common/LazyMount";
+import { FeedTabRedirect, TrendRoute, NewRoute } from "./components/FeedTabRedirect";
+import { CurationRedirect, BadgeAliasRedirect, LinksAliasRedirect } from "./components/AliasRedirects";
 
 // Kept out of the first download so the home page draws as early as it can.
 // Dialogs load when first opened (MountWhenOpened); the rest are always on the
@@ -227,7 +211,6 @@ const GlobalAudioPlayer = lazy(() => import("./components/GlobalAudioPlayer/Glob
 // "Notify me" for premieres: a toast when one the viewer asked about starts.
 const PremiereReminders = lazy(() => import("./components/Premiere/PremiereReminders"));
 const AudioUploadModal = lazy(() => import("./components/AudioUploadModal/AudioUploadModal"));
-const AddAccount_modal = lazy(() => import("./components/modal/AddAccount_modal"));
 const EditorModal = lazy(() => import("./components/modal/EditorModal"));
 // 🔒 What a free account gets instead of the landscape video editor (SDK upsell, lazy)
 const LandscapeEditorUpsell = lazy(() => import("./components/ProUpsell/LandscapeEditorUpsell"));
@@ -377,7 +360,6 @@ function App() {
   const profileNavVisible = profileMenu.shown;
 
   const [globalCloseRender, setGlobalCloseRender] = useState(false)
-  const [toggle, setToggle] = useState(false);
   const [loginModalOpen, setLoginModalOpen] = useState(false);
   const [loginIntent, setLoginIntent] = useState(null); // 'login' | 'signup' from the nav
   const [loginProof, setLoginProof] = useState(() => Math.floor(Date.now() / 1000));
@@ -514,7 +496,7 @@ function App() {
     if (!location) return;
     const path = `${location.pathname}${location.search || ''}`;
     // don't overwrite when on login or auth callback routes
-    if (path.startsWith('/login') || path.startsWith('/auth/callback') || path.startsWith('/newlogin')) return;
+    if (path.startsWith('/login') || path.startsWith('/auth/callback')) return;
     try {
       sessionStorage.setItem('preLoginPath', path);
     } catch {
@@ -674,10 +656,6 @@ function App() {
   // }
   const toggleProfileNav = profileMenu.toggle;
 
-  const toggleAddAccount = () => {
-    setToggle((prev) => !prev);
-  }
-
   // `mode` is 'login' | 'signup' from the nav buttons (opens the modal straight
   // to that action). Other callers pass no string, so intent stays null.
   const openLoginModal = (mode) => {
@@ -815,8 +793,11 @@ function App() {
         mobileOffset={{ top: 'calc(var(--nav-top-offset, 56px) + 8px)', right: '16px', left: '16px' }}
         style={{ '--width': '420px' }}
         containerAriaLabel={t('app.toastsRegion')}
-        expand
-        visibleToasts={4}
+        /* Toasts that arrive together stack as a deck (owner 2026-12-08): the
+           newest in front, two more peeking out under it, the whole stack
+           spreading out on hover or a tap. Offers further back wait their turn
+           and are in the bell meanwhile (utils/offerToast.js). */
+        visibleToasts={3}
         gap={8}
         closeButton
         swipeDirections={['top', 'left', 'right']}
@@ -874,8 +855,12 @@ function App() {
             <BlacklistGate>
             <Routes>
               <Route path="/" element={<HomeGrouped />} />
-              <Route path="/home-feed" element={<Feed />} />
-              <Route path="/follow-feed" element={<FollowFeed />} />
+              {/* The standalone feed pages were the Home tabs again: they open the tab. */}
+              <Route path="/home-feed" element={<FeedTabRedirect tab="home" />} />
+              <Route path="/follow-feed" element={<FeedTabRedirect tab="following" />} />
+              <Route path="/new" element={<NewRoute />} />
+              <Route path="/firstupload" element={<FeedTabRedirect tab="new" />} />
+              <Route path="/trend" element={<TrendRoute />} />
               <Route path="/watch" element={<LegacyWatchRedirect />} />
               {/* Live OpenPods stream at /watch/<roomName> (path param, distinct
                   from the ?v= VOD route above). */}
@@ -892,10 +877,11 @@ function App() {
               <Route path="/egress-stream" element={<EgressStream />} />
               <Route path="/notifications" element={<Notifications />} />
               <Route path="/post/:author/:permlink" element={<PostView />} />
-              <Route path="/upload" element={uploadRoute(<UploadVideo />)} />
+              {/* The old upload chooser: the Create menu and the uploader's own
+                  Video / Short / Story switch replaced it. */}
+              <Route path="/upload" element={<Navigate to="/embed-studio" replace />} />
               {/* Publish the backlog someone made before they had a Hive account. */}
               <Route path="/publish-backlog" element={<PublishBacklog />} />
-              <Route path="/firstupload" element={<FirstUploads />} />
               {VIDEO_IMPORT_ENABLED && <Route path="/import" element={uploadRoute(<YoutubeImportPage />)} />}
               {/* The importer's old address (until 2026-11-15): links keep working, query included. */}
               {VIDEO_IMPORT_ENABLED && <Route path="/youtube-import" element={<OldImportRedirect />} />}
@@ -905,24 +891,21 @@ function App() {
               <Route path="/memberships" element={<Memberships />} />
               <Route path="/narrate" element={<Narrate />} />
               <Route path="/narrate/:permlink" element={<Narrate />} />
-              <Route path="/trend" element={<Trend />} />
               <Route path="/discover" element={<Discover />} />
               <Route path="/topic/:slug" element={<TopicBrowse />} />
               <Route path="/explore" element={<TopicBrowse />} />
               {/* Share & earn: videos with a pool to share, your links and earnings. */}
+              {/* Earn: Share & earn, the referral link and invite links (page/ShareEarn.jsx). */}
               <Route path="/share-earn" element={<ShareEarn openLoginModal={openLoginModal} />} />
               <Route path="/witnesses" element={<Witnesses openLoginModal={openLoginModal} />} />
               <Route path="/audio" element={<Audio />} />
               <Route path="/audio/:author/:permlink" element={<AudioPost />} />
               <Route path="/downloads" element={<Downloads />} />
               <Route path="/sound/:id" element={<SoundPage />} />
-              <Route path="/new" element={<NewVideos />} />
               <Route path="/login" element={<LoginRedirect openLoginModal={openLoginModal} />} />
               <Route path="/auth/login" element={<LoginRedirect openLoginModal={openLoginModal} />} />
-               <Route path="/auth/callback" element={<AuthCallback />} />
               <Route path="/callback" element={<ManteAuthCallback />} />
               {/* <Route path="/email" element={<Email/>} />  */}
-              <Route path="/newlogin" element={<LoginNew />} />
               {/* Legacy /studio retired — redirect to the embed-studio non-short uploader.
                   The embed-studio defaults to non-short mode when no ?from=stories|shorts
                   query string is present, which is the case for these plain redirects. */}
@@ -938,8 +921,10 @@ function App() {
               <Route path="/embed-studio/timeline" element={uploadRoute(<EmbedTimeline />)} />
               <Route path="/embed-studio/preview" element={uploadRoute(<EmbedPreview />)} />
               <Route path="/draft" element={<DraftStudio />} />
-              <Route path="/editvideo/:d" element={<EditVideo />} />
-              <Route path="/edit-scheduled/:permlink" element={<EditScheduledPost />} />
+              {/* Retired pages: the studio opens both editors as popups now
+                  (EditVideoModal, EditScheduledModal). */}
+              <Route path="/editvideo/:d" element={<Navigate to="/draft" replace />} />
+              <Route path="/edit-scheduled/:permlink" element={<Navigate to="/draft?show=scheduled" replace />} />
               <Route path="/groups" element={<Groups />} />
               {/* Both pages are tabs of /groups now. The old addresses are kept
                   as redirects rather than removed: they are linked from posts,
@@ -959,9 +944,9 @@ function App() {
               <Route path="/badges" element={<Navigate to="/groups?tab=badges" replace />} />
               {/* /b/:account is the path PeakD uses for a badge, so links to a
                   badge page carry over between the two sites unchanged.
-                  /badge/:account is the spelled-out alias. */}
+                  /badge/:account is the spelled-out alias: it moves there. */}
               <Route path="/b/:account" element={<BadgePage />} />
-              <Route path="/badge/:account" element={<BadgePage />} />
+              <Route path="/badge/:account" element={<BadgeAliasRedirect />} />
               <Route path="/t/:tag" element={<TagFeed />} />
               {/* Weekly Shorts challenge (lib/shortsChallenge.js) */}
               <Route path="/challenge" element={<ShortsChallenge />} />
@@ -976,26 +961,27 @@ function App() {
               <Route path="/surf" element={<Surf />} />
               <Route path="/advertise" element={<Advertise openLoginModal={openLoginModal} />} />
               {/* Invite links (Butter Auth referral fast-track): the landing page a
-                  referrer's link opens, and the referrer's own list of links. */}
+                  referrer's link opens. The referrer's own list of links is a
+                  section of the Earn page now. */}
               <Route path="/invite/:code" element={<InvitePage />} />
-              <Route path="/invite-links" element={<InviteLinks openLoginModal={openLoginModal} />} />
+              <Route path="/invite-links" element={<Navigate to={{ pathname: '/share-earn', hash: '#invites' }} replace />} />
               <Route path="/profile" element={<OwnProfileRoute />} />
               {/* Spotlight — creator link page. Canonical: 3speak.tv/links/username (no @).
-                  Legacy /@handle/links still resolves (nginx 301s it to /links/ in prod). */}
+                  Legacy /@handle/links moves there (nginx 301s it to /links/ in prod). */}
               <Route path="/links/:handle" element={<Spotlight />} />
-              <Route path="/:handle/links" element={<Spotlight />} />
+              <Route path="/:handle/links" element={<LinksAliasRedirect />} />
               <Route path="/p/:user" element={<LegacyProfileRedirect />} />
               <Route path="/user/:user" element={<LegacyProfileRedirect />} />
               <Route path="/playlist/:playlistId" element={<PlaylistView />} />
               <Route path="/watched/:username" element={<WatchedView />} />
-              <Route path="/curation/:user" element={<Curation />} />
+              {/* The Curation view of the profile now (profileTabs.js). */}
+              <Route path="/curation/:user" element={<CurationRedirect />} />
               <Route path="/wallet" element={<OwnWalletRoute openLoginModal={openLoginModal} />} />
               {/* Settings is a dialog, not a page: a typed or bookmarked /settings goes
-                  Home and the nav opens Settings there (issue #579). */}
-              <Route path="/settings" element={<Navigate to="/" replace state={{ openSettings: true }} />} />
+                  Home and the nav opens Settings there (issue #579), /settings/<tab>
+                  on that tab (lib/settingsLinks.js). */}
+              <Route path="/settings/:tab?" element={<SettingsRoute />} />
               <Route path="/wallet/:user" element={<Wallet />} />
-              <Route path="/test" element={<ProfileModal />} />
-              <Route path="/image" element={<HiveImageUploader />} />
               <Route path="/live" element={<Live />} />
               <Route path="/openpods" element={<OpenPods />} />
               <Route path="/openpods/publish" element={<OpenPodPublish />} />
@@ -1012,7 +998,7 @@ function App() {
           <OpenPodModalMounter />
         </div>
         {!hideNavOnMobile && (
-          <ProfileNav isVisible={profileMenu.rendered} pinned={profileMenu.open} leaving={profileMenu.leaving} hoverProps={profileMenu.hoverProps} onclose={profileMenu.close} toggleAddAccount={toggleAddAccount} openLoginModal={openLoginModal} />
+          <ProfileNav isVisible={profileMenu.rendered} pinned={profileMenu.open} leaving={profileMenu.leaving} hoverProps={profileMenu.hoverProps} onclose={profileMenu.close} openLoginModal={openLoginModal} />
         )}
         <MountWhenOpened when={miniPlayerOn} name="mini player"><MiniPlayer /></MountWhenOpened>
         <LazyBoundary name="audio player"><GlobalAudioPlayer /></LazyBoundary>
@@ -1027,7 +1013,6 @@ function App() {
         {!hideNavOnMobile && <BottomNav openLoginModal={openLoginModal} onOpenProfileMenu={toggleProfileNav} profileMenuOpen={profileNavVisible} />}
         {/* Speaky AI chat bot: the corner button, only while the checker has it on. */}
         {!hideNavOnMobile && <LazyBoundary name="ask bot"><AskBot /></LazyBoundary>}
-        {toggle && <LazyBoundary name="add account"><AddAccount_modal close={toggleAddAccount} isOpen={toggle} /></LazyBoundary>}
         {/* After a 3speak.tv/invite/<code> link: "@alice invited you" over
             the home page. The code stays for any later sign-up. */}
         <InvitePopup openLoginModal={openLoginModal} />

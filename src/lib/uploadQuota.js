@@ -291,3 +291,15 @@ export const isUsedUp = (entry) => !!entry && entry.remaining <= 0;
 
 /** The Pro section of the viewer's own wallet. */
 export const proPlansPath = (user) => (user ? `/wallet/${encodeURIComponent(user)}#pro` : '/');
+
+/**
+ * "Free plan: 1 video per day. 1 left today." for a counter with room left
+ * (also the upload studio's compact status line, embed-studio/UploadStatusLine).
+ */
+export function quotaRoomText(t, kind, entry) {
+  const minutes = Math.round((entry.maxSeconds || DEFAULT_AUDIO_MAX_SECONDS) / 60);
+  // Audio without a length limit (max_seconds null) says only the count.
+  const freeKey = kind === 'audio' ? (entry.maxSeconds ? 'audio' : 'audioCount') : kind === 'short' ? 'short' : 'video';
+  const planKey = entry.plan === 'warmup' && kind !== 'audio' ? 'warmup' : 'free';
+  return `${t(`uploadLimits.${planKey}.${freeKey}`, { count: entry.limit, minutes })} ${t('uploadLimits.left', { count: entry.remaining })}`;
+}

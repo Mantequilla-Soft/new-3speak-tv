@@ -12,6 +12,7 @@
     "mine": "Mein Wallet",
     "ofUser": "Wallet von {{user}}"
   },
+  "coinMenu": "{{coin}}-Aktionen",
   "assets": "Assets",
   "transfer": "Überweisen",
   "transferModal": {

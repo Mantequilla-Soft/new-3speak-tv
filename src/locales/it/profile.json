@@ -254,6 +254,7 @@
     "linkExternalTitle": "Collega un profilo esterno",
     "addProfile": "Aggiungi profilo",
     "editTitle": "Modifica immagine, nome, bio e località",
+    "editProfile": "Modifica profilo",
     "more": "Altro",
     "moreActions": "Altre azioni per @{{user}}",
     "copyProfileLink": "Copia link del profilo",
@@ -261,6 +262,7 @@
   },
   "tabs": {
     "overview": "Panoramica",
+    "content": "Contenuti",
     "videos": "Video",
     "shorts": "Shorts",
     "audio": "Audio",
@@ -268,6 +270,7 @@
     "members": "Membri",
     "streams": "Dirette",
     "community": "Community",
+    "posts": "Post",
     "playlists": "Playlist",
     "links": "Link",
     "analytics": "Statistiche"

@@ -4,7 +4,8 @@
 // the first move to another page, never in the installed app, never over a
 // dialog or before the cookie question is answered, Not now hides it for 30
 // days, an installed app never sees it again, and Safari on an iPhone gets the
-// Share sheet steps instead.
+// Share sheet steps instead. Offered as a toast first (owner 2026-12-08); a
+// click opens the sheet, and a toast gone unclicked is a Not now.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act, screen, waitFor, fireEvent } from '@testing-library/react'
 import { useNavigate } from 'react-router-dom'
@@ -12,6 +13,17 @@ import { renderWithProviders, stubMatchMedia, useFakeClock } from './_render.jsx
 
 const consent = vi.hoisted(() => ({ decided: true }))
 vi.mock('../../../src/lib/consent', () => ({ hasDecided: () => consent.decided }))
+// Every toast raised, with its options (action, onDismiss, onAutoClose).
+const toasts = vi.hoisted(() => [])
+vi.mock('../../../src/utils/toast', () => ({
+  toastIn: () => Object.assign((title, opts) => { toasts.push({ title, ...opts }) }, { dismiss: () => {} }),
+}))
+
+// Waits for the offer toast and clicks it.
+async function clickOffer() {
+  await waitFor(() => expect(toasts.length).toBeGreaterThan(0))
+  act(() => toasts.at(-1).action.onClick())
+}
 
 const ANDROID = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36'
 const ANDROID_TABLET = 'Mozilla/5.0 (Linux; Android 14; SM-X710) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36'
@@ -37,6 +49,7 @@ function fireInstallEvent(outcome = 'accepted') {
 }
 
 beforeEach(async () => {
+  toasts.length = 0
   vi.resetModules()
   localStorage.clear()
   consent.decided = true
@@ -126,14 +139,28 @@ describe('the sheet', () => {
     fireInstallEvent('accepted')
     expect(installEvent.defaultPrevented).toBe(true)
     act(() => { vi.advanceTimersByTime(gate.FIRST_DELAY_MS - 1000) })
-    expect(sheet()).toBeNull() // not in the first seconds
+    expect(toasts).toHaveLength(0) // not in the first seconds
     act(() => { vi.advanceTimersByTime(1500) })
+    await clickOffer()
     await waitFor(() => expect(sheet()).not.toBeNull())
     expect(screen.getByText(/full screen, quicker start, audio on the lock screen/)).toBeInTheDocument()
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Install' })) })
     expect(installEvent.prompt).toHaveBeenCalled()
     await waitFor(() => expect(pwa.readInstallPromptState()).toEqual({ installed: true }))
     expect(sheet()).toBeNull()
+  })
+
+  it('is a toast first with the title and why; gone unclicked it is a Not now for 30 days', async () => {
+    useFakeClock()
+    renderWithProviders(<Prompt />)
+    fireInstallEvent()
+    act(() => { vi.advanceTimersByTime(gate.FIRST_DELAY_MS + 100) })
+    await waitFor(() => expect(toasts).toHaveLength(1))
+    expect(toasts[0]).toMatchObject({ title: 'Install the 3Speak app', closeButton: true })
+    expect(toasts[0].description).toMatch(/full screen, quicker start/)
+    expect(sheet()).toBeNull()
+    act(() => toasts[0].onAutoClose())
+    expect(pwa.readInstallPromptState().until).toBeGreaterThan(Date.now() + 29 * DAY)
   })
 
   it('comes a moment after the first move to another page, before the long delay', async () => {
@@ -145,6 +172,7 @@ describe('the sheet', () => {
     act(() => { vi.advanceTimersByTime(1000) })
     act(() => { go('/audio') })
     act(() => { vi.advanceTimersByTime(gate.AFTER_NAV_MS + 100) })
+    await clickOffer()
     await waitFor(() => expect(sheet()).not.toBeNull())
   })
 
@@ -153,6 +181,7 @@ describe('the sheet', () => {
     const first = renderWithProviders(<Prompt />)
     fireInstallEvent()
     act(() => { vi.advanceTimersByTime(gate.FIRST_DELAY_MS + 100) })
+    await clickOffer()
     await waitFor(() => expect(sheet()).not.toBeNull())
     fireEvent.click(screen.getByRole('button', { name: 'Not now' }))
     expect(sheet()).toBeNull()
@@ -198,6 +227,7 @@ describe('the sheet', () => {
     expect(sheet()).toBeNull()
     consent.decided = true
     act(() => { vi.advanceTimersByTime(gate.RETRY_MS + 10) })
+    await clickOffer()
     await waitFor(() => expect(sheet()).not.toBeNull())
   })
 
@@ -206,6 +236,7 @@ describe('the sheet', () => {
     setUA(IPHONE_SAFARI)
     renderWithProviders(<Prompt />)
     act(() => { vi.advanceTimersByTime(gate.FIRST_DELAY_MS + 100) })
+    await clickOffer()
     const ios = await screen.findByRole('dialog', { name: /Add 3Speak to your Home Screen/ })
     expect(ios).toHaveTextContent(/Share.*Add to Home Screen/)
     expect(screen.queryByRole('button', { name: 'Install' })).toBeNull()

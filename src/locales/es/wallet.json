@@ -12,6 +12,7 @@
     "mine": "Mi billetera",
     "ofUser": "Billetera de {{user}}"
   },
+  "coinMenu": "Acciones de {{coin}}",
   "assets": "Activos",
   "transfer": "Transferir",
   "transferModal": {

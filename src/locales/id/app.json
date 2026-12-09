@@ -102,6 +102,7 @@
     "title": "Punya YouTube atau kanal lain?",
     "body": "Tautkan profil media sosialmu ke akun 3Speak dan impor kontenmu dari sana.",
     "note": "Kamu bisa melepas tautan profil kapan saja di Pengaturan.",
+    "noteEditProfile": "Kamu bisa memutus tautan profil kapan saja di Edit profil, bagian Tautan & pembayaran.",
     "link": "Tautkan profil"
   },
   "emojiGif": {
@@ -195,7 +196,13 @@
     "subtitle": "Foto, nama, dan bio-mu tampil di profilmu dan di samping semua yang kamu posting.",
     "loading": "Memuat profilmu…",
     "fineprint": "Disimpan ke akun Hive-mu, jadi semua aplikasi Hive menampilkan profil yang sama.",
-    "saveChanges": "Simpan perubahan"
+    "saveChanges": "Simpan perubahan",
+    "linksTitle": "Tautan & pembayaran",
+    "linksNote": "Profil tertaut, halaman dukungan, dan alamat Lightning-mu. Masing-masing tersimpan sendiri, bukan lewat Simpan perubahan.",
+    "tabs": {
+      "profile": "Profil",
+      "linked": "Profil tertaut"
+    }
   },
   "profileFields": {
     "chooseImage": "Silakan pilih file gambar",

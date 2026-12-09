@@ -34,6 +34,8 @@ import StoryNotifications from './StoryNotifications';
 import PodcastNotifications from './PodcastNotifications';
 import { usePodcastNotifications, markPodcastNotificationsSeen } from '../../lib/podcasts';
 import PointsNotifications from './PointsNotifications';
+import OfferNotifications from './OfferNotifications';
+import { useOffers } from '../../lib/offers';
 import PointsRow from './PointsRow';
 import PodcastRow from './PodcastRow';
 import CheckerRow from './CheckerRow';
@@ -175,7 +177,14 @@ function NotificationBell() {
   const { markAll: markSectionsSeen } = useMarkNotifySeen(authenticated ? user : null);
   // "Mark all read" clears every dot: Hive (on chain), plus stories, podcast
   // episodes and points (the checker's cursors). Before, it left the cyan dot on.
-  const anythingUnread = unreadCount > 0 || unseenStories > 0 || unseenPodcasts > 0 || unseenPoints > 0;
+  // What 3Speak offered as toasts on this visit (lib/offers.js): one not shown
+  // in the bell yet lights the dot too. They count as seen once the bell has
+  // been open and closes again, so the rows keep their wash while it is open.
+  const unseenOffers = useOffers((s) => s.offers.filter((o) => !s.seen.has(o.id)).length);
+  const markOffersSeen = useOffers((s) => s.markSeen);
+  const offerCount = useOffers((s) => s.offers.length);
+  useEffect(() => (shown ? () => markOffersSeen() : undefined), [shown, markOffersSeen]);
+  const anythingUnread = unreadCount > 0 || unseenStories > 0 || unseenPodcasts > 0 || unseenPoints > 0 || unseenOffers > 0;
   const markEverythingRead = () => {
     markStoriesSeen(stories);
     if (user) markPodcastNotificationsSeen(user);
@@ -408,12 +417,13 @@ function NotificationBell() {
             </ul>
           )}
 
+          {tab === 'all' && <OfferNotifications onOpen={close} />}
           {showStories && <StoryNotifications stories={stories} onOpen={close} withChecker={tab === 'uploads'} />}
           {/* A peek is not "seen": only a dropdown opened with a click marks them (useSeenWhileOpen above). */}
           {showPods && <PodcastNotifications episodes={podcastEpisodes} onOpen={close} />}
           {showPoints && <PointsNotifications items={pointItems} onOpen={close} />}
 
-          {!loading && preview.length === 0 && !(showStories && stories.length) && !(showPods && podcastEpisodes.length) && !(showPoints && pointItems.length) && (
+          {!loading && preview.length === 0 && !(tab === 'all' && offerCount) && !(showStories && stories.length) && !(showPods && podcastEpisodes.length) && !(showPoints && pointItems.length) && (
             <div className="notif-dropdown-empty">
               <Icon name="notifications_none" size={28} />
               <span>{t('nav.notifications.empty')}</span>

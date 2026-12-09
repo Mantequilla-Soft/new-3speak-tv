@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { toastIn } from '../../utils/toast';
-import OriginalContentNotice from '../OriginalContentNotice/OriginalContentNotice';
 import { StepProgress } from '../legacy-studio/StepProgress';
 import CommunityModal from "../modal/Community_modal";
 import Beneficiary_modal from '../modal/Beneficiary_modal';
@@ -26,8 +25,9 @@ import './EmbedDetails.scss';
 import '../memberships/memberships.scss';
 import { useTranslation, Trans } from 'react-i18next';
 import { SHORT_TITLE_MAX } from '../../utils/shortTitle';
-import { chaptersFromText } from '../../utils/videoTimeline';
-import { Button, Icon, IconButton, Toggle } from '../v2/ui';
+import { chaptersFromText, descriptionChapterSync } from '../../utils/videoTimeline';
+import { chapterIssues, withTimelineKeys } from '../timeline/TimelineEditor';
+import { Button, Icon, IconButton, Segmented, Toggle } from '../v2/ui';
 import PremiereSwitch from '../Premiere/PremiereSwitch';
 import ShortSeriesSelect from '../Episodes/ShortSeriesSelect';
 import PollEditor, { PollToggle } from '../Polls/PollEditor';
@@ -147,6 +147,13 @@ function EmbedDetails() {
     collaborator, setCollaborator,
     originalAuthor, originalPermlink,
     startEarlyUpload,
+    // The thumbnail and the chapters: tiles on this step (three-step wizard).
+    generatedThumbnail = [],
+    thumbnailDesign,
+    chapters = [], setChapters = NOOP,
+    timelineLinks = [],
+    timelineSeeded, setTimelineSeeded = NOOP,
+    videoDuration,
   } = useEmbedUpload();
 
   // 🔐 Pro status decides whether the supporters-only control is offered. The
@@ -222,23 +229,14 @@ function EmbedDetails() {
   const [scheduleDraft, setScheduleDraft] = useState('');
   const [premiereDraft, setPremiereDraft] = useState(false);
 
-  // ⏳ The free plan's daily publish limit (lib/publishQuota.js): may this go
-  // out when it is set to (now, or its scheduled time)? And, while the schedule
-  // sheet is open, the time being picked there (asked once the picking settles).
-  // A draft has no time and never counts; a warm-up account is never limited.
-  // Nothing is known (and nothing held back) for Pro or while the checker has
-  // no answer.
+  // ⏳ The free plan's daily publish limit (lib/publishQuota.js) for the time
+  // being picked in the schedule sheet (asked once the picking settles). "Now"
+  // and the chosen time are checked where the post goes out (Review). A draft
+  // has no time and never counts; a warm-up account is never limited. Nothing
+  // is known (and nothing held back) for Pro or while the checker has no answer.
   const publishKind = fromStories ? 'short' : 'video';
   const limitOn = !(saveAsDraft && !fromStories) && !incubationHandle;
-  const publishAt = !fromStories && isScheduled && scheduleDateTime ? scheduleDateTime : null;
-  const publishCheck = usePublishQuota({ kind: publishKind, at: publishAt, enabled: limitOn });
   const draftCheck = usePublishQuota({ kind: publishKind, at: scheduleDraft || null, enabled: limitOn && scheduleOpen && !!scheduleDraft, debounceMs: 400 });
-  // The one-tap way out of a taken time: schedule it on the next free one.
-  const scheduleOnFreeTime = (value) => {
-    setScheduleDateTime(value);
-    setIsScheduled(true);
-    setSaveAsDraft(false);
-  };
   const [rewardsOpen, setRewardsOpen] = useState(false);
   const [guestsOpen, setGuestsOpen] = useState(false);
   const [tagsOpen, setTagsOpen] = useState(false);
@@ -332,8 +330,9 @@ function EmbedDetails() {
     setDescription(val);
   };
 
+  // Step 2 of 3: Pick, Details, Review.
   useEffect(() => {
-    setStep(3)
+    setStep(2)
   }, [])
   // "Add a collaborator" dialog (CollabModal.jsx). Above the early return below.
   const [collabOpen, setCollabOpen] = useState(false);
@@ -391,21 +390,36 @@ function EmbedDetails() {
       return;
     }
 
-    // Long-form videos get the Timeline step (chapters + link toasters) before
-    // the preview; shorts go straight on, they have no such step.
-    if (fromStories) {
-      navigate("/embed-studio/preview");
-    } else {
-      navigate("/embed-studio/timeline");
+    // Long-form: a chapter list in the description becomes the chapters, as
+    // the Chapters page does on a visit (EmbedTimeline.jsx). A changed list over
+    // chapters edited by hand, or chapters that do not fit the video, go to that
+    // page first, where it asks or says what to fix.
+    if (!fromStories) {
+      const sync = descriptionChapterSync(description, chapters, timelineSeeded);
+      let next = chapters;
+      if (sync.action === 'apply') {
+        next = withTimelineKeys(sync.chapters);
+        setChapters(next);
+        setTimelineSeeded(sync.key);
+      }
+      const duration = Number(videoDuration) > 0 ? Number(videoDuration) : 0;
+      if (sync.action === 'ask' || chapterIssues(next, duration).length) {
+        if (sync.action !== 'ask') toast.error(t('upload.timeline.fixChapters'));
+        navigate('/embed-studio/timeline');
+        return;
+      }
     }
-    setStep(4);
+    navigate("/embed-studio/preview");
+    setStep(3);
   };
 
   // Rendered above and below the form from this one object; validation stays in
   // process(), so either Next shows the same single message. Back keeps every
   // field: they live in the upload state, not in this page.
+  // Back is the pick step, in this upload's mode (its URL says which).
+  const backToPick = fromStories ? `/embed-studio?from=${isStory ? 'story' : 'shorts'}` : '/embed-studio';
   const actions = {
-    back: { label: t('common.actions.back'), onClick: () => navigate('/embed-studio/thumbnail') },
+    back: { label: t('common.actions.back'), onClick: () => navigate(backToPick) },
     primary: [{ key: 'proceed', label: t('upload.details.proceed'), onClick: process }],
   };
 
@@ -719,39 +733,35 @@ function EmbedDetails() {
   const communityName = community
     ? (community === 'hive-181335' ? 'Threespeak' : (community.title || community.name))
     : t('upload.details.community.select');
-  const nextLabel = t('upload.details.nextStep', { step: fromStories ? t('upload.steps.previewUpload') : t('upload.steps.timeline') });
+  const nextLabel = t('upload.details.nextStep', { step: t('upload.steps.previewUpload') });
+  // The thumbnail tile: the first frame until another picture or a design is
+  // chosen on the thumbnail page.
+  const customThumb = !!thumbnailDesign?.active
+    || (!!selectedThumbnail && generatedThumbnail.length > 0 && selectedThumbnail !== generatedThumbnail[0]);
+  const timelineCount = (chapters?.length || 0) + (timelineLinks?.length || 0);
   actions.primary = [{ key: 'proceed', label: nextLabel, onClick: process }];
 
   // "Add a collaborator" (lib/collabs.js): the creator's own share now, for the
   // modal's preview of the split.
   const creatorPercent = Math.max(0, 100 - (list || []).reduce((n, b) => n + (Number(b.percent) || 0), 0));
-  // A draft and a schedule exclude each other: the last one chosen wins.
-  const toggleDraft = () => {
-    const next = !saveAsDraft;
-    setSaveAsDraft(next);
-    // A premiere needs a start time, so a draft is never one.
-    if (next) { setIsScheduled(false); setIsPremiere(false); }
+  // ⏱️ When it goes out: one choice of three (2026-12), as the audio upload has
+  // it (AudioPublishWhen): now, at a time (the schedule sheet, where premiere
+  // and the publish limit live) or kept as a draft. A draft and a schedule
+  // exclude each other, and a premiere needs a start time, so never a draft.
+  // Regular videos only: a Short goes out now (and is not on Hive drafts).
+  const when = saveAsDraft ? 'draft' : isScheduled ? 'schedule' : 'now';
+  const pickWhen = (next) => {
+    if (next === 'schedule') { openScheduleSheet(); return; }
+    setSaveAsDraft(next === 'draft');
+    setIsScheduled(false);
+    setIsPremiere(false);
   };
+  const showWhen = !fromStories && !incubationHandle;
 
-  const settingRows = [
-    !fromStories && !incubationHandle && {
-      key: 'draft',
-      icon: 'edit_note',
-      title: t('episodes.drafts.row'),
-      sub: saveAsDraft ? t('episodes.drafts.rowOn') : t('episodes.drafts.rowOff'),
-      on: !!saveAsDraft,
-      onClick: toggleDraft,
-    },
-    !fromStories && {
-      key: 'schedule',
-      icon: 'event',
-      title: t('upload.details.schedule.short'),
-      sub: isScheduled && scheduleDateTime
-        ? `${new Date(scheduleDateTime).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}${isPremiere ? ` · ${t('premieres.badge')}` : ''}`
-        : t('upload.details.schedule.publishLater'),
-      on: !!isScheduled,
-      onClick: openScheduleSheet,
-    },
+  // 💸 Both split the payout with other accounts: the beneficiary list, and
+  // a collaborator (an invite too, and the video on both channels; added as a
+  // beneficiary when it is published). Two stores, so two rows under one heading.
+  const splitRows = [
     {
       key: 'share',
       icon: 'call_split',
@@ -772,14 +782,30 @@ function EmbedDetails() {
       on: !!collaborator?.account,
       onClick: () => setCollabOpen(true),
     },
-    {
-      key: 'advanced',
-      icon: 'visibility_off',
-      title: t('upload.details.advanced'),
-      sub: t('upload.details.advancedSub'),
-      onClick: () => setAdvancedOpen(true),
-    },
   ].filter(Boolean);
+  const settingGroups = [
+    { key: 'split', heading: t('upload.details.splitRewards'), rows: splitRows },
+    {
+      key: 'more',
+      rows: [{
+        key: 'advanced',
+        icon: 'visibility_off',
+        title: t('upload.details.advanced'),
+        sub: t('upload.details.advancedSub'),
+        onClick: () => setAdvancedOpen(true),
+      }],
+    },
+  ];
+  const settingRow = (row) => (
+    <button type="button" role="listitem" key={row.key} className={`details-settings__row${row.on ? ' is-on' : ''}`} onClick={row.onClick}>
+      <span className="details-settings__icon"><Icon name={row.icon} size={20} /></span>
+      <span className="details-settings__body">
+        <b>{row.title}</b>
+        <span>{row.sub}</span>
+      </span>
+      <Icon name="chevron_right" size={20} className="details-settings__chev" />
+    </button>
+  );
 
   return (
     <>
@@ -791,19 +817,9 @@ function EmbedDetails() {
         <div className="studio-page-content">
           <div className={`embed-details-layout${fromStories ? ' is-short' : ''}`}>
             <div className="embed-details-main">
-              {/* ⏳ Publishing now, or at the picked time, is over the free plan's
-                  daily limit: say what takes the slot and offer the next free time
-                  (a Short cannot be scheduled from here: it waits for it). */}
-              <PublishLimitNote
-                mode="publish"
-                now={!publishAt}
-                info={publishCheck.quota}
-                onUseTime={fromStories ? undefined : scheduleOnFreeTime}
-                user={user}
-                newTab
-              />
-              {/* Original content only: copyrighted material declines its payout. */}
-              <OriginalContentNotice declined={rewardChoice === 'decline'} onDecline={() => handleSelect('decline')} />
+              {/* The publish limit and the original content rule are said once:
+                  on step 1 (UploadStatusLine), and where they hold the post back
+                  (Review's Post, the schedule picker below). */}
               {/* Shorts and stories: optional, posted as a `## Title` line on top of
                   the post and then shown as the short's title on 3Speak
                   (utils/shortTitle.js). */}
@@ -834,7 +850,7 @@ function EmbedDetails() {
                 {!fromStories && (
                   <p className={`details-chapters-hint${descHasChapters ? ' is-found' : ''}`} aria-live="polite">
                     <Icon name={descHasChapters ? 'check_circle' : 'info'} size={16} />
-                    <span>{t(descHasChapters ? 'upload.details.chaptersFound' : 'upload.details.chaptersHint')}</span>
+                    <span>{t(descHasChapters ? 'upload.details.chaptersFoundTile' : 'upload.details.chaptersHintTile')}</span>
                   </p>
                 )}
                 {fromStories && (
@@ -905,6 +921,25 @@ function EmbedDetails() {
                   <span className="details-meta__label">{t('upload.review.tags')}</span>
                   <b className="details-meta__value">{t('upload.details.tagsCount', { count: allTags.length })}</b>
                 </button>
+                {/* Three steps (2026-12): the thumbnail and the chapters were steps
+                    of their own; now tiles that open those pages and come back. */}
+                <button type="button" className="details-meta__tile details-meta__tile--thumb" onClick={() => navigate('/embed-studio/thumbnail', { state: { fromDetails: true } })}>
+                  {/* The thumbnail itself, small: the first frame or the pick. */}
+                  {poster ? (
+                    <span className={`details-meta__thumb${fromStories ? ' is-portrait' : ''}`}>
+                      <img src={poster} alt="" />
+                    </span>
+                  ) : <Icon name="image" size={24} />}
+                  <span className="details-meta__label">{t('upload.details.thumbTile.label')}</span>
+                  <b className="details-meta__value">{t(customThumb ? 'upload.details.thumbTile.custom' : 'upload.details.thumbTile.auto')}</b>
+                </button>
+                {!fromStories && (
+                  <button type="button" className="details-meta__tile details-meta__tile--timeline" onClick={() => navigate('/embed-studio/timeline')}>
+                    <Icon name="timeline" size={24} />
+                    <span className="details-meta__label">{t('upload.timeline.title')}</span>
+                    <b className="details-meta__value">{timelineCount > 0 ? t('upload.details.timelineTile.count', { count: timelineCount }) : t('upload.details.timelineTile.none')}</b>
+                  </button>
+                )}
               </div>
             </div>
 
@@ -923,17 +958,42 @@ function EmbedDetails() {
               {/* Hidden, not removed, for someone with no Hive account. Rewards,
                   Beneficiaries and Remix all divide a payout that an off-chain post
                   does not have. They come back by themselves once the user graduates. */}
+              {showWhen && (
+                <div className="v2-card details-when">
+                  <span className="v2-eyebrow">{t('episodes.when.label')}</span>
+                  <Segmented
+                    label={t('episodes.when.label')}
+                    value={when}
+                    onChange={pickWhen}
+                    options={[
+                      { value: 'now', label: t('episodes.when.now'), icon: 'bolt' },
+                      { value: 'schedule', label: t('episodes.when.schedule'), icon: 'event' },
+                      { value: 'draft', label: t('episodes.when.draft'), icon: 'edit_note' },
+                    ]}
+                  />
+                  {when === 'schedule' && scheduleDateTime ? (
+                    <button type="button" className="details-when__time" onClick={openScheduleSheet}>
+                      <Icon name="event" size={18} />
+                      <span>
+                        {t('episodes.when.scheduledFor', { when: formatScheduleWhen(scheduleDateTime) })}
+                        {isPremiere ? ` · ${t('premieres.badge')}` : ''}
+                      </span>
+                      <span className="details-when__change">{t('upload.details.schedule.changeTime')}</span>
+                    </button>
+                  ) : (
+                    <p className="details-when__hint">
+                      {t(when === 'draft' ? 'episodes.when.draftHint' : 'episodes.when.nowHint')}
+                    </p>
+                  )}
+                </div>
+              )}
               {!incubationHandle && (
                 <div className="v2-card details-settings" role="list" aria-label={t('upload.review.publishSettings')}>
-                  {settingRows.map((row) => (
-                    <button type="button" role="listitem" key={row.key} className={`details-settings__row${row.on ? ' is-on' : ''}`} onClick={row.onClick}>
-                      <span className="details-settings__icon"><Icon name={row.icon} size={20} /></span>
-                      <span className="details-settings__body">
-                        <b>{row.title}</b>
-                        <span>{row.sub}</span>
-                      </span>
-                      <Icon name="chevron_right" size={20} className="details-settings__chev" />
-                    </button>
+                  {settingGroups.map((group) => (
+                    <React.Fragment key={group.key}>
+                      {group.heading && <span className="details-settings__heading v2-eyebrow" role="presentation">{group.heading}</span>}
+                      {group.rows.map(settingRow)}
+                    </React.Fragment>
                   ))}
                 </div>
               )}

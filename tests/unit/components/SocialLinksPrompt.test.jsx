@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 // "Do you have YouTube or other channels?" (components/SocialLinksPrompt): asks
 // a Hive account with no linked social profiles, once, to link them; "Link
-// profiles" opens Settings on Connections. Warm-up accounts are never asked.
+// profiles" opens Edit profile at Links & payouts. Warm-up accounts are never asked.
+// Offered as a toast first (owner 2026-12-08); mountAndWait clicks it.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act, screen, fireEvent } from '@testing-library/react'
 import { renderWithProviders, useFakeClock } from './_render.jsx'
@@ -10,25 +11,40 @@ import { setPromptActive } from '../../../src/utils/welcomeGate'
 
 const getLinks = vi.fn()
 vi.mock('../../../src/utils/socialVerifier', () => ({ getLinks: (...a) => getLinks(...a) }))
-vi.mock('../../../src/components/SettingsModal/SettingsModal', () => ({
-  default: ({ isOpen, initialTab, onClose }) => (isOpen ? (
-    <div data-testid="settings" data-tab={initialTab}><button type="button" onClick={onClose}>shut</button></div>
+// Every toast raised, with its options (action, onDismiss, onAutoClose).
+const toasts = vi.hoisted(() => [])
+vi.mock('../../../src/utils/toast', () => ({
+  toastIn: () => Object.assign((title, opts) => { toasts.push({ title, ...opts }) }, { dismiss: () => {} }),
+}))
+vi.mock('../../../src/components/WelcomePrompt/ProfileEditModal', () => ({
+  default: ({ open, username, section, onClose }) => (open ? (
+    <div data-testid="edit-profile" data-user={username} data-section={section}><button type="button" onClick={onClose}>shut</button></div>
   ) : null),
 }))
 
+const { useOffers } = await import('../../../src/lib/offers')
 const { default: SocialLinksPrompt } = await import('../../../src/components/SocialLinksPrompt/SocialLinksPrompt.jsx')
 
 const PROMPTED_KEY = '3speak_social_links_prompted'
 const dialog = () => screen.queryByRole('dialog', { name: 'Do you have YouTube or other channels?' })
 
-async function mountAndWait() {
+// Mounts, waits for the links and clicks the toast it raised, if any.
+async function offered() {
+  const before = toasts.length
   const view = renderWithProviders(<SocialLinksPrompt />)
   await act(async () => { vi.advanceTimersByTime(1600) })
   await act(async () => {})
+  return { view, toast: toasts.length > before ? toasts.at(-1) : null }
+}
+async function mountAndWait() {
+  const { view, toast } = await offered()
+  if (toast) act(() => toast.action.onClick())
   return view
 }
 
 beforeEach(() => {
+  toasts.length = 0
+  useOffers.setState({ offers: [], seen: new Set() })
   localStorage.clear()
   getLinks.mockReset().mockResolvedValue([])
   useAppStore.setState({ authenticated: true, user: 'badadib', incubationHandle: null })
@@ -37,6 +53,26 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers()
   setPromptActive('other', false)
+})
+
+describe('the toast', () => {
+  it('comes first with what it is about, and opens the popup on a click', async () => {
+    const { toast } = await offered()
+    expect(toast).toMatchObject({
+      title: 'Do you have YouTube or other channels?',
+      description: 'Link your social media profiles to your 3Speak account and import your content from there.',
+    })
+    expect(dialog()).toBeNull()
+    act(() => toast.action.onClick())
+    expect(dialog()).toBeInTheDocument()
+  })
+
+  it('gone unclicked counts as asked, and it stays in the bell', async () => {
+    const { toast } = await offered()
+    act(() => toast.onDismiss())
+    expect(JSON.parse(localStorage.getItem(PROMPTED_KEY))).toEqual(['badadib'])
+    expect(useOffers.getState().offers.map((o) => o.id)).toEqual(['social-links'])
+  })
 })
 
 describe('who is asked', () => {
@@ -71,10 +107,11 @@ describe('who is asked', () => {
     setPromptActive('other', true)
     await mountAndWait()
     expect(dialog()).toBeNull()
+    expect(toasts).toHaveLength(0)
     act(() => setPromptActive('other', false))
     await act(async () => { vi.advanceTimersByTime(1600) })
     await act(async () => {})
-    expect(dialog()).toBeInTheDocument()
+    expect(toasts).toHaveLength(1)
   })
 })
 
@@ -88,14 +125,15 @@ describe('the popup', () => {
     expect(dialog()).toBeNull()
   })
 
-  it('Link profiles opens Settings on Connections and does not ask again', async () => {
+  it('Link profiles opens Edit profile at Links & payouts and does not ask again', async () => {
     await mountAndWait()
     fireEvent.click(screen.getByRole('button', { name: 'Link profiles' }))
     expect(dialog()).toBeNull()
-    const settings = await screen.findByTestId('settings')
-    expect(settings).toHaveAttribute('data-tab', 'connections')
+    const edit = await screen.findByTestId('edit-profile')
+    expect(edit).toHaveAttribute('data-section', 'links')
+    expect(edit).toHaveAttribute('data-user', 'badadib')
     expect(JSON.parse(localStorage.getItem(PROMPTED_KEY))).toEqual(['badadib'])
     fireEvent.click(screen.getByRole('button', { name: 'shut' }))
-    expect(screen.queryByTestId('settings')).toBeNull()
+    expect(screen.queryByTestId('edit-profile')).toBeNull()
   })
 })

@@ -12,6 +12,7 @@
     "mine": "Dompetku",
     "ofUser": "Dompet {{user}}"
   },
+  "coinMenu": "Aksi {{coin}}",
   "assets": "Aset",
   "transfer": "Transfer",
   "transferModal": {

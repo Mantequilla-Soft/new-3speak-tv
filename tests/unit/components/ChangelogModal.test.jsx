@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
-// The "what's new" popup (components/Changelog/ChangelogModal.jsx). It opens for
-// someone who upgraded (store.appUpdatedFrom) with every entry newer than the
-// version they had, grouped by the part of 3Speak it changes. Closing it records
-// the version as seen. A landing page (/advertise) holds it back until they leave.
+// The "what's new" notes (components/Changelog/ChangelogModal.jsx). Someone who
+// upgraded (store.appUpdatedFrom) gets a toast first; clicking it opens the notes
+// with every entry newer than the version they had, grouped by the part of 3Speak
+// it changes. Closing the notes, or the toast going away unclicked, records the
+// version as seen. A landing page (/advertise) holds it back until they leave.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act, screen, within } from '@testing-library/react'
 import { useNavigate } from 'react-router-dom'
@@ -10,6 +11,11 @@ import { renderWithProviders } from './_render.jsx'
 
 vi.mock('../../../src/hive-api/aioha', async () => (await import('./_render.jsx')).aiohaModule())
 vi.mock('../../../src/version', () => ({ APP_VERSION: '2.1.0' }))
+// Every toast raised, with its options (action, onDismiss, onAutoClose).
+const toasts = vi.hoisted(() => [])
+vi.mock('../../../src/utils/toast', () => ({
+  toastIn: () => Object.assign((title, opts) => { toasts.push({ title, ...opts }) }, { dismiss: () => {} }),
+}))
 // A fixed changelog, so the test does not change every time an entry is added.
 vi.mock('../../../src/changelog', () => {
   const CHANGELOG = [
@@ -44,18 +50,30 @@ vi.mock('../../../src/changelog', () => {
 const { useAppStore } = await import('../../../src/lib/store')
 const { default: ChangelogModal } = await import('../../../src/components/Changelog/ChangelogModal.jsx')
 const { APP_VERSION_STORAGE_KEY } = await import('../../../src/utils/appVersion')
+const { useOffers, openOffer } = await import('../../../src/lib/offers')
 
 function GoHome() {
   const navigate = useNavigate()
   return <button type="button" onClick={() => navigate('/')}>Leave landing page</button>
 }
 
-function show(from, opts) {
+// Raises the toast only.
+function offer(from, opts) {
   act(() => useAppStore.setState({ appUpdatedFrom: from }))
   return renderWithProviders(<><ChangelogModal /><GoHome /></>, opts)
 }
+const clickToast = () => act(() => toasts.at(-1).action.onClick())
+
+// Raises the toast and clicks it, when there is one.
+function show(from, opts) {
+  const out = offer(from, opts)
+  if (toasts.length) clickToast()
+  return out
+}
 
 beforeEach(() => {
+  toasts.length = 0
+  useOffers.setState({ offers: [], seen: new Set() })
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(new Date('2026-11-05T12:00:00Z'))
   localStorage.setItem(APP_VERSION_STORAGE_KEY, '2.0.8')
@@ -70,7 +88,47 @@ afterEach(() => {
 describe("the what's new popup", () => {
   it('stays closed for someone who did not upgrade', () => {
     show(null)
+    expect(toasts).toHaveLength(0)
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('is a toast first, and the notes open only once it is clicked', () => {
+    offer('2.0.8')
+    expect(toasts).toHaveLength(1)
+    expect(toasts[0]).toMatchObject({ title: 'We shipped an update!', description: 'v2.1.0 · Audio · All of 3Speak', closeButton: true })
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(localStorage.getItem(APP_VERSION_STORAGE_KEY)).toBe('2.0.8')
+    clickToast()
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+  })
+
+  it.each([['onDismiss'], ['onAutoClose']])('a toast gone unclicked (%s) records the version as seen', (how) => {
+    offer('2.0.8')
+    act(() => toasts[0][how]())
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(localStorage.getItem(APP_VERSION_STORAGE_KEY)).toBe('2.1.0')
+    expect(useAppStore.getState().appUpdatedFrom).toBeNull()
+  })
+
+  it('waits in the bell after the toast ran out, and opens from there', () => {
+    offer('2.0.8')
+    act(() => toasts[0].onAutoClose())
+    expect(useOffers.getState().offers.map((o) => o.title)).toEqual(['We shipped an update!'])
+    act(() => openOffer('whats-new'))
+    expect(screen.getByText('Audio queue remembers its order.')).toBeInTheDocument()
+    expect(useOffers.getState().offers).toEqual([])
+  })
+
+  it('clicking the toast takes it out of the bell', () => {
+    show('2.0.8')
+    expect(useOffers.getState().offers).toEqual([])
+  })
+
+  it('the notes stay open with their entries after the clicked toast goes away', () => {
+    show('2.0.8')
+    act(() => toasts[0].onDismiss())
+    expect(screen.getByText('Audio queue remembers its order.')).toBeInTheDocument()
+    expect(localStorage.getItem(APP_VERSION_STORAGE_KEY)).toBe('2.0.8')
   })
 
   it('shows only the changes newer than the version they had, under the current version', () => {
@@ -148,18 +206,22 @@ describe("the what's new popup", () => {
 
   it('an upgrade without any entry for it just records the version, without a popup', () => {
     show('2.1.0')
+    expect(toasts).toHaveLength(0)
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(localStorage.getItem(APP_VERSION_STORAGE_KEY)).toBe('2.1.0')
     expect(useAppStore.getState().appUpdatedFrom).toBeNull()
   })
 
   it('waits on the /advertise landing page and appears once the visitor moves on', async () => {
-    const { user } = show('2.0.8', { route: '/advertise/creators' })
+    const { user } = offer('2.0.8', { route: '/advertise/creators' })
+    expect(toasts).toHaveLength(0)
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(document.body.style.overflow).toBe('')
     expect(localStorage.getItem(APP_VERSION_STORAGE_KEY)).toBe('2.0.8')
 
     await user.click(screen.getByRole('button', { name: 'Leave landing page' }))
+    expect(toasts).toHaveLength(1)
+    clickToast()
     expect(screen.getByRole('dialog')).toBeInTheDocument()
   })
 

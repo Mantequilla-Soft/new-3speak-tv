@@ -137,6 +137,8 @@
     "content": "Konten",
     "connections": "Koneksi",
     "rewards": "Iklan & reward",
+    "money": "Uang",
+    "privacy": "Privasi & data",
     "about": "Tentang"
   },
   "contentTabs": {
@@ -310,6 +312,8 @@
     "saved": "Tautan dukungan disimpan",
     "publicNote": "Tautan ini disimpan di akun Hive kamu, dan siapa pun bisa melihatnya."
   },
+  "linksMoved": "Tautan dan pembayaran kini ada di Edit profil: profil tertaut, halaman dukungan, dan alamat Lightning-mu.",
+  "earnMoved": "Tautan referal dan pengaturan Bagikan & dapatkan untuk videomu ada di halaman Hasilkan.",
   "referrals": {
     "title": "Ajak orang ke 3Speak",
     "intro": "Kami ingin mengajak kreator, penonton, dan pendengar baru ke 3Speak. Bagikan tautanmu ke orang yang akan senang membuat, menonton, atau mendengarkan video dan podcast di sini, dan dapatkan hadiah untuk itu.",

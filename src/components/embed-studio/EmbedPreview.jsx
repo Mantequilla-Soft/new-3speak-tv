@@ -103,9 +103,9 @@ function EmbedPreview() {
     videoRollsEnabled,
   } = useEmbedUpload();
 
-  // Last step: 5 for a long-form video (after Timeline), 4 for a short.
+  // Last step: 3 of 3 (Pick, Details, Review).
   React.useEffect(() => {
-    if (!completed && !uploading) setStep(fromStories ? 4 : 5);
+    if (!completed && !uploading) setStep(3);
   }, [fromStories]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const navigate = useNavigate();
@@ -407,19 +407,18 @@ function EmbedPreview() {
     }
   };
 
-  // Rendered above and below the preview from this one object. Long-form: Back
-  // is the Timeline step and "Edit post" jumps to Details; a short has no
-  // Timeline, so "Edit post" is its Back.
+  // Rendered above and below the preview from this one object. "Edit post"
+  // (Details, where the thumbnail and the chapters are tiles too) is Back. A
+  // quick story came straight from picking: Back is that, and "More options"
+  // opens Details (its first frame is already the cover).
   const editPost = { key: "edit", label: t("upload.review.editPost"), onClick: () => navigate('/embed-studio/details') };
   const actions = {
     back: quickStory
       ? { label: t('common.actions.back'), onClick: () => navigate('/embed-studio?from=story') }
-      : fromStories
-        ? editPost
-        : { label: t("upload.review.backToTimeline"), onClick: () => navigate('/embed-studio/timeline') },
+      : editPost,
     secondary: quickStory
-      ? [{ key: "more", label: t("upload.story.moreOptions"), onClick: () => navigate('/embed-studio/thumbnail') }]
-      : fromStories ? [] : [editPost],
+      ? [{ key: "more", label: t("upload.story.moreOptions"), onClick: () => navigate('/embed-studio/details') }]
+      : [],
     // Two steps, shown as two buttons, so what is being asked for is never in
     // doubt: watch the spot, then publish. The publish button stays visible and
     // disabled rather than hidden, so the destination is obvious from the start.

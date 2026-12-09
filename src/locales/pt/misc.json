@@ -205,6 +205,7 @@
     "pageDescription": "{{page}} no 3Speak, a alternativa descentralizada ao YouTube onde criadores e espectadores ganham."
   },
   "uploadLinks": {
+    "upload": "Enviar",
     "regularVideo": "Vídeo normal",
     "verticalShort": "Short vertical",
     "story": "Story (24h)",
@@ -224,6 +225,9 @@
       "edit": "Editar"
     },
     "subtitles": {
+      "upload": "Um vídeo, Short ou Story",
+      "uploadNoStory": "Um vídeo ou Short",
+      "import": "Seus próprios vídeos de outras plataformas",
       "regularVideo": "Vídeo clássico para o seu canal",
       "verticalShort": "Clipe vertical para o feed de Shorts",
       "shortsEditor": "Grave e edite um short no navegador",

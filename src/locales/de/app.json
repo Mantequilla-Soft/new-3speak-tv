@@ -102,6 +102,7 @@
     "title": "Hast du YouTube oder andere Kanäle?",
     "body": "Verknüpfe deine Social-Media-Profile mit deinem 3Speak-Konto und importiere deine Inhalte von dort.",
     "note": "Du kannst ein Profil jederzeit in den Einstellungen wieder trennen.",
+    "noteEditProfile": "Du kannst ein Profil jederzeit unter Profil bearbeiten, Links & Auszahlungen, wieder trennen.",
     "link": "Profile verknüpfen"
   },
   "emojiGif": {
@@ -195,7 +196,13 @@
     "subtitle": "Dein Bild, dein Name und deine Bio erscheinen auf deinem Profil und neben allem, was du postest.",
     "loading": "Dein Profil wird geladen…",
     "fineprint": "Wird auf deinem Hive-Konto gespeichert, sodass jede Hive-App dasselbe Profil anzeigt.",
-    "saveChanges": "Änderungen speichern"
+    "saveChanges": "Änderungen speichern",
+    "linksTitle": "Links & Auszahlungen",
+    "linksNote": "Deine verknüpften Profile, Unterstützerseiten und Lightning-Adresse. Jedes davon speichert für sich, nicht mit Änderungen speichern.",
+    "tabs": {
+      "profile": "Profil",
+      "linked": "Verknüpfte Profile"
+    }
   },
   "profileFields": {
     "chooseImage": "Bitte wähle eine Bilddatei",

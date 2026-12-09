@@ -516,6 +516,12 @@
     "emptySub": "Dirette e OpenPods compaiono qui appena iniziano.",
     "emptyRooms": "Nessun OpenPod è aperto in questo momento.",
     "emptyScheduled": "Al momento non c'è nulla in programma.",
-    "emptyScheduledSub": "Le stanze aperte ma non ancora in diretta compaiono qui."
+    "emptyScheduledSub": "Le stanze aperte ma non ancora in diretta compaiono qui.",
+    "standby": "In attesa",
+    "emptyStandby": "Nessuna stanza è in attesa in questo momento."
+  },
+  "createMode": {
+    "solo": "Solo",
+    "group": "Gruppo"
   }
 }

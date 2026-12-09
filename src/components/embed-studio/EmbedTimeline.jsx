@@ -15,7 +15,8 @@ import './EmbedTimeline.scss';
 const toast = toastIn('Upload');
 
 /**
- * Upload step 4 of 5 (long-form only): chapters and link toasters, edited
+ * Chapters and link toasters (long-form only), opened from their tile on the
+ * Details step (three-step wizard, 2026-12; it was step 4 of 5), edited
  * against the local file. Nothing is encoded yet (that waits for publish), so the
  * only playable source is the File itself; a prefilled upload (Hangouts
  * recording) has none and gets manual time entry instead.
@@ -25,7 +26,7 @@ export default function EmbedTimeline() {
   const navigate = useNavigate();
   const {
     step, setStep,
-    title, description,
+    description,
     fromStories,
     completed,
     videoFile, prevVideoFile, videoDuration,
@@ -42,7 +43,8 @@ export default function EmbedTimeline() {
   const devStep = typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('devstep');
 
-  useEffect(() => { setStep(4); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // Part of the Details step now (Pick, Details, Review).
+  useEffect(() => { setStep(2); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // The background upload starts on Details; keep it going if someone landed
   // here first (a reload, the back button). Idempotent.
@@ -81,32 +83,28 @@ export default function EmbedTimeline() {
   }, [videoDuration]);
 
   if (fromStories) return <Navigate to="/embed-studio/preview" replace />;
-  if (!completed && !devStep && (!selectedThumbnail || !description || !title)) {
+  // The same guard as Details (no picked upload behind it: back to the start).
+  // Not the title or description: this page opens from its tile on Details,
+  // often before either is typed, and asking for them here sent the creator
+  // back to step 1 instead (2026-12-09). Review still asks for both.
+  if (!completed && !devStep && !selectedThumbnail) {
     return <Navigate to="/embed-studio" replace />;
   }
 
-  const goPreview = () => {
-    navigate('/embed-studio/preview');
-    setStep(5);
-  };
-
-  const next = () => {
+  // Done checks the chapters on the way back to Details; with nothing added
+  // there is nothing to check.
+  const done = () => {
     if (chapterIssues(chapters, duration).length) {
       toast.error(t('upload.timeline.fixChapters'));
       return;
     }
-    goPreview();
+    navigate('/embed-studio/details');
   };
 
   // Rendered above and below the editor from this one object.
   const actions = {
     back: { label: t('common.actions.back'), onClick: () => navigate('/embed-studio/details') },
-    // Skip = "no timeline", so it is offered only while there is none; once
-    // something was added, Next checks it on the way out.
-    secondary: [
-      !chapters.length && !timelineLinks.length && { key: 'skip', label: t('common.actions.skip'), onClick: goPreview },
-    ],
-    primary: [{ key: 'next', label: t('common.actions.next'), onClick: next }],
+    primary: [{ key: 'done', label: t('common.actions.done'), onClick: done }],
   };
 
   return (

@@ -232,7 +232,8 @@ describe('requests to the player and small setters', () => {
     state().audioRequestToggle()
     state().audioRequestPlayPauseToggle()
     state().audioRequestSeek(90)
-    expect(state()).toMatchObject({ audioToggleNonce: 1, audioPlayNonce: 1, audioIsPlaying: true, audioSeekNonce: 1, audioPendingSeek: 90 })
+    // Play/pause is the same request as the toggle: the element's own events set audioIsPlaying.
+    expect(state()).toMatchObject({ audioToggleNonce: 2, audioPlayNonce: 0, audioIsPlaying: false, audioSeekNonce: 1, audioPendingSeek: 90 })
   })
 
   it('setters take values or updaters', () => {

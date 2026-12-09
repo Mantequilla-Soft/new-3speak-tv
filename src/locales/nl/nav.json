@@ -124,6 +124,9 @@
       "activity": "Kijken, luisteren en chatten",
       "amount_one": "+{{n}} punt",
       "amount_other": "+{{n}} punten"
+    },
+    "offers": {
+      "heading": "Van 3Speak"
     }
   },
   "search": {

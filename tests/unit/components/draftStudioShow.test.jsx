@@ -56,3 +56,13 @@ describe('DraftStudio ?show=', () => {
     await waitFor(() => expect(selected('Scheduled')).toHaveAttribute('aria-selected', 'true'))
   })
 })
+
+describe('DraftStudio: links instead of copies (2026-12)', () => {
+  it('links once to the Analytics tab instead of 28-day tiles, and Create goes straight to the uploader', async () => {
+    open('/draft')
+    expect(await screen.findByRole('link', { name: /Analytics/ })).toHaveAttribute('href', '/profile?tab=stats')
+    expect(document.querySelector('.studio-tile')).toBeNull()
+    expect(screen.getAllByRole('link').map((a) => a.getAttribute('href'))).toContain('/embed-studio')
+    expect(screen.getAllByRole('link').map((a) => a.getAttribute('href'))).not.toContain('/studio')
+  })
+})

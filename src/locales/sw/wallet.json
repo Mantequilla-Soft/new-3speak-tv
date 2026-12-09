@@ -12,6 +12,7 @@
     "mine": "Pochi yangu",
     "ofUser": "Pochi ya {{user}}"
   },
+  "coinMenu": "Vitendo vya {{coin}}",
   "assets": "Mali",
   "transfer": "Tuma",
   "transferModal": {

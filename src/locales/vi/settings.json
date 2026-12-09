@@ -137,6 +137,8 @@
     "content": "Nội dung",
     "connections": "Kết nối",
     "rewards": "Quảng cáo & phần thưởng",
+    "money": "Tiền",
+    "privacy": "Quyền riêng tư & dữ liệu",
     "about": "Giới thiệu"
   },
   "contentTabs": {
@@ -310,6 +312,8 @@
     "saved": "Đã lưu liên kết ủng hộ",
     "publicNote": "Các liên kết này được lưu trong tài khoản Hive của bạn, nơi ai cũng có thể xem."
   },
+  "linksMoved": "Liên kết và thanh toán giờ nằm trong Chỉnh sửa hồ sơ: các hồ sơ đã liên kết, trang ủng hộ và địa chỉ Lightning của bạn.",
+  "earnMoved": "Liên kết giới thiệu và cài đặt Chia sẻ & kiếm tiền cho video của bạn nằm ở trang Kiếm tiền.",
   "referrals": {
     "title": "Mời mọi người đến 3Speak",
     "intro": "Chúng tôi muốn đưa thêm nhà sáng tạo, người xem và người nghe mới đến 3Speak. Hãy chia sẻ liên kết của bạn với những người sẽ thích tạo, xem hoặc nghe video và podcast ở đây, và nhận phần thưởng cho việc đó.",

@@ -397,9 +397,7 @@
     "book": "Yer ayırt"
   },
   "bookSteps": {
-    "ad": "Reklamın",
-    "booking": "Rezervasyon",
-    "pay": "Ödeme"
+    "booking": "Rezervasyon"
   },
   "form": {
     "whatBuying": "Ne satın alıyorsun",
@@ -496,6 +494,7 @@
     "daysSaving": "{{days}} günde, tek bir güne göre günlük yaklaşık %{{saving}} daha az ödersin.",
     "nextStep": "{{days}} gün olursa yaklaşık %{{saving}} daha az olur.",
     "optional": "isteğe bağlı",
+    "advanced": "Gelişmiş hedefleme",
     "datePassed": "Bu tarih geçti. Bugünü veya sonrasını seç.",
     "runsTo": "{{date}} tarihine kadar yayınlanır.",
     "startBlank": "Onaylanıp ödendiği anda başlaması için boş bırak ya da bugünü seç.",
@@ -736,8 +735,7 @@
     "enough": "Başlamak için yeterli, teşekkürler"
   },
   "tabs": {
-    "general": "Genel",
-    "wizard": "Reklamını kaydet",
+    "create": "Reklam oluştur",
     "mine": "Ürünlerim"
   },
   "productTabs": {
@@ -755,12 +753,12 @@
     "websiteHint": "İzleyicilerin reklamına tıkladığında gideceği yer.",
     "contact": "Sana nasıl ulaşalım",
     "contactPlaceholder": "Discord, Telegram, e-posta; gerçekten okuduğun her neyse",
+    "contactHint": "Bize başka bir iletişim yolu vermezsen Hive hesabını kullanırız.",
     "category": "Kategori",
-    "budget": "HBD cinsinden bütçe",
-    "budgetHint": "Yaklaşık bir rakam yeterli.",
     "markets": "Pazarlar",
     "marketsHint": "Her yerde yayınlamak için hiçbirini seçme.",
     "concept": "Ne yayınlamak istiyorsun?",
+    "conceptOptional": "Kendi reklamını getiriyorsan isteğe bağlı: onu bir sonraki adımda yüklersin ve incelediğimiz de odur.",
     "conceptPlaceholder": "Spotun kendisi, kime yönelik olduğu ve kabaca ne zaman yayına girmesini istediğin.",
     "moreChars_one": "{{count}} karakter daha",
     "moreChars_other": "{{count}} karakter daha",
@@ -775,12 +773,14 @@
     "haveVideo": "Videon zaten var mı? Bunu işaretleme. Referansını alır almaz, onaylanmayı beklemeden yükleyebilirsin.",
     "sending": "Gönderiliyor…",
     "register": "Bu ürünü kaydet",
-    "reviewedByPerson": "Bir insan tarafından incelenir. Her ürünü kabul etmiyoruz."
+    "reviewedByPerson": "Bir insan tarafından incelenir. Her ürünü kabul etmiyoruz.",
+    "advanced": "Gelişmiş: iletişim, kategori ve pazarlar"
   },
   "page": {
     "title": "3Speak videolarında reklam ver",
     "description": "3Speak'teki videoların içine HBD veya HIVE ile ödenen kısa bir reklam koy. Her reklamveren elle incelenir.",
     "lede": "Reklamın yanındaki bir kutuda değil, videonun <b>içinde</b> oynar; bu yüzden insanlar reklam engelleyici kullansa da kullanmasa da onlara ulaşır.",
+    "howItWorks": "Reklamlar nasıl çalışır",
     "tablistLabel": "Reklamcılık"
   },
   "general": {
@@ -803,7 +803,6 @@
       "detail": "İstediğin kadar rezervasyon yap. Her biri onaylanmış reklamlarından birini yayınlar ve ödemen ulaştığında başlar."
     },
     "pricedNote": "Reklamın saniyesi başına, günlük fiyatlandırılır. Hem ürünün hem de reklamın onaylanana kadar hiçbir şey yayınlanmaz.",
-    "enrollCta": "Reklamını 3Speak'e kaydet",
     "formatsTitle": "Mesajına uyan formatı seç",
     "pricingIntro": "Her spot, reklamın saniyesi başına ve yayınlandığı her gün için fiyatlandırılır; ne kadar uzun rezerve edersen günlük fiyat o kadar düşer.",
     "pricingIntroSaving": "Her spot, reklamın saniyesi başına ve yayınlandığı her gün için fiyatlandırılır; ne kadar uzun rezerve edersen günlük fiyat o kadar düşer. Bir hafta, tek bir güne göre günlük yaklaşık %{{week}}, bir ay yaklaşık %{{month}} daha ucuzdur.",
@@ -869,8 +868,6 @@
     "otherBrowser": "Başka bir tarayıcıda mı kaydettin?",
     "fetchFull": "Tam listeyi getir",
     "thisProduct": "Bu ürün",
-    "nextBooking": "Sonraki: rezervasyon",
-    "bookAnother": "Başka bir rezervasyon yap",
     "pickProduct": "Reklam videolarını ve rezervasyonlarını görmek için bir ürün seç.",
     "showUpHere": "Ürünlerin, reklam videoları ve rezervasyonları yüklendiğinde burada görünür."
   },

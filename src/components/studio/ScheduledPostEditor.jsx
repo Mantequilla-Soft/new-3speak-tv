@@ -87,8 +87,8 @@ function listToBenes(list) {
 }
 
 /**
- * Self-contained editor for a scheduled post. Used both by the standalone
- * /edit-scheduled page and by the watch-page popup (EditScheduledModal).
+ * Self-contained editor for a scheduled post, shown in a popup
+ * (EditScheduledModal) on the watch page and in the studio (/draft).
  *
  * Props:
  *   permlink     the scheduled post's permlink

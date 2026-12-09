@@ -115,7 +115,8 @@
     "repeat": "Powtarzaj ten utwór",
     "sleepMinutesShort": "{{minutes}} min",
     "swipeUp": "Przesuń w górę, aby otworzyć odtwarzacz",
-    "commentAt": "Komentarz przy {{time}}…"
+    "commentAt": "Komentarz przy {{time}}…",
+    "playFailed": "Nie udało się odtworzyć tego utworu. Spróbuj ponownie lub wybierz inny."
   },
   "share": {
     "failed": "Błąd",
@@ -353,7 +354,9 @@
       "thumbAlt": "Miniatura albumu",
       "removeThumb": "Usuń miniaturę",
       "creating": "Tworzenie…",
-      "create": "Utwórz"
+      "create": "Utwórz",
+      "pick": "Wybierz playlistę",
+      "requiredError": "Album potrzebuje playlisty: wybierz istniejącą lub utwórz nową."
     },
     "thumb": {
       "uploading": "Przesyłanie…",
@@ -389,7 +392,8 @@
       "pplDesc": "Program 3Speak płaci ci za każdy odsłuch przez cały okres istnienia utworu. Nagrody za post trafiają do @{{account}}.",
       "adsTitle": "Reklamy w tym audio",
       "adsHint": "Krótki komunikat sponsora czytany głosem może zostać odtworzony podczas tego audio, a Ty dostajesz udział. Domyślnie jak w ustawieniach konta; zmień tutaj tylko dla tego przesłania.",
-      "adsSpoken": "Mówiony komunikat sponsora w tym audio"
+      "adsSpoken": "Mówiony komunikat sponsora w tym audio",
+      "fitHint": "Pojedynczy post zawiera jeden plik, album dwa lub więcej."
     },
     "reward": {
       "distribution": "Podział nagród",

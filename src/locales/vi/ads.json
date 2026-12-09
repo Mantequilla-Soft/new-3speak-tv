@@ -387,9 +387,7 @@
     "book": "Đặt vị trí"
   },
   "bookSteps": {
-    "ad": "Quảng cáo của bạn",
-    "booking": "Lượt đặt",
-    "pay": "Thanh toán"
+    "booking": "Lượt đặt"
   },
   "form": {
     "whatBuying": "Bạn đang mua gì",
@@ -486,6 +484,7 @@
     "daysSaving": "Với {{days}} ngày, bạn trả ít hơn khoảng {{saving}}% mỗi ngày so với đặt một ngày.",
     "nextStep": "{{days}} ngày sẽ giúp rẻ hơn khoảng {{saving}}%.",
     "optional": "không bắt buộc",
+    "advanced": "Nhắm mục tiêu nâng cao",
     "datePassed": "Ngày đó đã qua. Hãy chọn hôm nay hoặc sau đó.",
     "runsTo": "Chạy đến {{date}}.",
     "startBlank": "Để trống, hoặc chọn hôm nay, để bắt đầu ngay khi được duyệt và thanh toán.",
@@ -711,8 +710,7 @@
     "enough": "Đủ để bắt tay vào làm rồi, cảm ơn bạn"
   },
   "tabs": {
-    "general": "Chung",
-    "wizard": "Đăng ký quảng cáo",
+    "create": "Tạo quảng cáo",
     "mine": "Sản phẩm của tôi"
   },
   "productTabs": {
@@ -730,12 +728,12 @@
     "websiteHint": "Nơi người xem được dẫn đến khi nhấn vào quảng cáo của bạn.",
     "contact": "Cách chúng tôi liên hệ với bạn",
     "contactPlaceholder": "Discord, Telegram, email, bất cứ thứ gì bạn thực sự đọc",
+    "contactHint": "Chúng tôi dùng tài khoản Hive của bạn, trừ khi bạn cho chúng tôi cách liên hệ khác.",
     "category": "Danh mục",
-    "budget": "Ngân sách bằng HBD",
-    "budgetHint": "Một con số ước chừng là đủ.",
     "markets": "Thị trường",
     "marketsHint": "Không chọn mục nào để chạy ở mọi nơi.",
     "concept": "Bạn muốn chạy gì?",
+    "conceptOptional": "Không bắt buộc nếu bạn mang quảng cáo của riêng mình: bạn tải nó lên ở bước sau và đó là thứ chúng tôi xem xét.",
     "conceptPlaceholder": "Bản thân đoạn quảng cáo, đối tượng hướng đến, và khoảng thời gian bạn muốn nó bắt đầu chạy.",
     "moreChars_other": "Cần thêm {{count}} ký tự",
     "enough": "Đủ để bắt đầu rồi, cảm ơn bạn",
@@ -748,12 +746,14 @@
     "haveVideo": "Đã có video? Hãy để trống ô này. Bạn có thể tải lên ngay khi có mã tham chiếu, không cần chờ được duyệt.",
     "sending": "Đang gửi…",
     "register": "Đăng ký sản phẩm này",
-    "reviewedByPerson": "Được người thật xét duyệt. Chúng tôi không chấp nhận mọi sản phẩm."
+    "reviewedByPerson": "Được người thật xét duyệt. Chúng tôi không chấp nhận mọi sản phẩm.",
+    "advanced": "Nâng cao: liên hệ, danh mục và thị trường"
   },
   "page": {
     "title": "Quảng cáo trên video 3Speak",
     "description": "Đặt một quảng cáo ngắn bên trong video trên 3Speak, thanh toán bằng HBD hoặc HIVE. Mọi nhà quảng cáo đều được xét duyệt thủ công.",
     "lede": "Quảng cáo của bạn phát <b>bên trong</b> video thay vì trong một ô bên cạnh, nên tiếp cận được mọi người dù họ có dùng trình chặn quảng cáo hay không.",
+    "howItWorks": "Quảng cáo hoạt động thế nào",
     "tablistLabel": "Quảng cáo"
   },
   "general": {
@@ -776,7 +776,6 @@
       "detail": "Đặt bao nhiêu tùy thích. Mỗi lượt đặt chạy một trong các quảng cáo đã được duyệt của bạn và bắt đầu khi thanh toán của bạn đến nơi."
     },
     "pricedNote": "Giá tính theo mỗi giây quảng cáo, mỗi ngày. Không có gì chạy cho đến khi cả sản phẩm và quảng cáo của bạn đều được duyệt.",
-    "enrollCta": "Đăng ký quảng cáo của bạn trên 3Speak",
     "formatsTitle": "Chọn định dạng phù hợp với thông điệp của bạn",
     "pricingIntro": "Mỗi đoạn quảng cáo được tính giá theo mỗi giây quảng cáo, mỗi ngày chạy, và giá theo ngày giảm khi bạn đặt càng lâu.",
     "pricingIntroSaving": "Mỗi đoạn quảng cáo được tính giá theo mỗi giây quảng cáo, mỗi ngày chạy, và giá theo ngày giảm khi bạn đặt càng lâu — một tuần rẻ hơn khoảng {{week}}% mỗi ngày so với một ngày, một tháng rẻ hơn khoảng {{month}}%.",
@@ -840,8 +839,6 @@
     "otherBrowser": "Đã đăng ký trên trình duyệt khác?",
     "fetchFull": "Tải toàn bộ danh sách",
     "thisProduct": "Sản phẩm này",
-    "nextBooking": "Tiếp theo: lượt đặt",
-    "bookAnother": "Đặt thêm",
     "pickProduct": "Chọn một sản phẩm để xem video quảng cáo và lượt đặt của nó.",
     "showUpHere": "Sản phẩm, video quảng cáo và lượt đặt của bạn sẽ hiện ở đây khi tải xong."
   },

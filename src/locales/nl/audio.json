@@ -111,7 +111,8 @@
     "repeat": "Deze track herhalen",
     "sleepMinutesShort": "{{minutes}} min",
     "swipeUp": "Veeg omhoog voor de speler",
-    "commentAt": "Reageer op {{time}}…"
+    "commentAt": "Reageer op {{time}}…",
+    "playFailed": "Dit nummer kon niet worden afgespeeld. Probeer het opnieuw of kies een ander."
   },
   "share": {
     "failed": "Mislukt",
@@ -331,7 +332,9 @@
       "thumbAlt": "Albumthumbnail",
       "removeThumb": "Thumbnail verwijderen",
       "creating": "Aanmaken…",
-      "create": "Aanmaken"
+      "create": "Aanmaken",
+      "pick": "Kies een playlist",
+      "requiredError": "Een album heeft een playlist nodig: kies er een of maak een nieuwe."
     },
     "thumb": {
       "uploading": "Uploaden…",
@@ -365,7 +368,8 @@
       "pplDesc": "Een 3Speak-programma betaalt je per luisterbeurt, zolang de track bestaat. De postbeloningen gaan naar @{{account}}.",
       "adsTitle": "Advertenties in deze audio",
       "adsHint": "Een korte gesproken sponsorboodschap kan tijdens deze audio spelen, en je krijgt een deel. Begint bij je accountinstelling; pas het hier aan voor alleen deze upload.",
-      "adsSpoken": "Gesproken sponsorbericht in deze audio"
+      "adsSpoken": "Gesproken sponsorbericht in deze audio",
+      "fitHint": "Een losse post bevat één bestand, een album twee of meer."
     },
     "reward": {
       "distribution": "Verdeling van beloningen",

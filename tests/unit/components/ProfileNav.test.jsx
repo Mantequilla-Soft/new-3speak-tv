@@ -127,7 +127,8 @@ describe('the account menu', () => {
       // Creator tools, the folder open at first (owner 2026-11-22, design 6).
       'Switch', 'Channel', 'Studio', 'Wallet', 'Playlists', 'History', 'Settings',
       // Memberships: the test accounts (badadib is one) while it is under test.
-      'Analytics', 'Comment inbox', 'Memberships',
+      // Curation left the profile's tab bar for here.
+      'Analytics', 'Comment inbox', 'Curation', 'Memberships',
     ])
   })
 
@@ -135,7 +136,7 @@ describe('the account menu', () => {
     const { user, menu } = mount()
     const head = (name) => screen.getByRole('button', { name: new RegExp(`^${name}`) })
     expect(head('Creator tools')).toHaveAttribute('aria-expanded', 'true')
-    expect(head('Community')).toHaveTextContent('Groups, Live, Chat, Rankings, Weekly challenge, Share & earn')
+    expect(head('Community')).toHaveTextContent('Groups, Live, Chat, Rankings, Weekly challenge, Earn')
     expect(head('Help and 3Speak')).toHaveTextContent('About 3Speak, FAQ, Discord, X, Telegram')
     await openFolder(user, 'Community')
     expect(head('Community')).toHaveAttribute('aria-expanded', 'true')
@@ -143,20 +144,43 @@ describe('the account menu', () => {
     expect(within(menu()).queryByRole('menuitem', { name: 'Analytics' })).toBeNull()
     expect(within(menu()).getByRole('menuitem', { name: 'Rankings' })).toHaveAttribute('href', '/leaderboard')
     expect(within(menu()).getByRole('menuitem', { name: 'Weekly challenge' })).toHaveAttribute('href', '/challenge')
-    expect(within(menu()).getByRole('menuitem', { name: 'Share & earn' })).toHaveAttribute('href', '/share-earn')
+    expect(within(menu()).getByRole('menuitem', { name: 'Earn' })).toHaveAttribute('href', '/share-earn')
     expect(within(menu()).getByRole('menuitem', { name: 'Live' })).toHaveAttribute('href', '/live')
     // Tapping the open one closes it.
     await openFolder(user, 'Community')
     expect(head('Community')).toHaveAttribute('aria-expanded', 'false')
   })
 
-  it('Share & earn is only listed once the checker has it switched on', () => {
+  it('Earn is listed once the checker has Share & earn on, in place of Share & earn', () => {
+    mount()
+    const head = screen.getByRole('button', { name: /^Community/ })
+    expect(head).toHaveTextContent('Weekly challenge, Earn')
+    expect(head).not.toHaveTextContent('Share & earn')
+  })
+
+  it('Earn is not listed while Share & earn is off, for an account without invite links', () => {
     m.shareEarn = false
     mount()
     const head = screen.getByRole('button', { name: /^Community/ })
     expect(head).toHaveTextContent('Groups, Live, Chat, Rankings, Weekly challenge')
-    expect(head).not.toHaveTextContent('Share & earn')
+    expect(head).not.toHaveTextContent(/\bEarn\b/)
     m.shareEarn = true
+  })
+
+  it('a referrer with invite links gets Earn even while Share & earn is off, and no separate Invite links', async () => {
+    m.shareEarn = false
+    m.invites = [{ code: 'a' }]
+    const { user, menu } = mount()
+    await openFolder(user, 'Community')
+    expect(await within(menu()).findByRole('menuitem', { name: 'Earn' })).toHaveAttribute('href', '/share-earn')
+    expect(within(menu()).queryByRole('menuitem', { name: 'Invite links' })).toBeNull()
+    m.shareEarn = true
+  })
+
+  it('an incubating account gets no Earn, even with Share & earn on', () => {
+    act(() => useAppStore.setState({ user: null, incubationHandle: 'newbie' }))
+    mount()
+    expect(screen.getByRole('button', { name: /^Community/ })).not.toHaveTextContent(/\bEarn\b/)
   })
 
   it('keeps the folder last opened open the next time', async () => {
@@ -189,6 +213,11 @@ describe('the account menu', () => {
     expect(within(menu()).getByRole('menuitem', { name: 'Comment inbox' })).toHaveAttribute('href', '/profile?tab=comments')
   })
 
+  it('Curation is the Curation view of your own profile (it left the tab bar)', () => {
+    const { menu } = mount()
+    expect(within(menu()).getByRole('menuitem', { name: 'Curation' })).toHaveAttribute('href', '/profile?tab=curation')
+  })
+
   it('adds Automations (closed beta) only for the accounts in it', () => {
     m.automations = true
     const { menu } = mount()
@@ -201,7 +230,7 @@ describe('the account menu', () => {
     expect(within(menu()).getByRole('menuitem', { name: 'Narrate a post' })).toHaveAttribute('href', '/narrate')
   })
 
-  it('adds Advertise, invite links, the translation editor and the publish backlog for those who have them', async () => {
+  it('adds Advertise, the translation editor and the publish backlog for those who have them (invite links are on Earn)', async () => {
     m.ads = true
     m.invites = [{ code: 'a' }]
     m.translator = true
@@ -209,7 +238,7 @@ describe('the account menu', () => {
     const { menu } = mount()
     expect(await within(menu()).findByRole('menuitem', { name: /Publish backlog/ })).toHaveTextContent('3')
     expect(within(menu()).getByRole('menuitem', { name: 'Advertise' })).toHaveAttribute('href', '/advertise')
-    expect(await within(menu()).findByRole('menuitem', { name: 'Invite links' })).toHaveAttribute('href', '/invite-links')
+    expect(within(menu()).queryByRole('menuitem', { name: 'Invite links' })).toBeNull()
     expect(await within(menu()).findByRole('menuitem', { name: 'Edit translations' })).toHaveAttribute('href', '/translate')
   })
 
@@ -220,6 +249,7 @@ describe('the account menu', () => {
     expect(within(menu()).queryByRole('menuitem', { name: 'Wallet' })).not.toBeInTheDocument()
     expect(within(menu()).queryByRole('menuitem', { name: 'Analytics' })).not.toBeInTheDocument()
     expect(within(menu()).queryByRole('menuitem', { name: 'Comment inbox' })).not.toBeInTheDocument()
+    expect(within(menu()).queryByRole('menuitem', { name: 'Curation' })).not.toBeInTheDocument()
     expect(within(menu()).queryByText('VP')).not.toBeInTheDocument()
   })
 

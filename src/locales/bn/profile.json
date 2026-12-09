@@ -236,6 +236,7 @@
     "linkExternalTitle": "বাইরের একটি প্রোফাইল যুক্ত করুন",
     "addProfile": "প্রোফাইল যোগ করুন",
     "editTitle": "আপনার ছবি, নাম, বায়ো ও অবস্থান এডিট করুন",
+    "editProfile": "প্রোফাইল সম্পাদনা",
     "more": "আরও",
     "moreActions": "@{{user}}-এর জন্য আরও অপশন",
     "copyProfileLink": "প্রোফাইলের লিংক কপি করুন",
@@ -243,6 +244,7 @@
   },
   "tabs": {
     "overview": "সারসংক্ষেপ",
+    "content": "কনটেন্ট",
     "videos": "ভিডিও",
     "shorts": "শর্টস",
     "audio": "অডিও",
@@ -250,6 +252,7 @@
     "members": "সদস্য",
     "streams": "স্ট্রিম",
     "community": "কমিউনিটি",
+    "posts": "পোস্ট",
     "playlists": "প্লেলিস্ট",
     "links": "লিংক",
     "analytics": "অ্যানালিটিক্স"

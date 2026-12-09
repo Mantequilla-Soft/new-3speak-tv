@@ -39,7 +39,8 @@
     },
     "viewersEarn": {
       "q": "Les spectateurs peuvent-ils gagner aussi ?",
-      "a": "Oui. Activez <b>Récompenses spectateur</b> dans les Paramètres (l'icône en forme de roue dentée), sous <b>Pubs et récompenses</b>, et vous gagnez une part des revenus publicitaires des vidéos que vous regardez. Vos commentaires peuvent rapporter des récompenses quand des gens votent pour eux, et voter tôt pour de bonnes vidéos vous donne aussi une part de leurs récompenses. Tout cela nécessite votre propre compte Hive."
+      "a": "Oui. Activez <b>Récompenses spectateur</b> dans les Paramètres (l'icône en forme de roue dentée), sous <b>Pubs et récompenses</b>, et vous gagnez une part des revenus publicitaires des vidéos que vous regardez. Vos commentaires peuvent rapporter des récompenses quand des gens votent pour eux, et voter tôt pour de bonnes vidéos vous donne aussi une part de leurs récompenses. Tout cela nécessite votre propre compte Hive.",
+      "aLinked": "Oui. Activez <b>Récompenses spectateur</b> dans <settingsMoney>Paramètres, Argent</settingsMoney>, et vous gagnez une part des revenus publicitaires des vidéos que vous regardez. Vos commentaires peuvent rapporter des récompenses quand des gens votent pour eux, et voter tôt pour de bonnes vidéos vous donne aussi une part de leurs récompenses. Tout cela nécessite votre propre compte Hive."
     },
     "tokens": {
       "q": "Que sont HIVE, HBD et Hive Power ?",
@@ -51,12 +52,12 @@
     },
     "formats": {
       "q": "Que puis-je mettre en ligne, et quelle taille peuvent faire les fichiers ?",
-      "a": "Des vidéos en MP4, MOV, AVI ou WMV, jusqu'à 5 Go chacune. Les vidéos verticales de {{shortMinutes}} minutes maximum peuvent être publiées en <b>Shorts</b>, qui apparaissent dans le fil à faire défiler. Vous pouvez aussi publier de la musique, de l'audio et des podcasts. Tout commence avec le bouton <b>Mettre en ligne</b> en haut."
+      "a": "Des vidéos en MP4, MOV, AVI ou WMV, jusqu'à 5 Go chacune. Les vidéos verticales de {{shortMinutes}} minutes maximum peuvent être publiées en <b>Shorts</b>, qui apparaissent dans le fil à faire défiler. Vous pouvez aussi publier de la musique, de l'audio et des podcasts. Tout commence avec le bouton <b>Créer</b> en haut."
     },
     "import": {
       "q": "Puis-je importer mes vidéos YouTube ou TikTok ?",
-      "a": "Oui. Ouvrez <importLink>Importer des vidéos</importLink> dans le menu du profil et rapatriez vos vidéos depuis YouTube, TikTok et d'autres plateformes. Le titre, la description, les tags et la miniature sont remplis pour vous, et vous pouvez importer plusieurs vidéos à la fois. Vous liez et vérifiez d'abord votre chaîne, pour que nous sachions qu'elle vous appartient. L'import nécessite votre propre compte Hive.",
-      "aSoon": "L'import direct depuis YouTube et TikTok arrive bientôt. En attendant, téléchargez votre vidéo et mettez-la en ligne avec le bouton <b>Mettre en ligne</b> en haut."
+      "a": "Oui. Ouvrez <importLink>Importer du contenu</importLink> dans le menu du profil et rapatriez vos vidéos depuis YouTube, TikTok et d'autres plateformes. Le titre, la description, les tags et la miniature sont remplis pour vous, et vous pouvez importer plusieurs vidéos à la fois. Vous liez et vérifiez d'abord votre chaîne, pour que nous sachions qu'elle vous appartient. L'import nécessite votre propre compte Hive.",
+      "aSoon": "L'import direct depuis YouTube et TikTok arrive bientôt. En attendant, téléchargez votre vidéo et mettez-la en ligne avec le bouton <b>Créer</b> en haut."
     },
     "edit": {
       "q": "Puis-je modifier une vidéo après l'avoir publiée ?",
@@ -68,7 +69,7 @@
     },
     "live": {
       "q": "Puis-je faire des lives ?",
-      "a": "Oui. Ouvrez le <b>Studio live</b> depuis le menu Mettre en ligne en haut. Vous pouvez inviter des personnes sur scène, diffuser depuis OBS si vous le souhaitez, et l'enregistrement reste ensuite sur votre chaîne.",
+      "a": "Oui, dès que le live est activé pour votre compte. Le menu <b>Créer</b> en haut affiche alors <b>Directs</b>, avec <b>Passer en live !</b> et <b>Chat de groupe</b>. Vous pouvez inviter des personnes sur scène, diffuser depuis OBS si vous le souhaitez, et l'enregistrement reste ensuite sur votre chaîne.",
       "aSoon": "Les lives sont en test en ce moment avec un petit groupe de créateurs. Nous l'annoncerons dès qu'ils seront ouverts à tous."
     },
     "talk": {
@@ -89,11 +90,13 @@
     },
     "nsfw": {
       "q": "Le contenu NSFW est-il autorisé ?",
-      "a": "Le contenu pour adultes est autorisé à condition d'être marqué <b>NSFW</b>, lors de la mise en ligne ou plus tard en modifiant la vidéo. Les vidéos marquées sont masquées des fils et de la recherche pour toutes les personnes qui n'ont pas activé <b>Afficher le contenu NSFW</b> dans les Paramètres, sous <b>Contenu</b>. Le contenu pornographique n'est pas autorisé, même marqué, et le contenu illégal ne l'est jamais."
+      "a": "Le contenu pour adultes est autorisé à condition d'être marqué <b>NSFW</b>, lors de la mise en ligne ou plus tard en modifiant la vidéo. Les vidéos marquées sont masquées des fils et de la recherche pour toutes les personnes qui n'ont pas activé <b>Afficher le contenu NSFW</b> dans les Paramètres, sous <b>Contenu</b>. Le contenu pornographique n'est pas autorisé, même marqué, et le contenu illégal ne l'est jamais.",
+      "aLinked": "Le contenu pour adultes est autorisé à condition d'être marqué <b>NSFW</b>, lors de la mise en ligne ou plus tard en modifiant la vidéo. Les vidéos marquées sont masquées des fils et de la recherche pour toutes les personnes qui n'ont pas activé <b>Afficher le contenu NSFW</b> dans <settingsFeed>Paramètres, Fil</settingsFeed>. Le contenu pornographique n'est pas autorisé, même marqué, et le contenu illégal ne l'est jamais."
     },
     "ai": {
       "q": "Le contenu généré par IA est-il autorisé ?",
-      "a": "Les vidéos et shorts générés par IA sont autorisés à condition que vous les signaliez honnêtement, par exemple dans les tags ou la description. Ils reçoivent un badge <b>IA</b> et sont masqués des fils et de la recherche pour toutes les personnes qui n'ont pas désactivé <b>Masquer les vidéos générées par IA</b> dans les Paramètres, sous <b>Contenu</b>."
+      "a": "Les vidéos et shorts générés par IA sont autorisés à condition que vous les signaliez honnêtement, par exemple dans les tags ou la description. Ils reçoivent un badge <b>IA</b> et sont masqués des fils et de la recherche pour toutes les personnes qui n'ont pas désactivé <b>Masquer les vidéos générées par IA</b> dans les Paramètres, sous <b>Contenu</b>.",
+      "aLinked": "Les vidéos et shorts générés par IA sont autorisés à condition que vous les signaliez honnêtement, par exemple dans les tags ou la description. Ils reçoivent un badge <b>IA</b> et sont masqués des fils et de la recherche pour toutes les personnes qui n'ont pas désactivé <b>Masquer les vidéos générées par IA</b> dans <settingsFeed>Paramètres, Fil</settingsFeed>."
     },
     "deleteVideos": {
       "q": "Puis-je supprimer mes vidéos ?",
@@ -101,11 +104,13 @@
     },
     "myData": {
       "q": "Puis-je obtenir une copie de mes données ?",
-      "a": "Oui. Dans les Paramètres (l'icône en forme d'engrenage), ouvrez <b>À propos / Version</b>, allez dans <b>Vos données</b> et choisissez <b>Obtenir mes données</b>. Nous vous envoyons sous forme de fichier tout ce que 3Speak conserve sur vous dans sa propre base de données, dans un délai d'un mois au plus. Vos publications, commentaires et votes sur Hive sont de toute façon publics et lisibles dans n'importe quelle app Hive."
+      "a": "Oui. Dans les Paramètres (l'icône en forme d'engrenage), ouvrez <b>À propos</b>, allez dans <b>Vos données</b> et choisissez <b>Exporter mes données</b>. Nous vous envoyons sous forme de fichier tout ce que 3Speak conserve sur vous dans sa propre base de données, dans un délai d'un mois au plus. Vos publications, commentaires et votes sur Hive sont de toute façon publics et lisibles dans n'importe quelle app Hive.",
+      "aLinked": "Oui. Ouvrez <settingsPrivacy>Paramètres, Confidentialité et données</settingsPrivacy>, allez dans <b>Vos données</b> et choisissez <b>Exporter mes données</b>. Nous vous envoyons sous forme de fichier tout ce que 3Speak conserve sur vous dans sa propre base de données, dans un délai d'un mois au plus. Vos publications, commentaires et votes sur Hive sont de toute façon publics et lisibles dans n'importe quelle app Hive."
     },
     "deleteData": {
       "q": "Puis-je demander à 3Speak de supprimer mes données ?",
-      "a": "Oui. Dans les Paramètres (l'icône en forme d'engrenage), ouvrez <b>À propos / Version</b>, allez dans <b>Vos données</b> et choisissez <b>Supprimer les données de mon compte</b>. Nous supprimons tout ce que 3Speak conserve sur vous dans sa propre base de données et cessons d'afficher votre contenu sur 3Speak, dans un délai d'un mois au plus. Nous ne pouvons pas effacer vos publications sur Hive lui-même. Vous pouvez supprimer vous-même une publication seulement tant qu'elle n'a ni réponse ni vote positif, et même dans ce cas elle reste dans l'historique de Hive."
+      "a": "Oui. Dans les Paramètres (l'icône en forme d'engrenage), ouvrez <b>À propos</b>, allez dans <b>Vos données</b> et choisissez <b>Supprimer mon compte</b>. Nous supprimons tout ce que 3Speak conserve sur vous dans sa propre base de données et cessons d'afficher votre contenu sur 3Speak, dans un délai d'un mois au plus. Nous ne pouvons pas effacer vos publications sur Hive lui-même. Vous pouvez supprimer vous-même une publication seulement tant qu'elle n'a ni réponse ni vote positif, et même dans ce cas elle reste dans l'historique de Hive.",
+      "aLinked": "Oui. Ouvrez <settingsPrivacy>Paramètres, Confidentialité et données</settingsPrivacy>, allez dans <b>Vos données</b> et choisissez <b>Supprimer mon compte</b>. Nous supprimons tout ce que 3Speak conserve sur vous dans sa propre base de données et cessons d'afficher votre contenu sur 3Speak, dans un délai d'un mois au plus. Nous ne pouvons pas effacer vos publications sur Hive lui-même. Vous pouvez supprimer vous-même une publication seulement tant qu'elle n'a ni réponse ni vote positif, et même dans ce cas elle reste dans l'historique de Hive."
     },
     "advertise": {
       "q": "Comment faire de la pub sur 3Speak ?",

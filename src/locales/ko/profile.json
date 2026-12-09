@@ -218,6 +218,7 @@
     "linkExternalTitle": "외부 프로필 연결",
     "addProfile": "프로필 추가",
     "editTitle": "사진, 이름, 소개, 위치 수정",
+    "editProfile": "프로필 편집",
     "more": "더보기",
     "moreActions": "@{{user}} 관련 작업 더보기",
     "copyProfileLink": "프로필 링크 복사",
@@ -225,6 +226,7 @@
   },
   "tabs": {
     "overview": "개요",
+    "content": "콘텐츠",
     "videos": "동영상",
     "shorts": "쇼츠",
     "audio": "오디오",
@@ -232,6 +234,7 @@
     "members": "멤버",
     "streams": "방송",
     "community": "커뮤니티",
+    "posts": "게시물",
     "playlists": "재생목록",
     "links": "링크",
     "analytics": "분석"

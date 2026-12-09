@@ -215,6 +215,7 @@
     "formats": "Formatos: MP4, AVI, MOV, WMV (tamanho máx.: 5GB)",
     "shortHint": "Shorts devem ter menos de {{max}} e ser gravados na vertical.",
     "selected": "Vídeo selecionado. Continue para enviar a miniatura",
+    "selectedNext": "Vídeo selecionado",
     "backgroundInfo": "Info: seu vídeo começa a ser enviado em segundo plano quando você chega à etapa de detalhes.",
     "noRc": "Sua conta não tem <b>Resource Credits</b> suficientes para publicar um post agora.",
     "whyCantUpload": "Por que não consigo enviar?",
@@ -229,7 +230,42 @@
     "replace": "Substituir vídeo",
     "editVideo": "Editar este vídeo",
     "asStory": "Publicar como story de 24 h",
-    "asStoryHint": "Abre o feed de Shorts e avisa seus seguidores. Enquanto estiver no ar, você ainda pode mantê-la como Short."
+    "asStoryHint": "Abre o feed de Shorts e avisa seus seguidores. Enquanto estiver no ar, você ainda pode mantê-la como Short.",
+    "mode": {
+      "label": "Publicar como",
+      "video": "Vídeo",
+      "short": "Short",
+      "story": "Story (24h)",
+      "detectedShort": "Vertical e curto o suficiente, então sai como Short. Escolha Vídeo para publicar como vídeo normal."
+    },
+    "type": {
+      "title": "O que você vai publicar?",
+      "videoSub": "Um vídeo normal para o seu canal",
+      "shortSub": "Vertical, até {{max}}",
+      "storySub": "Fica no topo do feed de Shorts por 24 horas",
+      "looksLikeShort": "Parece um Short. Publicar como Short?",
+      "postAsShort": "Publicar como Short"
+    },
+    "chooseFileAs": {
+      "video": "Escolher arquivo de vídeo",
+      "short": "Escolher arquivo de Short",
+      "story": "Escolher arquivo de Story"
+    },
+    "dragHintAs": {
+      "video": "Clique para procurar ou arraste seu vídeo para cá",
+      "short": "Clique para procurar ou arraste seu Short para cá",
+      "story": "Clique para procurar ou arraste seu Story para cá"
+    },
+    "pickOrRecordAs": {
+      "video": "Escolha ou grave um vídeo",
+      "short": "Escolha ou grave um Short",
+      "story": "Escolha ou grave um Story"
+    },
+    "selectFileAs": {
+      "video": "Selecionar um vídeo",
+      "short": "Selecionar um Short",
+      "story": "Selecionar um Story"
+    }
   },
   "details": {
     "guests": {
@@ -241,6 +277,7 @@
       "checking": "Verificando…",
       "remove": "Remover {{name}}"
     },
+    "splitRewards": "Dividir recompensas",
     "shortDescLimit": "Limite máximo de 240 caracteres atingido para descrições de Shorts.",
     "errors": {
       "titleRequired": "O título é obrigatório",
@@ -254,6 +291,8 @@
     "descriptionPlaceholderShort": "Descreva seu Short...",
     "chaptersHint": "Para adicionar capítulos, cole-os aqui, um por linha como \"0:00 Intro\" (pelo menos 3). Eles aparecem no próximo passo, onde ainda pode alterá-los.",
     "chaptersFound": "Capítulos encontrados. Eles aparecem no próximo passo, onde ainda pode alterá-los.",
+    "chaptersHintTile": "Adicione capítulos colando-os aqui, um por linha como \"0:00 Intro\" (pelo menos 3). Eles preenchem o bloco Capítulos e links abaixo, onde você ainda pode alterá-los.",
+    "chaptersFoundTile": "Capítulos encontrados. Eles preenchem o bloco Capítulos e links abaixo, onde você ainda pode alterá-los.",
     "descriptionPlaceholder": "Escreva a descrição do seu vídeo aqui... Aceita formatação markdown!",
     "tag": "Tag",
     "tagCount": "{{n}}/10 tags",
@@ -346,6 +385,17 @@
       "hint": "Falado no vídeo",
       "info": "O idioma falado no vídeo. Ele é salvo com o post na Hive, para que depois os espectadores possam encontrar vídeos no idioma deles.",
       "none": "Sem fala (música, sons)"
+    },
+    "thumbTile": {
+      "label": "Miniatura",
+      "auto": "Primeiro quadro",
+      "custom": "Sua escolha"
+    },
+    "timelineTile": {
+      "none": "Opcional",
+      "count_one": "{{count}} adicionados",
+      "count_other": "{{count}} adicionados",
+      "count_many": "{{count}} adicionados"
     }
   },
   "review": {
@@ -637,5 +687,8 @@
     "body": "O 3Speak é para conteúdo original. Material protegido por direitos autorais não pode gerar recompensas, então não o envie ou defina Recompensas como \"Recusar pagamento\".",
     "decline": "Recusar pagamento",
     "declined": "Pagamento recusado"
+  },
+  "statusLine": {
+    "publishLimit": "Limite diário de publicação"
   }
 }

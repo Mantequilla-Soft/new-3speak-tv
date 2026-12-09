@@ -387,9 +387,7 @@
     "book": "Pesan slot"
   },
   "bookSteps": {
-    "ad": "Iklanmu",
-    "booking": "Pemesanan",
-    "pay": "Bayar"
+    "booking": "Pemesanan"
   },
   "form": {
     "whatBuying": "Yang kamu beli",
@@ -486,6 +484,7 @@
     "daysSaving": "Dengan {{days}} hari, kamu membayar sekitar {{saving}}% lebih murah per hari dibanding satu hari.",
     "nextStep": "{{days}} hari akan membuatnya sekitar {{saving}}% lebih murah.",
     "optional": "opsional",
+    "advanced": "Penargetan lanjutan",
     "datePassed": "Tanggal itu sudah lewat. Pilih hari ini atau setelahnya.",
     "runsTo": "Tayang hingga {{date}}.",
     "startBlank": "Kosongkan, atau pilih hari ini, untuk mulai begitu disetujui dan dibayar.",
@@ -711,8 +710,7 @@
     "enough": "Sudah cukup untuk dikerjakan, terima kasih"
   },
   "tabs": {
-    "general": "Umum",
-    "wizard": "Daftarkan iklanmu",
+    "create": "Buat iklan",
     "mine": "Produkku"
   },
   "productTabs": {
@@ -730,12 +728,12 @@
     "websiteHint": "Tujuan penonton saat mengklik iklanmu.",
     "contact": "Cara kami menghubungimu",
     "contactPlaceholder": "Discord, Telegram, email, apa pun yang benar-benar kamu baca",
+    "contactHint": "Kami memakai akun Hive-mu, kecuali kamu memberi cara lain untuk menghubungimu.",
     "category": "Kategori",
-    "budget": "Anggaran dalam HBD",
-    "budgetHint": "Perkiraan kasar sudah cukup.",
     "markets": "Pasar",
     "marketsHint": "Biarkan semuanya tidak dipilih untuk tayang di mana saja.",
     "concept": "Apa yang ingin kamu tayangkan?",
+    "conceptOptional": "Opsional jika kamu membawa iklan sendiri: kamu mengunggahnya di langkah berikutnya, dan itulah yang kami tinjau.",
     "conceptPlaceholder": "Spot-nya sendiri, siapa sasarannya, dan kira-kira kapan kamu ingin iklan itu tayang.",
     "moreChars_other": "{{count}} karakter lagi",
     "enough": "Sudah cukup, terima kasih",
@@ -748,12 +746,14 @@
     "haveVideo": "Sudah punya videonya? Biarkan ini tidak dicentang. Kamu bisa mengunggahnya begitu mendapat nomor referensi, tanpa menunggu disetujui.",
     "sending": "Mengirim…",
     "register": "Daftarkan produk ini",
-    "reviewedByPerson": "Ditinjau oleh manusia. Kami tidak menerima semua produk."
+    "reviewedByPerson": "Ditinjau oleh manusia. Kami tidak menerima semua produk.",
+    "advanced": "Lanjutan: kontak, kategori, dan pasar"
   },
   "page": {
     "title": "Pasang iklan di video 3Speak",
     "description": "Tampilkan iklan singkat di dalam video di 3Speak, dibayar dengan HBD atau HIVE. Setiap pengiklan ditinjau secara manual.",
     "lede": "Iklanmu diputar <b>di dalam</b> video, bukan di kotak di sampingnya, jadi tetap menjangkau orang baik mereka memakai ad blocker maupun tidak.",
+    "howItWorks": "Cara kerja iklan",
     "tablistLabel": "Periklanan"
   },
   "general": {
@@ -776,7 +776,6 @@
       "detail": "Pesan sebanyak yang kamu mau. Masing-masing menayangkan salah satu iklanmu yang sudah disetujui dan dimulai saat pembayaranmu masuk."
     },
     "pricedNote": "Harga per detik iklan, per hari. Tidak ada yang tayang sampai produk dan iklanmu sama-sama disetujui.",
-    "enrollCta": "Daftarkan iklanmu di 3Speak",
     "formatsTitle": "Pilih format yang cocok dengan pesanmu",
     "pricingIntro": "Setiap spot dihargai per detik iklan, per hari tayang, dan tarif harian turun makin lama kamu memesan.",
     "pricingIntroSaving": "Setiap spot dihargai per detik iklan, per hari tayang, dan tarif harian turun makin lama kamu memesan — seminggu sekitar {{week}}% lebih murah per hari dibanding satu hari, sebulan sekitar {{month}}% lebih murah.",
@@ -840,8 +839,6 @@
     "otherBrowser": "Mendaftarkan produk di browser lain?",
     "fetchFull": "Ambil daftar lengkap",
     "thisProduct": "Produk ini",
-    "nextBooking": "Berikutnya: pemesanan",
-    "bookAnother": "Pesan lagi",
     "pickProduct": "Pilih produk untuk melihat video iklan dan pemesanannya.",
     "showUpHere": "Produkmu, video iklan, dan pemesanannya tampil di sini setelah dimuat."
   },

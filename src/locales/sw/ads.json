@@ -397,9 +397,7 @@
     "book": "Weka nafasi"
   },
   "bookSteps": {
-    "ad": "Tangazo lako",
-    "booking": "Agizo",
-    "pay": "Lipa"
+    "booking": "Agizo"
   },
   "form": {
     "whatBuying": "Unachonunua",
@@ -496,6 +494,7 @@
     "daysSaving": "Kwa siku {{days}} unalipa takriban {{saving}}% chini kwa siku kuliko siku moja.",
     "nextStep": "Siku {{days}} zingefanya iwe takriban {{saving}}% chini.",
     "optional": "si lazima",
+    "advanced": "Ulengaji wa hali ya juu",
     "datePassed": "Tarehe hiyo imepita. Chagua leo au baadaye.",
     "runsTo": "Linaonyeshwa hadi {{date}}.",
     "startBlank": "Acha tupu, au chagua leo, ili lianze mara tu likiidhinishwa na kulipiwa.",
@@ -736,8 +735,7 @@
     "enough": "Inatosha kufanyia kazi, asante"
   },
   "tabs": {
-    "general": "Jumla",
-    "wizard": "Sajili tangazo lako",
+    "create": "Unda tangazo",
     "mine": "Bidhaa zangu"
   },
   "productTabs": {
@@ -755,12 +753,12 @@
     "websiteHint": "Mahali watazamaji wanapofika wakibofya tangazo lako.",
     "contact": "Jinsi ya kukufikia",
     "contactPlaceholder": "Discord, Telegram, barua pepe, chochote unachosoma kweli",
+    "contactHint": "Tunatumia akaunti yako ya Hive isipokuwa utupe njia nyingine ya kukufikia.",
     "category": "Kategoria",
-    "budget": "Bajeti kwa HBD",
-    "budgetHint": "Takwimu ya kukadiria inatosha.",
     "markets": "Masoko",
     "marketsHint": "Acha yote bila kuchaguliwa ili kuonyesha kila mahali.",
     "concept": "Unataka kuonyesha nini?",
+    "conceptOptional": "Si lazima ukileta tangazo lako mwenyewe: utalipakia katika hatua inayofuata, na hilo ndilo tutakalokagua.",
     "conceptPlaceholder": "Tangazo lenyewe, linalenga nani, na takriban lini ungetaka lianze.",
     "moreChars_one": "Herufi {{count}} zaidi",
     "moreChars_other": "Herufi {{count}} zaidi",
@@ -775,12 +773,14 @@
     "haveVideo": "Tayari una video? Usiweke tiki hapa. Unaweza kuipakia mara tu unapopata namba yako ya kumbukumbu, bila kusubiri kuidhinishwa.",
     "sending": "Inatuma…",
     "register": "Sajili bidhaa hii",
-    "reviewedByPerson": "Hukaguliwa na mtu. Hatukubali kila bidhaa."
+    "reviewedByPerson": "Hukaguliwa na mtu. Hatukubali kila bidhaa.",
+    "advanced": "Hali ya juu: mawasiliano, aina na masoko"
   },
   "page": {
     "title": "Tangaza kwenye video za 3Speak",
     "description": "Weka tangazo fupi ndani ya video kwenye 3Speak, linalolipwa kwa HBD au HIVE. Kila mtangazaji hukaguliwa kwa mkono.",
     "lede": "Tangazo lako linacheza <b>ndani</b> ya video badala ya kwenye kisanduku kando yake, kwa hivyo linawafikia watu iwe wanatumia kizuia matangazo au la.",
+    "howItWorks": "Jinsi matangazo yanavyofanya kazi",
     "tablistLabel": "Utangazaji"
   },
   "general": {
@@ -803,7 +803,6 @@
       "detail": "Weka maagizo mengi kadiri unavyotaka. Kila moja linaonyesha mojawapo ya matangazo yako yaliyoidhinishwa na linaanza malipo yako yakifika."
     },
     "pricedNote": "Bei ni kwa kila sekunde ya tangazo, kwa siku. Hakuna kinachoonyeshwa hadi bidhaa yako na tangazo lako viidhinishwe vyote viwili.",
-    "enrollCta": "Sajili tangazo lako kwenye 3Speak",
     "formatsTitle": "Chagua muundo unaofaa ujumbe wako",
     "pricingIntro": "Kila tangazo lina bei kwa kila sekunde ya tangazo, kwa kila siku linaloonyeshwa, na kiwango cha siku hushuka kadiri unavyoweka agizo la muda mrefu zaidi.",
     "pricingIntroSaving": "Kila tangazo lina bei kwa kila sekunde ya tangazo, kwa kila siku linaloonyeshwa, na kiwango cha siku hushuka kadiri unavyoweka agizo la muda mrefu zaidi — wiki moja inagharimu takriban {{week}}% chini kwa siku kuliko siku moja, mwezi takriban {{month}}% chini.",
@@ -869,8 +868,6 @@
     "otherBrowser": "Ulisajili moja kwenye kivinjari kingine?",
     "fetchFull": "Leta orodha kamili",
     "thisProduct": "Bidhaa hii",
-    "nextBooking": "Inayofuata: agizo",
-    "bookAnother": "Weka jingine",
     "pickProduct": "Chagua bidhaa ili uone video zake za tangazo na maagizo.",
     "showUpHere": "Bidhaa zako, video zao za tangazo na maagizo vinaonekana hapa vikishapakia."
   },

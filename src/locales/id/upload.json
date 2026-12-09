@@ -215,6 +215,7 @@
     "formats": "Mendukung: MP4, AVI, MOV, WMV (Ukuran maks: 5GB)",
     "shortHint": "Shorts harus di bawah {{max}} dan direkam secara vertikal.",
     "selected": "Video Dipilih. Lanjut unggah thumbnail",
+    "selectedNext": "Video dipilih",
     "backgroundInfo": "Info: Videomu mulai diunggah di latar belakang begitu kamu sampai di langkah detail.",
     "noRc": "Akunmu saat ini tidak punya cukup <b>Resource Credits</b> untuk menerbitkan postingan.",
     "whyCantUpload": "Kenapa aku tidak bisa mengunggah?",
@@ -229,7 +230,42 @@
     "replace": "Ganti Video",
     "editVideo": "Edit video ini",
     "asStory": "Posting sebagai story 24 jam",
-    "asStoryHint": "Tampil paling atas di feed Shorts dan memberi tahu pengikutmu. Selama masih aktif, kamu tetap bisa menyimpannya sebagai Short."
+    "asStoryHint": "Tampil paling atas di feed Shorts dan memberi tahu pengikutmu. Selama masih aktif, kamu tetap bisa menyimpannya sebagai Short.",
+    "mode": {
+      "label": "Posting sebagai",
+      "video": "Video",
+      "short": "Shorts",
+      "story": "Story (24 jam)",
+      "detectedShort": "Vertikal dan cukup pendek, jadi tayang sebagai Shorts. Pilih Video untuk mempostingnya sebagai video biasa."
+    },
+    "type": {
+      "title": "Apa yang kamu posting?",
+      "videoSub": "Video biasa untuk kanalmu",
+      "shortSub": "Vertikal, hingga {{max}}",
+      "storySub": "Di urutan teratas feed Shorts selama 24 jam",
+      "looksLikeShort": "Ini terlihat seperti Shorts. Posting sebagai Shorts?",
+      "postAsShort": "Posting sebagai Shorts"
+    },
+    "chooseFileAs": {
+      "video": "Pilih file video",
+      "short": "Pilih file Shorts",
+      "story": "Pilih file Story"
+    },
+    "dragHintAs": {
+      "video": "Klik untuk menjelajah, atau seret videomu ke sini",
+      "short": "Klik untuk menjelajah, atau seret Shorts-mu ke sini",
+      "story": "Klik untuk menjelajah, atau seret Story-mu ke sini"
+    },
+    "pickOrRecordAs": {
+      "video": "Pilih atau rekam video",
+      "short": "Pilih atau rekam Shorts",
+      "story": "Pilih atau rekam Story"
+    },
+    "selectFileAs": {
+      "video": "Pilih video",
+      "short": "Pilih Shorts",
+      "story": "Pilih Story"
+    }
   },
   "details": {
     "guests": {
@@ -241,6 +277,7 @@
       "checking": "Memeriksa…",
       "remove": "Hapus {{name}}"
     },
+    "splitRewards": "Bagi hadiah",
     "shortDescLimit": "Batas maksimal 240 karakter untuk deskripsi Shorts tercapai.",
     "errors": {
       "titleRequired": "Judul wajib diisi",
@@ -254,6 +291,8 @@
     "descriptionPlaceholderShort": "Jelaskan Shorts-mu...",
     "chaptersHint": "Untuk menambah bab, tempel di sini, satu per baris seperti \"0:00 Pembuka\" (minimal 3). Bab akan muncul di langkah berikutnya, dan masih bisa kamu ubah.",
     "chaptersFound": "Bab ditemukan. Bab akan muncul di langkah berikutnya, dan masih bisa kamu ubah.",
+    "chaptersHintTile": "Tambahkan bab dengan menempelkannya di sini, satu per baris seperti \"0:00 Intro\" (minimal 3). Bab mengisi kotak Bab dan tautan di bawah, tempat kamu masih bisa mengubahnya.",
+    "chaptersFoundTile": "Bab ditemukan. Bab mengisi kotak Bab dan tautan di bawah, tempat kamu masih bisa mengubahnya.",
     "descriptionPlaceholder": "Tulis deskripsi videomu di sini... Mendukung format markdown!",
     "tag": "Tag",
     "tagCount": "{{n}}/10 tag",
@@ -342,6 +381,15 @@
       "hint": "Yang diucapkan di video",
       "info": "Bahasa yang diucapkan di video. Bahasa ini disimpan bersama postingan di Hive, agar nanti penonton bisa menemukan video dalam bahasa mereka.",
       "none": "Tanpa ucapan (musik, suara)"
+    },
+    "thumbTile": {
+      "label": "Thumbnail",
+      "auto": "Bingkai pertama",
+      "custom": "Pilihanmu"
+    },
+    "timelineTile": {
+      "none": "Opsional",
+      "count_other": "{{count}} ditambahkan"
     }
   },
   "review": {
@@ -627,5 +675,8 @@
     "body": "3Speak untuk konten orisinal. Materi berhak cipta tidak boleh mendapat reward, jadi jangan unggah atau atur Reward ke \"Tolak payout\".",
     "decline": "Tolak payout",
     "declined": "Payout ditolak"
+  },
+  "statusLine": {
+    "publishLimit": "Batas publikasi harian"
   }
 }

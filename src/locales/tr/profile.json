@@ -236,6 +236,7 @@
     "linkExternalTitle": "Harici bir profil bağla",
     "addProfile": "Profil ekle",
     "editTitle": "Fotoğrafını, adını, biyografini ve konumunu düzenle",
+    "editProfile": "Profili düzenle",
     "more": "Daha fazla",
     "moreActions": "@{{user}} için diğer işlemler",
     "copyProfileLink": "Profil bağlantısını kopyala",
@@ -243,6 +244,7 @@
   },
   "tabs": {
     "overview": "Genel Bakış",
+    "content": "İçerik",
     "videos": "Videolar",
     "shorts": "Shorts",
     "audio": "Ses",
@@ -250,6 +252,7 @@
     "members": "Üyeler",
     "streams": "Yayınlar",
     "community": "Topluluk",
+    "posts": "Gönderiler",
     "playlists": "Oynatma listeleri",
     "links": "Bağlantılar",
     "analytics": "Analiz"

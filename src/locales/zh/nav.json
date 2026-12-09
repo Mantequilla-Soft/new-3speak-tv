@@ -119,6 +119,9 @@
       "history": "积分记录",
       "activity": "观看、收听和聊天",
       "amount_other": "+{{n}} 积分"
+    },
+    "offers": {
+      "heading": "来自 3Speak"
     }
   },
   "search": {

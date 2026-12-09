@@ -215,6 +215,7 @@
     "formats": "Unterstützt: MP4, AVI, MOV, WMV (max. Größe: 5 GB)",
     "shortHint": "Shorts müssen kürzer als {{max}} sein und im Hochformat aufgenommen werden.",
     "selected": "Video ausgewählt. Weiter zum Thumbnail-Upload",
+    "selectedNext": "Video ausgewählt",
     "backgroundInfo": "Info: Dein Video wird im Hintergrund hochgeladen, sobald du den Details-Schritt erreichst.",
     "noRc": "Dein Konto hat gerade nicht genug <b>Resource Credits</b>, um einen Post zu veröffentlichen.",
     "whyCantUpload": "Warum kann ich nichts hochladen?",
@@ -229,7 +230,42 @@
     "replace": "Video ersetzen",
     "editVideo": "Dieses Video bearbeiten",
     "asStory": "Als 24-Stunden-Story posten",
-    "asStoryHint": "Steht ganz oben im Shorts-Feed und benachrichtigt deine Follower. Solange sie läuft, kannst du sie noch als Short behalten."
+    "asStoryHint": "Steht ganz oben im Shorts-Feed und benachrichtigt deine Follower. Solange sie läuft, kannst du sie noch als Short behalten.",
+    "mode": {
+      "label": "Posten als",
+      "video": "Video",
+      "short": "Short",
+      "story": "Story (24 Std.)",
+      "detectedShort": "Hochformat und kurz genug, daher geht es als Short raus. Wähle Video, um es als normales Video zu posten."
+    },
+    "type": {
+      "title": "Was postest du?",
+      "videoSub": "Ein normales Video für deinen Kanal",
+      "shortSub": "Hochformat, bis {{max}}",
+      "storySub": "Steht 24 Stunden lang oben im Shorts-Feed",
+      "looksLikeShort": "Das sieht nach einem Short aus. Als Short posten?",
+      "postAsShort": "Als Short posten"
+    },
+    "chooseFileAs": {
+      "video": "Videodatei wählen",
+      "short": "Short-Datei wählen",
+      "story": "Story-Datei wählen"
+    },
+    "dragHintAs": {
+      "video": "Klicke zum Durchsuchen oder zieh dein Video hierher",
+      "short": "Klicke zum Durchsuchen oder zieh deinen Short hierher",
+      "story": "Klicke zum Durchsuchen oder zieh deine Story hierher"
+    },
+    "pickOrRecordAs": {
+      "video": "Video auswählen oder aufnehmen",
+      "short": "Short auswählen oder aufnehmen",
+      "story": "Story auswählen oder aufnehmen"
+    },
+    "selectFileAs": {
+      "video": "Video auswählen",
+      "short": "Short auswählen",
+      "story": "Story auswählen"
+    }
   },
   "details": {
     "guests": {
@@ -241,6 +277,7 @@
       "checking": "Wird geprüft…",
       "remove": "{{name}} entfernen"
     },
+    "splitRewards": "Belohnungen teilen",
     "shortDescLimit": "Maximal 240 Zeichen für Short-Beschreibungen erreicht.",
     "errors": {
       "titleRequired": "Titel ist erforderlich",
@@ -254,6 +291,8 @@
     "descriptionPlaceholderShort": "Beschreibe deinen Short...",
     "chaptersHint": "Kapitel hinzufügen: füge sie hier ein, eins pro Zeile wie \"0:00 Intro\" (mindestens 3). Sie erscheinen im nächsten Schritt, wo du sie noch ändern kannst.",
     "chaptersFound": "Kapitel gefunden. Sie erscheinen im nächsten Schritt, wo du sie noch ändern kannst.",
+    "chaptersHintTile": "Füge Kapitel hinzu, indem du sie hier einfügst, eins pro Zeile wie \"0:00 Intro\" (mindestens 3). Sie füllen unten die Kachel Kapitel und Links, wo du sie noch ändern kannst.",
+    "chaptersFoundTile": "Kapitel gefunden. Sie füllen unten die Kachel Kapitel und Links, wo du sie noch ändern kannst.",
     "descriptionPlaceholder": "Schreib hier deine Videobeschreibung... Markdown wird unterstützt!",
     "tag": "Tag",
     "tagCount": "{{n}}/10 Tags",
@@ -344,6 +383,16 @@
       "hint": "Im Video gesprochen",
       "info": "Die Sprache, die im Video gesprochen wird. Sie wird mit dem Beitrag auf Hive gespeichert, damit Zuschauer später Videos in ihrer Sprache finden können.",
       "none": "Keine Sprache (Musik, Geräusche)"
+    },
+    "thumbTile": {
+      "label": "Thumbnail",
+      "auto": "Erstes Bild",
+      "custom": "Deine Wahl"
+    },
+    "timelineTile": {
+      "none": "Optional",
+      "count_one": "{{count}} hinzugefügt",
+      "count_other": "{{count}} hinzugefügt"
     }
   },
   "review": {
@@ -632,5 +681,8 @@
     "body": "3Speak ist für eigene Inhalte. Urheberrechtlich geschütztes Material darf keine Belohnungen verdienen: lade es also nicht hoch oder stelle Belohnungen auf „Auszahlung ablehnen“.",
     "decline": "Auszahlung ablehnen",
     "declined": "Auszahlung abgelehnt"
+  },
+  "statusLine": {
+    "publishLimit": "Tägliches Veröffentlichungslimit"
   }
 }

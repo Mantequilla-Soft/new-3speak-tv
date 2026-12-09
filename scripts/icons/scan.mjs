@@ -39,8 +39,8 @@ export const EXTRA_ICONS = [
 
 // Quoted words that are Material Symbols names but not icons in our code, so the
 // scan does not pull their glyphs into the font: 'assistant' is a chat role
-// (lib/askBot.js).
-export const NOT_ICONS = ['assistant'];
+// (lib/askBot.js), 'privacy' a Settings tab (lib/settingsLinks.js).
+export const NOT_ICONS = ['assistant', 'privacy'];
 
 const FILE_RE = /\.(jsx?|tsx?|mjs|s?css|html|json)$/;
 const QUOTED_RE = /["'`]([a-z0-9_]+)["'`]/g;

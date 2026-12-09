@@ -12,6 +12,7 @@
     "mine": "Wallet ko",
     "ofUser": "Wallet ni {{user}}"
   },
+  "coinMenu": "Mga aksyon sa {{coin}}",
   "assets": "Mga Asset",
   "transfer": "Transfer",
   "transferModal": {

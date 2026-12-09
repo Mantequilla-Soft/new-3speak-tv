@@ -215,6 +215,7 @@
     "formats": "Obsługiwane: MP4, AVI, MOV, WMV (maks. rozmiar: 5GB)",
     "shortHint": "Shorts muszą trwać krócej niż {{max}} i być nagrane w pionie.",
     "selected": "Film wybrany. Przejdź do przesłania miniatury",
+    "selectedNext": "Wybrano film",
     "backgroundInfo": "Info: film zacznie przesyłać się w tle, gdy dojdziesz do kroku ze szczegółami.",
     "noRc": "Twoje konto nie ma teraz wystarczająco dużo <b>Resource Credits</b>, aby opublikować post.",
     "whyCantUpload": "Dlaczego nie mogę przesyłać?",
@@ -229,7 +230,42 @@
     "replace": "Zastąp film",
     "editVideo": "Edytuj ten film",
     "asStory": "Opublikuj jako relację na 24 godz.",
-    "asStoryHint": "Trafia na początek kanału Shorts i powiadamia obserwujących. Dopóki trwa, możesz ją jeszcze zachować jako Shorta."
+    "asStoryHint": "Trafia na początek kanału Shorts i powiadamia obserwujących. Dopóki trwa, możesz ją jeszcze zachować jako Shorta.",
+    "mode": {
+      "label": "Opublikuj jako",
+      "video": "Film",
+      "short": "Short",
+      "story": "Relacja (24 h)",
+      "detectedShort": "Pionowy i wystarczająco krótki, więc pójdzie jako Short. Wybierz Film, aby opublikować go jako zwykły film."
+    },
+    "type": {
+      "title": "Co publikujesz?",
+      "videoSub": "Zwykły film na twój kanał",
+      "shortSub": "Pionowy, do {{max}}",
+      "storySub": "Przez 24 godziny na początku feedu Shorts",
+      "looksLikeShort": "To wygląda na Short. Opublikować jako Short?",
+      "postAsShort": "Opublikuj jako Short"
+    },
+    "chooseFileAs": {
+      "video": "Wybierz plik filmu",
+      "short": "Wybierz plik Shorta",
+      "story": "Wybierz plik relacji"
+    },
+    "dragHintAs": {
+      "video": "Kliknij, aby przeglądać, lub przeciągnij tu swój film",
+      "short": "Kliknij, aby przeglądać, lub przeciągnij tu swojego Shorta",
+      "story": "Kliknij, aby przeglądać, lub przeciągnij tu swoją relację"
+    },
+    "pickOrRecordAs": {
+      "video": "Wybierz lub nagraj film",
+      "short": "Wybierz lub nagraj Shorta",
+      "story": "Wybierz lub nagraj relację"
+    },
+    "selectFileAs": {
+      "video": "Wybierz film",
+      "short": "Wybierz Shorta",
+      "story": "Wybierz relację"
+    }
   },
   "details": {
     "guests": {
@@ -241,6 +277,7 @@
       "checking": "Sprawdzanie…",
       "remove": "Usuń {{name}}"
     },
+    "splitRewards": "Podział nagród",
     "shortDescLimit": "Osiągnięto limit 240 znaków dla opisów Shorts.",
     "errors": {
       "titleRequired": "Tytuł jest wymagany",
@@ -254,6 +291,8 @@
     "descriptionPlaceholderShort": "Opisz swojego shorta...",
     "chaptersHint": "Aby dodać rozdziały, wklej je tutaj, po jednym w wierszu, np. \"0:00 Intro\" (co najmniej 3). Pojawią się w następnym kroku, gdzie nadal możesz je zmienić.",
     "chaptersFound": "Znaleziono rozdziały. Pojawią się w następnym kroku, gdzie nadal możesz je zmienić.",
+    "chaptersHintTile": "Dodaj rozdziały, wklejając je tutaj, po jednym w wierszu, np. \"0:00 Intro\" (co najmniej 3). Wypełnią poniżej kafelek Rozdziały i linki, gdzie nadal możesz je zmienić.",
+    "chaptersFoundTile": "Znaleziono rozdziały. Wypełnią poniżej kafelek Rozdziały i linki, gdzie nadal możesz je zmienić.",
     "descriptionPlaceholder": "Napisz tu opis filmu... Obsługuje formatowanie markdown!",
     "tag": "Tag",
     "tagCount": "Tagi: {{n}}/10",
@@ -348,6 +387,18 @@
       "hint": "Mówiony w filmie",
       "info": "Język, którym mówi się w filmie. Zapisuje się go razem z postem na Hive, żeby widzowie mogli później znajdować filmy w swoim języku.",
       "none": "Bez mowy (muzyka, dźwięki)"
+    },
+    "thumbTile": {
+      "label": "Miniatura",
+      "auto": "Pierwsza klatka",
+      "custom": "Twój wybór"
+    },
+    "timelineTile": {
+      "none": "Opcjonalne",
+      "count_one": "Dodano: {{count}}",
+      "count_other": "Dodano: {{count}}",
+      "count_few": "Dodano: {{count}}",
+      "count_many": "Dodano: {{count}}"
     }
   },
   "review": {
@@ -642,5 +693,8 @@
     "body": "3Speak jest dla oryginalnych treści. Materiały chronione prawem autorskim nie mogą zarabiać nagród, więc ich nie przesyłaj albo ustaw Nagrody na „Odrzuć wypłatę”.",
     "decline": "Odrzuć wypłatę",
     "declined": "Wypłata odrzucona"
+  },
+  "statusLine": {
+    "publishLimit": "Dzienny limit publikacji"
   }
 }

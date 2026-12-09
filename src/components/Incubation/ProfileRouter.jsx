@@ -8,7 +8,8 @@ import ProfileSkeleton from '../Userprofilepage/ProfileSkeleton';
 
 // lazyRoute, not lazy: a tab left open across a deploy reloads once onto the
 // new build instead of showing the route error panel.
-const UserProfilePage = lazyRoute(() => import('../Userprofilepage/UserProfilePage'), '../Userprofilepage/UserProfilePage');
+// The channel page, the same one as /profile: it tells a visitor from the owner.
+const ProfilePage = lazyRoute(() => import('../../page/ProfilePage'), '../../page/ProfilePage');
 
 // A warm-up handle is not a reservation on Hive (see HandleTakenPrompt): the
 // claim refuses names that exist on chain THEN, but the same name can be
@@ -25,7 +26,7 @@ const cache = new Map();
 /**
  * Sends a profile URL to the right page.
  *
- * Wraps UserProfilePage rather than modifying it: that component is 880 lines
+ * Wraps ProfilePage rather than modifying it: that component is 900 lines
  * with a dozen effects built around a Hive account existing, and teaching it to
  * render a user who has none would be a far larger change than this, with more
  * ways to break profiles that work today.
@@ -84,7 +85,7 @@ export default function ProfileRouter({ user: userProp }) {
   if (verdict === 'incubating') return <IncubatingProfile handle={handle} />;
   return (
     <Suspense fallback={<ProfileSkeleton />}>
-      <UserProfilePage user={user} />
+      <ProfilePage user={user} />
     </Suspense>
   );
 }

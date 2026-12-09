@@ -514,6 +514,12 @@
     "emptySub": "Streams und OpenPods erscheinen hier, sobald sie starten.",
     "emptyRooms": "Gerade ist kein OpenPod offen.",
     "emptyScheduled": "Gerade ist nichts geplant.",
-    "emptyScheduledSub": "Räume, die offen, aber noch nicht live sind, erscheinen hier."
+    "emptyScheduledSub": "Räume, die offen, aber noch nicht live sind, erscheinen hier.",
+    "standby": "Standby",
+    "emptyStandby": "Gerade ist kein Raum im Standby."
+  },
+  "createMode": {
+    "solo": "Solo",
+    "group": "Gruppe"
   }
 }
