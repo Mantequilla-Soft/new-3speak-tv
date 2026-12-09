@@ -39,6 +39,8 @@ vi.mock('../../../src/hooks/usePublishQuota', () => ({
 vi.mock('../../../src/utils/config', async (importOriginal) => ({ ...(await importOriginal()), ENABLE_SUBS: true, FEATURE_EDITOR: true }))
 vi.mock('../../../src/hooks/usePremiumStatus', () => ({ usePremiumStatus: () => m.premium }))
 vi.mock('ldrs/react', () => ({ TailChase: () => <span role="status">Working</span> }))
+// 🗜️ "Make it smaller" opens Simple Encode in a popup through this client, steered per test
+vi.mock('../../../src/lib/simpleencode', () => ({ openEncoder: (...a) => m.encode(...a) }))
 // The upload wizard's shared state, kept in this component so its updates render.
 vi.mock('../../../src/context/EmbedUploadContext', async () => {
   const { useState: useLocal } = await import('react')
@@ -130,6 +132,7 @@ beforeEach(() => {
     addAuth: vi.fn(async () => {}),
     rc: vi.fn(async () => ({ ok: true })),
     thumbs: vi.fn(async () => ['data:image/jpeg;base64,AAA']),
+    encode: vi.fn(() => new Promise(() => {})),
     calls: {
       setVideoFile: vi.fn(), setGeneratedThumbnail: vi.fn(), setPrevVideoFile: vi.fn(),
       setVideoDuration: vi.fn(), setVideoMode: vi.fn(), clearVideoSelection: vi.fn(),
@@ -732,5 +735,84 @@ describe('upload step 1: Edit video opens the landscape editor, Pro only', () =>
     await second.user.upload(input(), video())
     await screen.findByText('Video selected')
     expect(editButton().querySelector('.pro-lock-badge')).toBeNull()
+  })
+})
+
+// 🗜️ "Make it smaller": the picked file goes to Simple Encode (a popup that
+// encodes on the user's device) and the smaller MP4 it hands back replaces it.
+describe('upload step 1: make it smaller', () => {
+  const MB = 1024 * 1024
+  const shrinkButton = () => screen.getByRole('button', { name: /Make it smaller|Making it smaller/ })
+  async function pick(file = video('clip.mp4', 'video/mp4', 40 * MB)) {
+    const r = mount()
+    await ready()
+    await r.user.upload(input(), file)
+    await screen.findByText('Video selected')
+    return { ...r, file }
+  }
+
+  it('sends the picked file to the encoder and takes the smaller one back', async () => {
+    const small = video('clip.mp4', 'video/mp4', 8 * MB)
+    m.encode = vi.fn(async () => ({ file: small, encoded: true, originalSize: 40 * MB, engine: 'gpu' }))
+    const { user, file } = await pick()
+    await user.click(shrinkButton())
+    expect(m.encode).toHaveBeenCalledWith(expect.objectContaining({ file }))
+    await waitFor(() => expect(m.calls.setVideoFile).toHaveBeenLastCalledWith(small))
+    expect(m.calls.clearVideoSelection).toHaveBeenCalled()
+    expect(toastMessages(toast.success)).toContain('Your video is smaller now: 40 MB → 8 MB.')
+  })
+
+  it('shows the encoder\'s progress on the button while it runs', async () => {
+    let finish
+    m.encode = vi.fn(({ onProgress }) => { m.progress = onProgress; return new Promise((r) => { finish = r }) })
+    const { user, file } = await pick()
+    await user.click(shrinkButton())
+    expect(shrinkButton()).toHaveTextContent('Making it smaller…')
+    expect(shrinkButton()).toBeDisabled()
+    act(() => m.progress({ stage: 'encoding', progress: 0.42 }))
+    expect(shrinkButton()).toHaveTextContent('Making it smaller… 42%')
+    await act(async () => finish({ file, encoded: false, originalSize: file.size }))
+    await waitFor(() => expect(shrinkButton()).not.toHaveTextContent('Making'))
+    expect(shrinkButton()).toHaveTextContent('Make it smaller')
+    expect(shrinkButton()).toBeEnabled()
+  })
+
+  it('keeps the original when encoding did not make it smaller', async () => {
+    m.encode = vi.fn(async ({ file }) => ({ file, encoded: false, originalSize: file.size }))
+    const { user } = await pick()
+    await user.click(shrinkButton())
+    await waitFor(() => expect(toastMessages(toast)).toContain('Your video is already well compressed, so the original stays.'))
+    expect(m.calls.setVideoFile).toHaveBeenCalledTimes(1)
+  })
+
+  it('says how to allow the popup when the browser blocks it; closing the popup says nothing', async () => {
+    m.encode = vi.fn(async () => { throw Object.assign(new Error('blocked'), { code: 'popup_blocked' }) })
+    const { user } = await pick()
+    await user.click(shrinkButton())
+    await waitFor(() => expect(toastMessages(toast.error)).toEqual(['Allow pop-ups for 3Speak, then try again.']))
+    m.encode = vi.fn(async () => { throw Object.assign(new Error('closed'), { code: 'closed' }) })
+    await waitFor(() => expect(shrinkButton()).toBeEnabled())
+    await user.click(shrinkButton())
+    await waitFor(() => expect(m.encode).toHaveBeenCalled())
+    await waitFor(() => expect(shrinkButton()).toBeEnabled())
+    expect(toastMessages(toast.error)).toEqual(['Allow pop-ups for 3Speak, then try again.'])
+  })
+
+  it('suggests it for a file of 250 MB or more only', async () => {
+    const first = await pick(video('big.mp4', 'video/mp4', 300 * MB))
+    expect(screen.getByText('Big file (300 MB): make it smaller first and it uploads much faster.')).toBeInTheDocument()
+    first.unmount()
+    await pick(video('small.mp4', 'video/mp4', 40 * MB))
+    expect(screen.queryByText(/^Big file/)).toBeNull()
+    expect(shrinkButton()).toBeInTheDocument()
+  })
+
+  it('leaving the page closes the encoder', async () => {
+    m.encode = vi.fn(({ signal }) => { m.signal = signal; return new Promise(() => {}) })
+    const { user, unmount } = await pick()
+    await user.click(shrinkButton())
+    expect(m.signal.aborted).toBe(false)
+    unmount()
+    expect(m.signal.aborted).toBe(true)
   })
 })
