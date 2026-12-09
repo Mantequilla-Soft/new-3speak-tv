@@ -247,7 +247,16 @@
   @include v2.card(24);
   overflow: hidden;
 }
-.audio-post-side__tabs.v2-seg { margin: 12px 12px 0; padding: 6px; border-radius: var(--r-lg); background: var(--bg); }
+.audio-post-side__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 16px 20px 4px;
+  font-size: 15px;
+  font-weight: 700;
+  .num { color: var(--muted); font-weight: 600; }
+}
 .audio-post-side__body {
   height: 420px;
   overflow-y: auto;
@@ -363,4 +372,4 @@
 .audio-post-skel__wave { height: 96px; margin-top: 36px; @include v2.mobile { height: 44px; margin-top: 32px; } }
 .audio-post-skel__play { width: 64px; height: 64px; border-radius: var(--r-xl); }
 .audio-post-skel__skip { width: 56px; height: 56px; border-radius: var(--r-xl); @include v2.mobile { width: 52px; height: 52px; } }
-.audio-post-skel__tabs { height: 48px; margin: 12px 12px 0; border-radius: var(--r-lg); }
+.audio-post-skel__tabs { height: 20px; width: 96px; margin: 16px 20px 4px; border-radius: var(--r-sm); }
