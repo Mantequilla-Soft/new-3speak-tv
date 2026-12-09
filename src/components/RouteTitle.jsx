@@ -38,7 +38,7 @@ const CANONICAL_ORIGIN = 'https://3speak.tv';
 const PRIVATE = [
   '/notifications', '/upload', '/publish-backlog', '/import', '/youtube-import', '/login',
   '/auth', '/callback', '/studio', '/embed-studio', '/draft', '/editvideo', '/edit-scheduled',
-  '/profile', '/wallet', '/test', '/image', '/openpods/publish', '/chat', '/translate',
+  '/profile', '/wallet', '/openpods/publish', '/chat', '/translate',
   '/invite-links', '/invite', '/home-feed', '/follow-feed', '/watched', '/egress-stream',
   '/ad-wizard', '/curation', '/automations', '/memberships',
 ];
