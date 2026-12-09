@@ -496,6 +496,7 @@
     "daysSaving": "At {{days}} days you pay about {{saving}}% less per day than a single day.",
     "nextStep": "{{days}} days would make it about {{saving}}% less.",
     "optional": "optional",
+    "advanced": "Advanced targeting",
     "datePassed": "That date has passed. Pick today or later.",
     "runsTo": "Runs to {{date}}.",
     "startBlank": "Leave blank, or pick today, to start as soon as it is approved and paid.",
@@ -755,12 +756,14 @@
     "websiteHint": "Where viewers land when they click your ad.",
     "contact": "How we reach you",
     "contactPlaceholder": "Discord, Telegram, email, whatever you actually read",
+    "contactHint": "We use your Hive account unless you give us another way to reach you.",
     "category": "Category",
     "budget": "Budget in HBD",
     "budgetHint": "A rough figure is enough.",
     "markets": "Markets",
     "marketsHint": "Leave all unselected to run everywhere.",
     "concept": "What do you want to run?",
+    "conceptOptional": "Optional when you bring your own ad: you upload it in the next step, and that is what we review.",
     "conceptPlaceholder": "The spot itself, who it is aimed at, and roughly when you would want it live.",
     "moreChars_one": "{{count}} more character",
     "moreChars_other": "{{count}} more characters",
@@ -775,7 +778,8 @@
     "haveVideo": "Already have the video? Leave this unticked. You can upload it as soon as you have your reference, without waiting to be approved.",
     "sending": "Sending…",
     "register": "Register this product",
-    "reviewedByPerson": "Reviewed by a person. We do not accept every product."
+    "reviewedByPerson": "Reviewed by a person. We do not accept every product.",
+    "advanced": "Advanced: contact, category and markets"
   },
   "page": {
     "title": "Advertise on 3Speak videos",

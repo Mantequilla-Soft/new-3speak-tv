@@ -85,10 +85,15 @@ const BOOK_STEPS = ['ads.bookSteps.ad', 'ads.bookSteps.booking', 'ads.bookSteps.
 const EMPTY_FORM = {
   projectName: '',
   website: '',
-  contact: '',
-  category: '',
-  budgetHbd: '',
+  // null until they type: the field shows the signed-in "@account" until then, and an
+  // emptied field falls back to it. A person reading Hive replies is a contact.
+  contact: null,
+  // A default rather than a question. "Other" is honest until they say otherwise, and
+  // the choice sits under Advanced with the markets.
+  category: 'other',
+  // No budget field any more: the price of the booking IS the budget.
   markets: [],
+  // Only required when we are asked to make the ad (see conceptLeft below).
   creativeConcept: '',
   // "Have us make the video for you", asked here rather than only at booking —
   // most applicants have no spot yet, and that changes what we are approving.
@@ -603,6 +608,8 @@ function CampaignPanel({
   // Video-length targeting, entered in seconds and open-ended at both ends.
   const [minVideo, setMinVideo] = useState('');
   const [maxVideo, setMaxVideo] = useState('');
+  // Whether the Advanced fold holding the two is open (see the form).
+  const [advancedOpen, setAdvancedOpen] = useState(false);
 
   /* Fill the form from the flight being booked again. Same render-time pattern as the
      lockFormat reset above, and AFTER it on purpose: "Book again" usually changes the
@@ -625,6 +632,8 @@ function CampaignPanel({
     }
     setMinVideo(prefill.minVideoSeconds ? String(prefill.minVideoSeconds) : '');
     setMaxVideo(prefill.maxVideoSeconds ? String(prefill.maxVideoSeconds) : '');
+    // A length range carried over is a choice they made; show it rather than fold it.
+    if (prefill.minVideoSeconds || prefill.maxVideoSeconds) setAdvancedOpen(true);
     setReuseCreative(true);
   }
   /* The ad that flight ran, if it can run again here: not turned down since, and the
@@ -1279,7 +1288,16 @@ function CampaignPanel({
             "at least three minutes" does not force you to invent a maximum. */}
         {/* Targeting by video length only means anything where there IS a video
             underneath. The pre-upload spot runs in the upload flow. */}
+        {/* Folded under Advanced: "any length" is the right answer for nearly
+            everybody, and two empty number boxes read as two more questions. Open
+            when a value is set, e.g. by Book again, so nothing is hidden that applies. */}
         {fmt?.surface === 'watch' ? (
+        <details
+          className="mkt-disclosure mkt-book-advanced"
+          open={advancedOpen}
+          onToggle={(e) => setAdvancedOpen(e.currentTarget.open)}
+        >
+        <summary>{t('ads.book.advanced')}</summary>
         <fieldset className="mkt-group">
           <legend>{takesAudio ? t('ads.book.tracksToRunOn') : t('ads.book.videosToRunOn')} <span className="mkt-optional">{t('ads.book.optional')}</span></legend>
         <div className="mkt-field">
@@ -1306,6 +1324,7 @@ function CampaignPanel({
           {inMinutes(maxVideo, t) ? <span className="mkt-mins">{inMinutes(maxVideo, t)}</span> : null}
         </div>
         </fieldset>
+        </details>
         ) : null}
         </div>
         {/* What one second of this format costs per day at every flight length, so
@@ -2978,10 +2997,12 @@ export default function Advertise({ openLoginModal }) {
     markets: f.markets.includes(code) ? f.markets.filter((m) => m !== code) : [...f.markets, code],
   }));
 
-  const conceptLeft = 20 - form.creativeConcept.trim().length;
-  // Only bites when they actually asked us to make the video — an untouched brief
-  // must not block the button for everyone else. Matches the backend's minimum.
+  // Both only bite when they actually asked us to make the ad. Somebody bringing their
+  // own uploads it in the next step, and the reviewer watches that instead of reading
+  // about it. Same rule and minimum as the checker's /advertise/apply.
+  const conceptLeft = form.wantProduction ? 20 - form.creativeConcept.trim().length : 0;
   const briefLeft = form.wantProduction ? 20 - form.productionBrief.trim().length : 0;
+  const contactValue = form.contact ?? (user ? `@${user}` : '');
 
   // Closed testing. Gated here rather than at the route so a typed-in URL is shut
   // too, not just a link nobody is showing yet. The checker refuses writes from
@@ -3004,13 +3025,12 @@ export default function Advertise({ openLoginModal }) {
         hiveAccount,
         projectName: form.projectName.trim(),
         website: form.website.trim() || undefined,
-        contact: form.contact.trim(),
-        category: form.category,
+        // The signed-in account unless they wrote something else.
+        contact: String(form.contact ?? '').trim() || `@${hiveAccount}`,
+        category: form.category || 'other',
         creativeConcept: form.creativeConcept.trim(),
         markets: form.markets,
       };
-      const budget = parseFloat(form.budgetHbd);
-      if (Number.isFinite(budget) && budget > 0) payload.budgetHbd = budget;
       if (form.wantProduction) {
         payload.production = { requested: true, brief: form.productionBrief.trim() };
       }
@@ -3066,96 +3086,6 @@ export default function Advertise({ openLoginModal }) {
               <span className="mkt-hint">{t('ads.apply.websiteHint')}</span>
             </div>
 
-            <div className="mkt-field">
-              <label htmlFor="mkt-contact">{t('ads.apply.contact')}</label>
-              <input
-                id="mkt-contact"
-                value={form.contact}
-                onChange={set('contact')}
-                placeholder={t('ads.apply.contactPlaceholder')}
-                required
-              />
-            </div>
-
-            <div className="mkt-field">
-              <label htmlFor="mkt-budget">{t('ads.apply.budget')} <span className="mkt-optional">{t('ads.book.optional')}</span></label>
-              <input
-                id="mkt-budget"
-                type="number"
-                min="0"
-                step="1"
-                inputMode="decimal"
-                value={form.budgetHbd}
-                onChange={set('budgetHbd')}
-                placeholder="250"
-              />
-              <span className="mkt-hint">{t('ads.apply.budgetHint')}</span>
-            </div>
-
-            {marketOptions.length > 0 && (
-              <div className="mkt-field mkt-field-wide">
-                <span className="mkt-label">{t('ads.apply.markets')} <span className="mkt-optional">{t('ads.book.optional')}</span></span>
-                <div className="mkt-chips">
-                  {marketOptions.map((c) => (
-                    <button
-                      key={c.code}
-                      type="button"
-                      className={`mkt-chip${form.markets.includes(c.code) ? ' selected' : ''}`}
-                      aria-pressed={form.markets.includes(c.code)}
-                      onClick={() => toggleMarket(c.code)}
-                    >
-                      {countryName(c.code)} <span className="mkt-chip-share">{c.sharePct}%</span>
-                    </button>
-                  ))}
-                </div>
-                <span className="mkt-hint">{t('ads.apply.marketsHint')}</span>
-              </div>
-            )}
-
-            {/* Categories as chips (47b), cyan when picked. The hidden input carries
-                `required`, so the form still refuses to send without one. */}
-            <div className="mkt-field mkt-field-wide">
-              <span className="mkt-label" id="mkt-category-label">{t('ads.apply.category')}</span>
-              <div className="mkt-chips" role="radiogroup" aria-labelledby="mkt-category-label">
-                {AD_CATEGORIES.map((c) => (
-                  <button
-                    key={c.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={form.category === c.id}
-                    className={`mkt-chip${form.category === c.id ? ' selected' : ''}`}
-                    onClick={() => setForm((f) => ({ ...f, category: c.id }))}
-                  >
-                    {t(c.labelKey)}
-                  </button>
-                ))}
-              </div>
-              <input
-                id="mkt-category"
-                className="mkt-visually-hidden"
-                tabIndex={-1}
-                aria-hidden="true"
-                value={form.category}
-                onChange={() => {}}
-                required
-              />
-            </div>
-
-            <div className="mkt-field mkt-field-wide">
-              <label htmlFor="mkt-concept">{t('ads.apply.concept')}</label>
-              <textarea
-                id="mkt-concept"
-                rows={5}
-                value={form.creativeConcept}
-                onChange={set('creativeConcept')}
-                placeholder={t('ads.apply.conceptPlaceholder')}
-                required
-              />
-              <span className={`mkt-hint${conceptLeft > 0 ? ' mkt-hint-short' : ''}`}>
-                {conceptLeft > 0 ? t('ads.apply.moreChars', { count: conceptLeft }) : t('ads.apply.enough')}
-              </span>
-            </div>
-
             <div className="mkt-production">
               <label className="mkt-check">
                 <input
@@ -3171,9 +3101,10 @@ export default function Advertise({ openLoginModal }) {
                     : <Trans i18nKey="ads.apply.production" components={{ b: <strong /> }} />}
                 </span>
               </label>
-              {/* The price list up front, so nobody applies for "we make it" without
-                  knowing roughly what it costs. Which one is picked at booking. */}
-              {pricing?.productionTiers?.length ? (
+              {/* The price list once they ask for it, so nobody applies for "we make
+                  it" without knowing roughly what it costs. Which one is picked at
+                  booking. Folded away for everyone bringing their own ad. */}
+              {form.wantProduction && pricing?.productionTiers?.length ? (
                 <>
                   {/* One row per kind (47b): name and what it is on the left, the
                       price in mono on the right. */}
@@ -3216,8 +3147,91 @@ export default function Advertise({ openLoginModal }) {
               )}
             </div>
 
+            {/* The pitch. Required (20 characters, like the checker) only when we are
+                making the ad; otherwise the file uploaded next says it better. */}
+            <div className="mkt-field mkt-field-wide">
+              <label htmlFor="mkt-concept">
+                {t('ads.apply.concept')}
+                {!form.wantProduction && <> <span className="mkt-optional">{t('ads.book.optional')}</span></>}
+              </label>
+              <textarea
+                id="mkt-concept"
+                rows={form.wantProduction ? 5 : 3}
+                value={form.creativeConcept}
+                onChange={set('creativeConcept')}
+                placeholder={t('ads.apply.conceptPlaceholder')}
+                required={form.wantProduction}
+              />
+              {form.wantProduction ? (
+                <span className={`mkt-hint${conceptLeft > 0 ? ' mkt-hint-short' : ''}`}>
+                  {conceptLeft > 0 ? t('ads.apply.moreChars', { count: conceptLeft }) : t('ads.apply.enough')}
+                </span>
+              ) : (
+                <span className="mkt-hint">{t('ads.apply.conceptOptional')}</span>
+              )}
+            </div>
+
+            {/* Everything with a sensible default, folded away: the contact is the
+                signed-in account, the category "Other", and no markets means
+                everywhere. All still editable for the few who care. */}
+            <details className="mkt-field-wide mkt-disclosure mkt-apply-advanced">
+              <summary>{t('ads.apply.advanced')}</summary>
+              <div className="mkt-disclosure-body">
+                <div className="mkt-field">
+                  <label htmlFor="mkt-contact">{t('ads.apply.contact')}</label>
+                  <input
+                    id="mkt-contact"
+                    value={contactValue}
+                    onChange={set('contact')}
+                    placeholder={t('ads.apply.contactPlaceholder')}
+                  />
+                  <span className="mkt-hint">{t('ads.apply.contactHint')}</span>
+                </div>
+
+                {/* Categories as chips (47b), cyan when picked. Always one picked:
+                    "Other" until they choose. */}
+                <div className="mkt-field mkt-field-wide">
+                  <span className="mkt-label" id="mkt-category-label">{t('ads.apply.category')}</span>
+                  <div className="mkt-chips" role="radiogroup" aria-labelledby="mkt-category-label">
+                    {AD_CATEGORIES.map((c) => (
+                      <button
+                        key={c.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={form.category === c.id}
+                        className={`mkt-chip${form.category === c.id ? ' selected' : ''}`}
+                        onClick={() => setForm((f) => ({ ...f, category: c.id }))}
+                      >
+                        {t(c.labelKey)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {marketOptions.length > 0 && (
+                  <div className="mkt-field mkt-field-wide">
+                    <span className="mkt-label">{t('ads.apply.markets')} <span className="mkt-optional">{t('ads.book.optional')}</span></span>
+                    <div className="mkt-chips">
+                      {marketOptions.map((c) => (
+                        <button
+                          key={c.code}
+                          type="button"
+                          className={`mkt-chip${form.markets.includes(c.code) ? ' selected' : ''}`}
+                          aria-pressed={form.markets.includes(c.code)}
+                          onClick={() => toggleMarket(c.code)}
+                        >
+                          {countryName(c.code)} <span className="mkt-chip-share">{c.sharePct}%</span>
+                        </button>
+                      ))}
+                    </div>
+                    <span className="mkt-hint">{t('ads.apply.marketsHint')}</span>
+                  </div>
+                )}
+              </div>
+            </details>
+
             <div className="mkt-actions">
-              <button type="submit" className="mkt-primary" disabled={submitting || briefLeft > 0}>
+              <button type="submit" className="mkt-primary" disabled={submitting || briefLeft > 0 || conceptLeft > 0}>
                 {submitting ? t('ads.apply.sending') : t('ads.apply.register')}
               </button>
               <span className="mkt-fine">{t('ads.apply.reviewedByPerson')}</span>
