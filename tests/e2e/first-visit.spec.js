@@ -21,7 +21,7 @@ test.describe('cookie banner', () => {
   })
 })
 
-test('a returning user on an older version sees the update popup once', async ({ page }) => {
+test('a returning user on an older version is offered the update notes once', async ({ page }) => {
   await page.addInitScript(() => {
     if (!sessionStorage.getItem('e2e-old-version')) {
       sessionStorage.setItem('e2e-old-version', '1')
@@ -29,7 +29,13 @@ test('a returning user on an older version sees the update popup once', async ({
     }
   })
   await page.goto('/')
+  // Since 2.0.259 the notes are offered as a toast first (utils/offerToast.js);
+  // its View button opens them.
+  const toast = page.locator('[data-sonner-toast]').filter({ hasText: 'We shipped an update!' })
+  await expect(toast).toBeVisible()
   const modal = page.locator('.changelog-modal')
+  await expect(modal).toBeHidden()
+  await toast.locator('[data-button]').click()
   await expect(modal).toBeVisible()
   await expect(modal).toContainText('We shipped an update!')
   // The newest entry, which is APP_VERSION or older (a release may bump the version
@@ -40,6 +46,7 @@ test('a returning user on an older version sees the update popup once', async ({
   expect(await page.evaluate(() => localStorage.getItem('3speak_app_version'))).toBe(APP_VERSION)
   await page.reload()
   await expect(page.locator(VIDEO_LINK).first()).toBeVisible()
+  await expect(toast).toBeHidden()
   await expect(modal).toBeHidden()
 })
 
