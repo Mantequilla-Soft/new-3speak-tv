@@ -19,7 +19,7 @@ import './ProfileHeader.scss';
  * Renders a cover banner with a faded bottom, an overlapping avatar, the name
  * in the default 3Speak font (just larger), an optional bio directly under the
  * name, plus optional `badges` (under the name) and `actions` (buttons on the
- * right). Used by UserProfilePage, ProfilePage (own) and CommunityPage so the
+ * right). Used by ProfilePage (every channel) and CommunityPage so the
  * header only ever has to change in one place.
  *
  * `username` is the Hive account (user or community id) — it drives both the

@@ -1,16 +1,17 @@
 // @vitest-environment jsdom
 /**
- * The two channel pages after the simplification: your own (page/ProfilePage)
- * and someone else's (Userprofilepage/UserProfilePage). The header keeps a few
- * actions up front and the rest in More; the tab bar is short, with Shorts,
- * Audio and Streams as chips in Videos, and every old ?tab= still opens its view.
+ * The channel page (page/ProfilePage): one component for your own channel
+ * (/profile) and someone else's (/@user). The header keeps a few actions up
+ * front and the rest in More; the tab bar is short, with Videos, Shorts, Audio
+ * and Streams as chips in Content, and every old ?tab= still opens its view.
+ * What only the owner gets never shows to a visitor, and the other way round.
  * The sections themselves are stand-ins: only the frame is under test.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { screen, within } from '@testing-library/react'
 import { renderWithProviders } from './_render.jsx'
 
-const h = vi.hoisted(() => ({ follows: false, wall: false, linksHref: null }))
+const h = vi.hoisted(() => ({ follows: false, wall: false, linksHref: null, exists: true, moderated: false }))
 
 vi.mock('sonner', async () => (await import('./_render.jsx')).sonnerModule())
 vi.mock('../../../src/hive-api/aioha', async () => (await import('./_render.jsx')).aiohaModule())
@@ -22,10 +23,10 @@ vi.mock('axios', async (importOriginal) => {
 vi.mock('../../../src/hive-api/api', () => ({
   getFollowers: async () => ({ follower_count: 1 }),
   getRelationshipBetweenAccounts: async () => ({ follows: h.follows }),
-  isAccountValid: async () => true,
+  isAccountValid: async () => h.exists,
 }))
 vi.mock('../../../src/hive-api/hiveApi', () => ({ fetchUserShortsWithDetails: async () => ({ shorts: [], page: 1, totalPages: 1 }) }))
-vi.mock('../../../src/utils/hiddenCreators', () => ({ isCreatorHidden: async () => false }))
+vi.mock('../../../src/utils/hiddenCreators', () => ({ isCreatorHidden: async () => h.moderated }))
 vi.mock('../../../src/utils/userFilters', () => ({
   getHidden: async () => ({ creators: [] }), hideCreator: async () => true, unhideCreator: async () => true, refreshRailsAfterHide: () => {},
 }))
@@ -71,8 +72,9 @@ for (const p of [
 window.matchMedia = (q) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {} })
 
 const { useAppStore } = await import('../../../src/lib/store')
-const { default: UserProfilePage } = await import('../../../src/components/Userprofilepage/UserProfilePage.jsx')
+const { default: axios } = await import('axios')
 const { default: ProfilePage } = await import('../../../src/page/ProfilePage.jsx')
+const inProgressCalls = () => axios.get.mock.calls.filter(([url]) => String(url).includes('/api/upload/in-progress'))
 
 const tabNames = () => within(screen.getByRole('tablist', { name: 'Customize your profile' })).getAllByRole('tab').map((b) => b.textContent)
 const selectedTab = () => within(screen.getByRole('tablist', { name: 'Customize your profile' })).getByRole('tab', { selected: true }).textContent
@@ -88,10 +90,13 @@ beforeEach(() => {
   h.follows = false
   h.wall = false
   h.linksHref = null
+  h.exists = true
+  h.moderated = false
+  axios.get.mockClear()
   useAppStore.setState({ authenticated: true, user: 'fan', incubationHandle: null })
 })
 
-const visit = (route = '/@badadib') => renderWithProviders(<UserProfilePage user="badadib" />, { route })
+const visit = (route = '/@badadib') => renderWithProviders(<ProfilePage user="badadib" />, { route })
 
 describe('someone else\'s channel', () => {
   it('Follow, Tip and Message up front; the rest in More, without Latest video or Copy link', async () => {
@@ -154,11 +159,66 @@ describe('someone else\'s channel', () => {
     expect(tabNames()).not.toContain('Analytics')
     expect(screen.queryByText('analytics view')).toBeNull()
   })
+
+  it('none of the owner\'s parts: no Edit profile, no Create Playlist, no uploads poll', async () => {
+    visit('/@badadib?tab=playlists')
+    const actions = await screen.findByTestId('actions')
+    expect(within(actions).queryByRole('button', { name: /Edit profile/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Create Playlist' })).toBeNull()
+    expect(inProgressCalls()).toHaveLength(0)
+  })
+
+  it('a ?tab=comments of someone else shows no inbox', async () => {
+    visit('/@badadib?tab=comments')
+    await screen.findByTestId('actions')
+    expect(screen.queryByText('comment inbox')).toBeNull()
+    expect(tabNames()).not.toContain('Comments')
+  })
+
+  it('no such account: the 404 card', async () => {
+    h.exists = false
+    visit()
+    expect(await screen.findByText('404')).toBeInTheDocument()
+    expect(screen.queryByTestId('actions')).toBeNull()
+  })
+
+  it('a moderated creator: "not available" instead of the profile', async () => {
+    h.moderated = true
+    visit()
+    expect(await screen.findByText('This profile is not available.')).toBeInTheDocument()
+    expect(screen.queryByTestId('actions')).toBeNull()
+  })
 })
 
 describe('your own channel', () => {
   beforeEach(() => useAppStore.setState({ authenticated: true, user: 'badadib' }))
   const own = (route = '/profile') => renderWithProviders(<ProfilePage />, { route })
+
+  it('your channel under its public address moves to /profile, the whole query kept', async () => {
+    renderWithProviders(<ProfilePage user="BadAdib" />, { route: '/@BadAdib?tab=community&snap=abc' })
+    await screen.findByTestId('actions')
+    expect(where()).toBe('/profile?tab=community&snap=abc')
+  })
+
+  it('no visitor parts (Follow, Tip, Message) and the uploads poll runs', async () => {
+    own()
+    const actions = await screen.findByTestId('actions')
+    expect(within(actions).queryByRole('button', { name: /Follow/ })).toBeNull()
+    expect(within(actions).queryByRole('button', { name: 'Tip' })).toBeNull()
+    expect(within(actions).queryByRole('button', { name: 'Message' })).toBeNull()
+    expect(inProgressCalls().length).toBeGreaterThan(0)
+  })
+
+  it('Playlists has Create Playlist', async () => {
+    own('/profile?tab=playlists')
+    expect(await screen.findByRole('button', { name: 'Create Playlist' })).toBeInTheDocument()
+  })
+
+  it('?create=playlist opens the create dialog on Playlists', async () => {
+    own('/profile?create=playlist')
+    expect(await screen.findByRole('dialog', { name: 'Create New Playlist' })).toBeInTheDocument()
+    expect(where()).toBe('/profile?tab=playlists')
+  })
 
   it('Edit profile and Share up front; Customize first in More; no Copy link or Link external', async () => {
     const { user } = own()

@@ -5,14 +5,15 @@ import { getWatchHistoryCount, getWatchHistory } from '../utils/watchHistory';
 /**
  * Hook to fetch the watched videos count for the current user
  * Used on the profile page to display a "Watched" pseudo-playlist
+ * @param {boolean} enabled - false skips the request (someone else's profile)
  */
-export function useWatchedVideosCount() {
+export function useWatchedVideosCount(enabled = true) {
   const { user } = useAppStore();
 
   return useQuery({
     queryKey: ['watchedVideosCount', user],
     queryFn: () => getWatchHistoryCount(user),
-    enabled: !!user,
+    enabled: !!user && enabled,
     staleTime: 2 * 60 * 1000, // 2 minutes
   });
 }

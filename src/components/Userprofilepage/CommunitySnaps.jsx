@@ -744,7 +744,7 @@ export function SnapCard({ snap, feedMode = false, showAuthor = false, onRemove,
 // block entirely — both for the Overview tab's preview row.
 // `targetPermlink` + `openComments` land the visitor on one specific snap after
 // being routed here from the Overview page's trailer/preview cards — see
-// UserProfilePage's `?snap=`/`comments=1` query params.
+// ProfilePage's `?snap=`/`comments=1` query params.
 // `onOpenTab`, when given, marks every card as an OVERVIEW preview (see SnapCard)
 // — used only for the Overview page's own "Community" rail, never on the actual
 // Community tab, where cards behave normally (expand/open inline).

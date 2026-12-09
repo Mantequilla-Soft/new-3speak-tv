@@ -1,6 +1,5 @@
 /**
- * The channel's tabs, shared by your own profile (page/ProfilePage) and
- * everyone else's (UserProfilePage).
+ * The channel's tabs (page/ProfilePage, your own channel and everyone else's).
  *
  * A VIEW is what the page shows and what `?tab=` names: every value that ever
  * worked there still does, so shared links and the app's own deep links

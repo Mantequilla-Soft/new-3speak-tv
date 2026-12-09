@@ -1,7 +1,22 @@
 @use "../styles/v2" as v2;
 
-// Your own profile (/profile). The header lives in ProfileHeader.scss, the tab
-// track and the classes both profile pages share in ProfileActions.scss.
+// The channel page, yours (/profile) and everyone else's (/@user). The header
+// lives in ProfileHeader.scss, the tab track and More menu in ProfileActions.scss.
+
+// "No such user" and "not available": one empty-state card, centred in the page.
+.profile-missing {
+  display: grid;
+  place-items: center;
+  min-height: 360px;
+  padding: 48px 16px;
+
+  .v2-empty {
+    width: min(440px, 100%);
+
+    > b { @include v2.text(heading); }
+    p strong { color: var(--text); }
+  }
+}
 
 // Uploads still encoding (37a "Processing your videos").
 .active-renders {

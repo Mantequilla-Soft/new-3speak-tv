@@ -8,8 +8,8 @@ import useLayoutMediaQuery from '../../hooks/useLayoutMediaQuery';
 import './ProfileActions.scss';
 
 /**
- * The pieces of the channel header and tab bar shared by the public profile
- * (UserProfilePage) and your own (ProfilePage), drawn from the v2 primitives
+ * The pieces of the channel header and tab bar of the channel page
+ * (page/ProfilePage, yours and everyone else's), drawn from the v2 primitives
  * (designs 20b and 37a).
  */
 
