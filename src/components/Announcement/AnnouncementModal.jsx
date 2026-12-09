@@ -98,18 +98,18 @@ export default function AnnouncementModal() {
 
   // One prompt at a time (utils/welcomeGate): wait while another prompt holds
   // the slot, then hold it while on screen so none opens on top of this one.
-  const othersActive = usePromptsActive('announcement');
+  const othersActive = usePromptsActive('announcement-popup');
   const [holding, setHolding] = useState(false);
   useEffect(() => {
     if (ready && !holding && !othersActive) {
-      setPromptActive('announcement', true);
+      setPromptActive('announcement-popup', true);
       setHolding(true);
     } else if (!ready && holding) {
-      setPromptActive('announcement', false);
+      setPromptActive('announcement-popup', false);
       setHolding(false);
     }
   }, [ready, holding, othersActive]);
-  useEffect(() => () => setPromptActive('announcement', false), []);
+  useEffect(() => () => setPromptActive('announcement-popup', false), []);
   const visible = ready && holding;
 
   // Lock the page behind the popup, only while it is actually on screen.
