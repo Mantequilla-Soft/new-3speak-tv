@@ -514,6 +514,8 @@
     "emptySub": "Streams and OpenPods show up here the moment they start.",
     "emptyRooms": "No OpenPods are open right now.",
     "emptyScheduled": "Nothing is scheduled right now.",
-    "emptyScheduledSub": "Rooms that are open but not live yet show up here."
+    "emptyScheduledSub": "Rooms that are open but not live yet show up here.",
+    "standby": "Standby",
+    "emptyStandby": "No room is on standby right now."
   }
 }
