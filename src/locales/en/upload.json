@@ -51,6 +51,9 @@
   "settingInfo": {
     "moreAbout": "More about {{title}}"
   },
+  "statusLine": {
+    "publishLimit": "Daily publish limit"
+  },
   "page": {
     "shareShort": "Share a Short",
     "shareStory": "Share a Story",

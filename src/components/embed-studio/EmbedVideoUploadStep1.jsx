@@ -21,10 +21,9 @@ import { SHORTS_MAX_DURATION_SEC, shortsMaxDurationLabel, cameraRecordEnabledFor
 import { isChromium } from '../../utils/browser';
 import { useTranslation, Trans } from 'react-i18next';
 import useUploadQuota from '../../hooks/useUploadQuota';
-import UploadQuotaNote from '../UploadQuota/UploadQuotaNote';
+import UploadStatusLine from './UploadStatusLine';
 import { isUsedUp, uploadLimitMessage, usedUpInfo } from '../../lib/uploadQuota';
 import usePublishQuota from '../../hooks/usePublishQuota';
-import PublishLimitNote from '../PublishLimit/PublishLimitNote';
 import { usePremiumStatus } from '../../hooks/usePremiumStatus';
 import { landscapeEditorAllowed } from '../../utils/editorFormat';
 import ProLockBadge from '../ProUpsell/ProLockBadge';
@@ -405,11 +404,17 @@ function EmbedVideoUploadStep1() {
       {/* 🏁 This week's Shorts challenge, for a Short (a Story lasts a day) */}
       {fromStories && !isStory && <ChallengeBanner />}
 
-      {/* ⏳ Before a file is picked: what the free plan allows today. */}
-      <UploadQuotaNote kind={quotaKind} entry={quotaEntry} refusal={quotaRefusal} user={user} className="upload-quota-note--studio" />
-      {!quotaBlocked && (
-        <PublishLimitNote mode="upload" info={publishQuota.quota} user={user} className="publish-limit-note--studio" />
-      )}
+      {/* ⏳ One compact line: what the free plan allows today, when the publish
+          limit lets this go out, and the original content rule (owner
+          2026-11-12). A full warning only once picking is blocked. */}
+      <UploadStatusLine
+        kind={quotaKind}
+        entry={quotaEntry}
+        refusal={quotaRefusal}
+        blocked={quotaBlocked}
+        publish={publishQuota.quota}
+        user={user}
+      />
 
       <div className="upload-step">
         <div

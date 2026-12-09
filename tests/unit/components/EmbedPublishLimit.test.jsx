@@ -86,18 +86,15 @@ beforeEach(() => {
   }))
 })
 
-describe('details step: publish now on a taken slot', () => {
-  it('says why, names what takes it, and one tap schedules it on the next free time', async () => {
-    const { user } = renderWithProviders(<EmbedDetails />, { route: '/embed-studio/details' })
-    const note = await screen.findByText(/You cannot publish this right now\./)
-    expect(note).toHaveTextContent('On the free plan you can publish 1 video per 24 hours.')
-    expect(note).toHaveTextContent(`"My trip" was published at ${fmt(PUBLISHED_AT)}.`)
-    expect(note).toHaveTextContent(`Earliest free time: ${fmt(FREE_AT)}.`)
-    expect(within(note.closest('.publish-limit-note')).getByRole('link', { name: 'Get 3Speak Pro' })).toHaveAttribute('href', '/wallet/badadib#pro')
-    await user.click(screen.getByRole('button', { name: `Schedule for ${fmt(FREE_AT)}` }))
-    expect(set('setScheduleDateTime')).toEqual([formatDateTimeLocal(new Date(FREE_AT))])
-    expect(set('setIsScheduled')).toEqual([true])
-    expect(set('setSaveAsDraft')).toEqual([false])
+describe('details step: the limit is said where the post goes out, not here', () => {
+  it('publish now on a taken slot: no note on Details (Review holds Post back and says why)', async () => {
+    renderWithProviders(<EmbedDetails />, { route: '/embed-studio/details' })
+    await screen.findByText('Description')
+    await new Promise((r) => setTimeout(r, 50))
+    expect(screen.queryByText(/You cannot publish this right now/)).toBeNull()
+    expect(document.querySelector('.publish-limit-note')).toBeNull()
+    // Only the schedule sheet asks the checker on this step.
+    expect(quotaCalls).toEqual([])
   })
 
   it('a draft has no time and is never held back', async () => {
@@ -119,19 +116,9 @@ describe('details step: publish now on a taken slot', () => {
 })
 
 describe('details step: a scheduled time that is taken', () => {
-  it('names the scheduled post that takes it and offers the next free time', async () => {
-    m.ctx.isScheduled = true
-    m.ctx.scheduleDateTime = formatDateTimeLocal(new Date(SCHEDULED_AT + 3 * 3600 * 1000))
-    renderWithProviders(<EmbedDetails />, { route: '/embed-studio/details' })
-    const note = await screen.findByText(/This time is taken\./)
-    expect(note).toHaveTextContent(`"Next one" is scheduled for ${fmt(SCHEDULED_AT)}.`)
-    expect(note).toHaveTextContent(`Earliest free time: ${fmt(FREE_AT)}.`)
-    expect(Date.parse(quotaCalls.at(-1).searchParams.get('at'))).toBe(SCHEDULED_AT + 3 * 3600 * 1000)
-  })
-
   it('in the schedule sheet: a taken pick keeps the main button off until "Use <time>"', async () => {
     const { user } = renderWithProviders(<EmbedDetails />, { route: '/embed-studio/details' })
-    await screen.findByText(/You cannot publish this right now\./)
+    await screen.findByText('Description')
     // The Schedule row of the settings list ("Publish later" while nothing is picked).
     await user.click(screen.getByText('Publish later').closest('button'))
     const sheet = await screen.findByRole('dialog')
@@ -154,6 +141,16 @@ describe('preview step: Post', () => {
     await user.click(screen.getAllByRole('button', { name: `Schedule for ${fmt(FREE_AT)}` })[0])
     expect(set('setIsScheduled')).toEqual([true])
     expect(set('setScheduleDateTime')).toEqual([formatDateTimeLocal(new Date(FREE_AT))])
+  })
+
+  it('a scheduled time that is taken: names the post that takes it and offers the next free time', async () => {
+    m.ctx.isScheduled = true
+    m.ctx.scheduleDateTime = formatDateTimeLocal(new Date(SCHEDULED_AT + 3 * 3600 * 1000))
+    renderWithProviders(<EmbedPreview />, { route: '/embed-studio/preview' })
+    const note = await screen.findByText(/This time is taken\./)
+    expect(note).toHaveTextContent(`"Next one" is scheduled for ${fmt(SCHEDULED_AT)}.`)
+    expect(note).toHaveTextContent(`Earliest free time: ${fmt(FREE_AT)}.`)
+    for (const b of screen.getAllByRole('button', { name: 'Post Video' })) expect(b).toBeDisabled()
   })
 
   it('a free scheduled time posts, after asking the checker once more', async () => {

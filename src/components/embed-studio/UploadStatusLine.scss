@@ -1,0 +1,31 @@
+@use "../../styles/v2" as v2;
+
+// Upload step 1: the compact status line above the picker (UploadStatusLine.jsx).
+// Plain text in a row, no card: the plan, the publish limit (accent when it
+// holds the post back) and the original content rule, each with its (i).
+.upload-status-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin: 0 0 16px;
+  @include v2.text(meta);
+  color: var(--muted);
+}
+
+.upload-status-line__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  line-height: 1.4;
+
+  > .v2-icon, > svg { flex: none; }
+
+  &.is-warn { color: var(--accent); }
+
+  .upload-quota-note__pro {
+    color: var(--text);
+    font-weight: 700;
+  }
+}

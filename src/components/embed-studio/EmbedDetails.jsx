@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { toastIn } from '../../utils/toast';
-import OriginalContentNotice from '../OriginalContentNotice/OriginalContentNotice';
 import { StepProgress } from '../legacy-studio/StepProgress';
 import CommunityModal from "../modal/Community_modal";
 import Beneficiary_modal from '../modal/Beneficiary_modal';
@@ -222,23 +221,14 @@ function EmbedDetails() {
   const [scheduleDraft, setScheduleDraft] = useState('');
   const [premiereDraft, setPremiereDraft] = useState(false);
 
-  // ⏳ The free plan's daily publish limit (lib/publishQuota.js): may this go
-  // out when it is set to (now, or its scheduled time)? And, while the schedule
-  // sheet is open, the time being picked there (asked once the picking settles).
-  // A draft has no time and never counts; a warm-up account is never limited.
-  // Nothing is known (and nothing held back) for Pro or while the checker has
-  // no answer.
+  // ⏳ The free plan's daily publish limit (lib/publishQuota.js) for the time
+  // being picked in the schedule sheet (asked once the picking settles). "Now"
+  // and the chosen time are checked where the post goes out (Review). A draft
+  // has no time and never counts; a warm-up account is never limited. Nothing
+  // is known (and nothing held back) for Pro or while the checker has no answer.
   const publishKind = fromStories ? 'short' : 'video';
   const limitOn = !(saveAsDraft && !fromStories) && !incubationHandle;
-  const publishAt = !fromStories && isScheduled && scheduleDateTime ? scheduleDateTime : null;
-  const publishCheck = usePublishQuota({ kind: publishKind, at: publishAt, enabled: limitOn });
   const draftCheck = usePublishQuota({ kind: publishKind, at: scheduleDraft || null, enabled: limitOn && scheduleOpen && !!scheduleDraft, debounceMs: 400 });
-  // The one-tap way out of a taken time: schedule it on the next free one.
-  const scheduleOnFreeTime = (value) => {
-    setScheduleDateTime(value);
-    setIsScheduled(true);
-    setSaveAsDraft(false);
-  };
   const [rewardsOpen, setRewardsOpen] = useState(false);
   const [guestsOpen, setGuestsOpen] = useState(false);
   const [tagsOpen, setTagsOpen] = useState(false);
@@ -791,19 +781,9 @@ function EmbedDetails() {
         <div className="studio-page-content">
           <div className={`embed-details-layout${fromStories ? ' is-short' : ''}`}>
             <div className="embed-details-main">
-              {/* ⏳ Publishing now, or at the picked time, is over the free plan's
-                  daily limit: say what takes the slot and offer the next free time
-                  (a Short cannot be scheduled from here: it waits for it). */}
-              <PublishLimitNote
-                mode="publish"
-                now={!publishAt}
-                info={publishCheck.quota}
-                onUseTime={fromStories ? undefined : scheduleOnFreeTime}
-                user={user}
-                newTab
-              />
-              {/* Original content only: copyrighted material declines its payout. */}
-              <OriginalContentNotice declined={rewardChoice === 'decline'} onDecline={() => handleSelect('decline')} />
+              {/* The publish limit and the original content rule are said once:
+                  on step 1 (UploadStatusLine), and where they hold the post back
+                  (Review's Post, the schedule picker below). */}
               {/* Shorts and stories: optional, posted as a `## Title` line on top of
                   the post and then shown as the short's title on 3Speak
                   (utils/shortTitle.js). */}

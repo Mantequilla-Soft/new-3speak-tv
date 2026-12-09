@@ -397,8 +397,31 @@ describe('upload step 1: keyboard access', () => {
     const { user } = mount()
     await ready()
     const browse = screen.getByRole('button', { name: /Browse Files/ })
+    // The status line's (i) comes first in the tab order, then the picker.
+    await user.tab()
+    expect(screen.getByRole('button', { name: /^More about Only upload content you made/ })).toHaveFocus()
     await user.tab()
     expect(browse).toHaveFocus()
+  })
+})
+
+describe('upload step 1: the status line', () => {
+  it('says the original content rule in one line, the full rule behind its (i)', async () => {
+    const { user } = mount()
+    await ready()
+    const line = document.querySelector('.upload-status-line')
+    expect(line).toHaveTextContent('Only upload content you made.')
+    expect(document.querySelector('.original-notice')).toBeNull()
+    await user.click(within(line).getByRole('button', { name: 'More about Only upload content you made.' }))
+    expect(await screen.findByRole('dialog')).toHaveTextContent(/Copyrighted material must not earn rewards/)
+  })
+
+  it('gives way to the full warning once picking is blocked', async () => {
+    m.quota.video = { limit: 1, used: 1, remaining: 0, nextAt: null }
+    mount()
+    await ready()
+    expect(document.querySelector('.upload-status-line')).toBeNull()
+    expect(document.querySelector('.upload-quota-note.is-used-up')).not.toBeNull()
   })
 })
 
@@ -496,9 +519,14 @@ describe('upload step 1: the free plan\'s daily publish limit is a warning, neve
     m.publish.video = taken('video', 1, [{ permlink: 'my-trip', title: 'My trip', at: publishedAt, scheduled: false }], nextFreeAt)
     const { user } = mount()
     await ready()
+    // One compact part of the status line, the full warning behind its (i)
+    expect(document.querySelector('.upload-status-line__publish')).toHaveTextContent(`Daily publish limit: Earliest free time: ${fmt(nextFreeAt)}.`)
+    expect(document.querySelector('.publish-limit-note')).toBeNull()
+    await user.click(screen.getByRole('button', { name: 'More about Daily publish limit' }))
     const note = document.querySelector('.publish-limit-note')
     expect(note).toHaveTextContent(`On the free plan you can publish 1 video per 24 hours. "My trip" was published at ${fmt(publishedAt)}. You can still upload it and schedule it. Earliest free time: ${fmt(nextFreeAt)}.`)
     expect(within(note).getByRole('link', { name: 'Get 3Speak Pro' })).toHaveAttribute('href', '/wallet/uploader#pro')
+    await user.keyboard('{Escape}')
     expect(m.publishAsked).toHaveBeenCalledWith(expect.objectContaining({ kind: 'video' }))
     // Not a block: picking and proceeding work as usual.
     expect(screen.getByRole('button', { name: 'Browse Files' })).toBeEnabled()
@@ -511,8 +539,9 @@ describe('upload step 1: the free plan\'s daily publish limit is a warning, neve
   it('a video scheduled within a day of now names it too', async () => {
     const scheduledAt = Date.now() + 5 * 3600 * 1000
     m.publish.video = taken('video', 1, [{ permlink: 'soon', title: 'Soon', at: scheduledAt, scheduled: true }], scheduledAt + DAY)
-    mount()
+    const { user } = mount()
     await ready()
+    await user.click(screen.getByRole('button', { name: 'More about Daily publish limit' }))
     expect(document.querySelector('.publish-limit-note')).toHaveTextContent(`"Soon" is scheduled for ${fmt(scheduledAt)}.`)
   })
 
@@ -521,8 +550,10 @@ describe('upload step 1: the free plan\'s daily publish limit is a warning, neve
     m.meta = { duration: 20, width: 1080, height: 1920 }
     const at = Date.now() - 3600 * 1000
     m.publish.short = taken('short', 3, [1, 2, 3].map((i) => ({ permlink: `s${i}`, title: '', at: at - i * 60000, scheduled: false })), at - 3 * 60000 + DAY)
-    mount()
+    const { user } = mount()
     await ready()
+    expect(document.querySelector('.upload-status-line__publish')).toHaveTextContent(`It can be posted from ${fmt(at - 3 * 60000 + DAY)}.`)
+    await user.click(screen.getByRole('button', { name: 'More about Daily publish limit' }))
     const note = document.querySelector('.publish-limit-note')
     expect(note).toHaveTextContent('On the free plan you can publish 3 Shorts per 24 hours.')
     expect(note).toHaveTextContent(`A post was published at ${fmt(at - 60000)}.`)
@@ -540,6 +571,7 @@ describe('upload step 1: the free plan\'s daily publish limit is a warning, neve
     await ready()
     expect(document.querySelector('.upload-quota-note')).toHaveTextContent("You have reached today's video limit for the warm-up.")
     expect(document.querySelector('.publish-limit-note')).toBeNull()
+    expect(document.querySelector('.upload-status-line__publish')).toBeNull()
     expect(input()).toBeDisabled()
   })
 })

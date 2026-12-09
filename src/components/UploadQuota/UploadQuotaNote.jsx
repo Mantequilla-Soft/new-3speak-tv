@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Banner } from '../v2/ui';
 import { ENABLE_SUBS } from '../../utils/config';
-import { DEFAULT_AUDIO_MAX_SECONDS, isUsedUp, proPlansPath, uploadLimitMessage, usedUpInfo } from '../../lib/uploadQuota';
+import { isUsedUp, proPlansPath, quotaRoomText, uploadLimitMessage, usedUpInfo } from '../../lib/uploadQuota';
 
 /**
  * ⏳ The daily limit for one kind of upload (lib/uploadQuota.js), as a compact
@@ -40,15 +40,9 @@ export default function UploadQuotaNote({ kind, entry, refusal = null, user, war
     );
   }
 
-  const minutes = Math.round((entry.maxSeconds || DEFAULT_AUDIO_MAX_SECONDS) / 60);
-  // Audio without a length limit (max_seconds null) says only the count.
-  const freeKey = kind === 'audio' ? (entry.maxSeconds ? 'audio' : 'audioCount') : kind === 'short' ? 'short' : 'video';
-  const planKey = entry.plan === 'warmup' && kind !== 'audio' ? 'warmup' : 'free';
   return (
     <Banner tone={warn ? 'warn' : 'info'} icon="schedule" className={['upload-quota-note', warn && 'is-over', className].filter(Boolean).join(' ')}>
-      {t(`uploadLimits.${planKey}.${freeKey}`, { count: entry.limit, minutes })}
-      {' '}
-      {t('uploadLimits.left', { count: entry.remaining })}
+      {quotaRoomText(t, kind, entry)}
       {children ? <> {children}</> : null}
       {goPro}
     </Banner>
