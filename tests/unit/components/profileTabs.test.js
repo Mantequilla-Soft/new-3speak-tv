@@ -4,7 +4,7 @@
  * view inside a tab is a chip there.
  */
 import { describe, it, expect } from 'vitest'
-import { parseProfileTab, profileGroupOf, profileViewForTab, buildProfileTabs } from '../../../src/components/Userprofilepage/profileTabs'
+import { parseProfileTab, profileGroupOf, profileViewForTab, profileTabParam, buildProfileTabs } from '../../../src/components/Userprofilepage/profileTabs'
 
 const t = (k) => k
 const values = (list) => list.map((x) => x.value)
@@ -18,10 +18,18 @@ describe('parseProfileTab', () => {
   })
 
   it.each([
-    ['supporters', 'supports'], ['videos', 'video'], ['analytics', 'stats'],
+    ['supporters', 'supports'], ['videos', 'video'], ['content', 'video'], ['analytics', 'stats'],
     ['inbox', 'comments'], ['posts', 'community'], ['snaps', 'community'], ['Shorts', 'shorts'],
   ])('alias %s -> %s', (alias, view) => {
     expect(parseProfileTab(alias)).toBe(view)
+  })
+
+  it('the Content tab\'s first view is written ?tab=content; every other view by its own name', () => {
+    expect(profileTabParam('video')).toBe('content')
+    expect(parseProfileTab(profileTabParam('video'))).toBe('video')
+    for (const v of ['overview', 'shorts', 'audio', 'streams', 'playlists', 'community', 'wall', 'stats']) {
+      expect(profileTabParam(v)).toBe(v)
+    }
   })
 
   it('none or an unknown one lands on Overview', () => {
@@ -32,28 +40,30 @@ describe('parseProfileTab', () => {
 })
 
 describe('tabs and chips', () => {
-  it('Shorts, Audio and Streams are in Videos; Wall and Members in Community', () => {
-    expect(['video', 'shorts', 'audio', 'streams'].map(profileGroupOf)).toEqual(['video', 'video', 'video', 'video'])
+  it('Videos, Shorts, Audio and Streams are in Content; Wall and Members in Community', () => {
+    expect(['video', 'shorts', 'audio', 'streams'].map(profileGroupOf)).toEqual(['content', 'content', 'content', 'content'])
     expect(['community', 'wall', 'members'].map(profileGroupOf)).toEqual(['community', 'community', 'community'])
     expect(profileGroupOf('playlists')).toBe('playlists')
-    expect(profileViewForTab('video')).toBe('video')
+    expect(profileViewForTab('content')).toBe('video')
     expect(profileViewForTab('community')).toBe('community')
     expect(profileViewForTab('supports')).toBe('supports')
   })
 
   it('the owner: six tabs, no Analytics, Comments or Curation in the bar', () => {
     const { tabs } = buildProfileTabs({ t, view: 'overview', has: { supports: true, links: true, streams: true, wall: true, members: true } })
-    expect(values(tabs)).toEqual(['overview', 'video', 'playlists', 'community', 'supports', 'links'])
+    expect(values(tabs)).toEqual(['overview', 'content', 'playlists', 'community', 'supports', 'links'])
+    expect(tabs[1].label).toBe('profile.tabs.content')
   })
 
   it('a visitor: no Links tab, Supporters only when there are some', () => {
-    expect(values(buildProfileTabs({ t, view: 'overview', has: {} }).tabs)).toEqual(['overview', 'video', 'playlists', 'community'])
+    expect(values(buildProfileTabs({ t, view: 'overview', has: {} }).tabs)).toEqual(['overview', 'content', 'playlists', 'community'])
     expect(values(buildProfileTabs({ t, view: 'overview', has: { supports: true } }).tabs)).toContain('supports')
   })
 
-  it('?tab=shorts: the Videos tab with the Shorts chip; Streams only when there are some', () => {
+  it('?tab=shorts: the Content tab with the Shorts chip; Streams only when there are some', () => {
     const r = buildProfileTabs({ t, view: 'shorts', has: {} })
-    expect(r.tab).toBe('video')
+    expect(r.tab).toBe('content')
+    expect(r.chips[0]).toEqual({ value: 'video', label: 'profile.tabs.videos' })
     expect(values(r.chips)).toEqual(['video', 'shorts', 'audio'])
     expect(values(buildProfileTabs({ t, view: 'video', has: { streams: true } }).chips)).toEqual(['video', 'shorts', 'audio', 'streams'])
   })

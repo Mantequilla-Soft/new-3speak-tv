@@ -54,7 +54,7 @@ import ProfileEditModal from "../components/WelcomePrompt/ProfileEditModal";
 import { Button, Dialog, Field, Segmented, Progress } from "../components/v2/ui";
 import { Icon } from "../components/v2/Icon";
 import { ProfileTile, ProfileMoreMenu, ProfileTabs, ProfileChips, ProfileSearch, ProfileSearchResults } from "../components/Userprofilepage/ProfileActions";
-import { parseProfileTab, buildProfileTabs, profileViewForTab } from "../components/Userprofilepage/profileTabs";
+import { parseProfileTab, buildProfileTabs, profileViewForTab, profileTabParam } from "../components/Userprofilepage/profileTabs";
 import { requestLayoutEdit } from "../lib/profileLayout";
 import { useTranslation } from "react-i18next";
 import MembersWall from "../components/memberships/MembersWall";
@@ -98,7 +98,7 @@ function ProfilePage() {
     setShow(tab);
     setChannelQuery((q) => (q ? '' : q));
     const params = new URLSearchParams();
-    if (tab && tab !== 'overview') params.set('tab', tab);
+    if (tab && tab !== 'overview') params.set('tab', profileTabParam(tab));
     if (permlink) params.set('snap', permlink);
     if (opts?.openComments) params.set('comments', '1');
     const q = params.toString() ? `?${params.toString()}` : '';

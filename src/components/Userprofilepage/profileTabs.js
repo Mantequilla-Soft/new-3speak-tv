@@ -5,7 +5,9 @@
  * A VIEW is what the page shows and what `?tab=` names: every value that ever
  * worked there still does, so shared links and the app's own deep links
  * (?tab=shorts, ?tab=stats, ?tab=wall...) keep landing where they did. The tab
- * BAR is shorter: Videos holds Shorts, Audio and Streams as chips, Community
+ * BAR is shorter: Content holds Videos, Shorts, Audio and Streams as chips
+ * (its view `video` is written `?tab=content`; `video`, `videos` still open
+ * it), Community
  * holds Posts, the members Wall and the Members shelf. Analytics, the comment
  * inbox and Curation are not in the bar: the account menu opens them for the
  * owner, More does for a visitor; one shows in the bar only while it is open.
@@ -21,6 +23,8 @@ export const PROFILE_VIEWS = [
 const ALIASES = {
   supporters: 'supports',
   videos: 'video',
+  // The Content tab's own name for its first view (profileTabParam).
+  content: 'video',
   analytics: 'stats',
   inbox: 'comments',
   posts: 'community',
@@ -34,9 +38,18 @@ export function parseProfileTab(value) {
   return ALIASES[k] || 'overview';
 }
 
+/**
+ * The `?tab=` value written for a view: its own name, except the Content tab's
+ * first view, which is written by the tab's name. parseProfileTab reads both.
+ */
+export function profileTabParam(view) {
+  return view === 'video' ? 'content' : view;
+}
+
 // The tabs that hold more than one view, first view = what the tab opens on.
+// Content holds audio as well as video, hence its name (the owner, 2026-12-09).
 export const PROFILE_GROUPS = {
-  video: ['video', 'shorts', 'audio', 'streams'],
+  content: ['video', 'shorts', 'audio', 'streams'],
   community: ['community', 'wall', 'members'],
 };
 
@@ -75,7 +88,7 @@ export function buildProfileTabs({ t, view, has = {} }) {
   // people around it, then the owner's own pages. No counts on the tabs (20b).
   const tabs = [
     { value: 'overview', label: t('profile.tabs.overview') },
-    { value: 'video', label: t('profile.tabs.videos') },
+    { value: 'content', label: t('profile.tabs.content') },
     { value: 'playlists', label: t('profile.tabs.playlists') },
     { value: 'community', label: t('profile.tabs.community') },
     shows('supports', has.supports) && { value: 'supports', label: t('profile.tabs.supporters') },
@@ -93,7 +106,7 @@ export function buildProfileTabs({ t, view, has = {} }) {
 
   const tab = profileGroupOf(view);
   let chips = [];
-  if (tab === 'video') {
+  if (tab === 'content') {
     chips = [
       { value: 'video', label: t('profile.tabs.videos') },
       { value: 'shorts', label: t('profile.tabs.shorts') },

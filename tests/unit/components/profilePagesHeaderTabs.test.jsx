@@ -76,7 +76,7 @@ const { default: ProfilePage } = await import('../../../src/page/ProfilePage.jsx
 
 const tabNames = () => within(screen.getByRole('tablist', { name: 'Customize your profile' })).getAllByRole('tab').map((b) => b.textContent)
 const selectedTab = () => within(screen.getByRole('tablist', { name: 'Customize your profile' })).getByRole('tab', { selected: true }).textContent
-const chips = () => screen.queryByRole('group', { name: 'Videos' })
+const chips = () => screen.queryByRole('group', { name: 'Content' })
 const where = () => screen.getByTestId('location').textContent
 const openMore = async (user) => {
   await user.click(screen.getByRole('button', { name: 'More' }))
@@ -121,11 +121,11 @@ describe('someone else\'s channel', () => {
     expect(within(await openMore(user)).getByRole('menuitem', { name: /Links/ })).toHaveAttribute('href', '/links/badadib')
   })
 
-  it('a short tab bar; Shorts is a chip of Videos and keeps its old address', async () => {
+  it('a short tab bar; Shorts is a chip of Content and keeps its old address', async () => {
     const { user } = visit('/@badadib?tab=shorts')
     await screen.findByTestId('actions')
-    expect(tabNames()).toEqual(['Overview', 'Videos', 'Playlists', 'Community'])
-    expect(selectedTab()).toBe('Videos')
+    expect(tabNames()).toEqual(['Overview', 'Content', 'Playlists', 'Community'])
+    expect(selectedTab()).toBe('Content')
     expect(within(chips()).getByRole('button', { name: 'Shorts' })).toHaveAttribute('aria-pressed', 'true')
     await user.click(within(chips()).getByRole('button', { name: 'Audio' }))
     expect(where()).toBe('/@badadib?tab=audio')
@@ -173,7 +173,7 @@ describe('your own channel', () => {
   it('six tabs: Analytics, Comments and Curation are in the account menu instead', async () => {
     own()
     await screen.findByTestId('actions')
-    expect(tabNames()).toEqual(['Overview', 'Videos', 'Playlists', 'Community', 'Supporters', 'Links'])
+    expect(tabNames()).toEqual(['Overview', 'Content', 'Playlists', 'Community', 'Supporters', 'Links'])
   })
 
   it.each([
@@ -190,7 +190,14 @@ describe('your own channel', () => {
     const { user } = own('/profile?tab=shorts')
     await screen.findByTestId('actions')
     await user.click(screen.getByRole('button', { name: 'Videos' }))
-    expect(where()).toBe('/profile?tab=video')
-    expect(selectedTab()).toBe('Videos')
+    expect(where()).toBe('/profile?tab=content')
+    expect(selectedTab()).toBe('Content')
+  })
+
+  it.each(['video', 'videos', 'content'])('?tab=%s opens Content on its Videos chip', async (tab) => {
+    own(`/profile?tab=${tab}`)
+    await screen.findByTestId('actions')
+    expect(selectedTab()).toBe('Content')
+    expect(within(chips()).getByRole('button', { name: 'Videos' })).toHaveAttribute('aria-pressed', 'true')
   })
 })

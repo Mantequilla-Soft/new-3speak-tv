@@ -59,7 +59,7 @@ import ProfileEmptyState from './ProfileEmptyState';
 import { Button, Dialog, Field, Segmented, EmptyState } from '../v2/ui';
 import { Icon } from '../v2/Icon';
 import { ProfileTile, ProfileMoreMenu, ProfileTabs, ProfileChips, ProfileSearch, ProfileSearchResults } from './ProfileActions';
-import { parseProfileTab, buildProfileTabs, profileViewForTab } from './profileTabs';
+import { parseProfileTab, buildProfileTabs, profileViewForTab, profileTabParam } from './profileTabs';
 import JoinMembershipButton from '../memberships/JoinMembershipButton';
 import MembersWall from '../memberships/MembersWall';
 import { useMembershipSettings } from '../../hooks/useMemberships';
@@ -111,7 +111,7 @@ function UserProfilePage({ user: userProp }) {
       setShow(tab);
       setSearch((sr) => (sr.q ? { ...sr, q: '' } : sr));
       const params = new URLSearchParams();
-      if (tab && tab !== 'overview') params.set('tab', tab);
+      if (tab && tab !== 'overview') params.set('tab', profileTabParam(tab));
       if (permlink) params.set('snap', permlink);
       if (opts?.openComments) params.set('comments', '1');
       const q = params.toString() ? `?${params.toString()}` : '';
