@@ -407,9 +407,7 @@
     "book": "Reservar un espacio"
   },
   "bookSteps": {
-    "ad": "Tu anuncio",
-    "booking": "La reserva",
-    "pay": "Pagar"
+    "booking": "La reserva"
   },
   "form": {
     "whatBuying": "Lo que estás comprando",
@@ -761,8 +759,6 @@
     "enough": "Suficiente para empezar, gracias"
   },
   "tabs": {
-    "general": "General",
-    "wizard": "Inscribe tu anuncio",
     "mine": "Mis productos"
   },
   "productTabs": {
@@ -781,8 +777,6 @@
     "contact": "Cómo te contactamos",
     "contactPlaceholder": "Discord, Telegram, correo, lo que realmente revises",
     "category": "Categoría",
-    "budget": "Presupuesto en HBD",
-    "budgetHint": "Basta con una cifra aproximada.",
     "markets": "Mercados",
     "marketsHint": "Deja todo sin seleccionar para que aparezca en todas partes.",
     "concept": "¿Qué quieres publicar?",
@@ -830,7 +824,6 @@
       "detail": "Reserva todas las que quieras. Cada una muestra uno de tus anuncios aprobados y empieza cuando llega tu pago."
     },
     "pricedNote": "Precio por segundo de anuncio, por día. No se publica nada hasta que tu producto y tu anuncio estén aprobados.",
-    "enrollCta": "Inscribe tu anuncio en 3Speak",
     "formatsTitle": "Elige el formato que mejor encaje con tu mensaje",
     "pricingIntro": "Cada anuncio tiene un precio por segundo de anuncio, por día que se muestra, y la tarifa diaria baja cuanto más tiempo reserves.",
     "pricingIntroSaving": "Cada anuncio tiene un precio por segundo de anuncio, por día que se muestra, y la tarifa diaria baja cuanto más tiempo reserves: una semana cuesta aproximadamente un {{week}}% menos por día que un solo día, y un mes aproximadamente un {{month}}% menos.",
@@ -898,8 +891,6 @@
     "otherBrowser": "¿Registraste uno en otro navegador?",
     "fetchFull": "Obtener la lista completa",
     "thisProduct": "Este producto",
-    "nextBooking": "Siguiente: la reserva",
-    "bookAnother": "Reservar otro",
     "pickProduct": "Elige un producto para ver sus videos publicitarios y reservas.",
     "showUpHere": "Tus productos, sus videos publicitarios y reservas aparecen aquí cuando se cargan."
   },

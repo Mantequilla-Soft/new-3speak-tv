@@ -397,9 +397,7 @@
     "book": "Platz buchen"
   },
   "bookSteps": {
-    "ad": "Deine Werbung",
-    "booking": "Die Buchung",
-    "pay": "Bezahlen"
+    "booking": "Die Buchung"
   },
   "form": {
     "whatBuying": "Was du kaufst",
@@ -736,8 +734,6 @@
     "enough": "Genug zum Arbeiten, danke"
   },
   "tabs": {
-    "general": "Allgemein",
-    "wizard": "Werbung einreichen",
     "mine": "Meine Produkte"
   },
   "productTabs": {
@@ -756,8 +752,6 @@
     "contact": "Wie wir dich erreichen",
     "contactPlaceholder": "Discord, Telegram, E-Mail, was auch immer du wirklich liest",
     "category": "Kategorie",
-    "budget": "Budget in HBD",
-    "budgetHint": "Ein grober Wert reicht.",
     "markets": "Märkte",
     "marketsHint": "Wähle keine aus, um überall zu laufen.",
     "concept": "Was willst du schalten?",
@@ -803,7 +797,6 @@
       "detail": "Buche so viele, wie du willst. Jede schaltet eine deiner freigegebenen Werbungen und startet, sobald deine Zahlung eingeht."
     },
     "pricedNote": "Preis pro Sekunde Werbung, pro Tag. Nichts läuft, bis sowohl dein Produkt als auch deine Werbung freigegeben sind.",
-    "enrollCta": "Deine Werbung auf 3Speak einreichen",
     "formatsTitle": "Wähle das Format, das zu deiner Botschaft passt",
     "pricingIntro": "Jeder Spot wird pro Sekunde Werbung und pro Lauftag berechnet, und der Tagespreis sinkt, je länger du buchst.",
     "pricingIntroSaving": "Jeder Spot wird pro Sekunde Werbung und pro Lauftag berechnet, und der Tagespreis sinkt, je länger du buchst – eine Woche kostet pro Tag etwa {{week}} % weniger als ein einzelner Tag, ein Monat etwa {{month}} % weniger.",
@@ -869,8 +862,6 @@
     "otherBrowser": "In einem anderen Browser registriert?",
     "fetchFull": "Vollständige Liste abrufen",
     "thisProduct": "Dieses Produkt",
-    "nextBooking": "Weiter: die Buchung",
-    "bookAnother": "Weitere buchen",
     "pickProduct": "Wähle ein Produkt, um seine Werbevideos und Buchungen zu sehen.",
     "showUpHere": "Deine Produkte, ihre Werbevideos und Buchungen erscheinen hier, sobald sie geladen sind."
   },

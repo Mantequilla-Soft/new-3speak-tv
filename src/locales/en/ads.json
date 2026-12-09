@@ -397,9 +397,7 @@
     "book": "Book a slot"
   },
   "bookSteps": {
-    "ad": "Your ad",
-    "booking": "The booking",
-    "pay": "Pay"
+    "booking": "The booking"
   },
   "form": {
     "whatBuying": "What you are buying",
@@ -737,9 +735,7 @@
     "enough": "Enough to work from, thanks"
   },
   "tabs": {
-    "general": "General",
     "create": "Create ad",
-    "wizard": "Enroll your ad",
     "mine": "My products"
   },
   "productTabs": {
@@ -759,8 +755,6 @@
     "contactPlaceholder": "Discord, Telegram, email, whatever you actually read",
     "contactHint": "We use your Hive account unless you give us another way to reach you.",
     "category": "Category",
-    "budget": "Budget in HBD",
-    "budgetHint": "A rough figure is enough.",
     "markets": "Markets",
     "marketsHint": "Leave all unselected to run everywhere.",
     "concept": "What do you want to run?",
@@ -809,7 +803,6 @@
       "detail": "Book as many as you like. Each runs one of your approved ads and starts when your payment lands."
     },
     "pricedNote": "Priced per second of ad, per day. Nothing runs until your product and your ad are both approved.",
-    "enrollCta": "Enroll your ad on 3Speak",
     "formatsTitle": "Pick the format that fits your message",
     "pricingIntro": "Every spot is priced per second of ad, per day it runs, and the day rate falls the longer you book.",
     "pricingIntroSaving": "Every spot is priced per second of ad, per day it runs, and the day rate falls the longer you book — a week costs about {{week}}% less per day than a single day, a month about {{month}}% less.",
@@ -875,8 +868,6 @@
     "otherBrowser": "Registered one on another browser?",
     "fetchFull": "Fetch the full list",
     "thisProduct": "This product",
-    "nextBooking": "Next: the booking",
-    "bookAnother": "Book another",
     "pickProduct": "Pick a product to see its ad videos and bookings.",
     "showUpHere": "Your products, their ad videos and bookings show up here once they load."
   },

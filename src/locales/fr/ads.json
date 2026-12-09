@@ -407,9 +407,7 @@
     "book": "Réserver un créneau"
   },
   "bookSteps": {
-    "ad": "Votre pub",
-    "booking": "La réservation",
-    "pay": "Paiement"
+    "booking": "La réservation"
   },
   "form": {
     "whatBuying": "Ce que vous achetez",
@@ -761,8 +759,6 @@
     "enough": "C'est suffisant pour travailler, merci"
   },
   "tabs": {
-    "general": "Général",
-    "wizard": "Inscrire votre pub",
     "mine": "Mes produits"
   },
   "productTabs": {
@@ -781,8 +777,6 @@
     "contact": "Comment vous joindre",
     "contactPlaceholder": "Discord, Telegram, e-mail, ce que vous lisez vraiment",
     "category": "Catégorie",
-    "budget": "Budget en HBD",
-    "budgetHint": "Un chiffre approximatif suffit.",
     "markets": "Marchés",
     "marketsHint": "Ne sélectionnez rien pour diffuser partout.",
     "concept": "Que voulez-vous diffuser ?",
@@ -830,7 +824,6 @@
       "detail": "Réservez autant que vous voulez. Chaque réservation diffuse l'une de vos pubs approuvées et démarre à réception de votre paiement."
     },
     "pricedNote": "Tarif par seconde de pub et par jour. Rien n'est diffusé tant que votre produit et votre pub ne sont pas tous deux approuvés.",
-    "enrollCta": "Inscrire votre pub sur 3Speak",
     "formatsTitle": "Choisissez le format adapté à votre message",
     "pricingIntro": "Chaque spot est facturé par seconde de pub et par jour de diffusion, et le tarif journalier baisse avec la durée réservée.",
     "pricingIntroSaving": "Chaque spot est facturé par seconde de pub et par jour de diffusion, et le tarif journalier baisse avec la durée réservée — une semaine coûte environ {{week}} % de moins par jour qu'un seul jour, un mois environ {{month}} % de moins.",
@@ -898,8 +891,6 @@
     "otherBrowser": "Vous en avez enregistré un sur un autre navigateur ?",
     "fetchFull": "Récupérer la liste complète",
     "thisProduct": "Ce produit",
-    "nextBooking": "Suivant : la réservation",
-    "bookAnother": "En réserver une autre",
     "pickProduct": "Choisissez un produit pour voir ses vidéos publicitaires et ses réservations.",
     "showUpHere": "Vos produits, leurs vidéos publicitaires et leurs réservations s'affichent ici une fois chargés."
   },

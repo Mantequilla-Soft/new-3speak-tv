@@ -407,9 +407,7 @@
     "book": "Reservar um horário"
   },
   "bookSteps": {
-    "ad": "Seu anúncio",
-    "booking": "A reserva",
-    "pay": "Pagar"
+    "booking": "A reserva"
   },
   "form": {
     "whatBuying": "O que você está comprando",
@@ -761,8 +759,6 @@
     "enough": "Já dá para trabalhar, obrigado"
   },
   "tabs": {
-    "general": "Geral",
-    "wizard": "Cadastrar seu anúncio",
     "mine": "Meus produtos"
   },
   "productTabs": {
@@ -781,8 +777,6 @@
     "contact": "Como falamos com você",
     "contactPlaceholder": "Discord, Telegram, e-mail, o que você realmente lê",
     "category": "Categoria",
-    "budget": "Orçamento em HBD",
-    "budgetHint": "Um valor aproximado é suficiente.",
     "markets": "Mercados",
     "marketsHint": "Deixe tudo desmarcado para rodar em todos os lugares.",
     "concept": "O que você quer veicular?",
@@ -830,7 +824,6 @@
       "detail": "Reserve quantas quiser. Cada uma roda um dos seus anúncios aprovados e começa quando seu pagamento chega."
     },
     "pricedNote": "Preço por segundo de anúncio, por dia. Nada roda até que seu produto e seu anúncio sejam aprovados.",
-    "enrollCta": "Cadastre seu anúncio no 3Speak",
     "formatsTitle": "Escolha o formato que combina com sua mensagem",
     "pricingIntro": "Todo spot tem preço por segundo de anúncio, por dia em que roda, e a diária cai quanto mais tempo você reserva.",
     "pricingIntroSaving": "Todo spot tem preço por segundo de anúncio, por dia em que roda, e a diária cai quanto mais tempo você reserva — uma semana custa cerca de {{week}}% a menos por dia do que um único dia, um mês cerca de {{month}}% a menos.",
@@ -898,8 +891,6 @@
     "otherBrowser": "Cadastrou um em outro navegador?",
     "fetchFull": "Buscar a lista completa",
     "thisProduct": "Este produto",
-    "nextBooking": "Próximo: a reserva",
-    "bookAnother": "Reservar outro",
     "pickProduct": "Escolha um produto para ver os vídeos de anúncio e as reservas dele.",
     "showUpHere": "Seus produtos, os vídeos de anúncio e as reservas aparecem aqui depois de carregar."
   },

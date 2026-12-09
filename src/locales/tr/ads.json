@@ -397,9 +397,7 @@
     "book": "Yer ayırt"
   },
   "bookSteps": {
-    "ad": "Reklamın",
-    "booking": "Rezervasyon",
-    "pay": "Ödeme"
+    "booking": "Rezervasyon"
   },
   "form": {
     "whatBuying": "Ne satın alıyorsun",
@@ -736,8 +734,6 @@
     "enough": "Başlamak için yeterli, teşekkürler"
   },
   "tabs": {
-    "general": "Genel",
-    "wizard": "Reklamını kaydet",
     "mine": "Ürünlerim"
   },
   "productTabs": {
@@ -756,8 +752,6 @@
     "contact": "Sana nasıl ulaşalım",
     "contactPlaceholder": "Discord, Telegram, e-posta; gerçekten okuduğun her neyse",
     "category": "Kategori",
-    "budget": "HBD cinsinden bütçe",
-    "budgetHint": "Yaklaşık bir rakam yeterli.",
     "markets": "Pazarlar",
     "marketsHint": "Her yerde yayınlamak için hiçbirini seçme.",
     "concept": "Ne yayınlamak istiyorsun?",
@@ -803,7 +797,6 @@
       "detail": "İstediğin kadar rezervasyon yap. Her biri onaylanmış reklamlarından birini yayınlar ve ödemen ulaştığında başlar."
     },
     "pricedNote": "Reklamın saniyesi başına, günlük fiyatlandırılır. Hem ürünün hem de reklamın onaylanana kadar hiçbir şey yayınlanmaz.",
-    "enrollCta": "Reklamını 3Speak'e kaydet",
     "formatsTitle": "Mesajına uyan formatı seç",
     "pricingIntro": "Her spot, reklamın saniyesi başına ve yayınlandığı her gün için fiyatlandırılır; ne kadar uzun rezerve edersen günlük fiyat o kadar düşer.",
     "pricingIntroSaving": "Her spot, reklamın saniyesi başına ve yayınlandığı her gün için fiyatlandırılır; ne kadar uzun rezerve edersen günlük fiyat o kadar düşer. Bir hafta, tek bir güne göre günlük yaklaşık %{{week}}, bir ay yaklaşık %{{month}} daha ucuzdur.",
@@ -869,8 +862,6 @@
     "otherBrowser": "Başka bir tarayıcıda mı kaydettin?",
     "fetchFull": "Tam listeyi getir",
     "thisProduct": "Bu ürün",
-    "nextBooking": "Sonraki: rezervasyon",
-    "bookAnother": "Başka bir rezervasyon yap",
     "pickProduct": "Reklam videolarını ve rezervasyonlarını görmek için bir ürün seç.",
     "showUpHere": "Ürünlerin, reklam videoları ve rezervasyonları yüklendiğinde burada görünür."
   },

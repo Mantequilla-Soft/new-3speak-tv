@@ -387,9 +387,7 @@
     "book": "枠を予約"
   },
   "bookSteps": {
-    "ad": "広告",
-    "booking": "予約",
-    "pay": "支払い"
+    "booking": "予約"
   },
   "form": {
     "whatBuying": "購入するもの",
@@ -711,8 +709,6 @@
     "enough": "これで十分です。ありがとうございます"
   },
   "tabs": {
-    "general": "概要",
-    "wizard": "広告を登録",
     "mine": "マイ商品"
   },
   "productTabs": {
@@ -731,8 +727,6 @@
     "contact": "連絡方法",
     "contactPlaceholder": "Discord、Telegram、メールなど、実際に確認するもの",
     "category": "カテゴリー",
-    "budget": "予算（HBD）",
-    "budgetHint": "おおよその金額で構いません。",
     "markets": "市場",
     "marketsHint": "すべて未選択にすると、すべての地域で掲載します。",
     "concept": "何を掲載したいですか？",
@@ -776,7 +770,6 @@
       "detail": "いくつでも予約できます。それぞれ承認済みの広告を 1 つ掲載し、支払いが届くと開始します。"
     },
     "pricedNote": "広告 1 秒・1 日あたりの料金です。商品と広告の両方が承認されるまで、何も掲載されません。",
-    "enrollCta": "3Speak に広告を登録",
     "formatsTitle": "メッセージに合ったフォーマットを選ぶ",
     "pricingIntro": "すべての枠は広告 1 秒・掲載 1 日あたりの料金で、長く予約するほど 1 日あたりの料金が下がります。",
     "pricingIntroSaving": "すべての枠は広告 1 秒・掲載 1 日あたりの料金で、長く予約するほど 1 日あたりの料金が下がります。1 週間なら 1 日だけの場合より 1 日あたり約 {{week}}%、1 か月なら約 {{month}}% お得です。",
@@ -840,8 +833,6 @@
     "otherBrowser": "別のブラウザで登録しましたか？",
     "fetchFull": "全リストを取得",
     "thisProduct": "この商品",
-    "nextBooking": "次へ: 予約",
-    "bookAnother": "別の枠を予約",
     "pickProduct": "商品を選ぶと、その広告動画と予約が表示されます。",
     "showUpHere": "読み込みが終わると、商品とその広告動画、予約がここに表示されます。"
   },

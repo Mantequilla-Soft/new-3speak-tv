@@ -397,9 +397,7 @@
     "book": "Plek boeken"
   },
   "bookSteps": {
-    "ad": "Je advertentie",
-    "booking": "De boeking",
-    "pay": "Betalen"
+    "booking": "De boeking"
   },
   "form": {
     "whatBuying": "Wat je koopt",
@@ -736,8 +734,6 @@
     "enough": "Genoeg om mee aan de slag te gaan, bedankt"
   },
   "tabs": {
-    "general": "Algemeen",
-    "wizard": "Je advertentie aanmelden",
     "mine": "Mijn producten"
   },
   "productTabs": {
@@ -756,8 +752,6 @@
     "contact": "Hoe we je bereiken",
     "contactPlaceholder": "Discord, Telegram, e-mail, wat je ook echt leest",
     "category": "Categorie",
-    "budget": "Budget in HBD",
-    "budgetHint": "Een ruwe schatting is genoeg.",
     "markets": "Markten",
     "marketsHint": "Laat alles leeg om overal te draaien.",
     "concept": "Wat wil je laten draaien?",
@@ -803,7 +797,6 @@
       "detail": "Boek er zoveel als je wilt. Elke boeking draait een van je goedgekeurde advertenties en start zodra je betaling binnen is."
     },
     "pricedNote": "Geprijsd per seconde advertentie, per dag. Er draait niets totdat zowel je product als je advertentie zijn goedgekeurd.",
-    "enrollCta": "Meld je advertentie aan op 3Speak",
     "formatsTitle": "Kies het formaat dat bij je boodschap past",
     "pricingIntro": "Elke spot wordt geprijsd per seconde advertentie, per dag dat hij draait, en het dagtarief daalt naarmate je langer boekt.",
     "pricingIntroSaving": "Elke spot wordt geprijsd per seconde advertentie, per dag dat hij draait, en het dagtarief daalt naarmate je langer boekt — een week kost ongeveer {{week}}% minder per dag dan één dag, een maand ongeveer {{month}}% minder.",
@@ -869,8 +862,6 @@
     "otherBrowser": "Er een geregistreerd in een andere browser?",
     "fetchFull": "Volledige lijst ophalen",
     "thisProduct": "Dit product",
-    "nextBooking": "Volgende: de boeking",
-    "bookAnother": "Nog een boeken",
     "pickProduct": "Kies een product om de advertentievideo's en boekingen te zien.",
     "showUpHere": "Je producten, hun advertentievideo's en boekingen verschijnen hier zodra ze zijn geladen."
   },
