@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // The first step of the video upload (components/embed-studio/EmbedVideoUploadStep1.jsx):
-// picking a file, by the button or by drag and drop, is checked (a video, at most
+// what is posted (Video, Short, Story) is chosen first on big tiles, or arrives
+// with ?from= in the link; only then the rest of the step shows. Picking a file, by the button or by drag and drop, is checked (a video, at most
 // 5 GB; for shorts, short enough and vertical), its frames become thumbnail
 // choices, and Proceed moves to the thumbnail step. Before any of that, a wallet
 // login must have granted @threespeak posting authority, and an account without
@@ -41,18 +42,19 @@ vi.mock('ldrs/react', () => ({ TailChase: () => <span role="status">Working</spa
 // The upload wizard's shared state, kept in this component so its updates render.
 vi.mock('../../../src/context/EmbedUploadContext', async () => {
   const { useState: useLocal } = await import('react')
+  const { useLocation } = await import('react-router-dom')
   return {
     useEmbedUpload: () => {
       const [videoFile, setVideoFile] = useLocal(null)
       const [generatedThumbnail, setGeneratedThumbnail] = useLocal([])
-      const [isStory, setIsStory] = useLocal(m.isStory)
+      // As EmbedStudioPage does: the mode comes from ?from= in the URL.
+      const from = new URLSearchParams(useLocation().search).get('from')
       const spy = (name, fn) => (...a) => { m.calls[name]?.(...a); return fn?.(...a) }
       return {
         user: m.user,
         uploadLimit: m.uploadLimit,
-        fromStories: m.fromStories,
-        isStory,
-        setIsStory: spy('setIsStory', setIsStory),
+        fromStories: from === 'shorts' || from === 'stories' || from === 'story',
+        isStory: from === 'story' && !!m.user,
         videoFile,
         setVideoFile: spy('setVideoFile', setVideoFile),
         generatedThumbnail,
@@ -102,9 +104,13 @@ const video = (name = 'clip.mp4', type = 'video/mp4', size) => {
 const input = () => document.getElementById('embed-video-upload')
 const proceed = () => screen.getAllByRole('button', { name: 'Next: Add Details' })[0]
 
-function mount() {
-  return renderWithProviders(<Step1 />, { route: '/embed-studio' })
+// A video unless a test says otherwise (the type is chosen, as from a link).
+function mount(route = m.route) {
+  return renderWithProviders(<Step1 />, { route })
 }
+const SHORTS = '/embed-studio?from=shorts'
+const STORY = '/embed-studio?from=story'
+const typeTile = (name) => screen.getByRole('button', { name: new RegExp(`^${name}`) })
 async function ready() {
   // A spinner is gone (an info banner is a status too, and stays)
   await waitFor(() => expect(screen.queryAllByRole('status').filter((el) => !el.classList.contains('v2-banner'))).toEqual([]))
@@ -113,7 +119,7 @@ async function ready() {
 beforeEach(() => {
   stubMatchMedia(false)
   Object.assign(m, {
-    user: 'uploader', provider: null, fromStories: false, isStory: false, challenge: null,
+    user: 'uploader', provider: null, route: '/embed-studio?from=video', challenge: null,
     quota: { ready: true, exempt: false, video: null, short: null, audio: null },
     uploadLimit: null,
     publish: {},
@@ -126,7 +132,7 @@ beforeEach(() => {
     thumbs: vi.fn(async () => ['data:image/jpeg;base64,AAA']),
     calls: {
       setVideoFile: vi.fn(), setGeneratedThumbnail: vi.fn(), setPrevVideoFile: vi.fn(),
-      setVideoDuration: vi.fn(), setVideoMode: vi.fn(), clearVideoSelection: vi.fn(), setIsStory: vi.fn(),
+      setVideoDuration: vi.fn(), setVideoMode: vi.fn(), clearVideoSelection: vi.fn(),
     },
   })
   useAppStore.setState({ user: 'uploader', incubationHandle: null })
@@ -251,8 +257,55 @@ describe('upload step 1: picking a video', () => {
   })
 })
 
+describe('upload step 1: Video, Short or Story is chosen first', () => {
+  it('with no type in the link: only the three tiles, nothing else of the step', async () => {
+    mount('/embed-studio')
+    await ready()
+    expect(screen.getByRole('heading', { name: 'What are you posting?' })).toBeInTheDocument()
+    for (const name of ['Video', 'Short', 'Story \\(24h\\)']) expect(typeTile(name)).toHaveAttribute('aria-pressed', 'false')
+    expect(input()).toBeNull()
+    expect(screen.queryByRole('heading', { name: /Choose a/ })).toBeNull()
+    expect(document.querySelector('.upload-status-line')).toBeNull()
+  })
+
+  it('a tile chooses the type through the URL (replace), and the picker names it', async () => {
+    const { user } = mount('/embed-studio')
+    await ready()
+    await user.click(typeTile('Short'))
+    expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio?from=shorts')
+    expect(typeTile('Short')).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('heading', { name: 'Choose a Short file' })).toBeInTheDocument()
+    expect(screen.getByText('Click to browse, or drag & drop your Short here')).toBeInTheDocument()
+    await user.click(typeTile('Story \\(24h\\)'))
+    expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio?from=story')
+    expect(screen.getByRole('heading', { name: 'Choose a Story file' })).toBeInTheDocument()
+    await user.click(typeTile('Video'))
+    expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio?from=video')
+    expect(screen.getByRole('heading', { name: 'Choose a video file' })).toBeInTheDocument()
+  })
+
+  it('a link with ?from= arrives with its tile chosen and the rest shown', async () => {
+    for (const [route, name] of [['/embed-studio?from=video', 'Video'], [SHORTS, 'Short'], ['/embed-studio?from=stories', 'Short'], [STORY, 'Story \\(24h\\)']]) {
+      const { unmount } = mount(route)
+      await ready()
+      expect(typeTile(name)).toHaveAttribute('aria-pressed', 'true')
+      expect(input()).not.toBeNull()
+      unmount()
+    }
+  })
+
+  it('no Story tile where stories are not offered', async () => {
+    m.user = null
+    useAppStore.setState({ user: null, incubationHandle: 'newbie' })
+    mount('/embed-studio')
+    await ready()
+    expect(typeTile('Video')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /^Story/ })).toBeNull()
+  })
+})
+
 describe('upload step 1: shorts and stories', () => {
-  beforeEach(() => { m.fromStories = true })
+  beforeEach(() => { m.route = SHORTS })
 
   it('points at this week\'s Shorts challenge, not for a Story or a normal video', async () => {
     m.challenge = { week: '2026-W48', tag: 'challenge2026w48', theme: 'workspace', texts: { en: { title: 'Your workspace', prompt: 'Show where you create.' } } }
@@ -260,8 +313,7 @@ describe('upload step 1: shorts and stories', () => {
     await ready()
     expect(screen.getByRole('link', { name: /This week's Shorts challenge: Your workspace/ })).toHaveAttribute('href', '/challenge')
     unmount()
-    m.isStory = true
-    mount()
+    mount(STORY)
     await ready()
     expect(screen.queryByRole('link', { name: /Shorts challenge/ })).toBeNull()
   })
@@ -300,57 +352,60 @@ describe('upload step 1: shorts and stories', () => {
 
   it('a story goes straight to posting, its first frame the cover', async () => {
     m.meta = { duration: 30, width: 1080, height: 1920 }
-    m.isStory = true
-    const { user } = mount()
+    const { user } = mount(STORY)
     await ready()
-    expect(screen.getByRole('tab', { name: /Story \(24h\)/ })).toHaveAttribute('aria-selected', 'true')
+    expect(typeTile('Story \\(24h\\)')).toHaveAttribute('aria-pressed', 'true')
     await user.upload(input(), video())
     await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio/preview'))
   })
 
-  it('the Post as switch moves between Short and Story through the URL (deep links keep working)', async () => {
-    const { user } = mount()
-    await ready()
-    expect(screen.getByRole('tab', { name: /Short/ })).toHaveAttribute('aria-selected', 'true')
-    await user.click(screen.getByRole('tab', { name: /Story \(24h\)/ }))
-    expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio?from=story')
-    await user.click(screen.getByRole('tab', { name: /Video/ }))
-    expect(screen.getByTestId('location')).toHaveTextContent(/^\/embed-studio$/)
-  })
-
-  it('a picked clip that cannot be a Short keeps the mode and says why', async () => {
-    m.fromStories = false
+  it('a picked clip that cannot be a Short keeps the type and says why', async () => {
     m.meta = { duration: 42, width: 1920, height: 1080 }
-    const { user } = mount()
+    const { user } = mount('/embed-studio?from=video')
     await ready()
     await user.upload(input(), video())
     await screen.findByText('Video selected')
-    await user.click(screen.getByRole('tab', { name: /Short/ }))
+    await user.click(typeTile('Short'))
     await waitFor(() => expect(toastMessages(toast.error)).toEqual([expect.stringMatching(/must be vertical/)]))
-    expect(screen.getByTestId('location')).toHaveTextContent(/^\/embed-studio$/)
+    expect(screen.getByTestId('location')).toHaveTextContent(/^\/embed-studio\?from=video$/)
+    expect(typeTile('Video')).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('a picked clip too long for a Story keeps the type too', async () => {
+    m.meta = { duration: 3600, width: 1080, height: 1920 }
+    const { user } = mount('/embed-studio?from=video')
+    await ready()
+    await user.upload(input(), video())
+    await screen.findByText('Video selected')
+    await user.click(typeTile('Story \\(24h\\)'))
+    await waitFor(() => expect(toastMessages(toast.error)[0]).toMatch(/^Shorts must be .* or less\./))
+    expect(screen.getByTestId('location')).toHaveTextContent(/^\/embed-studio\?from=video$/)
   })
 })
 
-describe('upload step 1: one Upload entry tells a Short from the file', () => {
-  it('a vertical clip short enough goes out as a Short, with Video one tap away', async () => {
+describe('upload step 1: the type is never switched by itself', () => {
+  it('a vertical clip short enough stays a Video, with a hint and a way across', async () => {
     m.meta = { duration: 30, width: 1080, height: 1920 }
     const { user } = mount()
     await ready()
-    expect(screen.getByRole('tab', { name: /Video/ })).toHaveAttribute('aria-selected', 'true')
     await user.upload(input(), video())
     await screen.findByText('Video selected')
+    expect(m.calls.setVideoMode).toHaveBeenLastCalledWith('longform')
+    expect(screen.getByTestId('location')).toHaveTextContent(/^\/embed-studio\?from=video$/)
+    expect(screen.getByText('This looks like a Short. Post it as a Short?')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Post as a Short' }))
     expect(m.calls.setVideoMode).toHaveBeenLastCalledWith('shorts')
     expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio?from=shorts')
+    expect(screen.queryByText(/This looks like a Short/)).toBeNull()
   })
 
-  it('a landscape clip, or a vertical one longer than a Short, stays a video', async () => {
+  it('no hint for a landscape clip, or a vertical one longer than a Short', async () => {
     m.meta = { duration: 30, width: 1920, height: 1080 }
     const { user, unmount } = mount()
     await ready()
     await user.upload(input(), video())
     await screen.findByText('Video selected')
-    expect(m.calls.setVideoMode).toHaveBeenLastCalledWith('longform')
-    expect(screen.getByTestId('location')).toHaveTextContent(/^\/embed-studio$/)
+    expect(screen.queryByText(/This looks like a Short/)).toBeNull()
     unmount()
     m.meta = { duration: 3600, width: 1080, height: 1920 }
     const again = mount()
@@ -358,6 +413,7 @@ describe('upload step 1: one Upload entry tells a Short from the file', () => {
     await again.user.upload(input(), video())
     await screen.findByText('Video selected')
     expect(m.calls.setVideoMode).toHaveBeenLastCalledWith('longform')
+    expect(screen.queryByText(/This looks like a Short/)).toBeNull()
   })
 })
 
@@ -461,11 +517,11 @@ describe('upload step 1: keyboard access', () => {
     const { user } = mount()
     await ready()
     const browse = screen.getByRole('button', { name: /Browse Files/ })
-    // The Post as switch (Video, Short, Story) and the status line's (i) come
+    // The type tiles (Video, Short, Story) and the status line's (i) come
     // first in the tab order, then the picker.
-    for (const name of [/Video/, /Short/, /Story/]) {
+    for (const name of ['Video', 'Short', 'Story']) {
       await user.tab()
-      expect(screen.getByRole('tab', { name })).toHaveFocus()
+      expect(typeTile(name)).toHaveFocus()
     }
     await user.tab()
     expect(screen.getByRole('button', { name: /^More about Only upload content you made/ })).toHaveFocus()
@@ -532,7 +588,7 @@ describe('upload step 1: the free plan\'s daily limit', () => {
   })
 
   it('a Short reads the Short counter, not the video one', async () => {
-    m.fromStories = true
+    m.route = SHORTS
     m.meta = { duration: 20, width: 1080, height: 1920 }
     m.quota.video = { limit: 1, used: 1, remaining: 0, nextAt: null }
     m.quota.short = { limit: 3, used: 1, remaining: 2, nextAt: null }
@@ -615,7 +671,7 @@ describe('upload step 1: the free plan\'s daily publish limit is a warning, neve
   })
 
   it('a Short reads the Short limit, and says when it can be posted (Shorts are not scheduled here)', async () => {
-    m.fromStories = true
+    m.route = SHORTS
     m.meta = { duration: 20, width: 1080, height: 1920 }
     const at = Date.now() - 3600 * 1000
     m.publish.short = taken('short', 3, [1, 2, 3].map((i) => ({ permlink: `s${i}`, title: '', at: at - i * 60000, scheduled: false })), at - 3 * 60000 + DAY)
@@ -669,7 +725,7 @@ describe('upload step 1: Edit video opens the landscape editor, Pro only', () =>
     expect(editButton().querySelector('.pro-lock-badge')).toBeNull()
     unmount()
     m.premium = { premium: false }
-    m.fromStories = true
+    m.route = SHORTS
     m.meta = { duration: 20, width: 1080, height: 1920 }
     const second = mount()
     await ready()

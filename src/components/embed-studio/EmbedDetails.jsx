@@ -924,7 +924,12 @@ function EmbedDetails() {
                 {/* Three steps (2026-12): the thumbnail and the chapters were steps
                     of their own; now tiles that open those pages and come back. */}
                 <button type="button" className="details-meta__tile details-meta__tile--thumb" onClick={() => navigate('/embed-studio/thumbnail', { state: { fromDetails: true } })}>
-                  <Icon name="image" size={24} />
+                  {/* The thumbnail itself, small: the first frame or the pick. */}
+                  {poster ? (
+                    <span className={`details-meta__thumb${fromStories ? ' is-portrait' : ''}`}>
+                      <img src={poster} alt="" />
+                    </span>
+                  ) : <Icon name="image" size={24} />}
                   <span className="details-meta__label">{t('upload.details.thumbTile.label')}</span>
                   <b className="details-meta__value">{t(customThumb ? 'upload.details.thumbTile.custom' : 'upload.details.thumbTile.auto')}</b>
                 </button>

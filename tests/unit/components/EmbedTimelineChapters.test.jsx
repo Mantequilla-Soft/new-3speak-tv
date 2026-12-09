@@ -102,4 +102,22 @@ describe('EmbedTimeline: a page of the Details step (three-step wizard)', () => 
     await user.click(screen.getAllByRole('button', { name: 'Done' })[0])
     expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio/details')
   })
+
+  // The Chapters and links tile on Details opens this page, usually before a
+  // title or description is typed. The page asked for both and sent the
+  // creator back to step 1 (/embed-studio) instead (2026-12-09).
+  it('opens from the Details tile with no title or description yet, and Done goes back to Details', async () => {
+    m.ctx = { ...m.ctx, title: '', description: '' }
+    const { user } = mount()
+    expect(await screen.findByText('Chapters and links')).toBeInTheDocument()
+    expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio/timeline')
+    await user.click(screen.getAllByRole('button', { name: 'Done' })[0])
+    expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio/details')
+  })
+
+  it('with no upload behind it (no thumbnail), it still goes back to the start', async () => {
+    m.ctx = { ...m.ctx, selectedThumbnail: null }
+    mount()
+    expect(screen.getByTestId('location')).toHaveTextContent(/^\/embed-studio$/)
+  })
 })
