@@ -460,7 +460,7 @@ export default function ProfileOverview({
       }
       case 'links':
         // The links page placed IN the grid (side 'none'). Desktop only, like
-        // the side column: phones have ProfileLinksButton in the header.
+        // the side column: phones reach it from the header's More menu (useLinksPageHref).
         return isDesktop
           ? <ProfileLinksPanel username={username} isOwnProfile={isOwnProfile} onOpenTab={onOpenTab} inGrid fill={fill} />
           : null;

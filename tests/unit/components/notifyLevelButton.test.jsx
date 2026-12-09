@@ -3,6 +3,7 @@
 // saved to the checker (stand-in) with a toast; a failed save rolls back.
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { useState } from 'react'
 import { screen, waitFor } from '@testing-library/react'
 import { renderWithProviders } from './_render.jsx'
 
@@ -57,5 +58,24 @@ describe('notification level button', () => {
     await user.click(screen.getByRole('radio', { name: /^Highlights/ }))
     await waitFor(() => expect(error).toHaveBeenCalled())
     expect(queryClient.getQueryData(['notify-levels', 'fan'])).toEqual({})
+  })
+
+  it('"dialog": no tile, the parent opens it (the channel header\'s More menu) and it closes after a choice', async () => {
+    const Host = () => {
+      const [open, setOpen] = useState(false)
+      return (
+        <>
+          <button type="button" onClick={() => setOpen(true)}>open it</button>
+          <NotifyLevelButton creator="badadib" variant="dialog" open={open} onClose={() => setOpen(false)} />
+        </>
+      )
+    }
+    const { container, user } = renderWithProviders(<Host />)
+    expect(container.querySelector('.ph-tile--notify')).toBeNull()
+    expect(screen.queryByRole('radio')).toBeNull()
+    await user.click(screen.getByRole('button', { name: 'open it' }))
+    await user.click(await screen.findByRole('radio', { name: /^Off/ }))
+    await waitFor(() => expect(success).toHaveBeenCalled())
+    await waitFor(() => expect(screen.queryByRole('radio')).toBeNull())
   })
 })

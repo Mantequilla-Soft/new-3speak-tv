@@ -296,6 +296,13 @@ describe('settings: General and Content', () => {
     expect(useAppStore.getState().inlineShorts).toBe(false)
   })
 
+  it('on a phone the account row leads straight to your own profile', () => {
+    stubMatchMedia((q) => q === '(max-width: 767px)' || q === '(hover: hover)')
+    signIn('listener')
+    mount()
+    expect(screen.getByRole('link', { name: /@listener/ })).toHaveAttribute('href', '/profile')
+  })
+
   it('offers the shorts comment bar on a phone, where it is drawn', async () => {
     stubMatchMedia((q) => q === '(max-width: 768px)' || q === '(hover: hover)')
     const { user } = mount()

@@ -213,10 +213,10 @@
 // The active section's content: a vertical grid (Card3 self-grids).
 .home-tab-panel { min-width: 0; }
 
-.home-tab-viewall {
+// The follow feed's "Sort by", flush left over its grid.
+.home-feed-sort {
   display: flex;
-  justify-content: center;
-  padding: 20px 0 8px;
+  margin-bottom: 12px;
 }
 
 .home-tab-empty { margin: 8px 0; }

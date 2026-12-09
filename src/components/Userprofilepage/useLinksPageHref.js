@@ -1,23 +1,18 @@
 import { useEffect, useState } from 'react';
 import { fetchSpotlight } from '../../utils/spotlight';
-import { useTranslation } from 'react-i18next';
-import { ProfileTile } from './ProfileActions';
-import './ProfileLinksButton.scss';
 
 /**
- * "Links" tile in the profile header, on narrow screens.
+ * The creator's links page (/links/<user>) when a visitor's screen needs a way
+ * to it, else null. The More menu of the channel header lists it from this.
  *
  * The framed links page beside the Overview tab (ProfileLinksPanel) only exists
  * from 1025px up, so below that a visitor had no way to reach the page at all.
- * This is its exact complement: same breakpoint, other side of it.
- *
- * Only rendered when the creator actually has a page — a button through to an
- * empty one is worse than no button. It lives in the header's `nameActions`,
- * which only exists on someone else's profile, so the own-profile case is
- * handled for free (the Links tab is right there anyway).
+ * This is its exact complement: same breakpoint, other side of it. Only once
+ * the creator is known to have a page: a way through to an empty one is worse
+ * than none. A plain href, not a router path: /links/<user> is standalone HTML
+ * served by nginx, and it carries its own way back to the profile.
  */
-export default function ProfileLinksButton({ username }) {
-  const { t } = useTranslation();
+export function useLinksPageHref(username) {
   const [isNarrow, setIsNarrow] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(max-width: 1024px)').matches,
   );
@@ -38,11 +33,7 @@ export default function ProfileLinksButton({ username }) {
     return () => { alive = false; };
   }, [isNarrow, username]);
 
-  if (!isNarrow || !hasPage) return null;
-
-  // Plain anchor, not a router Link: /links/<user> is standalone HTML served by
-  // nginx, and it carries its own way back to the profile.
-  return (
-    <ProfileTile as="a" icon="link" label={t('profile.links.button')} className="profile-links-btn" href={`/links/${username}`} />
-  );
+  return isNarrow && hasPage ? `/links/${username}` : null;
 }
+
+export default useLinksPageHref;

@@ -16,15 +16,20 @@ const ICON = { all: 'notifications_active', highlights: 'notifications', off: 'n
  * (lib/notifyLevels.js). `variant` 'tile' is the channel header's action tile,
  * 'compact' the small square next to the Follow pill of an AuthorBadge. Only for
  * a signed-in viewer who follows the creator; the parent decides "follows".
+ * `variant` 'dialog' draws no trigger: the dialog alone, opened by the parent
+ * through `open` / `onClose` (the channel header's More menu).
  */
-export default function NotifyLevelButton({ creator, variant = 'tile' }) {
+export default function NotifyLevelButton({ creator, variant = 'tile', open: openProp, onClose }) {
   const { t } = useTranslation();
   const user = useAppStore((s) => s.user);
   const authenticated = useAppStore((s) => s.authenticated);
   const name = String(creator || '').toLowerCase();
   const levels = useNotifyLevels(authenticated ? user : null);
   const setLevel = useSetNotifyLevel(user);
-  const [open, setOpen] = useState(false);
+  const [openState, setOpen] = useState(false);
+  const controlled = openProp !== undefined;
+  const open = controlled ? !!openProp : openState;
+  const close = () => { if (controlled) onClose?.(); else setOpen(false); };
   const [busy, setBusy] = useState(false);
   if (!authenticated || !user || !name || name === user) return null;
 
@@ -33,12 +38,12 @@ export default function NotifyLevelButton({ creator, variant = 'tile' }) {
   const title = t('social.levels.buttonTitle', { user: name, level: t(`social.levels.${level}.title`) });
 
   const choose = async (next) => {
-    if (next === level) { setOpen(false); return; }
+    if (next === level) { close(); return; }
     setBusy(true);
     try {
       await setLevel(name, next);
       toast.success(t(`social.levels.${next}.saved`, { user: name }));
-      setOpen(false);
+      close();
     } catch {
       toast.error(t('social.levels.saveFailed'));
     } finally {
@@ -46,7 +51,7 @@ export default function NotifyLevelButton({ creator, variant = 'tile' }) {
     }
   };
 
-  const trigger = variant === 'compact' ? (
+  const trigger = variant === 'dialog' ? null : variant === 'compact' ? (
     <button
       type="button"
       className="follow-btn notify-level-btn"
@@ -67,7 +72,7 @@ export default function NotifyLevelButton({ creator, variant = 'tile' }) {
       {trigger}
       <Dialog
         open={open}
-        onClose={() => setOpen(false)}
+        onClose={close}
         title={t('social.levels.title', { user: name })}
         sub={t('social.levels.sub')}
         tone="cyan"

@@ -31,7 +31,7 @@ export const TIPS = [
     id: 'follow-feed',
     titleKey: 'incubation.tips.followFeed.title',
     bodyKey: 'incubation.tips.followFeed.body',
-    to: '/follow-feed',
+    to: '/?tab=following',
     ctaKey: 'incubation.tips.followFeed.cta',
   },
   {

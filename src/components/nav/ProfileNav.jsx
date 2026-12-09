@@ -201,6 +201,8 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
     backlogPending > 0 && { key: 'backlog', to: '/publish-backlog', icon: 'inventory_2', label: t('nav.profile.publishBacklog'), extra: <span className="profilenav-count num">{backlogPending}</span> },
     !isIncubating && { key: 'stats', to: '/profile?tab=stats', icon: 'monitoring', label: t('nav.profile.analytics') },
     !isIncubating && { key: 'inbox', to: '/profile?tab=comments', icon: 'forum', label: t('creator.inbox.menu') },
+    // Your votes on 3Speak and what they earned: off the profile's tab bar, so here.
+    !isIncubating && { key: 'curation', to: '/profile?tab=curation', icon: 'thumb_up', label: t('curation.page.title') },
     // Channel memberships: the same test accounts as members-only uploads for now.
     !isIncubating && isTestUser(user) && { key: 'memberships', to: '/memberships', icon: 'stars', label: t('memberships.menuEntry') },
     // Your own videos from YouTube & co.: needs a Hive account to publish and

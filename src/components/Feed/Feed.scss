@@ -1,8 +1,0 @@
-// /home-feed renders the same Card3 grid as every other feed, so its cards take
-// their look from Cards.scss and its page frame from page/FirstUploads.scss
-// (.firstupload-container: the header with the icon well, loading and error
-// lines). Nothing here may restyle the cards again: a second copy of the card
-// rules is how this route once drifted from the main grid.
-.home-feed-page {
-  min-width: 0;
-}

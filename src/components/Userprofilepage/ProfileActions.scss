@@ -74,6 +74,16 @@
   }
 }
 
+// The views inside a tab (ProfileChips): a row of 32px chips under the bar.
+.ph-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -8px 0 16px;
+
+  @include v2.mobile { margin: -4px 0 12px; }
+}
+
 // "Search this channel": 280 x 40 on the surface, icon and text muted.
 .ph-search {
   margin-left: auto;
@@ -156,6 +166,7 @@
   // Everything under the header lines up with the name column (20b: the
   // tabs and the grid sit 64px in from the cover's edge on a 1280 frame).
   > .ph-tabs,
+  > .ph-chips,
   > .container-video,
   > .active-renders {
     margin-left: 40px;
@@ -163,11 +174,6 @@
 
     @include v2.below-wide { margin-left: 24px; margin-right: 24px; }
     @include v2.mobile { margin-left: 0; margin-right: 0; }
-  }
-
-  // Phones tip from the speed-dial, which already has Tip.
-  .ph-tile--tip {
-    @include v2.mobile { display: none; }
   }
 }
 

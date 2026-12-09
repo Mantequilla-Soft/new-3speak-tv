@@ -1,7 +1,7 @@
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import WatchedRowsSkeleton from './WatchedRowsSkeleton';
-import { Button, EmptyState, StatTile, StatusPill } from '../components/v2/ui';
+import { EmptyState, StatTile, StatusPill } from '../components/v2/ui';
 import { useAppStore } from '../lib/store';
 import { useCuration, pickLink } from '../lib/curation';
 import { fixVideoThumbnail, fallbackImg } from '../utils/fixThumbnails';
@@ -12,46 +12,11 @@ import './Curation.scss';
 const hp = (n) => formatNumber(Number(n) || 0, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 
 /**
- * The curator page, /curation/:user: what someone voted for on 3Speak lately, the
- * curation rewards those votes paid, and "found it early" badges (rules from the
+ * The curator view: what someone voted for on 3Speak lately, the curation
+ * rewards those votes paid, and "found it early" badges (rules from the
  * checker's GET /curation/:user, routes/curation.js). The rows reuse the watch
- * history's layout (WatchedView.scss).
- */
-export default function Curation() {
-  const { t } = useTranslation();
-  const { user: param } = useParams();
-  const user = String(param || '').replace(/^@/, '').toLowerCase();
-  const navigate = useNavigate();
-  const me = useAppStore((s) => s.user);
-  const { data } = useCuration(user);
-  const days = data?.days || 30;
-
-  return (
-    <div className="watched-view-container curation-page">
-      <div className="watched-header">
-        <div className="watched-info">
-          <span className="watched-bar" aria-hidden="true" />
-          <div className="watched-details">
-            <h1>{t('curation.page.title')}</h1>
-            <div className="watched-meta">
-              <Link to={`/@${user}`} className="owner">@{user}</Link>
-              <span className="separator" aria-hidden="true">·</span>
-              <span>{me === user ? t('curation.page.sub', { days }) : t('curation.page.subOther', { days })}</span>
-            </div>
-          </div>
-        </div>
-        <div className="header-actions">
-          <Button className="back-btn" icon="arrow_back" size={36} onClick={() => navigate(-1)}>{t('common.actions.back')}</Button>
-        </div>
-      </div>
-      <CurationView user={user} />
-    </div>
-  );
-}
-
-/**
- * The curator's picks, totals and rules without the page around them: the
- * body of /curation/:user and of the profiles' Curation tab.
+ * history's layout (WatchedView.scss). It is the profiles' Curation view; the
+ * old /curation/:user page redirects there (components/AliasRedirects).
  */
 export function CurationView({ user, withSub = false }) {
   const { t } = useTranslation();

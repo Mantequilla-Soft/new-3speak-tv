@@ -59,6 +59,7 @@
   "home": {
     "sections": {
       "discover": "Discover",
+      "forYou": "For you",
       "home": "Home Feed",
       "follow": "Follow Feed",
       "new": "New Content",

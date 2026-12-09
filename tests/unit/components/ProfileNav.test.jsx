@@ -127,7 +127,8 @@ describe('the account menu', () => {
       // Creator tools, the folder open at first (owner 2026-11-22, design 6).
       'Switch', 'Channel', 'Studio', 'Wallet', 'Playlists', 'History', 'Settings',
       // Memberships: the test accounts (badadib is one) while it is under test.
-      'Analytics', 'Comment inbox', 'Memberships',
+      // Curation left the profile's tab bar for here.
+      'Analytics', 'Comment inbox', 'Curation', 'Memberships',
     ])
   })
 
@@ -189,6 +190,11 @@ describe('the account menu', () => {
     expect(within(menu()).getByRole('menuitem', { name: 'Comment inbox' })).toHaveAttribute('href', '/profile?tab=comments')
   })
 
+  it('Curation is the Curation view of your own profile (it left the tab bar)', () => {
+    const { menu } = mount()
+    expect(within(menu()).getByRole('menuitem', { name: 'Curation' })).toHaveAttribute('href', '/profile?tab=curation')
+  })
+
   it('adds Automations (closed beta) only for the accounts in it', () => {
     m.automations = true
     const { menu } = mount()
@@ -220,6 +226,7 @@ describe('the account menu', () => {
     expect(within(menu()).queryByRole('menuitem', { name: 'Wallet' })).not.toBeInTheDocument()
     expect(within(menu()).queryByRole('menuitem', { name: 'Analytics' })).not.toBeInTheDocument()
     expect(within(menu()).queryByRole('menuitem', { name: 'Comment inbox' })).not.toBeInTheDocument()
+    expect(within(menu()).queryByRole('menuitem', { name: 'Curation' })).not.toBeInTheDocument()
     expect(within(menu()).queryByText('VP')).not.toBeInTheDocument()
   })
 
