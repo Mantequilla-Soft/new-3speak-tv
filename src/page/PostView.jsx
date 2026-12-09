@@ -50,6 +50,15 @@ function formatRelativeTime(dateString) {
 // A text post (19b) while it loads: the community strip, the title, the
 // byline, a few lines of text and the dock, as empty boxes in the same grid.
 // utils/ditherSkeleton.js animates them.
+// The "Posted in" strip: a link to /community/<name> for a Hive community,
+// plain otherwise (a tag category has no page of its own).
+function CommunityStrip({ id, children }) {
+  if (/^hive-\d+$/.test(String(id || ''))) {
+    return <Link to={`/community/${id}`} className="post-view-community">{children}</Link>;
+  }
+  return <div className="post-view-community">{children}</div>;
+}
+
 function PostViewSkeleton() {
   const { t } = useTranslation();
   return (
@@ -497,7 +506,7 @@ function PostView({ author: authorProp, permlink: permlinkProp }) {
       )}
 
       {videoDetails.community && (
-        <Link to={`/c/${videoDetails.community._id}`} className="post-view-community">
+        <CommunityStrip id={videoDetails.community._id}>
           <span className="post-view-community__mark" aria-hidden="true">
             {String(videoDetails.community.title || '').slice(0, 1).toUpperCase()}
             <AccountImg account={videoDetails.community._id} alt="" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
@@ -506,7 +515,7 @@ function PostView({ author: authorProp, permlink: permlinkProp }) {
             <span className="is-muted">{t('watch.community.postedIn')}</span> <b>{videoDetails.community.title}</b>
           </span>
           {readMinutes > 0 && <span className="post-view-community__read">{t('posts.view.readTime', { count: readMinutes })}</span>}
-        </Link>
+        </CommunityStrip>
       )}
 
       <div className={cx('post-view-grid', isComment && 'is-comment')}>
