@@ -514,6 +514,8 @@
     "emptySub": "Lumalabas dito ang mga stream at OpenPods sa sandaling magsimula sila.",
     "emptyRooms": "Walang bukas na OpenPods ngayon.",
     "emptyScheduled": "Walang naka-schedule ngayon.",
-    "emptyScheduledSub": "Lumalabas dito ang mga room na bukas pero hindi pa live."
+    "emptyScheduledSub": "Lumalabas dito ang mga room na bukas pero hindi pa live.",
+    "standby": "Naka-standby",
+    "emptyStandby": "Walang room na naka-standby ngayon."
   }
 }

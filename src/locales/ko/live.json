@@ -512,6 +512,8 @@
     "emptySub": "방송과 OpenPods는 시작되는 즉시 여기에 표시돼요.",
     "emptyRooms": "지금 열린 OpenPods가 없어요.",
     "emptyScheduled": "지금 예약된 방송이 없어요.",
-    "emptyScheduledSub": "열려 있지만 아직 라이브가 아닌 방이 여기에 표시돼요."
+    "emptyScheduledSub": "열려 있지만 아직 라이브가 아닌 방이 여기에 표시돼요.",
+    "standby": "대기 중",
+    "emptyStandby": "지금 대기 중인 방이 없습니다."
   }
 }

@@ -215,6 +215,7 @@
     "formats": "支持：MP4、AVI、MOV、WMV（最大 5GB）",
     "shortHint": "短视频必须短于 {{max}}，并以竖屏录制。",
     "selected": "已选择视频。下一步上传缩略图",
+    "selectedNext": "已选择视频",
     "backgroundInfo": "提示：进入详情步骤后，你的视频会开始在后台上传。",
     "noRc": "你的账号目前没有足够的<b>资源积分（Resource Credits）</b>来发布帖子。",
     "whyCantUpload": "为什么我无法上传？",
@@ -229,7 +230,14 @@
     "replace": "更换视频",
     "editVideo": "编辑此视频",
     "asStory": "作为 24 小时快拍发布",
-    "asStoryHint": "排在短视频信息流的最前面，并通知你的关注者。快拍有效期间，你仍可将其保留为短视频。"
+    "asStoryHint": "排在短视频信息流的最前面，并通知你的关注者。快拍有效期间，你仍可将其保留为短视频。",
+    "mode": {
+      "label": "发布为",
+      "video": "视频",
+      "short": "短视频",
+      "story": "快拍(24小时)",
+      "detectedShort": "竖屏且足够短，因此将作为短视频发布。选择“视频”可作为普通视频发布。"
+    }
   },
   "details": {
     "guests": {
@@ -241,6 +249,7 @@
       "checking": "检查中…",
       "remove": "移除 {{name}}"
     },
+    "splitRewards": "分配奖励",
     "shortDescLimit": "短视频简介已达到 240 个字符上限。",
     "errors": {
       "titleRequired": "标题为必填项",
@@ -254,6 +263,8 @@
     "descriptionPlaceholderShort": "描述一下你的短视频...",
     "chaptersHint": "要添加章节，请把它们粘贴到这里，每行一个，例如“0:00 开场”（至少 3 个）。它们会出现在下一步，你还可以修改。",
     "chaptersFound": "已找到章节。它们会出现在下一步，你还可以修改。",
+    "chaptersHintTile": "在此粘贴章节来添加，每行一个，例如 \"0:00 开场\"（至少 3 个）。它们会填入下方的“章节和链接”，你仍可在那里修改。",
+    "chaptersFoundTile": "已找到章节。它们会填入下方的“章节和链接”，你仍可在那里修改。",
     "descriptionPlaceholder": "在这里写视频简介……支持 Markdown 格式！",
     "tag": "标签",
     "tagCount": "{{n}}/10 个标签",
@@ -342,6 +353,15 @@
       "hint": "视频中说的语言",
       "info": "视频中所说的语言。它会和帖子一起保存在 Hive 上，以后观众就能找到自己语言的视频。",
       "none": "无人声（音乐、声音）"
+    },
+    "thumbTile": {
+      "label": "缩略图",
+      "auto": "第一帧",
+      "custom": "你的选择"
+    },
+    "timelineTile": {
+      "none": "可选",
+      "count_other": "已添加 {{count}} 个"
     }
   },
   "review": {
@@ -627,5 +647,8 @@
     "body": "3Speak 只面向原创内容。受版权保护的内容不得获得奖励，所以请不要上传，或把奖励设为“放弃收益”。",
     "decline": "放弃收益",
     "declined": "已放弃收益"
+  },
+  "statusLine": {
+    "publishLimit": "每日发布上限"
   }
 }

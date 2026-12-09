@@ -215,6 +215,7 @@
     "formats": "Suportado: MP4, AVI, MOV, WMV (Max na laki: 5GB)",
     "shortHint": "Dapat mas maikli sa {{max}} at naka-vertical ang pagkaka-record ng Shorts.",
     "selected": "Napili na ang Video. Tumuloy sa pag-upload ng thumbnail",
+    "selectedNext": "Napili ang video",
     "backgroundInfo": "Info: Magsisimulang mag-upload sa background ang video mo kapag nasa detalye step ka na.",
     "noRc": "Kulang ang <b>Resource Credits</b> ng account mo para mag-publish ng post ngayon.",
     "whyCantUpload": "Bakit hindi ako makapag-upload?",
@@ -229,7 +230,14 @@
     "replace": "Palitan ang Video",
     "editVideo": "I-edit ang video na ito",
     "asStory": "I-post bilang 24-oras na story",
-    "asStoryHint": "Nasa unahan ito ng Shorts feed at aabisuhan ang mga follower mo. Habang live pa, puwede mo pa itong itago bilang Short."
+    "asStoryHint": "Nasa unahan ito ng Shorts feed at aabisuhan ang mga follower mo. Habang live pa, puwede mo pa itong itago bilang Short.",
+    "mode": {
+      "label": "I-post bilang",
+      "video": "Video",
+      "short": "Short",
+      "story": "Story (24h)",
+      "detectedShort": "Patayo at sapat na maikli, kaya lalabas ito bilang Short. Piliin ang Video para i-post ito bilang regular na video."
+    }
   },
   "details": {
     "guests": {
@@ -241,6 +249,7 @@
       "checking": "Tinitingnan…",
       "remove": "Alisin si {{name}}"
     },
+    "splitRewards": "Hatiin ang rewards",
     "shortDescLimit": "Naabot na ang maximum na 240 characters para sa description ng short.",
     "errors": {
       "titleRequired": "Kailangan ang pamagat",
@@ -254,6 +263,8 @@
     "descriptionPlaceholderShort": "I-describe ang short mo...",
     "chaptersHint": "Para magdagdag ng mga kabanata, i-paste dito, isa bawat linya gaya ng \"0:00 Intro\" (hindi bababa sa 3). Lalabas ang mga ito sa susunod na hakbang, kung saan puwede mo pa itong baguhin.",
     "chaptersFound": "May nakitang mga kabanata. Lalabas ang mga ito sa susunod na hakbang, kung saan puwede mo pa itong baguhin.",
+    "chaptersHintTile": "Magdagdag ng chapters sa pag-paste dito, isa bawat linya gaya ng \"0:00 Intro\" (hindi bababa sa 3). Pupunuin nila ang tile na Chapters at links sa ibaba, kung saan puwede mo pa silang baguhin.",
+    "chaptersFoundTile": "May nakitang chapters. Pupunuin nila ang tile na Chapters at links sa ibaba, kung saan puwede mo pa silang baguhin.",
     "descriptionPlaceholder": "Isulat dito ang description ng video mo... Puwede ang markdown formatting!",
     "tag": "Tag",
     "tagCount": "{{n}}/10 tags",
@@ -344,6 +355,16 @@
       "hint": "Sinasalita sa video",
       "info": "Ang wikang sinasalita sa video. Naka-save ito kasama ng post sa Hive, para makahanap ang mga manonood ng mga video sa sarili nilang wika balang araw.",
       "none": "Walang salita (musika, tunog)"
+    },
+    "thumbTile": {
+      "label": "Thumbnail",
+      "auto": "Unang frame",
+      "custom": "Pinili mo"
+    },
+    "timelineTile": {
+      "none": "Opsyonal",
+      "count_one": "{{count}} naidagdag",
+      "count_other": "{{count}} naidagdag"
     }
   },
   "review": {
@@ -632,5 +653,8 @@
     "body": "Para sa orihinal na content ang 3Speak. Hindi dapat kumita ng rewards ang materyal na may copyright, kaya huwag itong i-upload o itakda ang Rewards sa \"Tanggihan ang payout\".",
     "decline": "Tanggihan ang payout",
     "declined": "Tinanggihan ang payout"
+  },
+  "statusLine": {
+    "publishLimit": "Pang-araw-araw na limit sa pag-publish"
   }
 }

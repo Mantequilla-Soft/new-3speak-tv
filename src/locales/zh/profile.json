@@ -218,6 +218,7 @@
     "linkExternalTitle": "关联外部主页",
     "addProfile": "添加主页",
     "editTitle": "编辑你的头像、名字、简介和所在地",
+    "editProfile": "编辑资料",
     "more": "更多",
     "moreActions": "@{{user}} 的更多操作",
     "copyProfileLink": "复制主页链接",
@@ -232,6 +233,7 @@
     "members": "会员",
     "streams": "直播",
     "community": "社区",
+    "posts": "帖子",
     "playlists": "播放列表",
     "links": "链接",
     "analytics": "数据分析"

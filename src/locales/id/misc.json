@@ -205,6 +205,7 @@
     "pageDescription": "{{page}} di 3Speak, alternatif YouTube terdesentralisasi tempat kreator dan penonton dapat penghasilan."
   },
   "uploadLinks": {
+    "upload": "Unggah",
     "regularVideo": "Video Biasa",
     "verticalShort": "Shorts Vertikal",
     "story": "Story (24 jam)",
@@ -224,6 +225,9 @@
       "edit": "Sunting"
     },
     "subtitles": {
+      "upload": "Video, Shorts, atau Story",
+      "uploadNoStory": "Video atau Shorts",
+      "import": "Video milikmu dari platform lain",
       "regularVideo": "Video klasik untuk kanalmu",
       "verticalShort": "Klip vertikal untuk feed Shorts",
       "shortsEditor": "Rekam dan edit short di browser",

@@ -215,6 +215,7 @@
     "formats": "Formatos: MP4, AVI, MOV, WMV (tamaño máx.: 5 GB)",
     "shortHint": "Los Shorts deben durar menos de {{max}} y grabarse en vertical.",
     "selected": "Video elegido. Continúa para subir la miniatura",
+    "selectedNext": "Video seleccionado",
     "backgroundInfo": "Info: tu video empieza a subirse en segundo plano cuando llegas al paso de detalles.",
     "noRc": "Tu cuenta no tiene suficientes <b>Resource Credits</b> para publicar en este momento.",
     "whyCantUpload": "¿Por qué no puedo subir?",
@@ -229,7 +230,14 @@
     "replace": "Reemplazar video",
     "editVideo": "Editar este video",
     "asStory": "Publicar como historia de 24 h",
-    "asStoryHint": "Encabeza el feed de Shorts y avisa a tus seguidores. Mientras esté activa, aún puedes conservarla como Short."
+    "asStoryHint": "Encabeza el feed de Shorts y avisa a tus seguidores. Mientras esté activa, aún puedes conservarla como Short.",
+    "mode": {
+      "label": "Publicar como",
+      "video": "Video",
+      "short": "Short",
+      "story": "Historia (24 h)",
+      "detectedShort": "Es vertical y lo bastante corto, así que se publica como Short. Elige Video para publicarlo como video normal."
+    }
   },
   "details": {
     "guests": {
@@ -241,6 +249,7 @@
       "checking": "Verificando…",
       "remove": "Quitar a {{name}}"
     },
+    "splitRewards": "Repartir recompensas",
     "shortDescLimit": "Llegaste al máximo de 240 caracteres para las descripciones de Shorts.",
     "errors": {
       "titleRequired": "El título es obligatorio",
@@ -254,6 +263,8 @@
     "descriptionPlaceholderShort": "Describe tu short...",
     "chaptersHint": "Para añadir capítulos, pégalos aquí, uno por línea como \"0:00 Intro\" (al menos 3). Aparecerán en el siguiente paso, donde aún puedes cambiarlos.",
     "chaptersFound": "Capítulos encontrados. Aparecerán en el siguiente paso, donde aún puedes cambiarlos.",
+    "chaptersHintTile": "Añade capítulos pegándolos aquí, uno por línea como \"0:00 Intro\" (al menos 3). Rellenan abajo el bloque Capítulos y enlaces, donde aún puedes cambiarlos.",
+    "chaptersFoundTile": "Capítulos encontrados. Rellenan abajo el bloque Capítulos y enlaces, donde aún puedes cambiarlos.",
     "descriptionPlaceholder": "Escribe la descripción de tu video aquí... ¡Admite formato markdown!",
     "tag": "Etiqueta",
     "tagCount": "{{n}}/10 etiquetas",
@@ -346,6 +357,17 @@
       "hint": "Hablado en el video",
       "info": "El idioma que se habla en el video. Se guarda con la publicación en Hive para que, más adelante, el público pueda encontrar videos en su idioma.",
       "none": "Sin voz (música, sonidos)"
+    },
+    "thumbTile": {
+      "label": "Miniatura",
+      "auto": "Primer fotograma",
+      "custom": "Tu elección"
+    },
+    "timelineTile": {
+      "none": "Opcional",
+      "count_one": "{{count}} añadidos",
+      "count_other": "{{count}} añadidos",
+      "count_many": "{{count}} añadidos"
     }
   },
   "review": {
@@ -637,5 +659,8 @@
     "body": "3Speak es para contenido original. El material con derechos de autor no debe generar recompensas, así que no lo subas o pon Recompensas en «Rechazar pago».",
     "decline": "Rechazar pago",
     "declined": "Pago rechazado"
+  },
+  "statusLine": {
+    "publishLimit": "Límite diario de publicación"
   }
 }

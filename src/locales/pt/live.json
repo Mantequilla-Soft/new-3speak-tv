@@ -516,6 +516,8 @@
     "emptySub": "Transmissões e OpenPods aparecem aqui assim que começam.",
     "emptyRooms": "Nenhum OpenPod está aberto agora.",
     "emptyScheduled": "Nada está agendado agora.",
-    "emptyScheduledSub": "Salas abertas que ainda não estão ao vivo aparecem aqui."
+    "emptyScheduledSub": "Salas abertas que ainda não estão ao vivo aparecem aqui.",
+    "standby": "Em espera",
+    "emptyStandby": "Nenhuma sala está em espera agora."
   }
 }

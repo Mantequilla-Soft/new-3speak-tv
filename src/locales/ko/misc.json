@@ -205,6 +205,7 @@
     "pageDescription": "3Speak의 {{page}}: 크리에이터와 시청자가 함께 수익을 얻는 탈중앙화 YouTube 대안."
   },
   "uploadLinks": {
+    "upload": "업로드",
     "regularVideo": "일반 동영상",
     "verticalShort": "세로 쇼츠",
     "story": "스토리 (24시간)",
@@ -224,6 +225,9 @@
       "edit": "편집"
     },
     "subtitles": {
+      "upload": "동영상, 쇼츠 또는 스토리",
+      "uploadNoStory": "동영상 또는 쇼츠",
+      "import": "다른 플랫폼에 있는 내 동영상",
       "regularVideo": "채널용 일반 동영상",
       "verticalShort": "쇼츠 피드용 세로 클립",
       "shortsEditor": "브라우저에서 쇼츠 녹화 및 편집",

@@ -236,6 +236,7 @@
     "linkExternalTitle": "Mag-link ng external profile",
     "addProfile": "Magdagdag ng profile",
     "editTitle": "I-edit ang larawan, pangalan, bio at lokasyon mo",
+    "editProfile": "I-edit ang profile",
     "more": "Iba pa",
     "moreActions": "Iba pang aksyon para kay @{{user}}",
     "copyProfileLink": "Kopyahin ang link ng profile",
@@ -250,6 +251,7 @@
     "members": "Mga miyembro",
     "streams": "Streams",
     "community": "Komunidad",
+    "posts": "Mga post",
     "playlists": "Mga Playlist",
     "links": "Links",
     "analytics": "Analytics"

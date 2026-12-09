@@ -516,6 +516,8 @@
     "emptySub": "Les lives et les OpenPods apparaissent ici dès qu'ils commencent.",
     "emptyRooms": "Aucun OpenPod n'est ouvert pour le moment.",
     "emptyScheduled": "Rien n'est programmé pour le moment.",
-    "emptyScheduledSub": "Les salons ouverts mais pas encore en direct apparaissent ici."
+    "emptyScheduledSub": "Les salons ouverts mais pas encore en direct apparaissent ici.",
+    "standby": "En attente",
+    "emptyStandby": "Aucune salle n'est en attente pour le moment."
   }
 }

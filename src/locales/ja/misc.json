@@ -205,6 +205,7 @@
     "pageDescription": "3Speakの{{page}}：クリエイターと視聴者が稼げる分散型のYouTube代替サービス。"
   },
   "uploadLinks": {
+    "upload": "アップロード",
     "regularVideo": "通常の動画",
     "verticalShort": "縦型ショート",
     "story": "ストーリー(24時間)",
@@ -224,6 +225,9 @@
       "edit": "編集"
     },
     "subtitles": {
+      "upload": "動画、ショート、ストーリー",
+      "uploadNoStory": "動画またはショート",
+      "import": "他のプラットフォームにある自分の動画",
       "regularVideo": "チャンネル向けの通常の動画",
       "verticalShort": "ショートフィード向けの縦型クリップ",
       "shortsEditor": "ブラウザでショートを撮影・編集",

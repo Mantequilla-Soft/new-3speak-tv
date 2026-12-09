@@ -205,6 +205,7 @@
     "pageDescription": "{{page}} auf 3Speak, der dezentralen YouTube-Alternative, auf der Creator und Zuschauer verdienen."
   },
   "uploadLinks": {
+    "upload": "Hochladen",
     "regularVideo": "Normales Video",
     "verticalShort": "Hochformat-Short",
     "story": "Story (24 Std.)",
@@ -224,6 +225,9 @@
       "edit": "Bearbeiten"
     },
     "subtitles": {
+      "upload": "Ein Video, Short oder eine Story",
+      "uploadNoStory": "Ein Video oder Short",
+      "import": "Deine eigenen Videos von anderen Plattformen",
       "regularVideo": "Klassisches Video für deinen Kanal",
       "verticalShort": "Hochformat-Clip für den Shorts-Feed",
       "shortsEditor": "Short im Browser aufnehmen und schneiden",

@@ -56,6 +56,7 @@
   "home": {
     "sections": {
       "discover": "탐색",
+      "forYou": "추천",
       "home": "홈 피드",
       "follow": "팔로우 피드",
       "new": "새 콘텐츠",

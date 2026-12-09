@@ -205,6 +205,7 @@
     "pageDescription": "{{page}} op 3Speak, het gedecentraliseerde YouTube-alternatief waar makers en kijkers verdienen."
   },
   "uploadLinks": {
+    "upload": "Uploaden",
     "regularVideo": "Gewone video",
     "verticalShort": "Verticale short",
     "story": "Story (24 u)",
@@ -224,6 +225,9 @@
       "edit": "Bewerken"
     },
     "subtitles": {
+      "upload": "Een video, Short of Story",
+      "uploadNoStory": "Een video of Short",
+      "import": "Je eigen video's van andere platforms",
       "regularVideo": "Klassieke video voor je kanaal",
       "verticalShort": "Verticale clip voor de Shorts-feed",
       "shortsEditor": "Neem een short op en bewerk hem in je browser",

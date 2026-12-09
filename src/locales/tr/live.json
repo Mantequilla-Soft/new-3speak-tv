@@ -514,6 +514,8 @@
     "emptySub": "Yayınlar ve OpenPods başladıkları anda burada görünür.",
     "emptyRooms": "Şu an açık OpenPods odası yok.",
     "emptyScheduled": "Şu an planlanmış bir şey yok.",
-    "emptyScheduledSub": "Açık ama henüz canlı olmayan odalar burada görünür."
+    "emptyScheduledSub": "Açık ama henüz canlı olmayan odalar burada görünür.",
+    "standby": "Beklemede",
+    "emptyStandby": "Şu anda beklemede olan oda yok."
   }
 }

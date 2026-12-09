@@ -215,6 +215,7 @@
     "formats": "Ondersteund: MP4, AVI, MOV, WMV (max. 5 GB)",
     "shortHint": "Shorts moeten korter zijn dan {{max}} en verticaal zijn opgenomen.",
     "selected": "Video gekozen. Ga verder om een thumbnail te uploaden",
+    "selectedNext": "Video gekozen",
     "backgroundInfo": "Info: je video begint op de achtergrond met uploaden zodra je bij de stap met details bent.",
     "noRc": "Je account heeft op dit moment niet genoeg <b>Resource Credits</b> om een post te publiceren.",
     "whyCantUpload": "Waarom kan ik niet uploaden?",
@@ -229,7 +230,14 @@
     "replace": "Video vervangen",
     "editVideo": "Deze video bewerken",
     "asStory": "Plaatsen als story van 24 uur",
-    "asStoryHint": "Staat bovenaan de Shorts-feed en geeft je volgers een melding. Zolang hij live is, kun je hem nog als Short houden."
+    "asStoryHint": "Staat bovenaan de Shorts-feed en geeft je volgers een melding. Zolang hij live is, kun je hem nog als Short houden.",
+    "mode": {
+      "label": "Plaatsen als",
+      "video": "Video",
+      "short": "Short",
+      "story": "Story (24 u)",
+      "detectedShort": "Verticaal en kort genoeg, dus het gaat als Short online. Kies Video om het als gewone video te plaatsen."
+    }
   },
   "details": {
     "guests": {
@@ -241,6 +249,7 @@
       "checking": "Controleren…",
       "remove": "{{name}} verwijderen"
     },
+    "splitRewards": "Beloningen delen",
     "shortDescLimit": "Maximum van 240 tekens voor beschrijvingen van Shorts bereikt.",
     "errors": {
       "titleRequired": "Titel is verplicht",
@@ -254,6 +263,8 @@
     "descriptionPlaceholderShort": "Beschrijf je short...",
     "chaptersHint": "Hoofdstukken toevoegen? Plak ze hier, één per regel zoals \"0:00 Intro\" (minstens 3). Ze verschijnen in de volgende stap, waar je ze nog kunt aanpassen.",
     "chaptersFound": "Hoofdstukken gevonden. Ze verschijnen in de volgende stap, waar je ze nog kunt aanpassen.",
+    "chaptersHintTile": "Voeg hoofdstukken toe door ze hier te plakken, één per regel zoals \"0:00 Intro\" (minstens 3). Ze vullen hieronder de tegel Hoofdstukken en links, waar je ze nog kunt aanpassen.",
+    "chaptersFoundTile": "Hoofdstukken gevonden. Ze vullen hieronder de tegel Hoofdstukken en links, waar je ze nog kunt aanpassen.",
     "descriptionPlaceholder": "Schrijf hier je videobeschrijving... Markdown wordt ondersteund!",
     "tag": "Tag",
     "tagCount": "{{n}}/10 tags",
@@ -344,6 +355,16 @@
       "hint": "Gesproken in de video",
       "info": "De taal die in de video gesproken wordt. Die wordt met de post op Hive opgeslagen, zodat kijkers later video's in hun taal kunnen vinden.",
       "none": "Geen spraak (muziek, geluiden)"
+    },
+    "thumbTile": {
+      "label": "Thumbnail",
+      "auto": "Eerste beeld",
+      "custom": "Jouw keuze"
+    },
+    "timelineTile": {
+      "none": "Optioneel",
+      "count_one": "{{count}} toegevoegd",
+      "count_other": "{{count}} toegevoegd"
     }
   },
   "review": {
@@ -632,5 +653,8 @@
     "body": "3Speak is voor originele content. Auteursrechtelijk beschermd materiaal mag geen beloningen opleveren: upload het dus niet, of zet Beloningen op \"Uitbetaling weigeren\".",
     "decline": "Uitbetaling weigeren",
     "declined": "Uitbetaling geweigerd"
+  },
+  "statusLine": {
+    "publishLimit": "Dagelijkse publicatielimiet"
   }
 }

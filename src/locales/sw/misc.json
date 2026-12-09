@@ -205,6 +205,7 @@
     "pageDescription": "{{page}} kwenye 3Speak, mbadala wa YouTube uliogatuliwa ambapo watayarishi na watazamaji hupata mapato."
   },
   "uploadLinks": {
+    "upload": "Pakia",
     "regularVideo": "Video ya kawaida",
     "verticalShort": "Short wima",
     "story": "Hadithi (saa 24)",
@@ -224,6 +225,9 @@
       "edit": "Hariri"
     },
     "subtitles": {
+      "upload": "Video, Short au Hadithi",
+      "uploadNoStory": "Video au Short",
+      "import": "Video zako mwenyewe kutoka majukwaa mengine",
       "regularVideo": "Video ya kawaida kwa chaneli yako",
       "verticalShort": "Klipu wima kwa mlisho wa Shorts",
       "shortsEditor": "Rekodi na uhariri short kwenye kivinjari",

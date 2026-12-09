@@ -254,6 +254,7 @@
     "linkExternalTitle": "Vincular um perfil externo",
     "addProfile": "Adicionar perfil",
     "editTitle": "Edite sua foto, nome, bio e localização",
+    "editProfile": "Editar perfil",
     "more": "Mais",
     "moreActions": "Mais ações para @{{user}}",
     "copyProfileLink": "Copiar link do perfil",
@@ -268,6 +269,7 @@
     "members": "Membros",
     "streams": "Transmissões",
     "community": "Comunidade",
+    "posts": "Publicações",
     "playlists": "Playlists",
     "links": "Links",
     "analytics": "Estatísticas"

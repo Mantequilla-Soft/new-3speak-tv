@@ -218,6 +218,7 @@
     "linkExternalTitle": "Liên kết hồ sơ bên ngoài",
     "addProfile": "Thêm hồ sơ",
     "editTitle": "Chỉnh sửa ảnh, tên, tiểu sử và vị trí của bạn",
+    "editProfile": "Chỉnh sửa hồ sơ",
     "more": "Thêm",
     "moreActions": "Thêm thao tác cho @{{user}}",
     "copyProfileLink": "Sao chép liên kết hồ sơ",
@@ -232,6 +233,7 @@
     "members": "Thành viên",
     "streams": "Buổi phát",
     "community": "Cộng đồng",
+    "posts": "Bài đăng",
     "playlists": "Danh sách phát",
     "links": "Liên kết",
     "analytics": "Phân tích"

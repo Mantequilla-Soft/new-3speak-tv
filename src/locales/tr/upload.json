@@ -215,6 +215,7 @@
     "formats": "Desteklenenler: MP4, AVI, MOV, WMV (En fazla: 5GB)",
     "shortHint": "Shorts {{max}} altında olmalı ve dikey çekilmeli.",
     "selected": "Video seçildi. Küçük resim yüklemeye geç",
+    "selectedNext": "Video seçildi",
     "backgroundInfo": "Bilgi: Ayrıntılar adımına geldiğinde videon arka planda yüklenmeye başlar.",
     "noRc": "Hesabında şu an gönderi yayınlamak için yeterli <b>Resource Credits</b> yok.",
     "whyCantUpload": "Neden yükleyemiyorum?",
@@ -229,7 +230,14 @@
     "replace": "Videoyu Değiştir",
     "editVideo": "Bu videoyu düzenle",
     "asStory": "24 saatlik hikâye olarak paylaş",
-    "asStoryHint": "Shorts akışının başında yer alır ve takipçilerine bildirim gider. Yayındayken onu yine de Short olarak tutabilirsin."
+    "asStoryHint": "Shorts akışının başında yer alır ve takipçilerine bildirim gider. Yayındayken onu yine de Short olarak tutabilirsin.",
+    "mode": {
+      "label": "Şu olarak paylaş",
+      "video": "Video",
+      "short": "Shorts",
+      "story": "Hikâye (24 sa)",
+      "detectedShort": "Dikey ve yeterince kısa, bu yüzden Shorts olarak yayınlanır. Normal video olarak paylaşmak için Video'yu seç."
+    }
   },
   "details": {
     "guests": {
@@ -241,6 +249,7 @@
       "checking": "Kontrol ediliyor…",
       "remove": "{{name}} kaldır"
     },
+    "splitRewards": "Ödülleri paylaştır",
     "shortDescLimit": "Shorts açıklamaları için en fazla 240 karaktere ulaşıldı.",
     "errors": {
       "titleRequired": "Başlık zorunlu",
@@ -254,6 +263,8 @@
     "descriptionPlaceholderShort": "Shorts videonu anlat...",
     "chaptersHint": "Bölüm eklemek için onları buraya yapıştır, her satıra bir tane, örneğin \"0:00 Giriş\" (en az 3). Bir sonraki adımda görünürler, orada hâlâ değiştirebilirsin.",
     "chaptersFound": "Bölümler bulundu. Bir sonraki adımda görünürler, orada hâlâ değiştirebilirsin.",
+    "chaptersHintTile": "Bölümleri buraya yapıştırarak ekle, her satıra bir tane, örneğin \"0:00 Giriş\" (en az 3). Aşağıdaki Bölümler ve bağlantılar kutusunu doldururlar, orada hâlâ değiştirebilirsin.",
+    "chaptersFoundTile": "Bölümler bulundu. Aşağıdaki Bölümler ve bağlantılar kutusunu doldururlar, orada hâlâ değiştirebilirsin.",
     "descriptionPlaceholder": "Video açıklamanı buraya yaz... Markdown biçimlendirmesi desteklenir!",
     "tag": "Etiket",
     "tagCount": "{{n}}/10 etiket",
@@ -344,6 +355,16 @@
       "hint": "Videoda konuşulan",
       "info": "Videoda konuşulan dil. Gönderiyle birlikte Hive'a kaydedilir, böylece izleyiciler ileride kendi dillerindeki videoları bulabilir.",
       "none": "Konuşma yok (müzik, sesler)"
+    },
+    "thumbTile": {
+      "label": "Küçük resim",
+      "auto": "İlk kare",
+      "custom": "Senin seçimin"
+    },
+    "timelineTile": {
+      "none": "İsteğe bağlı",
+      "count_one": "{{count}} eklendi",
+      "count_other": "{{count}} eklendi"
     }
   },
   "review": {
@@ -632,5 +653,8 @@
     "body": "3Speak özgün içerik içindir. Telif hakkıyla korunan içerik ödül kazanmamalı; bu yüzden ya yükleme ya da Ödüller ayarını \"Ödemeyi reddet\" yap.",
     "decline": "Ödemeyi reddet",
     "declined": "Ödeme reddedildi"
+  },
+  "statusLine": {
+    "publishLimit": "Günlük yayın sınırı"
   }
 }

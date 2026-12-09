@@ -215,6 +215,7 @@
     "formats": "Hỗ trợ: MP4, AVI, MOV, WMV (Tối đa: 5GB)",
     "shortHint": "Shorts phải ngắn hơn {{max}} và được quay dọc.",
     "selected": "Đã chọn video. Tiếp tục để tải hình thu nhỏ lên",
+    "selectedNext": "Đã chọn video",
     "backgroundInfo": "Thông tin: Video của bạn bắt đầu tải lên trong nền khi bạn đến bước thông tin.",
     "noRc": "Tài khoản của bạn hiện không đủ <b>Resource Credits</b> để đăng bài.",
     "whyCantUpload": "Tại sao tôi không thể tải lên?",
@@ -229,7 +230,14 @@
     "replace": "Thay video",
     "editVideo": "Chỉnh sửa video này",
     "asStory": "Đăng thành tin 24 giờ",
-    "asStoryHint": "Đứng đầu bảng tin Shorts và thông báo cho người theo dõi bạn. Khi tin còn hiển thị, bạn vẫn có thể giữ lại thành Short."
+    "asStoryHint": "Đứng đầu bảng tin Shorts và thông báo cho người theo dõi bạn. Khi tin còn hiển thị, bạn vẫn có thể giữ lại thành Short.",
+    "mode": {
+      "label": "Đăng dưới dạng",
+      "video": "Video",
+      "short": "Shorts",
+      "story": "Tin (24 giờ)",
+      "detectedShort": "Dọc và đủ ngắn nên sẽ được đăng dưới dạng Shorts. Chọn Video để đăng như video thường."
+    }
   },
   "details": {
     "guests": {
@@ -241,6 +249,7 @@
       "checking": "Đang kiểm tra…",
       "remove": "Gỡ {{name}}"
     },
+    "splitRewards": "Chia phần thưởng",
     "shortDescLimit": "Đã đạt tối đa 240 ký tự cho mô tả Shorts.",
     "errors": {
       "titleRequired": "Cần có tiêu đề",
@@ -254,6 +263,8 @@
     "descriptionPlaceholderShort": "Mô tả Shorts của bạn...",
     "chaptersHint": "Để thêm chương, hãy dán vào đây, mỗi dòng một chương như \"0:00 Mở đầu\" (ít nhất 3). Các chương sẽ hiện ở bước tiếp theo, nơi bạn vẫn có thể sửa.",
     "chaptersFound": "Đã tìm thấy chương. Các chương sẽ hiện ở bước tiếp theo, nơi bạn vẫn có thể sửa.",
+    "chaptersHintTile": "Thêm chương bằng cách dán vào đây, mỗi dòng một chương như \"0:00 Mở đầu\" (ít nhất 3). Chúng sẽ điền vào ô Chương và liên kết bên dưới, nơi bạn vẫn có thể thay đổi.",
+    "chaptersFoundTile": "Đã tìm thấy chương. Chúng sẽ điền vào ô Chương và liên kết bên dưới, nơi bạn vẫn có thể thay đổi.",
     "descriptionPlaceholder": "Viết mô tả video của bạn tại đây... Hỗ trợ định dạng markdown!",
     "tag": "Thẻ",
     "tagCount": "{{n}}/10 thẻ",
@@ -342,6 +353,15 @@
       "hint": "Nói trong video",
       "info": "Ngôn ngữ được nói trong video. Nó được lưu cùng bài đăng trên Hive, để sau này người xem có thể tìm video bằng ngôn ngữ của họ.",
       "none": "Không có lời nói (nhạc, âm thanh)"
+    },
+    "thumbTile": {
+      "label": "Hình thu nhỏ",
+      "auto": "Khung hình đầu",
+      "custom": "Bạn chọn"
+    },
+    "timelineTile": {
+      "none": "Không bắt buộc",
+      "count_other": "Đã thêm {{count}}"
     }
   },
   "review": {
@@ -627,5 +647,8 @@
     "body": "3Speak dành cho nội dung gốc. Nội dung có bản quyền không được nhận phần thưởng, vì vậy đừng tải lên hoặc đặt Phần thưởng thành \"Từ chối phần thưởng\".",
     "decline": "Từ chối phần thưởng",
     "declined": "Đã từ chối phần thưởng"
+  },
+  "statusLine": {
+    "publishLimit": "Giới hạn đăng mỗi ngày"
   }
 }

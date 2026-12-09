@@ -205,6 +205,7 @@
     "pageDescription": "3Speak'te {{page}}: içerik üreticilerinin ve izleyicilerin kazandığı merkeziyetsiz YouTube alternatifi."
   },
   "uploadLinks": {
+    "upload": "Yükle",
     "regularVideo": "Normal Video",
     "verticalShort": "Dikey Shorts",
     "story": "Hikâye (24 sa)",
@@ -224,6 +225,9 @@
       "edit": "Düzenle"
     },
     "subtitles": {
+      "upload": "Bir video, Shorts veya Hikâye",
+      "uploadNoStory": "Bir video veya Shorts",
+      "import": "Diğer platformlardaki kendi videoların",
       "regularVideo": "Kanalın için klasik video",
       "verticalShort": "Shorts akışı için dikey klip",
       "shortsEditor": "Tarayıcında short kaydet ve düzenle",

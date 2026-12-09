@@ -205,6 +205,7 @@
     "pageDescription": "{{page}} sa 3Speak, ang decentralized na alternatibo sa YouTube kung saan kumikita ang mga creator at manonood."
   },
   "uploadLinks": {
+    "upload": "Mag-upload",
     "regularVideo": "Regular na Video",
     "verticalShort": "Vertical na Short",
     "story": "Story (24h)",
@@ -224,6 +225,9 @@
       "edit": "I-edit"
     },
     "subtitles": {
+      "upload": "Isang video, Short o Story",
+      "uploadNoStory": "Isang video o Short",
+      "import": "Sarili mong mga video mula sa ibang platform",
       "regularVideo": "Klasikong video para sa channel mo",
       "verticalShort": "Vertical na clip para sa Shorts feed",
       "shortsEditor": "Mag-record at mag-edit ng short sa browser mo",

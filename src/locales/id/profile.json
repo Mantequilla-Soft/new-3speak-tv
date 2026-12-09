@@ -218,6 +218,7 @@
     "linkExternalTitle": "Tautkan profil eksternal",
     "addProfile": "Tambah profil",
     "editTitle": "Edit foto, nama, bio, dan lokasimu",
+    "editProfile": "Edit profil",
     "more": "Lainnya",
     "moreActions": "Tindakan lain untuk @{{user}}",
     "copyProfileLink": "Salin tautan profil",
@@ -232,6 +233,7 @@
     "members": "Anggota",
     "streams": "Siaran",
     "community": "Komunitas",
+    "posts": "Postingan",
     "playlists": "Playlist",
     "links": "Tautan",
     "analytics": "Analitik"
