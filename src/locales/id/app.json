@@ -198,7 +198,11 @@
     "fineprint": "Disimpan ke akun Hive-mu, jadi semua aplikasi Hive menampilkan profil yang sama.",
     "saveChanges": "Simpan perubahan",
     "linksTitle": "Tautan & pembayaran",
-    "linksNote": "Profil tertaut, halaman dukungan, dan alamat Lightning-mu. Masing-masing tersimpan sendiri, bukan lewat Simpan perubahan."
+    "linksNote": "Profil tertaut, halaman dukungan, dan alamat Lightning-mu. Masing-masing tersimpan sendiri, bukan lewat Simpan perubahan.",
+    "tabs": {
+      "profile": "Profil",
+      "linked": "Profil tertaut"
+    }
   },
   "profileFields": {
     "chooseImage": "Silakan pilih file gambar",

@@ -198,7 +198,11 @@
     "fineprint": "Saved to your Hive account, so every Hive app shows the same profile.",
     "saveChanges": "Save changes",
     "linksTitle": "Links & payouts",
-    "linksNote": "Your linked profiles, support pages and Lightning address. Each one saves on its own, not with Save changes."
+    "linksNote": "Your linked profiles, support pages and Lightning address. Each one saves on its own, not with Save changes.",
+    "tabs": {
+      "profile": "Profile",
+      "linked": "Linked profiles"
+    }
   },
   "profileFields": {
     "chooseImage": "Please choose an image file",

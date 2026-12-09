@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
-// Edit profile (components/WelcomePrompt/ProfileEditModal.jsx): the profile form,
-// and under it Links & payouts (linked profiles, support links, Lightning), only
-// for the signed-in account's own Hive profile. `section="links"` asks for the
-// links to come into view (the profile's "+" tile, /profile?edit=links).
+// Edit profile (components/WelcomePrompt/ProfileEditModal.jsx): on the signed-in
+// account's own Hive profile it is tabbed: Profile (the form, Save changes), then
+// Linked profiles, Support links and Lightning (they save on their own, so only
+// Close). `section="links"` opens it on Linked profiles (the "+" tile).
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { act, screen } from '@testing-library/react'
+import { act, screen, fireEvent } from '@testing-library/react'
 import { renderWithProviders } from './_render.jsx'
 
 const m = vi.hoisted(() => ({ seen: [] }))
@@ -15,7 +15,7 @@ vi.mock('../../../src/components/WelcomePrompt/ProfileFields', () => ({
   default: () => <p>profile form</p>,
 }))
 vi.mock('../../../src/components/LinksPayouts/LinksPayouts', () => ({
-  default: ({ scrollIntoView }) => { m.seen.push(scrollIntoView); return <section aria-label="Links & payouts" /> },
+  default: ({ part }) => { m.seen.push(part); return <section aria-label="Links & payouts" /> },
 }))
 
 const { useAppStore } = await import('../../../src/lib/store')
@@ -29,24 +29,32 @@ beforeEach(() => {
 
 const links = () => screen.queryByRole('region', { name: 'Links & payouts' })
 
-describe('Edit profile: Links & payouts', () => {
-  it('sits under the form on your own profile', async () => {
+describe('Edit profile: tabs', () => {
+  it('opens on Profile with Save changes; the link tabs show their part and only Close', async () => {
     renderWithProviders(<ProfileEditModal open username="badadib" onClose={() => {}} />)
+    expect(await screen.findByText('profile form')).toBeInTheDocument()
+    expect(screen.getAllByRole('tab').map((b) => b.textContent)).toEqual(['Profile', 'Linked profiles', 'Support links', 'Lightning tips'])
+    expect(links()).toBeNull()
+    expect(screen.getByRole('button', { name: 'Save changes' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('tab', { name: 'Support links' }))
     expect(await screen.findByRole('region', { name: 'Links & payouts' })).toBeInTheDocument()
-    expect(screen.getByText('profile form')).toBeInTheDocument()
-    expect(m.seen.at(-1)).toBe(false)
+    expect(m.seen.at(-1)).toBe('support')
+    expect(screen.queryByText('profile form')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Save changes' })).toBeNull()
   })
 
-  it('is scrolled to when opened for the links', async () => {
+  it('opened for the links, it starts on Linked profiles', async () => {
     renderWithProviders(<ProfileEditModal open username="BadAdib" section="links" onClose={() => {}} />)
     await screen.findByRole('region', { name: 'Links & payouts' })
-    expect(m.seen.at(-1)).toBe(true)
+    expect(m.seen.at(-1)).toBe('social')
+    expect(screen.getByRole('tab', { name: 'Linked profiles' })).toHaveAttribute('aria-selected', 'true')
   })
 
   it('is not there for another account\'s profile', async () => {
     renderWithProviders(<ProfileEditModal open username="someoneelse" onClose={() => {}} />)
     await screen.findByText('profile form')
     expect(links()).toBeNull()
+    expect(screen.queryByRole('tab')).toBeNull()
   })
 
   it('is not there for an incubating account (its own profile store, no Hive account)', async () => {

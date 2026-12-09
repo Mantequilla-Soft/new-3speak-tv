@@ -198,7 +198,11 @@
     "fineprint": "Zapisane na twoim koncie Hive, więc każda aplikacja Hive pokazuje ten sam profil.",
     "saveChanges": "Zapisz zmiany",
     "linksTitle": "Linki i wypłaty",
-    "linksNote": "Twoje połączone profile, strony wsparcia i adres Lightning. Każde zapisuje się osobno, nie przez Zapisz zmiany."
+    "linksNote": "Twoje połączone profile, strony wsparcia i adres Lightning. Każde zapisuje się osobno, nie przez Zapisz zmiany.",
+    "tabs": {
+      "profile": "Profil",
+      "linked": "Połączone profile"
+    }
   },
   "profileFields": {
     "chooseImage": "Wybierz plik obrazu",

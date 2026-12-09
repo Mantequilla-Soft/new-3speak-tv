@@ -198,7 +198,11 @@
     "fineprint": "保存到你的 Hive 账号，因此所有 Hive 应用都会显示相同的个人资料。",
     "saveChanges": "保存更改",
     "linksTitle": "链接与收款",
-    "linksNote": "你关联的资料、支持页面和 Lightning 地址。每项单独保存，不随“保存更改”一起保存。"
+    "linksNote": "你关联的资料、支持页面和 Lightning 地址。每项单独保存，不随“保存更改”一起保存。",
+    "tabs": {
+      "profile": "资料",
+      "linked": "关联的资料"
+    }
   },
   "profileFields": {
     "chooseImage": "请选择一个图片文件",

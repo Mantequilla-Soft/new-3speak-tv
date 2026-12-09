@@ -198,7 +198,11 @@
     "fineprint": "Được lưu vào tài khoản Hive của bạn, nên mọi ứng dụng Hive đều hiển thị cùng một hồ sơ.",
     "saveChanges": "Lưu thay đổi",
     "linksTitle": "Liên kết & thanh toán",
-    "linksNote": "Các hồ sơ đã liên kết, trang ủng hộ và địa chỉ Lightning của bạn. Mỗi mục được lưu riêng, không qua Lưu thay đổi."
+    "linksNote": "Các hồ sơ đã liên kết, trang ủng hộ và địa chỉ Lightning của bạn. Mỗi mục được lưu riêng, không qua Lưu thay đổi.",
+    "tabs": {
+      "profile": "Hồ sơ",
+      "linked": "Hồ sơ đã liên kết"
+    }
   },
   "profileFields": {
     "chooseImage": "Vui lòng chọn một tệp hình ảnh",

@@ -198,7 +198,11 @@
     "fineprint": "Opgeslagen op je Hive-account, zodat elke Hive-app hetzelfde profiel toont.",
     "saveChanges": "Wijzigingen opslaan",
     "linksTitle": "Links & uitbetalingen",
-    "linksNote": "Je gekoppelde profielen, steunpagina's en Lightning-adres. Elk wordt apart opgeslagen, niet met Wijzigingen opslaan."
+    "linksNote": "Je gekoppelde profielen, steunpagina's en Lightning-adres. Elk wordt apart opgeslagen, niet met Wijzigingen opslaan.",
+    "tabs": {
+      "profile": "Profiel",
+      "linked": "Gekoppelde profielen"
+    }
   },
   "profileFields": {
     "chooseImage": "Kies een afbeeldingsbestand",

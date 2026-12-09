@@ -198,7 +198,11 @@
     "fineprint": "Hive アカウントに保存されるので、どの Hive アプリでも同じプロフィールが表示されます。",
     "saveChanges": "変更を保存",
     "linksTitle": "リンクと受け取り",
-    "linksNote": "連携したプロフィール、サポートページ、Lightning アドレス。それぞれ個別に保存され、「変更を保存」では保存されません。"
+    "linksNote": "連携したプロフィール、サポートページ、Lightning アドレス。それぞれ個別に保存され、「変更を保存」では保存されません。",
+    "tabs": {
+      "profile": "プロフィール",
+      "linked": "連携したプロフィール"
+    }
   },
   "profileFields": {
     "chooseImage": "画像ファイルを選んでください",

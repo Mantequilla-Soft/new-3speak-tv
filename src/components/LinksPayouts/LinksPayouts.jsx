@@ -255,7 +255,7 @@ export function LightningReceiveSection() {
  * page (the dialog closes itself). `scrollIntoView`: opened for the links (the
  * profile's "+" tile), so they come into view.
  */
-export default function LinksPayoutsSection({ onNavigate, scrollIntoView = false }) {
+export default function LinksPayoutsSection({ onNavigate, scrollIntoView = false, part = null }) {
   const { t } = useTranslation();
   const user = useAppStore((s) => s.user);
   const ref = useRef(null);
@@ -263,6 +263,10 @@ export default function LinksPayoutsSection({ onNavigate, scrollIntoView = false
     if (scrollIntoView) ref.current?.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
   }, [scrollIntoView]);
   if (!user) return null;
+  // One part on its own: a tab of Edit profile (components/WelcomePrompt/ProfileEditModal).
+  if (part === 'social') return <AddSocialLink_modal isOpen inline hiveUsername={user} onClose={() => {}} onNavigate={onNavigate} />;
+  if (part === 'support') return <SupportLinksSection />;
+  if (part === 'lightning') return <LightningReceiveSection />;
   return (
     <div className="links-payouts" ref={ref} id="links-payouts">
       <h3 className="links-payouts__title">{t('app.profileEdit.linksTitle')}</h3>

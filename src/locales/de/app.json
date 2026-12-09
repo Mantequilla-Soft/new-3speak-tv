@@ -198,7 +198,11 @@
     "fineprint": "Wird auf deinem Hive-Konto gespeichert, sodass jede Hive-App dasselbe Profil anzeigt.",
     "saveChanges": "Änderungen speichern",
     "linksTitle": "Links & Auszahlungen",
-    "linksNote": "Deine verknüpften Profile, Unterstützerseiten und Lightning-Adresse. Jedes davon speichert für sich, nicht mit Änderungen speichern."
+    "linksNote": "Deine verknüpften Profile, Unterstützerseiten und Lightning-Adresse. Jedes davon speichert für sich, nicht mit Änderungen speichern.",
+    "tabs": {
+      "profile": "Profil",
+      "linked": "Verknüpfte Profile"
+    }
   },
   "profileFields": {
     "chooseImage": "Bitte wähle eine Bilddatei",

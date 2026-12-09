@@ -198,7 +198,11 @@
     "fineprint": "Hive hesabına kaydedilir, böylece tüm Hive uygulamaları aynı profili gösterir.",
     "saveChanges": "Değişiklikleri kaydet",
     "linksTitle": "Bağlantılar ve ödemeler",
-    "linksNote": "Bağlı profillerin, destek sayfaların ve Lightning adresin. Her biri ayrı kaydedilir, Değişiklikleri kaydet ile değil."
+    "linksNote": "Bağlı profillerin, destek sayfaların ve Lightning adresin. Her biri ayrı kaydedilir, Değişiklikleri kaydet ile değil.",
+    "tabs": {
+      "profile": "Profil",
+      "linked": "Bağlı profiller"
+    }
   },
   "profileFields": {
     "chooseImage": "Lütfen bir görsel dosyası seç",

@@ -198,7 +198,11 @@
     "fineprint": "Hive 계정에 저장되므로 모든 Hive 앱에서 같은 프로필이 표시돼요.",
     "saveChanges": "변경 사항 저장",
     "linksTitle": "링크 및 지급",
-    "linksNote": "연결된 프로필, 후원 페이지, Lightning 주소입니다. 각각 따로 저장되며 변경 사항 저장으로 저장되지 않습니다."
+    "linksNote": "연결된 프로필, 후원 페이지, Lightning 주소입니다. 각각 따로 저장되며 변경 사항 저장으로 저장되지 않습니다.",
+    "tabs": {
+      "profile": "프로필",
+      "linked": "연결된 프로필"
+    }
   },
   "profileFields": {
     "chooseImage": "이미지 파일을 선택해 주세요",

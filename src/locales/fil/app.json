@@ -198,7 +198,11 @@
     "fineprint": "Naka-save sa Hive account mo, kaya pareho ang profile na makikita sa lahat ng Hive app.",
     "saveChanges": "I-save ang mga pagbabago",
     "linksTitle": "Links at payouts",
-    "linksNote": "Ang mga naka-link mong profile, support page at Lightning address. Bawat isa ay nase-save nang hiwalay, hindi sa I-save ang mga pagbabago."
+    "linksNote": "Ang mga naka-link mong profile, support page at Lightning address. Bawat isa ay nase-save nang hiwalay, hindi sa I-save ang mga pagbabago.",
+    "tabs": {
+      "profile": "Profile",
+      "linked": "Mga naka-link na profile"
+    }
   },
   "profileFields": {
     "chooseImage": "Pumili ng image file",

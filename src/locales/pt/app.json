@@ -198,7 +198,11 @@
     "fineprint": "Salvo na sua conta da Hive, então todos os apps da Hive mostram o mesmo perfil.",
     "saveChanges": "Salvar alterações",
     "linksTitle": "Links e pagamentos",
-    "linksNote": "Seus perfis vinculados, páginas de apoio e endereço Lightning. Cada um é salvo separadamente, não com Salvar alterações."
+    "linksNote": "Seus perfis vinculados, páginas de apoio e endereço Lightning. Cada um é salvo separadamente, não com Salvar alterações.",
+    "tabs": {
+      "profile": "Perfil",
+      "linked": "Perfis vinculados"
+    }
   },
   "profileFields": {
     "chooseImage": "Escolha um arquivo de imagem",

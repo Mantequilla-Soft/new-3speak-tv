@@ -198,7 +198,11 @@
     "fineprint": "Enregistré dans votre compte Hive : toutes les apps Hive affichent ainsi le même profil.",
     "saveChanges": "Enregistrer",
     "linksTitle": "Liens et paiements",
-    "linksNote": "Tes profils liés, pages de soutien et adresse Lightning. Chacun s'enregistre séparément, pas avec Enregistrer les modifications."
+    "linksNote": "Tes profils liés, pages de soutien et adresse Lightning. Chacun s'enregistre séparément, pas avec Enregistrer les modifications.",
+    "tabs": {
+      "profile": "Profil",
+      "linked": "Profils liés"
+    }
   },
   "profileFields": {
     "chooseImage": "Veuillez choisir un fichier image",
