@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
-// The advertiser page (src/page/Advertise.jsx): a product form that asks for the
-// name and little else (contact from the signed-in account, category "Other", no
-// budget, the pitch and brief only when 3Speak makes the ad). The checker is answered
-// here, nothing goes on the network.
+// The advertiser page (src/page/Advertise.jsx), simplified: two tabs (Create ad, My
+// products) with the explainer folded under "How ads work", and a product form that
+// asks for the name and little else (contact from the signed-in account, category
+// "Other", no budget, the pitch and brief only when 3Speak makes the ad). The checker
+// is answered here, nothing goes on the network.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { screen, waitFor } from '@testing-library/react'
+import { screen, waitFor, fireEvent } from '@testing-library/react'
 import { renderWithProviders } from '../components/_render.jsx'
 
 const api = vi.hoisted(() => ({
@@ -72,10 +73,27 @@ beforeEach(() => {
 
 const renderPage = () => renderWithProviders(<Advertise openLoginModal={vi.fn()} />, { route: '/advertise' })
 
+describe('the page frame', () => {
+  it('has Create ad and My products, and the explainer folded under How ads work', async () => {
+    renderPage()
+    const tabs = screen.getAllByRole('tab').map((b) => b.textContent)
+    expect(tabs[0]).toBe('Create ad')
+    expect(tabs[1]).toMatch(/^My products/)
+    expect(tabs).toHaveLength(2)
+    expect(screen.getByRole('tab', { name: 'Create ad' })).toHaveAttribute('aria-selected', 'true')
+
+    const how = screen.getByText('How ads work').closest('details')
+    expect(how).not.toHaveAttribute('open')
+    expect(screen.queryByText('Your product', { selector: '.mkt-steps strong' })).toBeNull()
+    how.open = true
+    fireEvent(how, new Event('toggle'))
+    expect(await screen.findByText('Your product', { selector: '.mkt-steps strong' })).toBeInTheDocument()
+  })
+})
+
 describe('the product form', () => {
   it('asks for no budget and sends the signed-in account as contact, "Other" as category, no pitch', async () => {
     const { user } = renderPage()
-    await user.click(screen.getByRole('tab', { name: 'Enroll your ad' }))
     expect(screen.queryByLabelText(/Budget/)).toBeNull()
     expect(screen.getByLabelText('How we reach you')).toHaveValue('@alice')
     // The pitch is optional for somebody bringing their own ad.
@@ -95,7 +113,6 @@ describe('the product form', () => {
 
   it('keeps the contact editable, and an emptied one falls back to the account', async () => {
     const { user } = renderPage()
-    await user.click(screen.getByRole('tab', { name: 'Enroll your ad' }))
     const contact = screen.getByLabelText('How we reach you')
     await user.clear(contact)
     await user.type(contact, 'tg:menoswap')
@@ -108,7 +125,6 @@ describe('the product form', () => {
 
   it('needs the pitch and the brief, 20 characters each, only when 3Speak makes the ad', async () => {
     const { user } = renderPage()
-    await user.click(screen.getByRole('tab', { name: 'Enroll your ad' }))
     await user.type(screen.getByLabelText('Product name'), 'Meno Swap')
     const register = screen.getByRole('button', { name: 'Register this product' })
     expect(register).toBeEnabled()

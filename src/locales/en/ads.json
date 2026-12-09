@@ -738,6 +738,7 @@
   },
   "tabs": {
     "general": "General",
+    "create": "Create ad",
     "wizard": "Enroll your ad",
     "mine": "My products"
   },
@@ -785,6 +786,7 @@
     "title": "Advertise on 3Speak videos",
     "description": "Put a short ad inside videos on 3Speak, paid in HBD or HIVE. Every advertiser is reviewed by hand.",
     "lede": "Your ad plays <b>inside</b> the video rather than in a box beside it, so it reaches people whether or not they run an ad blocker.",
+    "howItWorks": "How ads work",
     "tablistLabel": "Advertising"
   },
   "general": {

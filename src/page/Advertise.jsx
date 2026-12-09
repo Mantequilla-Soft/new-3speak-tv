@@ -2945,7 +2945,13 @@ export default function Advertise({ openLoginModal }) {
   // The page was one long scroll that mixed three unrelated jobs: reading what is
   // for sale, filling in a form, and managing work already in flight. Tabs so each
   // one is a place you can be, rather than a stretch of page you have to find.
-  const [tab, setTab] = useState('general');
+  /* Two places: making an ad and what you already have. The long explainer that was a
+     third tab ("General") now folds out of the header as "How ads work", so the page
+     opens on the thing people came to do. */
+  const [tab, setTab] = useState('wizard');
+  // The "How ads work" fold. Its contents render only while open: the rate card, the
+  // audience and the price chart are a lot of page for a closed disclosure.
+  const [howOpen, setHowOpen] = useState(false);
   /* Which part of ONE product you are looking at. Booking, the flights that are live
      and the ones that are done are three different jobs, and a single scroll made you
      hunt for whichever one you came for. */
@@ -2981,8 +2987,7 @@ export default function Advertise({ openLoginModal }) {
     requestAnimationFrame(() => ptabsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }, []);
   const TABS = [
-    { id: 'general', label: t('ads.tabs.general') },
-    { id: 'wizard', label: t('ads.tabs.wizard') },
+    { id: 'wizard', label: t('ads.tabs.create') },
     { id: 'mine', label: t('ads.tabs.mine') },
   ];
 
@@ -3254,6 +3259,7 @@ export default function Advertise({ openLoginModal }) {
             <h1>{t('ads.page.title')}</h1>
             <p className="mkt-lede">
               <Trans i18nKey="ads.page.lede" components={{ b: <strong /> }} />
+              {' '}{t('ads.general.pricedNote')}
             </p>
           </div>
         </header>
@@ -3282,124 +3288,126 @@ export default function Advertise({ openLoginModal }) {
       {/* Only for a signed-in account with an empty wallet: where HIVE comes from. */}
       <FundsNotice user={user} hbdPerHive={pricing?.hbdPerHive} />
 
-      <div
-        role="tabpanel"
-        id="mkt-panel-general"
-        aria-labelledby="mkt-tab-general"
-        hidden={tab !== 'general'}
+      {/* The explainer, folded. It was the page's first tab and a long read before
+          anyone could start; it is still all here for whoever wants it. */}
+      <details
+        className="mkt-disclosure mkt-howto"
+        open={howOpen}
+        onToggle={(e) => setHowOpen(e.currentTarget.open)}
       >
-      {/* Three cards for the three things this page deals in, in the order you meet
-          them. It replaced a four-step "how it works" list because the steps did not
-          say what the nouns WERE, and the page is full of them: people could not tell
-          whether they were filling in a product, a video or a booking. Numbered
-          because the order is real: no booking without a product. */}
-      <section className="mkt-intro" aria-labelledby="mkt-steps-title">
-        <h2 id="mkt-steps-title" className="mkt-visually-hidden">{t('ads.general.stepsTitle')}</h2>
-        <ol className="mkt-steps">
-          <li>
-            <strong>{t('ads.general.product.title')}</strong>
-            <span>{t('ads.general.product.what')}</span>
-            <span className="mkt-step-detail">
-              {t('ads.general.product.detail')}
-            </span>
-          </li>
-          <li>
-            <strong>{t('ads.general.ads.title')}</strong>
-            <span>
-              {t('ads.general.ads.what')}
-            </span>
-            <span className="mkt-step-detail">
-              {pricing?.maxCreativeSeconds
-                ? t('ads.general.ads.detailMax', { seconds: pricing.maxCreativeSeconds })
-                : t('ads.general.ads.detail')}
-            </span>
-          </li>
-          <li>
-            <strong>{t('ads.general.bookings.title')}</strong>
-            <span>{t('ads.general.bookings.what')}</span>
-            <span className="mkt-step-detail">
-              {t('ads.general.bookings.detail')}
-            </span>
-          </li>
-        </ol>
-      </section>
+        <summary>{t('ads.page.howItWorks')}</summary>
+        {howOpen && (
+        <div className="mkt-howto-body">
+          {/* Three cards for the three things this page deals in, in the order you meet
+              them. It replaced a four-step "how it works" list because the steps did not
+              say what the nouns WERE, and the page is full of them: people could not tell
+              whether they were filling in a product, a video or a booking. Numbered
+              because the order is real: no booking without a product. */}
+          <section className="mkt-intro" aria-labelledby="mkt-steps-title">
+            <h2 id="mkt-steps-title" className="mkt-visually-hidden">{t('ads.general.stepsTitle')}</h2>
+            <ol className="mkt-steps">
+              <li>
+                <strong>{t('ads.general.product.title')}</strong>
+                <span>{t('ads.general.product.what')}</span>
+                <span className="mkt-step-detail">
+                  {t('ads.general.product.detail')}
+                </span>
+              </li>
+              <li>
+                <strong>{t('ads.general.ads.title')}</strong>
+                <span>
+                  {t('ads.general.ads.what')}
+                </span>
+                <span className="mkt-step-detail">
+                  {pricing?.maxCreativeSeconds
+                    ? t('ads.general.ads.detailMax', { seconds: pricing.maxCreativeSeconds })
+                    : t('ads.general.ads.detail')}
+                </span>
+              </li>
+              <li>
+                <strong>{t('ads.general.bookings.title')}</strong>
+                <span>{t('ads.general.bookings.what')}</span>
+                <span className="mkt-step-detail">
+                  {t('ads.general.bookings.detail')}
+                </span>
+              </li>
+            </ol>
+          </section>
 
-      {/* Every format at once, grouped by how the viewer meets it (47a): one card per
-          group in a row. Every number comes from /advertise/pricing rather than the
-          copy: a hardcoded price is a promise the server has no idea it made. */}
-      <section className="mkt-formats-all" aria-labelledby="mkt-formats-title">
-        <h2 id="mkt-formats-title" className="mkt-visually-hidden">{t('ads.general.formatsTitle')}</h2>
-        {pricing?.formats?.length ? (
-          <RateCard pricing={pricing} />
-        ) : pricing?.pricePerSecondDayHbd ? (
-          // Fallback for a checker too old to send the rate card: one product, one price.
-          <p className="mkt-headline-price">
-            <Trans i18nKey="ads.general.headlinePrice" values={{ price: pricing.pricePerSecondDayHbd }} components={{ b: <strong /> }} />
-            {pricing.minDays && pricing.maxCreativeSeconds ? (
-              <span className="mkt-hint">
-                {' '}· {t('ads.general.headlineExample', {
-                  seconds: pricing.maxCreativeSeconds,
-                  minDays: pricing.minDays,
-                  price: flightPrice(pricing.minDays, pricing.pricePerSecondDayHbd, pricing.maxCreativeSeconds, pricing.dayCurveK),
-                  hive: hiveEquivalent(flightPrice(pricing.minDays, pricing.pricePerSecondDayHbd, pricing.maxCreativeSeconds, pricing.dayCurveK), pricing.hbdPerHive) != null
-                    ? ` ${t('ads.book.aboutHive', { hive: hiveEquivalent(flightPrice(pricing.minDays, pricing.pricePerSecondDayHbd, pricing.maxCreativeSeconds, pricing.dayCurveK), pricing.hbdPerHive) })}`
-                    : '',
-                })}
-              </span>
+          {/* Every format at once, grouped by how the viewer meets it (47a): one card per
+              group in a row. Every number comes from /advertise/pricing rather than the
+              copy: a hardcoded price is a promise the server has no idea it made. */}
+          <section className="mkt-formats-all" aria-labelledby="mkt-formats-title">
+            <h2 id="mkt-formats-title" className="mkt-visually-hidden">{t('ads.general.formatsTitle')}</h2>
+            {pricing?.formats?.length ? (
+              <RateCard pricing={pricing} />
+            ) : pricing?.pricePerSecondDayHbd ? (
+              // Fallback for a checker too old to send the rate card: one product, one price.
+              <p className="mkt-headline-price">
+                <Trans i18nKey="ads.general.headlinePrice" values={{ price: pricing.pricePerSecondDayHbd }} components={{ b: <strong /> }} />
+                {pricing.minDays && pricing.maxCreativeSeconds ? (
+                  <span className="mkt-hint">
+                    {' '}· {t('ads.general.headlineExample', {
+                      seconds: pricing.maxCreativeSeconds,
+                      minDays: pricing.minDays,
+                      price: flightPrice(pricing.minDays, pricing.pricePerSecondDayHbd, pricing.maxCreativeSeconds, pricing.dayCurveK),
+                      hive: hiveEquivalent(flightPrice(pricing.minDays, pricing.pricePerSecondDayHbd, pricing.maxCreativeSeconds, pricing.dayCurveK), pricing.hbdPerHive) != null
+                        ? ` ${t('ads.book.aboutHive', { hive: hiveEquivalent(flightPrice(pricing.minDays, pricing.pricePerSecondDayHbd, pricing.maxCreativeSeconds, pricing.dayCurveK), pricing.hbdPerHive) })}`
+                        : '',
+                    })}
+                  </span>
+                ) : null}
+              </p>
             ) : null}
-          </p>
-        ) : null}
-      </section>
+          </section>
 
-      {/* The audience on the left, the price on the right, and the way in at the foot
-          of the price: the one primary action on the page (47a). */}
-      <div className="mkt-general-pair">
-        <section className="mkt-card mkt-audience-card" aria-labelledby="mkt-audience-title">
-          <h2 id="mkt-audience-title">{t('ads.general.audienceTitle')}</h2>
-          <InventoryPanel
-            data={inventory}
-            isLoading={isLoading}
-            error={error}
-            withAudio={!!pricing?.formats?.some((f) => f.key === 'audio_spot')}
-          />
-        </section>
+          {/* The audience on the left, the price on the right, and the way in at the foot
+              of the price: the one primary action on the page (47a). */}
+          <div className="mkt-general-pair">
+            <section className="mkt-card mkt-audience-card" aria-labelledby="mkt-audience-title">
+              <h2 id="mkt-audience-title">{t('ads.general.audienceTitle')}</h2>
+              <InventoryPanel
+                data={inventory}
+                isLoading={isLoading}
+                error={error}
+                withAudio={!!pricing?.formats?.some((f) => f.key === 'audio_spot')}
+              />
+            </section>
 
-        <section className="mkt-card mkt-price-explorer" aria-labelledby="mkt-explorer-title">
-          <h2 id="mkt-explorer-title">{t('ads.general.explorerTitle')}</h2>
-          {pricing?.formats?.length ? <PriceExplorer pricing={pricing} compact /> : null}
-          <p className="mkt-fine">{t('ads.general.flatBookingShort')}</p>
-          <button type="button" className="mkt-enroll-cta" onClick={() => { setWizStep(wizRef ? 2 : 1); setTab('wizard'); }}>
-            <span className="v2-btn__label">{t('ads.general.enrollCta')}</span>
-            <Icon name="arrow_forward" size={18} />
-          </button>
-        </section>
-      </div>
+            <section className="mkt-card mkt-price-explorer" aria-labelledby="mkt-explorer-title">
+              <h2 id="mkt-explorer-title">{t('ads.general.explorerTitle')}</h2>
+              {pricing?.formats?.length ? <PriceExplorer pricing={pricing} compact /> : null}
+              <p className="mkt-fine">{t('ads.general.flatBookingShort')}</p>
+            </section>
+          </div>
 
-      {/* Two audiences who are not buying anything, side by side: the people whose
-          videos carry the ads and the people who watch them. Both are paid, and an
-          advertiser reading this page should see that the money goes somewhere real. */}
-      <div className="mkt-audience-pair">
-        <section className="mkt-section mkt-creators">
-          <h2><Icon name="videocam" size={20} /> {t('ads.general.creatorTitle')}</h2>
-          <p>
-            {t('ads.prompt.lede')}
-          </p>
-          <p className="mkt-fine">
-            {t('ads.general.creatorNote')}
-          </p>
-        </section>
+          {/* Two audiences who are not buying anything, side by side: the people whose
+              videos carry the ads and the people who watch them. Both are paid, and an
+              advertiser reading this page should see that the money goes somewhere real. */}
+          <div className="mkt-audience-pair">
+            <section className="mkt-section mkt-creators">
+              <h2><Icon name="videocam" size={20} /> {t('ads.general.creatorTitle')}</h2>
+              <p>
+                {t('ads.prompt.lede')}
+              </p>
+              <p className="mkt-fine">
+                {t('ads.general.creatorNote')}
+              </p>
+            </section>
 
-        <section className="mkt-section mkt-viewers">
-          <h2><Icon name="tv" size={20} /> {t('ads.general.viewerTitle')}</h2>
-          <p>
-            {t('ads.general.viewerText')}
-          </p>
-          <p className="mkt-fine">
-            {t('ads.general.viewerNote')}
-          </p>
-        </section>
-      </div>
-      </div>
+            <section className="mkt-section mkt-viewers">
+              <h2><Icon name="tv" size={20} /> {t('ads.general.viewerTitle')}</h2>
+              <p>
+                {t('ads.general.viewerText')}
+              </p>
+              <p className="mkt-fine">
+                {t('ads.general.viewerNote')}
+              </p>
+            </section>
+          </div>
+        </div>
+        )}
+      </details>
 
       <div
         role="tabpanel"
