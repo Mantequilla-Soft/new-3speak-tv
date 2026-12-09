@@ -548,12 +548,6 @@ function ProfilePage() {
       }
     }
   };
-  const copyProfileLink = async () => {
-    try {
-      await navigator.clipboard.writeText(profileUrl);
-      toast.success(t('profile.page.linkCopied'));
-    } catch { /* clipboard blocked: nothing to do */ }
-  };
 
   // The order of the boards (37a), no counts on the tabs (20b).
   const tabs = [
@@ -635,34 +629,28 @@ function ProfilePage() {
         }
         nameActions={
           <>
-            {/* Edit mode for the Overview's layout (ProfileOverview): the big
-                button on your own channel. Secondary, so the red stays free for
-                the empty tabs' upload buttons on the same screen. */}
+            {/* Your own channel: Edit profile is the big button (secondary, so
+                the red stays free for the empty tabs' upload buttons), Share
+                beside it, and the rest in More, Customize first. */}
             <Button
               variant="secondary"
               size={64}
               className="ph-follow"
-              onClick={() => { selectTab('overview'); requestLayoutEdit(); }}
-              title={t('profile.layout.customize')}
-              trailing={<Icon name="dashboard_customize" size={24} />}
-            >
-              {t('profile.layout.customize')}
-            </Button>
-            <ProfileTile
-              icon="edit"
-              label={t('common.actions.edit')}
-              title={t('profile.page.editTitle')}
               onClick={() => setEditProfileOpen(true)}
-            />
+              title={t('profile.page.editTitle')}
+              trailing={<Icon name="edit" size={24} />}
+            >
+              {t('profile.page.editProfile')}
+            </Button>
             <ProfileTile icon="ios_share" label={t('common.actions.share')} onClick={shareProfile} />
             <ProfileMoreMenu
               title={t('profile.page.more')}
               items={[
-                { icon: 'link', label: t('profile.page.copyProfileLink'), onClick: copyProfileLink },
+                // Edit mode for the Overview's layout (ProfileOverview).
+                { icon: 'dashboard_customize', label: t('profile.layout.customize'), onClick: () => { selectTab('overview'); requestLayoutEdit(); } },
                 // Wallet left the tab row for "Search this channel" (20b).
                 { icon: 'account_balance_wallet', label: t('common.nav.wallet'), onClick: () => navigate(`/wallet/${user}`) },
                 { icon: 'rss_feed', label: t('profile.page.podcastFeed'), href: `/rss/${user}.xml`, external: true, title: t('profile.page.podcastFeedTitle', { user }), hidden: !user },
-                { icon: 'add_link', label: t('profile.page.linkExternalTitle'), onClick: () => setShowSocialLinkModal(true) },
                 // Your Hive galaxy, same entry as on public profiles (UserProfilePage).
                 { icon: 'hub', label: t('galaxy.profileButton', { user }), href: `/galaxy/${user}`, hidden: !galaxyFits || !user },
               ]}

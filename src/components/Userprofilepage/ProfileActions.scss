@@ -164,11 +164,6 @@
     @include v2.below-wide { margin-left: 24px; margin-right: 24px; }
     @include v2.mobile { margin-left: 0; margin-right: 0; }
   }
-
-  // Phones tip from the speed-dial, which already has Tip.
-  .ph-tile--tip {
-    @include v2.mobile { display: none; }
-  }
 }
 
 // PlaylistTypePicker inside the v2 create / edit playlist dialogs: it draws its

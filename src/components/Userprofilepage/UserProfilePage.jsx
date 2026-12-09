@@ -54,7 +54,7 @@ import HiveBadges from '../HiveBadges/HiveBadges';
 import ProfileHeader from '../ProfileHeader/ProfileHeader';
 import ProfileStats from '../ProfileHeader/ProfileStats';
 import ProfileOverview from './ProfileOverview';
-import ProfileLinksButton from './ProfileLinksButton';
+import { useLinksPageHref } from './useLinksPageHref';
 import ProfileEmptyState from './ProfileEmptyState';
 import { Button, Dialog, Field, Segmented, EmptyState } from '../v2/ui';
 import { Icon } from '../v2/Icon';
@@ -75,6 +75,8 @@ function UserProfilePage({ user: userProp }) {
     const galaxyFits = useGalaxyFits(); // the galaxy is desktop only
     const { user: routeUser } = useParams();
     const user = userProp || routeUser;
+    // The creator's links page, on narrow screens (useLinksPageHref).
+    const linksHref = useLinksPageHref(user);
     const [searchParams] = useSearchParams();
     const navigate = useNavigate()
     const openChat = useOpenChat()
@@ -157,6 +159,8 @@ function UserProfilePage({ user: userProp }) {
     const [isCreating, setIsCreating] = useState(false);
     const [isReportOpen, setIsReportOpen] = useState(false);
     const [isTipModalOpen, setIsTipModalOpen] = useState(false);
+    // The notification level dialog, opened from More.
+    const [notifyOpen, setNotifyOpen] = useState(false);
     // "Search this channel" (20b): filters the uploads this page has loaded.
     // Tied to the profile it was typed on, so another channel starts empty.
     const [search, setSearch] = useState({ user: null, q: '' });
@@ -403,7 +407,7 @@ const {
                 }
                 return undefined;
               },
-              // Always fetch the first page, so More can offer "Latest short"
+              // Always the first page: the Overview's Shorts section reads it.
               enabled: true,
             });
 
@@ -446,10 +450,6 @@ const {
 
             // Flatten all pages into a single array
             const videos = useMemo(() => data?.pages.flat() || [], [data?.pages]);
-
-            // Latest video & short for the More menu
-            const latestVideo = videos[0];
-            const latestShort = shortsVideos[0];
 
             // Batch fetch content data
             const { getContentForVideo } = useContentBatch(videos);
@@ -531,12 +531,6 @@ const {
       }
     
   const profileUrl = `${window.location.origin}/@${user}`;
-  const copyProfileLink = async () => {
-    try {
-      await navigator.clipboard.writeText(profileUrl);
-      toast.success(t('profile.page.linkCopied'));
-    } catch { /* clipboard blocked: nothing to do */ }
-  };
   const shareProfile = async () => {
     const shareData = { title: t('profile.page.onThreeSpeak', { user }), text: t('profile.page.shareText', { user }), url: profileUrl };
     try {
@@ -645,8 +639,14 @@ const {
             </Button>
             {/* Channel memberships: only while the channel takes members. */}
             <JoinMembershipButton channel={user} variant="tile" />
-            {/* All / Highlights / Off for this creator, once followed. */}
-            {authenticated && isFollowing && <NotifyLevelButton creator={user} />}
+            {/* Signed out too: the tip window opens on Lightning. */}
+            <ProfileTile
+              icon="volunteer_activism"
+              label={t('profile.fab.tip')}
+              title={t('profile.fab.tipCreator')}
+              className="ph-tile--tip"
+              onClick={() => setIsTipModalOpen(true)}
+            />
             <ProfileTile
               icon="chat_bubble"
               label={t('profile.page.message')}
@@ -657,26 +657,15 @@ const {
                 openChat({ dm: user });
               }}
             />
-            {/* Signed out too: the tip window opens on Lightning. Phones tip
-                from the speed-dial instead (UserProfilePage.scss hides this). */}
-            <ProfileTile
-              icon="volunteer_activism"
-              label={t('profile.fab.tip')}
-              title={t('profile.fab.tipCreator')}
-              className="ph-tile--tip"
-              onClick={() => setIsTipModalOpen(true)}
-            />
-            <ProfileTile icon="ios_share" label={t('common.actions.share')} onClick={shareProfile} />
-            {/* Narrow screens only: below 1025px the framed links page beside
-                Overview isn't rendered, so this is the way through to it. */}
-            <ProfileLinksButton username={user} />
+            {/* Follow, Tip and Message stay up front; everything else is in More. */}
             <ProfileMoreMenu
               title={t('profile.page.moreActions', { user })}
               items={[
-                // From the old floating button (owner 2026-11-12): the newest upload of each kind.
-                latestVideo && { icon: 'smart_display', label: t('profile.fab.latestVideo'), onClick: () => navigate(`/@${latestVideo.author}/${latestVideo.permlink}`) },
-                latestShort && { icon: 'view_day', label: t('profile.fab.latestShort'), onClick: () => navigate(`/shorts?v=${latestShort.author}/${latestShort.permlink}&user=${user}`) },
-                { icon: 'link', label: t('profile.page.copyProfileLink'), onClick: copyProfileLink },
+                // All / Highlights / Off for this creator, once followed (NotifyLevelButton below).
+                { icon: 'notifications', label: t('social.levels.button'), onClick: () => setNotifyOpen(true), hidden: !(authenticated && authenticatedUser && isFollowing) },
+                { icon: 'ios_share', label: t('common.actions.share'), onClick: shareProfile },
+                // Narrow screens: the framed links page beside Overview is desktop only.
+                { icon: 'link', label: t('profile.links.button'), href: linksHref, hidden: !linksHref },
                 { icon: 'request_quote', label: t('shop.request.profileAction'), onClick: () => setRequestOpen(true), hidden: !pointsShop?.items?.request?.enabled },
                 // Wallet left the tab row for "Search this channel" (20b).
                 { icon: 'account_balance_wallet', label: t('common.nav.wallet'), onClick: () => handleWalletNavigate(user) },
@@ -693,6 +682,9 @@ const {
                 { icon: 'flag', label: t('profile.page.reportUser'), onClick: () => setIsReportOpen(true), danger: true, title: isReported('user', user) ? t('profile.page.reportUser') : undefined },
               ]}
             />
+            {authenticated && authenticatedUser && isFollowing && (
+              <NotifyLevelButton creator={user} variant="dialog" open={notifyOpen} onClose={() => setNotifyOpen(false)} />
+            )}
           </>
         ) : null}
         badges={
@@ -898,7 +890,7 @@ const {
       )}
 
       {/* No floating action button any more (owner 2026-11-12): Follow and Tip
-          are in the header, Latest video / Latest short in its More menu. */}
+          are in the header; the Overview shows the latest uploads. */}
     <ReportModal
       isOpen={isReportOpen}
       onClose={() => setIsReportOpen(false)}
