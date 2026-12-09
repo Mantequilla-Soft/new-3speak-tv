@@ -240,6 +240,34 @@
       "short": "Short",
       "story": "Story (24h)",
       "detectedShort": "Vertical and short enough, so it goes out as a Short. Pick Video to post it as a regular video."
+    },
+    "type": {
+      "title": "What are you posting?",
+      "videoSub": "A regular video for your channel",
+      "shortSub": "Vertical, up to {{max}}",
+      "storySub": "Leads the Shorts feed for 24 hours",
+      "looksLikeShort": "This looks like a Short. Post it as a Short?",
+      "postAsShort": "Post as a Short"
+    },
+    "chooseFileAs": {
+      "video": "Choose a video file",
+      "short": "Choose a Short file",
+      "story": "Choose a Story file"
+    },
+    "dragHintAs": {
+      "video": "Click to browse, or drag & drop your video here",
+      "short": "Click to browse, or drag & drop your Short here",
+      "story": "Click to browse, or drag & drop your Story here"
+    },
+    "pickOrRecordAs": {
+      "video": "Pick or record a video",
+      "short": "Pick or record a Short",
+      "story": "Pick or record a Story"
+    },
+    "selectFileAs": {
+      "video": "Select a video",
+      "short": "Select a Short",
+      "story": "Select a Story"
     }
   },
   "details": {
