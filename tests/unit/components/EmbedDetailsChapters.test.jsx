@@ -124,3 +124,40 @@ describe('EmbedDetails: three steps, the thumbnail and the chapters as tiles', (
     expect(screen.queryByText('Chapters and links')).toBeNull()
   })
 })
+
+describe('EmbedDetails: one When choice and the reward splits together', () => {
+  const sets = (name) => m.set.filter((c) => c[0] === name).map((c) => c[1])
+
+  it('Now, Schedule or Draft: Draft drops a schedule, Now drops both', async () => {
+    m.ctx = { ...m.ctx, isScheduled: true, scheduleDateTime: '2030-01-02T10:00', isPremiere: true }
+    const { user } = mount()
+    expect(await screen.findByRole('tab', { name: /Schedule/ })).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByText(/^Goes out /)).toBeInTheDocument()
+    await user.click(screen.getByRole('tab', { name: /Draft/ }))
+    expect(sets('setSaveAsDraft').at(-1)).toBe(true)
+    expect(sets('setIsScheduled').at(-1)).toBe(false)
+    expect(sets('setIsPremiere').at(-1)).toBe(false)
+    await user.click(screen.getByRole('tab', { name: /Now/ }))
+    expect(sets('setSaveAsDraft').at(-1)).toBe(false)
+  })
+
+  it('Schedule opens the schedule sheet', async () => {
+    const { user } = mount()
+    await user.click(await screen.findByRole('tab', { name: /Schedule/ }))
+    expect(await screen.findByRole('dialog')).toHaveTextContent(/At least 15 minutes from now/)
+  })
+
+  it('a Short has no When choice', async () => {
+    m.ctx = { ...m.ctx, fromStories: true, title: '', tagsPreview: [], description: 'hi' }
+    mount()
+    await screen.findByText('Description')
+    expect(screen.queryByRole('tab', { name: /Draft/ })).toBeNull()
+  })
+
+  it('Share rewards and Add a collaborator sit under one Split rewards heading', async () => {
+    mount()
+    const heading = await screen.findByText('Split rewards')
+    expect(heading.nextElementSibling).toHaveTextContent('Share rewards')
+    expect(heading.nextElementSibling.nextElementSibling).toHaveTextContent('Add a collaborator')
+  })
+})

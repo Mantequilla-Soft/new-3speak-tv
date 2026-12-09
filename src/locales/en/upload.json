@@ -252,6 +252,7 @@
       "checking": "Checking…",
       "remove": "Remove {{name}}"
     },
+    "splitRewards": "Split rewards",
     "thumbTile": {
       "label": "Thumbnail",
       "auto": "First frame",

@@ -27,7 +27,7 @@ import { useTranslation, Trans } from 'react-i18next';
 import { SHORT_TITLE_MAX } from '../../utils/shortTitle';
 import { chaptersFromText, descriptionChapterSync } from '../../utils/videoTimeline';
 import { chapterIssues, withTimelineKeys } from '../timeline/TimelineEditor';
-import { Button, Icon, IconButton, Toggle } from '../v2/ui';
+import { Button, Icon, IconButton, Segmented, Toggle } from '../v2/ui';
 import PremiereSwitch from '../Premiere/PremiereSwitch';
 import ShortSeriesSelect from '../Episodes/ShortSeriesSelect';
 import PollEditor, { PollToggle } from '../Polls/PollEditor';
@@ -744,33 +744,24 @@ function EmbedDetails() {
   // "Add a collaborator" (lib/collabs.js): the creator's own share now, for the
   // modal's preview of the split.
   const creatorPercent = Math.max(0, 100 - (list || []).reduce((n, b) => n + (Number(b.percent) || 0), 0));
-  // A draft and a schedule exclude each other: the last one chosen wins.
-  const toggleDraft = () => {
-    const next = !saveAsDraft;
-    setSaveAsDraft(next);
-    // A premiere needs a start time, so a draft is never one.
-    if (next) { setIsScheduled(false); setIsPremiere(false); }
+  // ⏱️ When it goes out: one choice of three (2026-12), as the audio upload has
+  // it (AudioPublishWhen): now, at a time (the schedule sheet, where premiere
+  // and the publish limit live) or kept as a draft. A draft and a schedule
+  // exclude each other, and a premiere needs a start time, so never a draft.
+  // Regular videos only: a Short goes out now (and is not on Hive drafts).
+  const when = saveAsDraft ? 'draft' : isScheduled ? 'schedule' : 'now';
+  const pickWhen = (next) => {
+    if (next === 'schedule') { openScheduleSheet(); return; }
+    setSaveAsDraft(next === 'draft');
+    setIsScheduled(false);
+    setIsPremiere(false);
   };
+  const showWhen = !fromStories && !incubationHandle;
 
-  const settingRows = [
-    !fromStories && !incubationHandle && {
-      key: 'draft',
-      icon: 'edit_note',
-      title: t('episodes.drafts.row'),
-      sub: saveAsDraft ? t('episodes.drafts.rowOn') : t('episodes.drafts.rowOff'),
-      on: !!saveAsDraft,
-      onClick: toggleDraft,
-    },
-    !fromStories && {
-      key: 'schedule',
-      icon: 'event',
-      title: t('upload.details.schedule.short'),
-      sub: isScheduled && scheduleDateTime
-        ? `${new Date(scheduleDateTime).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}${isPremiere ? ` · ${t('premieres.badge')}` : ''}`
-        : t('upload.details.schedule.publishLater'),
-      on: !!isScheduled,
-      onClick: openScheduleSheet,
-    },
+  // 💸 Both split the payout with other accounts: the beneficiary list, and
+  // a collaborator (an invite too, and the video on both channels; added as a
+  // beneficiary when it is published). Two stores, so two rows under one heading.
+  const splitRows = [
     {
       key: 'share',
       icon: 'call_split',
@@ -791,14 +782,30 @@ function EmbedDetails() {
       on: !!collaborator?.account,
       onClick: () => setCollabOpen(true),
     },
-    {
-      key: 'advanced',
-      icon: 'visibility_off',
-      title: t('upload.details.advanced'),
-      sub: t('upload.details.advancedSub'),
-      onClick: () => setAdvancedOpen(true),
-    },
   ].filter(Boolean);
+  const settingGroups = [
+    { key: 'split', heading: t('upload.details.splitRewards'), rows: splitRows },
+    {
+      key: 'more',
+      rows: [{
+        key: 'advanced',
+        icon: 'visibility_off',
+        title: t('upload.details.advanced'),
+        sub: t('upload.details.advancedSub'),
+        onClick: () => setAdvancedOpen(true),
+      }],
+    },
+  ];
+  const settingRow = (row) => (
+    <button type="button" role="listitem" key={row.key} className={`details-settings__row${row.on ? ' is-on' : ''}`} onClick={row.onClick}>
+      <span className="details-settings__icon"><Icon name={row.icon} size={20} /></span>
+      <span className="details-settings__body">
+        <b>{row.title}</b>
+        <span>{row.sub}</span>
+      </span>
+      <Icon name="chevron_right" size={20} className="details-settings__chev" />
+    </button>
+  );
 
   return (
     <>
@@ -946,17 +953,42 @@ function EmbedDetails() {
               {/* Hidden, not removed, for someone with no Hive account. Rewards,
                   Beneficiaries and Remix all divide a payout that an off-chain post
                   does not have. They come back by themselves once the user graduates. */}
+              {showWhen && (
+                <div className="v2-card details-when">
+                  <span className="v2-eyebrow">{t('episodes.when.label')}</span>
+                  <Segmented
+                    label={t('episodes.when.label')}
+                    value={when}
+                    onChange={pickWhen}
+                    options={[
+                      { value: 'now', label: t('episodes.when.now'), icon: 'bolt' },
+                      { value: 'schedule', label: t('episodes.when.schedule'), icon: 'event' },
+                      { value: 'draft', label: t('episodes.when.draft'), icon: 'edit_note' },
+                    ]}
+                  />
+                  {when === 'schedule' && scheduleDateTime ? (
+                    <button type="button" className="details-when__time" onClick={openScheduleSheet}>
+                      <Icon name="event" size={18} />
+                      <span>
+                        {t('episodes.when.scheduledFor', { when: formatScheduleWhen(scheduleDateTime) })}
+                        {isPremiere ? ` · ${t('premieres.badge')}` : ''}
+                      </span>
+                      <span className="details-when__change">{t('upload.details.schedule.changeTime')}</span>
+                    </button>
+                  ) : (
+                    <p className="details-when__hint">
+                      {t(when === 'draft' ? 'episodes.when.draftHint' : 'episodes.when.nowHint')}
+                    </p>
+                  )}
+                </div>
+              )}
               {!incubationHandle && (
                 <div className="v2-card details-settings" role="list" aria-label={t('upload.review.publishSettings')}>
-                  {settingRows.map((row) => (
-                    <button type="button" role="listitem" key={row.key} className={`details-settings__row${row.on ? ' is-on' : ''}`} onClick={row.onClick}>
-                      <span className="details-settings__icon"><Icon name={row.icon} size={20} /></span>
-                      <span className="details-settings__body">
-                        <b>{row.title}</b>
-                        <span>{row.sub}</span>
-                      </span>
-                      <Icon name="chevron_right" size={20} className="details-settings__chev" />
-                    </button>
+                  {settingGroups.map((group) => (
+                    <React.Fragment key={group.key}>
+                      {group.heading && <span className="details-settings__heading v2-eyebrow" role="presentation">{group.heading}</span>}
+                      {group.rows.map(settingRow)}
+                    </React.Fragment>
                   ))}
                 </div>
               )}

@@ -247,6 +247,44 @@
   .details-settings__chev { color: var(--muted); }
 }
 
+// A heading inside the settings card ("Split rewards").
+.details-settings__heading { padding: 10px 12px 2px; color: var(--muted); }
+
+// ⏱️ When it goes out: Now / Schedule / Draft, and the picked time or a hint.
+.details-when {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+
+  .v2-eyebrow { color: var(--muted); }
+
+  .details-when__hint {
+    margin: 0;
+    @include v2.text(meta);
+    color: var(--muted);
+  }
+
+  .details-when__time {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: v2.radius-for(44);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    > span:first-of-type { flex: 1; min-width: 0; @include v2.text(meta); }
+    .details-when__change { flex: none; color: var(--cyan); font-size: 13px; font-weight: 700; }
+    &:hover { background: var(--bg-hover); }
+  }
+}
+
 // The 35c tiles inside the "NSFW / payout" side sheet: two columns.
 .advance-option.details-sheet-options {
   grid-template-columns: repeat(2, minmax(0, 1fr));

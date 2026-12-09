@@ -119,8 +119,8 @@ describe('details step: a scheduled time that is taken', () => {
   it('in the schedule sheet: a taken pick keeps the main button off until "Use <time>"', async () => {
     const { user } = renderWithProviders(<EmbedDetails />, { route: '/embed-studio/details' })
     await screen.findByText('Description')
-    // The Schedule row of the settings list ("Publish later" while nothing is picked).
-    await user.click(screen.getByText('Publish later').closest('button'))
+    // Schedule in the When switch opens the sheet.
+    await user.click(screen.getByRole('tab', { name: /Schedule/ }))
     const sheet = await screen.findByRole('dialog')
     // Opens on the earliest allowed time (in 15 minutes): within a day of "My trip".
     await within(sheet).findByText(/This time is taken\./)
