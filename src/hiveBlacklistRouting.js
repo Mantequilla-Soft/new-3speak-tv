@@ -2,7 +2,7 @@
 // routing), so every answer the app receives passes the @hiveio blacklist filter
 // before any other module makes a call. See utils/hiveBlacklist.js.
 import { Client } from '@hiveio/dhive';
-import { HIVE_KNOWN_NODES } from './utils/config';
+import { CHECKER_URL } from './utils/config';
 import {
   installBlacklistTransport, installBlacklistStyle, patchDhiveClient, startHiveBlacklist,
 } from './utils/hiveBlacklist';
@@ -10,5 +10,6 @@ import {
 installBlacklistTransport();
 patchDhiveClient(Client);
 installBlacklistStyle();
-// Read Hive's list on every app start; the stored or seed list applies meanwhile.
-startHiveBlacklist(HIVE_KNOWN_NODES);
+// Read the list from the checker on every app start (never from a Hive node); the
+// stored or seed list applies meanwhile.
+startHiveBlacklist(CHECKER_URL);

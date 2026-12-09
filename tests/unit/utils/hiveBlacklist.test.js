@@ -119,34 +119,45 @@ describe('hiveBlacklist: page addresses', () => {
   });
 });
 
-describe('hiveBlacklist: loading the list from Hive', () => {
-  const answer = (names) => ({ json: async () => ({ result: names.map((name) => ({ name })) }) });
+describe('hiveBlacklist: loading the list from the checker', () => {
+  const CHECKER = 'https://checker.example';
+  const checkerAnswer = (body) => ({ json: async () => body });
+  const fromHive = (names) => checkerAnswer({ observer: 'hiveio', names, source: 'hive', updatedAt: '2026-12-09T12:00:00.000Z' });
 
-  it('replaces the list with Hive’s, stores it and tells listeners', async () => {
+  it('replaces the list with the checker’s, stores it and tells listeners; one request, no Hive node', async () => {
     const seen = vi.fn();
     subscribeBlacklist(seen);
-    const fetchImpl = vi.fn(async () => answer(['new.scam']));
-    await loadHiveBlacklist(['https://n1'], fetchImpl);
+    const fetchImpl = vi.fn(async () => fromHive(['new.scam']));
+    await loadHiveBlacklist({ checkerUrl: `${CHECKER}/`, fetchImpl });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(fetchImpl.mock.calls[0][0]).toBe(`${CHECKER}/hive-blacklist`);
+    expect(fetchImpl.mock.calls[0][1]?.method).toBeUndefined(); // a plain GET, no JSON-RPC body
     expect(blacklistedNames()).toEqual(['new.scam']);
     expect(isBlacklisted(BAD)).toBe(false);
     expect(seen).toHaveBeenCalled();
     expect(JSON.parse(localStorage.getItem(_test.STORE_KEY)).names).toEqual(['new.scam']);
-    const [url, opts] = fetchImpl.mock.calls[0];
-    expect(url).toBe('https://n1');
-    expect(JSON.parse(opts.body)).toMatchObject({ method: 'bridge.get_follow_list', params: { observer: 'hiveio', follow_type: 'blacklisted' } });
   });
 
-  it('tries the next node on an error answer or a failure, keeps the list when all fail', async () => {
-    const fetchImpl = vi.fn()
-      .mockRejectedValueOnce(new Error('down'))
-      .mockResolvedValueOnce({ json: async () => ({ error: { message: 'x' } }) })
-      .mockResolvedValueOnce(answer([BAD, 'other']));
-    await loadHiveBlacklist(['a', 'b', 'c'], fetchImpl);
-    expect(fetchImpl).toHaveBeenCalledTimes(3);
-    expect(blacklistedNames().sort()).toEqual([BAD, 'other']);
+  it('keeps the list when the checker is down, has only its seed, is switched off or answers no JSON', async () => {
+    _test.setNames([BAD, 'other']);
+    for (const answer of [
+      () => Promise.reject(new Error('down')),
+      async () => checkerAnswer({ names: ['seed.name'], source: 'seed' }),
+      async () => checkerAnswer({ observer: null, names: [], source: 'off' }),
+      async () => fromHive([]),
+      async () => ({ json: async () => { throw new SyntaxError('an HTML error page'); } }),
+    ]) {
+      const fetchImpl = vi.fn(answer);
+      await loadHiveBlacklist({ checkerUrl: CHECKER, fetchImpl });
+      expect(fetchImpl).toHaveBeenCalledTimes(1);
+      expect(blacklistedNames().sort()).toEqual([BAD, 'other']);
+    }
+  });
 
-    await loadHiveBlacklist(['a'], vi.fn().mockRejectedValue(new Error('down')));
-    expect(blacklistedNames().sort()).toEqual([BAD, 'other']);
+  it('no checker known: nothing is asked', async () => {
+    const fetchImpl = vi.fn();
+    await loadHiveBlacklist({ checkerUrl: '', fetchImpl });
+    expect(fetchImpl).not.toHaveBeenCalled();
   });
 });
 

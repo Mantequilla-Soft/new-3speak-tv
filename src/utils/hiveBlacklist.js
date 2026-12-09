@@ -4,8 +4,11 @@
  * history, everything.
  *
  * The list is Hive's own: bridge.get_follow_list { observer: 'hiveio',
- * follow_type: 'blacklisted' }. It is read again every time 3Speak opens
- * (loadHiveBlacklist, from main.jsx), and every 6 h in a tab that stays open.
+ * follow_type: 'blacklisted' }. The CHECKER reads it from Hive and hides the same
+ * accounts in its own answers (checker utils/hiveBlacklist.js); the app takes the
+ * list from the checker (GET /hive-blacklist) and never asks a Hive node for it,
+ * so opening 3Speak does not depend on one. It is read again every time 3Speak
+ * opens (loadHiveBlacklist, from main.jsx), and every 6 h in a tab that stays open.
  * Until that answer is in, the last list this browser saw (localStorage) or the
  * SEED below applies, so nothing slips through on the first paint.
  *
@@ -23,13 +26,17 @@
  * The signed-in viewer is never hidden from themselves.
  */
 
-// The list as of 2026-12-03, so a first visit is covered before the live list
-// arrives. The live list replaces it entirely, removals included.
+// The list as of 2026-12-09 (the checker's seed too), so a first visit is covered
+// before the live list arrives. The live list replaces it entirely, removals included.
 export const SEED = [
-  'airdrop-notice', 'airdrop.notice', 'airdroprewards', 'communityrewards',
-  'daimusic95', 'danielito19', 'dianypds', 'dreeyorr', 'grecki-bazar-ewy',
-  'hellene8', 'hive-notice', 'hive.airdrop', 'hive.notice', 'iscrak', 'karenb54',
-  'king.saviour', 'laestacion', 'stefany0720', 'wahacoce',
+  'airdrop-notice', 'airdrop.notice', 'airdroprewards', 'akinventor', 'alol',
+  'bemybaby', 'bunker.hive', 'communityrewards', 'daimusic95', 'danielito19',
+  'der.prophet', 'dianypds', 'dreeyorr', 'grecki-bazar-ewy', 'hellene8',
+  'hive-notice', 'hive-reward', 'hive.airdrop', 'hive.airdrops', 'hive.blog.reward',
+  'hive.notice', 'hiveblock.reward', 'iscrak', 'jessica-khol', 'juanvelez',
+  'juwel2018', 'karenb54', 'kcd', 'king.saviour', 'laestacion', 'loyalty.reward',
+  'mencho', 'paul.robert', 'smogg', 'sps.airdrop', 'sps.rewards', 'stefany0720',
+  'wahacoce',
 ];
 
 const STORE_KEY = 'hive-blacklist-v1';
@@ -242,41 +249,41 @@ export function blacklistedUserInLocation(pathname, search = '') {
 
 // ---------------------------------------------------------------- loading
 
+// The checker whose GET /hive-blacklist the list comes from (set by startHiveBlacklist).
+let checkerBase = '';
+
 /**
- * Read the list from Hive (first node that answers) and apply it. Fails quietly:
- * the stored or seed list stays in force.
+ * Read the list from the checker and apply it. Only a list the checker has from
+ * Hive counts (source 'hive'): its built-in seed or a switched-off checker leaves
+ * ours alone. Fails quietly: the stored or seed list stays in force.
  */
-export async function loadHiveBlacklist(nodes, fetchImpl = rawFetch) {
+export async function loadHiveBlacklist({ checkerUrl = checkerBase, fetchImpl = rawFetch } = {}) {
   const doFetch = fetchImpl || (typeof fetch === 'function' ? fetch : null);
-  if (!doFetch) return blacklistedNames();
-  const body = JSON.stringify({
-    jsonrpc: '2.0', id: 1, method: 'bridge.get_follow_list',
-    params: { observer: 'hiveio', follow_type: 'blacklisted' },
-  });
-  for (const node of nodes || []) {
-    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
-    const timer = ctrl ? setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS) : null;
-    try {
-      const res = await doFetch(node, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body, signal: ctrl?.signal,
-      });
-      const data = await res.json();
-      if (!Array.isArray(data?.result)) continue; // an error answer: try the next node
-      const list = data.result.map((r) => r?.name).filter((n) => typeof n === 'string');
-      setNames(list);
+  if (!doFetch || !checkerUrl) return blacklistedNames();
+  const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS) : null;
+  try {
+    const res = await doFetch(`${String(checkerUrl).replace(/\/+$/, '')}/hive-blacklist`, { signal: ctrl?.signal });
+    const data = await res.json();
+    if (data?.source === 'hive' && Array.isArray(data.names) && data.names.length > 0) {
+      setNames(data.names.filter((n) => typeof n === 'string'));
       try { localStorage.setItem(STORE_KEY, JSON.stringify({ names: blacklistedNames(), at: Date.now() })); } catch { /* storage off */ }
-      return blacklistedNames();
-    } catch { /* next node */ } finally { if (timer) clearTimeout(timer); }
+    }
+  } catch {
+    /* the checker didn't answer: keep the list we have */
+  } finally {
+    if (timer) clearTimeout(timer);
   }
   return blacklistedNames();
 }
 
 let refreshTimer = null;
-/** Load now, then again every 6 h while the tab stays open. */
-export function startHiveBlacklist(nodes) {
-  const p = loadHiveBlacklist(nodes);
+/** Load now from this checker, then again every 6 h while the tab stays open. */
+export function startHiveBlacklist(checkerUrl) {
+  checkerBase = checkerUrl || '';
+  const p = loadHiveBlacklist();
   if (!refreshTimer && typeof setInterval === 'function') {
-    refreshTimer = setInterval(() => { loadHiveBlacklist(nodes); }, REFRESH_MS);
+    refreshTimer = setInterval(() => { loadHiveBlacklist(); }, REFRESH_MS);
   }
   return p;
 }
@@ -328,7 +335,7 @@ function patchXhr() {
     if (xhr.readyState !== 4 || !names.size || raw == null || !jsonish(xhr)) return raw;
     const m = memo.get(xhr);
     if (m && m.raw === raw) return m.out;
-    let out = raw;
+    let out;
     try { out = fn(raw); } catch { out = raw; }
     memo.set(xhr, { raw, out });
     return out;
@@ -416,5 +423,5 @@ export function installBlacklistStyle() {
 export const _test = {
   STORE_KEY,
   setNames,
-  reset(list = SEED) { names = new Set(list.map(norm)); version = 0; listeners.clear(); },
+  reset(list = SEED) { names = new Set(list.map(norm)); version = 0; listeners.clear(); checkerBase = ''; },
 };
