@@ -5,6 +5,8 @@ import { Banner, Button, Card, EmptyState, Field, SettingRow, Toggle } from '../
 import { Icon } from '../components/v2/Icon';
 import MountWhenOpened from '../components/common/LazyMount';
 import { useAppStore } from '../lib/store';
+import { isTestUser } from '../utils/config';
+import NotFound from './NotFound';
 import { usePremiumStatus } from '../hooks/usePremiumStatus';
 import { useUserPlaylists } from '../hooks/useUserPlaylists';
 import { useMembershipSettings, usePaidPlaylists, useMembersWall, useRefreshMemberships } from '../hooks/useMemberships';
@@ -70,8 +72,17 @@ const sameIntervals = (a, b) => JSON.stringify(a || []) === JSON.stringify(b || 
  * changed price is a new offer), the member colour and badge, the perks, the
  * points shop discount, and paid playlists. Saving signs the settings for the
  * checker (lib/memberships.js).
+ *
+ * Closed testing: the same test accounts as the profile menu's entry
+ * (ProfileNav), so a typed-in URL is shut too, not just the menu link.
  */
 export default function Memberships() {
+  const user = useAppStore((s) => s.user);
+  if (!isTestUser(user)) return <NotFound />;
+  return <MembershipsStudio />;
+}
+
+function MembershipsStudio() {
   const { t } = useTranslation();
   const user = useAppStore((s) => s.user);
   const premium = usePremiumStatus(user);
