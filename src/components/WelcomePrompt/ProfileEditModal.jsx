@@ -25,7 +25,7 @@ const LinksPayoutsSection = lazy(() => import('../LinksPayouts/LinksPayouts'));
  * save on their own, so their tabs only offer Close. `section="links"` opens it
  * on Linked profiles (the profile's "+" tile, /profile?edit=links).
  */
-const LINK_TABS = ['social', 'support', 'lightning'];
+const LINK_TABS = ['social', 'support-links', 'lightning'];
 export default function ProfileEditModal({
   open, username, onClose, onSaved,
   // Where the profile comes from and goes to. Both default to Hive; an
@@ -124,7 +124,7 @@ export default function ProfileEditModal({
           options={[
             { value: 'profile', label: t('app.profileEdit.tabs.profile') },
             { value: 'social', label: t('app.profileEdit.tabs.linked') },
-            { value: 'support', label: t('settings.supportLinks.title') },
+            { value: 'support-links', label: t('settings.supportLinks.title') },
             { value: 'lightning', label: t('settings.lightning.title') },
           ]}
         />

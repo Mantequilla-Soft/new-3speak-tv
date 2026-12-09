@@ -38,7 +38,7 @@ describe('Edit profile: tabs', () => {
     expect(screen.getByRole('button', { name: 'Save changes' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('tab', { name: 'Support links' }))
     expect(await screen.findByRole('region', { name: 'Links & payouts' })).toBeInTheDocument()
-    expect(m.seen.at(-1)).toBe('support')
+    expect(m.seen.at(-1)).toBe('support-links')
     expect(screen.queryByText('profile form')).toBeNull()
     expect(screen.queryByRole('button', { name: 'Save changes' })).toBeNull()
   })

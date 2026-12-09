@@ -265,7 +265,7 @@ export default function LinksPayoutsSection({ onNavigate, scrollIntoView = false
   if (!user) return null;
   // One part on its own: a tab of Edit profile (components/WelcomePrompt/ProfileEditModal).
   if (part === 'social') return <AddSocialLink_modal isOpen inline hiveUsername={user} onClose={() => {}} onNavigate={onNavigate} />;
-  if (part === 'support') return <SupportLinksSection />;
+  if (part === 'support-links') return <SupportLinksSection />;
   if (part === 'lightning') return <LightningReceiveSection />;
   return (
     <div className="links-payouts" ref={ref} id="links-payouts">
