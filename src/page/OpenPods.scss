@@ -16,6 +16,7 @@
 
   // One column for the create form; the SDK lobby and our extras share it.
   > .openpods-studio-head,
+  > .openpods-mode-pick,
   > .openpods-template-pick,
   > .hh-lobby,
   > .openpods-guest-cta {
@@ -60,6 +61,15 @@
    already says where you are). Group chats keep theirs. */
 .openpods-page .hh-cd--stepped .hh-cd__intro {
   display: none;
+}
+
+/* Solo or Group (one "Go live" in the Create menu): two choice cards side by
+   side over the form, phones included. */
+.openpods-mode-pick {
+  margin-bottom: 12px;
+  &.is-grid { grid-template-columns: 1fr 1fr; }
+  .v2-choice { background: var(--surface); }
+  .v2-choice.is-on.is-accent { background: var(--accent-tint-strong); }
 }
 
 /* "Start from a template" above the New stream form. Empty (no templates) it
@@ -133,6 +143,7 @@
 
     > * { grid-column: 1; min-width: 0; max-width: none; margin-inline: 0; }
     > .openpods-studio-head { order: -3; margin-bottom: 0; }
+    > .openpods-mode-pick { order: -3; margin: 12px 0 0; }
     > .openpods-template-pick { order: -1; margin: 12px 0 0; }
     > .openpods-guest-cta { margin-top: 16px; }
 

@@ -517,5 +517,9 @@
     "emptyScheduledSub": "Rooms that are open but not live yet show up here.",
     "standby": "Standby",
     "emptyStandby": "No room is on standby right now."
+  },
+  "createMode": {
+    "solo": "Solo",
+    "group": "Group"
   }
 }

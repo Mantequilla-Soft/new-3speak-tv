@@ -42,8 +42,8 @@ function ItemText({ label, sub, badge = null }) {
 /**
  * The Create menu. Simplification pass (2026-12): four primary tiles that act
  * straight away (Upload, Audio, Go live, Import), then two small rows: "Edit"
- * for the editors and "Others" for the rest (group chat, the weekly challenge,
- * community snap, playlist). One Upload entry for videos, Shorts and Stories:
+ * for the editors and "Others" for the rest (the weekly challenge, community
+ * snap, playlist). Go live covers group chats too (the form's Solo / Group). One Upload entry for videos, Shorts and Stories:
  * the uploader tells a Short from the picked file and has a Video / Short /
  * Story switch (EmbedVideoUploadStep1). A tile or row with nothing behind it
  * for this user is left out. Shared by the desktop flyout and the
@@ -99,7 +99,9 @@ export default function UploadLinks({ linkClass, iconClass = "icon", onClick }) 
     { key: 'upload', icon: 'smart_display', tone: 'accent', label: t('misc.uploadLinks.upload'), sub: t(storiesEnabledFor(user) ? 'misc.uploadLinks.subtitles.upload' : 'misc.uploadLinks.subtitles.uploadNoStory'), ...toPage('/embed-studio') },
     { key: 'musicAudio', icon: 'graphic_eq', tone: 'cyan', ...sub('musicAudio'), ...fire('open-audio-upload') },
     // OpenPods live streaming: gated behind VITE_ENABLE_OPENPODS plus an
-    // always-on allowlist of test accounts (see openpodsEnabledFor).
+    // always-on allowlist of test accounts (see openpodsEnabledFor). One entry
+    // for a solo stream and a group chat: the form opens on Solo and has a
+    // Solo / Group picker on top (LiveModePicker).
     streams && { key: 'goLiveNow', icon: 'sensors', tone: 'accent', ...sub('goLiveNow'), to: '/openpods?create=1&mode=standalone' },
     // Your own videos from YouTube & co. (also on upload step 1, per mode).
     VIDEO_IMPORT_ENABLED && canImport && { key: 'import', icon: 'move_to_inbox', tone: 'muted', label: t('ytimport.menuEntry'), sub: t('misc.uploadLinks.subtitles.import'), to: '/import' },
@@ -124,8 +126,6 @@ export default function UploadLinks({ linkClass, iconClass = "icon", onClick }) 
       key: 'others',
       heading: t('misc.uploadLinks.headings.others'),
       items: [
-        // A live room with guests: the same form as Go live, in its other mode.
-        streams && { key: 'groupChat', icon: 'groups', ...sub('groupChat'), to: '/openpods?create=1&mode=conference' },
         // This week's Shorts challenge (lib/shortsChallenge.js): its theme as the subtitle
         challenge && { key: 'challenge', icon: 'emoji_events', label: t('challenges.menuEntry'), sub: challengeText(challenge, 'title'), to: '/challenge' },
         // Signed-in Hive accounts only: both live on the user's channel.
