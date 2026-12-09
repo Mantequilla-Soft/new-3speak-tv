@@ -92,6 +92,18 @@ describe('EmbedDetails: three steps, the thumbnail and the chapters as tiles', (
     expect(m.nav.at(-1)).toEqual(['/embed-studio/preview'])
   })
 
+  it('the Thumbnail tile shows the thumbnail itself: the first frame, the pick or the edited one', async () => {
+    m.ctx = { ...m.ctx, generatedThumbnail: ['frame-0', 'frame-1'], selectedThumbnail: 'frame-0' }
+    const { unmount } = mount()
+    expect(await screen.findByText('Thumbnail')).toBeInTheDocument()
+    expect(tile('Thumbnail').querySelector('.details-meta__thumb img')).toHaveAttribute('src', 'frame-0')
+    unmount()
+    m.ctx = { ...m.ctx, selectedThumbnail: 'frame-1', editedThumbnail: 'edited' }
+    mount()
+    expect(await screen.findByText('Your pick')).toBeInTheDocument()
+    expect(tile('Thumbnail').querySelector('.details-meta__thumb img')).toHaveAttribute('src', 'edited')
+  })
+
   it('says when another thumbnail was picked, and counts the chapters and links', async () => {
     m.ctx = { ...m.ctx, generatedThumbnail: ['x', 'y'], selectedThumbnail: 'y', chapters: [{ start: 0, title: 'A' }], timelineLinks: [{ at: 1 }] }
     mount()
