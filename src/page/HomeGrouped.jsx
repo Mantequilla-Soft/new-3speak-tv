@@ -835,7 +835,7 @@ const HomeGrouped = () => {
 
   // ── Build the section list (natural order), then apply the user's saved order ──
   const baseSections = [
-    { key: 'discover', title: 'Discover', label: t('feeds.home.sections.discover'), tab: t('feeds.home.sections.discover'), videos: withFeatured(withLive(liveAll, leadWithPromoted(mixWarmup(discoverData, discoverQ.hasNextPage === false), discoverPick))), isLoading: discoverLoading, priority: true },
+    { key: 'discover', title: 'Discover', label: t('feeds.home.sections.forYou'), tab: t('feeds.home.sections.forYou'), videos: withFeatured(withLive(liveAll, leadWithPromoted(mixWarmup(discoverData, discoverQ.hasNextPage === false), discoverPick))), isLoading: discoverLoading, priority: true },
     { key: 'home', title: authenticated ? 'Follow Feed' : 'Home Feed', label: authenticated ? t('feeds.home.sections.follow') : t('feeds.home.sections.home'), tab: authenticated ? t('feeds.home.tabFollowing') : t('common.nav.trending'), videos: withLive(authenticated ? liveFollowing : liveAll, authenticated ? leadWithPromoted(placeByDate(homeData, followedWarmupVideos, homeQ.hasNextPage === false)) : leadWithPromoted(mixWarmup(homeData, homeQ.hasNextPage === false))), isLoading: homeLoading, priority: true },
     { key: 'new', title: 'New Content', label: t('feeds.home.sections.new'), tab: t('common.nav.new'), videos: withLive(liveAll, leadWithPromoted(placeByDate(newContentData, warmupVideos, newQ.hasNextPage === false))), isLoading: newContentLoading },
   ];
