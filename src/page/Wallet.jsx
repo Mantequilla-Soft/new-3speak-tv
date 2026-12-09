@@ -5,9 +5,10 @@ import { useAppStore } from '../lib/store';
 import { Client } from '@hiveio/dhive';
 import TransferModal from '../components/Wallet/TransferModal';
 import ProPlansPanel from '../components/Wallet/ProPlansPanel';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import ReceiveDialog from '../components/Wallet/ReceiveDialog';
 import WalletOpModal from '../components/Wallet/WalletOpModal';
+import CoinActionsMenu from '../components/Wallet/CoinActionsMenu';
 import WalletPending, { pendingCount } from '../components/Wallet/WalletPending';
 import PointsTile from '../components/Wallet/PointsTile';
 import PointsQuests from '../components/Wallet/PointsQuests';
@@ -62,9 +63,11 @@ function Wallet() {
   // the RC card shows a skeleton.
   const [rcDoneFor, setRcDoneFor] = useState(null);
   // Power, savings, conversions and delegations (lib/walletOps.js), and which
-  // of their sheets is open (WalletOpModal `mode`), or null.
+  // of their sheets is open ({ mode, coin, sub } for WalletOpModal), or null.
   const [opState, setOpState] = useState(null);
-  const [opMode, setOpMode] = useState(null);
+  const [op, setOp] = useState(null);
+  // The coin whose action menu is open (CoinActionsMenu), or null.
+  const [coinMenu, setCoinMenu] = useState(null);
 
   const [balances, setBalances] = useState({
     hp: 0,
@@ -294,22 +297,23 @@ function Wallet() {
     ...(ENABLE_SUBS ? [{ id: 'pro', icon: 'workspace_premium', label: t('wallet.pro'), onClick: () => scrollTo('pro') }] : []),
   ] : [];
 
+  // Each coin's own actions, in its menu (CoinActionsMenu): sending and the
+  // wallet operations (WalletOpModal) on your own wallet only; the curator
+  // page (votes, curation rewards, found-it-early badges) on every wallet.
+  const send = (coin) => ({ id: 'send', icon: 'send', label: t('common.actions.send'), onClick: () => handleTransfer(coin) });
+  const walletOp = (mode, icon, extra = {}, label = t(`walletOps.actions.${mode}`)) => ({ id: mode, icon, label, onClick: () => setOp({ mode, ...extra }) });
+  const curation = { id: 'curation', icon: 'how_to_vote', label: t('curation.page.open'), to: `/curation/${user}` };
   const cards = [
-    { id: 'hive', sym: 'H', name: 'HIVE', value: balances.hive * usdPrices.HP, amount: amt(balances.hive), send: 'HIVE' },
-    { id: 'hbd', sym: '$', name: 'HBD', value: balances.hbd * usdPrices.HBD, amount: amt(balances.hbd), send: 'HBD' },
-    { id: 'hp', sym: 'HP', name: t('wallet.coins.hp'), value: balances.hp * usdPrices.HP, amount: amt(balances.hp) },
+    { id: 'hive', sym: 'H', name: 'HIVE', value: balances.hive * usdPrices.HP, amount: amt(balances.hive),
+      actions: own ? [send('HIVE'), walletOp('powerUp', 'trending_up'), walletOp('savings', 'savings', { coin: 'HIVE', sub: 'deposit' })] : [] },
+    { id: 'hbd', sym: '$', name: 'HBD', value: balances.hbd * usdPrices.HBD, amount: amt(balances.hbd),
+      actions: own ? [send('HBD'), walletOp('savings', 'savings', { coin: 'HBD', sub: 'deposit' }), walletOp('convert', 'swap_horiz', { sub: 'hbd' })] : [] },
+    { id: 'hp', sym: 'HP', name: t('wallet.coins.hp'), value: balances.hp * usdPrices.HP, amount: amt(balances.hp),
+      actions: own ? [walletOp('powerDown', 'trending_down'), walletOp('delegate', 'group_add'), curation] : [curation] },
     { id: 'savings', icon: 'savings', name: t('wallet.coins.savings'), value: balances.savings_hbd * usdPrices.HBD + (balances.savings_hive || 0) * usdPrices.HP,
-      amount: balances.savings_hive > 0 ? `${amt(balances.savings_hbd)} HBD · ${amt(balances.savings_hive)} HIVE` : amt(balances.savings_hbd) },
+      amount: balances.savings_hive > 0 ? `${amt(balances.savings_hbd)} HBD · ${amt(balances.savings_hive)} HIVE` : amt(balances.savings_hbd),
+      actions: own ? [walletOp('savings', 'savings', { coin: balances.savings_hbd > 0 || !(balances.savings_hive > 0) ? 'HBD' : 'HIVE', sub: 'withdraw' }, t('walletOps.savings.withdraw'))] : [] },
   ];
-
-  // Wallet operations beyond sending (WalletOpModal), own wallet only.
-  const opActs = own ? [
-    { id: 'powerUp', icon: 'trending_up' },
-    { id: 'powerDown', icon: 'trending_down' },
-    { id: 'savings', icon: 'savings' },
-    { id: 'convert', icon: 'swap_horiz' },
-    { id: 'delegate', icon: 'group_add' },
-  ] : [];
 
   return (
     <div className="wallet-v2">
@@ -364,21 +368,23 @@ function Wallet() {
           {/* Two columns from here: the assets, their actions and Activity on the left;
               3Speak Pro (own wallet) at the top of the right column, beside the assets,
               with the side cards under it (owner 2026-12-06). On a phone it is one
-              column again, ordered assets, actions, Pro, Activity, cards. */}
+              column again, ordered assets, Pro, Activity, cards. */}
           <div className={cx('wallet-v2__grid', showPro && 'has-pro')}>
             <div className="wallet-v2__main">
               <section className="wallet-v2__balances" aria-label={t('wallet.assets')}>
                 {cards.map((c) => (
-                  <div key={c.id} className="wallet-v2__coin">
+                  // A phone: a tap on the row opens its actions too (the button stays
+                  // the way in for the keyboard and screen readers).
+                  <div key={c.id} className={cx('wallet-v2__coin', c.actions.length > 0 && 'has-menu')}
+                    onClick={c.actions.length > 0 ? () => { if (window.matchMedia?.('(max-width: 767px)').matches) setCoinMenu(c.id); } : undefined}>
                     <div className="wallet-v2__coin-head">
                       <span className="wallet-v2__sym">{c.icon ? <Icon name={c.icon} size={18} /> : c.sym}</span>
                       <div className="wallet-v2__coin-name">
                         <b>{c.name}</b>
                         <span className="wallet-v2__coin-amt is-narrow num">{isLoading ? <span className="v2-skeleton is-line" aria-hidden /> : c.amount}</span>
                       </div>
-                      {own && c.send && (
-                        <IconButton icon="send" size={32} variant="ghost" label={`${t('wallet.transfer')} ${c.name}`} onClick={() => handleTransfer(c.send)} className="wallet-v2__coin-send" />
-                      )}
+                      <CoinActionsMenu coin={c.name} actions={c.actions} open={coinMenu === c.id}
+                        onOpenChange={(on) => setCoinMenu(on ? c.id : null)} />
                     </div>
                     <div className="wallet-v2__coin-usd">{isLoading ? <span className="v2-skeleton is-line" aria-hidden /> : usd(c.value)}</div>
                     <div className="wallet-v2__coin-amt is-wide num">{isLoading ? '' : c.amount}</div>
@@ -386,18 +392,6 @@ function Wallet() {
                 ))}
                 <PointsTile info={pointsInfo} own={own} onSend={pointsSend ? () => handleTransfer('POINTS') : null} onShowHistory={showPointsHistory}
                   defaultOpen={searchParams.get('points') === 'open'} loading={pointsLoading} />
-              </section>
-
-              <section className="wallet-v2__ops" aria-label={t('walletOps.actions.aria')}>
-                {opActs.map((a) => (
-                  <Button key={a.id} variant="secondary" size={40} icon={a.icon} onClick={() => setOpMode(a.id)}>
-                    {t(`walletOps.actions.${a.id}`)}
-                  </Button>
-                ))}
-                {/* The curator page: votes, curation rewards, found-it-early badges. */}
-                <Button as={Link} to={`/curation/${user}`} variant="secondary" size={40} icon="how_to_vote">
-                  {t('curation.page.open')}
-                </Button>
               </section>
 
               <TrxHistory
@@ -471,8 +465,8 @@ function Wallet() {
           fetchBalances={fetchBalances} />
       )}
 
-      {opMode && own && (
-        <WalletOpModal mode={opMode} user={user} state={ops} onClose={() => setOpMode(null)} onDone={refreshAll} />
+      {op && own && (
+        <WalletOpModal mode={op.mode} coin={op.coin} sub={op.sub} user={user} state={ops} onClose={() => setOp(null)} onDone={refreshAll} />
       )}
 
       <ReceiveDialog open={showReceive} onClose={() => setShowReceive(false)} user={user} points={!!pointsSend} />

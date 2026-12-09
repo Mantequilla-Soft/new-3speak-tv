@@ -87,7 +87,7 @@ describe('UploadLinks: four primary tiles, then small rows', () => {
     await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/embed-studio'))
   })
 
-  it('Go live and Import are tiles when they are open to the user; group chat sits under Others', () => {
+  it('Go live and Import are tiles when they are open to the user; one Go live for streams and group chats', () => {
     useAppStore.setState({ user: 'badadib' })
     m.streams = true
     m.canImport = true
@@ -96,8 +96,9 @@ describe('UploadLinks: four primary tiles, then small rows', () => {
     expect(byKey('goLiveNow')).toHaveAttribute('href', '/openpods?create=1&mode=standalone')
     expect(byKey('import')).toHaveAttribute('href', '/import')
     expect(byKey('import')).toHaveTextContent('Import content')
-    expect(rows('others')).toEqual(['groupChat', 'communitySnap', 'playlist'])
-    expect(byKey('groupChat')).toHaveAttribute('href', '/openpods?create=1&mode=conference')
+    // Group chat is the create form's Group choice now, not an entry of its own.
+    expect(rows('others')).toEqual(['communitySnap', 'playlist'])
+    expect(byKey('groupChat')).toBeNull()
   })
 
   it('no Import tile without a verified link to a platform the importer reads', () => {

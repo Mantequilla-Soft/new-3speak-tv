@@ -8,6 +8,7 @@ import '@snapie/hangouts-react/src/styles/hangouts.css';
 import StreamBoostButton from '../components/openpods/StreamBoostButton';
 import StreamPointsButton from '../components/openpods/StreamPointsButton';
 import StreamMoreMenu from '../components/openpods/StreamMoreMenu';
+import StreamVoteButton from '../components/openpods/StreamVoteButton';
 import { StreamRewindPlayer } from '../components/openpods/StreamRewind';
 import { useStreamRewind } from '../hooks/useStreamRewind';
 import CroppableStreamVideo from '../components/openpods/CroppableStreamVideo';
@@ -563,6 +564,8 @@ export default function WatchStream() {
                     </div>
 
                     <div className="actionSidebar" onClick={(e) => e.stopPropagation()}>
+                      {/* Announced on Hive: vote on the stream's post (nothing otherwise). */}
+                      <StreamVoteButton variant="rail" author={host} permlink={streamId} post={state.hivePost} />
                       <div className="actionItem" onClick={toggleChat}>
                         <div className={`actionButton${chatOverlayOn ? ' liked' : ''}`}>
                           <Icon name="chat" size={24} fill={chatOverlayOn} />
@@ -725,9 +728,11 @@ export default function WatchStream() {
                   </div>
                 </div>
 
-                {/* Tile dock (18c, 30b): taking part, boost, points, share,
-                    fullscreen, then More (rewind, clip, captions, report). */}
+                {/* Tile dock (18c, 30b): vote (announced on Hive only), taking
+                    part, boost, points, share, fullscreen, then More (rewind,
+                    clip, captions, report). */}
                 <div className="ws-dock">
+                  <StreamVoteButton author={host} permlink={streamId} post={state.hivePost} />
                   {needsSignIn
                     ? <StreamSignInButton variant="dock" label={t('misc.watchStream.signInRaiseHand')} onSignIn={signIn} busy={signingIn} />
                     : <CollabRequest canRequest={canInteract} />}

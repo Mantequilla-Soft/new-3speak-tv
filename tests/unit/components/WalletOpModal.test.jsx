@@ -24,10 +24,10 @@ const state = {
   dgp, hbdPerHive: 0.25, hive: 20, hbd: 5, savingsHive: 0, savingsHbd: 8, hp: 100, freeHp: 90, freeVests: 180000,
   powerDown: null, withdrawals: [{ requestId: 1763200000 }], conversions: [], delegations: [{ delegatee: 'fan', vests: 20000, hp: 10 }],
 }
-const mount = (mode, extra = {}) => {
+const mount = (mode, extra = {}, props = {}) => {
   const onClose = vi.fn()
   const onDone = vi.fn()
-  const r = renderWithProviders(<WalletOpModal mode={mode} user="badadib" state={{ ...state, ...extra }} onClose={onClose} onDone={onDone} />)
+  const r = renderWithProviders(<WalletOpModal mode={mode} user="badadib" state={{ ...state, ...extra }} onClose={onClose} onDone={onDone} {...props} />)
   return { ...r, onClose, onDone }
 }
 const amountBox = () => screen.getByRole('spinbutton')
@@ -76,6 +76,19 @@ describe('WalletOpModal', () => {
     expect(op).toMatchObject({ from: 'badadib', to: 'badadib', amount: '3.000 HBD', memo: '' })
     expect(op.request_id).not.toBe(1763200000)
     expect(Number.isInteger(op.request_id)).toBe(true)
+  })
+
+  it('opened from a coin menu: Savings on HIVE deposits HIVE', async () => {
+    const { user } = mount('savings', {}, { coin: 'HIVE', sub: 'deposit' })
+    expect(screen.getByRole('radio', { name: 'HIVE' })).toHaveAttribute('aria-checked', 'true')
+    await user.type(amountBox(), '4')
+    await user.click(screen.getByRole('button', { name: 'Deposit 4 HIVE' }))
+    expect(sent()[0][0]).toEqual(['transfer_to_savings', expect.objectContaining({ from: 'badadib', to: 'badadib', amount: '4.000 HIVE' })])
+  })
+
+  it('opened from the savings card: on Withdraw', () => {
+    mount('savings', {}, { coin: 'HBD', sub: 'withdraw' })
+    expect(screen.getByRole('tab', { name: 'Withdraw' })).toHaveAttribute('aria-selected', 'true')
   })
 
   it('converts HIVE to HBD with the collateral warning', async () => {
