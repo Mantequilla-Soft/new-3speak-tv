@@ -218,7 +218,9 @@ function EmbedVideoUploadStep1() {
 
   const videoInputRef = useRef(null);
   // 🗜️ "Make it smaller": Simple Encode (simpleencode.3speak.tv) opens in a popup
-  // with the picked file, encodes it on the user's own device and hands the
+  // (on phones and tablets a full-screen layer on this page: a new tab there made
+  // Firefox for Android delete the picked file) with the picked file, encodes it
+  // on the user's own device and hands the
   // smaller MP4 back, which then replaces the pick. Nothing is uploaded yet at
   // this step, so the smaller file is what goes up. null = not running, else
   // { progress } (0..1 or null while it starts).
