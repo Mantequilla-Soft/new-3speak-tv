@@ -229,7 +229,7 @@
     "proceed": "Endelea kwenye picha ndogo",
     "replace": "Badilisha video",
     "editVideo": "Hariri video hii",
-    "shrink": "Punguza ukubwa",
+    "shrink": "Punguza ukubwa, pakia haraka zaidi",
     "shrinking": "Inapunguza…",
     "shrinkingPercent": "Inapunguza… {{percent}}%",
     "shrinkHint": "Faili kubwa ({{size}}): lipunguze kwanza na litapakiwa haraka zaidi.",

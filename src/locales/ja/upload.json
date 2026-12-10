@@ -229,7 +229,7 @@
     "proceed": "サムネイルへ進む",
     "replace": "動画を差し替え",
     "editVideo": "この動画を編集",
-    "shrink": "サイズを小さくする",
+    "shrink": "小さくして速くアップロード",
     "shrinking": "小さくしています…",
     "shrinkingPercent": "小さくしています… {{percent}}%",
     "shrinkHint": "大きなファイル（{{size}}）です。先に小さくすると、アップロードがずっと速くなります。",

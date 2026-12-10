@@ -756,7 +756,9 @@ describe('upload step 1: make it smaller', () => {
     m.encode = vi.fn(async () => ({ file: small, encoded: true, originalSize: 40 * MB, engine: 'gpu' }))
     const { user, file } = await pick()
     await user.click(shrinkButton())
-    expect(m.encode).toHaveBeenCalledWith(expect.objectContaining({ file }))
+    // 3Speak plays 1080p at most: a 4K phone video is capped there, which also
+    // keeps the encoder inside a phone's memory.
+    expect(m.encode).toHaveBeenCalledWith(expect.objectContaining({ file, resolution: '1080' }))
     await waitFor(() => expect(m.calls.setVideoFile).toHaveBeenLastCalledWith(small))
     expect(m.calls.clearVideoSelection).toHaveBeenCalled()
     expect(toastMessages(toast.success)).toContain('Your video is smaller now: 40 MB → 8 MB.')
@@ -773,7 +775,7 @@ describe('upload step 1: make it smaller', () => {
     expect(shrinkButton()).toHaveTextContent('Making it smaller… 42%')
     await act(async () => finish({ file, encoded: false, originalSize: file.size }))
     await waitFor(() => expect(shrinkButton()).not.toHaveTextContent('Making'))
-    expect(shrinkButton()).toHaveTextContent('Make it smaller')
+    expect(shrinkButton()).toHaveTextContent('Make it smaller to upload faster')
     expect(shrinkButton()).toBeEnabled()
   })
 
@@ -801,10 +803,13 @@ describe('upload step 1: make it smaller', () => {
   it('suggests it for a file of 250 MB or more only', async () => {
     const first = await pick(video('big.mp4', 'video/mp4', 300 * MB))
     expect(screen.getByText('Big file (300 MB): make it smaller first and it uploads much faster.')).toBeInTheDocument()
+    // Hint and button share the highlighted box
+    expect(shrinkButton().closest('.upload-shrink')).toHaveClass('is-big')
     first.unmount()
     await pick(video('small.mp4', 'video/mp4', 40 * MB))
     expect(screen.queryByText(/^Big file/)).toBeNull()
     expect(shrinkButton()).toBeInTheDocument()
+    expect(shrinkButton().closest('.upload-shrink')).not.toHaveClass('is-big')
   })
 
   it('leaving the page closes the encoder', async () => {

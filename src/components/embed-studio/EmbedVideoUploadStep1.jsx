@@ -446,6 +446,9 @@ function EmbedVideoUploadStep1() {
     setShrink({ progress: null });
     openEncoder({
       file: original,
+      // 3Speak plays 1080p at most, and on a phone a 4K original is what runs
+      // the encoder out of memory (it needs about three times as much).
+      resolution: '1080',
       signal: ctrl.signal,
       onProgress: ({ progress }) => setShrink({ progress }),
     })
@@ -634,12 +637,28 @@ function EmbedVideoUploadStep1() {
                     <Icon name="cloud_upload" size={18} />
                     <span>{t("upload.select.backgroundInfo")}</span>
                   </div>
-                  {videoFile.size >= SHRINK_HINT_BYTES && (
-                    <div className="upload-info-note upload-shrink-hint">
-                      <Icon name="close_fullscreen" size={18} />
-                      <span>{t("upload.select.shrinkHint", { size: formatSize(videoFile.size, i18n?.language) })}</span>
-                    </div>
-                  )}
+                  {/* "Make it smaller" gets a row of its own in the brand cyan, not a grey
+                      button among the others: for a big file it is the quickest win on
+                      this screen, so there the hint and the button share one box. */}
+                  <div className={`upload-shrink${videoFile.size >= SHRINK_HINT_BYTES ? " is-big" : ""}`}>
+                    {videoFile.size >= SHRINK_HINT_BYTES && (
+                      <p className="upload-shrink-hint">
+                        <Icon name="close_fullscreen" size={18} />
+                        <span>{t("upload.select.shrinkHint", { size: formatSize(videoFile.size, i18n?.language) })}</span>
+                      </p>
+                    )}
+                    <Button
+                      variant="cyan"
+                      size={44}
+                      icon="close_fullscreen"
+                      className="upload-shrink-btn"
+                      onClick={shrinkVideo}
+                      disabled={!!shrink || loading}
+                      loading={!!shrink}
+                    >
+                      {shrinkLabel}
+                    </Button>
+                  </div>
 
                   {faultsAllowed && (
                     <div className="upload-fault-panel v2-admin" onClick={(e) => e.stopPropagation()}>
@@ -710,17 +729,6 @@ function EmbedVideoUploadStep1() {
                   <div className="button-group button-group--row">
                     <Button variant="secondary" size={44} icon="swap_horiz" onClick={openPicker}>
                       {t("upload.select.replace")}
-                    </Button>
-                    <Button
-                      variant="secondary"
-                      size={44}
-                      icon="close_fullscreen"
-                      className="upload-shrink-btn"
-                      onClick={shrinkVideo}
-                      disabled={!!shrink || loading}
-                      loading={!!shrink}
-                    >
-                      {shrinkLabel}
                     </Button>
                     {/* Open the picked clip in the editor, already on the timeline: a Short
                         in the shorts editor, a normal video as a landscape project (up to

@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.275',
+    category: 'upload',
+    date: '2026-12-10',
+    summary: "\"Make it smaller to upload faster\" now stands out on the upload page, and big phone videos no longer fail when shrinking.",
+  },
+  {
     version: '2.0.274',
     category: 'upload',
     date: '2026-12-09',

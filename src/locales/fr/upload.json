@@ -229,7 +229,7 @@
     "proceed": "Passer aux miniatures",
     "replace": "Remplacer la vidéo",
     "editVideo": "Modifier cette vidéo",
-    "shrink": "Réduire la taille",
+    "shrink": "Réduire pour mettre en ligne plus vite",
     "shrinking": "Réduction en cours…",
     "shrinkingPercent": "Réduction en cours… {{percent}} %",
     "shrinkHint": "Fichier volumineux ({{size}}) : réduisez-le d'abord, il sera mis en ligne bien plus vite.",

@@ -232,7 +232,7 @@
     "proceed": "Proceed to Thumbnails",
     "replace": "Replace Video",
     "editVideo": "Edit this video",
-    "shrink": "Make it smaller",
+    "shrink": "Make it smaller to upload faster",
     "shrinking": "Making it smaller…",
     "shrinkingPercent": "Making it smaller… {{percent}}%",
     "shrinkHint": "Big file ({{size}}): make it smaller first and it uploads much faster.",

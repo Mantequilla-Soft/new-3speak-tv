@@ -229,7 +229,7 @@
     "proceed": "Weiter zu den Thumbnails",
     "replace": "Video ersetzen",
     "editVideo": "Dieses Video bearbeiten",
-    "shrink": "Verkleinern",
+    "shrink": "Verkleinern und schneller hochladen",
     "shrinking": "Wird verkleinert…",
     "shrinkingPercent": "Wird verkleinert… {{percent}}%",
     "shrinkHint": "Große Datei ({{size}}): Verkleinere sie zuerst, dann lädt sie viel schneller hoch.",

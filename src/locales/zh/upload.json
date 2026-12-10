@@ -229,7 +229,7 @@
     "proceed": "下一步：缩略图",
     "replace": "更换视频",
     "editVideo": "编辑此视频",
-    "shrink": "缩小文件",
+    "shrink": "缩小文件，上传更快",
     "shrinking": "正在缩小…",
     "shrinkingPercent": "正在缩小… {{percent}}%",
     "shrinkHint": "文件较大（{{size}}）：先缩小再上传，速度会快很多。",
