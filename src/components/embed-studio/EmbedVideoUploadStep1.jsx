@@ -27,10 +27,23 @@ import usePublishQuota from '../../hooks/usePublishQuota';
 import { usePremiumStatus } from '../../hooks/usePremiumStatus';
 import { landscapeEditorAllowed } from '../../utils/editorFormat';
 import ProLockBadge from '../ProUpsell/ProLockBadge';
+import { openEncoder } from '../../lib/simpleencode';
 
 // Every toast from this module is headed "Upload"; the message becomes the
 // line under it. See utils/toast.js.
 const toast = toastIn('Upload');
+
+// Above this a picked file gets a hint to make it smaller before uploading.
+const SHRINK_HINT_BYTES = 250 * 1024 * 1024;
+
+// "12.3 MB" / "1.4 GB" in the reader's language.
+const formatSize = (bytes, lang) => {
+  const gb = bytes >= 1024 ** 3;
+  return new Intl.NumberFormat(lang || undefined, {
+    style: 'unit', unit: gb ? 'gigabyte' : 'megabyte', unitDisplay: 'short',
+    maximumFractionDigits: gb || bytes < 100 * 1024 ** 2 ? 1 : 0,
+  }).format(bytes / (gb ? 1024 ** 3 : 1024 ** 2));
+};
 
 // The ?from= values that say what is posted (EmbedStudioPage reads them).
 const TYPE_PARAMS = ['video', 'shorts', 'stories', 'story'];
@@ -204,6 +217,19 @@ function EmbedVideoUploadStep1() {
   };
 
   const videoInputRef = useRef(null);
+  // 🗜️ "Make it smaller": Simple Encode (simpleencode.3speak.tv) opens in a popup
+  // (on phones and tablets a full-screen layer on this page: a new tab there made
+  // Firefox for Android delete the picked file) with the picked file, encodes it
+  // on the user's own device and hands the
+  // smaller MP4 back, which then replaces the pick. Nothing is uploaded yet at
+  // this step, so the smaller file is what goes up. null = not running, else
+  // { progress } (0..1 or null while it starts).
+  const [shrink, setShrink] = useState(null);
+  const shrinkAbort = useRef(null);
+  const pickedRef = useRef(videoFile);
+  useEffect(() => { pickedRef.current = videoFile; }, [videoFile]);
+  // Leaving the page closes the popup.
+  useEffect(() => () => shrinkAbort.current?.abort(), []);
   const videoPreviewUrl = useMemo(() => videoFile ? URL.createObjectURL(videoFile) : null, [videoFile]);
 
   // Reset the "can't preview" flag whenever a new file is chosen.
@@ -412,6 +438,50 @@ function EmbedVideoUploadStep1() {
     navigate("/embed-studio/thumbnail");
   };
 
+  // Must run straight from the click (no await before openEncoder), or the
+  // browser blocks the popup.
+  const shrinkVideo = () => {
+    if (!videoFile || shrink) return;
+    const original = videoFile;
+    const ctrl = new AbortController();
+    shrinkAbort.current = ctrl;
+    setShrink({ progress: null });
+    openEncoder({
+      file: original,
+      // 3Speak plays 1080p at most, and on a phone a 4K original is what runs
+      // the encoder out of memory (it needs about three times as much).
+      resolution: '1080',
+      signal: ctrl.signal,
+      onProgress: ({ progress }) => setShrink({ progress }),
+    })
+      .then(async ({ file, encoded }) => {
+        // Another file was picked meanwhile: that one stays.
+        if (pickedRef.current !== original) return;
+        if (!encoded) { toast(t('upload.select.shrinkKept')); return; }
+        await processVideoFile(file);
+        toast.success(t('upload.select.shrinkDone', {
+          before: formatSize(original.size, i18n?.language),
+          after: formatSize(file.size, i18n?.language),
+        }));
+      })
+      .catch((err) => {
+        if (err?.code === 'popup_blocked') toast.error(t('upload.select.shrinkPopupBlocked'));
+        else if (!['closed', 'cancelled', 'aborted'].includes(err?.code)) {
+          console.error('Simple Encode failed', err);
+          toast.error(t('upload.select.shrinkFailed'));
+        }
+      })
+      .finally(() => {
+        if (shrinkAbort.current === ctrl) shrinkAbort.current = null;
+        setShrink(null);
+      });
+  };
+  const shrinkLabel = !shrink
+    ? t('upload.select.shrink')
+    : Number.isFinite(shrink.progress)
+      ? t('upload.select.shrinkingPercent', { percent: Math.floor(shrink.progress * 100) })
+      : t('upload.select.shrinking');
+
   // Rendered above and below the picker from this one object. No Back: this is
   // the first step. Proceed waits for a processed file.
   const actions = {
@@ -568,6 +638,28 @@ function EmbedVideoUploadStep1() {
                   <div className="upload-info-note">
                     <Icon name="cloud_upload" size={18} />
                     <span>{t("upload.select.backgroundInfo")}</span>
+                  </div>
+                  {/* "Make it smaller" gets a row of its own in the brand cyan, not a grey
+                      button among the others: for a big file it is the quickest win on
+                      this screen, so there the hint and the button share one box. */}
+                  <div className={`upload-shrink${videoFile.size >= SHRINK_HINT_BYTES ? " is-big" : ""}`}>
+                    {videoFile.size >= SHRINK_HINT_BYTES && (
+                      <p className="upload-shrink-hint">
+                        <Icon name="close_fullscreen" size={18} />
+                        <span>{t("upload.select.shrinkHint", { size: formatSize(videoFile.size, i18n?.language) })}</span>
+                      </p>
+                    )}
+                    <Button
+                      variant="cyan"
+                      size={44}
+                      icon="close_fullscreen"
+                      className="upload-shrink-btn"
+                      onClick={shrinkVideo}
+                      disabled={!!shrink || loading}
+                      loading={!!shrink}
+                    >
+                      {shrinkLabel}
+                    </Button>
                   </div>
 
                   {faultsAllowed && (

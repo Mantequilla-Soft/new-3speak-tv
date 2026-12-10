@@ -274,6 +274,36 @@
 
   .button-group--row { margin-top: 4px; }
 
+  // "Make it smaller": its own row in the brand cyan. For a big file the hint
+  // and the button share one flat cyan-tinted box.
+  .upload-shrink {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    align-self: stretch;
+
+    @include v2.mobile { .v2-btn { width: 100%; } }
+
+    &.is-big {
+      padding: 12px;
+      border-radius: var(--r-md);
+      border: 1px solid color-mix(in srgb, var(--cyan) 45%, transparent);
+      background: color-mix(in srgb, var(--cyan) 10%, var(--bg));
+    }
+  }
+
+  .upload-shrink-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    @include v2.text(meta);
+    line-height: 1.45;
+    color: var(--text);
+    .material-symbols-rounded { color: var(--cyan); flex: none; }
+  }
+
   .yt-import-entry {
     margin-top: 2px;
     @include v2.mobile { width: 100%; }
