@@ -770,7 +770,6 @@ function App() {
       <Suspense fallback={null}>
         <Routes>
           <Route path="/callback" element={<ManteAuthCallback />} />
-          <Route path="/onboard" element={<Onboard />} />
         </Routes>
       </Suspense>
     );
@@ -907,6 +906,8 @@ function App() {
               <Route path="/login" element={<LoginRedirect openLoginModal={openLoginModal} />} />
               <Route path="/auth/login" element={<LoginRedirect openLoginModal={openLoginModal} />} />
               <Route path="/callback" element={<ManteAuthCallback />} />
+              {/* Links from the ingest service: a Nostr or partner uploader gets a Hive account (page/Onboard). */}
+              <Route path="/onboard" element={<Onboard />} />
               {/* <Route path="/email" element={<Email/>} />  */}
               {/* Legacy /studio retired — redirect to the embed-studio non-short uploader.
                   The embed-studio defaults to non-short mode when no ?from=stories|shorts

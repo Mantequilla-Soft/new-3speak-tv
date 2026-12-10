@@ -79,3 +79,16 @@ describe('Onboard', () => {
     expect(await screen.findByText(/linked to @carol/)).toBeInTheDocument()
   })
 })
+
+// The route must be in the MAIN route table: the popup-only table near the top
+// of App() renders for /callback?state=popup alone, so a route there is never
+// reached (it shipped that way once and /onboard showed the 404 page).
+describe('/onboard route', () => {
+  it('is in the main app routes, not the login-popup ones', async () => {
+    const fs = await import('node:fs')
+    const src = fs.readFileSync(`${process.cwd()}/src/App.jsx`, 'utf8')
+    const route = '<Route path="/onboard" element={<Onboard />} />'
+    expect(src.split(route).length - 1).toBe(1)
+    expect(src.indexOf(route)).toBeGreaterThan(src.indexOf('<HangoutContextProvider'))
+  })
+})
