@@ -52,6 +52,9 @@ const GATEWAYS = (process.env.OG_VIDEO_GATEWAYS || 'https://ipfs-3speak.b-cdn.ne
 // - X: it only plays inline through an approved twitter:player iframe.
 // - WhatsApp: it downloads og:video as if it were the preview image, fails,
 //   and then shows NO preview at all, not even the title (tested 2026-10-02).
+// - Nostr apps (Amethyst plays any media og:video inline): owner 2026-12-10,
+//   Nostr apps get no video file, not even the teaser. They show 3Speak videos
+//   through our embed player only, the one place ads can play.
 const VIDEO_BOTS = (process.env.OG_VIDEO_BOTS || 'Discordbot,TelegramBot')
   .split(',')
   .map((s) => s.trim().toLowerCase())

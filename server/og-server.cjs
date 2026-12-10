@@ -103,7 +103,10 @@ function isBot(userAgent) {
 // Apps that only draw a link preview. A link to a deleted video still gets the
 // generic 3Speak card for them (a 404 would leave the chat with a bare URL);
 // search engines and AI crawlers get a real 404 instead, see sendMissing().
-const LINK_PREVIEW_BOTS = /facebookexternalhit|facebot|twitterbot|discordbot|telegrambot|whatsapp|linkedinbot|slackbot|embedly|pinterest|vkshare|bluesky|cardyb|mastodon|iframely|redditbot|summalybot|misskey|lemmy|mbin|friendica|pleroma|akkoma|synapse|zulipurlpreview|mattermost|january|amethyst|snort|wordpress|ghost\/|discourse|skypeuripreview/i;
+// Nostr apps: Amethyst and Snort name themselves, Damus sends "Damus/<v>",
+// Nostur a bare "Mozilla/5.0" (no browser sends just that), Android apps
+// built on OkHttp "okhttp/<v>".
+const LINK_PREVIEW_BOTS = /facebookexternalhit|facebot|twitterbot|discordbot|telegrambot|whatsapp|linkedinbot|slackbot|embedly|pinterest|vkshare|bluesky|cardyb|mastodon|iframely|redditbot|summalybot|misskey|lemmy|mbin|friendica|pleroma|akkoma|synapse|zulipurlpreview|mattermost|january|amethyst|snort|damus\/|okhttp\/|^mozilla\/5\.0$|wordpress|ghost\/|discourse|skypeuripreview/i;
 
 // A valid Hive account name. Anything else cannot own a video, so a URL naming
 // it is missing without asking anyone.
