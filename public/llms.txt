@@ -25,6 +25,10 @@ Rewards are paid in HIVE and HBD (Hive Backed Dollars), the native assets of the
 - [Creator leaderboard](https://3speak.tv/leaderboard)
 - [Advertise](https://3speak.tv/advertise): video, banner and ticker ads, paid in HBD or HIVE
 
+## For AI assistants
+
+- [3Speak MCP server](https://mcp.3speak.tv/): lets ChatGPT, Claude and other MCP clients search and watch 3Speak videos. Endpoint: https://mcp.3speak.tv/mcp (no sign-in needed to browse; sign in with Hive to see your own uploads and feed)
+
 ## URL patterns
 
 - Video: https://3speak.tv/watch?v=<username>/<permlink>
