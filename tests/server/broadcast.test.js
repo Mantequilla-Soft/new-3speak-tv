@@ -191,7 +191,7 @@ const APPKEY_CASES = [
   ['/api/broadcast', { username: 'bob', operations: [vote('bob', 'alice')] }],
   ['/api/ads/opt-out-signature', { username: 'bob', adsEnabled: true, communitySharePct: 50 }],
   ['/api/ads/viewer-signature', { username: 'bob', rewardsEnabled: true }],
-  ['/api/snapie-chat/sign-challenge', { username: 'bob', challenge: '0b0e2b5e-9f3a-4c56-8d1e-2f4a6b8c0d1e' }],
+  ['/api/snapie-chat/session', { username: 'bob' }],
   ['/api/openpods/sign-challenge', { username: 'bob', challenge: 'hivehangouts:bob:1:ab' }],
 ]
 

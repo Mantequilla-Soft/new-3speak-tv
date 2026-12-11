@@ -1195,6 +1195,7 @@ app.post('/api/manteauth/logout', baseLimiter, (req, res) => {
 // away on a rejection, so an outage must not look like one.
 async function verifyHiveSignerTokenDetailed(token) {
   if (!token) return { rejected: true }
+  if (!hiveSignerAppAllowed(token)) return { rejected: true }
   const ctrl = new AbortController()
   const t = setTimeout(() => ctrl.abort(), 4000)
   try {
@@ -1216,6 +1217,43 @@ async function verifyHiveSignerTokenDetailed(token) {
   } finally {
     clearTimeout(t)
   }
+}
+
+// The app a HiveSigner token was issued for. HiveSigner tokens are base64url
+// JSON: { signed_message: { type, app }, authors, timestamp, signatures }.
+// hivesigner.com/api/me confirms the signature and the account, but answers
+// for a token of ANY app, so the app is checked here.
+function hiveSignerTokenApp(token) {
+  try {
+    const json = JSON.parse(Buffer.from(String(token), 'base64url').toString('utf8'))
+    const app = json?.signed_message?.app
+    return typeof app === 'string' ? app : null
+  } catch {
+    return null
+  }
+}
+
+// Which HiveSigner apps count as 3Speak (comma list), and whether a token of
+// another app is refused ('enforce') or only logged ('log', the default until
+// the logs show which apps real sessions carry).
+const HIVESIGNER_APPS = new Set(
+  String(process.env.HIVESIGNER_APPS || process.env.VITE_HIVESIGNER_APP || '')
+    .split(',').map((a) => a.trim().toLowerCase()).filter(Boolean)
+)
+const HIVESIGNER_APP_CHECK = String(process.env.HIVESIGNER_APP_CHECK || 'log').trim().toLowerCase()
+const hsAppLogged = new Set()
+
+// true when the token may be used here. Logs each foreign app once.
+function hiveSignerAppAllowed(token) {
+  const app = hiveSignerTokenApp(token)
+  const ours = !!app && HIVESIGNER_APPS.has(app.toLowerCase())
+  if (ours) return true
+  const label = app ? app.slice(0, 64) : '(none)'
+  if (!hsAppLogged.has(label)) {
+    hsAppLogged.add(label)
+    console.warn(`[hivesigner] token issued for app ${JSON.stringify(label)}, not ours (${HIVESIGNER_APP_CHECK})`)
+  }
+  return HIVESIGNER_APP_CHECK !== 'enforce' || HIVESIGNER_APPS.size === 0
 }
 
 // The Hive username a HiveSigner token belongs to, or null on any failure.
@@ -1963,29 +2001,60 @@ app.post('/api/openpods/announce', announceLimiter, async (req, res) => {
   return res.json({ ok: false, reason: 'broadcast_failed' })
 })
 
-// POST /api/snapie-chat/sign-challenge — Snapie chat challenges are bare UUIDv4s.
-// Validating the UUID shape keeps this from signing arbitrary bytes (no tx replay).
+// POST /api/snapie-chat/session — chat sign-in through @threespeak.
+//
+// The server runs the whole Snapie sign-in for the session's own account: it
+// asks Snapie for a challenge for THAT name, signs it with @threespeak's posting
+// key (accepted because the user granted @threespeak posting authority) and
+// hands the browser only the resulting chat session. The browser never gets a
+// signature, so it cannot use one for a challenge issued to anybody else.
+// Snapie challenges are bare UUIDv4s; anything else is refused.
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-app.post('/api/snapie-chat/sign-challenge', signChallengeLimiter, async (req, res) => {
+const SNAPIE_CHAT_URL = (process.env.SNAPIE_CHAT_URL || 'https://snapie.io').replace(/\/+$/, '')
+app.post('/api/snapie-chat/session', signChallengeLimiter, async (req, res) => {
   try {
     if (!POSTING_WIF) return res.status(500).json({ error: 'Server is not configured' })
     const hiveUsername = await resolveDelegatedSignUser(req, res)
     if (!hiveUsername) return res.status(401).json({ error: 'Unauthorized' })
-
-    const challenge = typeof req.body?.challenge === 'string' ? req.body.challenge.trim() : ''
-    if (!UUID_RE.test(challenge)) {
-      return res.status(400).json({ error: 'Invalid challenge' })
-    }
     if (!(await hasThreespeakPostingGrant(hiveUsername))) {
       return res.status(403).json({ error: 'Authorization required' })
     }
 
+    const snapie = async (path, body) => {
+      const r = await fetch(`${SNAPIE_CHAT_URL}/api/chat/auth/${path}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(10000),
+      })
+      const data = await r.json().catch(() => ({}))
+      return { ok: r.ok, status: r.status, data }
+    }
+
+    const ch = await snapie('challenge', { username: hiveUsername })
+    const challenge = typeof ch.data?.challenge === 'string' ? ch.data.challenge.trim() : ''
+    if (!ch.ok || !UUID_RE.test(challenge)) {
+      console.error(`[snapie-chat] challenge for @${hiveUsername} refused: HTTP ${ch.status}`)
+      return res.status(502).json({ error: 'Chat sign-in failed' })
+    }
     const signature = PrivateKey.fromString(POSTING_WIF).sign(cryptoUtils.sha256(challenge)).toString()
-    return res.json({ success: true, signature, username: hiveUsername })
+    const vr = await snapie('verify', { username: hiveUsername, challenge, signature })
+    if (!vr.ok || typeof vr.data?.token !== 'string' || !vr.data.token) {
+      console.error(`[snapie-chat] verify for @${hiveUsername} refused: HTTP ${vr.status}`)
+      return res.status(502).json({ error: 'Chat sign-in failed' })
+    }
+    return res.json({ token: vr.data.token, username: hiveUsername })
   } catch (err) {
-    console.error('Snapie-chat sign-challenge error:', err.message)
-    res.status(500).json({ error: 'Signing failed' })
+    console.error('Snapie-chat session error:', err.message)
+    res.status(502).json({ error: 'Chat sign-in failed' })
   }
+})
+
+// The old route signed a challenge the browser brought, without knowing whose
+// sign-in it was for. Retired: open pages built before the change get a clear
+// refusal and fall back to a wallet signature.
+app.post('/api/snapie-chat/sign-challenge', (req, res) => {
+  res.status(410).json({ error: 'Retired: use /api/snapie-chat/session' })
 })
 
 // POST /api/snapie-chat/butrauth-session — chat sign-in for ButrAuth logins.
@@ -2001,7 +2070,6 @@ app.post('/api/snapie-chat/sign-challenge', signChallengeLimiter, async (req, re
 // under the new Hive name is what moves their warm-up conversations onto it.
 //
 // 404 `not_enabled` while Snapie has not switched ButrAuth sign-in on.
-const SNAPIE_CHAT_URL = (process.env.SNAPIE_CHAT_URL || 'https://snapie.io').replace(/\/+$/, '')
 app.post('/api/snapie-chat/butrauth-session', signChallengeLimiter, async (req, res) => {
   try {
     const session = await resolveButrSession(req, res)

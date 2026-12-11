@@ -3,7 +3,7 @@
 // tokens, the delegated signers, and the gated-video guest list.
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest'
 import crypto from 'node:crypto'
-import { startApi } from './helpers/server.js'
+import { startApi, configuredEnv } from './helpers/server.js'
 import {
   hiveAccount, accounts, userKey, serviceKey, walletSession, signChallenge, signerOf, cryptoUtils, Signature,
 } from './helpers/hive.js'
@@ -191,6 +191,41 @@ describe('wallet login', () => {
   })
 })
 
+// HiveSigner tokens are base64url JSON naming the app they were issued for.
+const hsToken = (app) => Buffer.from(JSON.stringify({
+  signed_message: { type: 'posting', app }, authors: ['bob'], timestamp: 1, signatures: ['x'],
+})).toString('base64url')
+
+describe('HiveSigner tokens of other apps', () => {
+  let strict
+  beforeAll(async () => {
+    strict = await startApi({ env: { ...configuredEnv(), HIVESIGNER_APPS: '3speak.app', HIVESIGNER_APP_CHECK: 'enforce' }, fixtures: FIXTURES })
+  })
+  afterAll(async () => { await strict?.stop() })
+  const me = { ...FIXTURES, fetch: [{ url: 'https://hivesigner.com/api/me', method: 'POST', json: { name: 'bob' } }] }
+
+  it('enforced: a token issued for another app is refused before HiveSigner is asked', async () => {
+    strict.setFixtures(me)
+    const r = await strict.request('/api/auth/hivesigner/session', { method: 'POST', json: {}, headers: { Authorization: `Bearer ${hsToken('other.app')}` } })
+    expect(r.status).toBe(401)
+    const r2 = await strict.request('/api/auth/hivesigner/session', { method: 'POST', json: {}, headers: { Authorization: 'Bearer not-a-token' } })
+    expect(r2.status).toBe(401)
+  })
+
+  it('enforced: a token issued for 3Speak still works', async () => {
+    strict.setFixtures(me)
+    const r = await strict.request('/api/auth/hivesigner/session', { method: 'POST', json: {}, headers: { Authorization: `Bearer ${hsToken('3speak.app')}` } })
+    expect(r.status).toBe(200)
+    expect(r.body).toEqual({ success: true, username: 'bob' })
+  })
+
+  it("log mode (the default): another app's token is only logged", async () => {
+    api.setFixtures(me)
+    const r = await post('/api/auth/hivesigner/session', {}, { headers: { Authorization: `Bearer ${hsToken('other.app')}` } })
+    expect(r.status).toBe(200)
+  })
+})
+
 describe('HiveSigner session', () => {
   it('a token HiveSigner confirms opens a wallet session for its owner', async () => {
     api.setFixtures({ ...FIXTURES, fetch: [{ url: 'https://hivesigner.com/api/me', method: 'POST', json: { name: 'bob' } }] })
@@ -361,14 +396,46 @@ describe('delegated signers', () => {
     expect(noGrant.body).toEqual({ error: 'Authorization required' })
   })
 
-  it('Snapie chat: signs only a UUID', async () => {
-    const challenge = crypto.randomUUID()
-    const r = await post('/api/snapie-chat/sign-challenge', { challenge }, as('alice'))
-    expect(r.status).toBe(200)
-    expect(signerOf(r.body.signature, challenge)).toBe(servicePublic)
-    const bad = await post('/api/snapie-chat/sign-challenge', { challenge: 'deadbeef' }, as('alice'))
-    expect(bad.status).toBe(400)
-    expect(bad.body).toEqual({ error: 'Invalid challenge' })
+  describe('Snapie chat session', () => {
+    const SNAPIE = () => api.env.SNAPIE_CHAT_URL
+    // The server asks Snapie for a challenge for the SESSION's name, signs that
+    // and hands back only the chat session. The verify fixture matches only the
+    // exact signature of that challenge by the service key.
+    const snapieFixtures = (user, challenge, extra = {}) => [
+      { url: `${SNAPIE()}/api/chat/auth/challenge`, method: 'POST', body: { username: user }, json: { challenge }, ...extra.challenge },
+      {
+        url: `${SNAPIE()}/api/chat/auth/verify`, method: 'POST',
+        body: { username: user, challenge, signature: serviceKey.sign(cryptoUtils.sha256(challenge)).toString() },
+        json: { token: `chat-${user}` },
+      },
+    ]
+
+    it("signs in the session's own account and returns only the session", async () => {
+      const challenge = crypto.randomUUID()
+      api.setFixtures({ ...FIXTURES, fetch: snapieFixtures('alice', challenge) })
+      const r = await post('/api/snapie-chat/session', { username: 'mallory' }, as('alice'))
+      expect(r.status).toBe(200)
+      expect(r.body).toEqual({ token: 'chat-alice', username: 'alice' })
+    })
+
+    it('refuses an account without the @threespeak grant', async () => {
+      const r = await post('/api/snapie-chat/session', {}, as('carol'))
+      expect(r.status).toBe(403)
+      expect(r.body).toEqual({ error: 'Authorization required' })
+    })
+
+    it('signs nothing but a UUID challenge', async () => {
+      api.setFixtures({ ...FIXTURES, fetch: snapieFixtures('alice', 'deadbeef') })
+      const r = await post('/api/snapie-chat/session', {}, as('alice'))
+      expect(r.status).toBe(502)
+      expect(r.body).toEqual({ error: 'Chat sign-in failed' })
+    })
+
+    it('the old signing route is retired', async () => {
+      const r = await post('/api/snapie-chat/sign-challenge', { challenge: crypto.randomUUID() }, as('alice'))
+      expect(r.status).toBe(410)
+      expect(r.body.signature).toBeUndefined()
+    })
   })
 
   it('ad preferences: builds the message itself and validates the inputs', async () => {
