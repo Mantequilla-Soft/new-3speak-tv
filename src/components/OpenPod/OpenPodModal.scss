@@ -139,9 +139,9 @@
     @include rail.rail-sidebar($right: 0.6rem, $bottom: 1rem);
     right: auto;              // the SDK sets the side
     gap: 0.35rem;             // tighter than the shorts feed
-    // Guaranteed clearance from the Android gesture bar, which reports no
-    // safe-area inset — see the SDK rule this mirrors.
-    bottom: max(3.75rem, calc(0.75rem + env(safe-area-inset-bottom, 0px)));
+    // Close to the bottom edge (the SDK rule this mirrors): the browser ends
+    // above Android's navigation bar, and full screen hides it.
+    bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
   }
   .hh-studio__rail--left { left: 0.6rem; }
   .hh-studio__rail--right { right: 0.6rem; }
@@ -168,8 +168,11 @@
     &::before { left: 5px; top: 5px; bottom: 5px; width: 3px; }
   }
   .hh-studio__body--mobile .hh-studio__frame { border-radius: 0; }
+  // The audio room's 16px / 20px padding (hh.room) framed the phone studio's
+  // picture in a black border: the phone studio is edge to edge.
+  .hh-room--standalone:has(.hh-studio__body--mobile) { padding: 0; }
   .hh-studio__body--mobile .hh-studio__preview-tag {
-    inset: auto auto max(3.75rem, calc(0.75rem + env(safe-area-inset-bottom, 0px))) 50%;
+    inset: auto auto max(0.75rem, env(safe-area-inset-bottom, 0px)) 50%;
     transform: translateX(-50%);
   }
   .hh-studio__body--mobile .hh-studio__boost-goal.hh-boost-goal--pos-top,

@@ -1,0 +1,24 @@
+{
+  "title": "Veröffentliche dein Video auf 3Speak",
+  "loading": "Wird geladen…",
+  "introNostr": "Du hast ein Video aus einer Nostr-App hochgeladen. 3Speak hostet es kostenlos. Um es zu veröffentlichen, verbinde ein Hive-Konto: Wir können eins für dich erstellen, oder du verknüpfst dein bestehendes.",
+  "introPartner": "Du hast ein Video auf {{partner}} hochgeladen. 3Speak hostet es kostenlos. Um es zu veröffentlichen, verbinde ein Hive-Konto: Wir können eins für dich erstellen, oder du verknüpfst dein bestehendes.",
+  "upload": "Dein Upload: {{title}}",
+  "heldUntil": "Wir bewahren deinen Upload bis {{date}} auf.",
+  "nostrHint": "Melde dich mit demselben Nostr-Schlüssel an, mit dem du hochgeladen hast.",
+  "linkOnly": "Neue Konten sind für diese Seite gerade nicht verfügbar. Du kannst ein bestehendes Hive-Konto verknüpfen.",
+  "consent": "Mir ist klar, dass meine Videos zu öffentlichen Beiträgen auf Hive werden und dort bleiben. Wenn ich den Originalbeitrag auf {{source}} lösche, werden sie nicht von Hive entfernt.",
+  "continue": "Weiter",
+  "working": "Dein Konto wird verknüpft…",
+  "alreadyLinked": "Diese Identität ist bereits mit einem Hive-Konto verknüpft. Dein Upload wird damit veröffentlicht.",
+  "done": "Fertig! Dein Video wird verarbeitet und als @{{account}} veröffentlicht.",
+  "doneNoUpload": "Fertig! Deine Identität ist jetzt mit @{{account}} verknüpft. Deine nächsten Uploads werden sofort veröffentlicht.",
+  "errors": {
+    "linkInvalid": "Dieser Link ist abgelaufen oder wurde schon benutzt. Lade erneut aus deiner App hoch, um einen neuen zu bekommen.",
+    "unavailable": "Die Kontoeinrichtung ist gerade nicht verfügbar. Bitte versuche es später noch einmal.",
+    "keyMismatch": "Du hast dich mit einem anderen Nostr-Schlüssel angemeldet als dem, mit dem du hochgeladen hast. Melde dich erneut mit demselben Schlüssel an.",
+    "noAccount": "Du hast noch kein Hive-Konto. Erstelle eins im Anmeldefenster und öffne dann diesen Link erneut.",
+    "identityLinked": "Diese Identität ist bereits mit einem anderen Hive-Konto verknüpft.",
+    "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+  }
+}

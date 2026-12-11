@@ -120,7 +120,10 @@ const ManteAuthCallback = () => {
           // getOperationUser() — putting a handle there would have every
           // broadcast try to post as an account that does not exist, which is
           // exactly the failure the null hiveUsername is designed to prevent.
-          if (isPopup) return finishPopup({ handle: data.handle, incubation: true })
+          if (isPopup) return finishPopup({ handle: data.handle, incubation: true, onboarding: data.onboarding })
+          if (data.onboarding) {
+            try { sessionStorage.setItem('onboard_result', JSON.stringify(data.onboarding)) } catch { /* ignore */ }
+          }
 
           // Writes the handle key and clears user_id itself, so the store and
           // localStorage cannot disagree about which kind of session this is.
@@ -133,7 +136,11 @@ const ManteAuthCallback = () => {
         localStorage.setItem("user_id", data.username)
         localStorage.removeItem("incubation_handle")
 
-        if (isPopup) return finishPopup({ username: data.username })
+        if (isPopup) return finishPopup({ username: data.username, onboarding: data.onboarding })
+        // Full-page flow from /onboard: leave the result for that page to show.
+        if (data.onboarding) {
+          try { sessionStorage.setItem('onboard_result', JSON.stringify(data.onboarding)) } catch { /* ignore */ }
+        }
 
         setUser(data.username)
         toast.success(t('auth.manteCallback.loggedInAs', { username: data.username }))

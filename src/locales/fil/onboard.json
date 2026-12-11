@@ -1,0 +1,24 @@
+{
+  "title": "I-publish ang video mo sa 3Speak",
+  "loading": "Naglo-load…",
+  "introNostr": "Nag-upload ka ng video mula sa isang Nostr app. Libre itong hino-host ng 3Speak. Para i-publish ito, ikonekta ang isang Hive account: puwede kaming gumawa ng isa para sa iyo, o i-link mo ang account na mayroon ka na.",
+  "introPartner": "Nag-upload ka ng video sa {{partner}}. Libre itong hino-host ng 3Speak. Para i-publish ito, ikonekta ang isang Hive account: puwede kaming gumawa ng isa para sa iyo, o i-link mo ang account na mayroon ka na.",
+  "upload": "Ang upload mo: {{title}}",
+  "heldUntil": "Itatago namin ang upload mo hanggang {{date}}.",
+  "nostrHint": "Mag-sign in gamit ang parehong Nostr key na ginamit mo sa pag-upload.",
+  "linkOnly": "Hindi available ang mga bagong account para sa site na ito sa ngayon. Puwede mong i-link ang Hive account na mayroon ka na.",
+  "consent": "Naiintindihan ko na nagiging pampublikong post sa Hive ang mga video ko at mananatili sila roon. Hindi sila maaalis sa Hive kahit burahin ang orihinal na post sa {{source}}.",
+  "continue": "Magpatuloy",
+  "working": "Nili-link ang account mo…",
+  "alreadyLinked": "Naka-link na ang identity na ito sa isang Hive account. Doon ipa-publish ang upload mo.",
+  "done": "Tapos na! Pinoproseso na ang video mo at ipa-publish ito bilang @{{account}}.",
+  "doneNoUpload": "Tapos na! Naka-link na ang identity mo sa @{{account}}. Agad nang ipa-publish ang mga susunod mong upload.",
+  "errors": {
+    "linkInvalid": "Expired na o nagamit na ang link na ito. Mag-upload ulit mula sa app mo para makakuha ng bago.",
+    "unavailable": "Hindi available ang pag-set up ng account sa ngayon. Pakisubukang muli mamaya.",
+    "keyMismatch": "Nag-sign in ka gamit ang ibang Nostr key kaysa sa ginamit mo sa pag-upload. Mag-sign in ulit gamit ang parehong key.",
+    "noAccount": "Wala ka pang Hive account. Gumawa ng isa sa sign-in window, saka buksan ulit ang link na ito.",
+    "identityLinked": "Naka-link na ang identity na ito sa ibang Hive account.",
+    "generic": "May nagkamali. Pakisubukang muli."
+  }
+}

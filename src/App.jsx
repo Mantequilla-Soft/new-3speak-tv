@@ -119,6 +119,7 @@ import StartPrompt from "./components/StartPrompt/StartPrompt";
 const Advertise = lazyRoute(() => import("./page/Advertise"), "./page/Advertise");
 const Legal = lazyRoute(() => import("./page/Legal"), "./page/Legal");
 const ManteAuthCallback = lazyRoute(() => import("./page/Login/ManteAuthCallback"), "./page/Login/ManteAuthCallback");
+const Onboard = lazyRoute(() => import("./page/Onboard/Onboard"), "./page/Onboard/Onboard");
 const TipPopup = lazyRoute(() => import("./page/TipPopup"), "./page/TipPopup");
 const Notifications = lazyRoute(() => import("./page/Notifications"), "./page/Notifications");
 const OpenPodPublish = lazyRoute(() => import("./page/OpenPodPublish"), "./page/OpenPodPublish");
@@ -905,6 +906,8 @@ function App() {
               <Route path="/login" element={<LoginRedirect openLoginModal={openLoginModal} />} />
               <Route path="/auth/login" element={<LoginRedirect openLoginModal={openLoginModal} />} />
               <Route path="/callback" element={<ManteAuthCallback />} />
+              {/* Links from the ingest service: a Nostr or partner uploader gets a Hive account (page/Onboard). */}
+              <Route path="/onboard" element={<Onboard />} />
               {/* <Route path="/email" element={<Email/>} />  */}
               {/* Legacy /studio retired — redirect to the embed-studio non-short uploader.
                   The embed-studio defaults to non-short mode when no ?from=stories|shorts

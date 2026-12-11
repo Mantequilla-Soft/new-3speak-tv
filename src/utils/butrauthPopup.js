@@ -28,7 +28,7 @@ export function withLocale(url) {
  * general version, and the two should be merged the next time that file is
  * open for other reasons.
  *
- * @param {{signup?: boolean, graduate?: boolean, changeHandle?: boolean}} opts
+ * @param {{signup?: boolean, graduate?: boolean, changeHandle?: boolean, onboard?: string, nostr?: boolean}} opts
  *        which screen butrauth should open on. `graduate` is for an incubating
  *        user turning their handle into a real account; `changeHandle` is for
  *        one whose chosen name has since been registered on Hive by somebody
@@ -37,7 +37,7 @@ export function withLocale(url) {
  *          all. A blocked popup is NOT a failure: it falls back to a full-page
  *          redirect, which never returns.
  */
-export async function openButrauthPopup({ signup = false, graduate = false, changeHandle = false } = {}) {
+export async function openButrauthPopup({ signup = false, graduate = false, changeHandle = false, onboard = null, nostr = false } = {}) {
   const res = await fetch('/api/manteauth/start', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -54,6 +54,9 @@ export async function openButrauthPopup({ signup = false, graduate = false, chan
       // the SDK. Harmless for a user who already has an account: Butter Auth
       // only binds it for somebody signing up.
       invite: getStoredInvite(),
+      // An ingest onboarding token (/onboard): the server keeps it for the
+      // exchange, which links the Nostr key or partner account to this login.
+      ...(onboard ? { onboard, nostr: !!nostr } : {}),
     }),
   });
   const data = await res.json();

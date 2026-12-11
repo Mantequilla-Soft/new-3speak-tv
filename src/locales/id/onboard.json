@@ -1,0 +1,24 @@
+{
+  "title": "Terbitkan videomu di 3Speak",
+  "loading": "Memuat…",
+  "introNostr": "Kamu mengunggah video dari aplikasi Nostr. 3Speak menyimpannya secara gratis. Untuk menerbitkannya, hubungkan akun Hive: kami bisa membuatkannya untukmu, atau kamu tautkan akun yang sudah kamu punya.",
+  "introPartner": "Kamu mengunggah video di {{partner}}. 3Speak menyimpannya secara gratis. Untuk menerbitkannya, hubungkan akun Hive: kami bisa membuatkannya untukmu, atau kamu tautkan akun yang sudah kamu punya.",
+  "upload": "Unggahanmu: {{title}}",
+  "heldUntil": "Kami menyimpan unggahanmu sampai {{date}}.",
+  "nostrHint": "Masuk dengan kunci Nostr yang sama dengan yang kamu pakai untuk mengunggah.",
+  "linkOnly": "Akun baru sedang tidak tersedia untuk situs ini. Kamu bisa menautkan akun Hive yang sudah kamu punya.",
+  "consent": "Saya paham bahwa video saya menjadi postingan publik di Hive dan tetap ada di sana. Menghapus postingan asli di {{source}} tidak menghapusnya dari Hive.",
+  "continue": "Lanjut",
+  "working": "Menautkan akunmu…",
+  "alreadyLinked": "Identitas ini sudah tertaut ke akun Hive. Unggahanmu diterbitkan dengan akun itu.",
+  "done": "Selesai! Videomu sedang diproses dan akan diterbitkan sebagai @{{account}}.",
+  "doneNoUpload": "Selesai! Identitasmu sekarang tertaut ke @{{account}}. Unggahanmu berikutnya langsung diterbitkan.",
+  "errors": {
+    "linkInvalid": "Tautan ini sudah kedaluwarsa atau sudah dipakai. Unggah lagi dari aplikasimu untuk mendapatkan yang baru.",
+    "unavailable": "Pengaturan akun sedang tidak tersedia. Coba lagi nanti.",
+    "keyMismatch": "Kamu masuk dengan kunci Nostr yang berbeda dari yang kamu pakai untuk mengunggah. Masuk lagi dengan kunci yang sama.",
+    "noAccount": "Kamu belum punya akun Hive. Buat akun di jendela masuk, lalu buka tautan ini lagi.",
+    "identityLinked": "Identitas ini sudah tertaut ke akun Hive lain.",
+    "generic": "Terjadi kesalahan. Coba lagi."
+  }
+}

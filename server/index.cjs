@@ -324,6 +324,54 @@ function clearPkceCookie(res) {
   res.clearCookie(PKCE_COOKIE_NAME, { path: '/' })
 }
 
+// === Onboarding from the ingest service (Nostr uploads, partner sites) ===
+// A Nostr client's first upload, or a forum's, is held by the ingest service
+// until the uploader has a Hive account linked. Its onboarding link lands on
+// /onboard?t=<token>; the page starts the usual Butter Auth flow and passes the
+// token to /api/manteauth/start, which keeps it in this httpOnly cookie. After
+// the code exchange, /api/manteauth/exchange hands token + Butter Auth result
+// to the ingest service (POST /link/complete), which links the identity and
+// releases the held upload. The token itself is signed and single use there.
+const INGEST_URL = (process.env.INGEST_URL || '').replace(/\/+$/, '')
+const INGEST_LINK_SECRET = process.env.INGEST_LINK_SECRET || ''
+const ONBOARD_COOKIE_NAME = 'threespeak_onboard'
+const ONBOARD_TOKEN_RE = /^[A-Za-z0-9_-]{16,1800}\.[A-Za-z0-9_-]{16,128}$/
+
+function setOnboardCookie(res, token) {
+  res.cookie(ONBOARD_COOKIE_NAME, token, {
+    httpOnly: true, secure: true, sameSite: 'lax', maxAge: 2 * 60 * 60 * 1000, path: '/api/manteauth'
+  })
+}
+function clearOnboardCookie(res) {
+  res.clearCookie(ONBOARD_COOKIE_NAME, { path: '/api/manteauth' })
+}
+
+/** Link the onboarding identity to the account Butter Auth just returned. */
+async function completeOnboarding(token, tokens) {
+  if (!INGEST_URL || !INGEST_LINK_SECRET) return { ok: false, code: 'not_configured' }
+  try {
+    const r = await fetch(`${INGEST_URL}/link/complete`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${INGEST_LINK_SECRET}` },
+      body: JSON.stringify({
+        onboard_token: token,
+        butrauth: {
+          username: tokens.username || null,
+          nostr_pubkey: tokens.nostrPubkey || null,
+          incubation: !!tokens.incubation
+        }
+      }),
+      signal: AbortSignal.timeout(10000)
+    })
+    const j = await r.json().catch(() => ({}))
+    if (r.ok) return { ok: true, hive_account: j.hive_account || null, released: Array.isArray(j.released) ? j.released.length : 0 }
+    return { ok: false, status: r.status, code: j.code || j.error || 'link_failed' }
+  } catch (err) {
+    console.warn('[onboard] link/complete failed:', err.message)
+    return { ok: false, code: 'unreachable' }
+  }
+}
+
 // === Wallet ("Sign in with Hive") sessions =================================
 // Wallet logins (Keychain/HiveAuth/PeakVault/Ledger) can't present a ButrAuth
 // cookie or a HiveSigner token, so historically /api/broadcast trusted the
@@ -543,7 +591,7 @@ const OP_USER_FIELD = {
 // =====================================================================
 app.post('/api/manteauth/start', baseLimiter, (req, res) => {
   try {
-    const { redirect_uri, state, signup, graduate, changeHandle, invite } = req.body
+    const { redirect_uri, state, signup, graduate, changeHandle, invite, onboard, nostr } = req.body
     if (!redirect_uri || typeof redirect_uri !== 'string') {
       return res.status(400).json({ error: 'Invalid request' })
     }
@@ -585,7 +633,13 @@ app.post('/api/manteauth/start', baseLimiter, (req, res) => {
     //                 march them into creating an account under the very name
     //                 that is no longer available.
     const hint = changeHandle ? 'handle' : (graduate ? 'graduate' : (signup ? 'signup' : null))
-    const finalUrl = hint ? url + (url.includes('?') ? '&' : '?') + `screen_hint=${hint}` : url
+    let finalUrl = hint ? url + (url.includes('?') ? '&' : '?') + `screen_hint=${hint}` : url
+    // Onboarding from the ingest service: keep its token for the exchange, and
+    // put the Nostr button first when the identity to link is a Nostr key.
+    if (typeof onboard === 'string' && ONBOARD_TOKEN_RE.test(onboard)) {
+      setOnboardCookie(res, onboard)
+      if (nostr === true) finalUrl += (finalUrl.includes('?') ? '&' : '?') + 'login_hint=nostr'
+    }
 
     res.json({ url: finalUrl })
   } catch (err) {
@@ -682,6 +736,23 @@ app.get('/api/referral/links/:id/people', baseLimiter, async (req, res) => {
 // POST /api/manteauth/exchange — exchange auth code for an access token,
 // set it as an httpOnly cookie, never expose it to the frontend.
 // =====================================================================
+// GET /api/onboard/info?t= — what an ingest onboarding link is about (which
+// upload, which partner, whether a Nostr key must sign in), for /onboard. Read
+// only: the token is not spent here.
+app.get('/api/onboard/info', baseLimiter, async (req, res) => {
+  res.set('Cache-Control', 'no-store')
+  const t = typeof req.query.t === 'string' ? req.query.t : ''
+  if (!ONBOARD_TOKEN_RE.test(t)) return res.status(400).json({ error: 'Invalid link', code: 'onboard_invalid' })
+  if (!INGEST_URL) return res.status(503).json({ error: 'Not available', code: 'onboard_unavailable' })
+  try {
+    const r = await fetch(`${INGEST_URL}/onboard/info?t=${encodeURIComponent(t)}`, { signal: AbortSignal.timeout(8000) })
+    const j = await r.json().catch(() => ({}))
+    return res.status(r.status).json(j)
+  } catch {
+    return res.status(503).json({ error: 'Not available', code: 'onboard_unavailable' })
+  }
+})
+
 app.post('/api/manteauth/exchange', exchangeLimiter, async (req, res) => {
   try {
     const { code, redirect_uri } = req.body
@@ -728,7 +799,9 @@ app.post('/api/manteauth/exchange', exchangeLimiter, async (req, res) => {
         accessToken: data.access_token,
         username: data.username || null,
         incubation: !!data.incubation,
-        handle: data.handle || null
+        handle: data.handle || null,
+        // Set by Butter Auth for a Nostr sign-in: the key that proved itself.
+        nostrPubkey: typeof data.nostr_pubkey === 'string' ? data.nostr_pubkey : null
       }
       refreshToken = data.refresh_token || null
     } catch {
@@ -767,12 +840,22 @@ app.post('/api/manteauth/exchange', exchangeLimiter, async (req, res) => {
     if (buser && !tokens.incubation && SESSION_SIGNING_SECRET) {
       setWalletSessionCookie(res, mintWalletSession(buser))
     }
+    // Finish an ingest onboarding started on /onboard (see completeOnboarding).
+    let onboarding = null
+    const onboardToken = req.cookies?.[ONBOARD_COOKIE_NAME]
+    if (onboardToken && ONBOARD_TOKEN_RE.test(onboardToken)) {
+      onboarding = await completeOnboarding(onboardToken, tokens)
+      // Keep the token when the user simply has no Hive account yet (a warm-up
+      // login): they can create one and come back with the same link.
+      if (onboarding.ok || onboarding.code !== 'no_hive_account') clearOnboardCookie(res)
+    }
     res.json({
       username: tokens.username || null,
       incubation: !!tokens.incubation,
       // The public pseudonym to DISPLAY. Never a Hive account, and never fed to
       // an operation builder.
-      handle: tokens.handle || null
+      handle: tokens.handle || null,
+      ...(onboarding ? { onboarding } : {})
     })
   } catch (err) {
     console.error('Exchange error:', err.message)

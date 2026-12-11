@@ -1,0 +1,24 @@
+{
+  "title": "Publique seu vídeo no 3Speak",
+  "loading": "Carregando…",
+  "introNostr": "Você enviou um vídeo de um app Nostr. O 3Speak hospeda de graça. Para publicar, conecte uma conta da Hive: podemos criar uma para você, ou você vincula a que já tem.",
+  "introPartner": "Você enviou um vídeo em {{partner}}. O 3Speak hospeda de graça. Para publicar, conecte uma conta da Hive: podemos criar uma para você, ou você vincula a que já tem.",
+  "upload": "Seu envio: {{title}}",
+  "heldUntil": "Guardamos seu envio até {{date}}.",
+  "nostrHint": "Entre com a mesma chave Nostr que você usou no envio.",
+  "linkOnly": "Contas novas não estão disponíveis para este site no momento. Você pode vincular uma conta da Hive que já tem.",
+  "consent": "Entendo que meus vídeos viram posts públicos na Hive e ficam lá. Apagar o post original em {{source}} não os remove da Hive.",
+  "continue": "Continuar",
+  "working": "Vinculando sua conta…",
+  "alreadyLinked": "Esta identidade já está vinculada a uma conta da Hive. Seu envio é publicado com ela.",
+  "done": "Pronto! Seu vídeo está sendo processado e será publicado como @{{account}}.",
+  "doneNoUpload": "Pronto! Sua identidade agora está vinculada a @{{account}}. Seus próximos envios são publicados na hora.",
+  "errors": {
+    "linkInvalid": "Este link expirou ou já foi usado. Envie de novo pelo seu app para receber um novo.",
+    "unavailable": "A configuração da conta não está disponível no momento. Tente novamente mais tarde.",
+    "keyMismatch": "Você entrou com uma chave Nostr diferente da que usou no envio. Entre de novo com a mesma chave.",
+    "noAccount": "Você ainda não tem uma conta da Hive. Crie uma na janela de login e depois abra este link de novo.",
+    "identityLinked": "Esta identidade já está vinculada a outra conta da Hive.",
+    "generic": "Algo deu errado. Tente novamente."
+  }
+}

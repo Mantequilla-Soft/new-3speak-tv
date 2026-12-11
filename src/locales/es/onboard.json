@@ -1,0 +1,24 @@
+{
+  "title": "Publica tu video en 3Speak",
+  "loading": "Cargando…",
+  "introNostr": "Subiste un video desde una app de Nostr. 3Speak lo aloja gratis. Para publicarlo, conecta una cuenta de Hive: podemos crearte una, o puedes vincular la que ya tienes.",
+  "introPartner": "Subiste un video en {{partner}}. 3Speak lo aloja gratis. Para publicarlo, conecta una cuenta de Hive: podemos crearte una, o puedes vincular la que ya tienes.",
+  "upload": "Tu subida: {{title}}",
+  "heldUntil": "Guardamos tu subida hasta el {{date}}.",
+  "nostrHint": "Inicia sesión con la misma clave de Nostr con la que subiste el video.",
+  "linkOnly": "Las cuentas nuevas no están disponibles para este sitio en este momento. Puedes vincular una cuenta de Hive que ya tengas.",
+  "consent": "Entiendo que mis videos se convierten en publicaciones públicas en Hive y permanecen allí. Borrar la publicación original en {{source}} no los elimina de Hive.",
+  "continue": "Continuar",
+  "working": "Vinculando tu cuenta…",
+  "alreadyLinked": "Esta identidad ya está vinculada a una cuenta de Hive. Tu subida se publica con ella.",
+  "done": "¡Listo! Tu video se está procesando y se publicará como @{{account}}.",
+  "doneNoUpload": "¡Listo! Tu identidad ya está vinculada a @{{account}}. Tus próximas subidas se publican de inmediato.",
+  "errors": {
+    "linkInvalid": "Este enlace caducó o ya se usó. Vuelve a subir desde tu app para obtener uno nuevo.",
+    "unavailable": "La configuración de la cuenta no está disponible en este momento. Inténtalo de nuevo más tarde.",
+    "keyMismatch": "Iniciaste sesión con una clave de Nostr distinta a la que usaste para subir el video. Vuelve a iniciar sesión con la misma clave.",
+    "noAccount": "Aún no tienes una cuenta de Hive. Crea una en la ventana de inicio de sesión y luego vuelve a abrir este enlace.",
+    "identityLinked": "Esta identidad ya está vinculada a otra cuenta de Hive.",
+    "generic": "Algo salió mal. Inténtalo de nuevo."
+  }
+}

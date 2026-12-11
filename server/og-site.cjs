@@ -232,6 +232,7 @@ ${trending
       <li><a href="${escapeHtml(`${BASE_URL}/leaderboard`)}">Creator leaderboard</a></li>
       <li>Podcast RSS feeds for every channel, at 3speak.tv/rss/&lt;username&gt;.xml</li>
       <li><a href="${escapeHtml(`${BASE_URL}/advertise`)}">Advertise</a> with video, banner and ticker ads, paid in HBD or HIVE</li>
+      <li>Use 3Speak from an AI assistant: the <a href="https://mcp.3speak.tv/">3Speak MCP server</a> (https://mcp.3speak.tv/mcp) lets ChatGPT, Claude and other MCP clients search and watch 3Speak videos, no sign-in needed to browse</li>
     </ul>
   </section>${trendingSection}
 
