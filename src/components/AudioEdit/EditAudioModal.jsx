@@ -15,6 +15,7 @@ import { cx } from '../v2/helpers';
 import '../playVideo/EditVideoModal.scss';
 import './EditAudioModal.scss';
 import Composer from '../common/Composer/Composer';
+import { withVideoOwnerProof } from '../../utils/videoOwnerProof';
 
 // Every toast from this module is headed "Audio"; see utils/toast.js.
 const toast = toastIn('Audio');
@@ -190,11 +191,13 @@ export default function EditAudioModal({ isOpen, onClose, author, permlink, rowT
       // The cards read the audio row's cover: update it now, not on the next sync.
       // The checker finds the row by its linked post too.
       if (coverDirty && CHECKER_API_KEY) {
-        axios.put(
-          `${CHECKER_URL}/video/thumbnail`,
-          { owner: author, permlink, thumbnail: newCover },
-          { headers: { Authorization: `Bearer ${CHECKER_API_KEY}` } },
-        ).catch((err) => console.warn('Audio cover update on the checker failed:', err?.message));
+        withVideoOwnerProof({ owner: author, permlink, thumbnail: newCover }, 'thumbnail', author, permlink)
+          .then((body) => axios.put(
+            `${CHECKER_URL}/video/thumbnail`,
+            body,
+            { headers: { Authorization: `Bearer ${CHECKER_API_KEY}` } },
+          ))
+          .catch((err) => console.warn('Audio cover update on the checker failed:', err?.message));
       }
 
       // Cards, search and RSS read the title the checker keeps, which it only

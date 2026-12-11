@@ -11,6 +11,7 @@ const comment = vi.hoisted(() => vi.fn(async () => ({ success: true })))
 const put = vi.hoisted(() => vi.fn(async () => ({ data: {} })))
 const post = vi.hoisted(() => vi.fn(async () => ({ data: {} })))
 
+vi.mock('../../../src/utils/videoOwnerProof', () => ({ withVideoOwnerProof: async (body) => body, videoOwnerProof: async () => null }))
 vi.mock('../../../src/utils/hiveNode', () => ({ getHiveClient: () => ({ call: async () => hive.post }) }))
 vi.mock('../../../src/hive-api/aioha', () => ({ commentWithAioha: comment }))
 vi.mock('../../../src/utils/uploadThumbnail', () => ({ uploadThumbnail: vi.fn(async () => 'https://images.example/up.png') }))

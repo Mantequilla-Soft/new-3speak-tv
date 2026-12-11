@@ -2707,6 +2707,30 @@ app.post('/api/scheduled-posts/signature', signChallengeLimiter, async (req, res
   }
 })
 
+// POST /api/video-owner/signature { action, owner, permlink }: the owner's proof
+// for a change to one of their own videos on the checker or the upload service,
+// which both take the public app key and so cannot tell who is asking
+// (server/video-owner-proof.cjs). Identity only from resolveVerifiedHiveUsers,
+// for the same reason as the scheduled-post proof above. Nothing is published
+// under the posting grant here, so none is required.
+const { parseVideoOwnerRequest, signVideoOwner } = require('./video-owner-proof.cjs')
+app.post('/api/video-owner/signature', signChallengeLimiter, async (req, res) => {
+  try {
+    if (!POSTING_WIF) return res.status(500).json({ error: 'Server is not configured' })
+    const fields = parseVideoOwnerRequest(req.body)
+    if (fields.error) return res.status(400).json({ error: fields.error })
+    const signedInAs = await resolveVerifiedHiveUsers(req, res)
+    if (!signedInAs.includes(fields.owner)) {
+      return res.status(401).json({ error: 'Not signed in as this account', reason: 'not_signed_in_as' })
+    }
+    res.set('Cache-Control', 'no-store')
+    return res.json({ success: true, username: fields.owner, ...signVideoOwner(POSTING_WIF, fields) })
+  } catch (err) {
+    console.error('Video owner signature error:', err.message)
+    res.status(500).json({ error: 'Signing failed' })
+  }
+})
+
 // POST /api/announcements/reply-signature: proves who wrote a reply. Without it the
 // checker still takes the reply, it just stores the name as a claim.
 app.post('/api/announcements/reply-signature', signChallengeLimiter, async (req, res) => {
@@ -2946,6 +2970,7 @@ if (process.env.VIDEO_IMPORT_ENABLED === 'true') {
     // verified session (resolveProvenViewer), and the batch checks the grant
     // before every post. Null when no key is configured: the write goes unsigned.
     signScheduledPost: (fields) => (POSTING_WIF ? signScheduledPost(POSTING_WIF, fields) : null),
+    signVideoOwner: (fields) => (POSTING_WIF ? signVideoOwner(POSTING_WIF, fields) : null),
   })
 } else {
   console.log('[yt-import] video import is OFF (VIDEO_IMPORT_ENABLED is not true)')
@@ -3002,6 +3027,7 @@ if (process.env.VIDEO_IMPORT_ENABLED === 'true') {
     setAudioThumbnail: batch.setAudioThumbnail,
     scheduleOnChecker: batch.scheduleOnChecker,
     signScheduledPost: (fields) => (POSTING_WIF ? signScheduledPost(POSTING_WIF, fields) : null),
+    signVideoOwner: (fields) => (POSTING_WIF ? signVideoOwner(POSTING_WIF, fields) : null),
   })
 }
 

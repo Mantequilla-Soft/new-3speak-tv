@@ -21,6 +21,7 @@ import { readTimeline, withTimeline, applyTimelineToBody, chaptersFromText } fro
 import { fetchPlaySource } from '../../lib/videoData';
 import { fetchCreatorAdPrefs, syncVideoAdChoice } from '../../lib/advertiseData';
 import { adsEnabledFor } from '../../utils/config';
+import { withVideoOwnerProof } from '../../utils/videoOwnerProof';
 import { splitShortHeading, withShortHeading, SHORT_TITLE_MAX } from '../../utils/shortTitle';
 import './EditVideoModal.scss';
 import Composer from '../common/Composer/Composer';
@@ -710,15 +711,17 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
         if (!originalAssetPermlink) {
           throw new Error(t('watch.edit.errors.noEmbedEntry'));
         }
-        await registerMediaReplacement(newAsset.permlink, originalAssetPermlink);
+        await registerMediaReplacement(newAsset.permlink, originalAssetPermlink, author);
         // A fresh, playable source means any "deleted"/unavailable shadow-ban no
         // longer applies — clear it so the badge drops. Best-effort + idempotent.
         if (CHECKER_API_KEY) {
-          axios.post(
-            `${CHECKER_URL}/video/reinstate`,
-            { owner: author, permlink },
-            { headers: { Authorization: `Bearer ${CHECKER_API_KEY}` } },
-          ).catch((e) => console.warn('Reinstate (clear unavailable) failed:', e?.message));
+          withVideoOwnerProof({ owner: author, permlink }, 'reinstate', author, permlink)
+            .then((body) => axios.post(
+              `${CHECKER_URL}/video/reinstate`,
+              body,
+              { headers: { Authorization: `Bearer ${CHECKER_API_KEY}` } },
+            ))
+            .catch((e) => console.warn('Reinstate (clear unavailable) failed:', e?.message));
         }
         // No toast here — the single success toast at the end carries the
         // encoding caveat, so a replacement doesn't fire two in a row.
@@ -818,7 +821,7 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
           try {
             await axios.put(
               `${CHECKER_URL}/video/thumbnail`,
-              { owner: author, permlink, thumbnail: trimmedThumb },
+              await withVideoOwnerProof({ owner: author, permlink, thumbnail: trimmedThumb }, 'thumbnail', author, permlink),
               { headers: { Authorization: `Bearer ${CHECKER_API_KEY}` } },
             );
           } catch (thumbErr) {
@@ -830,7 +833,8 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
       // NSFW flag (immediate) — the nsfw tag above is canonical.
       if (nsfwChanged && CHECKER_API_KEY) {
         try {
-          await axios.put(`${CHECKER_URL}/video/nsfw`, { owner: author, permlink, nsfw: isNsfw },
+          await axios.put(`${CHECKER_URL}/video/nsfw`,
+            await withVideoOwnerProof({ owner: author, permlink, nsfw: isNsfw }, 'nsfw', author, permlink),
             { headers: { Authorization: `Bearer ${CHECKER_API_KEY}` } });
           initialNsfwRef.current = isNsfw;
         } catch (e) { console.warn('NSFW flag update failed:', e?.message); }
@@ -839,7 +843,8 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
       // Listing (unlist / re-list).
       if (listingChanged && CHECKER_API_KEY) {
         try {
-          await axios.put(`${CHECKER_URL}/video/listing`, { owner: author, permlink, listed },
+          await axios.put(`${CHECKER_URL}/video/listing`,
+            await withVideoOwnerProof({ owner: author, permlink, listed }, 'listing', author, permlink),
             { headers: { Authorization: `Bearer ${CHECKER_API_KEY}` } });
           initialListedRef.current = listed;
           toast.success(listed ? t('watch.edit.relisted') : t('watch.edit.unlisted'));

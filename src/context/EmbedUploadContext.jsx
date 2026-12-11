@@ -42,6 +42,7 @@ import { withShortHeading, shortHeading } from '../utils/shortTitle';
 import { uploadLimitFromAxios, uploadLimitError, uploadLimitMessage, isUploadLimitError, refreshUploadQuota, proPlansPath } from '../lib/uploadQuota';
 import { publishLimitFromError, refreshPublishQuota } from '../lib/publishQuota';
 import { earlyAccessBody, createOneTimeSale, savePaidPost } from '../lib/memberships';
+import { withVideoOwnerProof } from '../utils/videoOwnerProof';
 
 // Every toast from this module is headed "Upload"; the message becomes the
 // line under it. See utils/toast.js.
@@ -2421,13 +2422,13 @@ export function EmbedUploadProvider({ children }) {
               'Content-Type': 'application/json',
               ...(EMBED_API_KEY ? { 'X-API-Key': EMBED_API_KEY } : {}),
             },
-            body: JSON.stringify({
+            body: JSON.stringify(await withVideoOwnerProof({
               hive_author: user,
               hive_permlink: hivePermlink,
               hive_title: fromStories ? shortHeading(postBody) : title,
               hive_body: postBody,
               hive_tags: ['3speak', ...tagsPreview],
-            }),
+            }, 'hive', user, embedPermlink)),
           });
           addMessage(t('upload.publishing.log.embedLinked'));
         }
@@ -2445,7 +2446,7 @@ export function EmbedUploadProvider({ children }) {
               'Content-Type': 'application/json',
               ...(EMBED_API_KEY ? { 'X-API-Key': EMBED_API_KEY } : {}),
             },
-            body: JSON.stringify({ thumbnail_url: thumbnailUrl }),
+            body: JSON.stringify(await withVideoOwnerProof({ thumbnail_url: thumbnailUrl }, 'thumbnail', user, embedPermlink)),
           });
           addMessage(t('upload.publishing.log.thumbnailLinked'));
         } catch (thumbLinkErr) {

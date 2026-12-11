@@ -18,6 +18,7 @@ import { reactionCommentOptions, startBeneficiaries } from './reactionOptions';
 import { uploadThumbnail } from '../../utils/uploadThumbnail';
 import { captureFrameAt, dataUrlToBlob } from '../../utils/videoThumbnails';
 import { registerDerivedLater, withSource } from '../../lib/derived';
+import { withVideoOwnerProof } from '../../utils/videoOwnerProof';
 
 // Every toast from this module is headed "Video"; the message becomes the
 // line under it. See utils/toast.js.
@@ -560,6 +561,7 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
           // Extract embed permlink from embedUrl (format: .../embed?v=owner/permlink)
           const vParam = new URL(embedUrl).searchParams.get('v');
           const embedPermlink = vParam ? vParam.split('/').pop() : null;
+          const embedOwner = (vParam && vParam.includes('/') ? vParam.split('/')[0] : user) || user;
           if (embedPermlink && EMBED_API_URL) {
             await fetch(`${EMBED_API_URL}/video/${embedPermlink}/hive`, {
               method: 'POST',
@@ -567,13 +569,13 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
                 'Content-Type': 'application/json',
                 ...(EMBED_API_KEY ? { 'X-API-Key': EMBED_API_KEY } : {}),
               },
-              body: JSON.stringify({
+              body: JSON.stringify(await withVideoOwnerProof({
                 hive_author: user,
                 hive_permlink: newPermlink,
                 hive_title: '',
                 hive_body: commentBody,
                 hive_tags: ['3speak', 'reaction', ...(nsfw ? ['nsfw'] : [])],
-              }),
+              }, 'hive', embedOwner, embedPermlink)),
             });
             // The thumbnail the player and the Shorts feed show.
             if (thumbnailUrl) {
@@ -583,7 +585,7 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
                   'Content-Type': 'application/json',
                   ...(EMBED_API_KEY ? { 'X-API-Key': EMBED_API_KEY } : {}),
                 },
-                body: JSON.stringify({ thumbnail_url: thumbnailUrl }),
+                body: JSON.stringify(await withVideoOwnerProof({ thumbnail_url: thumbnailUrl }, 'thumbnail', embedOwner, embedPermlink)),
               }).catch((thumbLinkErr) => console.warn('Failed to set reaction thumbnail:', thumbLinkErr));
             }
           }
