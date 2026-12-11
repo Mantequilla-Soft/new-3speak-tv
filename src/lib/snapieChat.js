@@ -55,16 +55,17 @@ export function chatAuthUnavailableReason() {
   return 'Chat requires a wallet that can sign a login challenge (Keychain, HiveAuth, PeakVault or Ledger).'
 }
 
-// Sign a chat challenge (a UUID) via @threespeak through the preview backend, so
-// the background service signs for ALL logins — no wallet popup. Backend auth:
-// HiveSigner → Bearer token; ManteAuth → httpOnly cookie; wallet → the wallet
-// session cookie (the username only says which signed-in account is meant; the
-// public app key identifies nobody). Throws on failure so the caller may fall
-// back to a client-side signature.
-async function signChatChallengeViaThreespeak(challenge, username) {
+// Chat sign-in via @threespeak through the 3Speak server, so the background
+// service signs for ALL logins: no wallet popup. The server asks Snapie for a
+// challenge for the signed-in account, signs it and returns only the chat
+// session. Backend auth: HiveSigner -> Bearer token; ManteAuth -> httpOnly
+// cookie; wallet -> the wallet session cookie (the username only says which
+// signed-in account is meant). Throws on failure so the caller may fall back to
+// a client-side signature.
+async function sessionViaThreespeak(username) {
   const provider = getCurrentProvider()
   const headers = { 'Content-Type': 'application/json' }
-  const body = { challenge }
+  const body = {}
   if (provider === Providers.HiveSigner) {
     const token = localStorage.getItem('hivesignerToken')
     if (!token) throw new Error('HiveSigner session expired — reconnect and try again')
@@ -72,17 +73,17 @@ async function signChatChallengeViaThreespeak(challenge, username) {
   } else if (!isManteAuthLogin()) {
     body.username = username
   }
-  const res = await fetch(`${THREESPEAK_API}/snapie-chat/sign-challenge`, {
+  const res = await fetch(`${THREESPEAK_API}/snapie-chat/session`, {
     method: 'POST',
     headers,
     credentials: 'include',
     body: JSON.stringify(body),
   })
   const data = await res.json().catch(() => ({}))
-  if (!res.ok || !data.signature) {
-    throw new Error(data.error || 'Could not sign the chat challenge')
+  if (!res.ok || !data.token || data.username !== username) {
+    throw new Error(data.error || 'Could not sign in to chat')
   }
-  return data.signature
+  return data
 }
 
 async function signChatChallengeClientSide(challenge) {
@@ -170,9 +171,8 @@ export async function authenticateChat(username, { allowClientFallback = true } 
   }
 
   try {
-    await c.authenticate(username, (challenge) =>
-      signChatChallengeViaThreespeak(challenge, username)
-    )
+    const s = await sessionViaThreespeak(username)
+    adoptChatSession(c, s.token, s.username)
     return c
   } catch (bgErr) {
     if (allowClientFallback && canSignChatChallenge()) {

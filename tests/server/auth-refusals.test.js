@@ -17,7 +17,7 @@ const networkCalls = () => api.netLog()
 const SIGNED_OUT = [
   ['/api/broadcast', { operations: [['vote', { voter: 'alice', author: 'bob', permlink: 'p', weight: 10000 }]] }, 401, { error: 'Unauthorized' }],
   ['/api/openpods/sign-challenge', { challenge: 'hivehangouts:alice:1700000000:abcd' }, 401, { error: 'Unauthorized' }],
-  ['/api/snapie-chat/sign-challenge', { challenge: '0b0e2b5e-9f3a-4c56-8d1e-2f4a6b8c0d1e' }, 401, { error: 'Unauthorized' }],
+  ['/api/snapie-chat/session', {}, 401, { error: 'Unauthorized' }],
   ['/api/snapie-chat/butrauth-session', {}, 401, { error: 'Unauthorized' }],
   ['/api/ads/opt-out-signature', { adsEnabled: false }, 401, { error: 'Unauthorized' }],
   ['/api/ads/viewer-signature', { rewardsEnabled: true }, 401, { error: 'Unauthorized' }],
@@ -262,7 +262,7 @@ describe('a server with nothing configured', () => {
 
   it('the signers answer 500 "Server is not configured"', async () => {
     for (const route of [
-      '/api/openpods/sign-challenge', '/api/snapie-chat/sign-challenge', '/api/ads/opt-out-signature',
+      '/api/openpods/sign-challenge', '/api/snapie-chat/session', '/api/ads/opt-out-signature',
       '/api/ads/viewer-signature', '/api/ads/identity-signature', '/api/captions/edit-signature',
       '/api/comments/pin-signature', '/api/supports/hide-signature', '/api/memberships/sign', '/api/verify/sign',
       '/api/announcements/read-signature', '/api/announcements/reply-signature',

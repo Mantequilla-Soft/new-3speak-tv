@@ -118,30 +118,36 @@ describe('authenticateChat with the background signer', () => {
     expect(fetch).not.toHaveBeenCalled()
   })
 
-  it('signs for a wallet login with the session cookie and the account name, never the app key', async () => {
-    const f = vi.fn().mockResolvedValue(json(200, { signature: 'bg-sig' }))
+  it("gets a wallet login's session from the server with the cookie and the account name, never the app key", async () => {
+    const f = vi.fn().mockResolvedValue(json(200, { token: 'T', username: 'alice' }))
     vi.stubGlobal('fetch', f)
-    client.authenticate.mockImplementation(async (user, signer) => {
-      expect(await signer('uuid-1')).toBe('bg-sig')
-    })
     expect(await authenticateChat('alice')).toBe(client)
     const [url, init] = f.mock.calls[0]
-    expect(url).toBe('/api/snapie-chat/sign-challenge')
+    expect(url).toBe('/api/snapie-chat/session')
     expect(init.headers).toEqual({ 'Content-Type': 'application/json' })
-    expect(JSON.parse(init.body)).toEqual({ challenge: 'uuid-1', username: 'alice' })
+    expect(JSON.parse(init.body)).toEqual({ username: 'alice' })
     expect(init.credentials).toBe('include')
+    // The browser never signs or sees a signature: it adopts the session.
+    expect(client.useSession).toHaveBeenCalledWith('T', 'alice')
+    expect(client.authenticate).not.toHaveBeenCalled()
+  })
+
+  it('refuses a session the server issued for another name', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json(200, { token: 'T', username: 'mallory' })))
+    await expect(authenticateChat('alice', { allowClientFallback: false })).rejects.toThrow('Could not sign in to chat')
+    expect(client.useSession).not.toHaveBeenCalled()
   })
 
   it('signs for HiveSigner with the bearer token and no username', async () => {
     h.provider.mockReturnValue('hivesigner')
     localStorage.setItem('hivesignerToken', 'tok')
-    const f = vi.fn().mockResolvedValue(json(200, { signature: 's' }))
+    const f = vi.fn().mockResolvedValue(json(200, { token: 'T', username: 'alice' }))
     vi.stubGlobal('fetch', f)
     await authenticateChat('alice')
     const init = f.mock.calls[0][1]
     expect(init.headers.Authorization).toBe('Bearer tok')
     expect(init.headers['X-API-Key']).toBeUndefined()
-    expect(JSON.parse(init.body)).toEqual({ challenge: 'challenge-uuid' })
+    expect(JSON.parse(init.body)).toEqual({})
   })
 
   it('asks HiveSigner users to reconnect when the token is gone', async () => {
@@ -155,22 +161,21 @@ describe('authenticateChat with the background signer', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json(403, { error: 'no posting grant' })))
     h.sign.mockResolvedValue({ success: true, result: 'wallet-sig' })
     const results = []
-    // The background signer throws inside the first authenticate; the second
-    // runs with the wallet signer.
+    // The server refuses; the SDK's own sign-in then runs with the wallet signer.
     client.authenticate.mockImplementation(async (user, signer) => { results.push(await signer('uuid')) })
     expect(await authenticateChat('alice')).toBe(client)
-    expect(client.authenticate).toHaveBeenCalledTimes(2)
+    expect(client.authenticate).toHaveBeenCalledTimes(1)
     expect(h.sign).toHaveBeenCalledWith('uuid', 'posting', 'Sign in to 3Speak Chat')
     expect(results).toEqual(['wallet-sig'])
   })
 
   it('surfaces the background error when fallback is off or the login cannot sign', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json(500, {})))
-    await expect(authenticateChat('alice', { allowClientFallback: false })).rejects.toThrow('Could not sign the chat challenge')
+    await expect(authenticateChat('alice', { allowClientFallback: false })).rejects.toThrow('Could not sign in to chat')
     h.provider.mockReturnValue('hivesigner')
     localStorage.setItem('hivesignerToken', 't')
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 502, json: async () => { throw new Error('html') } }))
-    await expect(authenticateChat('alice')).rejects.toThrow('Could not sign the chat challenge')
+    await expect(authenticateChat('alice')).rejects.toThrow('Could not sign in to chat')
     expect(h.sign).not.toHaveBeenCalled()
   })
 
@@ -194,27 +199,30 @@ describe('authenticateChat for a ButrAuth login', () => {
     expect(client.authenticate).not.toHaveBeenCalled()
   })
 
-  it('logs out of a session for another name and signs the challenge through the cookie', async () => {
+  it('logs out of a session for another name and gets a session through the cookie', async () => {
     const f = vi.fn()
       .mockResolvedValueOnce(json(200, { token: 'T', username: '~warm' }))
-      .mockResolvedValueOnce(json(200, { signature: 'bg' }))
+      .mockResolvedValueOnce(json(200, { token: 'T2', username: 'alice' }))
     vi.stubGlobal('fetch', f)
     await authenticateChat('alice')
     expect(client.logout).toHaveBeenCalled()
     // ButrAuth: no app key, no username; the cookie identifies the caller.
+    expect(f.mock.calls[1][0]).toBe('/api/snapie-chat/session')
     const init = f.mock.calls[1][1]
     expect(init.headers).toEqual({ 'Content-Type': 'application/json' })
-    expect(JSON.parse(init.body)).toEqual({ challenge: 'challenge-uuid' })
+    expect(JSON.parse(init.body)).toEqual({})
+    expect(client.useSession).toHaveBeenLastCalledWith('T2', 'alice')
   })
 
-  it('falls through to the challenge when Snapie has no ButrAuth sign-in yet', async () => {
+  it('falls through to the @threespeak session when Snapie has no ButrAuth sign-in yet', async () => {
     const f = vi.fn()
       .mockResolvedValueOnce(json(404, {}))
-      .mockResolvedValueOnce(json(200, { signature: 'bg' }))
+      .mockResolvedValueOnce(json(200, { token: 'T', username: 'alice' }))
     vi.stubGlobal('fetch', f)
     await authenticateChat('alice')
     expect(client.logout).not.toHaveBeenCalled()
-    expect(client.authenticate).toHaveBeenCalledTimes(1)
+    expect(f.mock.calls[1][0]).toBe('/api/snapie-chat/session')
+    expect(client.useSession).toHaveBeenCalledWith('T', 'alice')
   })
 })
 
