@@ -128,6 +128,7 @@ import SourceLink, { SOURCE_LINK_KINDS } from '../components/SourceLink/SourceLi
 import ChallengeShortPill from '../components/ChallengeBanner/ChallengeShortPill';
 import { challengeWeekOfTags, useShortsChallenge } from '../lib/shortsChallenge';
 import RawHtml from '../components/common/RawHtml';
+import { plainTextToHtml } from '../lib/hiveRenderer/plainText';
 // Every toast from this module is headed "Shorts"; the message becomes the
 // line under it. See utils/toast.js.
 const toast = toastIn('Shorts');
@@ -2136,7 +2137,7 @@ const VideoShort = () => {
         const rendered = {};
         const renderComment = (c) => {
           if (c?.body) {
-            try { rendered[c.permlink] = render(hardBreakMd(c.body)); } catch (_) {}
+            try { rendered[c.permlink] = render(hardBreakMd(c.body)); } catch (_) { rendered[c.permlink] = plainTextToHtml(c.body); }
           }
           if (c.children) c.children.forEach(renderComment);
         };
@@ -5073,7 +5074,8 @@ export const CommentItem = ({
 
   // Use pre-rendered HTML if available, strip "replied to" metadata
   const getCommentHtml = () => {
-    let html = renderedBodies?.[comment.permlink] || comment.body || '';
+    // Not rendered (yet): plain text, never the raw (unsanitized) body.
+    let html = renderedBodies?.[comment.permlink] || plainTextToHtml(comment.body);
     return html
       .replace(/<p>\s*<sup>\s*replied to\s*<a[^>]*>.*?<\/a>\s*<\/sup>\s*<\/p>/gi, '')
       .replace(/<sup>\s*replied to\s*<a[^>]*>.*?<\/a>\s*<\/sup>/gi, '')

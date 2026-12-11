@@ -70,6 +70,18 @@ import PremiereBar from '../components/Premiere/PremiereBar';
 import PremiereChat from '../components/Premiere/PremiereChat';
 import StreamChatReplay from '../components/StreamChatReplay/StreamChatReplay';
 import { isDataSaverOn, pickStartLevel } from '../lib/dataSaver';
+import { plainTextToHtml } from '../lib/hiveRenderer/plainText';
+
+// The reaction iframe only ever shows our player: the host is checked exactly,
+// not by substring (https://evil.example/?play.3speak.tv would pass that).
+const isPlayerUrl = (url) => {
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' && u.hostname === 'play.3speak.tv';
+  } catch {
+    return false;
+  }
+};
 
 // Stable identity so `related?.videos || EMPTY_LIST` doesn't hand a NEW [] to the
 // memo on every render.
@@ -1151,21 +1163,22 @@ function Watch({ v2 = false, routeV = null }) {
           const replyCount = comment.children || 0;
           let bodyHtml = '';
           if (render && comment.body) {
-            try { bodyHtml = render(comment.body); } catch (_) { bodyHtml = comment.body; }
+            try { bodyHtml = render(comment.body); } catch (_) { bodyHtml = plainTextToHtml(comment.body); }
           } else {
-            bodyHtml = comment.body || '';
+            bodyHtml = plainTextToHtml(comment.body);
           }
 
           // Detect video reactions by checking for video metadata
           // Ensure the URL points to play.3speak.tv for proper iframe embedding
-          let videoUrl = meta.video?.url || null;
-          if (videoUrl && !videoUrl.includes('play.3speak.tv')) {
+          let videoUrl = typeof meta.video?.url === 'string' ? meta.video.url : null;
+          if (videoUrl && !isPlayerUrl(videoUrl)) {
             // Try to extract video ID from embed.3speak.tv or other URL formats
             // and convert to play.3speak.tv/embed?v=user/videoId
-            const match = videoUrl.match(/embed\.3speak\.tv\/(?:watch|embed|uploads)\/(.+)/);
-            if (match) {
-              videoUrl = `https://play.3speak.tv/embed?v=${comment.author}/${match[1]}`;
-            }
+            const match = videoUrl.match(/^https?:\/\/embed\.3speak\.tv\/(?:watch|embed|uploads)\/([^?#]+)/);
+            videoUrl = match
+              ? `https://play.3speak.tv/embed?v=${comment.author}/${match[1]}`
+              // Anything else would be someone else's page in the reaction iframe.
+              : null;
           }
 
           markers.push({

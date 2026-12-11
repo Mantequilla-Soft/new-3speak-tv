@@ -33,6 +33,7 @@ import Composer from '../common/Composer/Composer';
 import { FocusBackdropProvider } from '../common/FocusWriter/focusBackdrop';
 import { fixVideoThumbnail, fallbackImg } from '../../utils/fixThumbnails';
 import { getHiveRenderer } from '../../lib/hiveRenderer';
+import { plainTextToHtml } from '../../lib/hiveRenderer/plainText';
 import { setCommentPinned } from '../../lib/commentPins';
 import { MemberLooksProvider, useMemberLook } from '../memberships/MemberLooks';
 import MemberBadge from '../memberships/MemberBadge';
@@ -301,7 +302,7 @@ function CommentSection({ videoDetails, author, permlink, currentTime, duration,
             try {
               rendered[comment.permlink] = render(stripTimestampEmbeds(comment.body));
             } catch {
-              rendered[comment.permlink] = '';
+              rendered[comment.permlink] = plainTextToHtml(comment.body);
             }
           }
           if (comment.children) {
@@ -435,8 +436,9 @@ function CommentSection({ videoDetails, author, permlink, currentTime, duration,
     if (permlink && renderedBodies[permlink]) {
       html = renderedBodies[permlink];
     } else {
-      // Fallback - return raw content (will be rendered on next fetch)
-      html = content;
+      // Not rendered (yet): plain text. Never the raw body, which is author HTML
+      // that has not been through the sanitizer.
+      html = plainTextToHtml(content);
     }
     // Strip "replied to [timestamp](link)" lines (raw markdown or rendered HTML)
     html = html

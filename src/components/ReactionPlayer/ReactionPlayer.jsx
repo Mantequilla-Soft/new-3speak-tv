@@ -16,6 +16,7 @@ import TranslateButton from '../TranslateButton/TranslateButton';
 import PremiumBadge from '../PremiumBadge/PremiumBadge';
 import AvatarBadge from '../HiveAvatar/AvatarBadge';
 import { getHiveRenderer } from '../../lib/hiveRenderer';
+import { plainTextToHtml } from '../../lib/hiveRenderer/plainText';
 
 const hiveClient = getHiveClient();
 
@@ -271,9 +272,9 @@ function ReactionPlayer({
             if (render && c.body) {
               // Strip timestamp-linked 3speak URLs so renderer doesn't embed them
               const cleaned = c.body.replace(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]\((https?:\/\/(?:3speak\.tv|play\.3speak\.tv)[^)]*)\)/g, '$1');
-              try { bodyHtml = render(cleaned); } catch { bodyHtml = c.body; }
+              try { bodyHtml = render(cleaned); } catch { bodyHtml = plainTextToHtml(c.body); }
             } else {
-              bodyHtml = c.body || '';
+              bodyHtml = plainTextToHtml(c.body);
             }
             const children = c.children > 0 ? await buildTree(c.author, c.permlink, depth + 1) : [];
             return {

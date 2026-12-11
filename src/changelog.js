@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.279',
+    category: 'comments',
+    date: '2026-12-11',
+    summary: "Comments with unusual code in them now show as plain text, which keeps pages safe and readable for everyone.",
+  },
+  {
     version: '2.0.275',
     category: 'upload',
     date: '2026-12-10',

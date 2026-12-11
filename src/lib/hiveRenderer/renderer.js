@@ -28,6 +28,7 @@
 
 import { DefaultRenderer } from '@hiveio/content-renderer';
 import DOMPurify from 'isomorphic-dompurify';
+import { plainTextToHtml } from './plainText.js';
 
 const DEFAULT_IPFS_GATEWAY = 'https://ipfs.3speak.tv';
 const DEFAULT_IPFS_FALLBACKS = [
@@ -97,12 +98,66 @@ const DOMPURIFY_CONFIG = {
  * `position` and `z-index` from every style attribute so nothing can escape its
  * normal place in page flow.
  */
-DOMPurify.addHook('uponSanitizeAttribute', (_node, data) => {
+DOMPurify.addHook('uponSanitizeAttribute', (node, data) => {
   if (data.attrName === 'style' && data.attrValue) {
-    data.attrValue = data.attrValue
-      .split(';')
-      .filter((decl) => !/^\s*(position|z-index)\s*:/i.test(decl))
-      .join(';');
+    // Parse it the way the browser will, then drop the properties: a regex over
+    // the raw text misses `/**/position:fixed` or `posit\ion:fixed`, which the
+    // browser still reads as position.
+    let style;
+    try {
+      style = node.ownerDocument.createElement('span').style;
+      style.cssText = data.attrValue;
+    } catch {
+      style = null;
+    }
+    if (!style) {
+      data.attrValue = '';
+      return;
+    }
+    for (const prop of ['position', 'z-index', 'inset', 'top', 'right', 'bottom', 'left']) {
+      style.removeProperty(prop);
+    }
+    data.attrValue = style.cssText;
+  }
+});
+
+/**
+ * The last word on iframes and links, on the DOM DOMPurify has just cleaned
+ * (so attribute tricks the string passes above did not see, like a decoy
+ * `data-src`, cannot matter here):
+ *  - an iframe survives only as one of our players (https, play.3speak.tv or
+ *    audio.3speak.tv), and always with the same `allow` list, never the
+ *    author's (an author-set `allow="camera; microphone"` would use the grant
+ *    a creator gave 3speak.tv);
+ *  - a link never hands the page it opens a handle on this one (`opener`).
+ */
+const IFRAME_HOSTS = new Set(['play.3speak.tv', 'audio.3speak.tv']);
+const IFRAME_ALLOW = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+
+DOMPurify.addHook('afterSanitizeAttributes', (node) => {
+  const tag = String(node.nodeName || '').toLowerCase();
+  if (tag === 'iframe') {
+    let ours;
+    try {
+      const u = new URL(node.getAttribute('src') || '');
+      ours = u.protocol === 'https:' && IFRAME_HOSTS.has(u.hostname);
+    } catch {
+      ours = false;
+    }
+    if (!ours) {
+      node.parentNode?.removeChild(node);
+      return;
+    }
+    node.setAttribute('allow', IFRAME_ALLOW);
+    node.removeAttribute('srcdoc');
+    return;
+  }
+  if (tag === 'a') {
+    const rel = new Set(String(node.getAttribute('rel') || '').toLowerCase().split(/\s+/).filter(Boolean));
+    rel.delete('opener');
+    rel.add('noopener');
+    rel.add('noreferrer');
+    node.setAttribute('rel', [...rel].join(' '));
   }
 });
 
@@ -179,12 +234,13 @@ function disableUpstreamEmbedders(renderer) {
  * or any /ipfs/ path kept a live, unsandboxed third-party iframe in a post, at
  * whatever size its author chose.
  */
-const OWN_EMBED_HOST_RE = /(?:^|\.)3speak\.(?:tv|online|co)$/i;
-
 function isOwnEmbed(src) {
   try {
     const u = new URL(String(src).replace(/&amp;/gi, '&'));
-    return (u.protocol === 'https:' || u.protocol === 'http:') && OWN_EMBED_HOST_RE.test(u.hostname);
+    // Only our player hosts: an iframe of 3speak.tv itself (any page, same
+    // origin) is a clickjacking frame, not a player. The sanitizer hook removes
+    // any other iframe that gets past this, so here it becomes a link instead.
+    return u.protocol === 'https:' && IFRAME_HOSTS.has(u.hostname);
   } catch {
     return false;
   }
@@ -200,7 +256,8 @@ const CONTAINED_IFRAME_RE = new RegExp(
 );
 
 function iframeToLink(match) {
-  const src = match.match(/\bsrc="([^"]*)"/i)?.[1] || '';
+  // `(?:^|\s)` and not `\b`: `\b` also matches inside `data-src=`, a decoy.
+  const src = match.match(/\ssrc="([^"]*)"/i)?.[1] || '';
   if (!src || isOwnEmbed(src)) return match;
   const url = youtubeWatchUrl(src) || src;
   return `<p><a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a></p>`;
@@ -485,7 +542,14 @@ export function createHiveRenderer(options = {}) {
   }
 
   return function renderHiveMarkdown(markdown) {
-    let html = renderer.render(markdown);
+    let html;
+    try {
+      html = renderer.render(markdown);
+    } catch {
+      // The renderer refuses some bodies (a `<script`-like tag throws). Callers
+      // used to catch that and show the RAW body, unsanitized. Plain text instead.
+      return plainTextToHtml(markdown);
+    }
 
     // 3Speak video/audio links → players.
     html = transform3SpeakContent(html, { video: threespeakVideo, audio: threespeakAudio });
