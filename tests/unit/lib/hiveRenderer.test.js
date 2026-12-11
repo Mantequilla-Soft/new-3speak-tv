@@ -23,8 +23,18 @@ const allAttrs = (frag) =>
   [...frag.querySelectorAll('*')].flatMap((el) => [...el.attributes].map((a) => `${el.nodeName.toLowerCase()}[${a.name}=${a.value}]`))
 
 describe('XSS: nothing executable survives', () => {
-  it('refuses a body with a raw <script> tag outright instead of rendering part of it', () => {
-    expect(() => render('Hello <script>alert(1)</script> world')).toThrow(/script tag/)
+  it('shows a body with a raw <script> tag as plain text, never as HTML', () => {
+    const out = render('Hello <script>alert(1)</script> world')
+    expect(dom(out).querySelector('script')).toBeNull()
+    expect(out).toBe('<p>Hello &lt;script&gt;alert(1)&lt;/script&gt; world</p>')
+  })
+
+  it('a refused body cannot smuggle markup past the sanitizer (the raw-fallback hole)', () => {
+    const out = render('nice!\n\n<script></script><img src=x onerror="alert(1)">')
+    const frag = dom(out)
+    expect(frag.querySelector('img')).toBeNull()
+    expect(allAttrs(frag).some((a) => a.includes('onerror'))).toBe(false)
+    expect(frag.textContent).toContain('<img src=x onerror="alert(1)">')
   })
 
   it('still shows a script tag written as code, escaped', () => {
@@ -103,9 +113,10 @@ describe('XSS: nothing executable survives', () => {
 
 describe('styles cannot escape the post', () => {
   it.each([
-    ['<div style="position:fixed;top:0;z-index:9999;color:red">over</div>', 'top:0;color:red'],
-    ['<div style="Z-INDEX: 5; POSITION : absolute; color: blue">x</div>', ' color: blue'],
-  ])('strips position and z-index, whatever their case, and keeps the rest: %s', (input, style) => {
+    ['<div style="position:fixed;top:0;z-index:9999;color:red">over</div>', 'color: red;'],
+    ['<div style="Z-INDEX: 5; POSITION : absolute; color: blue">x</div>', 'color: blue;'],
+    ['<div style="/**/position:fixed;inset:0;/**/z-index:2147483647;color:red">x</div>', 'color: red;'],
+  ])('strips position and z-index, whatever their case or comments, and keeps the rest: %s', (input, style) => {
     expect(dom(render(input)).querySelector('div').getAttribute('style')).toBe(style)
   })
 })
@@ -142,6 +153,29 @@ describe('auto-loading media never probes the viewer\'s network', () => {
 })
 
 describe('third-party embeds stay links', () => {
+  it('a decoy data-src naming our player does not keep a foreign iframe', () => {
+    const frag = dom(render('<iframe data-src="https://play.3speak.tv/x" src="https://evil.example/" allow="camera; microphone" width="1" height="1"></iframe>'))
+    expect([...frag.querySelectorAll('iframe')].some((f) => (f.getAttribute('src') || '').includes('evil.example'))).toBe(false)
+    expect(allAttrs(frag).some((a) => a.includes('camera'))).toBe(false)
+  })
+
+  it('our player keeps our allow list, never the author\'s', () => {
+    const frag = dom(render('<iframe src="https://audio.3speak.tv/play?a=abc" allow="camera; microphone; geolocation"></iframe>'))
+    expect(frag.querySelector('iframe').getAttribute('allow')).toBe('autoplay; encrypted-media; fullscreen; picture-in-picture')
+  })
+
+  it('a 3speak.tv page itself is never framed in a post (clickjacking)', () => {
+    const frag = dom(render('<iframe src="https://3speak.tv/wallet?send=points&to=x&amount=500" style="opacity:0"></iframe>'))
+    expect(frag.querySelector('iframe')).toBeNull()
+  })
+
+  it('a link never keeps an opener handle on the page', () => {
+    const a = dom(render('<a href="https://evil.example/" target="x" rel="opener">x</a>')).querySelector('a')
+    const rel = a.getAttribute('rel').split(/\s+/)
+    expect(rel).toEqual(expect.arrayContaining(['noopener', 'noreferrer']))
+    expect(rel).not.toContain('opener')
+  })
+
   it('a bare YouTube URL becomes an inline link, not a player', () => {
     const frag = dom(render('Watch https://www.youtube.com/watch?v=dQw4w9WgXcQ now'))
     expect(frag.querySelector('iframe')).toBeNull()
