@@ -18,16 +18,22 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
-    version: '2.0.278',
+    version: '2.0.281',
     category: 'live',
     date: '2026-12-11',
     summary: "Phone studio: a new Rotate button switches your stream between upright and sideways, and the picture now fills the whole screen.",
   },
   {
-    version: '2.0.277',
+    version: '2.0.280',
     category: 'account',
-    date: '2026-12-10',
+    date: '2026-12-11',
     summary: "Uploaded from a Nostr app or a partner forum? A new page helps you get your own Hive account for your videos.",
+  },
+  {
+    version: '2.0.279',
+    category: 'comments',
+    date: '2026-12-11',
+    summary: "Comments with unusual code in them now show as plain text, which keeps pages safe and readable for everyone.",
   },
   {
     version: '2.0.275',
