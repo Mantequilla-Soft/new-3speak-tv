@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.278',
+    category: 'live',
+    date: '2026-12-11',
+    summary: "Phone studio: a new Rotate button switches your stream between upright and sideways, and the picture now fills the whole screen.",
+  },
+  {
     version: '2.0.277',
     category: 'account',
     date: '2026-12-10',
