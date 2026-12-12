@@ -150,6 +150,15 @@ describe('the push-notification vouch', () => {
     expect(other.body).toEqual({ error: 'Not signed in', reason: 'not_signed_in_as' })
   })
 
+  it('the feed vouch for private podcast URLs: its own action word, for exactly the named account', async () => {
+    const r = await vouch({ action: 'feed', payload: 'session', username: 'carol' }, as('carol'))
+    expect(r.status).toBe(200)
+    expect(signerOf(r.body.signature, `3speak-podcasts|feed-vouch|carol|session|${r.body.timestamp}`)).toBe(servicePublic)
+    expect(signerOf(r.body.signature, `3speak-podcasts|progress-vouch|carol|session|${r.body.timestamp}`)).not.toBe(servicePublic)
+    expect((await vouch({ action: 'feed', payload: 'session', username: 'dave' }, as('carol'))).status).toBe(401)
+    expect((await vouch({ action: 'feed', payload: 'x' }, as('carol'))).status).toBe(400)
+  })
+
   it('with no name, as before: the first verified session, or a warm-up ~handle', async () => {
     const both = { cookies: { threespeak_session: 'test-butr:alice', threespeak_wsession: wallet('bob') } }
     expect((await vouch({ action: 'progress', payload: 'session' }, both)).body.username).toBe('alice')

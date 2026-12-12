@@ -26,7 +26,8 @@
  */
 import { useSyncExternalStore } from 'react';
 import { CHECKER_URL } from '../utils/config';
-import { sessionVouch, lastVouchUser } from './podcastProgress';
+import { lastVouchUser } from './podcastProgress';
+import { feedVouchQuery, lastFeedVouchUser } from './feedVouch';
 
 const API = `${CHECKER_URL}/podcasts`;
 const AUDIO_GATEWAY = 'https://ipfs-audio.3speak.tv/ipfs';
@@ -247,11 +248,10 @@ export function sourcesFor(track, vouch = '') {
   return out;
 }
 
-// The vouch a private feed's download needs (see lib/podcasts.js vouchQuery).
+// The vouch a private feed's download needs (lib/feedVouch.js, as lib/podcasts.js vouchQuery).
 async function vouchFor(track) {
-  const user = track?.private ? lastVouchUser() : null;
-  const v = user ? await sessionVouch(user) : null;
-  return v ? String(new URLSearchParams({ vu: user, vts: String(v.timestamp), vsig: v.signature })) : '';
+  const user = track?.private ? (lastVouchUser() || lastFeedVouchUser()) : null;
+  return user ? feedVouchQuery(user) : '';
 }
 
 // A host that answers with a web page (a login, an error) did not give us audio.

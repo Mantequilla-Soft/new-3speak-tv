@@ -9,7 +9,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
 
 const h = vi.hoisted(() => ({
-  sign: vi.fn(), provider: vi.fn(), mante: vi.fn(), sessionVouch: vi.fn(), lastUser: vi.fn(),
+  sign: vi.fn(), provider: vi.fn(), mante: vi.fn(), sessionVouch: vi.fn(), feedVouch: vi.fn(), lastUser: vi.fn(),
   queryData: undefined, invalidate: vi.fn(),
 }))
 vi.mock('../../../src/hive-api/aioha', () => ({
@@ -22,6 +22,11 @@ vi.mock('../../../src/hive-api/aioha', () => ({
 vi.mock('../../../src/utils/config', () => ({ CHECKER_URL: 'https://checker.example', CHECKER_URLS: ['https://checker-us.example'] }))
 vi.mock('../../../src/i18n', () => ({ t: (k) => k }))
 vi.mock('../../../src/lib/podcastProgress', () => ({ sessionVouch: h.sessionVouch, lastVouchUser: h.lastUser }))
+// Private-feed URLs carry the feed vouch (lib/feedVouch.js), never the session vouch.
+vi.mock('../../../src/lib/feedVouch', () => ({
+  lastFeedVouchUser: () => null,
+  feedVouchQuery: async (u) => { const v = await h.feedVouch(u); return v ? String(new URLSearchParams({ vu: u, vts: String(v.timestamp), vsig: v.signature })) : '' },
+}))
 // The checker's seen cursor (lib/notifySeen.js has its own tests).
 const seen = vi.hoisted(() => ({ podcasts: 0 }))
 vi.mock('../../../src/lib/notifySeen', () => ({ useSeenCursor: (user, section) => (user ? seen[section] || 0 : 0) }))
@@ -52,7 +57,8 @@ beforeEach(() => {
   h.sign.mockReset().mockResolvedValue({ success: true, result: 'WALLET-SIG' })
   h.provider.mockReset().mockReturnValue('keychain')
   h.mante.mockReset().mockReturnValue(false)
-  h.sessionVouch.mockReset().mockResolvedValue({ signature: 'S', timestamp: 5 })
+  h.sessionVouch.mockReset().mockResolvedValue({ signature: 'PROGRESS', timestamp: 4 })
+  h.feedVouch.mockReset().mockResolvedValue({ signature: 'S', timestamp: 5 })
   h.lastUser.mockReset().mockReturnValue('alice')
   h.queryData = undefined
 })
@@ -182,18 +188,18 @@ describe('listenVouch', () => {
 })
 
 describe('vouched reads', () => {
-  it('vouchQuery is the session vouch as vu/vts/vsig, or empty', async () => {
+  it('vouchQuery is the feed vouch as vu/vts/vsig, or empty', async () => {
     expect(await P.vouchQuery('alice')).toBe('vu=alice&vts=5&vsig=S')
     expect(await P.vouchQuery()).toBe('vu=alice&vts=5&vsig=S')
     h.lastUser.mockReturnValue(null)
     expect(await P.vouchQuery()).toBe('')
-    h.sessionVouch.mockResolvedValue(null)
+    h.feedVouch.mockResolvedValue(null)
     expect(await P.vouchQuery('alice')).toBe('')
   })
 
   it('privateAudioUrl streams through the checker, or is null without a vouch', async () => {
     expect(await P.privateAudioUrl('ep/1', 'alice')).toBe(`${API}/episode/ep%2F1/download?vu=alice&vts=5&vsig=S`)
-    h.sessionVouch.mockResolvedValue(null)
+    h.feedVouch.mockResolvedValue(null)
     expect(await P.privateAudioUrl('ep1', 'alice')).toBeNull()
   })
 
