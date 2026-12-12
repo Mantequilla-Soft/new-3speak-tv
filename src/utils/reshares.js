@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { PLAYLISTS_API_URL } from './config';
+import { vouchConfig } from './playlistsVouch';
 
 /**
  * Record a reshare (idempotent — duplicates are ignored)
@@ -11,7 +12,7 @@ export async function recordReshare(username, author, permlink) {
       username,
       author,
       permlink,
-    });
+    }, await vouchConfig(username));
     return response.data;
   } catch (error) {
     console.error('Failed to record reshare:', error);
@@ -82,7 +83,8 @@ export async function deleteReshare(username, author, permlink) {
   if (!username || !author || !permlink) return false;
   try {
     await axios.delete(
-      `${PLAYLISTS_API_URL}/reshares/${username}/${author}/${permlink}`
+      `${PLAYLISTS_API_URL}/reshares/${username}/${author}/${permlink}`,
+      await vouchConfig(username),
     );
     return true;
   } catch (error) {

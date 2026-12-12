@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { PLAYLISTS_API_URL } from './config';
+import { vouchConfig } from './playlistsVouch';
 
 /**
  * Record that a user watched a video
@@ -17,7 +18,7 @@ export async function recordWatch(username, author, permlink, options = {}) {
   try {
     const body = { username, author, permlink };
     if (options.short != null) body.short = options.short;
-    const response = await axios.put(`${PLAYLISTS_API_URL}/watch-history`, body);
+    const response = await axios.put(`${PLAYLISTS_API_URL}/watch-history`, body, await vouchConfig(username));
     return response.data;
   } catch (error) {
     console.error('Failed to record watch:', error);
@@ -43,7 +44,7 @@ export async function batchCheckWatched(username, videos) {
         author: v.author,
         permlink: v.permlink,
       })),
-    });
+    }, await vouchConfig(username));
 
     const result = new Map();
     for (const item of response.data.watched || []) {
@@ -76,7 +77,7 @@ export async function getWatchHistory(username, limit = 50, offset = 0, type = '
     let url = `${PLAYLISTS_API_URL}/watch-history/${username}?limit=${limit}&offset=${offset}`;
     if (type) url += `&type=${type}`;
     if (since) url += `&since=${since}`;
-    const response = await axios.get(url);
+    const response = await axios.get(url, await vouchConfig(username));
     return response.data.history || [];
   } catch (error) {
     console.error('Failed to get watch history:', error);
@@ -103,7 +104,8 @@ export async function deleteWatchHistoryEntry(username, author, permlink) {
 
   try {
     await axios.delete(
-      `${PLAYLISTS_API_URL}/watch-history/${username}/${author}/${permlink}`
+      `${PLAYLISTS_API_URL}/watch-history/${username}/${author}/${permlink}`,
+      await vouchConfig(username),
     );
     return true;
   } catch (error) {
@@ -123,7 +125,7 @@ export async function getWatchHistoryCount(username, type = '', since = 0) {
     if (type) params.push(`type=${type}`);
     if (since) params.push(`since=${since}`);
     if (params.length) url += `?${params.join('&')}`;
-    const response = await axios.get(url);
+    const response = await axios.get(url, await vouchConfig(username));
     return response.data.count || 0;
   } catch (error) {
     console.error('Failed to get watch history count:', error);
