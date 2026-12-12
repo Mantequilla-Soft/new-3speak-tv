@@ -398,6 +398,21 @@
     "timelineTile": {
       "none": "Opsional",
       "count_other": "{{count}} ditambahkan"
+    },
+    "dictate": {
+      "start": "Dikte",
+      "stop": "Berhenti",
+      "writing": "Menulis…",
+      "hint": "Bicaralah dan kata-kata Anda diketik di posisi kursor.",
+      "wait": "Tunggu sebentar sampai kata-kata terakhir Anda diketik, lalu lanjutkan.",
+      "full": "Deskripsi sudah penuh ({{max}} karakter), jadi dikte dihentikan.",
+      "errors": {
+        "mic": "Izinkan akses mikrofon untuk mendikte.",
+        "signin": "Masuk lagi untuk mendikte.",
+        "limit": "Anda sudah banyak mendikte dalam satu jam ini. Coba lagi nanti.",
+        "failed": "Sebagian kata-kata Anda tidak dapat diketik. Silakan coba lagi.",
+        "language": "Dikte belum tersedia dalam bahasa ini: {{language}}."
+      }
     }
   },
   "review": {

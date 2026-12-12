@@ -8,7 +8,7 @@ import Composer from '../common/Composer/Composer';
  * `previewContext`: 'post-body' (a description, no 3Speak player embeds: its
  * page already plays one) or 'snap' (embeds stay).
  */
-export default function MarkdownComposer({ value, onChange, placeholder, previewContext = 'post-body' }) {
+export default function MarkdownComposer({ value, onChange, placeholder, previewContext = 'post-body', inputRef, onFocusMode }) {
   return (
     <Composer
       mode="full"
@@ -16,6 +16,8 @@ export default function MarkdownComposer({ value, onChange, placeholder, preview
       value={value ?? ''}
       onChange={onChange}
       placeholder={placeholder}
+      inputRef={inputRef}
+      onFocusMode={onFocusMode}
       previewContext={previewContext}
     />
   );

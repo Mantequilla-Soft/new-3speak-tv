@@ -404,6 +404,21 @@
       "count_one": "{{count}} ajouté(s)",
       "count_other": "{{count}} ajouté(s)",
       "count_many": "{{count}} ajouté(s)"
+    },
+    "dictate": {
+      "start": "Dicter",
+      "stop": "Arrêter",
+      "writing": "Écriture…",
+      "hint": "Parlez et vos mots s'écrivent à l'endroit du curseur.",
+      "wait": "Patientez un instant, le temps que vos derniers mots s'écrivent, puis continuez.",
+      "full": "La description est pleine ({{max}} caractères), la dictée s'est donc arrêtée.",
+      "errors": {
+        "mic": "Autorisez l'accès au micro pour dicter.",
+        "signin": "Reconnectez-vous pour dicter.",
+        "limit": "Vous avez beaucoup dicté cette heure-ci. Réessayez plus tard.",
+        "failed": "Certains de vos mots n'ont pas pu être écrits. Veuillez réessayer.",
+        "language": "La dictée n'est pas encore disponible pour cette langue : {{language}}."
+      }
     }
   },
   "review": {

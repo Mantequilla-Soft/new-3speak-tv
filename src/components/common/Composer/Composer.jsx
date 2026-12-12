@@ -100,6 +100,7 @@ export default function Composer({
   cancelLabel,
   beforeSubmit = null,
   onUploadingChange,
+  onFocusMode,
 }) {
   const { t } = useTranslation();
   const user = useAppStore((s) => s.user);
@@ -173,7 +174,7 @@ export default function Composer({
     <>
       <CommentImageButton uploading={images.uploading} onFiles={images.upload} />
       {pollAllowed && <PollToggle on={poll.on} onToggle={() => poll.setOn(!poll.on)} />}
-      <FocusWriterButton value={value} setValue={onChange} inputRef={inputRef} placeholder={placeholder} />
+      <FocusWriterButton value={value} setValue={onChange} inputRef={inputRef} placeholder={placeholder} onOpen={onFocusMode} />
     </>
   );
 

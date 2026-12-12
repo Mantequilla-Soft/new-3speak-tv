@@ -316,8 +316,9 @@ function joinPieces(pieces, length) {
  * decoding has measured it. onProgress({ phase: 'decoding'|'listening', done: 0..1 }).
  * Resolves with the sentences (formatted, noise dropped). Without `url` the
  * server's best engine is used (speechInfo); with one, `engine` says which it is.
+ * `getToken` mints the socket's token (dictation brings its own).
  */
-export async function transcribe(blob, { name = '', lang = 'en-US', durationSec = 0, signal, onProgress, url, engine, WebSocketImpl, idleMs } = {}) {
+export async function transcribe(blob, { name = '', lang = 'en-US', durationSec = 0, signal, onProgress, url, engine, WebSocketImpl, idleMs, getToken = getSttToken } = {}) {
   if (!url) {
     if (!STT_WS_URL) throw Object.assign(new Error('unavailable'), { code: 'unavailable' });
     const info = await speechInfo();
@@ -343,7 +344,7 @@ export async function transcribe(blob, { name = '', lang = 'en-US', durationSec 
     let from = 0;
     while (from < pcm.length) {
       if (signal?.aborted) throw abortError();
-      const token = await getSttToken();
+      const token = await getToken();
       const base = doneSamples;
       let sent = 0;
       // Whisper takes the audio in faster than it recognizes it: the progress
