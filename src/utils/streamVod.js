@@ -3,7 +3,7 @@ import { toastIn } from './toast';
 import { t } from '../i18n';
 import { EMBED_API_KEY, CHECKER_URL, CHECKER_API_KEY } from './config';
 import { pickEmbedEndpoint } from './embedEndpoints';
-import { withVideoOwnerProof } from './videoOwnerProof';
+import { withVideoOwnerProof, uploadProofMetadata } from './videoOwnerProof';
 
 // Every toast from this module is headed "Live"; the message becomes the
 // line under it. See utils/toast.js.
@@ -53,6 +53,7 @@ export async function publishStreamVod({
   try {
     const { base, uploadUrl } = await pickEmbedEndpoint();
 
+    const proofMeta = await uploadProofMetadata(owner);
     await new Promise((resolve, reject) => {
       const upload = new tus.Upload(blob, {
         endpoint: uploadUrl,
@@ -65,6 +66,7 @@ export async function publishStreamVod({
           filetype: blob.type || 'video/webm',
           frontend_app: '3speak-tv',
           owner,
+          ...proofMeta,
           short: 'false',
           duration: String(Math.round(duration || 0)),
           // The stream id IS the asset permlink — see the note above.

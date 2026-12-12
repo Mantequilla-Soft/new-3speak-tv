@@ -10,6 +10,7 @@ const cfg = vi.hoisted(() => ({ key: 'embed-key', fallback: [] }))
 vi.mock('../../../src/utils/videoOwnerProof', () => ({
   withVideoOwnerProof: async (body, action, owner, permlink, opts) => ({ ...body, ownerProof: { action, owner, permlink, establish: !!opts?.establish } }),
   videoOwnerProof: async () => null,
+  uploadProofMetadata: async (owner) => ({ owner_proof: `proof-for-${owner}` }),
 }))
 vi.mock('../../../src/utils/config', () => ({
   get EMBED_API_KEY() { return cfg.key },
@@ -88,6 +89,7 @@ describe('uploadVideoAsset', () => {
       filetype: 'video/quicktime',
       frontend_app: '3speak-tv',
       owner: 'alice',
+      owner_proof: 'proof-for-alice',
       short: 'false',
       duration: '62',
     })

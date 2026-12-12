@@ -10,7 +10,7 @@ const h = vi.hoisted(() => ({
   outcome: 'success',
 }))
 
-vi.mock('../../../src/utils/videoOwnerProof', () => ({ withVideoOwnerProof: async (body) => body, videoOwnerProof: async () => null }))
+vi.mock('../../../src/utils/videoOwnerProof', () => ({ withVideoOwnerProof: async (body) => body, videoOwnerProof: async () => null, uploadProofMetadata: async () => ({}) }))
 vi.mock('tus-js-client', () => ({
   Upload: class {
     constructor(file, opts) { this.file = file; this.opts = opts; h.uploads.push(this) }

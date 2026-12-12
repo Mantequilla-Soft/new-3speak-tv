@@ -13,7 +13,7 @@ vi.mock('../../../src/hive-api/aioha', () => ({
   Providers: { Keychain: 'keychain', HiveAuth: 'hiveauth', PeakVault: 'peakvault', Ledger: 'ledger', HiveSigner: 'hivesigner' },
 }))
 
-import { videoOwnerProof, withVideoOwnerProof } from '../../../src/utils/videoOwnerProof'
+import { videoOwnerProof, withVideoOwnerProof, uploadProofMetadata, UPLOAD_PERMLINK } from '../../../src/utils/videoOwnerProof'
 
 let fetchMock
 const reply = (status, body) => ({ ok: status >= 200 && status < 300, status, json: async () => body })
@@ -85,5 +85,19 @@ describe('withVideoOwnerProof', () => {
     expect(await withVideoOwnerProof({ listed: false }, 'listing', 'alice', 'v1')).toEqual({ listed: false, ownerProof: { signature: 'S', timestamp: 1 } })
     fetchMock.mockResolvedValueOnce(reply(401, {}))
     expect(await withVideoOwnerProof({ listed: true }, 'listing', 'alice', 'v1')).toEqual({ listed: true })
+  })
+})
+
+describe('uploadProofMetadata', () => {
+  it("asks for the 'upload' proof (permlink 'new') and gives it as tus metadata", async () => {
+    fetchMock.mockResolvedValueOnce(reply(200, { username: 'alice', signature: 'SIG', timestamp: 123 }))
+    expect(await uploadProofMetadata('Alice')).toEqual({ owner_proof: 'SIG:123' })
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ action: 'upload', owner: 'alice', permlink: UPLOAD_PERMLINK })
+    expect(UPLOAD_PERMLINK).toBe('new')
+  })
+
+  it('nothing to add when there is no proof', async () => {
+    fetchMock.mockResolvedValueOnce(reply(401, { error: 'Not signed in' }))
+    expect(await uploadProofMetadata('alice')).toEqual({})
   })
 })

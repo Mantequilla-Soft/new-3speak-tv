@@ -18,7 +18,7 @@ import { reactionCommentOptions, startBeneficiaries } from './reactionOptions';
 import { uploadThumbnail } from '../../utils/uploadThumbnail';
 import { captureFrameAt, dataUrlToBlob } from '../../utils/videoThumbnails';
 import { registerDerivedLater, withSource } from '../../lib/derived';
-import { withVideoOwnerProof } from '../../utils/videoOwnerProof';
+import { withVideoOwnerProof, uploadProofMetadata } from '../../utils/videoOwnerProof';
 
 // Every toast from this module is headed "Video"; the message becomes the
 // line under it. See utils/toast.js.
@@ -425,6 +425,7 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
       //    The X-Embed-URL response header gives us the embed URL
       let embedUrl = '';
 
+      const proofMeta = await uploadProofMetadata(user);
       await new Promise((resolve, reject) => {
         const upload = new tus.Upload(file, {
           endpoint: EMBED_UPLOAD_URL,
@@ -438,6 +439,7 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
             filetype: file.type,
             frontend_app: '3speak-tv',
             owner: user,
+            ...proofMeta,
             short: short ? 'true' : 'false',
             duration: String(Math.round(videoDuration)),
           },
