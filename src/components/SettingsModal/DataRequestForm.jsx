@@ -13,6 +13,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
 import { toastIn } from '../../utils/toast';
 import { CHECKER_URL } from '../../utils/config';
+import { pointsAuthHeaders } from '../../utils/pointsApi';
 import { useAppStore } from '../../lib/store';
 import { Banner, Button, Checkbox, ChoiceCard, Icon } from '../v2/ui';
 import './DataRequestForm.scss';
@@ -59,9 +60,12 @@ export default function DataRequestForm() {
 
     setSubmitting(true);
     try {
+      // The session vouch proves the request comes from the account it names; the
+      // checker keeps a request without one as unproven and never fulfils it as is.
+      const proof = await pointsAuthHeaders(username.trim(), { signIn: true }).catch(() => null);
       const res = await fetch(`${CHECKER_URL}/gdpr-request`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...(proof || {}) },
         body: JSON.stringify({ username: username.trim(), type, contact: contact.trim(), message: message.trim() || undefined }),
       });
       const data = await res.json().catch(() => ({}));
