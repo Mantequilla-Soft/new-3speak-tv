@@ -8,12 +8,13 @@ import { Link, Navigate } from 'react-router-dom';
 import { useEmbedUpload } from '../../context/EmbedUploadContext';
 import { useAppStore } from '../../lib/store';
 import MarkdownComposer from '../studio/MarkdownComposer';
+import DictateButton from '../studio/DictateButton';
 import { getMinMaxDates } from '../../utils/schedulingHelpers';
 import { ScheduleDayStrip, formatScheduleWhen } from '../studio/ScheduleCalendar';
 import EmbedUploadProgressBar from './EmbedUploadProgressBar';
 import StepActions from './StepActions';
 import { usePremiumStatus } from '../../hooks/usePremiumStatus';
-import { isTestUser } from '../../utils/config';
+import { dictationEnabledFor, isTestUser } from '../../utils/config';
 import { getHiveClient } from '../../utils/hiveNode';
 import { fetchCreatorAdPrefs } from '../../lib/advertiseData';
 // This route renders on its own, so it imports the studio stylesheet rather
@@ -42,6 +43,7 @@ import { formatDate } from '../../i18n';
 // Every toast from this module is headed "Upload"; the message becomes the
 // line under it. See utils/toast.js.
 const toast = toastIn('Upload');
+const SHORT_DESC_MAX = 240;
 
 /**
  * One publish option as a tile (design 35c): a tinted icon box and the control
@@ -290,6 +292,10 @@ function EmbedDetails() {
 
   const isRemix = !!(originalAuthor && originalPermlink);
   const descLimitToastRef = useRef(null);
+  // 🎙️ Dictation (DictateButton): Next waits for it, so the last words are in.
+  const descInputRef = useRef(null);
+  const dictateRef = useRef(null);
+  const [dictating, setDictating] = useState(false);
 
   // Start uploading the video in the background as soon as the user reaches this
   // "Add details" step, so it's usually done by the time they hit publish.
@@ -315,7 +321,7 @@ function EmbedDetails() {
 
   const handleDescriptionChange = (val) => {
     if (fromStories) {
-      if (val.length > 240) {
+      if (val.length > SHORT_DESC_MAX) {
         // Only fire a toast if one isn't already showing (3-second throttle)
         if (!descLimitToastRef.current) {
           descLimitToastRef.current = toast.error(
@@ -374,6 +380,12 @@ function EmbedDetails() {
   }
 
   const process = () => {
+    if (dictating) {
+      dictateRef.current?.stop();
+      toast.error(t('upload.details.dictate.wait'));
+      return;
+    }
+
     if (!fromStories && !title?.trim()) {
       toast.error(t("upload.details.errors.titleRequired"));
       return;
@@ -839,11 +851,28 @@ function EmbedDetails() {
               </section>
 
               <section className="v2-card details-card input-group">
-                <label htmlFor="">{t("upload.details.description")}</label>
+                <div className="details-card__head">
+                  <label htmlFor="">{t("upload.details.description")}</label>
+                  {dictationEnabledFor(user) && (
+                    <DictateButton
+                      ref={dictateRef}
+                      user={user}
+                      value={description}
+                      onChange={handleDescriptionChange}
+                      inputRef={descInputRef}
+                      language={contentLanguage}
+                      onBusy={setDictating}
+                      // A Short's 240 characters are about 15 seconds of talking
+                      {...(fromStories ? { max: SHORT_DESC_MAX, pieceMs: 15000 } : {})}
+                    />
+                  )}
+                </div>
                 <div className={`wrap-dec${fromStories ? ' wrap-dec--short' : ''}`}>
                   <MarkdownComposer
                     value={description}
                     onChange={handleDescriptionChange}
+                    inputRef={descInputRef}
+                    onFocusMode={() => dictateRef.current?.stop()}
                     placeholder={fromStories ? t("upload.details.descriptionPlaceholderShort") : t("upload.details.descriptionPlaceholder")}
                   />
                 </div>

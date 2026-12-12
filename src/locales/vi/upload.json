@@ -398,6 +398,21 @@
     "timelineTile": {
       "none": "Không bắt buộc",
       "count_other": "Đã thêm {{count}}"
+    },
+    "dictate": {
+      "start": "Đọc để nhập",
+      "stop": "Dừng",
+      "writing": "Đang viết…",
+      "hint": "Hãy nói và lời của bạn sẽ được nhập tại vị trí con trỏ.",
+      "wait": "Chờ một chút để những lời cuối của bạn được nhập xong rồi tiếp tục.",
+      "full": "Phần mô tả đã đầy ({{max}} ký tự) nên việc đọc đã dừng.",
+      "errors": {
+        "mic": "Cho phép truy cập micrô để đọc.",
+        "signin": "Đăng nhập lại để đọc.",
+        "limit": "Bạn đã đọc khá nhiều trong giờ này. Hãy thử lại sau.",
+        "failed": "Một số lời của bạn không nhập được. Vui lòng thử lại.",
+        "language": "Tính năng đọc để nhập chưa hỗ trợ ngôn ngữ này: {{language}}."
+      }
     }
   },
   "review": {

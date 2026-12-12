@@ -3066,11 +3066,36 @@ require('./audio-version.cjs').mountAudioVersion(app, {
 const STT_SIGNING_SECRET = process.env.STT_SIGNING_SECRET || ''
 const STT_TOKEN_TTL = parseInt(process.env.STT_TOKEN_TTL || '300', 10) // seconds
 
+// The account of ?user= when a session here proves it (without ?user=, whichever
+// one is proven), else null.
+async function verifiedAccount(req, res) {
+  const want = String(req.query.user || '').toLowerCase()
+  const butr = await resolveButrUser(req, res)
+  const ws = req.cookies?.[WSESSION_COOKIE_NAME]
+  const wallet = ws && verifyWalletSession(ws)
+  const verified = [butr, wallet].filter(Boolean).map(u => String(u).toLowerCase())
+  const user = want ? verified.find(u => u === want) : verified[0]
+  return user && HIVE_USER_RE.test(user) ? user : null
+}
+
 // ?scope=live&user=<account>: a token for the stream captions socket (/live,
 // Whisper), only for a VERIFIED session of that account and only when it is
 // Pro (live captions are a Pro feature, owner 2026-11-17). Signed over
 // "<exp>.live" so it opens /live and nothing else, and /stt tokens do not open
 // /live. 401 'sign-in-needed' / 403 'pro-only' otherwise.
+//
+// ?scope=dictate&user=<account>: a plain token for dictation, only for a VERIFIED
+// session of that account and DICTATION_TOKENS_PER_HOUR of them (one lasts
+// STT_TOKEN_TTL, so talking non-stop takes 12). 401 'sign-in-needed' / 429.
+const dictationLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: Number(process.env.DICTATION_TOKENS_PER_HOUR) || 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) => req.dictationUser,
+  message: { error: 'Too many requests' },
+})
+
 app.get('/api/stt-token', baseLimiter, async (req, res) => {
   if (!STT_SIGNING_SECRET) return res.status(503).json({ error: 'STT tokens not configured' })
   if (EMBED_API_KEY && req.get('X-API-Key') !== EMBED_API_KEY) {
@@ -3078,20 +3103,25 @@ app.get('/api/stt-token', baseLimiter, async (req, res) => {
   }
   const exp = Math.floor(Date.now() / 1000) + STT_TOKEN_TTL
   if (req.query.scope === 'live') {
-    const want = String(req.query.user || '').toLowerCase()
-    const butr = await resolveButrUser(req, res)
-    const ws = req.cookies?.[WSESSION_COOKIE_NAME]
-    const wallet = ws && verifyWalletSession(ws)
-    const verified = [butr, wallet].filter(Boolean).map(u => String(u).toLowerCase())
-    const user = want ? verified.find(u => u === want) : verified[0]
-    if (!user || !HIVE_USER_RE.test(user)) return res.status(401).json({ error: 'sign-in-needed' })
+    const user = await verifiedAccount(req, res)
+    if (!user) return res.status(401).json({ error: 'sign-in-needed' })
     if (!(await isPro(user))) return res.status(403).json({ error: 'pro-only' })
     const signed = `${exp}.live`
     const sig = crypto.createHmac('sha256', STT_SIGNING_SECRET).update(signed).digest('hex')
     return res.json({ token: `${signed}.${sig}`, exp })
   }
   const sig = crypto.createHmac('sha256', STT_SIGNING_SECRET).update(String(exp)).digest('hex')
-  res.json({ token: `${exp}.${sig}`, exp })
+  const plain = () => res.json({ token: `${exp}.${sig}`, exp })
+  if (req.query.scope === 'dictate') {
+    // HiveSigner logins have no session cookie: their token proves them
+    const want = String(req.query.user || '').toLowerCase()
+    const proven = (await verifiedAccount(req, res)) || (await resolveProvenViewer(req, res))
+    const user = proven && (!want || proven === want) ? proven : null
+    if (!user) return res.status(401).json({ error: 'sign-in-needed' })
+    req.dictationUser = user
+    return dictationLimiter(req, res, plain)
+  }
+  plain()
 })
 
 // === Editor drafts token ===

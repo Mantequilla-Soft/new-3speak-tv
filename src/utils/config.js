@@ -464,6 +464,13 @@ const STT_WS_URL = import.meta.env.VITE_STT_WS_URL || '';
 // eslint-disable-next-line no-unused-vars
 const sttEnabledFor = (user) => !!STT_WS_URL;
 
+// Dictation in the upload's description (components/studio/DictateButton.jsx): the
+// team, or everyone signed in with VITE_ENABLE_DICTATION=true. Needs the speech
+// server above, with Whisper. This only decides who sees the button; the server
+// asks for a proven login and limits each account (/api/stt-token?scope=dictate).
+const ENABLE_DICTATION = import.meta.env.VITE_ENABLE_DICTATION === 'true';
+const dictationEnabledFor = (user) => !!user && sttEnabledFor(user) && (ENABLE_DICTATION || isTestUser(user));
+
 export {
   isTestUser,
   appendNsfw,
@@ -548,6 +555,7 @@ export {
   adWizardEnabledFor,
   STT_WS_URL,
   sttEnabledFor,
+  dictationEnabledFor,
   ENABLE_PPL,
   THREESPEAK_AUDIO_API_URL,
   THREESPEAK_API_KEY,

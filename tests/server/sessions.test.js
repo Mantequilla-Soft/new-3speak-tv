@@ -373,6 +373,34 @@ describe('stream captions token (Pro only)', () => {
   })
 })
 
+describe('dictation token', () => {
+  const get = (user, opts = {}) => api.request(`/api/stt-token?scope=dictate&user=${user}`, {
+    ...opts,
+    headers: { 'X-API-Key': api.env.EMBED_API_KEY, ...(opts.headers || {}) },
+  })
+
+  it('is a plain speech token for a signed-in account', async () => {
+    const r = await get('ivan', as('ivan'))
+    expect(r.status).toBe(200)
+    const [exp, sig] = r.body.token.split('.')
+    expect(sig).toBe(crypto.createHmac('sha256', api.env.STT_SIGNING_SECRET).update(exp).digest('hex'))
+  })
+
+  it('refuses without a verified session of that account', async () => {
+    expect((await get('ivan')).status).toBe(401)
+    const other = await get('ivan', as('hank'))
+    expect(other.status).toBe(401)
+    expect(other.body).toEqual({ error: 'sign-in-needed' })
+  })
+
+  it('is limited per account, not per address', async () => {
+    let last
+    for (let i = 0; i < 31; i++) last = await get('judy', { ...as('judy'), headers: { 'X-Forwarded-For': `10.0.0.${i}` } })
+    expect(last.status).toBe(429)
+    expect((await get('kate', { ...as('kate'), headers: { 'X-Forwarded-For': '10.0.1.1' } })).status).toBe(200)
+  })
+})
+
 describe('delegated signers', () => {
   it('OpenPods: signs a hangouts challenge for the signed-in account with the service key', async () => {
     const challenge = 'hivehangouts:alice:1700000000:abcdef'

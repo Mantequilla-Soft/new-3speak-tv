@@ -401,6 +401,21 @@
       "none": "Optional",
       "count_one": "{{count}} hinzugefügt",
       "count_other": "{{count}} hinzugefügt"
+    },
+    "dictate": {
+      "start": "Diktieren",
+      "stop": "Stopp",
+      "writing": "Schreibt…",
+      "hint": "Sprich, und deine Worte erscheinen an der Cursorposition.",
+      "wait": "Warte kurz, bis deine letzten Worte geschrieben sind, und mach dann weiter.",
+      "full": "Die Beschreibung ist voll ({{max}} Zeichen), das Diktat wurde beendet.",
+      "errors": {
+        "mic": "Erlaube den Mikrofonzugriff, um zu diktieren.",
+        "signin": "Melde dich erneut an, um zu diktieren.",
+        "limit": "Du hast in dieser Stunde viel diktiert. Versuche es später erneut.",
+        "failed": "Einige deiner Worte konnten nicht geschrieben werden. Bitte versuche es erneut.",
+        "language": "Diktieren ist für {{language}} noch nicht verfügbar."
+      }
     }
   },
   "review": {

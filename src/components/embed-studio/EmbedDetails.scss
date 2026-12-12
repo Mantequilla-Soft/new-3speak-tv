@@ -31,8 +31,25 @@
 .details-card {
   padding: 16px;
 
+  // The label with its Dictate button (DictateButton.jsx) across from it.
+  .details-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 32px;
+    > label { margin: 0; @include v2.text(eyebrow); color: var(--muted); }
+  }
+  .dictate-btn {
+    position: relative;
+    flex: none;
+    // 32px to look at, 44px to tap
+    &::after { content: ""; position: absolute; inset: -6px 0; }
+  }
+
   // 21c: TITLE / DESCRIPTION read 12/900 with the eyebrow tracking.
-  > label {
+  > label,
+  > .details-card__head > label {
     justify-content: space-between;
     font-size: 12px;
     .details-count,
