@@ -618,13 +618,17 @@ async function uploadAudio({ file, user, title, duration, format, mime, category
 // The audio row's cover (what audio tiles and players show), set like the audio
 // uploader does (AudioUploadModal pushAudioThumb): the checker's PUT
 // /video/thumbnail also covers embed-audio. Never fails the import.
-async function setAudioThumbnail(owner, audioPermlink, thumbnail) {
+// `signVideoOwner` (deps): the owner's proof the checker wants for it
+// (server/video-owner-proof.cjs); the owner started the batch from a verified session.
+async function setAudioThumbnail(owner, audioPermlink, thumbnail, signVideoOwner) {
   if (!thumbnail || !CHECKER_API_KEY) return false
   try {
+    let ownerProof = null
+    try { ownerProof = signVideoOwner ? signVideoOwner({ action: 'thumbnail', owner, permlink: audioPermlink }) : null } catch { ownerProof = null }
     const r = await fetch(`${CHECKER_BASE}/video/thumbnail`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${CHECKER_API_KEY}` },
-      body: JSON.stringify({ owner, permlink: audioPermlink, thumbnail }),
+      body: JSON.stringify({ owner, permlink: audioPermlink, thumbnail, ...(ownerProof ? { ownerProof } : {}) }),
       signal: AbortSignal.timeout(15000),
     })
     return r.ok
@@ -999,7 +1003,7 @@ function mountImportBatch(app, deps) {
       })
       deps.removeJob(job)
       if (it.status === 'cancelled') return
-      if (thumbnailUrl && !(await setAudioThumbnail(user, up.permlink, thumbnailUrl))) {
+      if (thumbnailUrl && !(await setAudioThumbnail(user, up.permlink, thumbnailUrl, deps.signVideoOwner))) {
         console.warn(`[import-batch] @${user} ${it.source.sourceId} cover not set on audio ${up.permlink}`)
       }
 

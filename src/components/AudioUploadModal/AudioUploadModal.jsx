@@ -62,6 +62,7 @@ import BuyWithPoints from '../Shop/BuyWithPoints';
 import UploadQuotaNote from '../UploadQuota/UploadQuotaNote';
 import { AUDIO_LIMIT_CODE, AUDIO_TOO_LONG_CODE, isUsedUp, refreshUploadQuota, uploadLimitMessage, usedUpInfo } from '../../lib/uploadQuota';
 import { derivedSource, registerDerivedLater, splitRef } from '../../lib/derived';
+import { withVideoOwnerProof } from '../../utils/videoOwnerProof';
 
 // Every toast from this module is headed "Upload"; the message becomes the
 // line under it. See utils/toast.js.
@@ -1166,7 +1167,7 @@ function AudioUploadModal({ isOpen, onClose, initialTrack }) {
     try {
       await axios.put(
         `${CHECKER_URL}/video/thumbnail`,
-        { owner, permlink: audioPermlink, thumbnail: thumb },
+        await withVideoOwnerProof({ owner, permlink: audioPermlink, thumbnail: thumb }, 'thumbnail', owner, audioPermlink),
         { headers: { Authorization: `Bearer ${CHECKER_API_KEY}` } },
       );
     } catch (thumbErr) {

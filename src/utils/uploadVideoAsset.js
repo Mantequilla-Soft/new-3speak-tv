@@ -1,6 +1,7 @@
 import * as tus from 'tus-js-client';
 import { EMBED_API_KEY, EMBED_UPLOAD_FALLBACK_HOSTS } from './config';
 import { pickEmbedEndpoint, getEmbedHosts } from './embedEndpoints';
+import { withVideoOwnerProof } from './videoOwnerProof';
 
 /**
  * Upload a video file to the embed service and return the finished asset.
@@ -112,15 +113,19 @@ export async function uploadVideoAsset(file, { owner, duration = 0, onProgress, 
  * keeps its permlink, upload date, view count, Hive association and its place in
  * every feed. The Hive post is never edited.
  *
+ * The upload service wants the owner's proof for this (utils/videoOwnerProof.js):
+ * a wallet login with no server session is asked to sign in once.
+ *
  * @param {string} newPermlink       the just-uploaded asset
  * @param {string} originalPermlink  the asset whose media it should replace
+ * @param {string} [owner]           the account both belong to
  */
-export async function registerMediaReplacement(newPermlink, originalPermlink) {
+export async function registerMediaReplacement(newPermlink, originalPermlink, owner) {
   if (!newPermlink || !originalPermlink || !EMBED_API_KEY) return;
-  return postToAnyEmbedHost(
-    `/video/${encodeURIComponent(newPermlink)}/replaces`,
-    { replaces: originalPermlink },
-  );
+  const body = owner
+    ? await withVideoOwnerProof({ replaces: originalPermlink }, 'replaces', owner, originalPermlink, { establish: true })
+    : { replaces: originalPermlink };
+  return postToAnyEmbedHost(`/video/${encodeURIComponent(newPermlink)}/replaces`, body);
 }
 
 // play.3speak.tv/embed?v=owner/permlink (also /watch, 3speak.tv, &amp; in markdown)

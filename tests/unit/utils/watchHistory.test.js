@@ -2,9 +2,10 @@
 // "never throw, fall back to empty" contract when the playlists API is down.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
-const h = vi.hoisted(() => ({ axios: { get: vi.fn(), put: vi.fn(), post: vi.fn(), delete: vi.fn() } }))
+const h = vi.hoisted(() => ({ vouch: vi.fn(), axios: { get: vi.fn(), put: vi.fn(), post: vi.fn(), delete: vi.fn() } }))
 vi.mock('axios', () => ({ default: h.axios }))
 vi.mock('../../../src/utils/config', () => ({ PLAYLISTS_API_URL: 'https://pl.example/api' }))
+vi.mock('../../../src/utils/playlistsVouch', () => ({ vouchConfig: (u) => h.vouch(u) }))
 
 import {
   recordWatch, batchCheckWatched, getWatchHistory, deleteWatchHistoryEntry, getWatchHistoryCount,
@@ -14,6 +15,7 @@ const down = () => Promise.reject(new Error('down'))
 
 beforeEach(() => {
   Object.values(h.axios).forEach((f) => f.mockReset())
+  h.vouch.mockReset().mockImplementation(async (u) => ({ headers: { 'X-Points-User': u } }))
   vi.spyOn(console, 'error').mockImplementation(() => {})
 })
 
@@ -22,7 +24,7 @@ describe('recordWatch', () => {
     h.axios.put.mockResolvedValue({ data: { ok: 1 } })
     expect(await recordWatch('me', 'a', 'p')).toEqual({ ok: 1 })
     await recordWatch('me', 'a', 'p', { short: false })
-    expect(h.axios.put.mock.calls[0]).toEqual(['https://pl.example/api/watch-history', { username: 'me', author: 'a', permlink: 'p' }])
+    expect(h.axios.put.mock.calls[0]).toEqual(['https://pl.example/api/watch-history', { username: 'me', author: 'a', permlink: 'p' }, { headers: { 'X-Points-User': 'me' } }])
     expect(h.axios.put.mock.calls[1][1]).toEqual({ username: 'me', author: 'a', permlink: 'p', short: false })
   })
 
@@ -91,12 +93,32 @@ describe('deleteWatchHistoryEntry', () => {
   it('deletes one entry and reports success', async () => {
     h.axios.delete.mockResolvedValue({})
     expect(await deleteWatchHistoryEntry('me', 'a', 'p')).toBe(true)
-    expect(h.axios.delete).toHaveBeenCalledWith('https://pl.example/api/watch-history/me/a/p')
+    expect(h.axios.delete).toHaveBeenCalledWith('https://pl.example/api/watch-history/me/a/p', { headers: { 'X-Points-User': 'me' } })
   })
 
   it('reports false for missing input or a failed request', async () => {
     expect(await deleteWatchHistoryEntry('me', '', 'p')).toBe(false)
     h.axios.delete.mockImplementation(down)
     expect(await deleteWatchHistoryEntry('me', 'a', 'p')).toBe(false)
+  })
+})
+
+describe('the session vouch', () => {
+  it('goes with every per-user call, for that user', async () => {
+    h.axios.post.mockResolvedValue({ data: {} })
+    h.axios.get.mockResolvedValue({ data: {} })
+    await batchCheckWatched('me', [{ author: 'a', permlink: 'p' }])
+    await getWatchHistory('me')
+    await getWatchHistoryCount('me')
+    expect(h.axios.post.mock.calls[0][2]).toEqual({ headers: { 'X-Points-User': 'me' } })
+    expect(h.axios.get.mock.calls.map((c) => c[1])).toEqual([{ headers: { 'X-Points-User': 'me' } }, { headers: { 'X-Points-User': 'me' } }])
+    expect(h.vouch).toHaveBeenCalledWith('me')
+  })
+
+  it('without one the call still goes, with no extra headers', async () => {
+    h.vouch.mockResolvedValue({})
+    h.axios.put.mockResolvedValue({ data: { ok: 1 } })
+    expect(await recordWatch('me', 'a', 'p')).toEqual({ ok: 1 })
+    expect(h.axios.put.mock.calls[0][2]).toEqual({})
   })
 })

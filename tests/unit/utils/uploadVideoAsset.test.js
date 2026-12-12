@@ -7,6 +7,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 const cfg = vi.hoisted(() => ({ key: 'embed-key', fallback: [] }))
+vi.mock('../../../src/utils/videoOwnerProof', () => ({
+  withVideoOwnerProof: async (body, action, owner, permlink, opts) => ({ ...body, ownerProof: { action, owner, permlink, establish: !!opts?.establish } }),
+  videoOwnerProof: async () => null,
+}))
 vi.mock('../../../src/utils/config', () => ({
   get EMBED_API_KEY() { return cfg.key },
   get EMBED_UPLOAD_FALLBACK_HOSTS() { return cfg.fallback },
@@ -254,6 +258,15 @@ describe('registerMediaReplacement', () => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-API-Key': 'embed-key' },
       body: JSON.stringify({ replaces: 'old1' }),
+    })
+  })
+
+  it("carries the owner's proof for the original when the owner is known, letting a wallet sign in", async () => {
+    fetchMock.mockResolvedValueOnce(reply(200, { queued: true }))
+    await registerMediaReplacement('new', 'old1', 'alice')
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+      replaces: 'old1',
+      ownerProof: { action: 'replaces', owner: 'alice', permlink: 'old1', establish: true },
     })
   })
 

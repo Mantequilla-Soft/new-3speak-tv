@@ -2,9 +2,10 @@
 // fallbacks when the playlists API is unreachable.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
-const h = vi.hoisted(() => ({ axios: { get: vi.fn(), put: vi.fn(), delete: vi.fn() } }))
+const h = vi.hoisted(() => ({ vouch: vi.fn(), axios: { get: vi.fn(), put: vi.fn(), delete: vi.fn() } }))
 vi.mock('axios', () => ({ default: h.axios }))
 vi.mock('../../../src/utils/config', () => ({ PLAYLISTS_API_URL: 'https://pl.example/api' }))
+vi.mock('../../../src/utils/playlistsVouch', () => ({ vouchConfig: (u) => h.vouch(u) }))
 
 import {
   recordReshare, getResharesForVideo, getReshareCount, hasUserReshared, deleteReshare,
@@ -14,6 +15,7 @@ const down = () => Promise.reject(new Error('down'))
 
 beforeEach(() => {
   Object.values(h.axios).forEach((f) => f.mockReset())
+  h.vouch.mockReset().mockImplementation(async (u) => ({ headers: { 'X-Points-User': u } }))
   vi.spyOn(console, 'error').mockImplementation(() => {})
 })
 
@@ -21,7 +23,7 @@ describe('reshares', () => {
   it('recordReshare PUTs the triple and returns the answer', async () => {
     h.axios.put.mockResolvedValue({ data: { ok: true } })
     expect(await recordReshare('me', 'a', 'p')).toEqual({ ok: true })
-    expect(h.axios.put).toHaveBeenCalledWith('https://pl.example/api/reshares', { username: 'me', author: 'a', permlink: 'p' })
+    expect(h.axios.put).toHaveBeenCalledWith('https://pl.example/api/reshares', { username: 'me', author: 'a', permlink: 'p' }, { headers: { 'X-Points-User': 'me' } })
   })
 
   it('getResharesForVideo pages and defaults missing fields', async () => {
@@ -44,7 +46,7 @@ describe('reshares', () => {
   it('deleteReshare reports success', async () => {
     h.axios.delete.mockResolvedValue({})
     expect(await deleteReshare('me', 'a', 'p')).toBe(true)
-    expect(h.axios.delete).toHaveBeenCalledWith('https://pl.example/api/reshares/me/a/p')
+    expect(h.axios.delete).toHaveBeenCalledWith('https://pl.example/api/reshares/me/a/p', { headers: { 'X-Points-User': 'me' } })
   })
 
   it('missing input never reaches the network', async () => {

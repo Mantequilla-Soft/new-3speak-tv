@@ -3,6 +3,7 @@ import { toastIn } from './toast';
 import { t } from '../i18n';
 import { EMBED_API_KEY, CHECKER_URL, CHECKER_API_KEY } from './config';
 import { pickEmbedEndpoint } from './embedEndpoints';
+import { withVideoOwnerProof } from './videoOwnerProof';
 
 // Every toast from this module is headed "Live"; the message becomes the
 // line under it. See utils/toast.js.
@@ -87,13 +88,13 @@ export async function publishStreamVod({
     await fetch(`${apiBase}/video/${encodeURIComponent(roomName)}/hive`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-API-Key': EMBED_API_KEY },
-      body: JSON.stringify({
+      body: JSON.stringify(await withVideoOwnerProof({
         hive_author: owner,
         hive_permlink: roomName,
         hive_title: title || `Live stream — ${roomName}`,
         hive_body: description || '',
         hive_tags: Array.isArray(tags) ? tags : [],
-      }),
+      }, 'hive', owner, roomName)),
     }).catch((err) => console.warn('[streamVod] hive association failed (non-fatal):', err));
 
     // Stamp it as an OpenPods recording so the profile's Streams tab can find
@@ -102,7 +103,7 @@ export async function publishStreamVod({
       await fetch(`${CHECKER_URL}/video/openpod`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${CHECKER_API_KEY}` },
-        body: JSON.stringify({ owner, permlink: roomName, room: roomName }),
+        body: JSON.stringify(await withVideoOwnerProof({ owner, permlink: roomName, room: roomName }, 'openpod', owner, roomName)),
       }).catch((err) => console.warn('[streamVod] openpod flag failed (non-fatal):', err));
     }
 
@@ -110,7 +111,7 @@ export async function publishStreamVod({
       await fetch(`${apiBase}/video/${encodeURIComponent(roomName)}/thumbnail`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-API-Key': EMBED_API_KEY },
-        body: JSON.stringify({ thumbnail_url: thumbnailUrl }),
+        body: JSON.stringify(await withVideoOwnerProof({ thumbnail_url: thumbnailUrl }, 'thumbnail', owner, roomName)),
       }).catch((err) => console.warn('[streamVod] thumbnail failed (non-fatal):', err));
     }
 
