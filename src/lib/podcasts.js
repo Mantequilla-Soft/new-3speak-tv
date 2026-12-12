@@ -24,7 +24,8 @@ import {
 import { CHECKER_URL, CHECKER_URLS } from '../utils/config';
 import { originOf, rewriteCheckerUrl } from '../utils/checkerHost';
 import { t } from '../i18n';
-import { sessionVouch, lastVouchUser } from './podcastProgress';
+import { lastVouchUser } from './podcastProgress';
+import { feedVouchQuery, lastFeedVouchUser } from './feedVouch';
 import { useSeenCursor } from './notifySeen';
 
 const API = `${CHECKER_URL}/podcasts`;
@@ -126,14 +127,14 @@ async function readJson(path, user) {
 }
 
 /**
- * `vu=..&vts=..&vsig=..` for a checker read of a private feed (the session
- * vouch of lib/podcastProgress.js), or '' signed out or when there is none.
- * Without `user`, the listener the last vouch was for.
+ * `vu=..&vts=..&vsig=..` for a checker read of a private feed (the feed vouch
+ * of lib/feedVouch.js, never the session vouch: a URL may end up in a log), or
+ * '' signed out or when there is none. Without `user`, the listener the last
+ * session or feed vouch was for.
  */
-export async function vouchQuery(user = lastVouchUser()) {
+export async function vouchQuery(user = lastVouchUser() || lastFeedVouchUser()) {
   if (!user) return '';
-  const v = await sessionVouch(user);
-  return v ? String(new URLSearchParams({ vu: user, vts: String(v.timestamp), vsig: v.signature })) : '';
+  return feedVouchQuery(user);
 }
 
 /**
@@ -142,7 +143,7 @@ export async function vouchQuery(user = lastVouchUser()) {
  * for seeking) once it knows you follow the feed. Null when the session can't
  * be vouched for. The player calls this for tracks with `private: true`.
  */
-export async function privateAudioUrl(episodeId, user = lastVouchUser()) {
+export async function privateAudioUrl(episodeId, user = lastVouchUser() || lastFeedVouchUser()) {
   const qs = await vouchQuery(user);
   return qs ? `${API}/episode/${encodeURIComponent(episodeId)}/download?${qs}` : null;
 }

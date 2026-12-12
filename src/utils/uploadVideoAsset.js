@@ -1,7 +1,7 @@
 import * as tus from 'tus-js-client';
 import { EMBED_API_KEY, EMBED_UPLOAD_FALLBACK_HOSTS } from './config';
 import { pickEmbedEndpoint, getEmbedHosts } from './embedEndpoints';
-import { withVideoOwnerProof } from './videoOwnerProof';
+import { withVideoOwnerProof, uploadProofMetadata } from './videoOwnerProof';
 
 /**
  * Upload a video file to the embed service and return the finished asset.
@@ -45,6 +45,7 @@ export async function uploadVideoAsset(file, { owner, duration = 0, onProgress, 
   try { onEndpoint?.(hostLabel(base || uploadUrl)); } catch { /* display only */ }
 
   let embedUrl = '';
+  const proofMeta = await uploadProofMetadata(owner);
   await new Promise((resolve, reject) => {
     const upload = new tus.Upload(file, {
       endpoint: uploadUrl,
@@ -65,6 +66,7 @@ export async function uploadVideoAsset(file, { owner, duration = 0, onProgress, 
         filetype: file.type || 'video/mp4',
         frontend_app: '3speak-tv',
         owner,
+        ...proofMeta,
         short: short ? 'true' : 'false',
         duration: String(Math.round(duration || 0)),
         // ⏳ A replacement of an existing video is free (owner's call 2026-11-20)

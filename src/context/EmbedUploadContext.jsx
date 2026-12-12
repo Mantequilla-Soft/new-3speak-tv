@@ -42,7 +42,7 @@ import { withShortHeading, shortHeading } from '../utils/shortTitle';
 import { uploadLimitFromAxios, uploadLimitError, uploadLimitMessage, isUploadLimitError, refreshUploadQuota, proPlansPath } from '../lib/uploadQuota';
 import { publishLimitFromError, refreshPublishQuota } from '../lib/publishQuota';
 import { earlyAccessBody, createOneTimeSale, savePaidPost } from '../lib/memberships';
-import { withVideoOwnerProof } from '../utils/videoOwnerProof';
+import { withVideoOwnerProof, uploadProofMetadata, UPLOAD_PERMLINK } from '../utils/videoOwnerProof';
 
 // Every toast from this module is headed "Upload"; the message becomes the
 // line under it. See utils/toast.js.
@@ -707,16 +707,17 @@ export function EmbedUploadProvider({ children }) {
     // Assigned on both the success and the mint-failure path below.
     let deferral;
     try {
+      // The owner's proof for an upload in their name (utils/videoOwnerProof.js).
       const tokenRes = await axios.post(
         `${tokenBase}/uploads/token`,
-        {
+        await withVideoOwnerProof({
           owner: assetOwner,
           frontend_app: '3speak-tv',
           short: !!fromStories,
           gated: !!gated,
           defer_encode: true,
           ...(gated && gatedAllowlist.length ? { allowlist: gatedAllowlist } : {}), ...earlyAccessBody(gated, gatedPublicAt),
-        },
+        }, 'upload', assetOwner, UPLOAD_PERMLINK),
         { headers: { 'X-API-Key': EMBED_API_KEY, 'Content-Type': 'application/json' } },
       );
       deferral = captureDeferral(tokenRes.data);
@@ -791,6 +792,7 @@ export function EmbedUploadProvider({ children }) {
     }, WATCHDOG_MS);
     const clearWatchdog = () => { if (watchdog) { clearTimeout(watchdog); watchdog = null; } };
 
+    const proofMeta = tusToken ? {} : await uploadProofMetadata(assetOwner);
     const upload = new tus.Upload(videoFile, {
       endpoint: uploadEndpoint,
       chunkSize,
@@ -819,6 +821,8 @@ export function EmbedUploadProvider({ children }) {
         filetype: videoFile.type,
         frontend_app: '3speak-tv',
         owner: assetOwner,
+        // With the app key (no token), the owner's proof rides in the metadata.
+        ...proofMeta,
         short: fromStories ? 'true' : 'false',
         duration: String(Math.round(videoDuration)),
         ...(generatedPermlink ? { permlink: generatedPermlink } : {}),
@@ -1132,7 +1136,7 @@ export function EmbedUploadProvider({ children }) {
       try {
         tokenRes = await axios.post(
           `${base}/uploads/token`,
-          { owner: assetOwner, frontend_app: '3speak-tv', short: !!fromStories, gated: !!gated, defer_encode: true, ...(gated && gatedAllowlist.length ? { allowlist: gatedAllowlist } : {}), ...earlyAccessBody(gated, gatedPublicAt) },
+          await withVideoOwnerProof({ owner: assetOwner, frontend_app: '3speak-tv', short: !!fromStories, gated: !!gated, defer_encode: true, ...(gated && gatedAllowlist.length ? { allowlist: gatedAllowlist } : {}), ...earlyAccessBody(gated, gatedPublicAt) }, 'upload', assetOwner, UPLOAD_PERMLINK),
           { headers: { 'X-API-Key': EMBED_API_KEY, 'Content-Type': 'application/json' } }
         );
       } catch (tokenErr) {
@@ -1435,7 +1439,7 @@ export function EmbedUploadProvider({ children }) {
     try {
       tokenRes = await axios.post(
         `${base}/uploads/token`,
-        { owner: assetOwner, frontend_app: '3speak-tv', short: !!fromStories, gated: !!gated, defer_encode: true, ...(gated && gatedAllowlist.length ? { allowlist: gatedAllowlist } : {}), ...earlyAccessBody(gated, gatedPublicAt) },
+        await withVideoOwnerProof({ owner: assetOwner, frontend_app: '3speak-tv', short: !!fromStories, gated: !!gated, defer_encode: true, ...(gated && gatedAllowlist.length ? { allowlist: gatedAllowlist } : {}), ...earlyAccessBody(gated, gatedPublicAt) }, 'upload', assetOwner, UPLOAD_PERMLINK),
         { headers: { 'X-API-Key': EMBED_API_KEY, 'Content-Type': 'application/json' } },
       );
     } catch (tokenErr) {

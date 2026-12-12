@@ -2613,6 +2613,10 @@ const PODCAST_VOUCH_PAYLOAD = {
   // Saving push-notification choices (3speakchecks routes/push.js proofFor,
   // `3speak-podcasts|push-vouch|<user>|session|<ms>`), reused for up to a day.
   push: /^session$/,
+  // Reading a private podcast feed: the vouch the site puts in URLs (src/lib/
+  // feedVouch.js, 3speakchecks routes/podcasts.js readerOf), its own action word
+  // so a URL in a log proves nothing for points or progress.
+  feed: /^session$/,
 }
 app.post('/api/podcasts/signature', signChallengeLimiter, async (req, res) => {
   try {

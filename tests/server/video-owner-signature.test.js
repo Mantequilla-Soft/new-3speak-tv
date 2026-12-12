@@ -22,7 +22,7 @@ const as = (user) => ({ cookies: { threespeak_wsession: walletSession(api.env.SE
 const servicePublic = serviceKey.createPublic().toString()
 
 describe('the signed message', () => {
-  it.each(['thumbnail', 'nsfw', 'listing', 'reinstate', 'openpod', 'hive', 'replaces'])('%s: video-owner|action|owner|permlink|ms', async (action) => {
+  it.each(['thumbnail', 'nsfw', 'listing', 'reinstate', 'openpod', 'hive', 'replaces', 'upload'])('%s: video-owner|action|owner|permlink|ms', async (action) => {
     const r = await sign({ action, owner: 'alice', permlink: 'abc12345' }, as('alice'))
     expect(r.status).toBe(200)
     expect(r.headers.get('cache-control')).toBe('no-store')

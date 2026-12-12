@@ -14,7 +14,8 @@
 // (utils/videoOwnerProof.js) and the upload service (src/ownerProof.ts).
 const { PrivateKey, cryptoUtils } = require('@hiveio/dhive')
 
-const ACTIONS = new Set(['thumbnail', 'nsfw', 'listing', 'reinstate', 'openpod', 'hive', 'replaces'])
+// 'upload': an upload in the owner's name (permlink 'new', the video has none yet).
+const ACTIONS = new Set(['thumbnail', 'nsfw', 'listing', 'reinstate', 'openpod', 'hive', 'replaces', 'upload'])
 const OWNER_RE = /^[a-z][a-z0-9.-]{2,15}$/
 // Wider than the app's own permlinks ([a-z0-9-]) so an older video still works;
 // never `|`, whitespace or anything else that could blur a field.

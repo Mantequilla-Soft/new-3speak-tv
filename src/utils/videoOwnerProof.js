@@ -59,3 +59,17 @@ export async function withVideoOwnerProof(body, action, owner, permlink, opts) {
   const ownerProof = await videoOwnerProof(action, owner, permlink, opts);
   return ownerProof ? { ...body, ownerProof } : body;
 }
+
+/** The permlink an upload's proof names: the video has none yet. */
+export const UPLOAD_PERMLINK = 'new';
+
+/**
+ * For an upload in `owner`'s name made with the app key: `{ owner_proof:
+ * '<signature>:<timestamp>' }` to spread into the upload's metadata, or {}.
+ * (A token mint takes the proof in its body: withVideoOwnerProof(body, 'upload',
+ * owner, UPLOAD_PERMLINK).)
+ */
+export async function uploadProofMetadata(owner, opts) {
+  const p = await videoOwnerProof('upload', owner, UPLOAD_PERMLINK, opts);
+  return p ? { owner_proof: `${p.signature}:${p.timestamp}` } : {};
+}
