@@ -91,6 +91,9 @@ export async function fetchPlaySource(author, permlink) {
     published: data.status === 'published' && data.isPlaceholder !== true,
     // The player is serving a notice clip (processing, deleted or failed), not the video.
     placeholder: data.isPlaceholder === true,
+    // An admin banned the video: the player plays the deleted notice, and the watch
+    // page shows "not available" instead.
+    banned: data.banned === true,
   };
 }
 

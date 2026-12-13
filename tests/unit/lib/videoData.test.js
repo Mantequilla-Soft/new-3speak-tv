@@ -60,7 +60,7 @@ describe('fetchPlaySource', () => {
   it('maps the player answer to a play source', async () => {
     fetchMock.mockResolvedValue(ok({ videoUrl: 'https://cdn/x.m3u8', thumbnailUrl: 'https://t', duration: 61, status: 'published' }))
     expect(await fetchPlaySource('alice', 'p')).toEqual({
-      play_url: 'https://cdn/x.m3u8', thumbnail_url: 'https://t', duration: 61, status: 'published', published: true, placeholder: false,
+      play_url: 'https://cdn/x.m3u8', thumbnail_url: 'https://t', duration: 61, status: 'published', published: true, placeholder: false, banned: false,
     })
     expect(fetchMock).toHaveBeenCalledWith('https://play.example/api/embed?v=alice/p')
   })
@@ -76,6 +76,11 @@ describe('fetchPlaySource', () => {
   it('a processing notice clip is not the published video', async () => {
     fetchMock.mockResolvedValue(ok({ videoUrl: 'notice.m3u8', status: 'published', isPlaceholder: true }))
     expect(await fetchPlaySource('a', 'p')).toMatchObject({ published: false, placeholder: true })
+  })
+
+  it('passes on that an admin banned the video', async () => {
+    fetchMock.mockResolvedValue(ok({ videoUrl: 'deleted.m3u8', status: 'published', isPlaceholder: true, banned: true }))
+    expect(await fetchPlaySource('a', 'p')).toMatchObject({ published: false, placeholder: true, banned: true })
   })
 
   it('is null for unknown authors and when both routes fail', async () => {
