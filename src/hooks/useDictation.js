@@ -18,7 +18,7 @@ export default function useDictation({ user, lang, pieceMs = 45000, onText, onEr
   const cb = useRef({});
   cb.current = { onText, onError };
   // The recording in progress or being written out: { user, lang, abort, stream,
-  // recorder, timer, pending, queue, failed, ended }
+  // recorder, timer, pending, queue, failed, ended, flushing }
   const session = useRef(null);
 
   const micOff = (s) => {
@@ -26,8 +26,11 @@ export default function useDictation({ user, lang, pieceMs = 45000, onText, onEr
     s.stream?.getTracks().forEach((track) => track.stop());
   };
 
+  // Done once nothing is left to write AND the last recorder has handed over its
+  // piece: a browser's recorder says so (onstop) a moment after stop(), and a
+  // session closed before that would leave the microphone on.
   const settle = useCallback((s) => {
-    if (session.current !== s || !s.ended || s.pending) return;
+    if (session.current !== s || !s.ended || s.pending || s.flushing) return;
     session.current = null;
     setState('idle');
   }, []);
@@ -45,6 +48,7 @@ export default function useDictation({ user, lang, pieceMs = 45000, onText, onEr
     const rec = s.recorder;
     if (rec && rec.state !== 'inactive') {
       setState('writing');
+      s.flushing = true;
       rec.stop(); // its onstop sends the last piece and turns the mic off
     } else {
       micOff(s);
@@ -99,6 +103,7 @@ export default function useDictation({ user, lang, pieceMs = 45000, onText, onEr
         if (s.recorder !== rec) return; // the next piece took over
         // Stopped by the writer, or by itself (microphone unplugged)
         s.ended = true;
+        s.flushing = false;
         micOff(s);
         if (s.pending) setState('writing');
         settle(s);
@@ -133,6 +138,7 @@ export default function useDictation({ user, lang, pieceMs = 45000, onText, onEr
     record(s);
     if (s.ended) return;
     s.timer = setInterval(() => {
+      if (s.ended) return; // stopped, the last recorder is handing over its piece
       const previous = s.recorder;
       record(s);
       if (previous.state !== 'inactive') previous.stop();

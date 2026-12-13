@@ -24,11 +24,14 @@ export function pickMimeType(Recorder = window.MediaRecorder) {
 }
 
 /**
- * The speech server's tag for a content language ('pt' -> 'pt-BR'), or '' when
- * Whisper does not offer it. Whisper only: the live models give no punctuation.
+ * The speech server's tag for a content language ('pt' -> 'pt-BR'), '' when
+ * Whisper does not offer it, or null when the server has no Whisper at all (then
+ * there is no Dictate button). Whisper only: the live models give no punctuation.
  */
 export async function dictationLanguage(code) {
-  const offer = (await speechInfo()).transcribe?.langs || [];
+  const whisper = (await speechInfo()).transcribe;
+  if (!whisper) return null;
+  const offer = whisper.langs || [];
   const tag = modelIdToTag(code);
   return offer.some((l) => modelIdToTag(l) === tag) ? tag : '';
 }
@@ -57,7 +60,8 @@ export async function getDictationToken(user) {
     headers,
   });
   let res = await go();
-  if (res.status === 401 && await establishWalletSession().catch(() => false)) res = await go();
+  // For this account: a switch of account leaves the previous one loaded here
+  if (res.status === 401 && await establishWalletSession(user).catch(() => false)) res = await go();
   if (res.status === 401) throw coded('signin');
   if (res.status === 429) throw coded('limit');
   const body = res.ok ? await res.json() : null;

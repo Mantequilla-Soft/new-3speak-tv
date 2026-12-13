@@ -2,6 +2,8 @@
 // Dictation in the upload's description (components/studio/DictateButton.jsx,
 // hooks/useDictation.js): the words land at the cursor and in the order they were
 // said, a Short's limit keeps whole words, and the microphone always goes off.
+// The fake recorder hands over its last data a moment after stop(), as a browser's
+// does: the microphone must go off even when a piece ends the recording by itself.
 import { useRef, useState } from 'react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act, fireEvent, screen, waitFor } from '@testing-library/react'
@@ -16,17 +18,24 @@ vi.mock('../../../src/utils/dictation', async (importOriginal) => ({
 }))
 const { default: DictateButton } = await import('../../../src/components/studio/DictateButton.jsx')
 
-let recorders, track
+let recorders, track, held, tick
 class FakeRecorder {
   static isTypeSupported() { return true }
   constructor() { this.state = 'inactive'; this.mimeType = 'audio/webm'; recorders.push(this) }
   start() { this.state = 'recording' }
   stop() {
     this.state = 'inactive'
-    this.ondataavailable({ data: new Blob(['x']) })
-    this.onstop()
+    // The last data and onstop come a task later; `held` keeps them until release()
+    const deliver = () => { this.ondataavailable({ data: new Blob(['x']) }); this.onstop() }
+    if (held) held.push(deliver)
+    else setTimeout(deliver, 0)
   }
 }
+const release = async () => { const list = held.splice(0); await act(async () => { list.forEach((f) => f()) }) }
+const recording = () => recorders.filter((r) => r.state === 'recording')
+
+// Pieces of this length end only when the test calls tick()
+const PIECE = 777
 
 let now
 const later = (ms) => { now += ms }
@@ -53,6 +62,10 @@ const finish = () => fireEvent.click(screen.getByRole('button', { name: /Stop/ }
 beforeEach(() => {
   stubMatchMedia(false)
   recorders = []
+  held = null
+  tick = null
+  const realSetInterval = globalThis.setInterval
+  vi.spyOn(globalThis, 'setInterval').mockImplementation((fn, ms, ...rest) => (ms === PIECE ? ((tick = fn), 0) : realSetInterval(fn, ms, ...rest)))
   now = 1_000_000
   vi.spyOn(Date, 'now').mockImplementation(() => now)
   track = { stop: vi.fn() }
@@ -90,12 +103,13 @@ describe('DictateButton', () => {
     const first = deferred()
     const second = deferred()
     m.transcribe = vi.fn().mockReturnValueOnce(first.promise).mockReturnValueOnce(second.promise)
-    renderWithProviders(<Harness pieceMs={30} />)
+    renderWithProviders(<Harness pieceMs={PIECE} />)
     await begin()
+    tick()
     await waitFor(() => expect(m.transcribe).toHaveBeenCalledTimes(1))
     later(5000)
     finish()
-    expect(m.transcribe).toHaveBeenCalledTimes(2)
+    await waitFor(() => expect(m.transcribe).toHaveBeenCalledTimes(2))
     await act(async () => { second.resolve('Second.') })
     expect(box()).toHaveValue('')
     await act(async () => { first.resolve('First.') })
@@ -108,6 +122,50 @@ describe('DictateButton', () => {
     finish()
     await waitFor(() => expect(box()).toHaveValue('Hello'))
     expect(m.errors).toEqual([expect.stringContaining('8 characters')])
+  })
+
+  it('a piece that fails while still recording turns the mic off', async () => {
+    m.transcribe = vi.fn(async () => { throw Object.assign(new Error('x'), { code: 'failed' }) })
+    renderWithProviders(<Harness pieceMs={PIECE} />)
+    await begin()
+    tick() // the first piece goes out and fails while the next one records
+    await waitFor(() => expect(m.errors).toEqual(['Some of your words could not be typed. Please try again.']))
+    expect(await screen.findByRole('button', { name: /Dictate/ })).toBeEnabled()
+    expect(track.stop).toHaveBeenCalled()
+    tick()
+    expect(recording()).toEqual([])
+  })
+
+  it('a Short that fills up while still recording turns the mic off', async () => {
+    renderWithProviders(<Harness pieceMs={PIECE} max={8} />)
+    await begin()
+    tick()
+    await waitFor(() => expect(box()).toHaveValue('Hello'))
+    expect(await screen.findByRole('button', { name: /Dictate/ })).toBeEnabled()
+    expect(track.stop).toHaveBeenCalled()
+    tick()
+    expect(recording()).toEqual([])
+  })
+
+  it('Stop keeps the last words and turns the mic off when an earlier piece lands first', async () => {
+    const first = deferred()
+    m.transcribe = vi.fn().mockReturnValueOnce(first.promise).mockResolvedValueOnce('Second.')
+    held = []
+    renderWithProviders(<Harness pieceMs={PIECE} />)
+    await begin()
+    tick() // piece 1 ends, piece 2 starts
+    await release()
+    expect(m.transcribe).toHaveBeenCalledTimes(1)
+    later(5000)
+    finish() // piece 2 is asked to stop; it hands over a moment later
+    tick() // a tick that was due anyway starts no new piece
+    expect(recorders).toHaveLength(2)
+    await act(async () => { first.resolve('First.') }) // piece 1 is written first
+    expect(screen.getByRole('button', { name: /Writing/ })).toBeDisabled()
+    await release()
+    await waitFor(() => expect(box()).toHaveValue('First. Second.'))
+    expect(track.stop).toHaveBeenCalled()
+    expect(await screen.findByRole('button', { name: /Dictate/ })).toBeEnabled()
   })
 
   it('a blocked microphone is said and leaves the button ready', async () => {
@@ -167,6 +225,7 @@ describe('DictateButton', () => {
     renderWithProviders(<Switcher />)
     await begin()
     finish()
+    await waitFor(() => expect(m.transcribe).toHaveBeenCalled())
     fireEvent.click(screen.getByText('switch'))
     await act(async () => { job.resolve('Secret.') })
     expect(box()).toHaveValue('')

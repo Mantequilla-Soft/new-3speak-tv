@@ -20,7 +20,8 @@ const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 export default function DictateButton({ ref, user, value, onChange, inputRef, language, max, pieceMs, onBusy }) {
   const { t } = useTranslation();
   const spoken = language && language !== NO_SPEECH ? language : siteContentLanguage();
-  // null until the speech server has said what it offers; '' = not this language
+  // null until the speech server has said what it offers (and for good when it has
+  // no Whisper); '' = not this language
   const [lang, setLang] = useState(null);
   const [seconds, setSeconds] = useState(0);
   const fullRef = useRef(false); // told once that the box is full

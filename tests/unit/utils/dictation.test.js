@@ -1,13 +1,30 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
-const m = vi.hoisted(() => ({ renew: null, provider: 'keychain' }))
+const m = vi.hoisted(() => ({ renew: null, provider: 'keychain', info: null }))
 vi.mock('../../../src/hive-api/aioha', () => ({
   establishWalletSession: (...a) => m.renew(...a),
   getCurrentProvider: () => m.provider,
   Providers: { HiveSigner: 'hivesigner' },
 }))
-const { insertDictated, getDictationToken, resetDictationToken } = await import('../../../src/utils/dictation')
+vi.mock('../../../src/utils/transcribe', async (importOriginal) => ({ ...(await importOriginal()), speechInfo: async () => m.info }))
+const { insertDictated, getDictationToken, resetDictationToken, dictationLanguage } = await import('../../../src/utils/dictation')
+
+describe('dictationLanguage', () => {
+  it("is the speech server's tag when Whisper has the language", async () => {
+    m.info = { transcribe: { engine: 'whisper', langs: ['en', 'pt', 'tl'] } }
+    expect(await dictationLanguage('pt')).toBe('pt-BR')
+    expect(await dictationLanguage('fil')).toBe('fil-PH')
+  })
+  it("is '' for a language Whisper does not have", async () => {
+    m.info = { transcribe: { engine: 'whisper', langs: ['en'] } }
+    expect(await dictationLanguage('ar')).toBe('')
+  })
+  it('is null when the speech server has no Whisper, so no button shows', async () => {
+    m.info = { models: [], transcribe: null, live: null }
+    expect(await dictationLanguage('en')).toBeNull()
+  })
+})
 
 describe('insertDictated', () => {
   it('spaces the words from their neighbours', () => {
@@ -47,6 +64,8 @@ describe('getDictationToken', () => {
     vi.stubGlobal('fetch', vi.fn(async () => answer(401)))
     await expect(getDictationToken('alice')).rejects.toMatchObject({ code: 'signin' })
     expect(m.renew).toHaveBeenCalledTimes(1)
+    // for this account, not whichever one was loaded before a switch
+    expect(m.renew).toHaveBeenCalledWith('alice')
     expect(fetch).toHaveBeenCalledTimes(2)
   })
   it('says when the account used up its hour', async () => {
