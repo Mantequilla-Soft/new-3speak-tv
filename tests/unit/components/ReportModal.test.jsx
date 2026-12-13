@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // Reporting a video, comment or account (components/modal/ReportModal.jsx): the
-// reasons fit what is reported, a reason is required, a signed-in member sends
-// it with optional details, and the browser remembers what it already reported.
+// reasons fit what is reported, a reason is required, anyone (signed in or not)
+// sends it with optional details, and the browser remembers what it already reported.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act, screen, waitFor, within } from '@testing-library/react'
 import { renderWithProviders, toastMessages } from './_render.jsx'
@@ -96,14 +96,19 @@ describe('the report window', () => {
     await waitFor(() => expect(isReported('user', 'badadib')).toBe(true))
   })
 
-  it('asks a visitor to log in instead of sending anything', async () => {
+  // No sign-in needed: a visitor reports a video or an account just the same.
+  it.each([
+    ['a video', {}, 'Spam or misleading', { object_id: 'badadib/lake-day', object_type: 'post', reason: 'spam' }],
+    ['an account', { type: 'user', target: { author: 'badadib' } }, 'Impersonation', { object_id: 'badadib', object_type: 'user', reason: 'impersonation' }],
+  ])('a visitor who is not signed in reports %s', async (_what, props, reason, body) => {
     act(() => useAppStore.setState({ user: null }))
-    const { user, onClose } = mount()
-    await pick(user, 'Spam or misleading')
+    const { user, onClose } = mount(props)
+    await pick(user, reason)
     await user.click(submit())
-    expect(toastMessages(toast.error)).toEqual(['You must be logged in to report'])
-    expect(fetchMock).not.toHaveBeenCalled()
-    expect(onClose).not.toHaveBeenCalled()
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual(body)
+    await waitFor(() => expect(onClose).toHaveBeenCalled())
+    expect(toastMessages(toast.error)).toEqual([])
+    expect(toastMessages(toast.success)).toContain('Report submitted. Thank you.')
   })
 
   it('stays open and says so when the report is refused', async () => {

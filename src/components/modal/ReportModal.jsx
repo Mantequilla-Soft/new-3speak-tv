@@ -1,6 +1,5 @@
 import { useId, useState } from 'react';
 import { toastIn } from '../../utils/toast';
-import { useAppStore } from '../../lib/store';
 import { REPORT_API_URL, REPORT_API_SECRET } from '../../utils/config';
 import { useTranslation } from 'react-i18next';
 import DialogShell, { SheetContext } from './DialogShell';
@@ -85,7 +84,6 @@ const REASON_ICONS = {
  */
 export default function ReportModal({ isOpen, onClose, type = 'video', target }) {
   const { t } = useTranslation();
-  const { user } = useAppStore();
   const [reason, setReason] = useState('');
   const [comment, setComment] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -101,10 +99,8 @@ export default function ReportModal({ isOpen, onClose, type = 'video', target })
       toast.error(t('modals.report.selectReasonError'));
       return;
     }
-    if (!user) {
-      toast.error(t('modals.report.loginRequired'));
-      return;
-    }
+    // No sign-in needed: anyone watching can flag a video, comment or
+    // channel. The report carries no account, only what and why.
 
     setSubmitting(true);
     try {
