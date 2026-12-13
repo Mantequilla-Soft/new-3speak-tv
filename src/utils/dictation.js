@@ -3,8 +3,8 @@
 // transcripts' Whisper (utils/transcribe.js), so there is no second speech
 // service to run. This file holds the parts without React.
 
-import { EMBED_API_KEY } from './config';
 import { modelIdToTag } from './detectLang';
+import { requestSttToken } from './sttClient';
 import { speechInfo, transcribe } from './transcribe';
 
 /** One piece, from upload to text. A stuck one must not hold back the rest. */
@@ -39,35 +39,20 @@ export async function dictationLanguage(code) {
 // ── Token ───────────────────────────────────────────────────────────────────
 
 const coded = (code) => Object.assign(new Error(code), { code });
-let cached = null; // { user, token, exp }
 
 /**
- * A speech token for a signed-in account. Unlike the transcripts' token the
- * server proves the login first and limits each account, so this throws
+ * A speech token for a signed-in account (utils/sttClient.js). The server always
+ * proves the login for dictation and limits each account, so this throws
  * ('signin', 'limit', 'unavailable') instead of carrying on without one. A lapsed
- * wallet session gets one renewal and a retry.
+ * wallet session gets one renewal and a retry: the person has just pressed
+ * Dictate.
  */
 export async function getDictationToken(user) {
-  if (cached?.user === user && cached.exp - 30 > Date.now() / 1000) return cached.token;
-  const { establishWalletSession, getCurrentProvider, Providers } = await import('../hive-api/aioha');
-  const headers = EMBED_API_KEY ? { 'X-API-Key': EMBED_API_KEY } : {};
-  if (getCurrentProvider() === Providers.HiveSigner) {
-    const proof = localStorage.getItem('hivesignerToken');
-    if (proof) headers.Authorization = `Bearer ${proof}`;
-  }
-  const go = () => fetch(`/api/stt-token?${new URLSearchParams({ scope: 'dictate', user })}`, {
-    credentials: 'include',
-    headers,
-  });
-  let res = await go();
-  // For this account: a switch of account leaves the previous one loaded here
-  if (res.status === 401 && await establishWalletSession(user).catch(() => false)) res = await go();
-  if (res.status === 401) throw coded('signin');
-  if (res.status === 429) throw coded('limit');
-  const body = res.ok ? await res.json() : null;
-  if (!body?.token) throw coded('unavailable');
-  cached = { user, token: body.token, exp: body.exp };
-  return body.token;
+  const { token, status } = await requestSttToken({ scope: 'dictate', user, renew: true });
+  if (status === 401) throw coded('signin');
+  if (status === 429) throw coded('limit');
+  if (!token) throw coded('unavailable');
+  return token;
 }
 
 /** One recorded piece as text. */
@@ -119,5 +104,3 @@ export function insertDictated(value, start, end, piece, { max = Infinity, lang 
   return { text, caret: text.length - after.length - trail.length, full: said.length < piece.length };
 }
 
-/** Test hook: forget the cached token. */
-export function resetDictationToken() { cached = null; }

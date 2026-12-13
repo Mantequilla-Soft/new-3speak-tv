@@ -138,7 +138,7 @@ describe('stream captions on Whisper (/live)', () => {
   it('starts on /live with a token scoped to it for the host', () => {
     const { connect, sessions } = fakeConnect()
     src(connect)({ id: 'mic' }, { lang: 'en', onText: vi.fn() })
-    expect(sessions[0].opts).toMatchObject({ url: 'wss://stt.example/live', lang: 'en', tokenScope: 'live', user: 'badadib' })
+    expect(sessions[0].opts).toMatchObject({ url: 'wss://stt.example/live', lang: 'en', tokenScope: 'live', user: 'badadib', purpose: 'captions' })
   })
 
   it('a /live that never connects is left for /stt at once, for good, without counting as a failure', () => {

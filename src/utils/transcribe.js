@@ -318,7 +318,7 @@ function joinPieces(pieces, length) {
  * server's best engine is used (speechInfo); with one, `engine` says which it is.
  * `getToken` mints the socket's token (dictation brings its own).
  */
-export async function transcribe(blob, { name = '', lang = 'en-US', durationSec = 0, signal, onProgress, url, engine, WebSocketImpl, idleMs, getToken = getSttToken } = {}) {
+export async function transcribe(blob, { name = '', lang = 'en-US', durationSec = 0, signal, onProgress, url, engine, WebSocketImpl, idleMs, getToken = () => getSttToken({ purpose: 'transcript' }) } = {}) {
   if (!url) {
     if (!STT_WS_URL) throw Object.assign(new Error('unavailable'), { code: 'unavailable' });
     const info = await speechInfo();

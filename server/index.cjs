@@ -3111,6 +3111,35 @@ async function verifiedAccount(req, res) {
   return user && HIVE_USER_RE.test(user) ? user : null
 }
 
+// The account a speech token is for: a session here (?user= picks among them),
+// or for a HiveSigner login without one, its token (Authorization: Bearer).
+async function sttTokenAccount(req, res) {
+  const want = String(req.query.user || '').toLowerCase()
+  const proven = (await verifiedAccount(req, res)) || (await resolveProvenViewer(req, res))
+  return proven && (!want || proven === want) ? proven : null
+}
+
+// Every speech token wants a proven login. STT_TOKEN_LOGIN: 'log' (the default
+// until the logs show who would be refused) still hands out the plain token
+// without one, and an account over its limit, and logs "[stt-token] ..."; 'enforce'
+// refuses them (401 'sign-in-needed' / 429). ?for= names the tool for the log.
+const STT_TOKEN_LOGIN = String(process.env.STT_TOKEN_LOGIN || 'log').trim().toLowerCase()
+const STT_TOKEN_FOR = new Set(['transcript', 'teleprompter', 'captions', 'editor'])
+const sttTokenFor = (req) => (STT_TOKEN_FOR.has(req.query.for) ? req.query.for : 'unknown')
+const sttTokenLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  // A client keeps its token while it lasts (STT_TOKEN_TTL), so busy use is ~12
+  max: Number(process.env.STT_TOKENS_PER_HOUR) || 120,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) => req.sttUser,
+  handler: (req, res, next, options) => {
+    console.warn(`[stt-token] @${req.sttUser} over ${options.limit} tokens an hour (${sttTokenFor(req)}, ${STT_TOKEN_LOGIN})`)
+    if (STT_TOKEN_LOGIN !== 'enforce') return next()
+    res.status(options.statusCode).json({ error: 'Too many requests' })
+  },
+})
+
 // ?scope=live&user=<account>: a token for the stream captions socket (/live,
 // Whisper), only for a VERIFIED session of that account and only when it is
 // Pro (live captions are a Pro feature, owner 2026-11-17). Signed over
@@ -3120,6 +3149,9 @@ async function verifiedAccount(req, res) {
 // ?scope=dictate&user=<account>: a plain token for dictation, only for a VERIFIED
 // session of that account and DICTATION_TOKENS_PER_HOUR of them (one lasts
 // STT_TOKEN_TTL, so talking non-stop takes 12). 401 'sign-in-needed' / 429.
+//
+// No scope (?for=transcript|teleprompter|captions|editor, &user=<account>): the
+// plain token, under STT_TOKEN_LOGIN above.
 const dictationLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
   max: Number(process.env.DICTATION_TOKENS_PER_HOUR) || 30,
@@ -3145,16 +3177,22 @@ app.get('/api/stt-token', baseLimiter, async (req, res) => {
   }
   const sig = crypto.createHmac('sha256', STT_SIGNING_SECRET).update(String(exp)).digest('hex')
   const plain = () => res.json({ token: `${exp}.${sig}`, exp })
+  const user = await sttTokenAccount(req, res)
   if (req.query.scope === 'dictate') {
-    // HiveSigner logins have no session cookie: their token proves them
-    const want = String(req.query.user || '').toLowerCase()
-    const proven = (await verifiedAccount(req, res)) || (await resolveProvenViewer(req, res))
-    const user = proven && (!want || proven === want) ? proven : null
     if (!user) return res.status(401).json({ error: 'sign-in-needed' })
     req.dictationUser = user
     return dictationLimiter(req, res, plain)
   }
-  plain()
+  if (!user) {
+    // Whether a name was claimed tells a wallet login without a session here
+    // (fixable on the site) from nobody signed in at all
+    const claimed = HIVE_USER_RE.test(String(req.query.user || '').toLowerCase()) ? 'a signed-in account' : 'nobody signed in'
+    console.warn(`[stt-token] no proven login (${sttTokenFor(req)}, ${claimed}, ${STT_TOKEN_LOGIN})`)
+    if (STT_TOKEN_LOGIN === 'enforce') return res.status(401).json({ error: 'sign-in-needed' })
+    return plain()
+  }
+  req.sttUser = user
+  return sttTokenLimiter(req, res, plain)
 })
 
 // === Editor drafts token ===

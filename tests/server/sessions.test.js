@@ -1,7 +1,7 @@
 // Sign in with Hive (wallet challenge/login with a real signature from a throwaway
 // key), the session cookies, and what a proven session unlocks: watch and editor
 // tokens, the delegated signers, and the gated-video guest list.
-import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeAll, afterAll, beforeEach } from 'vitest'
 import crypto from 'node:crypto'
 import { startApi, configuredEnv } from './helpers/server.js'
 import {
@@ -493,6 +493,76 @@ describe('dictation token', () => {
     for (let i = 0; i < 31; i++) last = await get('judy', { ...as('judy'), headers: { 'X-Forwarded-For': `10.0.0.${i}` } })
     expect(last.status).toBe(429)
     expect((await get('kate', { ...as('kate'), headers: { 'X-Forwarded-For': '10.0.1.1' } })).status).toBe(200)
+  })
+})
+
+describe('speech token login (STT_TOKEN_LOGIN)', () => {
+  const token = (server, query, opts = {}) => server.request(`/api/stt-token?${query}`, {
+    ...opts,
+    headers: { 'X-API-Key': server.env.EMBED_API_KEY, ...(opts.headers || {}) },
+  })
+  const logged = (server, line) => vi.waitFor(() => expect(server.output()).toContain(line))
+  // a session cookie signed with that server's own secret
+  const on = (server, user) => ({ cookies: { threespeak_wsession: walletSession(server.env.SESSION_SIGNING_SECRET, user) } })
+
+  it('log mode (the default): no proven login still gets the token, and says so in the log', async () => {
+    const r = await token(api, 'user=ivan&for=teleprompter')
+    expect(r.status).toBe(200)
+    expect(r.body.token).toMatch(/^\d+\.[0-9a-f]{64}$/)
+    await logged(api, '[stt-token] no proven login (teleprompter, a signed-in account, log)')
+    expect((await token(api, 'for=nonsense')).status).toBe(200)
+    await logged(api, '[stt-token] no proven login (unknown, nobody signed in, log)')
+  })
+
+  it('a proven login is not logged', async () => {
+    expect((await token(api, 'user=ivan&for=editor', as('ivan'))).status).toBe(200)
+    // lines come in order: this one showing means the one before would have too
+    expect((await token(api, 'for=captions')).status).toBe(200)
+    await logged(api, '[stt-token] no proven login (captions, nobody signed in, log)')
+    expect(api.output()).not.toContain('no proven login (editor')
+  })
+
+  describe('enforced', () => {
+    let strict
+    beforeAll(async () => {
+      strict = await startApi({ env: { ...configuredEnv(), STT_TOKEN_LOGIN: 'enforce', STT_TOKENS_PER_HOUR: '2' }, fixtures: FIXTURES })
+    })
+    afterAll(async () => { await strict?.stop() })
+
+    it('refuses without a proven login of that account', async () => {
+      const none = await token(strict, 'user=ivan&for=transcript')
+      expect(none.status).toBe(401)
+      expect(none.body).toEqual({ error: 'sign-in-needed' })
+      expect((await token(strict, 'user=ivan&for=transcript', on(strict, 'hank'))).status).toBe(401)
+      expect((await token(strict, 'user=ivan&for=transcript', on(strict, 'ivan'))).status).toBe(200)
+      await logged(strict, '[stt-token] no proven login (transcript, a signed-in account, enforce)')
+    })
+
+    it('limits each account', async () => {
+      for (let i = 0; i < 2; i++) expect((await token(strict, 'user=lisa', on(strict, 'lisa'))).status).toBe(200)
+      expect((await token(strict, 'user=lisa', on(strict, 'lisa'))).status).toBe(429)
+      expect((await token(strict, 'user=mona', on(strict, 'mona'))).status).toBe(200)
+      await logged(strict, '[stt-token] @lisa over 2 tokens an hour (unknown, enforce)')
+    })
+
+    it('leaves the stream captions and dictation tokens as they are', async () => {
+      expect((await token(strict, 'scope=dictate&user=nora', on(strict, 'nora'))).status).toBe(200)
+      expect((await token(strict, 'scope=dictate&user=nora')).status).toBe(401)
+    })
+  })
+
+  describe('log mode over the limit', () => {
+    let loose
+    beforeAll(async () => {
+      loose = await startApi({ env: { ...configuredEnv(), STT_TOKENS_PER_HOUR: '1' }, fixtures: FIXTURES })
+    })
+    afterAll(async () => { await loose?.stop() })
+
+    it('still hands the token out, and logs the account', async () => {
+      expect((await token(loose, 'user=nina&for=transcript', on(loose, 'nina'))).status).toBe(200)
+      expect((await token(loose, 'user=nina&for=transcript', on(loose, 'nina'))).status).toBe(200)
+      await logged(loose, '[stt-token] @nina over 1 tokens an hour (transcript, log)')
+    })
   })
 })
 

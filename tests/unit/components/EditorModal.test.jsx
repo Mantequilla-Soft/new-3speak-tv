@@ -511,7 +511,7 @@ describe('EditorModal: speech-to-text for the editor teleprompter', () => {
     await fromEditor({ type: 'stt-config-request', requestId: 's1' })
     await waitFor(() => expect(posted.find((p) => p.type === 'stt-config')).toBeTruthy())
     expect(posted.find((p) => p.type === 'stt-config')).toMatchObject({ requestId: 's1', url: 'wss://stt.test/stt', token: '99.sig', models: ['en-us'] })
-    expect(fetchMock).toHaveBeenCalledWith('/api/stt-token', expect.anything())
+    expect(fetchMock).toHaveBeenCalledWith(expect.stringMatching(/^\/api\/stt-token\?(user=[a-z0-9.-]+&)?for=editor$/), expect.anything())
   })
 
   it('answers with an empty url where no server is set', async () => {

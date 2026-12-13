@@ -8,7 +8,8 @@ vi.mock('../../../src/hive-api/aioha', () => ({
   Providers: { HiveSigner: 'hivesigner' },
 }))
 vi.mock('../../../src/utils/transcribe', async (importOriginal) => ({ ...(await importOriginal()), speechInfo: async () => m.info }))
-const { insertDictated, getDictationToken, resetDictationToken, dictationLanguage } = await import('../../../src/utils/dictation')
+const { insertDictated, getDictationToken, dictationLanguage } = await import('../../../src/utils/dictation')
+const { resetSttTokens } = await import('../../../src/utils/sttClient')
 
 describe('dictationLanguage', () => {
   it("is the speech server's tag when Whisper has the language", async () => {
@@ -48,7 +49,7 @@ describe('insertDictated', () => {
 
 describe('getDictationToken', () => {
   const answer = (status, body = {}) => ({ ok: status === 200, status, json: async () => body })
-  beforeEach(() => { resetDictationToken(); m.renew = vi.fn(async () => true); m.provider = 'keychain' })
+  beforeEach(() => { resetSttTokens(); m.renew = vi.fn(async () => true); m.provider = 'keychain' })
 
   it('asks for the account once and keeps the token while it lasts', async () => {
     const f = vi.fn(async () => answer(200, { token: 'T', exp: Date.now() / 1000 + 300 }))
