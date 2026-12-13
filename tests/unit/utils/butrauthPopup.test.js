@@ -8,7 +8,7 @@ const h = vi.hoisted(() => ({ i18n: { resolvedLanguage: 'de', language: 'de-DE' 
 vi.mock('i18next', () => ({ default: h.i18n }))
 vi.mock('../../../src/utils/referral', () => ({ withReferrer: h.withReferrer, getStoredInvite: h.invite }))
 
-import { withLocale, openButrauthPopup } from '../../../src/utils/butrauthPopup.js'
+import { withLocale, openButrauthPopup, redirectToButrauth } from '../../../src/utils/butrauthPopup.js'
 
 const reply = (status, body) => ({ ok: status < 300, status, json: async () => body })
 const AUTH = 'https://butrauth.example/authorize?client_id=3speak'
@@ -100,5 +100,37 @@ describe('openButrauthPopup', () => {
     fetchMock.mockResolvedValue(res)
     await expect(openButrauthPopup()).rejects.toThrow(message)
     expect(open).not.toHaveBeenCalled()
+  })
+})
+
+describe('redirectToButrauth', () => {
+  const page = () => {
+    const location = { origin: 'https://3speak.tv', href: 'https://3speak.tv/onboard', assign: vi.fn() }
+    Object.defineProperty(window, 'location', { value: location, configurable: true })
+    return location
+  }
+
+  it('connect mode: starts with state = the page to come back to and connect=nostr, then leaves the page', async () => {
+    const location = page()
+    await redirectToButrauth({ returnTo: '/onboard', signup: true, connect: 'nostr' })
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(body).toEqual({ redirect_uri: 'https://3speak.tv/callback', state: '/onboard', signup: true, invite: 'INV123', connect: 'nostr' })
+    expect(location.assign).toHaveBeenCalledWith(`${AUTH}&referrer=bob&ui_locales=de`)
+    expect(open).not.toHaveBeenCalled()
+  })
+
+  it('token mode passes the token and the Nostr flag, not connect', async () => {
+    page()
+    await redirectToButrauth({ returnTo: '/onboard?t=x', onboard: 'tok', nostr: true })
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(body).toMatchObject({ state: '/onboard?t=x', onboard: 'tok', nostr: true, signup: false })
+    expect(body.connect).toBeUndefined()
+  })
+
+  it('throws when the flow cannot start, and stays on the page', async () => {
+    const location = page()
+    fetchMock.mockResolvedValue(reply(400, { error: 'signups closed' }))
+    await expect(redirectToButrauth({ returnTo: '/onboard', connect: 'nostr' })).rejects.toThrow('signups closed')
+    expect(location.assign).not.toHaveBeenCalled()
   })
 })

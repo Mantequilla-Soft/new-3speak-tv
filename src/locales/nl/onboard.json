@@ -7,9 +7,8 @@
   "heldUntil": "We bewaren je upload tot {{date}}.",
   "nostrHint": "Log in met dezelfde Nostr-sleutel waarmee je hebt geüpload.",
   "linkOnly": "Nieuwe accounts zijn op dit moment niet beschikbaar voor deze site. Je kunt een Hive-account koppelen dat je al hebt.",
-  "consent": "Ik begrijp dat mijn video's openbare berichten op Hive worden en daar blijven. Het oorspronkelijke bericht op {{source}} verwijderen haalt ze niet weg van Hive.",
+  "consent": "Door verder te gaan, ga je ermee akkoord dat je video's openbare berichten op Hive worden en daar blijven. Het oorspronkelijke bericht op {{source}} verwijderen haalt ze niet van Hive.",
   "continue": "Doorgaan",
-  "working": "Je account wordt gekoppeld…",
   "alreadyLinked": "Deze identiteit is al gekoppeld aan een Hive-account. Je upload wordt daarmee gepubliceerd.",
   "done": "Klaar! Je video wordt verwerkt en gepubliceerd als @{{account}}.",
   "doneNoUpload": "Klaar! Je identiteit is nu gekoppeld aan @{{account}}. Je volgende uploads worden meteen gepubliceerd.",
@@ -19,6 +18,24 @@
     "keyMismatch": "Je bent ingelogd met een andere Nostr-sleutel dan die waarmee je hebt geüpload. Log opnieuw in met dezelfde sleutel.",
     "noAccount": "Je hebt nog geen Hive-account. Maak er een aan in het inlogvenster en open deze link daarna opnieuw.",
     "identityLinked": "Deze identiteit is al gekoppeld aan een ander Hive-account.",
-    "generic": "Er ging iets mis. Probeer het opnieuw."
+    "generic": "Er ging iets mis. Probeer het opnieuw.",
+    "notNostr": "Je bent ingelogd zonder je Nostr-sleutel. Probeer het opnieuw en kies, als Butter Auth aanbiedt om door te gaan met je huidige login, “Andere identiteit gebruiken” en log in met Nostr."
+  },
+  "connect": {
+    "title": "Publiceer je Nostr-video's op 3Speak",
+    "intro": "Koppel je Nostr-sleutel één keer. Daarna verschijnen de video's die je vanuit je Nostr-app uploadt vanzelf op 3Speak.",
+    "step1": "Log in met je Nostr-sleutel.",
+    "step2": "Nieuw op 3Speak? We maken in dezelfde stap je gratis account aan.",
+    "step3": "Voeg in je Nostr-app dit adres toe als je eerste mediaserver en upload zoals altijd:",
+    "button": "Inloggen met Nostr",
+    "opening": "Inloggen wordt geopend…",
+    "signerHint": "Om in te loggen heb je een Nostr-extensie in deze browser nodig, zoals Alby of nos2x.",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd!",
+    "doneTitle": "Alles is klaar!",
+    "done": "Je Nostr-sleutel is nu gekoppeld aan @{{account}}.",
+    "released": "De video's die je eerder hebt geüpload, worden nu op 3Speak gepubliceerd.",
+    "openChannel": "Open je kanaal",
+    "tryAgain": "Opnieuw proberen"
   }
 }

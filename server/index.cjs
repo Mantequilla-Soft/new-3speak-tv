@@ -346,15 +346,32 @@ function clearOnboardCookie(res) {
   res.clearCookie(ONBOARD_COOKIE_NAME, { path: '/api/manteauth' })
 }
 
-/** Link the onboarding identity to the account Butter Auth just returned. */
-async function completeOnboarding(token, tokens) {
+// "Connect your Nostr key" (/onboard without a token, where blossom.3speak.tv
+// sends a browser): no upload id to carry, the Nostr sign-in itself proves the
+// key. This cookie only says "link the Nostr key of this login"; the exchange
+// takes the key from Butter Auth's answer, never from the browser.
+const CONNECT_COOKIE_NAME = 'threespeak_nostr_connect'
+function setConnectCookie(res) {
+  res.cookie(CONNECT_COOKIE_NAME, '1', {
+    httpOnly: true, secure: true, sameSite: 'lax', maxAge: 2 * 60 * 60 * 1000, path: '/api/manteauth'
+  })
+}
+function clearConnectCookie(res) {
+  res.clearCookie(CONNECT_COOKIE_NAME, { path: '/api/manteauth' })
+}
+
+/**
+ * Link the onboarding identity to the account Butter Auth just returned: the one
+ * a signed token names, or (no token) the Nostr key this login proved.
+ */
+async function completeOnboarding({ token = null, nostrPubkey = null }, tokens) {
   if (!INGEST_URL || !INGEST_LINK_SECRET) return { ok: false, code: 'not_configured' }
   try {
     const r = await fetch(`${INGEST_URL}/link/complete`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${INGEST_LINK_SECRET}` },
       body: JSON.stringify({
-        onboard_token: token,
+        ...(token ? { onboard_token: token } : { identity: { provider: 'nostr', subject: nostrPubkey } }),
         butrauth: {
           username: tokens.username || null,
           nostr_pubkey: tokens.nostrPubkey || null,
@@ -615,7 +632,7 @@ const OP_USER_FIELD = {
 // =====================================================================
 app.post('/api/manteauth/start', baseLimiter, (req, res) => {
   try {
-    const { redirect_uri, state, signup, graduate, changeHandle, invite, onboard, nostr } = req.body
+    const { redirect_uri, state, signup, graduate, changeHandle, invite, onboard, nostr, connect } = req.body
     if (!redirect_uri || typeof redirect_uri !== 'string') {
       return res.status(400).json({ error: 'Invalid request' })
     }
@@ -662,7 +679,15 @@ app.post('/api/manteauth/start', baseLimiter, (req, res) => {
     // put the Nostr button first when the identity to link is a Nostr key.
     if (typeof onboard === 'string' && ONBOARD_TOKEN_RE.test(onboard)) {
       setOnboardCookie(res, onboard)
+      clearConnectCookie(res)
       if (nostr === true) finalUrl += (finalUrl.includes('?') ? '&' : '?') + 'login_hint=nostr'
+    } else if (connect === 'nostr') {
+      // "Connect your Nostr key" (/onboard without a token): link whatever Nostr
+      // key this login proves, Nostr button first. A stale token from an earlier
+      // tab must not take over this login.
+      setConnectCookie(res)
+      clearOnboardCookie(res)
+      finalUrl += (finalUrl.includes('?') ? '&' : '?') + 'login_hint=nostr'
     }
 
     res.json({ url: finalUrl })
@@ -868,10 +893,17 @@ app.post('/api/manteauth/exchange', exchangeLimiter, async (req, res) => {
     let onboarding = null
     const onboardToken = req.cookies?.[ONBOARD_COOKIE_NAME]
     if (onboardToken && ONBOARD_TOKEN_RE.test(onboardToken)) {
-      onboarding = await completeOnboarding(onboardToken, tokens)
+      onboarding = await completeOnboarding({ token: onboardToken }, tokens)
       // Keep the token when the user simply has no Hive account yet (a warm-up
       // login): they can create one and come back with the same link.
       if (onboarding.ok || onboarding.code !== 'no_hive_account') clearOnboardCookie(res)
+    } else if (req.cookies?.[CONNECT_COOKIE_NAME]) {
+      // Connect mode: only a Nostr login has a key to link. Somebody who picked
+      // Google instead is told so on /onboard and can try again.
+      onboarding = /^[0-9a-f]{64}$/.test(tokens.nostrPubkey || '')
+        ? await completeOnboarding({ nostrPubkey: tokens.nostrPubkey }, tokens)
+        : { ok: false, code: 'not_nostr' }
+      if (onboarding.ok || onboarding.code !== 'no_hive_account') clearConnectCookie(res)
     }
     res.json({
       username: tokens.username || null,

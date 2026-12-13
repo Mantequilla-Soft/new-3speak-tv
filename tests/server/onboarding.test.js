@@ -86,3 +86,47 @@ describe('exchange completes the onboarding', () => {
     expect(api.netLog().some((e) => String(e.url || '').startsWith(INGEST))).toBe(false)
   })
 })
+
+// /onboard without a token ("Connect your Nostr key", where blossom.3speak.tv
+// sends a browser): the Nostr login itself is the proof, no upload id involved.
+describe('connect mode (no token)', () => {
+  it('start marks the login as a Nostr connect, puts Nostr first and drops a stale token', async () => {
+    const r = await post('/api/manteauth/start', { redirect_uri: 'https://3speak.tv/callback', state: '/onboard', signup: true, connect: 'nostr' })
+    expect(r.status).toBe(200)
+    const u = new URL(r.body.url)
+    expect(u.searchParams.get('login_hint')).toBe('nostr')
+    expect(u.searchParams.get('screen_hint')).toBe('signup')
+    const c = cookieNamed(r, 'threespeak_nostr_connect')
+    expect(c).toMatch(/HttpOnly/)
+    expect(c).toMatch(/Path=\/api\/manteauth/)
+    expect(cookieNamed(r, 'threespeak_onboard')).toMatch(/threespeak_onboard=;/)
+  })
+
+  it('a start with a token clears an earlier connect mark', async () => {
+    const r = await post('/api/manteauth/start', { redirect_uri: 'https://3speak.tv/callback', onboard: TOKEN, nostr: true })
+    expect(cookieNamed(r, 'threespeak_nostr_connect')).toMatch(/threespeak_nostr_connect=;/)
+  })
+
+  it('exchange links the Nostr key Butter Auth proved and reports what it released', async () => {
+    api.setFixtures({ accounts: {}, fetch: [
+      tokenFixture(),
+      { url: `${INGEST}/link/complete`, method: 'POST', body: { identity: { provider: 'nostr', subject: PUBKEY }, butrauth: { username: 'alice', nostr_pubkey: PUBKEY } },
+        json: { ok: true, hive_account: 'alice', released: [{ id: 'u1' }, { id: 'u2' }] } },
+    ] })
+    const r = await post('/api/manteauth/exchange', { code: 'c', redirect_uri: 'https://3speak.tv/callback' },
+      { cookies: { manteauth_pkce: 'v'.repeat(43), threespeak_nostr_connect: '1' } })
+    expect(r.status).toBe(200)
+    expect(r.body.onboarding).toEqual({ ok: true, hive_account: 'alice', released: 2 })
+    expect(cookieNamed(r, 'threespeak_nostr_connect')).toMatch(/threespeak_nostr_connect=;/)
+  })
+
+  it('a login without Nostr links nothing and says so', async () => {
+    api.setFixtures({ accounts: {}, fetch: [tokenFixture({ nostr_pubkey: undefined })] })
+    api.clearNetLog()
+    const r = await post('/api/manteauth/exchange', { code: 'c', redirect_uri: 'https://3speak.tv/callback' },
+      { cookies: { manteauth_pkce: 'v'.repeat(43), threespeak_nostr_connect: '1' } })
+    expect(r.status).toBe(200)
+    expect(r.body.onboarding).toEqual({ ok: false, code: 'not_nostr' })
+    expect(api.netLog().some((e) => String(e.url || '').startsWith(INGEST))).toBe(false)
+  })
+})

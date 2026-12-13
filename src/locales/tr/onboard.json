@@ -7,9 +7,8 @@
   "heldUntil": "Yüklemeni {{date}} tarihine kadar saklıyoruz.",
   "nostrHint": "Yükleme yaptığın Nostr anahtarıyla giriş yap.",
   "linkOnly": "Bu site için şu anda yeni hesap açılamıyor. Zaten sahip olduğun bir Hive hesabını bağlayabilirsin.",
-  "consent": "Videolarımın Hive'da herkese açık gönderilere dönüştüğünü ve orada kaldığını anlıyorum. {{source}} üzerindeki orijinal gönderiyi silmek onları Hive'dan kaldırmaz.",
+  "consent": "Devam ederek videolarının Hive'da herkese açık gönderilere dönüşeceğini ve orada kalacağını kabul edersin. {{source}} üzerindeki orijinal gönderiyi silmek onları Hive'dan kaldırmaz.",
   "continue": "Devam",
-  "working": "Hesabın bağlanıyor…",
   "alreadyLinked": "Bu kimlik zaten bir Hive hesabına bağlı. Yüklemen bu hesapla yayınlanır.",
   "done": "Tamam! Videon işleniyor ve @{{account}} olarak yayınlanacak.",
   "doneNoUpload": "Tamam! Kimliğin artık @{{account}} hesabına bağlı. Sonraki yüklemelerin hemen yayınlanır.",
@@ -19,6 +18,24 @@
     "keyMismatch": "Yükleme yaptığından farklı bir Nostr anahtarıyla giriş yaptın. Aynı anahtarla tekrar giriş yap.",
     "noAccount": "Henüz bir Hive hesabın yok. Giriş penceresinde bir tane oluştur, sonra bu bağlantıyı tekrar aç.",
     "identityLinked": "Bu kimlik zaten başka bir Hive hesabına bağlı.",
-    "generic": "Bir şeyler ters gitti. Lütfen tekrar dene."
+    "generic": "Bir şeyler ters gitti. Lütfen tekrar dene.",
+    "notNostr": "Nostr anahtarın olmadan giriş yaptın. Tekrar dene; Butter Auth mevcut girişinle devam etmeyi önerirse “Başka bir kimlik kullan” seçeneğini seç ve Nostr ile giriş yap."
+  },
+  "connect": {
+    "title": "Nostr videolarını 3Speak'te yayınla",
+    "intro": "Nostr anahtarını bir kez bağla. Sonrasında Nostr uygulamandan yüklediğin videolar 3Speak'te kendiliğinden yayınlanır.",
+    "step1": "Nostr anahtarınla giriş yap.",
+    "step2": "3Speak'te yeni misin? Ücretsiz hesabını aynı adımda oluşturuyoruz.",
+    "step3": "Nostr uygulamanda bu adresi ilk medya sunucusu olarak ekle ve her zamanki gibi yükle:",
+    "button": "Nostr ile giriş yap",
+    "opening": "Giriş açılıyor…",
+    "signerHint": "Giriş yapmak için bu tarayıcıda Alby veya nos2x gibi bir Nostr eklentisi gerekir.",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı!",
+    "doneTitle": "Her şey hazır!",
+    "done": "Nostr anahtarın artık @{{account}} hesabına bağlı.",
+    "released": "Daha önce yüklediğin videolar şimdi 3Speak'te yayınlanıyor.",
+    "openChannel": "Kanalını aç",
+    "tryAgain": "Tekrar dene"
   }
 }

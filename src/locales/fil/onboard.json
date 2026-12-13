@@ -7,9 +7,8 @@
   "heldUntil": "Itatago namin ang upload mo hanggang {{date}}.",
   "nostrHint": "Mag-sign in gamit ang parehong Nostr key na ginamit mo sa pag-upload.",
   "linkOnly": "Hindi available ang mga bagong account para sa site na ito sa ngayon. Puwede mong i-link ang Hive account na mayroon ka na.",
-  "consent": "Naiintindihan ko na nagiging pampublikong post sa Hive ang mga video ko at mananatili sila roon. Hindi sila maaalis sa Hive kahit burahin ang orihinal na post sa {{source}}.",
+  "consent": "Sa pagpapatuloy, pumapayag ka na magiging pampublikong post sa Hive ang mga video mo at mananatili sila roon. Hindi sila matatanggal sa Hive kapag binura mo ang orihinal na post sa {{source}}.",
   "continue": "Magpatuloy",
-  "working": "Nili-link ang account mo…",
   "alreadyLinked": "Naka-link na ang identity na ito sa isang Hive account. Doon ipa-publish ang upload mo.",
   "done": "Tapos na! Pinoproseso na ang video mo at ipa-publish ito bilang @{{account}}.",
   "doneNoUpload": "Tapos na! Naka-link na ang identity mo sa @{{account}}. Agad nang ipa-publish ang mga susunod mong upload.",
@@ -19,6 +18,24 @@
     "keyMismatch": "Nag-sign in ka gamit ang ibang Nostr key kaysa sa ginamit mo sa pag-upload. Mag-sign in ulit gamit ang parehong key.",
     "noAccount": "Wala ka pang Hive account. Gumawa ng isa sa sign-in window, saka buksan ulit ang link na ito.",
     "identityLinked": "Naka-link na ang identity na ito sa ibang Hive account.",
-    "generic": "May nagkamali. Pakisubukang muli."
+    "generic": "May nagkamali. Pakisubukang muli.",
+    "notNostr": "Nag-sign in ka nang hindi ginagamit ang Nostr key mo. Subukan ulit, at kung mag-alok ang Butter Auth na magpatuloy gamit ang kasalukuyang login mo, piliin ang \"Gumamit ng ibang pagkakakilanlan\" at mag-sign in gamit ang Nostr."
+  },
+  "connect": {
+    "title": "I-publish ang mga Nostr video mo sa 3Speak",
+    "intro": "Ikonekta ang Nostr key mo nang isang beses. Pagkatapos, kusang lalabas sa 3Speak ang mga video na ina-upload mo mula sa Nostr app mo.",
+    "step1": "Mag-sign in gamit ang Nostr key mo.",
+    "step2": "Bago ka sa 3Speak? Gagawa kami ng libreng account mo sa parehong hakbang.",
+    "step3": "Sa Nostr app mo, idagdag ang address na ito bilang unang media server at mag-upload gaya ng dati:",
+    "button": "Mag-sign in gamit ang Nostr",
+    "opening": "Binubuksan ang sign-in…",
+    "signerHint": "Para makapag-sign in, kailangan mo ng Nostr extension sa browser na ito, gaya ng Alby o nos2x.",
+    "copy": "Kopyahin",
+    "copied": "Nakopya na!",
+    "doneTitle": "Handa ka na!",
+    "done": "Nakakonekta na ang Nostr key mo sa @{{account}}.",
+    "released": "Pina-publish na ngayon sa 3Speak ang mga video na in-upload mo dati.",
+    "openChannel": "Buksan ang channel mo",
+    "tryAgain": "Subukan ulit"
   }
 }

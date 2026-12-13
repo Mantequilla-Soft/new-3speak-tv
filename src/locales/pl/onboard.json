@@ -7,9 +7,8 @@
   "heldUntil": "Przechowujemy twój film do {{date}}.",
   "nostrHint": "Zaloguj się tym samym kluczem Nostr, którego użyto do przesłania.",
   "linkOnly": "Nowe konta nie są teraz dostępne dla tej strony. Możesz powiązać konto Hive, które już masz.",
-  "consent": "Rozumiem, że moje filmy stają się publicznymi postami na Hive i tam pozostają. Usunięcie oryginalnego posta na {{source}} nie usuwa ich z Hive.",
+  "consent": "Kontynuując, zgadzasz się, że Twoje filmy staną się publicznymi postami na Hive i tam pozostaną. Usunięcie oryginalnego posta na {{source}} nie usuwa ich z Hive.",
   "continue": "Kontynuuj",
-  "working": "Łączenie konta…",
   "alreadyLinked": "Ta tożsamość jest już powiązana z kontem Hive. Twój film zostanie opublikowany z tego konta.",
   "done": "Gotowe! Twój film jest przetwarzany i zostanie opublikowany jako @{{account}}.",
   "doneNoUpload": "Gotowe! Twoja tożsamość jest teraz powiązana z @{{account}}. Kolejne filmy będą publikowane od razu.",
@@ -19,6 +18,24 @@
     "keyMismatch": "Zalogowano się innym kluczem Nostr niż tym, którego użyto do przesłania. Zaloguj się ponownie tym samym kluczem.",
     "noAccount": "Nie masz jeszcze konta Hive. Utwórz je w oknie logowania, a potem otwórz ten link ponownie.",
     "identityLinked": "Ta tożsamość jest już powiązana z innym kontem Hive.",
-    "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    "generic": "Coś poszło nie tak. Spróbuj ponownie.",
+    "notNostr": "Zalogowano bez klucza Nostr. Spróbuj ponownie, a jeśli Butter Auth zaproponuje kontynuowanie z obecnym logowaniem, wybierz „Użyj innej tożsamości” i zaloguj się przez Nostr."
+  },
+  "connect": {
+    "title": "Opublikuj swoje filmy z Nostr na 3Speak",
+    "intro": "Połącz swój klucz Nostr tylko raz. Potem filmy przesyłane z Twojej aplikacji Nostr same pojawią się na 3Speak.",
+    "step1": "Zaloguj się swoim kluczem Nostr.",
+    "step2": "Nowy na 3Speak? W tym samym kroku utworzymy Twoje darmowe konto.",
+    "step3": "W swojej aplikacji Nostr dodaj ten adres jako pierwszy serwer multimediów i przesyłaj filmy jak zwykle:",
+    "button": "Zaloguj się przez Nostr",
+    "opening": "Otwieranie logowania…",
+    "signerHint": "Do zalogowania potrzebujesz rozszerzenia Nostr w tej przeglądarce, na przykład Alby lub nos2x.",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano!",
+    "doneTitle": "Wszystko gotowe!",
+    "done": "Twój klucz Nostr jest teraz połączony z @{{account}}.",
+    "released": "Filmy przesłane wcześniej są teraz publikowane na 3Speak.",
+    "openChannel": "Otwórz swój kanał",
+    "tryAgain": "Spróbuj ponownie"
   }
 }

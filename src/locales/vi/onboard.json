@@ -7,9 +7,8 @@
   "heldUntil": "Chúng tôi giữ video tải lên của bạn đến {{date}}.",
   "nostrHint": "Đăng nhập bằng đúng khóa Nostr bạn đã dùng để tải lên.",
   "linkOnly": "Hiện chưa thể tạo tài khoản mới cho trang này. Bạn có thể liên kết tài khoản Hive bạn đã có.",
-  "consent": "Tôi hiểu rằng video của tôi sẽ trở thành bài đăng công khai trên Hive và ở lại đó. Xóa bài đăng gốc trên {{source}} không xóa chúng khỏi Hive.",
+  "consent": "Khi tiếp tục, bạn đồng ý rằng video của bạn sẽ trở thành bài đăng công khai trên Hive và ở lại đó. Xóa bài gốc trên {{source}} không xóa chúng khỏi Hive.",
   "continue": "Tiếp tục",
-  "working": "Đang liên kết tài khoản của bạn…",
   "alreadyLinked": "Danh tính này đã được liên kết với một tài khoản Hive. Video tải lên của bạn sẽ được đăng bằng tài khoản đó.",
   "done": "Xong! Video của bạn đang được xử lý và sẽ được đăng dưới tên @{{account}}.",
   "doneNoUpload": "Xong! Danh tính của bạn giờ đã liên kết với @{{account}}. Các video tải lên tiếp theo sẽ được đăng ngay.",
@@ -19,6 +18,24 @@
     "keyMismatch": "Bạn đã đăng nhập bằng một khóa Nostr khác với khóa đã dùng để tải lên. Hãy đăng nhập lại bằng đúng khóa đó.",
     "noAccount": "Bạn chưa có tài khoản Hive. Hãy tạo một tài khoản trong cửa sổ đăng nhập, rồi mở lại đường liên kết này.",
     "identityLinked": "Danh tính này đã được liên kết với một tài khoản Hive khác.",
-    "generic": "Đã xảy ra lỗi. Vui lòng thử lại."
+    "generic": "Đã xảy ra lỗi. Vui lòng thử lại.",
+    "notNostr": "Bạn đã đăng nhập mà không dùng khóa Nostr. Hãy thử lại, và nếu Butter Auth đề nghị tiếp tục với phiên đăng nhập hiện tại, hãy chọn “Dùng danh tính khác” rồi đăng nhập bằng Nostr."
+  },
+  "connect": {
+    "title": "Đăng video Nostr của bạn lên 3Speak",
+    "intro": "Kết nối khóa Nostr của bạn một lần. Sau đó, video bạn tải lên từ ứng dụng Nostr sẽ tự xuất hiện trên 3Speak.",
+    "step1": "Đăng nhập bằng khóa Nostr của bạn.",
+    "step2": "Mới dùng 3Speak? Chúng tôi tạo tài khoản miễn phí cho bạn ngay trong bước này.",
+    "step3": "Trong ứng dụng Nostr, thêm địa chỉ này làm máy chủ media đầu tiên và tải lên như thường lệ:",
+    "button": "Đăng nhập bằng Nostr",
+    "opening": "Đang mở trang đăng nhập…",
+    "signerHint": "Để đăng nhập, bạn cần một tiện ích Nostr trong trình duyệt này, ví dụ Alby hoặc nos2x.",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép!",
+    "doneTitle": "Xong hết rồi!",
+    "done": "Khóa Nostr của bạn giờ đã được kết nối với @{{account}}.",
+    "released": "Các video bạn tải lên trước đó đang được đăng lên 3Speak.",
+    "openChannel": "Mở kênh của bạn",
+    "tryAgain": "Thử lại"
   }
 }

@@ -84,3 +84,33 @@ export async function openButrauthPopup({ signup = false, graduate = false, chan
   window.__butrauthLoginPopup = popup;
   return true;
 }
+
+/**
+ * The same Butter Auth flow as a full-page redirect, for pages where the flow IS
+ * the page (/onboard): no popup to be blocked or lost behind the window on a
+ * phone. ManteAuthCallback sends the visitor back to `returnTo` afterwards, and
+ * leaves an onboarding result in sessionStorage for that page to show.
+ *
+ * @param {{returnTo: string, signup?: boolean, onboard?: string, nostr?: boolean, connect?: 'nostr'}} opts
+ *        `onboard` + `nostr` link the identity a held upload's token names;
+ *        `connect: 'nostr'` links whatever Nostr key the login proves.
+ */
+export async function redirectToButrauth({ returnTo, signup = false, onboard = null, nostr = false, connect = null }) {
+  const res = await fetch('/api/manteauth/start', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify({
+      redirect_uri: `${window.location.origin}/callback`,
+      // A path: ManteAuthCallback navigates there after the exchange.
+      state: returnTo,
+      signup,
+      invite: getStoredInvite(),
+      ...(onboard ? { onboard, nostr: !!nostr } : {}),
+      ...(connect ? { connect } : {}),
+    }),
+  });
+  const data = await res.json();
+  if (!res.ok || !data.url) throw new Error(data.error || 'Could not start Butter Auth');
+  window.location.assign(withLocale(withReferrer(data.url)));
+}

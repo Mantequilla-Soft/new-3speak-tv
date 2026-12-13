@@ -7,9 +7,8 @@
   "heldUntil": "Tunahifadhi upakiaji wako hadi {{date}}.",
   "nostrHint": "Ingia kwa ufunguo ule ule wa Nostr uliotumia kupakia.",
   "linkOnly": "Akaunti mpya hazipatikani kwa tovuti hii kwa sasa. Unaweza kuunganisha akaunti ya Hive uliyonayo tayari.",
-  "consent": "Ninaelewa kwamba video zangu zinakuwa machapisho ya umma kwenye Hive na zinabaki huko. Kufuta chapisho la asili kwenye {{source}} hakuziondoi kwenye Hive.",
+  "consent": "Kwa kuendelea, unakubali kwamba video zako zinakuwa machapisho ya umma kwenye Hive na zinabaki huko. Kufuta chapisho la asili kwenye {{source}} hakuziondoi kwenye Hive.",
   "continue": "Endelea",
-  "working": "Tunaunganisha akaunti yako…",
   "alreadyLinked": "Utambulisho huu tayari umeunganishwa na akaunti ya Hive. Upakiaji wako unachapishwa kupitia akaunti hiyo.",
   "done": "Imekamilika! Video yako inachakatwa na itachapishwa kama @{{account}}.",
   "doneNoUpload": "Imekamilika! Utambulisho wako sasa umeunganishwa na @{{account}}. Upakiaji wako unaofuata utachapishwa mara moja.",
@@ -19,6 +18,24 @@
     "keyMismatch": "Umeingia kwa ufunguo tofauti wa Nostr na ule uliotumia kupakia. Ingia tena kwa ufunguo ule ule.",
     "noAccount": "Bado huna akaunti ya Hive. Fungua moja kwenye dirisha la kuingia, kisha ufungue kiungo hiki tena.",
     "identityLinked": "Utambulisho huu tayari umeunganishwa na akaunti nyingine ya Hive.",
-    "generic": "Hitilafu fulani imetokea. Tafadhali jaribu tena."
+    "generic": "Hitilafu fulani imetokea. Tafadhali jaribu tena.",
+    "notNostr": "Uliingia bila ufunguo wako wa Nostr. Jaribu tena, na kama Butter Auth itapendekeza kuendelea na kuingia kwako kwa sasa, chagua \"Tumia utambulisho mwingine\" kisha uingie kwa Nostr."
+  },
+  "connect": {
+    "title": "Chapisha video zako za Nostr kwenye 3Speak",
+    "intro": "Unganisha ufunguo wako wa Nostr mara moja. Baada ya hapo, video unazopakia kutoka kwenye programu yako ya Nostr zitaonekana kwenye 3Speak zenyewe.",
+    "step1": "Ingia kwa ufunguo wako wa Nostr.",
+    "step2": "Mgeni kwenye 3Speak? Tunakutengenezea akaunti ya bure katika hatua hiyo hiyo.",
+    "step3": "Kwenye programu yako ya Nostr, ongeza anwani hii kama seva ya kwanza ya midia na upakie kama kawaida:",
+    "button": "Ingia kwa Nostr",
+    "opening": "Inafungua kuingia…",
+    "signerHint": "Ili kuingia, unahitaji kiendelezi cha Nostr kwenye kivinjari hiki, kama Alby au nos2x.",
+    "copy": "Nakili",
+    "copied": "Imenakiliwa!",
+    "doneTitle": "Kila kitu kiko tayari!",
+    "done": "Ufunguo wako wa Nostr sasa umeunganishwa na @{{account}}.",
+    "released": "Video ulizopakia awali zinachapishwa kwenye 3Speak sasa.",
+    "openChannel": "Fungua chaneli yako",
+    "tryAgain": "Jaribu tena"
   }
 }

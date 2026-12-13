@@ -7,9 +7,8 @@
   "heldUntil": "Kami menyimpan unggahanmu sampai {{date}}.",
   "nostrHint": "Masuk dengan kunci Nostr yang sama dengan yang kamu pakai untuk mengunggah.",
   "linkOnly": "Akun baru sedang tidak tersedia untuk situs ini. Kamu bisa menautkan akun Hive yang sudah kamu punya.",
-  "consent": "Saya paham bahwa video saya menjadi postingan publik di Hive dan tetap ada di sana. Menghapus postingan asli di {{source}} tidak menghapusnya dari Hive.",
+  "consent": "Dengan melanjutkan, kamu setuju bahwa videomu menjadi postingan publik di Hive dan tetap ada di sana. Menghapus postingan asli di {{source}} tidak menghapusnya dari Hive.",
   "continue": "Lanjut",
-  "working": "Menautkan akunmu…",
   "alreadyLinked": "Identitas ini sudah tertaut ke akun Hive. Unggahanmu diterbitkan dengan akun itu.",
   "done": "Selesai! Videomu sedang diproses dan akan diterbitkan sebagai @{{account}}.",
   "doneNoUpload": "Selesai! Identitasmu sekarang tertaut ke @{{account}}. Unggahanmu berikutnya langsung diterbitkan.",
@@ -19,6 +18,24 @@
     "keyMismatch": "Kamu masuk dengan kunci Nostr yang berbeda dari yang kamu pakai untuk mengunggah. Masuk lagi dengan kunci yang sama.",
     "noAccount": "Kamu belum punya akun Hive. Buat akun di jendela masuk, lalu buka tautan ini lagi.",
     "identityLinked": "Identitas ini sudah tertaut ke akun Hive lain.",
-    "generic": "Terjadi kesalahan. Coba lagi."
+    "generic": "Terjadi kesalahan. Coba lagi.",
+    "notNostr": "Kamu masuk tanpa kunci Nostr-mu. Coba lagi, dan jika Butter Auth menawarkan untuk melanjutkan dengan login saat ini, pilih “Gunakan identitas lain” lalu masuk dengan Nostr."
+  },
+  "connect": {
+    "title": "Terbitkan video Nostr-mu di 3Speak",
+    "intro": "Hubungkan kunci Nostr-mu sekali saja. Setelah itu, video yang kamu unggah dari aplikasi Nostr akan muncul di 3Speak dengan sendirinya.",
+    "step1": "Masuk dengan kunci Nostr-mu.",
+    "step2": "Baru di 3Speak? Kami membuatkan akun gratismu di langkah yang sama.",
+    "step3": "Di aplikasi Nostr-mu, tambahkan alamat ini sebagai server media pertama dan unggah seperti biasa:",
+    "button": "Masuk dengan Nostr",
+    "opening": "Membuka halaman masuk…",
+    "signerHint": "Untuk masuk, kamu perlu ekstensi Nostr di browser ini, misalnya Alby atau nos2x.",
+    "copy": "Salin",
+    "copied": "Tersalin!",
+    "doneTitle": "Semua siap!",
+    "done": "Kunci Nostr-mu sekarang terhubung ke @{{account}}.",
+    "released": "Video yang kamu unggah sebelumnya sedang diterbitkan di 3Speak sekarang.",
+    "openChannel": "Buka kanalmu",
+    "tryAgain": "Coba lagi"
   }
 }

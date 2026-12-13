@@ -7,9 +7,8 @@
   "heldUntil": "Guardamos tu subida hasta el {{date}}.",
   "nostrHint": "Inicia sesión con la misma clave de Nostr con la que subiste el video.",
   "linkOnly": "Las cuentas nuevas no están disponibles para este sitio en este momento. Puedes vincular una cuenta de Hive que ya tengas.",
-  "consent": "Entiendo que mis videos se convierten en publicaciones públicas en Hive y permanecen allí. Borrar la publicación original en {{source}} no los elimina de Hive.",
+  "consent": "Al continuar, aceptas que tus videos se conviertan en publicaciones públicas en Hive y permanezcan allí. Borrar la publicación original en {{source}} no los elimina de Hive.",
   "continue": "Continuar",
-  "working": "Vinculando tu cuenta…",
   "alreadyLinked": "Esta identidad ya está vinculada a una cuenta de Hive. Tu subida se publica con ella.",
   "done": "¡Listo! Tu video se está procesando y se publicará como @{{account}}.",
   "doneNoUpload": "¡Listo! Tu identidad ya está vinculada a @{{account}}. Tus próximas subidas se publican de inmediato.",
@@ -19,6 +18,24 @@
     "keyMismatch": "Iniciaste sesión con una clave de Nostr distinta a la que usaste para subir el video. Vuelve a iniciar sesión con la misma clave.",
     "noAccount": "Aún no tienes una cuenta de Hive. Crea una en la ventana de inicio de sesión y luego vuelve a abrir este enlace.",
     "identityLinked": "Esta identidad ya está vinculada a otra cuenta de Hive.",
-    "generic": "Algo salió mal. Inténtalo de nuevo."
+    "generic": "Algo salió mal. Inténtalo de nuevo.",
+    "notNostr": "Iniciaste sesión sin tu clave de Nostr. Inténtalo de nuevo y, si Butter Auth ofrece continuar con tu sesión actual, elige «Usar otra identidad» e inicia sesión con Nostr."
+  },
+  "connect": {
+    "title": "Publica tus videos de Nostr en 3Speak",
+    "intro": "Conecta tu clave de Nostr una sola vez. Después, los videos que subas desde tu app de Nostr aparecerán en 3Speak automáticamente.",
+    "step1": "Inicia sesión con tu clave de Nostr.",
+    "step2": "¿Nuevo en 3Speak? Creamos tu cuenta gratuita en el mismo paso.",
+    "step3": "En tu app de Nostr, agrega esta dirección como tu primer servidor de medios y sube videos como siempre:",
+    "button": "Iniciar sesión con Nostr",
+    "opening": "Abriendo el inicio de sesión…",
+    "signerHint": "Para iniciar sesión necesitas una extensión de Nostr en este navegador, como Alby o nos2x.",
+    "copy": "Copiar",
+    "copied": "¡Copiado!",
+    "doneTitle": "¡Todo listo!",
+    "done": "Tu clave de Nostr ahora está conectada a @{{account}}.",
+    "released": "Los videos que subiste antes se están publicando en 3Speak ahora.",
+    "openChannel": "Abrir tu canal",
+    "tryAgain": "Intentar de nuevo"
   }
 }

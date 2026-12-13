@@ -7,9 +7,8 @@
   "heldUntil": "Wir bewahren deinen Upload bis {{date}} auf.",
   "nostrHint": "Melde dich mit demselben Nostr-Schlüssel an, mit dem du hochgeladen hast.",
   "linkOnly": "Neue Konten sind für diese Seite gerade nicht verfügbar. Du kannst ein bestehendes Hive-Konto verknüpfen.",
-  "consent": "Mir ist klar, dass meine Videos zu öffentlichen Beiträgen auf Hive werden und dort bleiben. Wenn ich den Originalbeitrag auf {{source}} lösche, werden sie nicht von Hive entfernt.",
+  "consent": "Wenn du fortfährst, stimmst du zu, dass deine Videos öffentliche Beiträge auf Hive werden und dort bleiben. Wenn du den ursprünglichen Beitrag auf {{source}} löschst, verschwinden sie nicht von Hive.",
   "continue": "Weiter",
-  "working": "Dein Konto wird verknüpft…",
   "alreadyLinked": "Diese Identität ist bereits mit einem Hive-Konto verknüpft. Dein Upload wird damit veröffentlicht.",
   "done": "Fertig! Dein Video wird verarbeitet und als @{{account}} veröffentlicht.",
   "doneNoUpload": "Fertig! Deine Identität ist jetzt mit @{{account}} verknüpft. Deine nächsten Uploads werden sofort veröffentlicht.",
@@ -19,6 +18,24 @@
     "keyMismatch": "Du hast dich mit einem anderen Nostr-Schlüssel angemeldet als dem, mit dem du hochgeladen hast. Melde dich erneut mit demselben Schlüssel an.",
     "noAccount": "Du hast noch kein Hive-Konto. Erstelle eins im Anmeldefenster und öffne dann diesen Link erneut.",
     "identityLinked": "Diese Identität ist bereits mit einem anderen Hive-Konto verknüpft.",
-    "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+    "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "notNostr": "Du hast dich ohne deinen Nostr-Schlüssel angemeldet. Versuche es erneut. Bietet Butter Auth an, mit deiner aktuellen Anmeldung fortzufahren, wähle „Andere Identität verwenden“ und melde dich mit Nostr an."
+  },
+  "connect": {
+    "title": "Veröffentliche deine Nostr-Videos auf 3Speak",
+    "intro": "Verbinde deinen Nostr-Schlüssel einmal. Danach erscheinen die Videos, die du in deiner Nostr-App hochlädst, von selbst auf 3Speak.",
+    "step1": "Melde dich mit deinem Nostr-Schlüssel an.",
+    "step2": "Neu bei 3Speak? Wir erstellen dein kostenloses Konto im selben Schritt.",
+    "step3": "Füge in deiner Nostr-App diese Adresse als ersten Medienserver hinzu und lade wie gewohnt hoch:",
+    "button": "Mit Nostr anmelden",
+    "opening": "Anmeldung wird geöffnet…",
+    "signerHint": "Zum Anmelden brauchst du eine Nostr-Erweiterung in diesem Browser, zum Beispiel Alby oder nos2x.",
+    "copy": "Kopieren",
+    "copied": "Kopiert!",
+    "doneTitle": "Alles bereit!",
+    "done": "Dein Nostr-Schlüssel ist jetzt mit @{{account}} verbunden.",
+    "released": "Die Videos, die du vorher hochgeladen hast, werden jetzt auf 3Speak veröffentlicht.",
+    "openChannel": "Deinen Kanal öffnen",
+    "tryAgain": "Erneut versuchen"
   }
 }

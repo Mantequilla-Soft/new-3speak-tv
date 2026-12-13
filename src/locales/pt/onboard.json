@@ -7,9 +7,8 @@
   "heldUntil": "Guardamos seu envio até {{date}}.",
   "nostrHint": "Entre com a mesma chave Nostr que você usou no envio.",
   "linkOnly": "Contas novas não estão disponíveis para este site no momento. Você pode vincular uma conta da Hive que já tem.",
-  "consent": "Entendo que meus vídeos viram posts públicos na Hive e ficam lá. Apagar o post original em {{source}} não os remove da Hive.",
+  "consent": "Ao continuar, você concorda que seus vídeos viram posts públicos na Hive e ficam lá. Apagar o post original em {{source}} não os remove da Hive.",
   "continue": "Continuar",
-  "working": "Vinculando sua conta…",
   "alreadyLinked": "Esta identidade já está vinculada a uma conta da Hive. Seu envio é publicado com ela.",
   "done": "Pronto! Seu vídeo está sendo processado e será publicado como @{{account}}.",
   "doneNoUpload": "Pronto! Sua identidade agora está vinculada a @{{account}}. Seus próximos envios são publicados na hora.",
@@ -19,6 +18,24 @@
     "keyMismatch": "Você entrou com uma chave Nostr diferente da que usou no envio. Entre de novo com a mesma chave.",
     "noAccount": "Você ainda não tem uma conta da Hive. Crie uma na janela de login e depois abra este link de novo.",
     "identityLinked": "Esta identidade já está vinculada a outra conta da Hive.",
-    "generic": "Algo deu errado. Tente novamente."
+    "generic": "Algo deu errado. Tente novamente.",
+    "notNostr": "Você entrou sem sua chave Nostr. Tente de novo e, se o Butter Auth oferecer continuar com seu login atual, escolha “Usar outra identidade” e entre com Nostr."
+  },
+  "connect": {
+    "title": "Publique seus vídeos do Nostr no 3Speak",
+    "intro": "Conecte sua chave Nostr uma única vez. Depois disso, os vídeos que você envia pelo seu app Nostr aparecem no 3Speak sozinhos.",
+    "step1": "Entre com sua chave Nostr.",
+    "step2": "Novo no 3Speak? Criamos sua conta gratuita no mesmo passo.",
+    "step3": "No seu app Nostr, adicione este endereço como seu primeiro servidor de mídia e envie como sempre:",
+    "button": "Entrar com Nostr",
+    "opening": "Abrindo o login…",
+    "signerHint": "Para entrar, você precisa de uma extensão Nostr neste navegador, como Alby ou nos2x.",
+    "copy": "Copiar",
+    "copied": "Copiado!",
+    "doneTitle": "Tudo pronto!",
+    "done": "Sua chave Nostr agora está conectada a @{{account}}.",
+    "released": "Os vídeos que você enviou antes estão sendo publicados no 3Speak agora.",
+    "openChannel": "Abrir seu canal",
+    "tryAgain": "Tentar de novo"
   }
 }

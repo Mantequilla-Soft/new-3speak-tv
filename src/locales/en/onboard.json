@@ -7,9 +7,8 @@
   "heldUntil": "We keep your upload until {{date}}.",
   "nostrHint": "Sign in with the same Nostr key you uploaded with.",
   "linkOnly": "New accounts are not available for this site right now. You can link a Hive account you already have.",
-  "consent": "I understand that my videos become public posts on Hive and stay there. Deleting the original post on {{source}} does not remove them from Hive.",
+  "consent": "By continuing, you agree that your videos become public posts on Hive and stay there. Deleting the original post on {{source}} does not remove them from Hive.",
   "continue": "Continue",
-  "working": "Linking your account…",
   "alreadyLinked": "This identity is already linked to a Hive account. Your upload is published with it.",
   "done": "Done! Your video is being processed and will be published as @{{account}}.",
   "doneNoUpload": "Done! Your identity is now linked to @{{account}}. Your next uploads are published right away.",
@@ -19,6 +18,24 @@
     "keyMismatch": "You signed in with a different Nostr key than the one you uploaded with. Sign in again with the same key.",
     "noAccount": "You do not have a Hive account yet. Create one in the sign-in window, then open this link again.",
     "identityLinked": "This identity is already linked to a different Hive account.",
-    "generic": "Something went wrong. Please try again."
+    "generic": "Something went wrong. Please try again.",
+    "notNostr": "You signed in without your Nostr key. Try again, and if Butter Auth offers to continue with your current login, choose “Use a different identity” and sign in with Nostr."
+  },
+  "connect": {
+    "title": "Publish your Nostr videos on 3Speak",
+    "intro": "Connect your Nostr key once. After that, the videos you upload from your Nostr app go up on 3Speak by themselves.",
+    "step1": "Sign in with your Nostr key.",
+    "step2": "New to 3Speak? We create your free account in the same step.",
+    "step3": "In your Nostr app, add this address as your first media server and upload as usual:",
+    "button": "Sign in with Nostr",
+    "opening": "Opening the sign-in…",
+    "signerHint": "Signing in needs a Nostr extension in this browser, such as Alby or nos2x.",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "doneTitle": "You're all set!",
+    "done": "Your Nostr key is now connected to @{{account}}.",
+    "released": "The videos you uploaded before are being published on 3Speak now.",
+    "openChannel": "Open your channel",
+    "tryAgain": "Try again"
   }
 }

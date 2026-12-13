@@ -7,9 +7,8 @@
   "heldUntil": "我们会保留你的上传至 {{date}}。",
   "nostrHint": "请使用上传时所用的同一个 Nostr 密钥登录。",
   "linkOnly": "该网站目前无法创建新账号。你可以关联已有的 Hive 账号。",
-  "consent": "我了解我的视频会成为 Hive 上的公开帖子并一直保留在那里。删除 {{source}} 上的原帖不会将它们从 Hive 移除。",
+  "consent": "继续即表示你同意你的视频会成为 Hive 上的公开帖子并一直保留在那里。删除 {{source}} 上的原帖不会将它们从 Hive 移除。",
   "continue": "继续",
-  "working": "正在关联你的账号…",
   "alreadyLinked": "此身份已关联到一个 Hive 账号。你的上传将通过该账号发布。",
   "done": "完成！你的视频正在处理，将以 @{{account}} 的身份发布。",
   "doneNoUpload": "完成！你的身份现已关联到 @{{account}}。之后的上传会立即发布。",
@@ -19,6 +18,24 @@
     "keyMismatch": "你登录所用的 Nostr 密钥与上传时的不同。请使用同一个密钥重新登录。",
     "noAccount": "你还没有 Hive 账号。请在登录窗口中创建一个，然后重新打开此链接。",
     "identityLinked": "此身份已关联到另一个 Hive 账号。",
-    "generic": "出了点问题。请重试。"
+    "generic": "出了点问题。请重试。",
+    "notNostr": "你登录时没有使用 Nostr 密钥。请重试；如果 Butter Auth 提示用当前登录继续，请选择“使用其他身份”，然后使用 Nostr 登录。"
+  },
+  "connect": {
+    "title": "在 3Speak 发布你的 Nostr 视频",
+    "intro": "只需连接一次你的 Nostr 密钥。之后，你从 Nostr 应用上传的视频会自动发布到 3Speak。",
+    "step1": "用你的 Nostr 密钥登录。",
+    "step2": "第一次使用 3Speak？我们会在同一步骤中为你创建免费账号。",
+    "step3": "在你的 Nostr 应用中，把这个地址添加为第一个媒体服务器，然后照常上传：",
+    "button": "使用 Nostr 登录",
+    "opening": "正在打开登录…",
+    "signerHint": "登录需要在此浏览器中安装 Nostr 扩展，例如 Alby 或 nos2x。",
+    "copy": "复制",
+    "copied": "已复制！",
+    "doneTitle": "一切就绪！",
+    "done": "你的 Nostr 密钥现已连接到 @{{account}}。",
+    "released": "你之前上传的视频正在发布到 3Speak。",
+    "openChannel": "打开你的频道",
+    "tryAgain": "重试"
   }
 }
