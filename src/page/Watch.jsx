@@ -1597,6 +1597,9 @@ function Watch({ v2 = false, routeV = null }) {
     refetchInterval: (q) => (isStillProcessing(q.state.data) ? 20000 : false),
   });
   stillProcessingRef.current = !scheduled && !videoDetails?.live && isStillProcessing(playSourceNow);
+  // An admin banned this video (`banned` on its doc): the player only serves the
+  // deleted notice for it, so the page says "not available", as for a hidden creator.
+  const videoBanned = playSourceNow?.banned === true;
 
   // Chapters from a timestamp list in the description, YouTube style. Content
   // seconds, like the rest of the timeline; nothing until the duration is known,
@@ -2108,7 +2111,7 @@ function Watch({ v2 = false, routeV = null }) {
   const isNetworkError = videoIsError && !videoDetails;
   const isLoading = scheduled ? scheduledLoading : videoLoading;
 
-  if (authorHidden) {
+  if (authorHidden || videoBanned) {
     return (
       <div className="watch-error">
         <EmptyState
