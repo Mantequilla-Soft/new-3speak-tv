@@ -328,12 +328,18 @@ function Watch({ v2 = false, routeV = null }) {
       setUnavailableScheduledOn(isFuture(scheduledDoc) ? scheduledDoc.scheduledOn : null);
       return undefined;
     }
+    // The queue is the author's own (the checker reads it with their session
+    // vouch): anyone else is told the video is unavailable.
+    if (!user || String(user).toLowerCase() !== String(author || '').toLowerCase()) {
+      setUnavailableScheduledOn(null);
+      return undefined;
+    }
     let alive = true;
     fetchScheduledPost(author, permlink)
       .then((doc) => { if (alive) setUnavailableScheduledOn(isFuture(doc) ? doc.scheduledOn : null); })
       .catch(() => { if (alive) setUnavailableScheduledOn(null); });
     return () => { alive = false; };
-  }, [mediaUnavailableRaw, unavailableScheduledOn, scheduled, scheduledDoc, author, permlink]);
+  }, [mediaUnavailableRaw, unavailableScheduledOn, scheduled, scheduledDoc, author, permlink, user]);
   // Held back until the lookup answers, so a scheduled post never flashes
   // "no longer available" first.
   const mediaUnavailable = mediaUnavailableRaw && unavailableScheduledOn !== undefined;

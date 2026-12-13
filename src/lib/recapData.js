@@ -6,6 +6,7 @@
 import { CHECKER_URL, MY_VIDEOS_URL } from '../utils/config';
 import { shortHeading } from '../utils/shortTitle';
 import { notExcluded } from './hiveYear';
+import { ownDataHeaders } from '../utils/ownDataHeaders';
 
 // Enough for a very busy year; the 3D gallery would get heavy past this.
 export const GALLERY_MAX = 240;
@@ -19,8 +20,8 @@ export const usableThumb = (url) => (url && !DEAD_THUMB_HOSTS.test(url) ? url : 
 
 const watchHref = (author, permlink, short) => (short ? `/shorts?v=${author}/${permlink}` : `/watch?v=${author}/${permlink}`);
 
-async function getJson(url) {
-  const r = await fetch(url);
+async function getJson(url, headers) {
+  const r = await fetch(url, headers ? { headers } : undefined);
   if (!r.ok) throw new Error(`${url} -> ${r.status}`);
   return r.json();
 }
@@ -91,8 +92,11 @@ export async function fetchWatchedYear(user, { days = 365 } = {}) {
   const byCreator = new Map();
   const videos = [];
   const shorts = [];
+  // A watch history is its viewer's alone: read with their session vouch (none
+  // for someone else's recap, whose history the checker then keeps to itself).
+  const headers = await ownDataHeaders(user);
   for (let page = 1; page <= 20; page += 1) {
-    const data = await getJson(`${CHECKER_URL}/feeds/watched/${encodeURIComponent(user)}?since=${since}&limit=50&page=${page}`);
+    const data = await getJson(`${CHECKER_URL}/feeds/watched/${encodeURIComponent(user)}?since=${since}&limit=50&page=${page}`, headers);
     (data.videos || []).forEach((v) => {
       const author = String(v._historyKey || '').split('/')[0] || v.author;
       if (!author || author === user) return;

@@ -4,6 +4,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 const axios = vi.hoisted(() => ({ post: vi.fn(), delete: vi.fn(), get: vi.fn() }))
 vi.mock('axios', () => ({ default: axios }))
 vi.mock('../../../src/utils/config', () => ({ CHECKER_URL: 'https://checker.test' }))
+// Each call acts for `username`: their session vouch goes along.
+vi.mock('../../../src/utils/ownDataHeaders', () => ({ ownDataHeaders: async (u) => ({ 'X-Points-User': u }) }))
 
 const m = await import('../../../src/utils/userFilters.js')
 
@@ -16,16 +18,16 @@ beforeEach(() => {
 describe('user feed filters', () => {
   it('hides and unhides one video', async () => {
     expect(await m.hideVideo('me', 'alice', 'vid')).toBe(true)
-    expect(axios.post).toHaveBeenCalledWith('https://checker.test/user/hide-video', { username: 'me', owner: 'alice', permlink: 'vid' })
+    expect(axios.post).toHaveBeenCalledWith('https://checker.test/user/hide-video', { username: 'me', owner: 'alice', permlink: 'vid' }, { headers: { 'X-Points-User': 'me' } })
     expect(await m.unhideVideo('me', 'alice', 'vid')).toBe(true)
-    expect(axios.delete).toHaveBeenCalledWith('https://checker.test/user/hide-video', { data: { username: 'me', owner: 'alice', permlink: 'vid' } })
+    expect(axios.delete).toHaveBeenCalledWith('https://checker.test/user/hide-video', { data: { username: 'me', owner: 'alice', permlink: 'vid' }, headers: { 'X-Points-User': 'me' } })
   })
 
   it('hides and unhides a creator', async () => {
     expect(await m.hideCreator('me', 'alice')).toBe(true)
-    expect(axios.post).toHaveBeenCalledWith('https://checker.test/user/hide-creator', { username: 'me', creator: 'alice' })
+    expect(axios.post).toHaveBeenCalledWith('https://checker.test/user/hide-creator', { username: 'me', creator: 'alice' }, { headers: { 'X-Points-User': 'me' } })
     expect(await m.unhideCreator('me', 'alice')).toBe(true)
-    expect(axios.delete).toHaveBeenCalledWith('https://checker.test/user/hide-creator', { data: { username: 'me', creator: 'alice' } })
+    expect(axios.delete).toHaveBeenCalledWith('https://checker.test/user/hide-creator', { data: { username: 'me', creator: 'alice' }, headers: { 'X-Points-User': 'me' } })
   })
 
   it('does not call the server with a missing field', async () => {
@@ -71,7 +73,7 @@ describe('user feed filters', () => {
   it('lists what a user dismissed, empty on failure', async () => {
     axios.get.mockResolvedValue({ data: { videos: [{ permlink: 'x' }], creators: ['bob'] } })
     expect(await m.getHidden('me/you')).toEqual({ videos: [{ permlink: 'x' }], creators: ['bob'] })
-    expect(axios.get).toHaveBeenCalledWith('https://checker.test/user/hidden/me%2Fyou')
+    expect(axios.get).toHaveBeenCalledWith('https://checker.test/user/hidden/me%2Fyou', { headers: { 'X-Points-User': 'me/you' } })
     axios.get.mockResolvedValue({ data: null })
     expect(await m.getHidden('me')).toEqual({ videos: [], creators: [] })
     axios.get.mockRejectedValue(new Error('down'))

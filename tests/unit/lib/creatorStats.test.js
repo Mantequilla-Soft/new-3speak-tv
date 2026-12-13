@@ -1,6 +1,12 @@
 // Creator stats data layer and its formatting helpers (src/lib/creatorStats.js).
 import { describe, it, expect, vi } from 'vitest'
+
+// The signed-in viewer (the creator, or a stats admin), whose session vouch goes along.
+vi.mock('../../../src/lib/store', () => ({ useAppStore: { getState: () => ({ user: 'viewer' }) } }))
+vi.mock('../../../src/utils/ownDataHeaders', () => ({ ownDataHeaders: async (u) => (u ? { 'X-Points-User': u } : {}) }))
+
 import {
+  fetchCreatorFollows,
   fetchCreatorOverview,
   fetchCreatorTimeseries,
   fetchVideoAnalytics,
@@ -51,6 +57,19 @@ describe('requests', () => {
       `${C}/creator-stats/earnings?username=alice&days=90`,
       `${C}/creator-stats/earnings?username=alice&days=28`,
       `${C}/creator-stats/video?username=alice&permlink=pod1&kind=audio`,
+    ])
+  })
+
+  it('sends the signed-in viewer\'s session vouch, except to the follows (Hive\'s public record)', async () => {
+    const f = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ success: true }) })
+    vi.stubGlobal('fetch', f)
+    await fetchCreatorOverview('alice', { days: 7 })
+    await fetchCreatorEarnings('alice')
+    await fetchCreatorFollows('alice')
+    expect(f.mock.calls.map((c) => c[1])).toEqual([
+      { headers: { 'X-Points-User': 'viewer' } },
+      { headers: { 'X-Points-User': 'viewer' } },
+      { headers: {} },
     ])
   })
 

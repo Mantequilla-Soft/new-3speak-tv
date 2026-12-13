@@ -3096,6 +3096,9 @@ if (process.env.VIDEO_IMPORT_ENABLED === 'true') {
     // before every post. Null when no key is configured: the write goes unsigned.
     signScheduledPost: (fields) => (POSTING_WIF ? signScheduledPost(POSTING_WIF, fields) : null),
     signVideoOwner: (fields) => (POSTING_WIF ? signVideoOwner(POSTING_WIF, fields) : null),
+    // Reading the owner's scheduled posts back from the checker (their own list,
+    // utils/privateReads.js there): the same vouch a signed-in page is handed.
+    sessionVouch: (user) => (POSTING_WIF ? signVouch(['3speak-podcasts', 'progress-vouch', user, 'session']) : null),
   })
 } else {
   console.log('[yt-import] video import is OFF (VIDEO_IMPORT_ENABLED is not true)')

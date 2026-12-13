@@ -7,6 +7,7 @@
 import axios from 'axios';
 import { useEffect, useSyncExternalStore } from 'react';
 import { CHECKER_URL } from './config';
+import { ownDataHeaders } from './ownDataHeaders';
 
 // ── The viewer's dismissals, shared by every grid for the whole visit ──
 //
@@ -87,7 +88,7 @@ export async function hideVideo(username, owner, permlink) {
   if (mine(username)) { store.videos.add(videoKey(owner, permlink)); emit(); }
   return retryOnce(async () => {
     try {
-      await axios.post(`${CHECKER_URL}/user/hide-video`, { username, owner, permlink });
+      await axios.post(`${CHECKER_URL}/user/hide-video`, { username, owner, permlink }, { headers: await ownDataHeaders(username) });
       return true;
     } catch (err) {
       console.error('hideVideo failed:', err);
@@ -101,7 +102,7 @@ export async function unhideVideo(username, owner, permlink) {
   if (!username || !owner || !permlink) return false;
   if (mine(username)) { store.videos.delete(videoKey(owner, permlink)); emit(); }
   try {
-    await axios.delete(`${CHECKER_URL}/user/hide-video`, { data: { username, owner, permlink } });
+    await axios.delete(`${CHECKER_URL}/user/hide-video`, { data: { username, owner, permlink }, headers: await ownDataHeaders(username) });
     return true;
   } catch (err) {
     console.error('unhideVideo failed:', err);
@@ -115,7 +116,7 @@ export async function hideCreator(username, creator) {
   if (mine(username)) { store.creators.add(norm(creator)); emit(); }
   return retryOnce(async () => {
     try {
-      await axios.post(`${CHECKER_URL}/user/hide-creator`, { username, creator });
+      await axios.post(`${CHECKER_URL}/user/hide-creator`, { username, creator }, { headers: await ownDataHeaders(username) });
       return true;
     } catch (err) {
       console.error('hideCreator failed:', err);
@@ -129,7 +130,7 @@ export async function unhideCreator(username, creator) {
   if (!username || !creator) return false;
   if (mine(username)) { store.creators.delete(norm(creator)); emit(); }
   try {
-    await axios.delete(`${CHECKER_URL}/user/hide-creator`, { data: { username, creator } });
+    await axios.delete(`${CHECKER_URL}/user/hide-creator`, { data: { username, creator }, headers: await ownDataHeaders(username) });
     return true;
   } catch (err) {
     console.error('unhideCreator failed:', err);
@@ -141,7 +142,7 @@ export async function unhideCreator(username, creator) {
 export async function getHidden(username) {
   if (!username) return { videos: [], creators: [] };
   try {
-    const res = await axios.get(`${CHECKER_URL}/user/hidden/${encodeURIComponent(username)}`);
+    const res = await axios.get(`${CHECKER_URL}/user/hidden/${encodeURIComponent(username)}`, { headers: await ownDataHeaders(username) });
     return { videos: res.data?.videos || [], creators: res.data?.creators || [] };
   } catch (err) {
     console.error('getHidden failed:', err);

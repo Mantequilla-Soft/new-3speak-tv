@@ -13,7 +13,7 @@ let batch
 let lastQuotaCall = null
 // The checker stub: 'limit' = video taken before FREE_AT, 'down' = unreadable,
 // 'always' = every create refused. Creates are recorded.
-const checker = { mode: 'limit', creates: [], quotaCalls: [] }
+const checker = { mode: 'limit', creates: [], quotaCalls: [], lists: [] }
 const FREE_AT = '2026-11-23T10:00:00.000Z'
 
 beforeAll(async () => {
@@ -68,6 +68,13 @@ beforeAll(async () => {
         res.end('{"token":"tok"}')
       })
       return undefined
+    }
+    if (req.method === 'GET' && url.pathname.startsWith('/scheduled-posts/')) {
+      checker.lists.push({
+        user: decodeURIComponent(url.pathname.split('/').pop()),
+        proof: { user: req.headers['x-points-user'], signature: req.headers['x-points-signature'], timestamp: req.headers['x-points-timestamp'] },
+      })
+      return res.end(JSON.stringify({ scheduled_posts: [{ permlink: 'p1', status: 'scheduled' }] }))
     }
     res.statusCode = 404
     return res.end('{}')
@@ -228,5 +235,20 @@ describe('checker publish quota calls', () => {
     const slot = Date.parse('2026-11-23T12:00:00.000Z')
     await expect(batch.scheduleOnFreeTime({ owner: 'badadib', permlink: 'p2' }, slot, null)).rejects.toMatchObject({ code: 'daily_publish_limit' })
     expect(checker.creates).toHaveLength(3)
+  })
+})
+
+describe('reading the owner\'s scheduled posts back (checkerStatuses)', () => {
+  it('goes with the owner\'s session vouch, which the checker asks for', async () => {
+    const out = await batch.checkerStatuses('alice', (u) => ({ signature: `SIG-${u}`, timestamp: 5 }))
+    expect(out).toEqual({ p1: { status: 'scheduled', lastError: null, postedAt: null } })
+    expect(checker.lists.at(-1)).toEqual({ user: 'alice', proof: { user: 'alice', signature: 'SIG-alice', timestamp: '5' } })
+  })
+
+  it('asks without one when there is no signer or it gives none', async () => {
+    await batch.checkerStatuses('bob')
+    expect(checker.lists.at(-1).proof).toEqual({ user: undefined, signature: undefined, timestamp: undefined })
+    await batch.checkerStatuses('bob', () => null)
+    expect(checker.lists.at(-1).proof.signature).toBeUndefined()
   })
 })

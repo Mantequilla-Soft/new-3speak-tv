@@ -29,6 +29,7 @@ import { HIVE_API_URL, CHECKER_URL, SHORTS_API_URL, USER_SHORTS_API_URL, appendN
 import { getPlayerUrl } from "../utils/playerUrl";
 import { getFeedSeed, regenerateFeedSeed } from "../utils/feedSeed";
 import { useAppStore } from "../lib/store";
+import { ownDataHeaders } from "../utils/ownDataHeaders";
 import { splitShortHeading } from "../utils/shortTitle";
 
 /* -----------------------------
@@ -902,7 +903,8 @@ export async function fetchUserShortsList(username, page = 1, limit = 20, includ
   let url = appendNsfw(`${USER_SHORTS_API}/${username}?page=${page}&limit=${limit}`, useAppStore.getState().showNsfw);
   if (includeUnlisted) url += '&include_unlisted=1';
   if (story) url += '&story=1';
-  const response = await axios.get(url);
+  // Unlisted shorts are the owner's to see: that list goes with their session vouch.
+  const response = await axios.get(url, includeUnlisted ? { headers: await ownDataHeaders(username) } : undefined);
 
   // Index results in the same maps so findShortByPermlink works
   if (response.data?.shorts) {

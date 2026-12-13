@@ -5,7 +5,8 @@ import { resolveVideoMeta } from '../lib/videoMetaCache';
 import { viewerRewardsName } from '../utils/viewerRewards';
 import { fetchWatchToken } from '../lib/advertiseData';
 import { currentHandle } from '../lib/incubation';
-import { shareStartFields } from '../utils/shareBounty';
+import { fetchSessionVouch } from '../lib/sessionVouch';
+import { shareStartFields, fetchShareTicket } from '../utils/shareBounty';
 
 /**
  * Drives the snapievideoplayer watch-duration heartbeat against the player
@@ -47,6 +48,28 @@ import { shareStartFields } from '../utils/shareBounty';
 // A video at least this long still counts while the tab is in the background —
 // people listen to long-form with the tab elsewhere on purpose.
 const BACKGROUND_OK_SECONDS = 20 * 60;
+
+/* An incubating viewer's proof of their handle: the session vouch our API signs
+ * for `~<handle>` (good for a day at the player, kept here for 23 hours). The
+ * player credits watch time to a handle only with it once INCUBATION_VOUCH_MODE
+ * is 'enforce'. Not `named`: that path vouches for Hive accounts only. */
+const HANDLE_VOUCH_KEEP_MS = 23 * 60 * 60 * 1000;
+const HANDLE_VOUCH_RETRY_MS = 10 * 60 * 1000;
+let handleVouch = null;        // { handle, signature, timestamp }
+let handleVouchFailed = null;  // { handle, at }
+export async function incubationVouchFor(rawHandle) {
+  const handle = String(rawHandle || '').trim().toLowerCase().replace(/^~/, '');
+  if (!handle) return null;
+  if (handleVouch?.handle === handle && Date.now() - handleVouch.timestamp < HANDLE_VOUCH_KEEP_MS) {
+    return { signature: handleVouch.signature, timestamp: handleVouch.timestamp };
+  }
+  if (handleVouchFailed?.handle === handle && Date.now() - handleVouchFailed.at < HANDLE_VOUCH_RETRY_MS) return null;
+  const v = await fetchSessionVouch('progress', `~${handle}`).catch(() => null);
+  if (!v?.signature) { handleVouchFailed = { handle, at: Date.now() }; return null; }
+  handleVouch = { handle, signature: v.signature, timestamp: Number(v.timestamp) };
+  handleVouchFailed = null;
+  return { signature: v.signature, timestamp: handleVouch.timestamp };
+}
 
 export default function useWatchDuration({ api, author, permlink, playerState, enabled = true, mapPosition = null, premium = false }) {
   const sessionRef = useRef({ sid: null, token: null, beatMs: 5000, lastBeatAt: 0 });
@@ -154,7 +177,10 @@ export default function useWatchDuration({ api, author, permlink, playerState, e
         permlinks: permlink,
         viewer: useAppStore.getState().user,
         getToken: () => (watchToken ? watchToken : fetchWatchToken(owner, vPermlink)),
+        getTicket: (share) => fetchShareTicket(owner, vPermlink, share),
       });
+      const handle = currentHandle();
+      const handleProof = handle ? await incubationVouchFor(handle) : null;
       // A video lives in exactly one collection — try embed (also matches
       // hive_permlink) then legacy; whichever owns it opens the session.
       for (const type of ['embed', 'legacy']) {
@@ -176,10 +202,12 @@ export default function useWatchDuration({ api, author, permlink, playerState, e
                 // ad-rewards opt-in: this feeds the watch-time goal on their own
                 // onboarding checklist, which their profile shows them, and it
                 // is never written to the payout ledger.
-                incubationViewer: currentHandle(),
+                incubationViewer: handle,
+                incubationVouch: handleProof || undefined,
                 // Share & earn, only when a share link brought this viewer here.
                 share: shareFields.share || undefined,
-                shareViewerToken: shareFields.shareViewerToken || undefined }),
+                shareViewerToken: shareFields.shareViewerToken || undefined,
+                shareTicket: shareFields.shareTicket || undefined }),
           });
           if (!res.ok) continue;                       // 404 for the wrong collection → try the next
           const data = await res.json().catch(() => null);

@@ -32,6 +32,7 @@ import axios from 'axios';
 import { parseEmbedUrl, timeAgo, fetchUserShortsList, bodyToPlaintext } from '../../hive-api/hiveApi';
 import { getHiveClient } from '../../utils/hiveNode';
 import { CHECKER_URL } from '../../utils/config';
+import { ownDataHeaders } from '../../utils/ownDataHeaders';
 import { isLoggedIn } from '../../hive-api/aioha';
 import './SpotlightEditor.scss';
 import { shortHeading } from '../../utils/shortTitle';
@@ -156,7 +157,8 @@ async function fetchRecentVideos(account) {
       sort: 'newest',
       include_unlisted: 1,
     },
-    headers: { 'Content-Type': 'application/json' },
+    // The owner's own list (unlisted included): it goes with their session vouch.
+    headers: { 'Content-Type': 'application/json', ...(await ownDataHeaders(account)) },
   });
   const vids = res.data?.data?.videos || [];
   const out = [];

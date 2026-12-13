@@ -13,6 +13,7 @@ import { fetchUserShortsWithDetails } from "../hive-api/hiveApi";
 import { isCreatorHidden as isModeratedCreatorHidden } from "../utils/hiddenCreators";
 import { getHidden, hideCreator, unhideCreator, refreshRailsAfterHide } from "../utils/userFilters";
 import { MY_VIDEOS_URL, CHECKER_URL, UPLOAD_URL } from "../utils/config";
+import { ownDataHeaders } from "../utils/ownDataHeaders";
 import { fetchScheduledPosts, normalizeScheduledForCard } from "../utils/scheduledPosts";
 import { createPlaylist } from "../utils/playlistOperations";
 import { fetchSnaps } from "../lib/snaps";
@@ -480,6 +481,9 @@ function ProfilePage({ user: userProp }) {
           sort: 'newest',
           ...(isOwn ? { include_unlisted: 1 } : {}),
         },
+        // Your own view goes with your session vouch: the checker shows unlisted
+        // and unfinished uploads to their owner only.
+        ...(isOwn ? { headers: await ownDataHeaders(user) } : {}),
       });
       const allVideos = res.data?.data?.videos || [];
       // "uploaded" = an upload that never finished.

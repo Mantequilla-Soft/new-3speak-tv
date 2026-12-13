@@ -15,7 +15,7 @@ const USER_SHORTS = `${CHECKER}/shorts`
 const hive = vi.hoisted(() => ({ posts: {}, replies: {}, votes: {}, other: {}, error: null, rejectPosts: new Set() }))
 const checker = vi.hoisted(() => ({ feed: {}, user: {}, video: {}, details: {}, failUser: false, failVideo: false, failDetails: false }))
 const settings = vi.hoisted(() => ({ state: {} }))
-const seen = vi.hoisted(() => ({ get: [], post: [] }))
+const seen = vi.hoisted(() => ({ get: [], getConfig: [], post: [] }))
 const player = vi.hoisted(() => ({ url: 'https://player.test' }))
 const seed = vi.hoisted(() => ({ regenerate: null }))
 
@@ -38,8 +38,9 @@ vi.mock('axios', () => ({
       }
       return { data: { result: hive.other[method] } }
     },
-    get: async (url) => {
+    get: async (url, config) => {
       seen.get.push(url)
+      seen.getConfig.push(config)
       if (url.startsWith(`${CHECKER}/videodetails/`)) {
         if (checker.failDetails) throw new Error('checker down')
         const d = checker.details[decodeURIComponent(url.slice(`${CHECKER}/videodetails/`.length))]
@@ -80,6 +81,7 @@ vi.mock('../../../src/utils/config', () => ({
 vi.mock('../../../src/utils/playerUrl', () => ({ getPlayerUrl: () => player.url }))
 vi.mock('../../../src/utils/feedSeed', () => ({ getFeedSeed: () => 'seed42', regenerateFeedSeed: () => seed.regenerate() }))
 vi.mock('../../../src/lib/store', () => ({ useAppStore: { getState: () => settings.state } }))
+vi.mock('../../../src/utils/ownDataHeaders', () => ({ ownDataHeaders: async (u) => ({ 'X-Points-User': u }) }))
 
 let api
 
@@ -96,6 +98,7 @@ beforeEach(async () => {
   Object.assign(checker, { feed: {}, user: {}, video: {}, details: {}, failUser: false, failVideo: false, failDetails: false })
   settings.state = { showNsfw: false, interests: [], shortsFeedMode: 'discover', user: null, hideWatched: true }
   seen.get = []
+  seen.getConfig = []
   seen.post = []
   player.url = 'https://player.test'
   seed.regenerate = vi.fn(() => 'new-seed')
@@ -207,8 +210,11 @@ describe('a creator\'s shorts', () => {
     checker.user.bob = { shorts: [] }
     await api.fetchUserShortsList('bob', 3, 5)
     expect(seen.get.at(-1)).toBe(`${USER_SHORTS}/bob?page=3&limit=5`)
+    expect(seen.getConfig.at(-1)).toBeUndefined()
     await api.fetchUserShortsList('bob', 1, 20, true, { story: true })
     expect(seen.get.at(-1)).toBe(`${USER_SHORTS}/bob?page=1&limit=20&include_unlisted=1&story=1`)
+    // The unlisted ones are the owner's: asked with their session vouch.
+    expect(seen.getConfig.at(-1)).toEqual({ headers: { 'X-Points-User': 'bob' } })
   })
 
   it('marks the owner\'s unlisted shorts on the cards', async () => {

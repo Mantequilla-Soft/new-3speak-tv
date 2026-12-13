@@ -118,7 +118,7 @@ import useLayoutMediaQuery from '../hooks/useLayoutMediaQuery';
 
 import { soundLabel } from '../utils/soundCredits';
 import { reportOpen } from '../lib/cardReach';
-import { captureShareFromSearch, shareStartFields, shareLink } from '../utils/shareBounty';
+import { captureShareFromSearch, shareStartFields, shareLink, fetchShareTicket } from '../utils/shareBounty';
 import { rememberShareJoined } from '../lib/shareJoined';
 import { fetchWatchToken } from '../lib/advertiseData';
 import { useShareBounty } from '../lib/shareBountyApi';
@@ -256,6 +256,7 @@ async function startShortWatch(video, watchRef, duration, position) {
     permlinks: [video.permlink, video.hivePermlink].filter(Boolean),
     viewer: useAppStore.getState().user,
     getToken: () => fetchWatchToken(video.author, permlink),
+    getTicket: (share) => fetchShareTicket(video.author, permlink, share),
   });
   if (watchRef.current.key !== key) return;          // short changed while awaiting
   for (const type of ['embed', 'legacy']) {
@@ -264,7 +265,8 @@ async function startShortWatch(video, watchRef, duration, position) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ owner: video.author, permlink, type, duration: duration || undefined, position: position || 0, source: '3speak', private: !!useAppStore.getState().privateMode,
-          share: shareFields.share || undefined, shareViewerToken: shareFields.shareViewerToken || undefined }),
+          share: shareFields.share || undefined, shareViewerToken: shareFields.shareViewerToken || undefined,
+          shareTicket: shareFields.shareTicket || undefined }),
       });
       if (!res.ok) continue;                          // 404 for the wrong collection → try next
       const data = await res.json().catch(() => null);

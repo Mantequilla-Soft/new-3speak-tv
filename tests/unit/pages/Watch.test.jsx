@@ -339,6 +339,7 @@ describe('the watch page', () => {
     }
 
     it('a 404 from the origin marks the video unavailable and reports it', async () => {
+      useAppStore.setState({ user: 'badadib' })
       await failWith({ fatal: true, code: 404, message: 'HLS fatal error: manifestLoadError' })
       // Shown once the checker says the post is not scheduled (the lookup is async).
       expect(await screen.findByText('Media unavailable')).toBeInTheDocument()
@@ -346,12 +347,22 @@ describe('the watch page', () => {
       expect(m.report).toHaveBeenCalledWith('badadib', 'lake-day', null)
     })
 
-    it('a post scheduled for later says so instead of "unavailable"', async () => {
+    it('to its author, a post scheduled for later says so instead of "unavailable"', async () => {
+      useAppStore.setState({ user: 'badadib' })
       const scheduledOn = new Date(Date.now() + 86400000).toISOString()
       m.scheduled = vi.fn(async () => ({ owner: 'badadib', scheduledOn }))
       await failWith({ fatal: true, code: 404, message: 'HLS fatal error: manifestLoadError' })
       expect(await screen.findByText(`Scheduled for ${scheduledOn}`)).toBeInTheDocument()
       expect(screen.queryByText('Media unavailable')).not.toBeInTheDocument()
+    })
+
+    it('anyone else is told it is unavailable, without asking about the author\'s queue', async () => {
+      useAppStore.setState({ user: 'someone' })
+      m.scheduled = vi.fn(async () => ({ owner: 'badadib', scheduledOn: new Date(Date.now() + 86400000).toISOString() }))
+      await failWith({ fatal: true, code: 404, message: 'HLS fatal error: manifestLoadError' })
+      expect(await screen.findByText('Media unavailable')).toBeInTheDocument()
+      expect(m.scheduled).not.toHaveBeenCalled()
+      expect(m.report).toHaveBeenCalledWith('badadib', 'lake-day', null)
     })
 
     it('a blocked or dropped request only offers a retry, and reports nothing', async () => {

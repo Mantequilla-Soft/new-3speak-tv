@@ -7,6 +7,7 @@
 //
 // Endpoints (all on the checker, VITE_SCHEDULED_POSTS_API_URL):
 //   GET  /scheduled-posts/:owner?status=scheduled   → { scheduled_posts: [...] }
+//        (the owner's own: sent with their session vouch, ownDataHeaders)
 //   POST /scheduled-posts/update                     (used by EditScheduledPost)
 //   POST /scheduled-posts/cancel                     (used by EditScheduledPost)
 //
@@ -18,6 +19,7 @@
 
 import axios from 'axios';
 import { CHECKER_API_KEY } from './config';
+import { ownDataHeaders } from './ownDataHeaders';
 
 // Loaded on a write only: the proof brings the wallet code along, which the
 // readers here (cards, the studio list) do not need.
@@ -33,7 +35,7 @@ export async function fetchScheduledPosts(owner) {
   try {
     const res = await axios.get(
       `${SCHEDULED_CHECKER_BASE}/scheduled-posts/${encodeURIComponent(owner)}`,
-      { params: { status: 'scheduled', limit: 100 } },
+      { params: { status: 'scheduled', limit: 100 }, headers: await ownDataHeaders(owner) },
     );
     return Array.isArray(res.data?.scheduled_posts) ? res.data.scheduled_posts : [];
   } catch (err) {
@@ -119,7 +121,7 @@ export async function fetchDrafts(owner) {
   try {
     const res = await axios.get(
       `${SCHEDULED_CHECKER_BASE}/scheduled-posts/${encodeURIComponent(owner)}`,
-      { params: { status: 'draft', limit: 100 } },
+      { params: { status: 'draft', limit: 100 }, headers: await ownDataHeaders(owner) },
     );
     const list = Array.isArray(res.data?.scheduled_posts) ? res.data.scheduled_posts : [];
     return [...list].sort((a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0));

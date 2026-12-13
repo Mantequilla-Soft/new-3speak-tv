@@ -5,9 +5,15 @@
 // whole app for users with such extensions. Keep this name generic.
 import { CHECKER_URL } from '../utils/config';
 import { formatTimeAgo, formatNumber } from '../i18n';
+import { useAppStore } from './store';
+import { ownDataHeaders } from '../utils/ownDataHeaders';
 
-async function get(path) {
-  const r = await fetch(`${CHECKER_URL}${path}`);
+// The stats built from 3Speak's own records are for the creator and the stats
+// admins only: the checker reads the signed-in viewer's session vouch for that.
+// `open`: a route over Hive's public record only (follows), sent without it.
+async function get(path, { open = false } = {}) {
+  const headers = open ? {} : await ownDataHeaders(useAppStore.getState().user);
+  const r = await fetch(`${CHECKER_URL}${path}`, { headers });
   if (!r.ok) throw new Error(`analytics ${path} → ${r.status}`);
   const data = await r.json();
   if (data && data.success === false) throw new Error(data.error || 'analytics error');
@@ -28,7 +34,7 @@ export function fetchCreatorOverview(username, opts) {
 
 // Follows in both directions over the window, dated (HafSQL, via the checker).
 export function fetchCreatorFollows(username, { days = 365 } = {}) {
-  return get(`/creator-stats/follows?username=${encodeURIComponent(username)}&days=${days}`);
+  return get(`/creator-stats/follows?username=${encodeURIComponent(username)}&days=${days}`, { open: true });
 }
 
 // Paid ad payouts with their split by kind, per period (yearly recap).

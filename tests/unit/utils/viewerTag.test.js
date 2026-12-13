@@ -4,6 +4,8 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
 
 const axios = vi.hoisted(() => ({ post: vi.fn(), get: vi.fn() }))
 vi.mock('axios', () => ({ default: axios }))
+// The voter's session vouch goes along (the checker asks for it).
+vi.mock('../../../src/utils/ownDataHeaders', () => ({ ownDataHeaders: async (u) => ({ 'X-Points-User': u }) }))
 
 import { recordViewerTag, getViewerTags, getMyViewerTag, VIEWER_TAG_OPTIONS } from '../../../src/utils/viewerTag.js'
 
@@ -14,12 +16,12 @@ beforeEach(() => {
 })
 
 describe('recordViewerTag', () => {
-  it('posts the full choice to the checker', async () => {
+  it('posts the full choice to the checker, with the voter\'s session vouch', async () => {
     axios.post.mockResolvedValue({ data: {} })
     expect(await recordViewerTag('alice', 'bob', 'my-video', 'music', 5000)).toBe(true)
     expect(axios.post).toHaveBeenCalledWith('https://checker.3speak.tv/viewer-tag', {
       username: 'alice', author: 'bob', permlink: 'my-video', tag: 'music', weight: 5000,
-    })
+    }, { headers: { 'X-Points-User': 'alice' } })
   })
 
   it('sends nothing when any identifying field is missing', async () => {

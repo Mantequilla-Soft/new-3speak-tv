@@ -7,15 +7,16 @@
 import axios from 'axios';
 import { CHECKER_URL } from './config';
 import { TAG_OPTIONS } from './tagsV2';
+import { ownDataHeaders } from './ownDataHeaders';
 
 // The only tags a viewer may assign — the interest taxonomy, for the dropdown.
 export const VIEWER_TAG_OPTIONS = TAG_OPTIONS;
 
-/** Mirror the on-chain choice into the checker's queryable index. Best-effort. */
+/** Mirror the on-chain choice into the checker's queryable index (with the voter's session vouch). Best-effort. */
 export async function recordViewerTag(username, author, permlink, tag, weight) {
   if (!username || !author || !permlink || !tag) return false;
   try {
-    await axios.post(`${CHECKER_URL}/viewer-tag`, { username, author, permlink, tag, weight });
+    await axios.post(`${CHECKER_URL}/viewer-tag`, { username, author, permlink, tag, weight }, { headers: await ownDataHeaders(username) });
     return true;
   } catch (err) {
     // The authoritative record is the signed on-chain custom_json; a failed mirror

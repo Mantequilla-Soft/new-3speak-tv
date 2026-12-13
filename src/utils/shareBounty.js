@@ -19,6 +19,8 @@
  * with the URL values they were given, not with the resolved asset.
  */
 
+import { getPlayerUrl } from './playerUrl';
+
 const PREFIX = 'threespeak_share:';
 
 // Hive's account-name shape, loosely (the same courtesy check as utils/referral.js):
@@ -140,6 +142,7 @@ export function shareLink(kind, author, permlink, sharer, origin = typeof window
  * The share fields of a watch-session start body (POST /api/watch/start):
  *   share             the sharer whose link brought this viewer to the video
  *   shareViewerToken  proof of who the viewer is: a viewer who is the sharer is not counted, and a signed-in viewer counts once a day on any device
+ *   shareTicket       the player's one-use ticket for this view (fetchShareTicket), when `getTicket` gives one
  *
  * Nothing at all when no share is kept for the video, or when the viewer is the
  * sharer (your own views of your own link earn nothing). The token is asked for
@@ -152,13 +155,37 @@ export function shareLink(kind, author, permlink, sharer, origin = typeof window
  * @param {string|string[]} args.permlinks URL permlink(s) the share may be kept under
  * @param {string}   [args.viewer]   the signed-in Hive name, if any
  * @param {function} [args.getToken] () => Promise<string|null>, the watch token
+ * @param {function} [args.getTicket] (share) => Promise<string|null>, the share ticket
  */
-export async function shareStartFields({ author, permlinks, viewer, getToken }) {
+export async function shareStartFields({ author, permlinks, viewer, getToken, getTicket }) {
   const share = shareForAny(author, permlinks);
   if (!share) return {};
   const me = normaliseSharer(viewer);
   if (me && me === share) return {};
-  if (!me || typeof getToken !== 'function') return { share };
-  const token = await Promise.resolve().then(getToken).catch(() => null);
-  return token ? { share, shareViewerToken: token } : { share };
+  const ask = (fn, ...args) => (typeof fn === 'function' ? Promise.resolve().then(() => fn(...args)).catch(() => null) : null);
+  const [token, ticket] = await Promise.all([me ? ask(getToken) : null, ask(getTicket, share)]);
+  return {
+    share,
+    ...(token ? { shareViewerToken: token } : {}),
+    ...(ticket ? { shareTicket: ticket } : {}),
+  };
+}
+
+/**
+ * A one-use ticket for a share view of the asset `owner`/`permlink` (the player's
+ * GET /api/share/ticket), or null (none issued, too many asked, offline). Fetched
+ * by this browser, never by our server: the player binds it to the viewer's
+ * address, and checks it when the watch session starts.
+ */
+export async function fetchShareTicket(owner, permlink, share) {
+  if (!owner || !permlink || !share) return null;
+  try {
+    const q = new URLSearchParams({ v: `${owner}/${permlink}`, s: share });
+    const res = await fetch(`${getPlayerUrl()}/api/share/ticket?${q}`, { cache: 'no-store' });
+    if (!res.ok) return null;
+    const data = await res.json().catch(() => null);
+    return typeof data?.ticket === 'string' && data.ticket ? data.ticket : null;
+  } catch {
+    return null;
+  }
 }

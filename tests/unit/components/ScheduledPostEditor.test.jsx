@@ -15,6 +15,8 @@ vi.mock('axios', () => ({ default: { get: (...a) => m.get(...a), post: (...a) =>
 vi.mock('../../../src/lib/store', () => ({ useAppStore: (pick) => (typeof pick === 'function' ? pick({ user: m.user }) : { user: m.user }) }))
 vi.mock('../../../src/utils/config', async (importOriginal) => ({ ...(await importOriginal()), CHECKER_API_KEY: 'checker-key' }))
 vi.mock('../../../src/utils/uploadThumbnail', () => ({ uploadThumbnail: vi.fn() }))
+// The owner's list is read with their session vouch.
+vi.mock('../../../src/utils/ownDataHeaders', () => ({ ownDataHeaders: async (u) => ({ 'X-Points-User': u }) }))
 vi.mock('../../../src/components/studio/MarkdownComposer', () => ({
   default: ({ value, onChange }) => <textarea aria-label="Description" value={value} onChange={(e) => onChange(e.target.value)} />,
 }))
@@ -59,6 +61,9 @@ describe('while the post loads', () => {
     expect(skel).toHaveAttribute('aria-busy', 'true')
     expect(skel.querySelectorAll('.esp-skel__box').length).toBeGreaterThan(3)
     expect(screen.queryByRole('button', { name: 'Save changes' })).toBeNull()
+    // The owner's own list, read with their session vouch.
+    await vi.waitFor(() => expect(m.get).toHaveBeenCalled())
+    expect(m.get.mock.calls[0][1].headers).toEqual({ 'X-Points-User': m.user })
     answer({ data: { scheduled_posts: [SCHEDULED] } })
     await screen.findByRole('button', { name: 'Save changes' })
     expect(container.querySelector('.esp-skel')).toBeNull()
