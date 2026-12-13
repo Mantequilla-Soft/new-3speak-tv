@@ -346,15 +346,32 @@ function clearOnboardCookie(res) {
   res.clearCookie(ONBOARD_COOKIE_NAME, { path: '/api/manteauth' })
 }
 
-/** Link the onboarding identity to the account Butter Auth just returned. */
-async function completeOnboarding(token, tokens) {
+// "Connect your Nostr key" (/onboard without a token, where blossom.3speak.tv
+// sends a browser): no upload id to carry, the Nostr sign-in itself proves the
+// key. This cookie only says "link the Nostr key of this login"; the exchange
+// takes the key from Butter Auth's answer, never from the browser.
+const CONNECT_COOKIE_NAME = 'threespeak_nostr_connect'
+function setConnectCookie(res) {
+  res.cookie(CONNECT_COOKIE_NAME, '1', {
+    httpOnly: true, secure: true, sameSite: 'lax', maxAge: 2 * 60 * 60 * 1000, path: '/api/manteauth'
+  })
+}
+function clearConnectCookie(res) {
+  res.clearCookie(CONNECT_COOKIE_NAME, { path: '/api/manteauth' })
+}
+
+/**
+ * Link the onboarding identity to the account Butter Auth just returned: the one
+ * a signed token names, or (no token) the Nostr key this login proved.
+ */
+async function completeOnboarding({ token = null, nostrPubkey = null }, tokens) {
   if (!INGEST_URL || !INGEST_LINK_SECRET) return { ok: false, code: 'not_configured' }
   try {
     const r = await fetch(`${INGEST_URL}/link/complete`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${INGEST_LINK_SECRET}` },
       body: JSON.stringify({
-        onboard_token: token,
+        ...(token ? { onboard_token: token } : { identity: { provider: 'nostr', subject: nostrPubkey } }),
         butrauth: {
           username: tokens.username || null,
           nostr_pubkey: tokens.nostrPubkey || null,
@@ -397,7 +414,8 @@ function mintWalletSession(username) {
   const mac = crypto.createHmac('sha256', SESSION_SIGNING_SECRET).update(body).digest('hex')
   return `v1:${body}:${mac}`
 }
-function verifyWalletSession(token) {
+// { username, exp } of a valid session token, else null.
+function readWalletSession(token) {
   if (!token || !SESSION_SIGNING_SECRET) return null
   const parts = String(token).split(':')
   if (parts.length !== 4 || parts[0] !== 'v1') return null
@@ -407,7 +425,24 @@ function verifyWalletSession(token) {
   const expected = crypto.createHmac('sha256', SESSION_SIGNING_SECRET).update(`${username}:${expStr}`).digest('hex')
   const a = Buffer.from(mac); const b = Buffer.from(expected)
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null
-  return username
+  return { username, exp }
+}
+function verifyWalletSession(token) {
+  const s = readWalletSession(token)
+  return s ? s.username : null
+}
+// The session renews itself while it is used (owner 2026-12-13): a valid one
+// minted more than a day ago gets a fresh 30 days. The wallet login on the page
+// never expires, so a session that did would ask the wallet to sign again every
+// 30 days. One that is not used for 30 days still runs out; logout ends it at once.
+const WSESSION_RENEW_AFTER_MS = 24 * 60 * 60 * 1000
+function renewWalletSession(req, res) {
+  const s = readWalletSession(req.cookies?.[WSESSION_COOKIE_NAME])
+  if (!s || !res || res.headersSent) return s ? s.username : null
+  if (s.exp - Date.now() < WSESSION_TTL_MS - WSESSION_RENEW_AFTER_MS) {
+    setWalletSessionCookie(res, mintWalletSession(s.username))
+  }
+  return s.username
 }
 // `domain` makes the session readable across 3speak.tv subdomains. Without it
 // the cookie is host-only, so a session minted on preview.3speak.tv is never
@@ -439,6 +474,12 @@ function clearWalletSessionCookie(res) {
 // (the HMAC binds it to us; the exp bounds replay) so no server-side store is
 // needed. The shape is obviously not a serialized Hive tx, so a captured
 // signature can never be replayed on-chain.
+//
+// <user> may be SIWH_ANY_USER ('*', never a Hive name): the login popup asks for
+// one before anybody has typed a name and has the wallet sign it as its login
+// message, so the login signature itself opens the session (no second prompt).
+// It signs in whichever account's key signed it, once, like any other challenge.
+const SIWH_ANY_USER = '*'
 function issueSiwhChallenge(username) {
   const exp = Date.now() + SIWH_CHALLENGE_TTL_MS
   const rand = crypto.randomBytes(12).toString('hex')
@@ -452,7 +493,7 @@ function parseSiwhChallenge(challenge, username) {
   const parts = String(challenge || '').split(':')
   if (parts.length !== 5 || parts[0] !== '3speak-login') return null
   const [, user, expStr, rand, mac] = parts
-  if (user !== username) return null
+  if (user !== username && user !== SIWH_ANY_USER) return null
   const exp = Number(expStr)
   if (!Number.isFinite(exp) || Date.now() > exp) return null
   const expected = crypto.createHmac('sha256', SESSION_SIGNING_SECRET).update(`siwh:${user}:${expStr}:${rand}`).digest('hex')
@@ -591,7 +632,7 @@ const OP_USER_FIELD = {
 // =====================================================================
 app.post('/api/manteauth/start', baseLimiter, (req, res) => {
   try {
-    const { redirect_uri, state, signup, graduate, changeHandle, invite, onboard, nostr } = req.body
+    const { redirect_uri, state, signup, graduate, changeHandle, invite, onboard, nostr, connect } = req.body
     if (!redirect_uri || typeof redirect_uri !== 'string') {
       return res.status(400).json({ error: 'Invalid request' })
     }
@@ -638,7 +679,15 @@ app.post('/api/manteauth/start', baseLimiter, (req, res) => {
     // put the Nostr button first when the identity to link is a Nostr key.
     if (typeof onboard === 'string' && ONBOARD_TOKEN_RE.test(onboard)) {
       setOnboardCookie(res, onboard)
+      clearConnectCookie(res)
       if (nostr === true) finalUrl += (finalUrl.includes('?') ? '&' : '?') + 'login_hint=nostr'
+    } else if (connect === 'nostr') {
+      // "Connect your Nostr key" (/onboard without a token): link whatever Nostr
+      // key this login proves, Nostr button first. A stale token from an earlier
+      // tab must not take over this login.
+      setConnectCookie(res)
+      clearOnboardCookie(res)
+      finalUrl += (finalUrl.includes('?') ? '&' : '?') + 'login_hint=nostr'
     }
 
     res.json({ url: finalUrl })
@@ -753,6 +802,42 @@ app.get('/api/onboard/info', baseLimiter, async (req, res) => {
   }
 })
 
+// GET /api/onboard/requirements: what a Nostr key needs for a FREE Hive account
+// through 3Speak, so /onboard can say it BEFORE the sign-in. Butter Auth's own
+// numbers (its public signup-methods answer for this app), never a copy kept
+// here. Asked server to server because Butter Auth only answers browsers on
+// its own origins. Cached: the bar is an operator setting that rarely changes.
+const ONBOARD_REQ_TTL_MS = 10 * 60 * 1000
+let onboardReqCache = { at: 0, body: null }
+app.get('/api/onboard/requirements', baseLimiter, async (req, res) => {
+  if (onboardReqCache.body && Date.now() - onboardReqCache.at < ONBOARD_REQ_TTL_MS) {
+    res.set('Cache-Control', 'public, max-age=300')
+    return res.json(onboardReqCache.body)
+  }
+  try {
+    const r = await fetch(`${MANTEAUTH_URL}/api/account/signup-methods?client_id=${encodeURIComponent(MANTEAUTH_CLIENT_ID)}`, {
+      signal: AbortSignal.timeout(5000)
+    })
+    const j = r.ok ? await r.json().catch(() => null) : null
+    if (!j || !Array.isArray(j.methods)) throw new Error(`status ${r.status}`)
+    const q = j.requirements?.nostr || null
+    const num = (v) => (Number.isInteger(v) && v >= 0 ? v : null)
+    const body = {
+      // false: no free Hive accounts for Nostr keys on 3Speak right now.
+      freeAccount: j.methods.includes('nostr'),
+      nostr: q ? { minTrustedFollowers: num(q.minTrustedFollowers), minAgeDays: num(q.minAgeDays) } : null
+    }
+    onboardReqCache = { at: Date.now(), body }
+    res.set('Cache-Control', 'public, max-age=300')
+    return res.json(body)
+  } catch (err) {
+    // The page then lists the requirements without numbers.
+    console.warn('[onboard] requirements lookup failed:', err.message)
+    res.set('Cache-Control', 'no-store')
+    return res.json({ freeAccount: null, nostr: null })
+  }
+})
+
 app.post('/api/manteauth/exchange', exchangeLimiter, async (req, res) => {
   try {
     const { code, redirect_uri } = req.body
@@ -844,10 +929,17 @@ app.post('/api/manteauth/exchange', exchangeLimiter, async (req, res) => {
     let onboarding = null
     const onboardToken = req.cookies?.[ONBOARD_COOKIE_NAME]
     if (onboardToken && ONBOARD_TOKEN_RE.test(onboardToken)) {
-      onboarding = await completeOnboarding(onboardToken, tokens)
+      onboarding = await completeOnboarding({ token: onboardToken }, tokens)
       // Keep the token when the user simply has no Hive account yet (a warm-up
       // login): they can create one and come back with the same link.
       if (onboarding.ok || onboarding.code !== 'no_hive_account') clearOnboardCookie(res)
+    } else if (req.cookies?.[CONNECT_COOKIE_NAME]) {
+      // Connect mode: only a Nostr login has a key to link. Somebody who picked
+      // Google instead is told so on /onboard and can try again.
+      onboarding = /^[0-9a-f]{64}$/.test(tokens.nostrPubkey || '')
+        ? await completeOnboarding({ nostrPubkey: tokens.nostrPubkey }, tokens)
+        : { ok: false, code: 'not_nostr' }
+      if (onboarding.ok || onboarding.code !== 'no_hive_account') clearConnectCookie(res)
     }
     res.json({
       username: tokens.username || null,
@@ -1366,9 +1458,15 @@ const walletAuthLimiter = rateLimit({
 })
 
 // POST /api/auth/wallet/challenge — { username } → { challenge } to be signed.
+// { any: true } → a challenge for whichever account signs it (the login popup's
+// message, see SIWH_ANY_USER).
 app.post('/api/auth/wallet/challenge', walletAuthLimiter, (req, res) => {
   try {
     if (!SESSION_SIGNING_SECRET) return res.status(503).json({ error: 'Sessions not configured' })
+    if (req.body?.any === true) {
+      res.set('Cache-Control', 'no-store')
+      return res.json({ challenge: issueSiwhChallenge(SIWH_ANY_USER) })
+    }
     const username = typeof req.body?.username === 'string' ? req.body.username.trim().toLowerCase() : ''
     if (!HIVE_USER_RE.test(username)) return res.status(400).json({ error: 'Invalid username' })
     res.set('Cache-Control', 'no-store')
@@ -1461,8 +1559,8 @@ app.post('/api/auth/hivesigner/session', walletAuthLimiter, async (req, res) => 
 // claims — so a creator who switched to another account kept watching their own
 // supporters-only videos as themselves. This lets the client notice and rotate.
 app.get('/api/auth/wallet/status', (req, res) => {
-  const token = req.cookies?.[WSESSION_COOKIE_NAME]
-  res.json({ user: (token && verifyWalletSession(token)) || null })
+  res.set('Cache-Control', 'no-store')
+  res.json({ user: renewWalletSession(req, res) || null })
 })
 
 // POST /api/auth/wallet/logout — clear the wallet session cookie.
@@ -2617,6 +2715,10 @@ const PODCAST_VOUCH_PAYLOAD = {
   // feedVouch.js, 3speakchecks routes/podcasts.js readerOf), its own action word
   // so a URL in a log proves nothing for points or progress.
   feed: /^session$/,
+  // Spending or sending points (3speakchecks utils/pointsAuth.js
+  // requirePointsSpender): asked for right before each spend and good there for
+  // 15 minutes, so the day-long session vouch never has to move points.
+  spend: /^session$/,
 }
 app.post('/api/podcasts/signature', signChallengeLimiter, async (req, res) => {
   try {
@@ -2651,8 +2753,7 @@ async function resolveVerifiedHiveUsers(req, res) {
   const out = []
   const add = (u) => { const v = String(u || '').toLowerCase(); if (v && HIVE_USER_RE.test(v) && !out.includes(v)) out.push(v) }
   add(await resolveButrUser(req, res))
-  const ws = req.cookies?.[WSESSION_COOKIE_NAME]
-  if (ws) add(verifyWalletSession(ws))
+  add(renewWalletSession(req, res))
   const authHeader = req.headers.authorization || ''
   const bearer = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : ''
   if (bearer) add(await verifyHiveSignerToken(bearer))
@@ -2894,10 +2995,30 @@ async function uploadImageAsThreespeak(img, contentType = 'image/png') {
 }
 
 const imageUploadLimiter = rateLimit({ windowMs: 60 * 1000, max: 40, standardHeaders: true, legacyHeaders: false })
+const { createImageUploadGuard, imageUploadProofMode } = require('./image-upload-guard.cjs')
+const imageUploadGuard = createImageUploadGuard()
 app.post('/api/upload-image', imageUploadLimiter, express.raw({ type: () => true, limit: '15mb' }), async (req, res) => {
   try {
     const apiKey = req.headers['x-api-key'] || ''
     if (!EMBED_API_KEY || apiKey !== EMBED_API_KEY) return res.status(401).json({ error: 'Unauthorized' })
+    // Who is asking: a session this request proves (image-upload-guard.cjs). The page
+    // names the account it acts for in X-Hive-User when a browser holds several.
+    const verified = await resolveVerifiedHiveUsers(req, res)
+    const named = String(req.headers['x-hive-user'] || '').trim().toLowerCase().replace(/^@/, '')
+    const account = named && verified.includes(named) ? named : (verified[0] || null)
+    if (!account) {
+      if (imageUploadProofMode() === 'enforce') {
+        return res.status(401).json({ error: 'Please log in to upload images.', code: 'login_required' })
+      }
+      console.log('[image-upload] POST /api/upload-image without a signed-in account (logged)')
+    }
+    // Only a request that would reach the image host counts against today's share.
+    if (imageQuota.retryAfterSec() === 0) {
+      const take = imageUploadGuard.take({ account, ip: req.ip })
+      if (!take.ok) {
+        return res.status(429).json({ error: 'Too many image uploads today. Please try again tomorrow.', code: 'daily_limit' })
+      }
+    }
     const url = await uploadImageAsThreespeak(req.body, req.headers['content-type'] || 'image/png')
     return res.json({ success: true, url })
   } catch (e) {
@@ -2975,6 +3096,9 @@ if (process.env.VIDEO_IMPORT_ENABLED === 'true') {
     // before every post. Null when no key is configured: the write goes unsigned.
     signScheduledPost: (fields) => (POSTING_WIF ? signScheduledPost(POSTING_WIF, fields) : null),
     signVideoOwner: (fields) => (POSTING_WIF ? signVideoOwner(POSTING_WIF, fields) : null),
+    // Reading the owner's scheduled posts back from the checker (their own list,
+    // utils/privateReads.js there): the same vouch a signed-in page is handed.
+    sessionVouch: (user) => (POSTING_WIF ? signVouch(['3speak-podcasts', 'progress-vouch', user, 'session']) : null),
   })
 } else {
   console.log('[yt-import] video import is OFF (VIDEO_IMPORT_ENABLED is not true)')
@@ -3066,11 +3190,68 @@ require('./audio-version.cjs').mountAudioVersion(app, {
 const STT_SIGNING_SECRET = process.env.STT_SIGNING_SECRET || ''
 const STT_TOKEN_TTL = parseInt(process.env.STT_TOKEN_TTL || '300', 10) // seconds
 
+// The account of ?user= when a session here proves it (without ?user=, whichever
+// one is proven), else null.
+async function verifiedAccount(req, res) {
+  const want = String(req.query.user || '').toLowerCase()
+  const butr = await resolveButrUser(req, res)
+  const ws = req.cookies?.[WSESSION_COOKIE_NAME]
+  const wallet = ws && verifyWalletSession(ws)
+  const verified = [butr, wallet].filter(Boolean).map(u => String(u).toLowerCase())
+  const user = want ? verified.find(u => u === want) : verified[0]
+  return user && HIVE_USER_RE.test(user) ? user : null
+}
+
+// The account a speech token is for: a session here (?user= picks among them),
+// or for a HiveSigner login without one, its token (Authorization: Bearer).
+async function sttTokenAccount(req, res) {
+  const want = String(req.query.user || '').toLowerCase()
+  const proven = (await verifiedAccount(req, res)) || (await resolveProvenViewer(req, res))
+  return proven && (!want || proven === want) ? proven : null
+}
+
+// Every speech token wants a proven login. STT_TOKEN_LOGIN: 'log' (the default
+// until the logs show who would be refused) still hands out the plain token
+// without one, and an account over its limit, and logs "[stt-token] ..."; 'enforce'
+// refuses them (401 'sign-in-needed' / 429). ?for= names the tool for the log.
+const STT_TOKEN_LOGIN = String(process.env.STT_TOKEN_LOGIN || 'log').trim().toLowerCase()
+const STT_TOKEN_FOR = new Set(['transcript', 'teleprompter', 'captions', 'editor'])
+const sttTokenFor = (req) => (STT_TOKEN_FOR.has(req.query.for) ? req.query.for : 'unknown')
+const sttTokenLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  // A client keeps its token while it lasts (STT_TOKEN_TTL), so busy use is ~12
+  max: Number(process.env.STT_TOKENS_PER_HOUR) || 120,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) => req.sttUser,
+  handler: (req, res, next, options) => {
+    console.warn(`[stt-token] @${req.sttUser} over ${options.limit} tokens an hour (${sttTokenFor(req)}, ${STT_TOKEN_LOGIN})`)
+    if (STT_TOKEN_LOGIN !== 'enforce') return next()
+    res.status(options.statusCode).json({ error: 'Too many requests' })
+  },
+})
+
 // ?scope=live&user=<account>: a token for the stream captions socket (/live,
 // Whisper), only for a VERIFIED session of that account and only when it is
 // Pro (live captions are a Pro feature, owner 2026-11-17). Signed over
 // "<exp>.live" so it opens /live and nothing else, and /stt tokens do not open
 // /live. 401 'sign-in-needed' / 403 'pro-only' otherwise.
+//
+// ?scope=dictate&user=<account>: a plain token for dictation, only for a VERIFIED
+// session of that account and DICTATION_TOKENS_PER_HOUR of them (one lasts
+// STT_TOKEN_TTL, so talking non-stop takes 12). 401 'sign-in-needed' / 429.
+//
+// No scope (?for=transcript|teleprompter|captions|editor, &user=<account>): the
+// plain token, under STT_TOKEN_LOGIN above.
+const dictationLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: Number(process.env.DICTATION_TOKENS_PER_HOUR) || 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) => req.dictationUser,
+  message: { error: 'Too many requests' },
+})
+
 app.get('/api/stt-token', baseLimiter, async (req, res) => {
   if (!STT_SIGNING_SECRET) return res.status(503).json({ error: 'STT tokens not configured' })
   if (EMBED_API_KEY && req.get('X-API-Key') !== EMBED_API_KEY) {
@@ -3078,20 +3259,31 @@ app.get('/api/stt-token', baseLimiter, async (req, res) => {
   }
   const exp = Math.floor(Date.now() / 1000) + STT_TOKEN_TTL
   if (req.query.scope === 'live') {
-    const want = String(req.query.user || '').toLowerCase()
-    const butr = await resolveButrUser(req, res)
-    const ws = req.cookies?.[WSESSION_COOKIE_NAME]
-    const wallet = ws && verifyWalletSession(ws)
-    const verified = [butr, wallet].filter(Boolean).map(u => String(u).toLowerCase())
-    const user = want ? verified.find(u => u === want) : verified[0]
-    if (!user || !HIVE_USER_RE.test(user)) return res.status(401).json({ error: 'sign-in-needed' })
+    const user = await verifiedAccount(req, res)
+    if (!user) return res.status(401).json({ error: 'sign-in-needed' })
     if (!(await isPro(user))) return res.status(403).json({ error: 'pro-only' })
     const signed = `${exp}.live`
     const sig = crypto.createHmac('sha256', STT_SIGNING_SECRET).update(signed).digest('hex')
     return res.json({ token: `${signed}.${sig}`, exp })
   }
   const sig = crypto.createHmac('sha256', STT_SIGNING_SECRET).update(String(exp)).digest('hex')
-  res.json({ token: `${exp}.${sig}`, exp })
+  const plain = () => res.json({ token: `${exp}.${sig}`, exp })
+  const user = await sttTokenAccount(req, res)
+  if (req.query.scope === 'dictate') {
+    if (!user) return res.status(401).json({ error: 'sign-in-needed' })
+    req.dictationUser = user
+    return dictationLimiter(req, res, plain)
+  }
+  if (!user) {
+    // Whether a name was claimed tells a wallet login without a session here
+    // (fixable on the site) from nobody signed in at all
+    const claimed = HIVE_USER_RE.test(String(req.query.user || '').toLowerCase()) ? 'a signed-in account' : 'nobody signed in'
+    console.warn(`[stt-token] no proven login (${sttTokenFor(req)}, ${claimed}, ${STT_TOKEN_LOGIN})`)
+    if (STT_TOKEN_LOGIN === 'enforce') return res.status(401).json({ error: 'sign-in-needed' })
+    return plain()
+  }
+  req.sttUser = user
+  return sttTokenLimiter(req, res, plain)
 })
 
 // === Editor drafts token ===

@@ -194,7 +194,7 @@ import OfflineBanner from "./components/OfflineBanner/OfflineBanner";
 import { KeyTypes, Providers } from "@aioha/aioha";
 import '@aioha/react-ui/dist/build.css';
 import { LOCAL_STORAGE_USER_ID_KEY } from "./hooks/localStorageKeys";
-import { endWalletSession } from "./hive-api/aioha";
+import { endWalletSession, sessionFromLogin } from "./hive-api/aioha";
 import { rememberButrauthAccount } from "./utils/butrauthAccounts";
 import useCardSize from "./hooks/useCardSize";
 import useHoverPeek from "./hooks/useHoverPeek";
@@ -224,6 +224,7 @@ const IncubationWelcome = lazy(() => import("./components/Incubation/IncubationW
 const IncubationTips = lazy(() => import("./components/Incubation/IncubationTips"));
 const HandleTakenPrompt = lazy(() => import("./components/Incubation/HandleTakenPrompt"));
 const WitnessVotePrompt = lazy(() => import("./components/WitnessVotePrompt/WitnessVotePrompt"));
+const SessionOffer = lazy(() => import("./components/SessionOffer/SessionOffer"));
 
 // Every toast from this module is headed "Sign in"; the message becomes the
 // line under it. See utils/toast.js.
@@ -364,6 +365,13 @@ function App() {
   const [loginModalOpen, setLoginModalOpen] = useState(false);
   const [loginIntent, setLoginIntent] = useState(null); // 'login' | 'signup' from the nav
   const [loginProof, setLoginProof] = useState(() => Math.floor(Date.now() / 1000));
+  // The login popup's message is a challenge from our API for "any account"
+  // (hive-api/aioha sessionFromLogin): the login signature then also opens the
+  // server session, so a wallet is never asked a second time for it. Fetched when
+  // the popup opens and renewed before it runs out (5 min); the last few are kept
+  // because a slow approval may finish after a renewal. If our API cannot be
+  // reached the old timestamp message stays and the session waits until needed.
+  const loginChallenges = useRef([]);
   // The global editor popup: the shorts editor or, in audio mode, the audio
   // editor, with the file it opens with (hooks/useEditorLauncher.js)
   const editor = useEditorLauncher();
@@ -668,6 +676,26 @@ function App() {
     setLoginModalOpen(true);
   }
 
+  useEffect(() => {
+    if (!loginModalOpen) return undefined;
+    let stopped = false;
+    const fetchChallenge = async () => {
+      try {
+        const r = await fetch(`${import.meta.env.VITE_THREESPEAK_API || '/api'}/auth/wallet/challenge`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+          body: JSON.stringify({ any: true }),
+        });
+        const { challenge } = await r.json().catch(() => ({}));
+        if (stopped || !r.ok || typeof challenge !== 'string') return;
+        loginChallenges.current = [challenge, ...loginChallenges.current].slice(0, 3);
+        setLoginProof(challenge);
+      } catch { /* keep the message we have */ }
+    };
+    fetchChallenge();
+    const renew = setInterval(fetchChallenge, 4 * 60 * 1000);
+    return () => { stopped = true; clearInterval(renew); };
+  }, [loginModalOpen]);
+
   const closeLoginModal = () => {
     setLoginModalOpen(false);
     loginInProgress.current = false;
@@ -694,6 +722,9 @@ function App() {
     setLoginModalOpen(false);
     loginInProgress.current = false;
     toast.success(t('app.auth.loginSuccess'));
+    // The login signature opens the server session too (no second prompt).
+    sessionFromLogin(loginResult, loginChallenges.current).catch(() => {});
+    loginChallenges.current = [];
   }
 
   // Bare, chrome-free player route (iframed by the Spotlight /links page). Rendered
@@ -1046,6 +1077,8 @@ function App() {
         <SocialLinksPrompt />
         {/* Rep above 60 with votes on inactive witnesses or fewer than 30: check them. */}
         <LazyBoundary name="witness vote prompt"><WitnessVotePrompt /></LazyBoundary>
+        {/* A wallet login without a session on our API: offer the one signature that opens it. */}
+        <LazyBoundary name="session offer"><SessionOffer /></LazyBoundary>
         {/* Offers an incubating user their own Hive account once BOTH
             butrauth (may they) and our own signal (have they earned it)
             agree. Shares the one-prompt-at-a-time gate with the others. */}

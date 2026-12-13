@@ -15,6 +15,7 @@ vi.mock('../../../src/lib/videoMetaCache', () => ({ resolveVideoMeta: async () =
 vi.mock('../../../src/utils/viewerRewards', () => ({ viewerRewardsName: async () => deps.rewardName }))
 vi.mock('../../../src/lib/advertiseData', () => ({ fetchWatchToken: async (...a) => { deps.tokenArgs = a; return deps.token } }))
 vi.mock('../../../src/lib/incubation', () => ({ currentHandle: () => deps.handle }))
+vi.mock('../../../src/lib/sessionVouch', () => ({ fetchSessionVouch: async (...a) => { deps.vouchAsks.push(a); return deps.vouch } }))
 const { default: useWatchDuration } = await import('../../../src/hooks/useWatchDuration.js')
 const { captureShare } = await import('../../../src/utils/shareBounty.js')
 
@@ -46,7 +47,7 @@ async function playing(initial, props) {
 
 beforeEach(() => {
   vi.useFakeTimers({ now: 1_000_000 })
-  Object.assign(deps, { meta: null, rewardName: null, token: null, handle: null, tokenArgs: null })
+  Object.assign(deps, { meta: null, rewardName: null, token: null, handle: null, tokenArgs: null, vouch: null, vouchAsks: [] })
   store.privateMode = false
   store.user = null
   sessionStorage.clear()
@@ -84,6 +85,25 @@ describe('opening a session', () => {
     await playing({}, { premium: true })
     expect(deps.tokenArgs).toEqual(['badadib', 'p1'])
     expect(bodies('/api/watch/start')[0]).toMatchObject({ viewer: 'badadib', viewerToken: 'signed-proof', premium: true, private: true, incubationViewer: 'sunny-otter' })
+  })
+
+  it('an incubating viewer proves the handle with the API\'s ~handle vouch, asked once and kept', async () => {
+    deps.handle = 'Calm-Heron'
+    deps.vouch = { user: '~calm-heron', signature: 'SIG', timestamp: 999_000 }
+    await playing()
+    expect(deps.vouchAsks).toEqual([['progress', '~calm-heron']])
+    expect(bodies('/api/watch/start')[0]).toMatchObject({ incubationViewer: 'Calm-Heron', incubationVouch: { signature: 'SIG', timestamp: 999_000 } })
+    startAnswers = [{ ok: true, json: async () => ({ sid: 's2', token: 't2' }) }]
+    await playing({}, { permlink: 'p2' })
+    expect(deps.vouchAsks).toHaveLength(1)
+    expect(bodies('/api/watch/start')[1].incubationVouch).toEqual({ signature: 'SIG', timestamp: 999_000 })
+  })
+
+  it('an incubating viewer without a vouch still sends the handle, without proof', async () => {
+    deps.handle = 'lone-wren'
+    await playing()
+    expect(bodies('/api/watch/start')[0]).toMatchObject({ incubationViewer: 'lone-wren' })
+    expect(bodies('/api/watch/start')[0]).not.toHaveProperty('incubationVouch')
   })
 
   it('tries the legacy collection when the embed one does not have the video', async () => {
@@ -141,6 +161,18 @@ describe('a session opened from a share link', () => {
     expect(bodies('/api/watch/start')[0]).toMatchObject({ owner: 'asset-owner', permlink: 'asset-perm', share: 'alice' })
     expect(bodies('/api/watch/start')[0]).not.toHaveProperty('shareViewerToken')
     expect(deps.tokenArgs).toBeNull()
+  })
+
+  it('sends the player\'s share ticket for the asset, fetched by this browser', async () => {
+    captureShare('badadib', 'p1', 'alice')
+    deps.meta = { owner: 'asset-owner', permlink: 'asset-perm' }
+    const base = fetchMock.getMockImplementation()
+    fetchMock.mockImplementation(async (url, init) => (String(url).includes('/api/share/ticket')
+      ? { ok: true, json: async () => ({ ticket: 'TICKET', expiresIn: 3600 }) }
+      : base(url, init)))
+    await playing()
+    expect(fetchMock.mock.calls.map(([u]) => u)).toContain('https://player.test/api/share/ticket?v=asset-owner%2Fasset-perm&s=alice')
+    expect(bodies('/api/watch/start')[0]).toMatchObject({ share: 'alice', shareTicket: 'TICKET' })
   })
 
   it('a signed-in viewer also proves who watched, with a token for the asset', async () => {

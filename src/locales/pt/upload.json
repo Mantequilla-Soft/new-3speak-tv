@@ -404,6 +404,21 @@
       "count_one": "{{count}} adicionados",
       "count_other": "{{count}} adicionados",
       "count_many": "{{count}} adicionados"
+    },
+    "dictate": {
+      "start": "Ditar",
+      "stop": "Parar",
+      "writing": "Escrevendo…",
+      "hint": "Fale e suas palavras são escritas onde está o cursor.",
+      "wait": "Aguarde um momento até suas últimas palavras serem escritas e continue.",
+      "full": "A descrição está cheia ({{max}} caracteres), então o ditado parou.",
+      "errors": {
+        "mic": "Permita o acesso ao microfone para ditar.",
+        "signin": "Entre novamente para ditar.",
+        "limit": "Você ditou muito nesta hora. Tente novamente mais tarde.",
+        "failed": "Algumas das suas palavras não puderam ser escritas. Tente novamente.",
+        "language": "O ditado ainda não está disponível em {{language}}."
+      }
     }
   },
   "review": {

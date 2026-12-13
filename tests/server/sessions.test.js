@@ -1,7 +1,7 @@
 // Sign in with Hive (wallet challenge/login with a real signature from a throwaway
 // key), the session cookies, and what a proven session unlocks: watch and editor
 // tokens, the delegated signers, and the gated-video guest list.
-import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeAll, afterAll, beforeEach } from 'vitest'
 import crypto from 'node:crypto'
 import { startApi, configuredEnv } from './helpers/server.js'
 import {
@@ -67,6 +67,53 @@ describe('wallet challenge', () => {
       expect(r.status, String(username)).toBe(400)
       expect(r.body).toEqual({ error: 'Invalid username' })
     }
+  })
+})
+
+// The login window (App.jsx) asks for a challenge before anyone typed a name and has
+// the wallet sign it as its login message, so the login itself opens the session.
+describe('a login challenge for whoever signs it', () => {
+  async function anyChallenge() {
+    const r = await post('/api/auth/wallet/challenge', { any: true })
+    expect(r.status).toBe(200)
+    expect(r.headers.get('cache-control')).toBe('no-store')
+    return r.body.challenge
+  }
+
+  it('names no account, and the account that signs it gets the session', async () => {
+    const challenge = await anyChallenge()
+    expect(challenge.split(':').slice(0, 2)).toEqual(['3speak-login', '*'])
+    const r = await post('/api/auth/wallet/login', { username: 'alice', challenge, signature: signChallenge(userKey('alice'), challenge) })
+    expect(r.status).toBe(200)
+    expect(r.body).toEqual({ success: true, username: 'alice' })
+    const token = decodeURIComponent(cookieNamed(r, 'threespeak_wsession').split(';')[0].split('=')[1])
+    expect((await api.request('/api/auth/wallet/status', { cookies: { threespeak_wsession: token } })).body).toEqual({ user: 'alice' })
+  })
+
+  it('works once, for one account only', async () => {
+    const challenge = await anyChallenge()
+    expect((await post('/api/auth/wallet/login', { username: 'alice', challenge, signature: signChallenge(userKey('alice'), challenge) })).status).toBe(200)
+    const bob = await post('/api/auth/wallet/login', { username: 'bob', challenge, signature: signChallenge(userKey('bob'), challenge) })
+    expect(bob.status).toBe(400)
+    expect(bob.body).toEqual({ error: 'Challenge already used' })
+  })
+
+  it('still needs that account\'s own key', async () => {
+    const challenge = await anyChallenge()
+    const r = await post('/api/auth/wallet/login', { username: 'alice', challenge, signature: signChallenge(userKey('bob'), challenge) })
+    expect(r.status).toBe(401)
+    expect(cookieNamed(r, 'threespeak_wsession')).toBeUndefined()
+  })
+
+  it('only for an explicit any: true; a forged "*" challenge is refused', async () => {
+    expect((await post('/api/auth/wallet/challenge', { any: 'true' })).status).toBe(400)
+    expect((await post('/api/auth/wallet/challenge', {})).status).toBe(400)
+    const parts = (await challengeFor('alice')).split(':')
+    parts[1] = '*'
+    const forged = parts.join(':')
+    const r = await post('/api/auth/wallet/login', { username: 'alice', challenge: forged, signature: signChallenge(userKey('alice'), forged) })
+    expect(r.status).toBe(400)
+    expect(r.body).toEqual({ error: 'Invalid or expired challenge' })
   })
 })
 
@@ -195,6 +242,54 @@ describe('wallet login', () => {
 const hsToken = (app) => Buffer.from(JSON.stringify({
   signed_message: { type: 'posting', app }, authors: ['bob'], timestamp: 1, signatures: ['x'],
 })).toString('base64url')
+
+// The session renews itself while it is used (owner 2026-12-13): the wallet login on
+// the page never runs out, so a session that did would want a new signature every
+// 30 days. A valid one made more than a day ago gets a fresh 30 days.
+describe('the wallet session renews itself', () => {
+  const DAY = 24 * 60 * 60 * 1000
+  const sessionFor = (user, expMs) => ({ cookies: { threespeak_wsession: walletSession(api.env.SESSION_SIGNING_SECRET, user, expMs) } })
+  const renewed = (r) => cookieNamed(r, 'threespeak_wsession')
+  const tokenOf = (cookie) => decodeURIComponent(cookie.split(';')[0].split('=')[1])
+
+  it('a day after it was made: 30 more days, as the same account', async () => {
+    const r = await api.request('/api/auth/wallet/status', sessionFor('alice', Date.now() + 28 * DAY))
+    expect(r.body).toEqual({ user: 'alice' })
+    expect(r.headers.get('cache-control')).toBe('no-store')
+    const cookie = renewed(r)
+    expect(cookie).toMatch(/HttpOnly/)
+    expect(cookie).toMatch(/Max-Age=2592000/)
+    expect(cookie).toMatch(/Domain=\.3speak\.tv/)
+    const [, user, exp] = tokenOf(cookie).split(':')
+    expect(user).toBe('alice')
+    expect(Number(exp)).toBeGreaterThan(Date.now() + 29 * DAY)
+    const again = await api.request('/api/auth/wallet/status', { cookies: { threespeak_wsession: tokenOf(cookie) } })
+    expect(again.body).toEqual({ user: 'alice' })
+    expect(renewed(again)).toBeUndefined()
+  })
+
+  it('a session made today is left as it is', async () => {
+    const r = await api.request('/api/auth/wallet/status', sessionFor('alice', Date.now() + 30 * DAY - 60 * 60 * 1000))
+    expect(r.body).toEqual({ user: 'alice' })
+    expect(renewed(r)).toBeUndefined()
+  })
+
+  it('an expired or forged session is not renewed', async () => {
+    const expired = await api.request('/api/auth/wallet/status', sessionFor('alice', Date.now() - 1000))
+    expect(expired.body).toEqual({ user: null })
+    expect(renewed(expired)).toBeUndefined()
+    const forged = await api.request('/api/auth/wallet/status', { cookies: { threespeak_wsession: walletSession('not-our-secret', 'alice', Date.now() + 2 * DAY) } })
+    expect(forged.body).toEqual({ user: null })
+    expect(renewed(forged)).toBeUndefined()
+  })
+
+  it('asking for a vouch renews it too', async () => {
+    const r = await api.request('/api/podcasts/signature', { method: 'POST', json: { action: 'progress', payload: 'session', username: 'alice' }, ...sessionFor('alice', Date.now() + 10 * DAY) })
+    expect(r.status).toBe(200)
+    expect(r.body.username).toBe('alice')
+    expect(tokenOf(renewed(r)).split(':')[1]).toBe('alice')
+  })
+})
 
 describe('HiveSigner tokens of other apps', () => {
   let strict
@@ -370,6 +465,104 @@ describe('stream captions token (Pro only)', () => {
   it('the plain token is unchanged', async () => {
     const r = await api.request('/api/stt-token', { headers: { 'X-API-Key': api.env.EMBED_API_KEY } })
     expect(r.body.token).toMatch(/^\d+\.[0-9a-f]{64}$/)
+  })
+})
+
+describe('dictation token', () => {
+  const get = (user, opts = {}) => api.request(`/api/stt-token?scope=dictate&user=${user}`, {
+    ...opts,
+    headers: { 'X-API-Key': api.env.EMBED_API_KEY, ...(opts.headers || {}) },
+  })
+
+  it('is a plain speech token for a signed-in account', async () => {
+    const r = await get('ivan', as('ivan'))
+    expect(r.status).toBe(200)
+    const [exp, sig] = r.body.token.split('.')
+    expect(sig).toBe(crypto.createHmac('sha256', api.env.STT_SIGNING_SECRET).update(exp).digest('hex'))
+  })
+
+  it('refuses without a verified session of that account', async () => {
+    expect((await get('ivan')).status).toBe(401)
+    const other = await get('ivan', as('hank'))
+    expect(other.status).toBe(401)
+    expect(other.body).toEqual({ error: 'sign-in-needed' })
+  })
+
+  it('is limited per account, not per address', async () => {
+    let last
+    for (let i = 0; i < 31; i++) last = await get('judy', { ...as('judy'), headers: { 'X-Forwarded-For': `10.0.0.${i}` } })
+    expect(last.status).toBe(429)
+    expect((await get('kate', { ...as('kate'), headers: { 'X-Forwarded-For': '10.0.1.1' } })).status).toBe(200)
+  })
+})
+
+describe('speech token login (STT_TOKEN_LOGIN)', () => {
+  const token = (server, query, opts = {}) => server.request(`/api/stt-token?${query}`, {
+    ...opts,
+    headers: { 'X-API-Key': server.env.EMBED_API_KEY, ...(opts.headers || {}) },
+  })
+  const logged = (server, line) => vi.waitFor(() => expect(server.output()).toContain(line))
+  // a session cookie signed with that server's own secret
+  const on = (server, user) => ({ cookies: { threespeak_wsession: walletSession(server.env.SESSION_SIGNING_SECRET, user) } })
+
+  it('log mode (the default): no proven login still gets the token, and says so in the log', async () => {
+    const r = await token(api, 'user=ivan&for=teleprompter')
+    expect(r.status).toBe(200)
+    expect(r.body.token).toMatch(/^\d+\.[0-9a-f]{64}$/)
+    await logged(api, '[stt-token] no proven login (teleprompter, a signed-in account, log)')
+    expect((await token(api, 'for=nonsense')).status).toBe(200)
+    await logged(api, '[stt-token] no proven login (unknown, nobody signed in, log)')
+  })
+
+  it('a proven login is not logged', async () => {
+    expect((await token(api, 'user=ivan&for=editor', as('ivan'))).status).toBe(200)
+    // lines come in order: this one showing means the one before would have too
+    expect((await token(api, 'for=captions')).status).toBe(200)
+    await logged(api, '[stt-token] no proven login (captions, nobody signed in, log)')
+    expect(api.output()).not.toContain('no proven login (editor')
+  })
+
+  describe('enforced', () => {
+    let strict
+    beforeAll(async () => {
+      strict = await startApi({ env: { ...configuredEnv(), STT_TOKEN_LOGIN: 'enforce', STT_TOKENS_PER_HOUR: '2' }, fixtures: FIXTURES })
+    })
+    afterAll(async () => { await strict?.stop() })
+
+    it('refuses without a proven login of that account', async () => {
+      const none = await token(strict, 'user=ivan&for=transcript')
+      expect(none.status).toBe(401)
+      expect(none.body).toEqual({ error: 'sign-in-needed' })
+      expect((await token(strict, 'user=ivan&for=transcript', on(strict, 'hank'))).status).toBe(401)
+      expect((await token(strict, 'user=ivan&for=transcript', on(strict, 'ivan'))).status).toBe(200)
+      await logged(strict, '[stt-token] no proven login (transcript, a signed-in account, enforce)')
+    })
+
+    it('limits each account', async () => {
+      for (let i = 0; i < 2; i++) expect((await token(strict, 'user=lisa', on(strict, 'lisa'))).status).toBe(200)
+      expect((await token(strict, 'user=lisa', on(strict, 'lisa'))).status).toBe(429)
+      expect((await token(strict, 'user=mona', on(strict, 'mona'))).status).toBe(200)
+      await logged(strict, '[stt-token] @lisa over 2 tokens an hour (unknown, enforce)')
+    })
+
+    it('leaves the stream captions and dictation tokens as they are', async () => {
+      expect((await token(strict, 'scope=dictate&user=nora', on(strict, 'nora'))).status).toBe(200)
+      expect((await token(strict, 'scope=dictate&user=nora')).status).toBe(401)
+    })
+  })
+
+  describe('log mode over the limit', () => {
+    let loose
+    beforeAll(async () => {
+      loose = await startApi({ env: { ...configuredEnv(), STT_TOKENS_PER_HOUR: '1' }, fixtures: FIXTURES })
+    })
+    afterAll(async () => { await loose?.stop() })
+
+    it('still hands the token out, and logs the account', async () => {
+      expect((await token(loose, 'user=nina&for=transcript', on(loose, 'nina'))).status).toBe(200)
+      expect((await token(loose, 'user=nina&for=transcript', on(loose, 'nina'))).status).toBe(200)
+      await logged(loose, '[stt-token] @nina over 1 tokens an hour (transcript, log)')
+    })
   })
 })
 

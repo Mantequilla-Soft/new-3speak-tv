@@ -7,9 +7,8 @@
   "heldUntil": "We bewaren je upload tot {{date}}.",
   "nostrHint": "Log in met dezelfde Nostr-sleutel waarmee je hebt geüpload.",
   "linkOnly": "Nieuwe accounts zijn op dit moment niet beschikbaar voor deze site. Je kunt een Hive-account koppelen dat je al hebt.",
-  "consent": "Ik begrijp dat mijn video's openbare berichten op Hive worden en daar blijven. Het oorspronkelijke bericht op {{source}} verwijderen haalt ze niet weg van Hive.",
+  "consent": "Door verder te gaan, ga je ermee akkoord dat je video's openbare berichten op Hive worden en daar blijven. Het oorspronkelijke bericht op {{source}} verwijderen haalt ze niet van Hive.",
   "continue": "Doorgaan",
-  "working": "Je account wordt gekoppeld…",
   "alreadyLinked": "Deze identiteit is al gekoppeld aan een Hive-account. Je upload wordt daarmee gepubliceerd.",
   "done": "Klaar! Je video wordt verwerkt en gepubliceerd als @{{account}}.",
   "doneNoUpload": "Klaar! Je identiteit is nu gekoppeld aan @{{account}}. Je volgende uploads worden meteen gepubliceerd.",
@@ -19,6 +18,44 @@
     "keyMismatch": "Je bent ingelogd met een andere Nostr-sleutel dan die waarmee je hebt geüpload. Log opnieuw in met dezelfde sleutel.",
     "noAccount": "Je hebt nog geen Hive-account. Maak er een aan in het inlogvenster en open deze link daarna opnieuw.",
     "identityLinked": "Deze identiteit is al gekoppeld aan een ander Hive-account.",
-    "generic": "Er ging iets mis. Probeer het opnieuw."
+    "generic": "Er ging iets mis. Probeer het opnieuw.",
+    "notNostr": "Je bent ingelogd zonder je Nostr-sleutel. Probeer het opnieuw en kies, als Butter Auth aanbiedt om door te gaan met je huidige login, “Andere identiteit gebruiken” en log in met Nostr."
+  },
+  "connect": {
+    "title": "Publiceer je Nostr-video's op 3Speak",
+    "intro": "Koppel je Nostr-sleutel één keer. Daarna verschijnen de video's die je vanuit je Nostr-app uploadt vanzelf op 3Speak.",
+    "step1": "Log in met je Nostr-sleutel.",
+    "step2": "Nieuw op 3Speak? Als je sleutel aan de voorwaarden voldoet (zie hieronder), maken we in dezelfde stap je gratis Hive-account aan.",
+    "step3": "Voeg in je Nostr-app dit adres toe als je eerste mediaserver en upload zoals altijd:",
+    "button": "Inloggen met Nostr",
+    "opening": "Inloggen wordt geopend…",
+    "signerHint": "Op een telefoon log je in met een signer-app zoals Amber of nsec.app. Op een computer werkt ook een Nostr-extensie zoals Alby of nos2x.",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd!",
+    "doneTitle": "Alles is klaar!",
+    "done": "Je Nostr-sleutel is nu gekoppeld aan @{{account}}.",
+    "released": "De video's die je eerder hebt geüpload, worden nu op 3Speak gepubliceerd.",
+    "openChannel": "Open je kanaal",
+    "tryAgain": "Opnieuw proberen"
+  },
+  "reqs": {
+    "title": "Wie krijgt een gratis Hive-account?",
+    "intro": "Je 3Speak-kanaal is een Hive-account. We maken het gratis aan als je Nostr-sleutel laat zien dat er een echt mens achter zit:",
+    "followers": "Minstens {{n}} mensen uit de vertrouwde Nostr-kring volgen je.",
+    "followersAny": "Genoeg mensen uit de vertrouwde Nostr-kring volgen je.",
+    "age": "Iemand uit die kring heeft minstens {{days}} dagen geleden op een van je berichten gereageerd, het geliket of gezapt.",
+    "ageAny": "Iemand uit die kring heeft op een van je oudere berichten gereageerd, het geliket of gezapt.",
+    "reports": "Niemand uit die kring heeft je sleutel als spam gemeld.",
+    "circle": "De vertrouwde kring bestaat uit tienduizenden gevestigde Nostr-accounts, gevonden via wie bekende Nostr-ontwikkelaars en -apps volgen. Zo kunnen bots geen gratis accounts binnenhalen.",
+    "warmup": "Nog niet zover? Je kunt toch inloggen. Je begint in de warming-up met een 3Speak-naam en kunt je Hive-account aanmaken zodra je sleutel aan de voorwaarden voldoet. Tot dan kan 3Speak de video's die je vanuit je Nostr-app uploadt niet publiceren.",
+    "linkExisting": "Heb je al een Hive-account? Koppel het op butrauth.com aan je Nostr-sleutel, dan geldt dit allemaal niet.",
+    "none": "Gratis Hive-accounts voor Nostr-sleutels zijn op dit moment gepauzeerd. Je kunt wel een bestaand Hive-account op butrauth.com aan je Nostr-sleutel koppelen."
+  },
+  "warmup": {
+    "title": "Je zit voorlopig in de warming-up",
+    "text": "Je bent bij 3Speak ingelogd met een startnaam, maar je Nostr-sleutel voldoet nog niet aan de voorwaarden voor een gratis Hive-account. Zolang je er geen hebt, kan 3Speak de video's die je vanuit je Nostr-app uploadt niet publiceren.",
+    "later": "Zodra je sleutel aan de voorwaarden voldoet, of je een bestaand Hive-account hebt gekoppeld, kom je hier terug en log je opnieuw in om je sleutel te koppelen.",
+    "explore": "Rondkijken op 3Speak",
+    "signInAgain": "Opnieuw inloggen"
   }
 }

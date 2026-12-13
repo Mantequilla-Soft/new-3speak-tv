@@ -18,6 +18,24 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.284',
+    category: 'upload',
+    date: '2026-12-13',
+    summary: "Uploading from a Nostr app? Open blossom.3speak.tv and sign in with your Nostr key once: your videos then go up on 3Speak by themselves.",
+  },
+  {
+    version: '2.0.283',
+    category: 'account',
+    date: '2026-12-13',
+    summary: "Logged in with a Hive wallet before this update? Tap the new \"Finish logging in\" offer once to save your points and progress to your account.",
+  },
+  {
+    version: '2.0.282',
+    category: 'account',
+    date: '2026-12-13',
+    summary: "Logging in with Keychain, HiveAuth or another Hive wallet now signs you in to 3Speak too, and you stay signed in as long as you keep using it.",
+  },
+  {
     version: '2.0.281',
     category: 'live',
     date: '2026-12-11',

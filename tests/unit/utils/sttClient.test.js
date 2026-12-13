@@ -3,11 +3,19 @@
 // short-lived token, opens the WebSocket with lang + token, forwards the
 // worklet's PCM frames, hands transcripts back and tears everything down on
 // stop(). Web Audio, MediaStream, WebSocket and fetch are all fakes here.
+// requestSttToken: the token for the signed-in account, kept while it lasts.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
+const m = vi.hoisted(() => ({ user: null, provider: 'keychain', renew: null }))
 vi.mock('../../../src/utils/config', () => ({ EMBED_API_KEY: 'embed-key' }))
+vi.mock('../../../src/lib/store', () => ({ useAppStore: { getState: () => ({ user: m.user }) } }))
+vi.mock('../../../src/hive-api/aioha', () => ({
+  getCurrentProvider: () => m.provider,
+  Providers: { HiveSigner: 'hivesigner' },
+  establishWalletSession: (...a) => m.renew(...a),
+}))
 
-const { createSttStream } = await import('../../../src/utils/sttClient.js')
+const { createSttStream, requestSttToken, resetSttTokens } = await import('../../../src/utils/sttClient.js')
 
 let contexts
 let sockets
@@ -67,6 +75,8 @@ beforeEach(() => {
   vi.stubGlobal('WebSocket', FakeSocket)
   fetchMock = vi.fn(async () => ({ ok: true, json: async () => ({ token: '123.abc' }) }))
   vi.stubGlobal('fetch', fetchMock)
+  resetSttTokens()
+  Object.assign(m, { user: null, provider: 'keychain', renew: vi.fn(async () => true) })
 })
 
 const track = { kind: 'audio', id: 'mic-1' }
@@ -111,7 +121,7 @@ describe('createSttStream: setting up', () => {
 
   it('mints a token with the session cookie and API key and puts it on the socket URL', async () => {
     const { ws, onStatus } = await connected()
-    expect(fetchMock).toHaveBeenCalledWith('/api/stt-token', { credentials: 'include', headers: { 'X-API-Key': 'embed-key' } })
+    expect(fetchMock).toHaveBeenCalledWith('/api/stt-token?for=teleprompter', { credentials: 'include', headers: { 'X-API-Key': 'embed-key' } })
     const url = new URL(ws.url)
     expect(url.origin + url.pathname).toBe(URL_)
     expect(url.searchParams.get('lang')).toBe('de-DE')
@@ -122,7 +132,7 @@ describe('createSttStream: setting up', () => {
 
   it('asks for a stream captions token for the signed-in account when told to', async () => {
     await connected({ tokenScope: 'live', user: 'badadib' })
-    expect(fetchMock).toHaveBeenCalledWith('/api/stt-token?scope=live&user=badadib', { credentials: 'include', headers: { 'X-API-Key': 'embed-key' } })
+    expect(fetchMock).toHaveBeenCalledWith('/api/stt-token?scope=live&user=badadib&for=teleprompter', { credentials: 'include', headers: { 'X-API-Key': 'embed-key' } })
   })
 
   it.each([
@@ -272,5 +282,57 @@ describe('createSttStream: stop()', () => {
   it('is safe to call before anything was set up, and twice', () => {
     const handle = createSttStream({ track, url: URL_ })
     expect(() => { handle.stop(); handle.stop() }).not.toThrow()
+  })
+})
+
+describe('requestSttToken', () => {
+  const answer = (status, body = {}) => ({ ok: status === 200, status, json: async () => body })
+  const soon = () => Date.now() / 1000 + 300
+
+  it('asks for the signed-in account and names the tool', async () => {
+    m.user = 'Alice'
+    fetchMock.mockResolvedValue(answer(200, { token: 'T', exp: soon() }))
+    expect(await requestSttToken({ purpose: 'transcript' })).toMatchObject({ token: 'T', status: 200 })
+    expect(fetchMock).toHaveBeenCalledWith('/api/stt-token?user=alice&for=transcript', { credentials: 'include', headers: { 'X-API-Key': 'embed-key' } })
+  })
+
+  it('asks without an account when nobody is signed in', async () => {
+    await requestSttToken({ purpose: 'editor' })
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/stt-token?for=editor')
+  })
+
+  it('keeps a token while it lasts, one per scope and account', async () => {
+    m.user = 'alice'
+    fetchMock.mockResolvedValue(answer(200, { token: 'T', exp: soon() }))
+    await requestSttToken({ purpose: 'transcript' })
+    await requestSttToken({ purpose: 'teleprompter' })
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    await requestSttToken({ scope: 'dictate' })
+    await requestSttToken({ user: 'bob' })
+    expect(fetchMock).toHaveBeenCalledTimes(3)
+  })
+
+  it('asks again when the kept token is about to end', async () => {
+    fetchMock.mockResolvedValue(answer(200, { token: 'T', exp: Date.now() / 1000 + 20 }))
+    await requestSttToken()
+    await requestSttToken()
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it('renews a refused login only when asked to, and for that account', async () => {
+    fetchMock.mockResolvedValue(answer(401))
+    expect(await requestSttToken({ user: 'alice' })).toEqual({ token: '', exp: 0, status: 401 })
+    expect(m.renew).not.toHaveBeenCalled()
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    await requestSttToken({ user: 'alice', renew: true })
+    expect(m.renew).toHaveBeenCalledWith('alice')
+    expect(fetchMock).toHaveBeenCalledTimes(3)
+  })
+
+  it('proves a HiveSigner login with its token', async () => {
+    m.provider = 'hivesigner'
+    vi.stubGlobal('localStorage', { getItem: (k) => (k === 'hivesignerToken' ? 'hs' : null) })
+    await requestSttToken({ user: 'alice' })
+    expect(fetchMock.mock.calls[0][1].headers).toEqual({ 'X-API-Key': 'embed-key', Authorization: 'Bearer hs' })
   })
 })

@@ -16,25 +16,86 @@
 // Returns a handle with stop(); tears everything down safely.
 import { EMBED_API_KEY } from './config';
 
-// Mint a short-lived signed token from the preview server (which holds the signing
-// secret — never the browser). Returns '' on failure so a no-auth STT box (local
-// testing) still connects; an auth-required box will then close 4401.
-// `scope: 'live'` (with the signed-in `user`) asks for a stream captions token,
-// which the server hands out to Pro accounts only.
-export async function getSttToken({ scope, user } = {}) {
+// ── Tokens ──────────────────────────────────────────────────────────────────
+// A short-lived signed token from our server (which holds the signing secret,
+// never the browser). The server asks for a proven login of the account
+// (/api/stt-token, STT_TOKEN_LOGIN there), so this sends the signed-in account
+// and, for a HiveSigner login, its token. Any number of sockets may use a token
+// while it lasts, so one is kept until shortly before it ends.
+
+const kept = new Map(); // `${scope}|${account}` -> { token, exp }
+
+async function signedInAccount() {
   try {
-    const q = scope ? `?${new URLSearchParams({ scope, user: user || '' })}` : '';
-    const r = await fetch(`/api/stt-token${q}`, {
-      credentials: 'include',
-      headers: EMBED_API_KEY ? { 'X-API-Key': EMBED_API_KEY } : {},
-    });
-    if (!r.ok) return '';
-    const j = await r.json();
-    return j.token || '';
+    const { useAppStore } = await import('../lib/store');
+    return useAppStore.getState().user || '';
   } catch { return ''; }
 }
 
-export function createSttStream({ track, url, lang, onTranscript, onStatus, tokenScope, user }) {
+async function tokenHeaders() {
+  const headers = EMBED_API_KEY ? { 'X-API-Key': EMBED_API_KEY } : {};
+  try {
+    const { getCurrentProvider, Providers } = await import('../hive-api/aioha');
+    if (getCurrentProvider() === Providers.HiveSigner) {
+      const proof = localStorage.getItem('hivesignerToken');
+      if (proof) headers.Authorization = `Bearer ${proof}`;
+    }
+  } catch { /* cookies only */ }
+  return headers;
+}
+
+/**
+ * A speech token: { token, exp, status }, `status` the server's answer (0 when it
+ * could not be reached) and `token` '' unless that is 200.
+ *   scope: none (transcripts, teleprompters, captions off Pro), 'live' (stream
+ *     captions, Pro only) or 'dictate' (dictation, limited per account).
+ *   user: the account (default: the signed-in one).
+ *   purpose: which tool asks, for the server's log ('transcript',
+ *     'teleprompter', 'captions', 'editor').
+ *   renew: on a refused login (401), renew the wallet session for the account
+ *     once and ask again. Only right after the person pressed something: it may
+ *     ask their wallet to sign.
+ */
+export async function requestSttToken({ scope = '', user, purpose = '', renew = false } = {}) {
+  const account = String((user ?? await signedInAccount()) || '').toLowerCase();
+  const key = `${scope}|${account}`;
+  const had = kept.get(key);
+  if (had && had.exp - 30 > Date.now() / 1000) return { token: had.token, exp: had.exp, status: 200 };
+
+  const q = new URLSearchParams();
+  if (scope) q.set('scope', scope);
+  if (account) q.set('user', account);
+  if (purpose) q.set('for', purpose);
+  const query = q.toString();
+  const headers = await tokenHeaders();
+  const ask = async () => {
+    try {
+      return await fetch(`/api/stt-token${query ? `?${query}` : ''}`, { credentials: 'include', headers });
+    } catch { return null; }
+  };
+  let res = await ask();
+  if (res?.status === 401 && renew && account) {
+    const { establishWalletSession } = await import('../hive-api/aioha');
+    if (await establishWalletSession(account).catch(() => false)) res = await ask();
+  }
+  if (!res?.ok) return { token: '', exp: 0, status: res?.status || 0 };
+  const body = await res.json().catch(() => null);
+  if (!body?.token) return { token: '', exp: 0, status: res.status };
+  kept.set(key, { token: body.token, exp: body.exp });
+  return { token: body.token, exp: body.exp, status: res.status };
+}
+
+/** Test hook: forget the kept tokens. */
+export function resetSttTokens() { kept.clear(); }
+
+// The token alone, '' on any failure so a no-auth STT box (local testing) still
+// connects; an auth-required box will then close 4401.
+export async function getSttToken(opts = {}) {
+  try { return (await requestSttToken(opts)).token; } catch { return ''; }
+}
+
+// `purpose`: which tool streams, for the token server's log (see requestSttToken).
+export function createSttStream({ track, url, lang, onTranscript, onStatus, tokenScope, user, purpose = 'teleprompter' }) {
   let ctx = null;
   let source = null;
   let worklet = null;
@@ -54,7 +115,7 @@ export function createSttStream({ track, url, lang, onTranscript, onStatus, toke
       source = ctx.createMediaStreamSource(new MediaStream([track]));
       worklet = new AudioWorkletNode(ctx, 'stt-downsampler', { processorOptions: { targetRate: 16000 } });
 
-      const token = await getSttToken(tokenScope ? { scope: tokenScope, user } : undefined);
+      const token = await getSttToken({ scope: tokenScope, user, purpose });
       if (closed) { try { ctx.close(); } catch { /* ignore */ } return; }
       const wsUrl = new URL(url);
       wsUrl.searchParams.set('lang', lang || 'en-US');

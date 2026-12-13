@@ -8,6 +8,8 @@ const h = vi.hoisted(() => ({
   container: vi.fn(),
 }))
 vi.mock('axios', () => ({ default: h.axios }))
+// The writes act for `user`: their session vouch goes along.
+vi.mock('../../../src/utils/ownDataHeaders', () => ({ ownDataHeaders: async (u) => ({ 'X-Points-User': u }) }))
 vi.mock('../../../src/utils/config', () => ({ CHECKER_URL: 'https://checker.example' }))
 vi.mock('../../../src/utils/hiveNode', () => ({ getHiveUrl: () => 'https://hive.example' }))
 vi.mock('../../../src/utils/snapsContainer', () => ({ resolveSnapsContainer: h.container }))
@@ -76,8 +78,9 @@ describe('reads and hides', () => {
     h.axios.post.mockRejectedValueOnce(new Error('down'))
     expect(() => recordSnapInteraction('me', 'a', 'p')).not.toThrow()
     recordSnapInteraction('me', '', 'p')
+    await vi.waitFor(() => expect(h.axios.post).toHaveBeenCalled())   // it sends once the vouch is in hand
     expect(h.axios.post).toHaveBeenCalledTimes(1)
-    expect(h.axios.post).toHaveBeenCalledWith('https://checker.example/snaps/interaction', { user: 'me', author: 'a', permlink: 'p' })
+    expect(h.axios.post).toHaveBeenCalledWith('https://checker.example/snaps/interaction', { user: 'me', author: 'a', permlink: 'p' }, { headers: { 'X-Points-User': 'me' } })
   })
 
   it('hides and unhides snaps and creators', async () => {
@@ -85,10 +88,10 @@ describe('reads and hides', () => {
     await unhideSnap('me', 'a', 'p')
     await hideSnapCreator('me', 'a')
     await unhideSnapCreator('me', 'a')
-    expect(h.axios.post).toHaveBeenCalledWith('https://checker.example/snaps/hide', { user: 'me', author: 'a', permlink: 'p' })
-    expect(h.axios.delete).toHaveBeenCalledWith('https://checker.example/snaps/hide', { data: { user: 'me', author: 'a', permlink: 'p' } })
-    expect(h.axios.post).toHaveBeenCalledWith('https://checker.example/snaps/hide-creator', { user: 'me', author: 'a' })
-    expect(h.axios.delete).toHaveBeenCalledWith('https://checker.example/snaps/hide-creator', { data: { user: 'me', author: 'a' } })
+    expect(h.axios.post).toHaveBeenCalledWith('https://checker.example/snaps/hide', { user: 'me', author: 'a', permlink: 'p' }, { headers: { 'X-Points-User': 'me' } })
+    expect(h.axios.delete).toHaveBeenCalledWith('https://checker.example/snaps/hide', { data: { user: 'me', author: 'a', permlink: 'p' }, headers: { 'X-Points-User': 'me' } })
+    expect(h.axios.post).toHaveBeenCalledWith('https://checker.example/snaps/hide-creator', { user: 'me', author: 'a' }, { headers: { 'X-Points-User': 'me' } })
+    expect(h.axios.delete).toHaveBeenCalledWith('https://checker.example/snaps/hide-creator', { data: { user: 'me', author: 'a' }, headers: { 'X-Points-User': 'me' } })
   })
 })
 

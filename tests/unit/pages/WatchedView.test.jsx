@@ -11,6 +11,8 @@ import { renderWithProviders } from '../components/_render.jsx'
 vi.mock('sonner', async () => (await import('../components/_render.jsx')).sonnerModule())
 vi.mock('../../../src/hive-api/aioha', async () => (await import('../components/_render.jsx')).aiohaModule())
 vi.mock('../../../src/utils/watchHistory', () => ({ deleteWatchHistoryEntry: vi.fn(async () => true) }))
+// Your history is read with your session vouch.
+vi.mock('../../../src/utils/ownDataHeaders', () => ({ ownDataHeaders: async (u) => ({ 'X-Points-User': u }) }))
 
 const { default: WatchedView } = await import('../../../src/page/WatchedView.jsx')
 const { useAppStore } = await import('../../../src/lib/store')
@@ -51,6 +53,13 @@ const openAudio = async (user) => {
 }
 
 describe('WatchedView, Audio tab', () => {
+  it('reads the history with the viewer\'s session vouch', async () => {
+    renderWithProviders(<WatchedView />, { route: '/watched/badadib', path: '/watched/:username' })
+    await screen.findByRole('tab', { name: /Audio/ })
+    const call = fetchSpy.mock.calls.find(([url]) => String(url).includes('/feeds/watched/badadib'))
+    expect(call[1]).toEqual({ headers: { 'X-Points-User': 'badadib' } })
+  })
+
   it('shows skeleton rows in the list card while the history loads', async () => {
     fetchSpy.mockImplementation(() => new Promise(() => {}))
     renderWithProviders(<WatchedView />, { route: '/watched/badadib', path: '/watched/:username' })

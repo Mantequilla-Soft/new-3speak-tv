@@ -1119,7 +1119,7 @@ function sweep() {
  * Mount the routes. `resolveUser(req, res)` must return a PROVEN Hive username
  * (butrauth session, wallet session cookie, or HiveSigner bearer) or null.
  */
-function mountYoutubeImport(app, { resolveUser, limiter, uploadImage, hasPostingGrant, signScheduledPost }) {
+function mountYoutubeImport(app, { resolveUser, limiter, uploadImage, hasPostingGrant, signScheduledPost, sessionVouch }) {
   library = require('./import-library.cjs').createLibrary({
     uri: process.env.IMPORT_LIBRARY_MONGODB_URI || process.env.MONGODB_URI || '',
     dbName: process.env.IMPORT_LIBRARY_DATABASE_NAME || process.env.DATABASE_NAME || '',
@@ -1845,6 +1845,7 @@ function mountYoutubeImport(app, { resolveUser, limiter, uploadImage, hasPosting
       uploadImage: uploadImageWithFallback,
       hasPostingGrant,
       signScheduledPost,
+      sessionVouch,
       alert: alertDiscord,
       coverFor,
     })

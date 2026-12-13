@@ -425,7 +425,7 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
       //    The X-Embed-URL response header gives us the embed URL
       let embedUrl = '';
 
-      const proofMeta = await uploadProofMetadata(user);
+      const proofMeta = await uploadProofMetadata(user, { establish: true });
       await new Promise((resolve, reject) => {
         const upload = new tus.Upload(file, {
           endpoint: EMBED_UPLOAD_URL,

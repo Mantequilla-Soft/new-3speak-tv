@@ -5,6 +5,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 const h = vi.hoisted(() => ({ get: vi.fn(), post: vi.fn(), prove: vi.fn() }))
 vi.mock('axios', () => ({ default: { get: h.get, post: h.post } }))
 vi.mock('../../../src/utils/scheduledPostProof', () => ({ proveScheduledPost: h.prove }))
+vi.mock('../../../src/utils/ownDataHeaders', () => ({ ownDataHeaders: async (u) => ({ 'X-Points-User': u }) }))
 
 const m = await import('../../../src/utils/scheduledPosts.js')
 const BASE = 'https://prod-checker.okinoko.io'
@@ -16,10 +17,10 @@ beforeEach(() => {
 })
 
 describe('drafts', () => {
-  it('lists the owner\'s drafts, newest first, and [] when the checker fails', async () => {
+  it('lists the owner\'s drafts (with their session vouch), newest first, and [] when the checker fails', async () => {
     h.get.mockResolvedValueOnce({ data: { scheduled_posts: [{ permlink: 'a', updatedAt: '2026-11-01' }, { permlink: 'b', updatedAt: '2026-11-03' }] } })
     expect((await m.fetchDrafts('badadib')).map((d) => d.permlink)).toEqual(['b', 'a'])
-    expect(h.get).toHaveBeenCalledWith(`${BASE}/scheduled-posts/badadib`, { params: { status: 'draft', limit: 100 } })
+    expect(h.get).toHaveBeenCalledWith(`${BASE}/scheduled-posts/badadib`, { params: { status: 'draft', limit: 100 }, headers: { 'X-Points-User': 'badadib' } })
     h.get.mockRejectedValueOnce(new Error('down'))
     expect(await m.fetchDrafts('badadib')).toEqual([])
   })

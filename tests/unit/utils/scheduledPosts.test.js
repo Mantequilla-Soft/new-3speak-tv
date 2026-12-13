@@ -2,8 +2,10 @@
 // finding the playable embed for one, and shaping it into a card.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
-const h = vi.hoisted(() => ({ get: vi.fn() }))
+const h = vi.hoisted(() => ({ get: vi.fn(), own: vi.fn() }))
 vi.mock('axios', () => ({ default: { get: h.get } }))
+vi.mock('../../../src/utils/ownDataHeaders', () => ({ ownDataHeaders: h.own }))
+const VOUCH = { 'X-Points-User': 'al ice', 'X-Points-Signature': 's', 'X-Points-Timestamp': '1' }
 
 const load = async (env = {}) => {
   vi.resetModules()
@@ -13,6 +15,8 @@ const load = async (env = {}) => {
 
 beforeEach(() => {
   h.get.mockReset()
+  h.own.mockReset()
+  h.own.mockResolvedValue(VOUCH)
   vi.spyOn(console, 'warn').mockImplementation(() => {})
 })
 
@@ -24,11 +28,12 @@ describe('checker base URL', () => {
 })
 
 describe('fetchScheduledPosts', () => {
-  it('asks for the owner\'s still-scheduled posts', async () => {
+  it('asks for the owner\'s still-scheduled posts, with the owner\'s session vouch', async () => {
     const m = await load()
     h.get.mockResolvedValue({ data: { scheduled_posts: [{ permlink: 'a' }] } })
     expect(await m.fetchScheduledPosts('al ice')).toEqual([{ permlink: 'a' }])
-    expect(h.get).toHaveBeenCalledWith('https://prod-checker.okinoko.io/scheduled-posts/al%20ice', { params: { status: 'scheduled', limit: 100 } })
+    expect(h.own).toHaveBeenCalledWith('al ice')
+    expect(h.get).toHaveBeenCalledWith('https://prod-checker.okinoko.io/scheduled-posts/al%20ice', { params: { status: 'scheduled', limit: 100 }, headers: VOUCH })
   })
 
   it('is an empty list with no owner, a strange answer or a failed request', async () => {

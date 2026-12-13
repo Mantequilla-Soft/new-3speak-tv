@@ -30,6 +30,7 @@ const loadVouch = () => (vouchModule ??= import('../lib/podcastProgress')
   .catch((err) => { vouchModule = null; throw err; }));
 
 const loadWallet = () => import('../hive-api/aioha');
+const loadSessionVouch = () => import('../lib/sessionVouch');
 
 /**
  * The headers that say who `user` is to the points server (the checker's
@@ -39,24 +40,53 @@ const loadWallet = () => import('../hive-api/aioha');
  * cookie expired, or belongs to the account used before a switch), the wallet
  * signs in once (establishWalletSession) and the vouch is asked for again. Only
  * for something the user started, like sending or spending points.
+ *
+ * `spend`: for a request that spends or sends points, a fresh spend vouch (good
+ * for 15 minutes on the checker, utils/pointsAuth.js requirePointsSpender)
+ * instead of the day-long one. Should our API not give one, the day-long vouch
+ * goes instead; the checker takes that only while POINTS_SPEND_PROOF is 'log'.
  */
-export async function pointsAuthHeaders(user, { signIn = false } = {}) {
+export async function pointsAuthHeaders(user, { signIn = false, spend = false } = {}) {
   if (!user) return null;
-  let v;
+  let vouchApi;
   try {
-    const vouchApi = await loadVouch();
-    v = await vouchApi.sessionVouch(user);
-    if (!v?.signature && signIn) {
-      const { establishWalletSession } = await loadWallet();
-      if (await establishWalletSession(user)) {
-        vouchApi.forgetFailedVouch?.(user);
-        v = await vouchApi.sessionVouch(user);
-      }
-    }
+    vouchApi = await loadVouch();
   } catch {
     return null; // the chunk did not load (offline): no vouch this time
   }
-  if (!v?.signature) return null;
+  // One wallet sign-in at most, and only for something the user started.
+  let triedSignIn = false;
+  const signInOnce = async () => {
+    if (triedSignIn || !signIn) return false;
+    triedSignIn = true;
+    try {
+      const { establishWalletSession } = await loadWallet();
+      if (!(await establishWalletSession(user))) return false;
+    } catch {
+      return false;
+    }
+    try { vouchApi.forgetFailedVouch?.(user); } catch { /* the next ask goes to the API anyway */ }
+    return true;
+  };
+  const ask = async (get) => {
+    try {
+      const v = await get();
+      return v?.signature ? v : null;
+    } catch {
+      return null;
+    }
+  };
+  const spendVouch = () => ask(async () => (await loadSessionVouch()).fetchSessionVouch('spend', user, { named: true }));
+  const dayVouch = () => ask(() => vouchApi.sessionVouch(user));
+
+  let v = null;
+  if (spend) {
+    v = await spendVouch();
+    if (!v && await signInOnce()) v = await spendVouch();
+  }
+  if (!v) v = await dayVouch();
+  if (!v && await signInOnce()) v = await dayVouch();
+  if (!v) return null;
   return {
     'X-Points-User': v.user,
     'X-Points-Signature': v.signature,
@@ -69,14 +99,29 @@ export async function pointsAuthHeaders(user, { signIn = false } = {}) {
  * or throws an Error with the server's message (`code`, `status` on it; code
  * 'session' when no vouch could be had).
  */
-export async function pointsAuthedFetch({ user, path, method = 'GET', body, signIn = false }) {
-  const auth = await pointsAuthHeaders(user, { signIn });
+/**
+ * The day-long vouch headers when `auth` carries another vouch (a spend vouch),
+ * else null. For reads that follow a spend, and for sending a spend once more to
+ * a points server that does not take the spend vouch yet (it answers 401).
+ */
+export async function dayVouchBesides(user, auth) {
+  const day = await pointsAuthHeaders(user);
+  return day && day['X-Points-Signature'] !== auth?.['X-Points-Signature'] ? day : null;
+}
+
+export async function pointsAuthedFetch({ user, path, method = 'GET', body, signIn = false, spend = false }) {
+  const auth = await pointsAuthHeaders(user, { signIn, spend });
   if (!auth) throw Object.assign(new Error('session'), { code: 'session' });
-  const res = await fetch(`${pointsApiBase()}${path}`, {
+  const send = (headers) => fetch(`${pointsApiBase()}${path}`, {
     method,
-    headers: { ...auth, ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}) },
+    headers: { ...headers, ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}) },
     ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
   });
+  let res = await send(auth);
+  if (spend && res.status === 401) {
+    const day = await dayVouchBesides(user, auth);
+    if (day) res = await send(day);
+  }
   const json = await res.json().catch(() => ({}));
   if (!res.ok) throw Object.assign(new Error(json?.message || `Failed (${res.status})`), { code: json?.code, status: res.status });
   return json;

@@ -7,9 +7,8 @@
   "heldUntil": "Przechowujemy twój film do {{date}}.",
   "nostrHint": "Zaloguj się tym samym kluczem Nostr, którego użyto do przesłania.",
   "linkOnly": "Nowe konta nie są teraz dostępne dla tej strony. Możesz powiązać konto Hive, które już masz.",
-  "consent": "Rozumiem, że moje filmy stają się publicznymi postami na Hive i tam pozostają. Usunięcie oryginalnego posta na {{source}} nie usuwa ich z Hive.",
+  "consent": "Kontynuując, zgadzasz się, że Twoje filmy staną się publicznymi postami na Hive i tam pozostaną. Usunięcie oryginalnego posta na {{source}} nie usuwa ich z Hive.",
   "continue": "Kontynuuj",
-  "working": "Łączenie konta…",
   "alreadyLinked": "Ta tożsamość jest już powiązana z kontem Hive. Twój film zostanie opublikowany z tego konta.",
   "done": "Gotowe! Twój film jest przetwarzany i zostanie opublikowany jako @{{account}}.",
   "doneNoUpload": "Gotowe! Twoja tożsamość jest teraz powiązana z @{{account}}. Kolejne filmy będą publikowane od razu.",
@@ -19,6 +18,44 @@
     "keyMismatch": "Zalogowano się innym kluczem Nostr niż tym, którego użyto do przesłania. Zaloguj się ponownie tym samym kluczem.",
     "noAccount": "Nie masz jeszcze konta Hive. Utwórz je w oknie logowania, a potem otwórz ten link ponownie.",
     "identityLinked": "Ta tożsamość jest już powiązana z innym kontem Hive.",
-    "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    "generic": "Coś poszło nie tak. Spróbuj ponownie.",
+    "notNostr": "Zalogowano bez klucza Nostr. Spróbuj ponownie, a jeśli Butter Auth zaproponuje kontynuowanie z obecnym logowaniem, wybierz „Użyj innej tożsamości” i zaloguj się przez Nostr."
+  },
+  "connect": {
+    "title": "Opublikuj swoje filmy z Nostr na 3Speak",
+    "intro": "Połącz swój klucz Nostr tylko raz. Potem filmy przesyłane z Twojej aplikacji Nostr same pojawią się na 3Speak.",
+    "step1": "Zaloguj się swoim kluczem Nostr.",
+    "step2": "Nowy na 3Speak? Jeśli Twój klucz spełnia wymagania (zobacz niżej), w tym samym kroku utworzymy Twoje darmowe konto Hive.",
+    "step3": "W swojej aplikacji Nostr dodaj ten adres jako pierwszy serwer multimediów i przesyłaj filmy jak zwykle:",
+    "button": "Zaloguj się przez Nostr",
+    "opening": "Otwieranie logowania…",
+    "signerHint": "Na telefonie zaloguj się aplikacją do podpisywania, np. Amber lub nsec.app. Na komputerze zadziała też rozszerzenie Nostr, np. Alby lub nos2x.",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano!",
+    "doneTitle": "Wszystko gotowe!",
+    "done": "Twój klucz Nostr jest teraz połączony z @{{account}}.",
+    "released": "Filmy przesłane wcześniej są teraz publikowane na 3Speak.",
+    "openChannel": "Otwórz swój kanał",
+    "tryAgain": "Spróbuj ponownie"
+  },
+  "reqs": {
+    "title": "Kto dostaje darmowe konto Hive?",
+    "intro": "Twój kanał na 3Speak to konto Hive. Tworzymy je za darmo, gdy Twój klucz Nostr pokazuje, że stoi za nim prawdziwa osoba:",
+    "followers": "Obserwuje Cię co najmniej {{n}} osób z zaufanego kręgu Nostr.",
+    "followersAny": "Obserwuje Cię wystarczająco dużo osób z zaufanego kręgu Nostr.",
+    "age": "Ktoś z tego kręgu odpowiedział na jeden z Twoich postów, polubił go lub wysłał zap co najmniej {{days}} dni temu.",
+    "ageAny": "Ktoś z tego kręgu odpowiedział na jeden z Twoich starszych postów, polubił go lub wysłał zap.",
+    "reports": "Nikt z tego kręgu nie zgłosił Twojego klucza jako spam.",
+    "circle": "Zaufany krąg to dziesiątki tysięcy uznanych kont Nostr, wyznaczonych na podstawie tego, kogo obserwują znani twórcy i aplikacje Nostr. Dzięki temu boty nie mogą masowo zbierać darmowych kont.",
+    "warmup": "Jeszcze nie? Nadal możesz się zalogować. Zaczynasz w trakcie rozgrzewki z nazwą na 3Speak i utworzysz konto Hive, gdy Twój klucz spełni wymagania. Do tego czasu 3Speak nie może publikować filmów przesyłanych z Twojej aplikacji Nostr.",
+    "linkExisting": "Masz już konto Hive? Połącz je ze swoim kluczem Nostr na butrauth.com i nic z tego Cię nie dotyczy.",
+    "none": "Darmowe konta Hive dla kluczy Nostr są teraz wstrzymane. Nadal możesz połączyć posiadane konto Hive ze swoim kluczem Nostr na butrauth.com."
+  },
+  "warmup": {
+    "title": "Na razie jesteś w trakcie rozgrzewki",
+    "text": "Zalogowano Cię do 3Speak z nazwą na start, ale Twój klucz Nostr nie spełnia jeszcze wymagań na darmowe konto Hive. Dopóki go nie masz, 3Speak nie może publikować filmów przesyłanych z Twojej aplikacji Nostr.",
+    "later": "Gdy Twój klucz spełni wymagania albo połączysz posiadane konto Hive, wróć tutaj i zaloguj się ponownie, aby połączyć klucz.",
+    "explore": "Rozejrzyj się po 3Speak",
+    "signInAgain": "Zaloguj się ponownie"
   }
 }

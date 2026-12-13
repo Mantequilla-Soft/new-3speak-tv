@@ -51,6 +51,7 @@ export function createLiveCaptionSource({ url, liveUrl = null, user = null, conn
         track,
         url: live ? liveUrl : url,
         lang,
+        purpose: 'captions',
         ...(live ? { tokenScope: 'live', user } : {}),
         onTranscript: (text, isFinal) => {
           if (stopped || g !== gen) return;

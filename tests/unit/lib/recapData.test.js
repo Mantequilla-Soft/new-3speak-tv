@@ -6,6 +6,8 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 
 vi.mock('../../../src/utils/config', () => ({ CHECKER_URL: 'https://checker.test', MY_VIDEOS_URL: 'https://videos.test' }))
 vi.mock('../../../src/utils/hiveNode', () => ({ getHiveUrl: () => 'https://hive.test' }))
+// The viewer's own history goes with their session vouch (none for someone else's).
+vi.mock('../../../src/utils/ownDataHeaders', () => ({ ownDataHeaders: async (u) => (u === 'alice' ? { 'X-Points-User': 'alice' } : {}) }))
 
 import { GALLERY_MAX, usableThumb, fetchUploadsYear, fetchWatchedYear } from '../../../src/lib/recapData.js'
 
@@ -139,6 +141,7 @@ describe('fetchWatchedYear', () => {
 
     const since = Math.floor((NOW - 365 * 86400000) / 1000)
     expect(f.mock.calls[0][0]).toBe(`https://checker.test/feeds/watched/alice?since=${since}&limit=50&page=1`)
+    expect(f.mock.calls[0][1]).toEqual({ headers: { 'X-Points-User': 'alice' } })
     expect(out.creators).toEqual([
       { account: 'bob', videos: 2 },
       { account: 'amy', videos: 1 },

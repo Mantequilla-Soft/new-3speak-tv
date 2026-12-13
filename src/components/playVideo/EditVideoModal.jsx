@@ -715,7 +715,7 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
         // A fresh, playable source means any "deleted"/unavailable shadow-ban no
         // longer applies — clear it so the badge drops. Best-effort + idempotent.
         if (CHECKER_API_KEY) {
-          withVideoOwnerProof({ owner: author, permlink }, 'reinstate', author, permlink)
+          withVideoOwnerProof({ owner: author, permlink }, 'reinstate', author, permlink, { establish: true })
             .then((body) => axios.post(
               `${CHECKER_URL}/video/reinstate`,
               body,
@@ -821,7 +821,7 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
           try {
             await axios.put(
               `${CHECKER_URL}/video/thumbnail`,
-              await withVideoOwnerProof({ owner: author, permlink, thumbnail: trimmedThumb }, 'thumbnail', author, permlink),
+              await withVideoOwnerProof({ owner: author, permlink, thumbnail: trimmedThumb }, 'thumbnail', author, permlink, { establish: true }),
               { headers: { Authorization: `Bearer ${CHECKER_API_KEY}` } },
             );
           } catch (thumbErr) {
@@ -834,7 +834,7 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
       if (nsfwChanged && CHECKER_API_KEY) {
         try {
           await axios.put(`${CHECKER_URL}/video/nsfw`,
-            await withVideoOwnerProof({ owner: author, permlink, nsfw: isNsfw }, 'nsfw', author, permlink),
+            await withVideoOwnerProof({ owner: author, permlink, nsfw: isNsfw }, 'nsfw', author, permlink, { establish: true }),
             { headers: { Authorization: `Bearer ${CHECKER_API_KEY}` } });
           initialNsfwRef.current = isNsfw;
         } catch (e) { console.warn('NSFW flag update failed:', e?.message); }
@@ -844,7 +844,7 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
       if (listingChanged && CHECKER_API_KEY) {
         try {
           await axios.put(`${CHECKER_URL}/video/listing`,
-            await withVideoOwnerProof({ owner: author, permlink, listed }, 'listing', author, permlink),
+            await withVideoOwnerProof({ owner: author, permlink, listed }, 'listing', author, permlink, { establish: true }),
             { headers: { Authorization: `Bearer ${CHECKER_API_KEY}` } });
           initialListedRef.current = listed;
           toast.success(listed ? t('watch.edit.relisted') : t('watch.edit.unlisted'));

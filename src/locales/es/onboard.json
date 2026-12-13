@@ -7,9 +7,8 @@
   "heldUntil": "Guardamos tu subida hasta el {{date}}.",
   "nostrHint": "Inicia sesión con la misma clave de Nostr con la que subiste el video.",
   "linkOnly": "Las cuentas nuevas no están disponibles para este sitio en este momento. Puedes vincular una cuenta de Hive que ya tengas.",
-  "consent": "Entiendo que mis videos se convierten en publicaciones públicas en Hive y permanecen allí. Borrar la publicación original en {{source}} no los elimina de Hive.",
+  "consent": "Al continuar, aceptas que tus videos se conviertan en publicaciones públicas en Hive y permanezcan allí. Borrar la publicación original en {{source}} no los elimina de Hive.",
   "continue": "Continuar",
-  "working": "Vinculando tu cuenta…",
   "alreadyLinked": "Esta identidad ya está vinculada a una cuenta de Hive. Tu subida se publica con ella.",
   "done": "¡Listo! Tu video se está procesando y se publicará como @{{account}}.",
   "doneNoUpload": "¡Listo! Tu identidad ya está vinculada a @{{account}}. Tus próximas subidas se publican de inmediato.",
@@ -19,6 +18,44 @@
     "keyMismatch": "Iniciaste sesión con una clave de Nostr distinta a la que usaste para subir el video. Vuelve a iniciar sesión con la misma clave.",
     "noAccount": "Aún no tienes una cuenta de Hive. Crea una en la ventana de inicio de sesión y luego vuelve a abrir este enlace.",
     "identityLinked": "Esta identidad ya está vinculada a otra cuenta de Hive.",
-    "generic": "Algo salió mal. Inténtalo de nuevo."
+    "generic": "Algo salió mal. Inténtalo de nuevo.",
+    "notNostr": "Iniciaste sesión sin tu clave de Nostr. Inténtalo de nuevo y, si Butter Auth ofrece continuar con tu sesión actual, elige «Usar otra identidad» e inicia sesión con Nostr."
+  },
+  "connect": {
+    "title": "Publica tus videos de Nostr en 3Speak",
+    "intro": "Conecta tu clave de Nostr una sola vez. Después, los videos que subas desde tu app de Nostr aparecerán en 3Speak automáticamente.",
+    "step1": "Inicia sesión con tu clave de Nostr.",
+    "step2": "¿Nuevo en 3Speak? Si tu clave cumple los requisitos (ver abajo), creamos tu cuenta de Hive gratis en el mismo paso.",
+    "step3": "En tu app de Nostr, agrega esta dirección como tu primer servidor de medios y sube videos como siempre:",
+    "button": "Iniciar sesión con Nostr",
+    "opening": "Abriendo el inicio de sesión…",
+    "signerHint": "En el móvil, inicia sesión con una app firmante como Amber o nsec.app. En la computadora también sirve una extensión de Nostr como Alby o nos2x.",
+    "copy": "Copiar",
+    "copied": "¡Copiado!",
+    "doneTitle": "¡Todo listo!",
+    "done": "Tu clave de Nostr ahora está conectada a @{{account}}.",
+    "released": "Los videos que subiste antes se están publicando en 3Speak ahora.",
+    "openChannel": "Abrir tu canal",
+    "tryAgain": "Intentar de nuevo"
+  },
+  "reqs": {
+    "title": "¿Quién recibe una cuenta de Hive gratis?",
+    "intro": "Tu canal de 3Speak es una cuenta de Hive. La creamos gratis cuando tu clave de Nostr muestra que hay una persona real detrás:",
+    "followers": "Al menos {{n}} personas del círculo de confianza de Nostr te siguen.",
+    "followersAny": "Suficientes personas del círculo de confianza de Nostr te siguen.",
+    "age": "Alguien de ese círculo respondió, dio me gusta o hizo zap a una de tus publicaciones hace al menos {{days}} días.",
+    "ageAny": "Alguien de ese círculo respondió, dio me gusta o hizo zap a una de tus publicaciones más antiguas.",
+    "reports": "Nadie de ese círculo ha reportado tu clave como spam.",
+    "circle": "El círculo de confianza son decenas de miles de cuentas de Nostr establecidas, encontradas a partir de a quién siguen desarrolladores y apps conocidos de Nostr. Así los bots no pueden acaparar cuentas gratis.",
+    "warmup": "¿Todavía no? Igual puedes iniciar sesión. Empiezas en el calentamiento con un nombre de 3Speak y podrás crear tu cuenta de Hive cuando tu clave cumpla los requisitos. Hasta entonces, 3Speak no puede publicar los videos que subas desde tu app de Nostr.",
+    "linkExisting": "¿Ya tienes una cuenta de Hive? Vincúlala a tu clave de Nostr en butrauth.com y nada de esto aplica.",
+    "none": "Las cuentas de Hive gratis para claves de Nostr están en pausa por ahora. Aun así puedes vincular una cuenta de Hive que ya tengas a tu clave de Nostr en butrauth.com."
+  },
+  "warmup": {
+    "title": "Por ahora estás en el calentamiento",
+    "text": "Iniciaste sesión en 3Speak con un nombre inicial, pero tu clave de Nostr todavía no cumple los requisitos para una cuenta de Hive gratis. Mientras no tengas una, 3Speak no puede publicar los videos que subas desde tu app de Nostr.",
+    "later": "Cuando tu clave cumpla los requisitos, o hayas vinculado una cuenta de Hive que ya tengas, vuelve aquí e inicia sesión de nuevo para conectar tu clave.",
+    "explore": "Explorar 3Speak",
+    "signInAgain": "Iniciar sesión de nuevo"
   }
 }

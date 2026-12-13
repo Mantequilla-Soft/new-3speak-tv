@@ -4,8 +4,10 @@
 // one way; and a watch session carries the sharer (plus a token for a signed-in
 // viewer) only when a link brought the viewer to that video.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
+vi.mock('../../../src/utils/playerUrl', () => ({ getPlayerUrl: () => 'https://player.test' }))
 import {
   normaliseSharer, captureShare, captureShareFromSearch, shareFor, shareForAny, shareLink, shareStartFields, earnsFromSharing, canFundShare, fundShareLabels,
+  fetchShareTicket,
 } from '../../../src/utils/shareBounty.js'
 
 beforeEach(() => sessionStorage.clear())
@@ -104,6 +106,42 @@ describe('the watch-session fields', () => {
     const failing = vi.fn(async () => { throw new Error('401') })
     expect(await shareStartFields({ author: 'badadib', permlinks: 'p1', viewer: 'dave', getToken: failing })).toEqual({ share: 'alice' })
     expect(await shareStartFields({ author: 'badadib', permlinks: 'p1', viewer: 'dave', getToken: async () => null })).toEqual({ share: 'alice' })
+  })
+
+  it('carries the player\'s share ticket when one is had, signed in or not, and asks for it only with a share', async () => {
+    const getTicket = vi.fn(async (share) => `ticket-for-${share}`)
+    expect(await shareStartFields({ author: 'badadib', permlinks: 'p1', viewer: null, getTicket })).toEqual({})
+    expect(getTicket).not.toHaveBeenCalled()
+    captureShare('badadib', 'p1', 'alice')
+    expect(await shareStartFields({ author: 'badadib', permlinks: 'p1', viewer: null, getTicket })).toEqual({ share: 'alice', shareTicket: 'ticket-for-alice' })
+    expect(await shareStartFields({ author: 'badadib', permlinks: 'p1', viewer: 'dave', getToken: async () => 'tok', getTicket }))
+      .toEqual({ share: 'alice', shareViewerToken: 'tok', shareTicket: 'ticket-for-alice' })
+    // None to be had: the sharer still goes.
+    expect(await shareStartFields({ author: 'badadib', permlinks: 'p1', viewer: null, getTicket: async () => { throw new Error('429') } })).toEqual({ share: 'alice' })
+  })
+})
+
+describe('fetchShareTicket', () => {
+  it('asks the player from this browser, uncached, and gives the ticket', async () => {
+    const f = vi.fn(async () => ({ ok: true, json: async () => ({ ticket: 'T1', expiresIn: 3600 }) }))
+    vi.stubGlobal('fetch', f)
+    expect(await fetchShareTicket('badadib', 'asset-1', 'alice')).toBe('T1')
+    expect(f).toHaveBeenCalledWith('https://player.test/api/share/ticket?v=badadib%2Fasset-1&s=alice', { cache: 'no-store' })
+    vi.unstubAllGlobals()
+  })
+
+  it('is null without the three values, on a refusal, a ticketless answer or no network', async () => {
+    const f = vi.fn()
+    vi.stubGlobal('fetch', f)
+    expect(await fetchShareTicket('badadib', 'asset-1', '')).toBeNull()
+    expect(f).not.toHaveBeenCalled()
+    f.mockResolvedValueOnce({ ok: false, status: 429, json: async () => ({}) })
+    expect(await fetchShareTicket('badadib', 'asset-1', 'alice')).toBeNull()
+    f.mockResolvedValueOnce({ ok: true, json: async () => ({ ticket: null, expiresIn: 0 }) })
+    expect(await fetchShareTicket('badadib', 'asset-1', 'alice')).toBeNull()
+    f.mockRejectedValueOnce(new TypeError('offline'))
+    expect(await fetchShareTicket('badadib', 'asset-1', 'alice')).toBeNull()
+    vi.unstubAllGlobals()
   })
 })
 

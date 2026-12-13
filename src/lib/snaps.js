@@ -8,6 +8,7 @@
 
 import axios from 'axios';
 import { CHECKER_URL } from '../utils/config';
+import { ownDataHeaders } from '../utils/ownDataHeaders';
 import { getHiveUrl } from '../utils/hiveNode';
 import { resolveSnapsContainer } from '../utils/snapsContainer';
 import { commentWithAioha } from '../hive-api/aioha';
@@ -54,24 +55,27 @@ export async function fetchCommunityFeed({ scope = 'all', currentuser = '', page
   return data; // { success, snaps, page, limit, hasMore }
 }
 
+// These act for `user`: each goes with their session vouch (ownDataHeaders).
+const asUser = async (user) => ({ headers: await ownDataHeaders(user) });
+
 /** Fire-and-forget: mark that `user` voted/commented on a snap (drops it from their feed). */
 export function recordSnapInteraction(user, author, permlink) {
   if (!user || !author || !permlink) return;
-  axios.post(`${CHECKER_URL}/snaps/interaction`, { user, author, permlink }).catch(() => {});
+  asUser(user).then((cfg) => axios.post(`${CHECKER_URL}/snaps/interaction`, { user, author, permlink }, cfg)).catch(() => {});
 }
 
 // Per-user snap hides (separate from video hides). Undo-able.
-export function hideSnap(user, author, permlink) {
-  return axios.post(`${CHECKER_URL}/snaps/hide`, { user, author, permlink });
+export async function hideSnap(user, author, permlink) {
+  return axios.post(`${CHECKER_URL}/snaps/hide`, { user, author, permlink }, await asUser(user));
 }
-export function unhideSnap(user, author, permlink) {
-  return axios.delete(`${CHECKER_URL}/snaps/hide`, { data: { user, author, permlink } });
+export async function unhideSnap(user, author, permlink) {
+  return axios.delete(`${CHECKER_URL}/snaps/hide`, { data: { user, author, permlink }, ...(await asUser(user)) });
 }
-export function hideSnapCreator(user, author) {
-  return axios.post(`${CHECKER_URL}/snaps/hide-creator`, { user, author });
+export async function hideSnapCreator(user, author) {
+  return axios.post(`${CHECKER_URL}/snaps/hide-creator`, { user, author }, await asUser(user));
 }
-export function unhideSnapCreator(user, author) {
-  return axios.delete(`${CHECKER_URL}/snaps/hide-creator`, { data: { user, author } });
+export async function unhideSnapCreator(user, author) {
+  return axios.delete(`${CHECKER_URL}/snaps/hide-creator`, { data: { user, author }, ...(await asUser(user)) });
 }
 
 // The @peak.snaps container is one long-running "daily" post; we reply under its

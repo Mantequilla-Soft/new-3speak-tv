@@ -6,6 +6,7 @@ import { Button, IconButton, EmptyState, Toggle } from '../components/v2/ui';
 import { useAppStore } from '../lib/store';
 import { deleteWatchHistoryEntry } from '../utils/watchHistory';
 import { CHECKER_URL } from '../utils/config';
+import { ownDataHeaders } from '../utils/ownDataHeaders';
 import { fetchIncubationPost } from '../lib/incubation';
 import { toastIn } from '../utils/toast';
 import { getSinceTimestamp, formatRelativeDate } from '../utils/dateFilters';
@@ -38,7 +39,8 @@ const LIMIT = 20;
 async function fetchWatchedPage(username, type, since, page) {
   const params = new URLSearchParams({ type, page: String(page), limit: String(LIMIT) });
   if (since) params.set('since', String(since));
-  const res = await fetch(`${CHECKER_URL}/feeds/watched/${encodeURIComponent(username)}?${params}`);
+  // Your history is yours alone: read with your session vouch.
+  const res = await fetch(`${CHECKER_URL}/feeds/watched/${encodeURIComponent(username)}?${params}`, { headers: await ownDataHeaders(username) });
   if (!res.ok) throw new Error(`watched feed ${res.status}`);
   const data = await res.json();
   const videos = await Promise.all((data.videos || []).map(async (v) => {

@@ -401,6 +401,21 @@
       "none": "Optioneel",
       "count_one": "{{count}} toegevoegd",
       "count_other": "{{count}} toegevoegd"
+    },
+    "dictate": {
+      "start": "Dicteren",
+      "stop": "Stoppen",
+      "writing": "Schrijven…",
+      "hint": "Spreek en je woorden worden getypt waar de cursor staat.",
+      "wait": "Wacht even tot je laatste woorden zijn getypt en ga dan verder.",
+      "full": "De beschrijving is vol ({{max}} tekens), dus het dicteren is gestopt.",
+      "errors": {
+        "mic": "Geef toegang tot de microfoon om te dicteren.",
+        "signin": "Log opnieuw in om te dicteren.",
+        "limit": "Je hebt dit uur veel gedicteerd. Probeer het later opnieuw.",
+        "failed": "Sommige van je woorden konden niet worden getypt. Probeer het opnieuw.",
+        "language": "Dicteren is nog niet beschikbaar in het {{language}}."
+      }
     }
   },
   "review": {

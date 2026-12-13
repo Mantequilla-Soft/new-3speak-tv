@@ -11,7 +11,7 @@ const FocusWriter = lazy(() => import('./FocusWriter'));
  * chunk, typewriter font included) on the box's text. On close the box gets
  * its height back and the caret, so the comment can be posted from there.
  */
-export default function FocusWriterButton({ value, setValue, inputRef, placeholder, className = 'egp-btn' }) {
+export default function FocusWriterButton({ value, setValue, inputRef, placeholder, onOpen, className = 'egp-btn' }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const backdrop = useFocusBackdrop();
@@ -33,7 +33,7 @@ export default function FocusWriterButton({ value, setValue, inputRef, placehold
         aria-haspopup="dialog"
         aria-label={t('comments.focus.open')}
         title={t('comments.focus.open')}
-        onClick={() => setOpen(true)}
+        onClick={() => { onOpen?.(); setOpen(true); }}
       >
         <Icon name="center_focus_strong" size={18} />
       </button>

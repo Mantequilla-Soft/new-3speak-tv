@@ -21,13 +21,18 @@ const STORAGE_KEY = '3speak_content_language';
 
 const known = (code) => code === NO_SPEECH || CONTENT_LANGUAGES.includes(code);
 
+/** The site language where it is one of these, else English. */
+export function siteContentLanguage() {
+  const site = siteLanguage().split('-')[0];
+  return CONTENT_LANGUAGES.includes(site) ? site : 'en';
+}
+
 export function readContentLanguage() {
   try {
     const kept = localStorage.getItem(STORAGE_KEY);
     if (known(kept)) return kept;
   } catch { /* storage blocked */ }
-  const site = siteLanguage().split('-')[0];
-  return CONTENT_LANGUAGES.includes(site) ? site : 'en';
+  return siteContentLanguage();
 }
 
 export function writeContentLanguage(code) {

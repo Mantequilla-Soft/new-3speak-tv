@@ -7,9 +7,8 @@
   "heldUntil": "Chúng tôi giữ video tải lên của bạn đến {{date}}.",
   "nostrHint": "Đăng nhập bằng đúng khóa Nostr bạn đã dùng để tải lên.",
   "linkOnly": "Hiện chưa thể tạo tài khoản mới cho trang này. Bạn có thể liên kết tài khoản Hive bạn đã có.",
-  "consent": "Tôi hiểu rằng video của tôi sẽ trở thành bài đăng công khai trên Hive và ở lại đó. Xóa bài đăng gốc trên {{source}} không xóa chúng khỏi Hive.",
+  "consent": "Khi tiếp tục, bạn đồng ý rằng video của bạn sẽ trở thành bài đăng công khai trên Hive và ở lại đó. Xóa bài gốc trên {{source}} không xóa chúng khỏi Hive.",
   "continue": "Tiếp tục",
-  "working": "Đang liên kết tài khoản của bạn…",
   "alreadyLinked": "Danh tính này đã được liên kết với một tài khoản Hive. Video tải lên của bạn sẽ được đăng bằng tài khoản đó.",
   "done": "Xong! Video của bạn đang được xử lý và sẽ được đăng dưới tên @{{account}}.",
   "doneNoUpload": "Xong! Danh tính của bạn giờ đã liên kết với @{{account}}. Các video tải lên tiếp theo sẽ được đăng ngay.",
@@ -19,6 +18,44 @@
     "keyMismatch": "Bạn đã đăng nhập bằng một khóa Nostr khác với khóa đã dùng để tải lên. Hãy đăng nhập lại bằng đúng khóa đó.",
     "noAccount": "Bạn chưa có tài khoản Hive. Hãy tạo một tài khoản trong cửa sổ đăng nhập, rồi mở lại đường liên kết này.",
     "identityLinked": "Danh tính này đã được liên kết với một tài khoản Hive khác.",
-    "generic": "Đã xảy ra lỗi. Vui lòng thử lại."
+    "generic": "Đã xảy ra lỗi. Vui lòng thử lại.",
+    "notNostr": "Bạn đã đăng nhập mà không dùng khóa Nostr. Hãy thử lại, và nếu Butter Auth đề nghị tiếp tục với phiên đăng nhập hiện tại, hãy chọn “Dùng danh tính khác” rồi đăng nhập bằng Nostr."
+  },
+  "connect": {
+    "title": "Đăng video Nostr của bạn lên 3Speak",
+    "intro": "Kết nối khóa Nostr của bạn một lần. Sau đó, video bạn tải lên từ ứng dụng Nostr sẽ tự xuất hiện trên 3Speak.",
+    "step1": "Đăng nhập bằng khóa Nostr của bạn.",
+    "step2": "Mới dùng 3Speak? Nếu khóa của bạn đủ điều kiện (xem bên dưới), chúng tôi tạo tài khoản Hive miễn phí cho bạn ngay trong bước này.",
+    "step3": "Trong ứng dụng Nostr, thêm địa chỉ này làm máy chủ media đầu tiên và tải lên như thường lệ:",
+    "button": "Đăng nhập bằng Nostr",
+    "opening": "Đang mở trang đăng nhập…",
+    "signerHint": "Trên điện thoại, hãy đăng nhập bằng ứng dụng ký như Amber hoặc nsec.app. Trên máy tính, tiện ích Nostr như Alby hoặc nos2x cũng dùng được.",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép!",
+    "doneTitle": "Xong hết rồi!",
+    "done": "Khóa Nostr của bạn giờ đã được kết nối với @{{account}}.",
+    "released": "Các video bạn tải lên trước đó đang được đăng lên 3Speak.",
+    "openChannel": "Mở kênh của bạn",
+    "tryAgain": "Thử lại"
+  },
+  "reqs": {
+    "title": "Ai được nhận tài khoản Hive miễn phí?",
+    "intro": "Kênh 3Speak của bạn là một tài khoản Hive. Chúng tôi tạo miễn phí khi khóa Nostr của bạn cho thấy có một người thật đứng sau:",
+    "followers": "Ít nhất {{n}} người trong vòng tin cậy của Nostr theo dõi bạn.",
+    "followersAny": "Đủ người trong vòng tin cậy của Nostr theo dõi bạn.",
+    "age": "Ai đó trong vòng đó đã trả lời, thích hoặc gửi zap cho một bài đăng của bạn cách đây ít nhất {{days}} ngày.",
+    "ageAny": "Ai đó trong vòng đó đã trả lời, thích hoặc gửi zap cho một bài đăng cũ của bạn.",
+    "reports": "Không ai trong vòng đó báo cáo khóa của bạn là spam.",
+    "circle": "Vòng tin cậy gồm hàng chục nghìn tài khoản Nostr lâu năm, được tìm ra từ những người mà các nhà phát triển và ứng dụng Nostr nổi tiếng theo dõi. Nhờ vậy bot không thể gom tài khoản miễn phí.",
+    "warmup": "Chưa đủ điều kiện? Bạn vẫn có thể đăng nhập. Bạn bắt đầu ở giai đoạn khởi động với một tên 3Speak và có thể tạo tài khoản Hive khi khóa của bạn đủ điều kiện. Trước đó, 3Speak không thể đăng các video bạn tải lên từ ứng dụng Nostr.",
+    "linkExisting": "Đã có tài khoản Hive? Hãy liên kết nó với khóa Nostr của bạn trên butrauth.com, khi đó những điều này không áp dụng.",
+    "none": "Tài khoản Hive miễn phí cho khóa Nostr đang tạm dừng. Bạn vẫn có thể liên kết tài khoản Hive sẵn có với khóa Nostr của mình trên butrauth.com."
+  },
+  "warmup": {
+    "title": "Hiện bạn đang ở giai đoạn khởi động",
+    "text": "Bạn đã đăng nhập 3Speak với một tên khởi đầu, nhưng khóa Nostr của bạn chưa đủ điều kiện nhận tài khoản Hive miễn phí. Khi chưa có tài khoản, 3Speak không thể đăng các video bạn tải lên từ ứng dụng Nostr.",
+    "later": "Khi khóa của bạn đủ điều kiện, hoặc bạn đã liên kết tài khoản Hive sẵn có, hãy quay lại đây và đăng nhập lại để kết nối khóa.",
+    "explore": "Khám phá 3Speak",
+    "signInAgain": "Đăng nhập lại"
   }
 }

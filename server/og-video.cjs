@@ -341,29 +341,35 @@ function probeOnce(src) {
   return p;
 }
 
-// Build queue: at most MAX_CONCURRENT ffmpeg processes, MAX_QUEUED waiting.
-let active = 0;
-const waiting = [];
-
-function schedule(task) {
-  return new Promise((resolve, reject) => {
-    if (active >= MAX_CONCURRENT && waiting.length >= MAX_QUEUED) {
-      return reject(new Error('build queue full'));
-    }
-    const start = () => {
-      active++;
-      task()
-        .then(resolve, reject)
-        .finally(() => {
-          active--;
-          const next = waiting.shift();
-          if (next) next();
-        });
-    };
-    if (active < MAX_CONCURRENT) start();
-    else waiting.push(start);
-  });
+// A build queue: at most `maxConcurrent` ffmpeg processes, `maxQueued` waiting;
+// beyond that a task is refused at once ('build queue full').
+function makeQueue(maxConcurrent, maxQueued) {
+  let active = 0;
+  const waiting = [];
+  return function schedule(task) {
+    return new Promise((resolve, reject) => {
+      if (active >= maxConcurrent && waiting.length >= maxQueued) {
+        return reject(new Error('build queue full'));
+      }
+      const start = () => {
+        active++;
+        Promise.resolve()
+          .then(task)
+          .then(resolve, reject)
+          .finally(() => {
+            active--;
+            const next = waiting.shift();
+            if (next) next();
+          });
+      };
+      if (active < maxConcurrent) start();
+      else waiting.push(start);
+    });
+  };
 }
+
+// MP4 teasers: at most MAX_CONCURRENT ffmpeg processes, MAX_QUEUED waiting.
+const schedule = makeQueue(MAX_CONCURRENT, MAX_QUEUED);
 
 /**
  * The outro for this orientation: its probe plus a content hash, so editing or
@@ -801,6 +807,15 @@ function jpegThumbPath(imageUrl) {
 }
 
 const thumbBuilds = new Map();
+// JPEG copies get their own queue, so they never wait behind a teaser and a burst
+// of new image URLs never runs more than a few ffmpeg at once.
+const THUMB_MAX_CONCURRENT = Number(process.env.OG_THUMB_MAX_CONCURRENT) || 2;
+const THUMB_MAX_QUEUED = Number(process.env.OG_THUMB_MAX_QUEUED) || 20;
+const scheduleThumb = makeQueue(THUMB_MAX_CONCURRENT, THUMB_MAX_QUEUED);
+// A source that could not be converted is not tried again for a while.
+const THUMB_FAILURE_MS = 10 * 60 * 1000;
+const THUMB_FAILURES_KEPT = 5000;
+const thumbFailures = new Map(); // key -> retry after (ms)
 
 async function buildThumb(src, final) {
   const tmp = `${final}.${process.pid}.${Date.now()}.tmp`;
@@ -816,7 +831,8 @@ async function buildThumb(src, final) {
   }
 }
 
-async function serveThumb(req, res, url) {
+// `deps` are the tests' seams: the converter and the clock.
+async function serveThumb(req, res, url, { build = buildThumb, now = Date.now } = {}) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return sendStatus(res, 405, { Allow: 'GET, HEAD' });
   const src = url.searchParams.get('u') || '';
   if (!thumbSourceOk(src)) return sendStatus(res, 404);
@@ -827,12 +843,20 @@ async function serveThumb(req, res, url) {
     await fsp.access(final);
     file = final;
   } catch (_) {
+    if ((thumbFailures.get(key) || 0) > now()) return sendStatus(res, 404);
     let p = thumbBuilds.get(key);
     if (!p) {
-      p = buildThumb(src, final).finally(() => thumbBuilds.delete(key));
+      p = scheduleThumb(() => build(src, final))
+        .catch((err) => (err && err.message === 'build queue full' ? 'busy' : null))
+        .finally(() => thumbBuilds.delete(key));
       thumbBuilds.set(key, p);
     }
     file = await p;
+    if (file === 'busy') return sendStatus(res, 503, { 'Retry-After': '30' });
+    if (!file) {
+      if (thumbFailures.size >= THUMB_FAILURES_KEPT) thumbFailures.delete(thumbFailures.keys().next().value);
+      thumbFailures.set(key, now() + THUMB_FAILURE_MS);
+    }
   }
   if (!file) return sendStatus(res, 404);
   return sendFile(req, res, file, 'image/jpeg');
@@ -882,4 +906,4 @@ async function sweep() {
 sweep();
 setInterval(sweep, 3600000).unref();
 
-module.exports = { wantsVideo, ogVideoFor, manifestUrl, isMediaPath, serveMedia, THUMB_PATH, jpegThumbPath, serveThumb };
+module.exports = { wantsVideo, ogVideoFor, manifestUrl, isMediaPath, serveMedia, THUMB_PATH, jpegThumbPath, serveThumb, makeQueue, THUMB_MAX_CONCURRENT, THUMB_MAX_QUEUED };

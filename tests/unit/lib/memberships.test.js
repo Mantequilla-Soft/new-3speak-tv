@@ -20,6 +20,9 @@ vi.mock('../../../src/utils/vscContract', () => ({
 // The session vouch the points server reads (utils/pointsApi.js pointsAuthHeaders).
 const vouch = vi.hoisted(() => ({ fn: null }))
 vi.mock('../../../src/lib/podcastProgress', () => ({ sessionVouch: (...a) => vouch.fn(...a) }))
+// The 15-minute spend vouch from our API (lib/sessionVouch.js), asked for before a spend.
+const spendVouch = vi.hoisted(() => ({ fn: null }))
+vi.mock('../../../src/lib/sessionVouch', () => ({ fetchSessionVouch: (...a) => spendVouch.fn(...a) }))
 
 const M = await import('../../../src/lib/memberships.js')
 const vsc = await import('../../../src/utils/vscContract')
@@ -30,6 +33,7 @@ beforeEach(() => {
   M.forgetMemberships()
   vi.unstubAllGlobals()
   vouch.fn = vi.fn(async (user) => ({ user, signature: 'SIG', timestamp: 7 }))
+  spendVouch.fn = vi.fn(async () => null)
 })
 
 describe('assets and prices', () => {
@@ -234,6 +238,16 @@ describe('points and early access', () => {
     await M.buyPostWithPoints({ user: 'badadib', author: 'creator', permlink: 'v1' })
     expect(fetch.mock.calls[1][0]).toMatch(/\/points\/posts\/buy$/)
     expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({ author: 'creator', permlink: 'v1' })
+  })
+
+  it('pays with the spend vouch when our API gives one', async () => {
+    spendVouch.fn = vi.fn(async (action, user) => ({ user, signature: 'SPEND', timestamp: 9 }))
+    const fetch = vi.fn(async () => json({ ok: true }))
+    vi.stubGlobal('fetch', fetch)
+    expect((await M.joinWithPoints({ user: 'badadib', channel: 'c', offerId: 1, interval: 'monthly' })).ok).toBe(true)
+    expect(spendVouch.fn).toHaveBeenCalledWith('spend', 'badadib', { named: true })
+    expect(fetch.mock.calls[0][1].headers).toMatchObject({ 'X-Points-User': 'badadib', 'X-Points-Signature': 'SPEND', 'X-Points-Timestamp': '9' })
+    expect(fetch).toHaveBeenCalledTimes(1)
   })
 
   it('no session vouch is its own answer, and asks the points server nothing', async () => {

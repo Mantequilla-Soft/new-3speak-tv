@@ -177,7 +177,10 @@ export function recordProgress(user, id, pos, dur) {
 async function loadFromServer(user, query, { timeoutMs } = {}) {
   try {
     const signal = timeoutMs && typeof AbortSignal?.timeout === 'function' ? AbortSignal.timeout(timeoutMs) : undefined;
-    const res = await fetch(`${API}/progress?user=${encodeURIComponent(user)}&${query}`, { signal });
+    // Only the listener may read it: their session vouch goes along as the X-Points-* headers.
+    const v = await sessionVouch(user);
+    const headers = v ? { 'X-Points-User': user, 'X-Points-Signature': v.signature, 'X-Points-Timestamp': String(v.timestamp) } : {};
+    const res = await fetch(`${API}/progress?user=${encodeURIComponent(user)}&${query}`, { signal, headers });
     const data = await res.json();
     if (owner !== user || !data?.progress) return;
     let changed = false;

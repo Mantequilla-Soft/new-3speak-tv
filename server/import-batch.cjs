@@ -737,9 +737,13 @@ async function cancelOnChecker(owner, permlink, sign) {
 }
 
 // What the checker currently says about the user's scheduled posts, by permlink.
-async function checkerStatuses(user) {
+// The list is the owner's own: the checker reads it with their session vouch,
+// `vouch(user)` → { signature, timestamp } | null (deps.sessionVouch).
+async function checkerStatuses(user, vouch) {
   try {
-    const r = await fetch(`${CHECKER_BASE}/scheduled-posts/${encodeURIComponent(user)}?limit=100`, { signal: AbortSignal.timeout(8000) })
+    const v = vouch ? vouch(user) : null
+    const headers = v ? { 'X-Points-User': user, 'X-Points-Signature': v.signature, 'X-Points-Timestamp': String(v.timestamp) } : {}
+    const r = await fetch(`${CHECKER_BASE}/scheduled-posts/${encodeURIComponent(user)}?limit=100`, { headers, signal: AbortSignal.timeout(8000) })
     if (!r.ok) return {}
     const d = await r.json()
     return Object.fromEntries((d.scheduled_posts || []).map((p) => [p.permlink, { status: p.status, lastError: p.lastError || null, postedAt: p.postedAt || null }]))
@@ -759,6 +763,8 @@ async function checkerStatuses(user) {
  *   signScheduledPost({ action, owner, permlink, scheduledOn? }) → { signature, timestamp } | null,
  *   alert({title, color, user, platform, videoId, url, code, message, fields}),
  *   coverFor(sourceId) → { buf, type } | null (kept cover image)
+ *   sessionVouch(user) → { signature, timestamp } | null: the day-long session vouch
+ *     for the signed-in owner, to read their scheduled posts on the checker
  */
 function mountImportBatch(app, deps) {
   const { auth, mw } = deps
@@ -1103,7 +1109,7 @@ function mountImportBatch(app, deps) {
     if (!(await ready)) return res.status(503).json({ error: 'Batch import is unavailable right now' })
     try {
       const mine = batchesOf(user).slice(-5).reverse()
-      const live = mine.some((b) => b.items.some((it) => it.status === 'scheduled')) ? await checkerStatuses(user) : {}
+      const live = mine.some((b) => b.items.some((it) => it.status === 'scheduled')) ? await checkerStatuses(user, deps.sessionVouch) : {}
       res.json({ max: BATCH_MAX, spacingMin: Math.round(POST_SPACING_MS / 60000), granted: await deps.hasPostingGrant(user), audio: audioBatchReady(), batches: mine.map((b) => publicBatch(b, live)) })
     } catch (e) { res.status(500).json({ error: 'Something went wrong' }); console.warn('[import-batch] list:', e.message) }
   })
@@ -1194,7 +1200,7 @@ function mountImportBatch(app, deps) {
       }
     }
     save(b)
-    res.json(publicBatch(b, await checkerStatuses(user)))
+    res.json(publicBatch(b, await checkerStatuses(user, deps.sessionVouch)))
   })
 
   /**
@@ -1234,4 +1240,4 @@ function batchSourcesFor(user) {
   return out
 }
 
-module.exports = { mountImportBatch, batchSourcesFor, embedQuota, quotaWaitUntil, publishQuota, publishWaitUntil, freePublishSlot, scheduleOnFreeTime, holdItem, isHeld, buildPost, buildAudioPost, renderTemplate, renderText, uploadAudio, setAudioThumbnail, audioBatchReady, AUDIO_TYPES, beneficiariesFor, tagsFor, permlinkFor, scheduleOnChecker, cancelOnChecker, mintUploadToken, tusUpload, commissionEncode, snapsContainer }
+module.exports = { mountImportBatch, checkerStatuses, batchSourcesFor, embedQuota, quotaWaitUntil, publishQuota, publishWaitUntil, freePublishSlot, scheduleOnFreeTime, holdItem, isHeld, buildPost, buildAudioPost, renderTemplate, renderText, uploadAudio, setAudioThumbnail, audioBatchReady, AUDIO_TYPES, beneficiariesFor, tagsFor, permlinkFor, scheduleOnChecker, cancelOnChecker, mintUploadToken, tusUpload, commissionEncode, snapsContainer }

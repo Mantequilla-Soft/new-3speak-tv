@@ -3,6 +3,7 @@ import axios from 'axios';
 import { toastIn } from '../../utils/toast';
 import { useAppStore } from '../../lib/store';
 import { CHECKER_API_KEY } from '../../utils/config';
+import { ownDataHeaders } from '../../utils/ownDataHeaders';
 import { getMinMaxDates, formatDateTimeLocal } from '../../utils/schedulingHelpers';
 import ScheduleCalendar, { ScheduleManualDate } from './ScheduleCalendar';
 import PremiereSwitch from '../Premiere/PremiereSwitch';
@@ -147,10 +148,12 @@ export default function ScheduledPostEditor({ permlink, onClose, onSaved, onCanc
   useEffect(() => {
     if (!user || !permlink) return;
     setLoading(true);
-    axios
-      .get(`${CHECKER_BASE.replace(/\/$/, '')}/scheduled-posts/${encodeURIComponent(user)}`, {
+    // The owner's own list: it goes with their session vouch.
+    ownDataHeaders(user)
+      .then((headers) => axios.get(`${CHECKER_BASE.replace(/\/$/, '')}/scheduled-posts/${encodeURIComponent(user)}`, {
         params: { status: 'scheduled', limit: 100 },
-      })
+        headers,
+      }))
       .then((res) => {
         const found = (res.data?.scheduled_posts || []).find((p) => p.permlink === permlink);
         if (!found) {

@@ -10,9 +10,12 @@ vi.mock('../../../src/utils/config', () => ({
   IMAGE_UPLOAD_KEY: 'static-key',
   EMBED_API_KEY: 'embed-key',
 }))
+const provider = vi.hoisted(() => ({ current: 'keychain' }))
 vi.mock('../../../src/hive-api/aioha', () => ({
   signMessageWithAioha: vi.fn(async () => ({ result: 'SIG123' })),
   isLoggedIn: vi.fn(() => true),
+  getCurrentProvider: () => provider.current,
+  Providers: { HiveSigner: 'hivesigner', Keychain: 'keychain' },
 }))
 vi.mock('@aioha/aioha', () => ({ KeyTypes: { Posting: 'posting' } }))
 
@@ -59,9 +62,23 @@ describe('uploadThumbnail', () => {
     const [, init] = fetchMock.mock.calls[0]
     expect(init).toMatchObject({
       method: 'POST',
-      headers: { 'Content-Type': 'image/png', 'X-API-Key': 'embed-key' },
+      headers: { 'Content-Type': 'image/png', 'X-API-Key': 'embed-key', 'X-Hive-User': 'alice' },
+      credentials: 'include',
       body: file,
     })
+    expect(init.headers.Authorization).toBeUndefined()
+  })
+
+  it('sends the login along: the HiveSigner token as a Bearer, and no account name when none is given', async () => {
+    provider.current = 'hivesigner'
+    localStorage.setItem('hivesignerToken', 'hs-token')
+    await uploadThumbnail(image())
+    const [, init] = fetchMock.mock.calls[0]
+    expect(init.headers.Authorization).toBe('Bearer hs-token')
+    expect(init.headers['X-Hive-User']).toBeUndefined()
+    expect(init.credentials).toBe('include')
+    localStorage.removeItem('hivesignerToken')
+    provider.current = 'keychain'
   })
 
   it('labels a file with no type as octet-stream', async () => {

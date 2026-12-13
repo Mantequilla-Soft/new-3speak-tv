@@ -4,7 +4,8 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Progress, StepList } from '../v2/ui';
 import { Icon } from '../v2/Icon';
 import { generateVideoThumbnailsAt } from '../../utils/videoThumbnails';
-import { getEditorUrl, STT_WS_URL, EMBED_API_KEY, sttEnabledFor, storiesEnabledFor, PLAYLISTS_READ_URL } from '../../utils/config';
+import { getEditorUrl, STT_WS_URL, sttEnabledFor, storiesEnabledFor, PLAYLISTS_READ_URL } from '../../utils/config';
+import { getSttToken } from '../../utils/sttClient';
 import { useAppStore } from '../../lib/store';
 import { useEmbedUpload } from '../../context/EmbedUploadContext';
 import { usePremiumStatus } from '../../hooks/usePremiumStatus';
@@ -429,15 +430,12 @@ function EditorModal({ isOpen, onClose, videoUrl, videoName, videoType, clipStar
       let models = [];
       if (sttEnabledFor(userRef.current)) {
         const [tok, langs] = await Promise.all([
-          fetch('/api/stt-token', {
-            credentials: 'include',
-            headers: EMBED_API_KEY ? { 'X-API-Key': EMBED_API_KEY } : {},
-          }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+          getSttToken({ user: userRef.current || undefined, purpose: 'editor' }),
           fetch('/api/stt-langs').then((r) => (r.ok ? r.json() : null)).catch(() => null),
         ]);
-        if (tok?.token) {
+        if (tok) {
           url = STT_WS_URL;
-          token = tok.token;
+          token = tok;
           models = Array.isArray(langs?.models) ? langs.models : [];
         }
       }

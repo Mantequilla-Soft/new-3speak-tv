@@ -1802,7 +1802,7 @@ function BrandPanel({ reference, account, productName, initialLogoUrl, initialSl
     if (!file) return;
     setBusy(true); setError(null);
     try {
-      const res = await uploadLogo({ file, reference });
+      const res = await uploadLogo({ file, reference, account });
       setLogoUrl(res.logoUrl);
       toast.success(t('ads.brand.logoSaved'));
     } catch (err) {
@@ -1816,7 +1816,7 @@ function BrandPanel({ reference, account, productName, initialLogoUrl, initialSl
   async function onSaveSlogan() {
     setBusy(true); setError(null);
     try {
-      const res = await saveBranding({ reference, slogan: slogan.trim() });
+      const res = await saveBranding({ reference, account, slogan: slogan.trim() });
       setSavedSlogan(res.slogan || '');
       toast.success(t('ads.brand.sloganSaved'));
     } catch (err) {
@@ -3078,6 +3078,11 @@ export default function Advertise({ openLoginModal }) {
         rememberReference(hiveAccount, err.body.reference);
         setRefsVersion((v) => v + 1);
         setReceipt({ reference: err.body.reference, status: err.body.status, message: err.message, hiveAccount });
+        toast.info(err.message);
+      } else if (err.status === 409) {
+        // Already applied, but the reference is only told to the account's own
+        // session: "Your applications" reads it back the signed way.
+        setRefsVersion((v) => v + 1);
         toast.info(err.message);
       } else {
         toast.error(err.message || t('ads.apply.registerFailed'));

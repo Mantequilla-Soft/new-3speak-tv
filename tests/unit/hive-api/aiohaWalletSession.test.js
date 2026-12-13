@@ -20,7 +20,7 @@ vi.mock('../../../src/utils/hiveNode.js', () => ({
 
 const {
   establishWalletSession, syncWalletSession, endWalletSession, broadcastViaThreespeak,
-  setHiveAuthCallbacks, KeyTypes,
+  setHiveAuthCallbacks, KeyTypes, sessionFromLogin, ensureServerSession,
 } = await import('../../../src/hive-api/aioha.js')
 
 const URL = {
@@ -263,6 +263,91 @@ describe('keeping the server session on the account signed in now', () => {
     const api = fakeApi(routes)
     await expect(syncWalletSession()).resolves.toBe(false)
     expect(urlsFetched(api)).toEqual([URL.status])
+  })
+})
+
+// The login window has the wallet sign one of our API's login challenges as its
+// login message (App.jsx), so the login itself opens the session: no second prompt.
+// Each test uses its own account: a session seen is remembered for 10 minutes.
+describe('the login signature opens the server session', () => {
+  const login = (username, provider = Providers.Keychain, result = 'LOGIN-SIG') => ({ success: true, username, provider, result })
+
+  it('sends the login signature with the challenge it signed', async () => {
+    const api = fakeApi({ [URL.login]: ok({ success: true, username: 'carla' }) })
+    await expect(sessionFromLogin(login('Carla'), ['3speak-login:*:1:a:m'])).resolves.toBe(true)
+    expect(requestsTo(api, URL.login)[0]).toMatchObject({
+      method: 'POST', credentials: 'include',
+      body: { username: 'carla', challenge: '3speak-login:*:1:a:m', signature: 'LOGIN-SIG' },
+    })
+    expect(wallet.signMessage).not.toHaveBeenCalled()
+  })
+
+  it('tries the newer challenges first and stops at the one that works', async () => {
+    const api = fakeApi({ [URL.login]: [fail(401), ok({ success: true })] })
+    await expect(sessionFromLogin(login('dora'), ['3speak-login:*:3:c:m', '3speak-login:*:2:b:m', '3speak-login:*:1:a:m'])).resolves.toBe(true)
+    expect(requestsTo(api, URL.login).map((r) => r.body.challenge)).toEqual(['3speak-login:*:3:c:m', '3speak-login:*:2:b:m'])
+  })
+
+  it('a login that signed no challenge of ours (API down when it opened) sends nothing', async () => {
+    const api = fakeApi({})
+    await expect(sessionFromLogin(login('emil'), [])).resolves.toBe(false)
+    await expect(sessionFromLogin(login('emil'), ['1734100000000'])).resolves.toBe(false)
+    await expect(sessionFromLogin(login('emil', Providers.Keychain, null), ['3speak-login:*:1:a:m'])).resolves.toBe(false)
+    expect(api).not.toHaveBeenCalled()
+  })
+
+  it('HiveSigner trades its token instead; Butter Auth and a failed login do nothing', async () => {
+    signedInAs(Providers.HiveSigner, 'fritz')
+    localStorage.setItem('hivesignerToken', 'hs-token')
+    const api = fakeApi({ [URL.hivesigner]: ok({}) })
+    await expect(sessionFromLogin(login('fritz', Providers.HiveSigner, undefined), [])).resolves.toBe(true)
+    expect(urlsFetched(api)).toEqual([URL.hivesigner])
+    await expect(sessionFromLogin({ success: false, error: 'closed' }, ['3speak-login:*:1:a:m'])).resolves.toBe(false)
+    localStorage.setItem('manteauth_login', 'true')
+    await expect(sessionFromLogin(login('fritz'), ['3speak-login:*:1:a:m'])).resolves.toBe(false)
+    expect(urlsFetched(api)).toEqual([URL.hivesigner])
+  })
+})
+
+// Before an owner proof or a points spend: is there a session on our API for this
+// account, and if not, open one (with a wallet prompt only when asked to).
+describe('making sure the server session is there', () => {
+  it('a session for this account: yes, and remembered for a while', async () => {
+    signedInAs(Providers.Keychain, 'gina')
+    const api = fakeApi({ [URL.status]: ok({ user: 'gina' }) })
+    await expect(ensureServerSession('Gina')).resolves.toBe(true)
+    await expect(ensureServerSession('gina')).resolves.toBe(true)
+    expect(urlsFetched(api)).toEqual([URL.status])
+  })
+
+  it('none: no wallet prompt unless interactive, then one sign-in', async () => {
+    signedInAs(Providers.Keychain, 'hugo')
+    wallet.signMessage.mockResolvedValue({ success: true, result: 'SIG' })
+    const api = fakeApi({ [URL.status]: ok({ user: null }), ...signInRoutes })
+    await expect(ensureServerSession('hugo')).resolves.toBe(false)
+    expect(wallet.signMessage).not.toHaveBeenCalled()
+    await expect(ensureServerSession('hugo', { interactive: true })).resolves.toBe(true)
+    expect(wallet.signMessage).toHaveBeenCalledTimes(1)
+    expect(urlsFetched(api)).toEqual([URL.status, URL.status, URL.challenge, URL.login])
+  })
+
+  it('a session for another account is logged out first', async () => {
+    signedInAs(Providers.Keychain, 'ida')
+    wallet.signMessage.mockResolvedValue({ success: true, result: 'SIG' })
+    const api = fakeApi({ [URL.status]: ok({ user: 'bob' }), [URL.logout]: ok({}), ...signInRoutes })
+    await expect(ensureServerSession('ida', { interactive: true })).resolves.toBe(true)
+    expect(urlsFetched(api)).toEqual([URL.status, URL.logout, URL.challenge, URL.login])
+  })
+
+  it('HiveSigner opens one without asking; Butter Auth always has one', async () => {
+    signedInAs(Providers.HiveSigner, 'jonas')
+    localStorage.setItem('hivesignerToken', 'hs-token')
+    const api = fakeApi({ [URL.status]: ok({}), [URL.hivesigner]: ok({}) })
+    await expect(ensureServerSession('jonas')).resolves.toBe(true)
+    expect(urlsFetched(api)).toEqual([URL.status, URL.hivesigner])
+    localStorage.setItem('manteauth_login', 'true')
+    await expect(ensureServerSession('kim')).resolves.toBe(true)
+    expect(urlsFetched(api)).toEqual([URL.status, URL.hivesigner])
   })
 })
 

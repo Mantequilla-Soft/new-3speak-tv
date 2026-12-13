@@ -7,9 +7,8 @@
   "heldUntil": "Tunahifadhi upakiaji wako hadi {{date}}.",
   "nostrHint": "Ingia kwa ufunguo ule ule wa Nostr uliotumia kupakia.",
   "linkOnly": "Akaunti mpya hazipatikani kwa tovuti hii kwa sasa. Unaweza kuunganisha akaunti ya Hive uliyonayo tayari.",
-  "consent": "Ninaelewa kwamba video zangu zinakuwa machapisho ya umma kwenye Hive na zinabaki huko. Kufuta chapisho la asili kwenye {{source}} hakuziondoi kwenye Hive.",
+  "consent": "Kwa kuendelea, unakubali kwamba video zako zinakuwa machapisho ya umma kwenye Hive na zinabaki huko. Kufuta chapisho la asili kwenye {{source}} hakuziondoi kwenye Hive.",
   "continue": "Endelea",
-  "working": "Tunaunganisha akaunti yako…",
   "alreadyLinked": "Utambulisho huu tayari umeunganishwa na akaunti ya Hive. Upakiaji wako unachapishwa kupitia akaunti hiyo.",
   "done": "Imekamilika! Video yako inachakatwa na itachapishwa kama @{{account}}.",
   "doneNoUpload": "Imekamilika! Utambulisho wako sasa umeunganishwa na @{{account}}. Upakiaji wako unaofuata utachapishwa mara moja.",
@@ -19,6 +18,44 @@
     "keyMismatch": "Umeingia kwa ufunguo tofauti wa Nostr na ule uliotumia kupakia. Ingia tena kwa ufunguo ule ule.",
     "noAccount": "Bado huna akaunti ya Hive. Fungua moja kwenye dirisha la kuingia, kisha ufungue kiungo hiki tena.",
     "identityLinked": "Utambulisho huu tayari umeunganishwa na akaunti nyingine ya Hive.",
-    "generic": "Hitilafu fulani imetokea. Tafadhali jaribu tena."
+    "generic": "Hitilafu fulani imetokea. Tafadhali jaribu tena.",
+    "notNostr": "Uliingia bila ufunguo wako wa Nostr. Jaribu tena, na kama Butter Auth itapendekeza kuendelea na kuingia kwako kwa sasa, chagua \"Tumia utambulisho mwingine\" kisha uingie kwa Nostr."
+  },
+  "connect": {
+    "title": "Chapisha video zako za Nostr kwenye 3Speak",
+    "intro": "Unganisha ufunguo wako wa Nostr mara moja. Baada ya hapo, video unazopakia kutoka kwenye programu yako ya Nostr zitaonekana kwenye 3Speak zenyewe.",
+    "step1": "Ingia kwa ufunguo wako wa Nostr.",
+    "step2": "Mgeni kwenye 3Speak? Ikiwa ufunguo wako unatimiza masharti (tazama hapa chini), tunaunda akaunti yako ya Hive ya bure katika hatua hiyo hiyo.",
+    "step3": "Kwenye programu yako ya Nostr, ongeza anwani hii kama seva ya kwanza ya midia na upakie kama kawaida:",
+    "button": "Ingia kwa Nostr",
+    "opening": "Inafungua kuingia…",
+    "signerHint": "Kwenye simu, ingia kwa programu ya kusaini kama Amber au nsec.app. Kwenye kompyuta, kiendelezi cha Nostr kama Alby au nos2x pia kinafanya kazi.",
+    "copy": "Nakili",
+    "copied": "Imenakiliwa!",
+    "doneTitle": "Kila kitu kiko tayari!",
+    "done": "Ufunguo wako wa Nostr sasa umeunganishwa na @{{account}}.",
+    "released": "Video ulizopakia awali zinachapishwa kwenye 3Speak sasa.",
+    "openChannel": "Fungua chaneli yako",
+    "tryAgain": "Jaribu tena"
+  },
+  "reqs": {
+    "title": "Nani anapata akaunti ya Hive bure?",
+    "intro": "Chaneli yako ya 3Speak ni akaunti ya Hive. Tunaiunda bure ufunguo wako wa Nostr unapoonyesha kuna mtu halisi nyuma yake:",
+    "followers": "Angalau watu {{n}} kutoka mduara unaoaminika wa Nostr wanakufuata.",
+    "followersAny": "Watu wa kutosha kutoka mduara unaoaminika wa Nostr wanakufuata.",
+    "age": "Mtu kutoka mduara huo alijibu, alipenda au alituma zap kwenye moja ya machapisho yako angalau siku {{days}} zilizopita.",
+    "ageAny": "Mtu kutoka mduara huo alijibu, alipenda au alituma zap kwenye moja ya machapisho yako ya zamani.",
+    "reports": "Hakuna mtu kutoka mduara huo aliyeripoti ufunguo wako kama taka.",
+    "circle": "Mduara unaoaminika ni makumi ya maelfu ya akaunti za Nostr zilizoimarika, zilizopatikana kupitia watu wanaofuatwa na wasanidi na programu za Nostr zinazojulikana. Huzuia roboti kujikusanyia akaunti za bure.",
+    "warmup": "Bado hujafika? Bado unaweza kuingia. Unaanza kwenye maandalizi ukiwa na jina la 3Speak, na unaweza kuunda akaunti yako ya Hive pindi ufunguo wako utakapotimiza masharti. Hadi wakati huo, 3Speak haiwezi kuchapisha video unazopakia kutoka programu yako ya Nostr.",
+    "linkExisting": "Tayari una akaunti ya Hive? Iunganishe na ufunguo wako wa Nostr kwenye butrauth.com, na hakuna kati ya haya kinachokuhusu.",
+    "none": "Akaunti za Hive za bure kwa funguo za Nostr zimesitishwa kwa sasa. Bado unaweza kuunganisha akaunti ya Hive uliyonayo na ufunguo wako wa Nostr kwenye butrauth.com."
+  },
+  "warmup": {
+    "title": "Kwa sasa uko kwenye maandalizi",
+    "text": "Umeingia kwenye 3Speak ukiwa na jina la kuanzia, lakini ufunguo wako wa Nostr bado haujatimiza masharti ya akaunti ya Hive ya bure. Hadi utakapokuwa nayo, 3Speak haiwezi kuchapisha video unazopakia kutoka programu yako ya Nostr.",
+    "later": "Pindi ufunguo wako utakapotimiza masharti, au ukishaunganisha akaunti ya Hive uliyonayo, rudi hapa na uingie tena ili kuunganisha ufunguo wako.",
+    "explore": "Tembelea 3Speak",
+    "signInAgain": "Ingia tena"
   }
 }

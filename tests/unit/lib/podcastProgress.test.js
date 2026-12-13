@@ -272,6 +272,13 @@ describe('progress from other devices', () => {
     expect(url).toBe('https://checker.example/podcasts/progress?user=alice&ids=a,b,c,d')
   })
 
+  it('reads with the listener\'s session vouch (the checker shows progress to its listener only)', async () => {
+    routes['https://checker.example/podcasts/progress?'] = reply(200, { progress: {} })
+    await pp.loadProgressFor('alice', ['a'])
+    const [, init] = callsTo('https://checker.example/podcasts/progress?')[0]
+    expect(init.headers).toEqual({ 'X-Points-User': 'alice', 'X-Points-Signature': 'SIG', 'X-Points-Timestamp': String(NOW) })
+  })
+
   it('asks in chunks of 150 ids', async () => {
     routes['https://checker.example/podcasts/progress?'] = reply(200, { progress: {} })
     await pp.loadProgressFor('alice', Array.from({ length: 320 }, (_, i) => `e${i}`))

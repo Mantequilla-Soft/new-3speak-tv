@@ -32,8 +32,8 @@ export async function buyShopItem({ user, item, fields = {}, sign, onPending }) 
  * requests, the streak, cosmetics you wear). Resolves the JSON body, or throws
  * an Error with the server's message.
  */
-export function pointsSessionFetch({ user, path, method = 'GET', body }) {
-  return pointsAuthedFetch({ user, path, method, body });
+export function pointsSessionFetch({ user, path, method = 'GET', body, signIn = false, spend = false }) {
+  return pointsAuthedFetch({ user, path, method, body, signIn, spend });
 }
 
 /**

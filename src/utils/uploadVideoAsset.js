@@ -45,7 +45,7 @@ export async function uploadVideoAsset(file, { owner, duration = 0, onProgress, 
   try { onEndpoint?.(hostLabel(base || uploadUrl)); } catch { /* display only */ }
 
   let embedUrl = '';
-  const proofMeta = await uploadProofMetadata(owner);
+  const proofMeta = await uploadProofMetadata(owner, { establish: true });
   await new Promise((resolve, reject) => {
     const upload = new tus.Upload(file, {
       endpoint: uploadUrl,

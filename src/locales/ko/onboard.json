@@ -7,9 +7,8 @@
   "heldUntil": "업로드는 {{date}}까지 보관돼요.",
   "nostrHint": "업로드할 때 사용한 Nostr 키로 로그인하세요.",
   "linkOnly": "지금은 이 사이트에서 새 계정을 만들 수 없어요. 이미 있는 Hive 계정을 연결할 수 있어요.",
-  "consent": "내 동영상이 Hive의 공개 게시물이 되어 그곳에 남는다는 것을 이해합니다. {{source}}에서 원본 게시물을 삭제해도 Hive에서는 삭제되지 않습니다.",
+  "consent": "계속하면 동영상이 Hive의 공개 게시물이 되어 그곳에 남는다는 데 동의하게 됩니다. {{source}}에서 원본 게시물을 삭제해도 Hive에서는 삭제되지 않습니다.",
   "continue": "계속",
-  "working": "계정을 연결하는 중…",
   "alreadyLinked": "이 ID는 이미 Hive 계정에 연결되어 있어요. 업로드는 그 계정으로 게시돼요.",
   "done": "완료! 동영상을 처리하고 있으며 @{{account}} 계정으로 게시돼요.",
   "doneNoUpload": "완료! 이제 ID가 @{{account}} 계정에 연결되었어요. 다음 업로드부터는 바로 게시돼요.",
@@ -19,6 +18,44 @@
     "keyMismatch": "업로드할 때와 다른 Nostr 키로 로그인했어요. 같은 키로 다시 로그인하세요.",
     "noAccount": "아직 Hive 계정이 없어요. 로그인 창에서 계정을 만든 다음 이 링크를 다시 여세요.",
     "identityLinked": "이 ID는 이미 다른 Hive 계정에 연결되어 있어요.",
-    "generic": "문제가 발생했어요. 다시 시도해 주세요."
+    "generic": "문제가 발생했어요. 다시 시도해 주세요.",
+    "notNostr": "Nostr 키 없이 로그인했습니다. 다시 시도하고, Butter Auth가 현재 로그인으로 계속하라고 하면 '다른 신원 사용'을 선택한 뒤 Nostr로 로그인하세요."
+  },
+  "connect": {
+    "title": "Nostr 동영상을 3Speak에 게시하세요",
+    "intro": "Nostr 키를 한 번만 연결하세요. 그 후 Nostr 앱에서 업로드한 동영상이 자동으로 3Speak에 올라갑니다.",
+    "step1": "Nostr 키로 로그인합니다.",
+    "step2": "3Speak가 처음인가요? 키가 조건을 충족하면(아래 참고) 같은 단계에서 무료 Hive 계정을 만들어 드려요.",
+    "step3": "Nostr 앱에서 이 주소를 첫 번째 미디어 서버로 추가하고 평소처럼 업로드하세요:",
+    "button": "Nostr로 로그인",
+    "opening": "로그인 화면을 여는 중…",
+    "signerHint": "휴대폰에서는 Amber나 nsec.app 같은 서명 앱으로 로그인하세요. 컴퓨터에서는 Alby나 nos2x 같은 Nostr 확장 프로그램도 쓸 수 있어요.",
+    "copy": "복사",
+    "copied": "복사했습니다!",
+    "doneTitle": "모두 준비됐어요!",
+    "done": "이제 Nostr 키가 @{{account}}에 연결되었습니다.",
+    "released": "이전에 업로드한 동영상을 지금 3Speak에 게시하고 있습니다.",
+    "openChannel": "내 채널 열기",
+    "tryAgain": "다시 시도"
+  },
+  "reqs": {
+    "title": "누가 무료 Hive 계정을 받나요?",
+    "intro": "3Speak 채널은 Hive 계정이에요. Nostr 키 뒤에 실제 사람이 있다는 게 보이면 무료로 만들어 드려요:",
+    "followers": "신뢰할 수 있는 Nostr 서클에서 {{n}}명 이상이 회원님을 팔로우해요.",
+    "followersAny": "신뢰할 수 있는 Nostr 서클에서 충분한 사람이 회원님을 팔로우해요.",
+    "age": "그 서클의 누군가가 {{days}}일 이상 전에 회원님의 게시물에 답글, 좋아요 또는 zap을 보냈어요.",
+    "ageAny": "그 서클의 누군가가 회원님의 예전 게시물에 답글, 좋아요 또는 zap을 보냈어요.",
+    "reports": "그 서클의 누구도 회원님의 키를 스팸으로 신고하지 않았어요.",
+    "circle": "신뢰할 수 있는 서클은 잘 알려진 Nostr 개발자와 앱이 팔로우하는 사람들을 따라 찾은, 자리 잡은 Nostr 계정 수만 개예요. 봇이 무료 계정을 쓸어 가지 못하게 막아요.",
+    "warmup": "아직 조건이 안 되나요? 그래도 로그인할 수 있어요. 3Speak 이름으로 워밍업부터 시작하고, 키가 조건을 충족하면 Hive 계정을 만들 수 있어요. 그때까지는 Nostr 앱에서 올린 동영상을 3Speak에 게시할 수 없어요.",
+    "linkExisting": "이미 Hive 계정이 있나요? butrauth.com에서 Nostr 키에 연결하면 이 조건은 적용되지 않아요.",
+    "none": "Nostr 키용 무료 Hive 계정은 지금 일시 중지됐어요. 이미 가진 Hive 계정을 butrauth.com에서 Nostr 키에 연결할 수는 있어요."
+  },
+  "warmup": {
+    "title": "지금은 워밍업 중이에요",
+    "text": "시작용 이름으로 3Speak에 로그인했지만, 회원님의 Nostr 키는 아직 무료 Hive 계정 조건을 충족하지 않아요. 계정이 생기기 전까지는 Nostr 앱에서 올린 동영상을 3Speak에 게시할 수 없어요.",
+    "later": "키가 조건을 충족하거나 이미 가진 Hive 계정을 연결했다면, 여기로 돌아와 다시 로그인해서 키를 연결하세요.",
+    "explore": "3Speak 둘러보기",
+    "signInAgain": "다시 로그인"
   }
 }

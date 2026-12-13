@@ -9,6 +9,7 @@ import { useAppStore } from '../../lib/store';
 import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
 import { fetchDrafts } from '../../utils/scheduledPosts';
 import { MY_VIDEOS_URL } from '../../utils/config';
+import { ownDataHeaders } from '../../utils/ownDataHeaders';
 import { useTranslation } from 'react-i18next';
 import { fetchCreatorOverview } from '../../lib/creatorStats';
 import { Button, EmptyState } from '../v2/ui';
@@ -30,9 +31,12 @@ const showTabOf = (search) => {
 
 // How many of the studio's rows each filter tab holds (the my-videos API's own
 // count, read with limit=1). Scheduled posts also come from the checker list.
+// The owner's own view, so it goes with their session vouch (ownDataHeaders).
 async function fetchStatusCounts(user) {
+  const headers = await ownDataHeaders(user);
   const one = (status) => axios.get(`${MY_VIDEOS_URL}/api/my-videos`, {
     params: { username: user, limit: 1, offset: 0, status, include_unlisted: 1 },
+    headers,
   }).then((r) => Number(r.data?.data?.total) || 0);
   const [all, uploaded, published, scheduled, failed] = await Promise.all(
     ['all', 'uploaded', 'published', 'scheduled', 'publish_manual'].map(one),
@@ -103,8 +107,10 @@ const DraftStudio = () => {
           sort: 'newest',
           include_unlisted: 1, // owner's manage view: include unlisted so they can be edited/re-listed
         },
+        // The owner's own view: the checker shows it only with their session vouch.
         headers: {
           'Content-Type': 'application/json',
+          ...(await ownDataHeaders(user)),
         },
       });
 
@@ -142,7 +148,7 @@ const DraftStudio = () => {
     queryFn: async () => {
       const res = await axios.get(
         `${CHECKER_BASE.replace(/\/$/, '')}/scheduled-posts/${encodeURIComponent(user)}`,
-        { params: { status: 'scheduled', limit: 100 } },
+        { params: { status: 'scheduled', limit: 100 }, headers: await ownDataHeaders(user) },
       );
       return Array.isArray(res.data?.scheduled_posts) ? res.data.scheduled_posts : [];
     },

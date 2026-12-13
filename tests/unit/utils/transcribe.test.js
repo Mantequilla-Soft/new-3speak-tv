@@ -205,7 +205,7 @@ describe('streaming', () => {
       durationSec: 0.5, WebSocketImpl: FakeSocket, idleMs: 40, onProgress: (p) => progress.push(p),
     })
     expect(out).toEqual(['Welcome to the show.'])
-    expect(globalThis.fetch).toHaveBeenCalledWith('/api/stt-token', expect.anything())
+    expect(globalThis.fetch).toHaveBeenCalledWith('/api/stt-token?for=transcript', expect.anything())
     expect(sockets[0].url).toContain('token=123.abc')
     expect(progress[0].phase).toBe('decoding')
     expect(progress.some((p) => p.phase === 'listening')).toBe(true)

@@ -17,6 +17,7 @@ import {
 } from '../hive-api/aioha';
 import { CHECKER_URL, EMBED_API_KEY, EMBED_API_URL } from '../utils/config';
 import { uploadThumbnail } from '../utils/uploadThumbnail';
+import { ownDataHeaders } from '../utils/ownDataHeaders';
 import { t } from '../i18n';
 
 // preview-3speak's own backend — same base aioha and the chat client use.
@@ -59,10 +60,12 @@ export async function fetchInventory() {
   return readJson(await fetch(`${BASE}/inventory`));
 }
 
+// The applying account's session vouch goes along: the checker tells a pending
+// application's reference (409) only to that account.
 export async function submitApplication(payload) {
   return readJson(await fetch(`${BASE}/apply`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...(await ownDataHeaders(payload?.hiveAccount)) },
     body: JSON.stringify(payload),
   }));
 }
@@ -827,15 +830,16 @@ export const SLOGAN_MAX = 50;
  * Save the logo and slogan the disclosure overlay draws while the ad plays.
  *
  * Fields left `undefined` are not touched, so saving a slogan cannot wipe a logo
- * nobody mentioned. Pass an empty string to clear one deliberately.
+ * nobody mentioned. Pass an empty string to clear one deliberately. `account`
+ * is the product's account, whose session vouch the checker asks for.
  */
-export async function saveBranding({ reference, logoUrl, slogan }) {
+export async function saveBranding({ reference, account, logoUrl, slogan }) {
   const body = { reference };
   if (logoUrl !== undefined) body.logoUrl = logoUrl;
   if (slogan !== undefined) body.slogan = slogan;
   return readJson(await fetch(`${BASE}/branding`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...(await ownDataHeaders(account)) },
     body: JSON.stringify(body),
   }));
 }
@@ -849,10 +853,10 @@ export async function saveBranding({ reference, logoUrl, slogan }) {
  * Unlike an image asset this is NOT registered as a creative: it identifies the
  * advertiser rather than being something that could ever play.
  */
-export async function uploadLogo({ file, reference }) {
+export async function uploadLogo({ file, reference, account }) {
   const url = await uploadThumbnail(file, null, { preferStatic: true });
   if (!url) throw new Error(t('ads.errors.logoUploadFailed'));
-  return saveBranding({ reference, logoUrl: url });
+  return saveBranding({ reference, account, logoUrl: url });
 }
 
 export async function uploadCreative({ file, account, reference, durationSeconds }) {

@@ -9,6 +9,9 @@ vi.mock('../../../src/lib/podcastProgress', () => ({ sessionVouch: (...a) => vou
 // A wallet sign-in (hive-api/aioha establishWalletSession), when no vouch could be had.
 const wallet = vi.hoisted(() => ({ signIn: vi.fn(async () => false) }))
 vi.mock('../../../src/hive-api/aioha', () => ({ establishWalletSession: (...a) => wallet.signIn(...a) }))
+// The 15-minute spend vouch from our API (lib/sessionVouch.js): none unless a test gives one.
+const spendVouch = vi.hoisted(() => ({ fn: async () => null }))
+vi.mock('../../../src/lib/sessionVouch', () => ({ fetchSessionVouch: (...a) => spendVouch.fn(...a) }))
 // The "can take up to a minute" note on the slow path (owner 2026-12-02).
 const toasts = vi.hoisted(() => ({ message: vi.fn(), dismiss: vi.fn() }))
 vi.mock('../../../src/utils/toast', () => ({ toastIn: () => toasts }))
@@ -215,6 +218,60 @@ describe('spendPointsAs', () => {
     expect(wallet.signIn).toHaveBeenCalledWith('badadib')
     expect(await spendPointsAs({ user: '', path: '/points/transfer', body: {} })).toEqual({ ok: false, code: 'session' })
     expect(f).not.toHaveBeenCalled()
+  })
+
+  it('sends the spend vouch when our API gives one, never the day-long vouch', async () => {
+    const asked = []
+    spendVouch.fn = async (action, user, opts) => { asked.push([action, user, opts]); return { user, signature: 'SPEND', timestamp: 9 } }
+    vouch.fn = vi.fn(async () => { throw new Error('the day-long vouch was asked for') })
+    const f = fetchQueue(answer(200, { balance: 1 }))
+    const out = await spendPointsAs({ user: 'badadib', path: '/points/transfer', body: { to: 'tibfox', amount: 5 } })
+    expect(out).toEqual({ ok: true, body: { balance: 1 } })
+    expect(asked).toEqual([['spend', 'badadib', { named: true }]])
+    expect(f.mock.calls[0][1].headers).toEqual({ 'Content-Type': 'application/json', 'X-Points-User': 'badadib', 'X-Points-Signature': 'SPEND', 'X-Points-Timestamp': '9' })
+    spendVouch.fn = async () => null
+  })
+
+  it('a points server that refuses the spend vouch (401) gets the spend once more with the day-long vouch', async () => {
+    spendVouch.fn = async (action, user) => ({ user, signature: 'SPEND', timestamp: 9 })
+    vouch.fn = async (user) => ({ user, signature: 'SIG', timestamp: 7 })
+    const f = fetchQueue(answer(401, { message: 'Who are you?' }), answer(200, { balance: 4 }))
+    expect(await spendPointsAs({ user: 'badadib', path: '/points/transfer', body: { to: 'tibfox', amount: 1 } })).toEqual({ ok: true, body: { balance: 4 } })
+    expect(f.mock.calls.map((c) => c[1].headers['X-Points-Signature'])).toEqual(['SPEND', 'SIG'])
+    expect(f.mock.calls[1][1].body).toBe(f.mock.calls[0][1].body)
+    spendVouch.fn = async () => null
+  })
+
+  it('a pending spend is followed with the day-long vouch (a read)', async () => {
+    spendVouch.fn = async (action, user) => ({ user, signature: 'SPEND', timestamp: 9 })
+    vouch.fn = async (user) => ({ user, signature: 'SIG', timestamp: 7 })
+    const f = fetchQueue(answer(202, { pending: true, spendId: 's1' }), answer(200, { status: 'ok', balance: 5 }))
+    expect(await spendPointsAs({ user: 'badadib', path: '/points/shop/buy', body: { item: 'x' } })).toEqual({ ok: true, body: { status: 'ok', balance: 5 } })
+    expect(f.mock.calls[0][1].headers['X-Points-Signature']).toBe('SPEND')
+    expect(f.mock.calls[1][0]).toMatch(/\/points\/spends\/s1$/)
+    expect(f.mock.calls[1][1].headers['X-Points-Signature']).toBe('SIG')
+    spendVouch.fn = async () => null
+  }, 10000)
+
+  it('sent with the day-long vouch already, a 401 is the answer (code spend_proof)', async () => {
+    vouch.fn = async (user) => ({ user, signature: 'SIG', timestamp: 7 })
+    const f = fetchQueue(answer(401, { message: 'Please confirm it is you again.', code: 'spend_proof' }))
+    expect(await spendPointsAs({ user: 'badadib', path: '/points/transfer', body: {} }))
+      .toEqual({ ok: false, code: 'spend_proof', message: 'Please confirm it is you again.' })
+    expect(f).toHaveBeenCalledTimes(1)
+  })
+
+  it('no server session: the wallet signs in once, then the spend vouch goes', async () => {
+    let session = false
+    spendVouch.fn = async (action, user) => (session ? { user, signature: 'SPEND', timestamp: 9 } : null)
+    vouch.fn = async () => null
+    wallet.signIn.mockClear()
+    wallet.signIn.mockImplementationOnce(async () => { session = true; return true })
+    const f = fetchQueue(answer(200, { balance: 2 }))
+    expect(await spendPointsAs({ user: 'badadib', path: '/points/shop/buy', body: { item: 'x' } })).toEqual({ ok: true, body: { balance: 2 } })
+    expect(wallet.signIn).toHaveBeenCalledTimes(1)
+    expect(f.mock.calls[0][1].headers['X-Points-Signature']).toBe('SPEND')
+    spendVouch.fn = async () => null
   })
 
   it('without a vouch, the wallet signs in once and the spend goes through as that user', async () => {

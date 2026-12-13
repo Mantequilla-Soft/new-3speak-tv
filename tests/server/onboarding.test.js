@@ -32,6 +32,26 @@ describe('onboard info', () => {
   })
 })
 
+describe('onboard requirements', () => {
+  const METHODS = 'https://butrauth.test.invalid/api/account/signup-methods?client_id=threespeak'
+  it('without an answer from Butter Auth: no numbers, nothing cached', async () => {
+    api.setFixtures({ accounts: {}, fetch: [] })
+    const r = await api.request('/api/onboard/requirements')
+    expect(r.status).toBe(200)
+    expect(r.body).toEqual({ freeAccount: null, nostr: null })
+    expect(r.headers.get('cache-control')).toBe('no-store')
+  })
+
+  it("passes on Butter Auth's bar for Nostr keys, numbers only, and caches it", async () => {
+    api.setFixtures({ accounts: {}, fetch: [{ url: METHODS, json: { methods: ['google', 'nostr'], policy: ['google', 'nostr'], requirements: { nostr: { minTrustedFollowers: 20, minAgeDays: 30, configured: true, extra: 'x' } } } }] })
+    const r = await api.request('/api/onboard/requirements')
+    expect(r.body).toEqual({ freeAccount: true, nostr: { minTrustedFollowers: 20, minAgeDays: 30 } })
+    expect(r.headers.get('cache-control')).toBe('public, max-age=300')
+    api.setFixtures({ accounts: {}, fetch: [] })
+    expect((await api.request('/api/onboard/requirements')).body.nostr.minTrustedFollowers).toBe(20)
+  })
+})
+
 describe('start with an onboarding token', () => {
   it('keeps the token in an httpOnly cookie scoped to the auth routes and adds login_hint=nostr', async () => {
     const r = await post('/api/manteauth/start', { redirect_uri: 'https://3speak.tv/callback', signup: true, onboard: TOKEN, nostr: true })
@@ -83,6 +103,50 @@ describe('exchange completes the onboarding', () => {
     const r = await post('/api/manteauth/exchange', { code: 'c', redirect_uri: 'https://3speak.tv/callback' }, { cookies: { manteauth_pkce: 'v'.repeat(43) } })
     expect(r.status).toBe(200)
     expect(r.body.onboarding).toBeUndefined()
+    expect(api.netLog().some((e) => String(e.url || '').startsWith(INGEST))).toBe(false)
+  })
+})
+
+// /onboard without a token ("Connect your Nostr key", where blossom.3speak.tv
+// sends a browser): the Nostr login itself is the proof, no upload id involved.
+describe('connect mode (no token)', () => {
+  it('start marks the login as a Nostr connect, puts Nostr first and drops a stale token', async () => {
+    const r = await post('/api/manteauth/start', { redirect_uri: 'https://3speak.tv/callback', state: '/onboard', signup: true, connect: 'nostr' })
+    expect(r.status).toBe(200)
+    const u = new URL(r.body.url)
+    expect(u.searchParams.get('login_hint')).toBe('nostr')
+    expect(u.searchParams.get('screen_hint')).toBe('signup')
+    const c = cookieNamed(r, 'threespeak_nostr_connect')
+    expect(c).toMatch(/HttpOnly/)
+    expect(c).toMatch(/Path=\/api\/manteauth/)
+    expect(cookieNamed(r, 'threespeak_onboard')).toMatch(/threespeak_onboard=;/)
+  })
+
+  it('a start with a token clears an earlier connect mark', async () => {
+    const r = await post('/api/manteauth/start', { redirect_uri: 'https://3speak.tv/callback', onboard: TOKEN, nostr: true })
+    expect(cookieNamed(r, 'threespeak_nostr_connect')).toMatch(/threespeak_nostr_connect=;/)
+  })
+
+  it('exchange links the Nostr key Butter Auth proved and reports what it released', async () => {
+    api.setFixtures({ accounts: {}, fetch: [
+      tokenFixture(),
+      { url: `${INGEST}/link/complete`, method: 'POST', body: { identity: { provider: 'nostr', subject: PUBKEY }, butrauth: { username: 'alice', nostr_pubkey: PUBKEY } },
+        json: { ok: true, hive_account: 'alice', released: [{ id: 'u1' }, { id: 'u2' }] } },
+    ] })
+    const r = await post('/api/manteauth/exchange', { code: 'c', redirect_uri: 'https://3speak.tv/callback' },
+      { cookies: { manteauth_pkce: 'v'.repeat(43), threespeak_nostr_connect: '1' } })
+    expect(r.status).toBe(200)
+    expect(r.body.onboarding).toEqual({ ok: true, hive_account: 'alice', released: 2 })
+    expect(cookieNamed(r, 'threespeak_nostr_connect')).toMatch(/threespeak_nostr_connect=;/)
+  })
+
+  it('a login without Nostr links nothing and says so', async () => {
+    api.setFixtures({ accounts: {}, fetch: [tokenFixture({ nostr_pubkey: undefined })] })
+    api.clearNetLog()
+    const r = await post('/api/manteauth/exchange', { code: 'c', redirect_uri: 'https://3speak.tv/callback' },
+      { cookies: { manteauth_pkce: 'v'.repeat(43), threespeak_nostr_connect: '1' } })
+    expect(r.status).toBe(200)
+    expect(r.body.onboarding).toEqual({ ok: false, code: 'not_nostr' })
     expect(api.netLog().some((e) => String(e.url || '').startsWith(INGEST))).toBe(false)
   })
 })

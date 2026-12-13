@@ -7,9 +7,8 @@
   "heldUntil": "Yüklemeni {{date}} tarihine kadar saklıyoruz.",
   "nostrHint": "Yükleme yaptığın Nostr anahtarıyla giriş yap.",
   "linkOnly": "Bu site için şu anda yeni hesap açılamıyor. Zaten sahip olduğun bir Hive hesabını bağlayabilirsin.",
-  "consent": "Videolarımın Hive'da herkese açık gönderilere dönüştüğünü ve orada kaldığını anlıyorum. {{source}} üzerindeki orijinal gönderiyi silmek onları Hive'dan kaldırmaz.",
+  "consent": "Devam ederek videolarının Hive'da herkese açık gönderilere dönüşeceğini ve orada kalacağını kabul edersin. {{source}} üzerindeki orijinal gönderiyi silmek onları Hive'dan kaldırmaz.",
   "continue": "Devam",
-  "working": "Hesabın bağlanıyor…",
   "alreadyLinked": "Bu kimlik zaten bir Hive hesabına bağlı. Yüklemen bu hesapla yayınlanır.",
   "done": "Tamam! Videon işleniyor ve @{{account}} olarak yayınlanacak.",
   "doneNoUpload": "Tamam! Kimliğin artık @{{account}} hesabına bağlı. Sonraki yüklemelerin hemen yayınlanır.",
@@ -19,6 +18,44 @@
     "keyMismatch": "Yükleme yaptığından farklı bir Nostr anahtarıyla giriş yaptın. Aynı anahtarla tekrar giriş yap.",
     "noAccount": "Henüz bir Hive hesabın yok. Giriş penceresinde bir tane oluştur, sonra bu bağlantıyı tekrar aç.",
     "identityLinked": "Bu kimlik zaten başka bir Hive hesabına bağlı.",
-    "generic": "Bir şeyler ters gitti. Lütfen tekrar dene."
+    "generic": "Bir şeyler ters gitti. Lütfen tekrar dene.",
+    "notNostr": "Nostr anahtarın olmadan giriş yaptın. Tekrar dene; Butter Auth mevcut girişinle devam etmeyi önerirse “Başka bir kimlik kullan” seçeneğini seç ve Nostr ile giriş yap."
+  },
+  "connect": {
+    "title": "Nostr videolarını 3Speak'te yayınla",
+    "intro": "Nostr anahtarını bir kez bağla. Sonrasında Nostr uygulamandan yüklediğin videolar 3Speak'te kendiliğinden yayınlanır.",
+    "step1": "Nostr anahtarınla giriş yap.",
+    "step2": "3Speak'te yeni misin? Anahtarın koşulları karşılıyorsa (aşağıya bak), ücretsiz Hive hesabını aynı adımda oluştururuz.",
+    "step3": "Nostr uygulamanda bu adresi ilk medya sunucusu olarak ekle ve her zamanki gibi yükle:",
+    "button": "Nostr ile giriş yap",
+    "opening": "Giriş açılıyor…",
+    "signerHint": "Telefonda Amber veya nsec.app gibi bir imzalayıcı uygulamayla giriş yap. Bilgisayarda Alby veya nos2x gibi bir Nostr eklentisi de olur.",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı!",
+    "doneTitle": "Her şey hazır!",
+    "done": "Nostr anahtarın artık @{{account}} hesabına bağlı.",
+    "released": "Daha önce yüklediğin videolar şimdi 3Speak'te yayınlanıyor.",
+    "openChannel": "Kanalını aç",
+    "tryAgain": "Tekrar dene"
+  },
+  "reqs": {
+    "title": "Kimler ücretsiz Hive hesabı alır?",
+    "intro": "3Speak kanalın bir Hive hesabıdır. Nostr anahtarın arkasında gerçek bir insan olduğunu gösterdiğinde bu hesabı ücretsiz oluştururuz:",
+    "followers": "Güvenilir Nostr çevresinden en az {{n}} kişi seni takip ediyor.",
+    "followersAny": "Güvenilir Nostr çevresinden yeterince kişi seni takip ediyor.",
+    "age": "O çevreden biri en az {{days}} gün önce gönderilerinden birine yanıt verdi, beğendi ya da zap gönderdi.",
+    "ageAny": "O çevreden biri eski gönderilerinden birine yanıt verdi, beğendi ya da zap gönderdi.",
+    "reports": "O çevreden kimse anahtarını spam olarak bildirmedi.",
+    "circle": "Güvenilir çevre, tanınmış Nostr geliştiricilerinin ve uygulamalarının takip ettiği kişilerden yola çıkılarak bulunan on binlerce yerleşik Nostr hesabından oluşur. Böylece botlar ücretsiz hesapları toplayamaz.",
+    "warmup": "Henüz olmadı mı? Yine de giriş yapabilirsin. Bir 3Speak adıyla ısınma aşamasında başlarsın ve anahtarın koşulları karşıladığında Hive hesabını oluşturabilirsin. O zamana kadar 3Speak, Nostr uygulamandan yüklediğin videoları yayınlayamaz.",
+    "linkExisting": "Zaten bir Hive hesabın var mı? butrauth.com'da Nostr anahtarına bağla, bunların hiçbiri geçerli olmaz.",
+    "none": "Nostr anahtarları için ücretsiz Hive hesapları şu anda duraklatıldı. Yine de mevcut bir Hive hesabını butrauth.com'da Nostr anahtarına bağlayabilirsin."
+  },
+  "warmup": {
+    "title": "Şimdilik ısınma aşamasındasın",
+    "text": "3Speak'e bir başlangıç adıyla giriş yaptın ama Nostr anahtarın henüz ücretsiz Hive hesabı koşullarını karşılamıyor. Bir hesabın olana kadar 3Speak, Nostr uygulamandan yüklediğin videoları yayınlayamaz.",
+    "later": "Anahtarın koşulları karşıladığında ya da mevcut bir Hive hesabını bağladığında buraya dön ve anahtarını bağlamak için tekrar giriş yap.",
+    "explore": "3Speak'i keşfet",
+    "signInAgain": "Tekrar giriş yap"
   }
 }

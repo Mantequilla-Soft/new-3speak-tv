@@ -87,7 +87,7 @@ export default function RequestPanel({ shop, balance, prefill }) {
   const act = async (id, action, permlink) => {
     setError(null);
     try {
-      await call(`/points/requests/${encodeURIComponent(id)}/${action}`, { method: 'POST', body: permlink ? { permlink } : {} });
+      await call(`/points/requests/${encodeURIComponent(id)}/${action}`, { method: 'POST', body: permlink ? { permlink } : {}, signIn: true, spend: true });
       setRev((v) => v + 1);
     } catch (err) {
       setError(err?.message || t('shop.failed'));

@@ -20,26 +20,99 @@
   &__error { color: #d93025; }
   &__done { font-weight: 600; }
 
-  &__consent {
+  &__steps {
+    margin: 0 0 12px;
+    padding-left: 1.4em;
+    line-height: 1.5;
+    // The global reset drops list markers; these steps are read in order.
+    list-style: decimal outside;
+
+    li { display: list-item; margin-bottom: 6px; padding-left: 4px; }
+    li::marker { color: var(--accent, #e53935); font-weight: 600; }
+  }
+
+  &__server {
     display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    margin: 16px 0;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 20px;
+    padding: 8px 8px 8px 12px;
+    border: 1px solid var(--border-color, #e5e5e5);
+    border-radius: 8px;
+
+    code { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 0.95rem; }
+  }
+
+  &__copy {
+    flex: none;
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--border-color, #e5e5e5);
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font-weight: 600;
     cursor: pointer;
 
-    input { margin-top: 4px; flex: none; width: 18px; height: 18px; }
+    &:hover { background: var(--bg-hover, rgba(0, 0, 0, 0.05)); }
   }
 
   &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
     min-height: 44px;
     border: 0;
     border-radius: 8px;
-    background: var(--primary-color, #e31337);
-    color: #fff;
+    background: var(--accent, #e53935);
+    color: var(--on-accent, #fff);
     font-weight: 600;
+    text-decoration: none;
     cursor: pointer;
 
+    &:hover { background: var(--accent-hover, var(--accent, #e53935)); color: var(--on-accent, #fff); }
     &:disabled { opacity: 0.5; cursor: not-allowed; }
+    &--link { margin-top: 8px; }
+
+    // The second action next to the one red button: neutral, not red.
+    &--outline {
+      margin-top: 8px;
+      background: transparent;
+      color: var(--text-primary, inherit);
+      border: 1px solid var(--border-color, #e5e5e5);
+
+      &:hover { background: var(--bg-hover, rgba(0, 0, 0, 0.05)); color: var(--text-primary, inherit); }
+    }
+  }
+
+  // Who gets a free Hive account (Nostr keys).
+  &__reqs {
+    margin: 20px 0 12px;
+    padding: 16px;
+    border: 1px solid var(--border-color, #e5e5e5);
+    border-radius: 8px;
+
+    h2 { font-size: 1.05rem; margin: 0 0 8px; }
+    p:last-child { margin-bottom: 0; }
+    // .onboard__muted is sized off the root; here it sits between card-sized text.
+    .onboard__muted { font-size: 0.9em; }
+
+    ul {
+      margin: 0 0 12px;
+      padding-left: 1.4em;
+      line-height: 1.5;
+      // The global reset drops list markers.
+      list-style: disc outside;
+
+      li { display: list-item; margin-bottom: 4px; }
+      li::marker { color: var(--accent, #e53935); }
+    }
+  }
+
+  &__note {
+    margin: 8px 0 12px;
+    opacity: 0.75;
+    font-size: 0.85rem;
   }
 }

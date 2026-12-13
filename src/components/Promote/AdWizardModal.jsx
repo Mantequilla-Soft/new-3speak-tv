@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useTranslation, Trans } from 'react-i18next';
 import { toastIn } from '../../utils/toast';
 import { CHECKER_URL } from '../../utils/config';
+import { ownDataHeaders } from '../../utils/ownDataHeaders';
 import { transferWithAioha, isLoggedIn } from '../../hive-api/aioha';
 import { getOperationUser } from '../../hive-api/aioha';
 import { fetchBalances } from '../../hive-api/api';
@@ -118,7 +119,7 @@ export default function AdWizardModal({ open, onClose, author, permlink }) {
         spotSeconds: seconds,
         minVideoSeconds: minMinutes ? Math.round(Number(minMinutes) * 60) : null,
         maxVideoSeconds: maxMinutes ? Math.round(Number(maxMinutes) * 60) : null,
-      });
+      }, { headers: await ownDataHeaders(me) });   // booking acts for `me`: their session vouch
       const b = res.data;
       if (!b?.success) throw new Error(b?.error || t('ads.wizard.bookingFailed'));
 
