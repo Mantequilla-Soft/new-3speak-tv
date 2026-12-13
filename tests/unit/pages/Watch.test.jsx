@@ -223,6 +223,23 @@ describe('the watch page', () => {
     expect(screen.getByTestId('location')).toHaveTextContent(/^\/$/)
   })
 
+  it('blocks the page of a video an admin banned, with a way home', async () => {
+    m.playSource = vi.fn(async () => ({ play_url: 'deleted.m3u8', status: 'published', published: false, placeholder: true, banned: true }))
+    const { user } = mount()
+    expect(await screen.findByText('This video is not available.')).toBeInTheDocument()
+    expect(m.playSource).toHaveBeenCalledWith('badadib', 'lake-day')
+    await user.click(screen.getByRole('button', { name: 'Go Home' }))
+    expect(screen.getByTestId('location')).toHaveTextContent(/^\/$/)
+  })
+
+  it('plays a deleted notice that is not a ban as before', async () => {
+    m.playSource = vi.fn(async () => ({ play_url: 'deleted.m3u8', status: 'deleted', published: false, placeholder: true, banned: false }))
+    mount()
+    expect(await screen.findByRole('heading', { name: 'A day at the lake' })).toBeInTheDocument()
+    await waitFor(() => expect(m.playSource).toHaveBeenCalled())
+    expect(screen.queryByText('This video is not available.')).not.toBeInTheDocument()
+  })
+
   it('does not ask Hive for a post when the address names no video', () => {
     mount('/watch')
     expect(m.details).not.toHaveBeenCalled()
