@@ -25,11 +25,11 @@
     "title": "Terbitkan video Nostr-mu di 3Speak",
     "intro": "Hubungkan kunci Nostr-mu sekali saja. Setelah itu, video yang kamu unggah dari aplikasi Nostr akan muncul di 3Speak dengan sendirinya.",
     "step1": "Masuk dengan kunci Nostr-mu.",
-    "step2": "Baru di 3Speak? Kami membuatkan akun gratismu di langkah yang sama.",
+    "step2": "Baru di 3Speak? Jika kuncimu memenuhi syarat (lihat di bawah), kami membuat akun Hive gratismu di langkah yang sama.",
     "step3": "Di aplikasi Nostr-mu, tambahkan alamat ini sebagai server media pertama dan unggah seperti biasa:",
     "button": "Masuk dengan Nostr",
     "opening": "Membuka halaman masuk…",
-    "signerHint": "Untuk masuk, kamu perlu ekstensi Nostr di browser ini, misalnya Alby atau nos2x.",
+    "signerHint": "Di ponsel, masuk dengan aplikasi penanda tangan seperti Amber atau nsec.app. Di komputer, ekstensi Nostr seperti Alby atau nos2x juga bisa.",
     "copy": "Salin",
     "copied": "Tersalin!",
     "doneTitle": "Semua siap!",
@@ -37,5 +37,25 @@
     "released": "Video yang kamu unggah sebelumnya sedang diterbitkan di 3Speak sekarang.",
     "openChannel": "Buka kanalmu",
     "tryAgain": "Coba lagi"
+  },
+  "reqs": {
+    "title": "Siapa yang mendapat akun Hive gratis?",
+    "intro": "Kanal 3Speak-mu adalah akun Hive. Kami membuatnya gratis jika kunci Nostr-mu menunjukkan ada orang sungguhan di baliknya:",
+    "followers": "Setidaknya {{n}} orang dari lingkaran tepercaya Nostr mengikutimu.",
+    "followersAny": "Cukup banyak orang dari lingkaran tepercaya Nostr mengikutimu.",
+    "age": "Seseorang dari lingkaran itu membalas, menyukai, atau mengirim zap ke salah satu postinganmu setidaknya {{days}} hari yang lalu.",
+    "ageAny": "Seseorang dari lingkaran itu membalas, menyukai, atau mengirim zap ke salah satu postingan lamamu.",
+    "reports": "Tidak ada orang dari lingkaran itu yang melaporkan kuncimu sebagai spam.",
+    "circle": "Lingkaran tepercaya berisi puluhan ribu akun Nostr yang sudah mapan, ditemukan dari siapa yang diikuti oleh pengembang dan aplikasi Nostr ternama. Ini mencegah bot memborong akun gratis.",
+    "warmup": "Belum memenuhi? Kamu tetap bisa masuk. Kamu mulai dalam masa pemanasan dengan nama 3Speak dan bisa membuat akun Hive begitu kuncimu memenuhi syarat. Sampai saat itu, 3Speak tidak bisa memublikasikan video yang kamu unggah dari aplikasi Nostr-mu.",
+    "linkExisting": "Sudah punya akun Hive? Tautkan ke kunci Nostr-mu di butrauth.com, dan semua ini tidak berlaku.",
+    "none": "Akun Hive gratis untuk kunci Nostr sedang dijeda. Kamu tetap bisa menautkan akun Hive yang sudah kamu punya ke kunci Nostr-mu di butrauth.com."
+  },
+  "warmup": {
+    "title": "Untuk sementara kamu dalam masa pemanasan",
+    "text": "Kamu masuk ke 3Speak dengan nama awal, tetapi kunci Nostr-mu belum memenuhi syarat untuk akun Hive gratis. Selama kamu belum punya akun, 3Speak tidak bisa memublikasikan video yang kamu unggah dari aplikasi Nostr-mu.",
+    "later": "Begitu kuncimu memenuhi syarat, atau kamu sudah menautkan akun Hive yang kamu punya, kembali ke sini dan masuk lagi untuk menghubungkan kuncimu.",
+    "explore": "Jelajahi 3Speak",
+    "signInAgain": "Masuk lagi"
   }
 }

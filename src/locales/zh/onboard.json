@@ -25,11 +25,11 @@
     "title": "在 3Speak 发布你的 Nostr 视频",
     "intro": "只需连接一次你的 Nostr 密钥。之后，你从 Nostr 应用上传的视频会自动发布到 3Speak。",
     "step1": "用你的 Nostr 密钥登录。",
-    "step2": "第一次使用 3Speak？我们会在同一步骤中为你创建免费账号。",
+    "step2": "第一次用 3Speak？如果你的密钥满足要求（见下文），我们会在同一步免费为你创建 Hive 账号。",
     "step3": "在你的 Nostr 应用中，把这个地址添加为第一个媒体服务器，然后照常上传：",
     "button": "使用 Nostr 登录",
     "opening": "正在打开登录…",
-    "signerHint": "登录需要在此浏览器中安装 Nostr 扩展，例如 Alby 或 nos2x。",
+    "signerHint": "在手机上，请用 Amber 或 nsec.app 等签名应用登录。在电脑上，也可以用 Alby 或 nos2x 等 Nostr 扩展。",
     "copy": "复制",
     "copied": "已复制！",
     "doneTitle": "一切就绪！",
@@ -37,5 +37,25 @@
     "released": "你之前上传的视频正在发布到 3Speak。",
     "openChannel": "打开你的频道",
     "tryAgain": "重试"
+  },
+  "reqs": {
+    "title": "谁能获得免费的 Hive 账号？",
+    "intro": "你的 3Speak 频道就是一个 Hive 账号。当你的 Nostr 密钥显示背后是真人时，我们会免费为你创建：",
+    "followers": "可信 Nostr 圈子里至少有 {{n}} 人关注你。",
+    "followersAny": "可信 Nostr 圈子里有足够多的人关注你。",
+    "age": "该圈子里有人在至少 {{days}} 天前回复、点赞或打赏（zap）过你的帖子。",
+    "ageAny": "该圈子里有人回复、点赞或打赏（zap）过你较早的帖子。",
+    "reports": "该圈子里没有人把你的密钥举报为垃圾信息。",
+    "circle": "可信圈子由数万个成熟的 Nostr 账号组成，是根据知名 Nostr 开发者和应用所关注的人找出来的。这样机器人就无法批量领取免费账号。",
+    "warmup": "还没达到？你仍然可以登录。你会以 3Speak 名字从预热开始，等密钥满足要求后就能创建 Hive 账号。在那之前，3Speak 无法发布你从 Nostr 应用上传的视频。",
+    "linkExisting": "已经有 Hive 账号？在 butrauth.com 把它关联到你的 Nostr 密钥，以上要求就不适用了。",
+    "none": "Nostr 密钥的免费 Hive 账号目前已暂停。你仍可以在 butrauth.com 把已有的 Hive 账号关联到你的 Nostr 密钥。"
+  },
+  "warmup": {
+    "title": "你目前处于预热中",
+    "text": "你已用起步名字登录 3Speak，但你的 Nostr 密钥还不满足免费 Hive 账号的要求。在你拥有账号之前，3Speak 无法发布你从 Nostr 应用上传的视频。",
+    "later": "等你的密钥满足要求，或你已关联已有的 Hive 账号后，回到这里重新登录即可连接你的密钥。",
+    "explore": "逛逛 3Speak",
+    "signInAgain": "重新登录"
   }
 }

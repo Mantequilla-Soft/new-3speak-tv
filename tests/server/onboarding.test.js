@@ -32,6 +32,26 @@ describe('onboard info', () => {
   })
 })
 
+describe('onboard requirements', () => {
+  const METHODS = 'https://butrauth.test.invalid/api/account/signup-methods?client_id=threespeak'
+  it('without an answer from Butter Auth: no numbers, nothing cached', async () => {
+    api.setFixtures({ accounts: {}, fetch: [] })
+    const r = await api.request('/api/onboard/requirements')
+    expect(r.status).toBe(200)
+    expect(r.body).toEqual({ freeAccount: null, nostr: null })
+    expect(r.headers.get('cache-control')).toBe('no-store')
+  })
+
+  it("passes on Butter Auth's bar for Nostr keys, numbers only, and caches it", async () => {
+    api.setFixtures({ accounts: {}, fetch: [{ url: METHODS, json: { methods: ['google', 'nostr'], policy: ['google', 'nostr'], requirements: { nostr: { minTrustedFollowers: 20, minAgeDays: 30, configured: true, extra: 'x' } } } }] })
+    const r = await api.request('/api/onboard/requirements')
+    expect(r.body).toEqual({ freeAccount: true, nostr: { minTrustedFollowers: 20, minAgeDays: 30 } })
+    expect(r.headers.get('cache-control')).toBe('public, max-age=300')
+    api.setFixtures({ accounts: {}, fetch: [] })
+    expect((await api.request('/api/onboard/requirements')).body.nostr.minTrustedFollowers).toBe(20)
+  })
+})
+
 describe('start with an onboarding token', () => {
   it('keeps the token in an httpOnly cookie scoped to the auth routes and adds login_hint=nostr', async () => {
     const r = await post('/api/manteauth/start', { redirect_uri: 'https://3speak.tv/callback', signup: true, onboard: TOKEN, nostr: true })

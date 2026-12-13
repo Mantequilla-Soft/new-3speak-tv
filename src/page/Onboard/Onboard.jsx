@@ -23,6 +23,10 @@ const SERVER = "https://blossom.3speak.tv";
  * public and stay. The server links the identity during the code exchange, and
  * ManteAuthCallback brings the visitor back here with the result in
  * sessionStorage.
+ *
+ * For Nostr it also says, before the sign-in, what a key needs for a FREE Hive
+ * account (Butter Auth's own bar, through /api/onboard/requirements), and after
+ * a sign-in that ended in the warm-up, why.
  */
 function errorKey(code) {
   switch (code) {
@@ -57,6 +61,39 @@ function CopyServer({ t }) {
   );
 }
 
+/**
+ * Who gets a free Hive account through a Nostr key. Numbers come from Butter
+ * Auth; without them (old Butter Auth, lookup failed) the same list is shown
+ * without numbers. `inWarmup`: the visitor already landed there, so the "not
+ * there yet?" line would only repeat what the page just said.
+ */
+function Requirements({ t, req, inWarmup = false }) {
+  if (req?.freeAccount === false) {
+    return (
+      <section className="onboard__reqs" aria-labelledby="onboard-reqs-title">
+        <h2 id="onboard-reqs-title">{t("reqs.title")}</h2>
+        <p>{t("reqs.none")}</p>
+      </section>
+    );
+  }
+  const q = req?.nostr || {};
+  return (
+    <section className="onboard__reqs" aria-labelledby="onboard-reqs-title">
+      <h2 id="onboard-reqs-title">{t("reqs.title")}</h2>
+      <p>{t("reqs.intro")}</p>
+      <ul>
+        <li>{q.minTrustedFollowers ? t("reqs.followers", { n: q.minTrustedFollowers }) : t("reqs.followersAny")}</li>
+        {/* 0 = the operator switched the age rule off. */}
+        {q.minAgeDays !== 0 && <li>{q.minAgeDays ? t("reqs.age", { days: q.minAgeDays }) : t("reqs.ageAny")}</li>}
+        <li>{t("reqs.reports")}</li>
+      </ul>
+      <p className="onboard__muted">{t("reqs.circle")}</p>
+      {!inWarmup && <p>{t("reqs.warmup")}</p>}
+      <p>{t("reqs.linkExisting")}</p>
+    </section>
+  );
+}
+
 export default function Onboard() {
   // One translation namespace in this app; texts live under "onboard.*".
   const { t, i18n } = useTranslation(undefined, { keyPrefix: "onboard" });
@@ -67,6 +104,7 @@ export default function Onboard() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState(null);
+  const [req, setReq] = useState(null);
 
   // The result ManteAuthCallback left behind after the sign-in.
   useEffect(() => {
@@ -77,6 +115,17 @@ export default function Onboard() {
         setResult(JSON.parse(raw));
       }
     } catch { /* ignore */ }
+  }, []);
+
+  // The bar for a free account. Nothing is shown wrong while it loads: the list
+  // renders without numbers until they arrive.
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/onboard/requirements")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => { if (!cancelled && j) setReq(j); })
+      .catch(() => { /* the list without numbers stays */ });
+    return () => { cancelled = true; };
   }, []);
 
   useEffect(() => {
@@ -145,6 +194,22 @@ export default function Onboard() {
         <Link className="onboard__button onboard__button--link" to="/profile">{t("connect.openChannel")}</Link>
       </>
     );
+  } else if (result?.code === "no_hive_account" && nostr) {
+    // Signed in, but the key did not clear the bar: Butter Auth started a
+    // warm-up instead of a Hive account. Say so, and what counts.
+    title = t("warmup.title");
+    body = (
+      <>
+        <p role="status">{t("warmup.text")}</p>
+        <Requirements t={t} req={req} inWarmup />
+        <p className="onboard__muted">{t("warmup.later")}</p>
+        <Link className="onboard__button onboard__button--link" to="/">{t("warmup.explore")}</Link>
+        <button type="button" className="onboard__button onboard__button--outline" disabled={busy} onClick={start}>
+          {busy ? t("connect.opening") : t("warmup.signInAgain")}
+        </button>
+        <p className="onboard__note">{t("consent", { source })}</p>
+      </>
+    );
   } else if (result) {
     body = (
       <>
@@ -165,6 +230,7 @@ export default function Onboard() {
         {error && <p className="onboard__error" role="alert">{error}</p>}
         {button(t("connect.button"))}
         <p className="onboard__muted">{t("connect.signerHint")}</p>
+        <Requirements t={t} req={req} />
       </>
     );
   } else if (error) {
@@ -183,6 +249,7 @@ export default function Onboard() {
         {!info.can_create_account && <p className="onboard__muted">{t("linkOnly")}</p>}
         {button(nostr ? t("connect.button") : t("continue"))}
         {nostr && <p className="onboard__muted">{t("connect.signerHint")}</p>}
+        {nostr && info.can_create_account && <Requirements t={t} req={req} />}
       </>
     );
   }

@@ -802,6 +802,42 @@ app.get('/api/onboard/info', baseLimiter, async (req, res) => {
   }
 })
 
+// GET /api/onboard/requirements: what a Nostr key needs for a FREE Hive account
+// through 3Speak, so /onboard can say it BEFORE the sign-in. Butter Auth's own
+// numbers (its public signup-methods answer for this app), never a copy kept
+// here. Asked server to server because Butter Auth only answers browsers on
+// its own origins. Cached: the bar is an operator setting that rarely changes.
+const ONBOARD_REQ_TTL_MS = 10 * 60 * 1000
+let onboardReqCache = { at: 0, body: null }
+app.get('/api/onboard/requirements', baseLimiter, async (req, res) => {
+  if (onboardReqCache.body && Date.now() - onboardReqCache.at < ONBOARD_REQ_TTL_MS) {
+    res.set('Cache-Control', 'public, max-age=300')
+    return res.json(onboardReqCache.body)
+  }
+  try {
+    const r = await fetch(`${MANTEAUTH_URL}/api/account/signup-methods?client_id=${encodeURIComponent(MANTEAUTH_CLIENT_ID)}`, {
+      signal: AbortSignal.timeout(5000)
+    })
+    const j = r.ok ? await r.json().catch(() => null) : null
+    if (!j || !Array.isArray(j.methods)) throw new Error(`status ${r.status}`)
+    const q = j.requirements?.nostr || null
+    const num = (v) => (Number.isInteger(v) && v >= 0 ? v : null)
+    const body = {
+      // false: no free Hive accounts for Nostr keys on 3Speak right now.
+      freeAccount: j.methods.includes('nostr'),
+      nostr: q ? { minTrustedFollowers: num(q.minTrustedFollowers), minAgeDays: num(q.minAgeDays) } : null
+    }
+    onboardReqCache = { at: Date.now(), body }
+    res.set('Cache-Control', 'public, max-age=300')
+    return res.json(body)
+  } catch (err) {
+    // The page then lists the requirements without numbers.
+    console.warn('[onboard] requirements lookup failed:', err.message)
+    res.set('Cache-Control', 'no-store')
+    return res.json({ freeAccount: null, nostr: null })
+  }
+})
+
 app.post('/api/manteauth/exchange', exchangeLimiter, async (req, res) => {
   try {
     const { code, redirect_uri } = req.body

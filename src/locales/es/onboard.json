@@ -25,11 +25,11 @@
     "title": "Publica tus videos de Nostr en 3Speak",
     "intro": "Conecta tu clave de Nostr una sola vez. Después, los videos que subas desde tu app de Nostr aparecerán en 3Speak automáticamente.",
     "step1": "Inicia sesión con tu clave de Nostr.",
-    "step2": "¿Nuevo en 3Speak? Creamos tu cuenta gratuita en el mismo paso.",
+    "step2": "¿Nuevo en 3Speak? Si tu clave cumple los requisitos (ver abajo), creamos tu cuenta de Hive gratis en el mismo paso.",
     "step3": "En tu app de Nostr, agrega esta dirección como tu primer servidor de medios y sube videos como siempre:",
     "button": "Iniciar sesión con Nostr",
     "opening": "Abriendo el inicio de sesión…",
-    "signerHint": "Para iniciar sesión necesitas una extensión de Nostr en este navegador, como Alby o nos2x.",
+    "signerHint": "En el móvil, inicia sesión con una app firmante como Amber o nsec.app. En la computadora también sirve una extensión de Nostr como Alby o nos2x.",
     "copy": "Copiar",
     "copied": "¡Copiado!",
     "doneTitle": "¡Todo listo!",
@@ -37,5 +37,25 @@
     "released": "Los videos que subiste antes se están publicando en 3Speak ahora.",
     "openChannel": "Abrir tu canal",
     "tryAgain": "Intentar de nuevo"
+  },
+  "reqs": {
+    "title": "¿Quién recibe una cuenta de Hive gratis?",
+    "intro": "Tu canal de 3Speak es una cuenta de Hive. La creamos gratis cuando tu clave de Nostr muestra que hay una persona real detrás:",
+    "followers": "Al menos {{n}} personas del círculo de confianza de Nostr te siguen.",
+    "followersAny": "Suficientes personas del círculo de confianza de Nostr te siguen.",
+    "age": "Alguien de ese círculo respondió, dio me gusta o hizo zap a una de tus publicaciones hace al menos {{days}} días.",
+    "ageAny": "Alguien de ese círculo respondió, dio me gusta o hizo zap a una de tus publicaciones más antiguas.",
+    "reports": "Nadie de ese círculo ha reportado tu clave como spam.",
+    "circle": "El círculo de confianza son decenas de miles de cuentas de Nostr establecidas, encontradas a partir de a quién siguen desarrolladores y apps conocidos de Nostr. Así los bots no pueden acaparar cuentas gratis.",
+    "warmup": "¿Todavía no? Igual puedes iniciar sesión. Empiezas en el calentamiento con un nombre de 3Speak y podrás crear tu cuenta de Hive cuando tu clave cumpla los requisitos. Hasta entonces, 3Speak no puede publicar los videos que subas desde tu app de Nostr.",
+    "linkExisting": "¿Ya tienes una cuenta de Hive? Vincúlala a tu clave de Nostr en butrauth.com y nada de esto aplica.",
+    "none": "Las cuentas de Hive gratis para claves de Nostr están en pausa por ahora. Aun así puedes vincular una cuenta de Hive que ya tengas a tu clave de Nostr en butrauth.com."
+  },
+  "warmup": {
+    "title": "Por ahora estás en el calentamiento",
+    "text": "Iniciaste sesión en 3Speak con un nombre inicial, pero tu clave de Nostr todavía no cumple los requisitos para una cuenta de Hive gratis. Mientras no tengas una, 3Speak no puede publicar los videos que subas desde tu app de Nostr.",
+    "later": "Cuando tu clave cumpla los requisitos, o hayas vinculado una cuenta de Hive que ya tengas, vuelve aquí e inicia sesión de nuevo para conectar tu clave.",
+    "explore": "Explorar 3Speak",
+    "signInAgain": "Iniciar sesión de nuevo"
   }
 }

@@ -25,11 +25,11 @@
     "title": "Publiez vos vidéos Nostr sur 3Speak",
     "intro": "Connectez votre clé Nostr une seule fois. Ensuite, les vidéos que vous mettez en ligne depuis votre application Nostr apparaissent automatiquement sur 3Speak.",
     "step1": "Connectez-vous avec votre clé Nostr.",
-    "step2": "Nouveau sur 3Speak ? Nous créons votre compte gratuit dans la même étape.",
+    "step2": "Nouveau sur 3Speak ? Si votre clé remplit les conditions (voir plus bas), nous créons votre compte Hive gratuit dans la même étape.",
     "step3": "Dans votre application Nostr, ajoutez cette adresse comme premier serveur média et publiez comme d'habitude :",
     "button": "Se connecter avec Nostr",
     "opening": "Ouverture de la connexion…",
-    "signerHint": "Pour vous connecter, il vous faut une extension Nostr dans ce navigateur, comme Alby ou nos2x.",
+    "signerHint": "Sur téléphone, connectez-vous avec une application de signature comme Amber ou nsec.app. Sur ordinateur, une extension Nostr comme Alby ou nos2x fonctionne aussi.",
     "copy": "Copier",
     "copied": "Copié !",
     "doneTitle": "Tout est prêt !",
@@ -37,5 +37,25 @@
     "released": "Les vidéos que vous avez mises en ligne avant sont en cours de publication sur 3Speak.",
     "openChannel": "Ouvrir votre chaîne",
     "tryAgain": "Réessayer"
+  },
+  "reqs": {
+    "title": "Qui reçoit un compte Hive gratuit ?",
+    "intro": "Votre chaîne 3Speak est un compte Hive. Nous le créons gratuitement quand votre clé Nostr montre qu'une vraie personne se trouve derrière :",
+    "followers": "Au moins {{n}} personnes du cercle de confiance Nostr vous suivent.",
+    "followersAny": "Assez de personnes du cercle de confiance Nostr vous suivent.",
+    "age": "Quelqu'un de ce cercle a répondu à l'une de vos publications, l'a aimée ou lui a envoyé un zap il y a au moins {{days}} jours.",
+    "ageAny": "Quelqu'un de ce cercle a répondu à l'une de vos anciennes publications, l'a aimée ou lui a envoyé un zap.",
+    "reports": "Personne de ce cercle n'a signalé votre clé comme spam.",
+    "circle": "Le cercle de confiance regroupe des dizaines de milliers de comptes Nostr établis, trouvés à partir des personnes que suivent des développeurs et applications Nostr connus. Ainsi, les bots ne peuvent pas rafler de comptes gratuits.",
+    "warmup": "Pas encore ? Vous pouvez quand même vous connecter. Vous commencez en phase de démarrage avec un nom 3Speak et pourrez créer votre compte Hive dès que votre clé remplit les conditions. D'ici là, 3Speak ne peut pas publier les vidéos que vous mettez en ligne depuis votre application Nostr.",
+    "linkExisting": "Vous avez déjà un compte Hive ? Associez-le à votre clé Nostr sur butrauth.com, et rien de tout cela ne s'applique.",
+    "none": "Les comptes Hive gratuits pour les clés Nostr sont en pause pour le moment. Vous pouvez quand même associer un compte Hive existant à votre clé Nostr sur butrauth.com."
+  },
+  "warmup": {
+    "title": "Vous êtes en phase de démarrage pour l'instant",
+    "text": "Vous êtes connecté à 3Speak avec un nom de départ, mais votre clé Nostr ne remplit pas encore les conditions pour un compte Hive gratuit. Tant que vous n'en avez pas, 3Speak ne peut pas publier les vidéos que vous mettez en ligne depuis votre application Nostr.",
+    "later": "Dès que votre clé remplit les conditions, ou que vous avez associé un compte Hive existant, revenez ici et reconnectez-vous pour relier votre clé.",
+    "explore": "Découvrir 3Speak",
+    "signInAgain": "Se reconnecter"
   }
 }

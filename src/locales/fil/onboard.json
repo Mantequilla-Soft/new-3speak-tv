@@ -25,11 +25,11 @@
     "title": "I-publish ang mga Nostr video mo sa 3Speak",
     "intro": "Ikonekta ang Nostr key mo nang isang beses. Pagkatapos, kusang lalabas sa 3Speak ang mga video na ina-upload mo mula sa Nostr app mo.",
     "step1": "Mag-sign in gamit ang Nostr key mo.",
-    "step2": "Bago ka sa 3Speak? Gagawa kami ng libreng account mo sa parehong hakbang.",
+    "step2": "Bago sa 3Speak? Kung pasado ang key mo (tingnan sa ibaba), gagawin namin ang libre mong Hive account sa parehong hakbang.",
     "step3": "Sa Nostr app mo, idagdag ang address na ito bilang unang media server at mag-upload gaya ng dati:",
     "button": "Mag-sign in gamit ang Nostr",
     "opening": "Binubuksan ang sign-in…",
-    "signerHint": "Para makapag-sign in, kailangan mo ng Nostr extension sa browser na ito, gaya ng Alby o nos2x.",
+    "signerHint": "Sa phone, mag-sign in gamit ang signer app gaya ng Amber o nsec.app. Sa computer, puwede rin ang Nostr extension gaya ng Alby o nos2x.",
     "copy": "Kopyahin",
     "copied": "Nakopya na!",
     "doneTitle": "Handa ka na!",
@@ -37,5 +37,25 @@
     "released": "Pina-publish na ngayon sa 3Speak ang mga video na in-upload mo dati.",
     "openChannel": "Buksan ang channel mo",
     "tryAgain": "Subukan ulit"
+  },
+  "reqs": {
+    "title": "Sino ang nakakakuha ng libreng Hive account?",
+    "intro": "Ang 3Speak channel mo ay isang Hive account. Ginagawa namin ito nang libre kapag ipinapakita ng Nostr key mo na may totoong tao sa likod nito:",
+    "followers": "Hindi bababa sa {{n}} tao mula sa pinagkakatiwalaang Nostr circle ang sumusunod sa iyo.",
+    "followersAny": "Sapat na tao mula sa pinagkakatiwalaang Nostr circle ang sumusunod sa iyo.",
+    "age": "May isa mula sa circle na iyon na nag-reply, nag-like o nag-zap sa isa sa mga post mo nang hindi bababa sa {{days}} araw na ang nakalipas.",
+    "ageAny": "May isa mula sa circle na iyon na nag-reply, nag-like o nag-zap sa isa sa mga mas luma mong post.",
+    "reports": "Walang sinuman mula sa circle na iyon ang nag-report sa key mo bilang spam.",
+    "circle": "Ang pinagkakatiwalaang circle ay sampu-sampung libong matatag na Nostr account, na nahanap mula sa kung sino ang sinusundan ng mga kilalang Nostr developer at app. Pinipigilan nito ang mga bot na mangolekta ng libreng account.",
+    "warmup": "Hindi pa pasado? Puwede ka pa ring mag-sign in. Magsisimula ka nasa warm-up na may 3Speak na pangalan, at makakagawa ka ng Hive account kapag pasado na ang key mo. Hanggang doon, hindi mailalathala ng 3Speak ang mga video na ina-upload mo mula sa Nostr app mo.",
+    "linkExisting": "May Hive account ka na? I-link ito sa Nostr key mo sa butrauth.com, at hindi na ito nalalapat sa iyo.",
+    "none": "Naka-pause muna ang libreng Hive account para sa mga Nostr key. Puwede mo pa ring i-link ang Hive account na mayroon ka na sa Nostr key mo sa butrauth.com."
+  },
+  "warmup": {
+    "title": "Nasa warm-up ka muna",
+    "text": "Naka-sign in ka sa 3Speak gamit ang panimulang pangalan, pero hindi pa pasado ang Nostr key mo para sa libreng Hive account. Hangga't wala ka pa nito, hindi mailalathala ng 3Speak ang mga video na ina-upload mo mula sa Nostr app mo.",
+    "later": "Kapag pasado na ang key mo, o na-link mo na ang Hive account na mayroon ka na, bumalik dito at mag-sign in ulit para ikonekta ang key mo.",
+    "explore": "Silipin ang 3Speak",
+    "signInAgain": "Mag-sign in ulit"
   }
 }

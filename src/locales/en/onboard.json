@@ -25,11 +25,11 @@
     "title": "Publish your Nostr videos on 3Speak",
     "intro": "Connect your Nostr key once. After that, the videos you upload from your Nostr app go up on 3Speak by themselves.",
     "step1": "Sign in with your Nostr key.",
-    "step2": "New to 3Speak? We create your free account in the same step.",
+    "step2": "New to 3Speak? If your key qualifies (see below), we create your free Hive account in the same step.",
     "step3": "In your Nostr app, add this address as your first media server and upload as usual:",
     "button": "Sign in with Nostr",
     "opening": "Opening the sign-in…",
-    "signerHint": "Signing in needs a Nostr extension in this browser, such as Alby or nos2x.",
+    "signerHint": "On a phone, sign in with a signer app such as Amber or nsec.app. On a computer, a Nostr extension such as Alby or nos2x works too.",
     "copy": "Copy",
     "copied": "Copied!",
     "doneTitle": "You're all set!",
@@ -37,5 +37,25 @@
     "released": "The videos you uploaded before are being published on 3Speak now.",
     "openChannel": "Open your channel",
     "tryAgain": "Try again"
+  },
+  "reqs": {
+    "title": "Who gets a free Hive account?",
+    "intro": "Your 3Speak channel is a Hive account. We create one for free when your Nostr key shows a real person behind it:",
+    "followers": "At least {{n}} people from the trusted Nostr circle follow you.",
+    "followersAny": "Enough people from the trusted Nostr circle follow you.",
+    "age": "Someone from that circle replied to, liked or zapped one of your posts at least {{days}} days ago.",
+    "ageAny": "Someone from that circle replied to, liked or zapped one of your older posts.",
+    "reports": "People from that circle have not reported your key as spam.",
+    "circle": "The trusted circle is tens of thousands of established Nostr accounts, found through who well-known Nostr developers and apps follow. It keeps bots from farming free accounts.",
+    "warmup": "Not there yet? You can still sign in. You start in the warm-up with a 3Speak name and can create your Hive account once your key qualifies. Until then, 3Speak cannot publish the videos you upload from your Nostr app.",
+    "linkExisting": "Already have a Hive account? Link it to your Nostr key on butrauth.com, and none of this applies.",
+    "none": "Free Hive accounts for Nostr keys are paused right now. You can still link a Hive account you already have to your Nostr key on butrauth.com."
+  },
+  "warmup": {
+    "title": "You're in the warm-up for now",
+    "text": "You are signed in to 3Speak with a starter name, but your Nostr key does not meet the bar for a free Hive account yet. Until you have one, 3Speak cannot publish the videos you upload from your Nostr app.",
+    "later": "Once your key qualifies, or you have linked a Hive account you already have, come back here and sign in again to connect your key.",
+    "explore": "Look around 3Speak",
+    "signInAgain": "Sign in again"
   }
 }

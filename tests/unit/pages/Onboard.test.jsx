@@ -15,11 +15,23 @@ vi.mock('../../../src/utils/butrauthPopup', () => ({ redirectToButrauth: auth.re
 const TOKEN = 'eyJzIjoib25ib2FyZCJ9AAAAAAAAAAAA.' + 'a'.repeat(43)
 const PK = 'ab'.repeat(32)
 
-function mockInfo(status, body) {
-  globalThis.fetch = vi.fn(async () => ({ ok: status < 400, status, json: async () => body }))
-}
+// Butter Auth's bar for a free account, as /api/onboard/requirements passes it on.
+const REQS = { freeAccount: true, nostr: { minTrustedFollowers: 20, minAgeDays: 30 } }
 
-beforeEach(() => { auth.redirect.mockClear(); sessionStorage.clear(); globalThis.fetch = vi.fn() })
+// /api/onboard/requirements answers `reqs` (null = the lookup failed); every
+// other call is the token's /api/onboard/info.
+function mockApi({ status = 200, body = null, reqs = REQS } = {}) {
+  globalThis.fetch = vi.fn(async (url) => {
+    if (String(url).startsWith('/api/onboard/requirements')) {
+      return { ok: !!reqs, status: reqs ? 200 : 503, json: async () => reqs || {} }
+    }
+    return { ok: status < 400, status, json: async () => body }
+  })
+}
+const mockInfo = (status, body) => mockApi({ status, body })
+const infoCalls = () => globalThis.fetch.mock.calls.filter(([u]) => !String(u).startsWith('/api/onboard/requirements'))
+
+beforeEach(() => { auth.redirect.mockClear(); sessionStorage.clear(); mockApi() })
 afterEach(() => { vi.restoreAllMocks() })
 
 const renderToken = () => renderWithProviders(<Onboard />, { route: `/onboard?t=${encodeURIComponent(TOKEN)}`, path: '/onboard' })
@@ -34,7 +46,51 @@ describe('Onboard: connect your Nostr key (no token)', () => {
     expect(screen.queryByRole('checkbox')).toBeNull()
     await user.click(screen.getByRole('button', { name: 'Sign in with Nostr' }))
     expect(auth.redirect).toHaveBeenCalledWith({ returnTo: '/onboard', signup: true, connect: 'nostr' })
-    expect(globalThis.fetch).not.toHaveBeenCalled()
+    expect(infoCalls()).toHaveLength(0)
+  })
+
+  it("lists Butter Auth's bar for a free Hive account, and what happens without it", async () => {
+    renderConnect()
+    expect(screen.getByRole('heading', { name: 'Who gets a free Hive account?' })).toBeInTheDocument()
+    expect(await screen.findByText('At least 20 people from the trusted Nostr circle follow you.')).toBeInTheDocument()
+    expect(screen.getByText(/at least 30 days ago/)).toBeInTheDocument()
+    expect(screen.getByText(/not reported your key as spam/)).toBeInTheDocument()
+    expect(screen.getByText(/start in the warm-up/)).toBeInTheDocument()
+    expect(screen.getByText(/Link it to your Nostr key on butrauth.com/)).toBeInTheDocument()
+  })
+
+  it('without numbers from Butter Auth the same list is shown, without numbers', async () => {
+    mockApi({ reqs: null })
+    renderConnect()
+    await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledWith('/api/onboard/requirements'))
+    expect(screen.getByText('Enough people from the trusted Nostr circle follow you.')).toBeInTheDocument()
+    expect(screen.getByText(/one of your older posts/)).toBeInTheDocument()
+  })
+
+  it('an age rule switched off is not listed; free accounts paused says so', async () => {
+    mockApi({ reqs: { freeAccount: true, nostr: { minTrustedFollowers: 5, minAgeDays: 0 } } })
+    const first = renderConnect()
+    expect(await screen.findByText('At least 5 people from the trusted Nostr circle follow you.')).toBeInTheDocument()
+    expect(screen.queryByText(/replied to, liked or zapped/)).toBeNull()
+    first.unmount()
+
+    mockApi({ reqs: { freeAccount: false, nostr: null } })
+    renderConnect()
+    expect(await screen.findByText(/paused right now/)).toBeInTheDocument()
+    expect(screen.queryByText(/trusted Nostr circle follow you/)).toBeNull()
+  })
+
+  it('a sign-in that ended in the warm-up explains why, with the bar and a way back in', async () => {
+    sessionStorage.setItem('onboard_result', JSON.stringify({ ok: false, code: 'no_hive_account' }))
+    const { user } = renderConnect()
+    expect(screen.getByRole('heading', { name: "You're in the warm-up for now" })).toBeInTheDocument()
+    expect(screen.getByText(/does not meet the bar for a free Hive account yet/)).toBeInTheDocument()
+    expect(await screen.findByText('At least 20 people from the trusted Nostr circle follow you.')).toBeInTheDocument()
+    // Already said above: not repeated inside the list.
+    expect(screen.queryByText(/Not there yet\?/)).toBeNull()
+    expect(screen.getByRole('link', { name: 'Look around 3Speak' })).toHaveAttribute('href', '/')
+    await user.click(screen.getByRole('button', { name: 'Sign in again' }))
+    expect(auth.redirect).toHaveBeenCalledWith({ returnTo: '/onboard', signup: true, connect: 'nostr' })
   })
 
   it('after sign-in: all set, held videos released, link to the channel', async () => {
@@ -65,6 +121,7 @@ describe('Onboard: a held upload link (?t=)', () => {
     await user.click(screen.getByRole('button', { name: 'Sign in with Nostr' }))
     expect(auth.redirect).toHaveBeenCalledWith({ returnTo: `/onboard?t=${encodeURIComponent(TOKEN)}`, signup: true, onboard: TOKEN, nostr: true })
     expect(globalThis.fetch).toHaveBeenCalledWith(`/api/onboard/info?t=${encodeURIComponent(TOKEN)}`, expect.anything())
+    expect(screen.getByRole('heading', { name: 'Who gets a free Hive account?' })).toBeInTheDocument()
   })
 
   it('partner upload names the partner in the consent; no free account means link only', async () => {
@@ -73,6 +130,8 @@ describe('Onboard: a held upload link (?t=)', () => {
     expect(await screen.findByText(/uploaded a video on Example Forum/)).toBeInTheDocument()
     expect(screen.getByText(/Deleting the original post on Example Forum/)).toBeInTheDocument()
     expect(screen.getByText(/link a Hive account you already have/)).toBeInTheDocument()
+    // The Nostr bar is about Nostr keys only.
+    expect(screen.queryByRole('heading', { name: 'Who gets a free Hive account?' })).toBeNull()
     await user.click(screen.getByRole('button', { name: 'Continue' }))
     expect(auth.redirect).toHaveBeenCalledWith({ returnTo: `/onboard?t=${encodeURIComponent(TOKEN)}`, signup: false, onboard: TOKEN, nostr: false })
   })
@@ -93,6 +152,13 @@ describe('Onboard: a held upload link (?t=)', () => {
     mockInfo(409, { code: 'token_used' })
     renderToken()
     await waitFor(() => expect(screen.getAllByText(/expired or was already used/).length).toBeGreaterThan(0))
+  })
+
+  it('a Nostr upload whose sign-in ended in the warm-up gets the warm-up explanation', async () => {
+    sessionStorage.setItem('onboard_result', JSON.stringify({ ok: false, code: 'no_hive_account' }))
+    mockInfo(200, { provider: 'nostr', requires_nostr_pubkey: PK, upload: null, can_create_account: true, already_linked: false })
+    renderToken()
+    expect(await screen.findByRole('heading', { name: "You're in the warm-up for now" })).toBeInTheDocument()
   })
 
   it('a token link without an upload says the identity is linked', async () => {

@@ -74,6 +74,40 @@
     &:hover { background: var(--accent-hover, var(--accent, #e53935)); color: var(--on-accent, #fff); }
     &:disabled { opacity: 0.5; cursor: not-allowed; }
     &--link { margin-top: 8px; }
+
+    // The second action next to the one red button: neutral, not red.
+    &--outline {
+      margin-top: 8px;
+      background: transparent;
+      color: var(--text-primary, inherit);
+      border: 1px solid var(--border-color, #e5e5e5);
+
+      &:hover { background: var(--bg-hover, rgba(0, 0, 0, 0.05)); color: var(--text-primary, inherit); }
+    }
+  }
+
+  // Who gets a free Hive account (Nostr keys).
+  &__reqs {
+    margin: 20px 0 12px;
+    padding: 16px;
+    border: 1px solid var(--border-color, #e5e5e5);
+    border-radius: 8px;
+
+    h2 { font-size: 1.05rem; margin: 0 0 8px; }
+    p:last-child { margin-bottom: 0; }
+    // .onboard__muted is sized off the root; here it sits between card-sized text.
+    .onboard__muted { font-size: 0.9em; }
+
+    ul {
+      margin: 0 0 12px;
+      padding-left: 1.4em;
+      line-height: 1.5;
+      // The global reset drops list markers.
+      list-style: disc outside;
+
+      li { display: list-item; margin-bottom: 4px; }
+      li::marker { color: var(--accent, #e53935); }
+    }
   }
 
   &__note {
