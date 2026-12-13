@@ -401,6 +401,21 @@
       "none": "Opsyonal",
       "count_one": "{{count}} naidagdag",
       "count_other": "{{count}} naidagdag"
+    },
+    "dictate": {
+      "start": "Magdikta",
+      "stop": "Ihinto",
+      "writing": "Isinusulat…",
+      "hint": "Magsalita at ita-type ang iyong mga salita kung nasaan ang cursor.",
+      "wait": "Maghintay sandali hanggang ma-type ang mga huli mong salita, saka magpatuloy.",
+      "full": "Puno na ang paglalarawan ({{max}} character), kaya huminto ang pagdidikta.",
+      "errors": {
+        "mic": "Payagan ang access sa mikropono para magdikta.",
+        "signin": "Mag-sign in muli para magdikta.",
+        "limit": "Marami ka nang naidikta sa oras na ito. Subukan muli mamaya.",
+        "failed": "Hindi na-type ang ilan sa iyong mga salita. Pakisubukan muli.",
+        "language": "Hindi pa available ang pagdidikta sa {{language}}."
+      }
     }
   },
   "review": {

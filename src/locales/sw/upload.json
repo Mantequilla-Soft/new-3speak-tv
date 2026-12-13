@@ -401,6 +401,21 @@
       "none": "Si lazima",
       "count_one": "{{count}} zimeongezwa",
       "count_other": "{{count}} zimeongezwa"
+    },
+    "dictate": {
+      "start": "Andika kwa sauti",
+      "stop": "Simamisha",
+      "writing": "Inaandika…",
+      "hint": "Ongea na maneno yako yataandikwa mahali kielekezi kilipo.",
+      "wait": "Subiri kidogo maneno yako ya mwisho yaandikwe, kisha uendelee.",
+      "full": "Maelezo yamejaa (herufi {{max}}), kwa hiyo kuandika kwa sauti kumesimama.",
+      "errors": {
+        "mic": "Ruhusu matumizi ya maikrofoni ili kuandika kwa sauti.",
+        "signin": "Ingia tena ili kuandika kwa sauti.",
+        "limit": "Umeandika mengi kwa sauti katika saa hii. Jaribu tena baadaye.",
+        "failed": "Baadhi ya maneno yako hayakuweza kuandikwa. Tafadhali jaribu tena.",
+        "language": "Kuandika kwa sauti bado hakupatikani kwa lugha hii: {{language}}."
+      }
     }
   },
   "review": {

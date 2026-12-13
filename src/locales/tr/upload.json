@@ -401,6 +401,21 @@
       "none": "İsteğe bağlı",
       "count_one": "{{count}} eklendi",
       "count_other": "{{count}} eklendi"
+    },
+    "dictate": {
+      "start": "Dikte et",
+      "stop": "Durdur",
+      "writing": "Yazılıyor…",
+      "hint": "Konuşun, sözleriniz imlecin olduğu yere yazılsın.",
+      "wait": "Son sözleriniz yazılana kadar biraz bekleyin, sonra devam edin.",
+      "full": "Açıklama doldu ({{max}} karakter), bu yüzden dikte durdu.",
+      "errors": {
+        "mic": "Dikte etmek için mikrofon erişimine izin verin.",
+        "signin": "Dikte etmek için yeniden giriş yapın.",
+        "limit": "Bu saat içinde çok fazla dikte ettiniz. Daha sonra tekrar deneyin.",
+        "failed": "Bazı sözleriniz yazılamadı. Lütfen tekrar deneyin.",
+        "language": "Dikte bu dilde henüz kullanılamıyor: {{language}}."
+      }
     }
   },
   "review": {

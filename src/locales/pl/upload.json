@@ -407,6 +407,21 @@
       "count_other": "Dodano: {{count}}",
       "count_few": "Dodano: {{count}}",
       "count_many": "Dodano: {{count}}"
+    },
+    "dictate": {
+      "start": "Dyktuj",
+      "stop": "Zatrzymaj",
+      "writing": "Zapisywanie…",
+      "hint": "Mów, a Twoje słowa pojawią się w miejscu kursora.",
+      "wait": "Poczekaj chwilę, aż zapiszą się ostatnie słowa, i kontynuuj.",
+      "full": "Opis jest pełny ({{max}} znaków), więc dyktowanie zostało zatrzymane.",
+      "errors": {
+        "mic": "Zezwól na dostęp do mikrofonu, aby dyktować.",
+        "signin": "Zaloguj się ponownie, aby dyktować.",
+        "limit": "W tej godzinie podyktowano już dużo. Spróbuj ponownie później.",
+        "failed": "Nie udało się zapisać części słów. Spróbuj ponownie.",
+        "language": "Dyktowanie nie jest jeszcze dostępne w tym języku: {{language}}."
+      }
     }
   },
   "review": {

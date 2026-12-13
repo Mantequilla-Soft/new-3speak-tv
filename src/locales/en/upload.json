@@ -404,6 +404,21 @@
       "hint": "Spoken in the video",
       "info": "The language people speak in the video. It is saved with the post on Hive, so viewers can later find videos in their language.",
       "none": "No speech (music, sounds)"
+    },
+    "dictate": {
+      "start": "Dictate",
+      "stop": "Stop",
+      "writing": "Writing…",
+      "hint": "Speak and your words are typed where the cursor is.",
+      "wait": "Wait a moment for your last words to be typed, then continue.",
+      "full": "The description is full ({{max}} characters), so dictation stopped.",
+      "errors": {
+        "mic": "Allow microphone access to dictate.",
+        "signin": "Sign in again to dictate.",
+        "limit": "You have dictated a lot this hour. Try again later.",
+        "failed": "Some of your words could not be typed. Please try again.",
+        "language": "Dictation is not available in {{language}} yet."
+      }
     }
   },
   "review": {
