@@ -2995,10 +2995,30 @@ async function uploadImageAsThreespeak(img, contentType = 'image/png') {
 }
 
 const imageUploadLimiter = rateLimit({ windowMs: 60 * 1000, max: 40, standardHeaders: true, legacyHeaders: false })
+const { createImageUploadGuard, imageUploadProofMode } = require('./image-upload-guard.cjs')
+const imageUploadGuard = createImageUploadGuard()
 app.post('/api/upload-image', imageUploadLimiter, express.raw({ type: () => true, limit: '15mb' }), async (req, res) => {
   try {
     const apiKey = req.headers['x-api-key'] || ''
     if (!EMBED_API_KEY || apiKey !== EMBED_API_KEY) return res.status(401).json({ error: 'Unauthorized' })
+    // Who is asking: a session this request proves (image-upload-guard.cjs). The page
+    // names the account it acts for in X-Hive-User when a browser holds several.
+    const verified = await resolveVerifiedHiveUsers(req, res)
+    const named = String(req.headers['x-hive-user'] || '').trim().toLowerCase().replace(/^@/, '')
+    const account = named && verified.includes(named) ? named : (verified[0] || null)
+    if (!account) {
+      if (imageUploadProofMode() === 'enforce') {
+        return res.status(401).json({ error: 'Please log in to upload images.', code: 'login_required' })
+      }
+      console.log('[image-upload] POST /api/upload-image without a signed-in account (logged)')
+    }
+    // Only a request that would reach the image host counts against today's share.
+    if (imageQuota.retryAfterSec() === 0) {
+      const take = imageUploadGuard.take({ account, ip: req.ip })
+      if (!take.ok) {
+        return res.status(429).json({ error: 'Too many image uploads today. Please try again tomorrow.', code: 'daily_limit' })
+      }
+    }
     const url = await uploadImageAsThreespeak(req.body, req.headers['content-type'] || 'image/png')
     return res.json({ success: true, url })
   } catch (e) {

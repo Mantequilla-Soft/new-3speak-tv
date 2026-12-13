@@ -1,5 +1,5 @@
 import { IMAGE_UPLOAD_URL, IMAGE_UPLOAD_KEY, EMBED_API_KEY } from './config';
-import { signMessageWithAioha, isLoggedIn } from '../hive-api/aioha';
+import { signMessageWithAioha, isLoggedIn, getCurrentProvider, Providers } from '../hive-api/aioha';
 import { KeyTypes } from '@aioha/aioha';
 
 // Our backend (:4021) signs the hive.blog image challenge as @threespeak.
@@ -7,16 +7,33 @@ const THREESPEAK_API = import.meta.env.VITE_THREESPEAK_API || '/api';
 // 3Speak image server (fallback). In dev use the Vite proxy to avoid CORS.
 const THREESPEAK_BASE = import.meta.env.DEV ? '/image-api' : IMAGE_UPLOAD_URL;
 
+function hiveSignerBearer() {
+  try {
+    if (getCurrentProvider() !== Providers.HiveSigner) return null;
+    return localStorage.getItem('hivesignerToken') || null;
+  } catch {
+    return null;
+  }
+}
+
 // Primary: @threespeak backend signs the images.hive.blog "ImageSigningChallenge"
 // and uploads on our behalf. Works for every login (no client-side signing), and
 // is how covers/thumbnails go up now that posts are broadcast by @threespeak.
-async function uploadViaThreespeak(file) {
+// The login goes along (session cookie, or the HiveSigner token) and names the
+// account, so the server can share @threespeak's weekly image quota fairly
+// (server/image-upload-guard.cjs).
+async function uploadViaThreespeak(file, username) {
+  const headers = {
+    'Content-Type': file.type || 'application/octet-stream',
+    'X-API-Key': EMBED_API_KEY,
+  };
+  if (username) headers['X-Hive-User'] = String(username).toLowerCase();
+  const bearer = hiveSignerBearer();
+  if (bearer) headers.Authorization = `Bearer ${bearer}`;
   const res = await fetch(`${THREESPEAK_API}/upload-image`, {
     method: 'POST',
-    headers: {
-      'Content-Type': file.type || 'application/octet-stream',
-      'X-API-Key': EMBED_API_KEY,
-    },
+    headers,
+    credentials: 'include',
     body: file,
   });
   const data = await res.json().catch(() => ({}));
@@ -86,7 +103,7 @@ async function uploadTo3Speak(file) {
 }
 
 /**
-rebase  * Upload a thumbnail/cover image. Primary path is the @threespeak backend (signs
+ * Upload a thumbnail/cover image. Primary path is the @threespeak backend (signs
  * the hive.blog challenge server-side — works for every login). Falls back to the
  * user-signed hive.blog path (when a username is given and not preferStatic) and
  * finally the 3Speak image server, so an upload never hard-fails on one outage.
@@ -100,7 +117,7 @@ rebase  * Upload a thumbnail/cover image. Primary path is the @threespeak backen
 export async function uploadThumbnail(file, username, { preferStatic = false } = {}) {
   // Primary: @threespeak signs + uploads on our behalf.
   try {
-    return await uploadViaThreespeak(file);
+    return await uploadViaThreespeak(file, username);
   } catch (e) {
     console.warn('@threespeak image upload failed, falling back:', e?.message);
   }
