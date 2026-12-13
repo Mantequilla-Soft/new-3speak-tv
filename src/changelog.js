@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.283',
+    category: 'account',
+    date: '2026-12-13',
+    summary: "Logged in with a Hive wallet before this update? Tap the new \"Finish logging in\" offer once to save your points and progress to your account.",
+  },
+  {
     version: '2.0.282',
     category: 'account',
     date: '2026-12-13',

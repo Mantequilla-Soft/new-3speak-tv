@@ -224,6 +224,7 @@ const IncubationWelcome = lazy(() => import("./components/Incubation/IncubationW
 const IncubationTips = lazy(() => import("./components/Incubation/IncubationTips"));
 const HandleTakenPrompt = lazy(() => import("./components/Incubation/HandleTakenPrompt"));
 const WitnessVotePrompt = lazy(() => import("./components/WitnessVotePrompt/WitnessVotePrompt"));
+const SessionOffer = lazy(() => import("./components/SessionOffer/SessionOffer"));
 
 // Every toast from this module is headed "Sign in"; the message becomes the
 // line under it. See utils/toast.js.
@@ -1076,6 +1077,8 @@ function App() {
         <SocialLinksPrompt />
         {/* Rep above 60 with votes on inactive witnesses or fewer than 30: check them. */}
         <LazyBoundary name="witness vote prompt"><WitnessVotePrompt /></LazyBoundary>
+        {/* A wallet login without a session on our API: offer the one signature that opens it. */}
+        <LazyBoundary name="session offer"><SessionOffer /></LazyBoundary>
         {/* Offers an incubating user their own Hive account once BOTH
             butrauth (may they) and our own signal (have they earned it)
             agree. Shares the one-prompt-at-a-time gate with the others. */}
