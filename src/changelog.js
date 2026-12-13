@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.282',
+    category: 'account',
+    date: '2026-12-13',
+    summary: "Logging in with Keychain, HiveAuth or another Hive wallet now signs you in to 3Speak too, and you stay signed in as long as you keep using it.",
+  },
+  {
     version: '2.0.281',
     category: 'live',
     date: '2026-12-11',

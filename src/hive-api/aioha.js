@@ -859,6 +859,77 @@ export const establishWalletSession = async (wantAccount = null) => {
   return walletSessionPromise
 }
 
+/**
+ * Open the server session from the login itself: the login popup has the wallet
+ * sign a challenge our API issued for "any account" (App.jsx asks for one when the
+ * popup opens, POST /auth/wallet/challenge { any: true }), and that signature is
+ * all /auth/wallet/login needs. One prompt, and every wallet login has a session
+ * from the start, so the proofs the upload service, the checker and playlists ask
+ * for can be had without asking the wallet again. HiveSigner signs nothing at
+ * login: it trades its token instead (silent). Never throws; false when no
+ * session came of it (an old message, a provider that returned no signature).
+ */
+export async function sessionFromLogin(loginResult, challenges) {
+  if (!loginResult?.success || isManteAuthLogin()) return false
+  const username = String(loginResult.username || '').toLowerCase()
+  if (!username) return false
+  if (loginResult.provider === Providers.HiveSigner) return establishWalletSession(username)
+  const signature = typeof loginResult.result === 'string' ? loginResult.result : ''
+  // The newest first: the popup may have swapped in a fresh challenge while a
+  // slow approval (HiveAuth on a phone) was still signing the one before.
+  const tries = [].concat(challenges || []).filter((c) => String(c || '').startsWith('3speak-login:'))
+  if (!signature) return false
+  for (const challenge of tries) {
+    try {
+      const r = await fetch(`${THREESPEAK_API}/auth/wallet/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ username, challenge, signature }),
+      })
+      const d = await r.json().catch(() => ({}))
+      if (r.ok && d.success) { sessionKnownFor(username); return true }
+    } catch { /* the next one, or none */ }
+  }
+  return false
+}
+
+// The last account the server session was seen to belong to, for a few minutes,
+// so a burst of actions does not ask the API each time.
+const SESSION_SEEN_MS = 10 * 60 * 1000
+let sessionSeen = { user: null, at: 0 }
+function sessionKnownFor(user) { sessionSeen = { user, at: Date.now() } }
+
+/**
+ * Make sure our API holds a server session for `user` before something that
+ * needs one (an upload, a change to a video, saving watch history ...). Butter
+ * Auth logins have their own and count as one. A session cookie of another
+ * account (left from before a switch) is cleared. With no session, HiveSigner
+ * trades its token silently; a wallet is asked to sign in only with
+ * `interactive` (something the user just started), once per call.
+ * Resolves true when there is a session for `user`; never throws.
+ */
+export async function ensureServerSession(user, { interactive = false } = {}) {
+  const want = String(user || aioha.getCurrentUser() || '').toLowerCase()
+  if (!want) return false
+  if (isManteAuthLogin()) return true
+  if (sessionSeen.user === want && Date.now() - sessionSeen.at < SESSION_SEEN_MS) return true
+  try {
+    const r = await fetch(`${THREESPEAK_API}/auth/wallet/status`, { credentials: 'include' })
+    const have = r.ok ? String((await r.json().catch(() => ({}))).user || '').toLowerCase() : ''
+    if (have === want) { sessionKnownFor(want); return true }
+    if (have) {
+      await fetch(`${THREESPEAK_API}/auth/wallet/logout`, { method: 'POST', credentials: 'include' }).catch(() => {})
+      walletSessionPromise = null
+    }
+  } catch { /* API unreachable: try to sign in below if allowed */ }
+  const silent = getCurrentProvider() === Providers.HiveSigner
+  if (!silent && !interactive) return false
+  const ok = await establishWalletSession(want)
+  if (ok) sessionKnownFor(want)
+  return ok
+}
+
 // A Butter Auth login REPLACES a wallet login instead of sitting on top of it:
 // the wallet stops being aioha's current account and its SIWH cookie goes, so
 // nothing keeps signing or identifying as it. The wallet login is PARKED in

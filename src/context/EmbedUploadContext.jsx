@@ -717,7 +717,7 @@ export function EmbedUploadProvider({ children }) {
           gated: !!gated,
           defer_encode: true,
           ...(gated && gatedAllowlist.length ? { allowlist: gatedAllowlist } : {}), ...earlyAccessBody(gated, gatedPublicAt),
-        }, 'upload', assetOwner, UPLOAD_PERMLINK),
+        }, 'upload', assetOwner, UPLOAD_PERMLINK, { establish: true }),
         { headers: { 'X-API-Key': EMBED_API_KEY, 'Content-Type': 'application/json' } },
       );
       deferral = captureDeferral(tokenRes.data);
@@ -792,7 +792,7 @@ export function EmbedUploadProvider({ children }) {
     }, WATCHDOG_MS);
     const clearWatchdog = () => { if (watchdog) { clearTimeout(watchdog); watchdog = null; } };
 
-    const proofMeta = tusToken ? {} : await uploadProofMetadata(assetOwner);
+    const proofMeta = tusToken ? {} : await uploadProofMetadata(assetOwner, { establish: true });
     const upload = new tus.Upload(videoFile, {
       endpoint: uploadEndpoint,
       chunkSize,
@@ -1136,7 +1136,7 @@ export function EmbedUploadProvider({ children }) {
       try {
         tokenRes = await axios.post(
           `${base}/uploads/token`,
-          await withVideoOwnerProof({ owner: assetOwner, frontend_app: '3speak-tv', short: !!fromStories, gated: !!gated, defer_encode: true, ...(gated && gatedAllowlist.length ? { allowlist: gatedAllowlist } : {}), ...earlyAccessBody(gated, gatedPublicAt) }, 'upload', assetOwner, UPLOAD_PERMLINK),
+          await withVideoOwnerProof({ owner: assetOwner, frontend_app: '3speak-tv', short: !!fromStories, gated: !!gated, defer_encode: true, ...(gated && gatedAllowlist.length ? { allowlist: gatedAllowlist } : {}), ...earlyAccessBody(gated, gatedPublicAt) }, 'upload', assetOwner, UPLOAD_PERMLINK, { establish: true }),
           { headers: { 'X-API-Key': EMBED_API_KEY, 'Content-Type': 'application/json' } }
         );
       } catch (tokenErr) {
@@ -1439,7 +1439,7 @@ export function EmbedUploadProvider({ children }) {
     try {
       tokenRes = await axios.post(
         `${base}/uploads/token`,
-        await withVideoOwnerProof({ owner: assetOwner, frontend_app: '3speak-tv', short: !!fromStories, gated: !!gated, defer_encode: true, ...(gated && gatedAllowlist.length ? { allowlist: gatedAllowlist } : {}), ...earlyAccessBody(gated, gatedPublicAt) }, 'upload', assetOwner, UPLOAD_PERMLINK),
+        await withVideoOwnerProof({ owner: assetOwner, frontend_app: '3speak-tv', short: !!fromStories, gated: !!gated, defer_encode: true, ...(gated && gatedAllowlist.length ? { allowlist: gatedAllowlist } : {}), ...earlyAccessBody(gated, gatedPublicAt) }, 'upload', assetOwner, UPLOAD_PERMLINK, { establish: true }),
         { headers: { 'X-API-Key': EMBED_API_KEY, 'Content-Type': 'application/json' } },
       );
     } catch (tokenErr) {

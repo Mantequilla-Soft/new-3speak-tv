@@ -1167,7 +1167,7 @@ function AudioUploadModal({ isOpen, onClose, initialTrack }) {
     try {
       await axios.put(
         `${CHECKER_URL}/video/thumbnail`,
-        await withVideoOwnerProof({ owner, permlink: audioPermlink, thumbnail: thumb }, 'thumbnail', owner, audioPermlink),
+        await withVideoOwnerProof({ owner, permlink: audioPermlink, thumbnail: thumb }, 'thumbnail', owner, audioPermlink, { establish: true }),
         { headers: { Authorization: `Bearer ${CHECKER_API_KEY}` } },
       );
     } catch (thumbErr) {

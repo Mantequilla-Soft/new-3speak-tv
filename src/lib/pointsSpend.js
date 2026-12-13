@@ -21,7 +21,7 @@
  * for an HTTP answer; a network error on the first request does throw.
  */
 
-import { pointsApiBase, pointsAuthHeaders } from '../utils/pointsApi';
+import { pointsApiBase, pointsAuthHeaders, dayVouchBesides } from '../utils/pointsApi';
 import { toastIn } from '../utils/toast';
 import { t } from '../i18n';
 
@@ -68,7 +68,11 @@ export function walletSigner(broadcast) {
  * @param {number} [opts.pollMs]     between two looks (3 s)
  */
 export async function spendPoints(opts) {
-  const headers = () => (typeof opts.headers === 'function' ? opts.headers() : opts.headers) || {};
+  const value = (v) => (typeof v === 'function' ? v() : v);
+  let retried = null;
+  const headers = () => retried || value(opts.headers) || {};
+  // Following a pending spend is a read: `pollHeaders` when given (the day-long vouch).
+  const pollHeaders = () => value(opts.pollHeaders) || headers();
   let slow = false;
   const markSlow = () => {
     if (slow) return;
@@ -94,6 +98,13 @@ export async function spendPoints(opts) {
   let body = opts.body;
   let res = await post(body);
   let json = await read(res);
+  // Refused as who it came from (401): once more with `retryHeaders`, when given (a
+  // points server that does not take the spend vouch yet takes the day-long one).
+  if (res.status === 401 && value(opts.retryHeaders)) {
+    retried = value(opts.retryHeaders);
+    res = await post(body);
+    json = await read(res);
+  }
 
   // A spend is one signature (`burnTx`). Paying a membership, a playlist or a
   // post with points is two (the token approve, then the pay): each 428 names
@@ -123,7 +134,7 @@ export async function spendPoints(opts) {
     const deadline = Date.now() + (opts.timeoutMs ?? 10 * 60_000);
     while (Date.now() < deadline) {
       await sleep(opts.pollMs ?? 3000);
-      const s = await fetch(`${opts.apiBaseUrl}/points/spends/${encodeURIComponent(json.spendId)}`, { headers: headers() })
+      const s = await fetch(`${opts.apiBaseUrl}/points/spends/${encodeURIComponent(json.spendId)}`, { headers: pollHeaders() })
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null);
       if (!s || s.status === 'sent') continue;
@@ -151,8 +162,11 @@ export async function spendPoints(opts) {
  * can't be proven.
  */
 export async function spendPointsAs({ user, path, body, sign, onPending }) {
-  const auth = await pointsAuthHeaders(user, { signIn: true });
+  const auth = await pointsAuthHeaders(user, { signIn: true, spend: true });
   if (!auth) return { ok: false, code: 'session' };
+  // The day-long vouch, when a spend vouch went: for following a pending spend
+  // (a read), and for a points server that does not take the spend vouch yet.
+  const day = await dayVouchBesides(user, auth);
   const api = pointsApiBase();
   // Owner 2026-12-02: on the slow path (Magi confirms first) say it can take
   // up to a minute, until the spend is through.
@@ -163,6 +177,8 @@ export async function spendPointsAs({ user, path, body, sign, onPending }) {
       url: `${api}${path}`,
       body,
       headers: () => auth,
+      pollHeaders: day || undefined,
+      retryHeaders: day || undefined,
       sign,
       onPending,
       onSlow: () => {

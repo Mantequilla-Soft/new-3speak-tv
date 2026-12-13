@@ -66,6 +66,7 @@ describe.skipIf(!HAVE_CHECKER)('proofs pass the checker with enforcement on', ()
   let proofModule
   let dhiveClient
   let realCall
+  let vouchModule
   const writes = []
 
   beforeAll(async () => {
@@ -82,6 +83,7 @@ describe.skipIf(!HAVE_CHECKER)('proofs pass the checker with enforcement on', ()
         return { value: { _id: 'id-1', status: update.$set?.status || 'scheduled', scheduledOn: new Date() } }
       },
       findOne: async () => null,
+      countDocuments: async () => 0, // no drafts (routes/scheduledPosts.js /update)
     }
     stubModule(creq, './utils/db', { getDb: async () => ({ collection: () => collection }) })
     stubModule(creq, './services/scheduledPosts', { COLLECTION: 'scheduled-posts', hasThreespeakPostingAuthority: async () => true })
@@ -104,6 +106,7 @@ describe.skipIf(!HAVE_CHECKER)('proofs pass the checker with enforcement on', ()
     app.use(creq('./utils/jsonBody').jsonBody)
     app.use('/scheduled-posts', creq('./routes/scheduledPosts'))
     app.use('/push', creq('./routes/push'))
+    vouchModule = creq('./utils/progressVouch')
     // eslint-disable-next-line no-unused-vars
     app.use((err, _req, res, _next) => res.status(500).json({ error: err.message }))
     checker = await new Promise((resolve) => { const s = app.listen(0, '127.0.0.1', () => resolve(s)) })
@@ -234,6 +237,21 @@ describe.skipIf(!HAVE_CHECKER)('proofs pass the checker with enforcement on', ()
       const v = await vouchFor('bob')
       expect((await toChecker('/push/unsubscribe', { username: 'bob', ...v })).status).toBe(200)
       expect((await toChecker('/push/unsubscribe', { username: 'bob' })).status).toBe(401)
+    })
+
+    // Points spends want the 15-minute spend vouch (utils/pointsAuth.js
+    // requirePointsSpender); a checker checkout from before it has no proveSpendUser.
+    it('a spend vouch passes the spend check; the day-long vouch does not, nor the other way round', async (ctx) => {
+      if (typeof vouchModule?.proveSpendUser !== 'function') return ctx.skip()
+      const spend = await vouchFor('alice', 'spend')
+      const progress = await vouchFor('alice', 'progress')
+      expect(await vouchModule.proveSpendUser({ user: 'alice', ...spend })).toBe('alice')
+      expect(await vouchModule.proveSpendUser({ user: 'bob', ...spend })).toBeNull()
+      expect(await vouchModule.proveSpendUser({ user: 'alice', ...progress })).toBeNull()
+      expect(await vouchModule.proveProgressUser({ user: 'alice', ...spend })).toBeNull()
+      expect(await vouchModule.proveProgressUser({ user: 'alice', ...progress })).toBe('alice')
+      // Good for 15 minutes only.
+      expect(vouchModule.SPEND_VOUCH_MAX_AGE_MS).toBe(15 * 60 * 1000)
     })
   })
 })

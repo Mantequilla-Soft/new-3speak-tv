@@ -191,7 +191,7 @@ export default function EditAudioModal({ isOpen, onClose, author, permlink, rowT
       // The cards read the audio row's cover: update it now, not on the next sync.
       // The checker finds the row by its linked post too.
       if (coverDirty && CHECKER_API_KEY) {
-        withVideoOwnerProof({ owner: author, permlink, thumbnail: newCover }, 'thumbnail', author, permlink)
+        withVideoOwnerProof({ owner: author, permlink, thumbnail: newCover }, 'thumbnail', author, permlink, { establish: true })
           .then((body) => axios.put(
             `${CHECKER_URL}/video/thumbnail`,
             body,

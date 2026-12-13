@@ -397,7 +397,8 @@ function mintWalletSession(username) {
   const mac = crypto.createHmac('sha256', SESSION_SIGNING_SECRET).update(body).digest('hex')
   return `v1:${body}:${mac}`
 }
-function verifyWalletSession(token) {
+// { username, exp } of a valid session token, else null.
+function readWalletSession(token) {
   if (!token || !SESSION_SIGNING_SECRET) return null
   const parts = String(token).split(':')
   if (parts.length !== 4 || parts[0] !== 'v1') return null
@@ -407,7 +408,24 @@ function verifyWalletSession(token) {
   const expected = crypto.createHmac('sha256', SESSION_SIGNING_SECRET).update(`${username}:${expStr}`).digest('hex')
   const a = Buffer.from(mac); const b = Buffer.from(expected)
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null
-  return username
+  return { username, exp }
+}
+function verifyWalletSession(token) {
+  const s = readWalletSession(token)
+  return s ? s.username : null
+}
+// The session renews itself while it is used (owner 2026-12-13): a valid one
+// minted more than a day ago gets a fresh 30 days. The wallet login on the page
+// never expires, so a session that did would ask the wallet to sign again every
+// 30 days. One that is not used for 30 days still runs out; logout ends it at once.
+const WSESSION_RENEW_AFTER_MS = 24 * 60 * 60 * 1000
+function renewWalletSession(req, res) {
+  const s = readWalletSession(req.cookies?.[WSESSION_COOKIE_NAME])
+  if (!s || !res || res.headersSent) return s ? s.username : null
+  if (s.exp - Date.now() < WSESSION_TTL_MS - WSESSION_RENEW_AFTER_MS) {
+    setWalletSessionCookie(res, mintWalletSession(s.username))
+  }
+  return s.username
 }
 // `domain` makes the session readable across 3speak.tv subdomains. Without it
 // the cookie is host-only, so a session minted on preview.3speak.tv is never
@@ -439,6 +457,12 @@ function clearWalletSessionCookie(res) {
 // (the HMAC binds it to us; the exp bounds replay) so no server-side store is
 // needed. The shape is obviously not a serialized Hive tx, so a captured
 // signature can never be replayed on-chain.
+//
+// <user> may be SIWH_ANY_USER ('*', never a Hive name): the login popup asks for
+// one before anybody has typed a name and has the wallet sign it as its login
+// message, so the login signature itself opens the session (no second prompt).
+// It signs in whichever account's key signed it, once, like any other challenge.
+const SIWH_ANY_USER = '*'
 function issueSiwhChallenge(username) {
   const exp = Date.now() + SIWH_CHALLENGE_TTL_MS
   const rand = crypto.randomBytes(12).toString('hex')
@@ -452,7 +476,7 @@ function parseSiwhChallenge(challenge, username) {
   const parts = String(challenge || '').split(':')
   if (parts.length !== 5 || parts[0] !== '3speak-login') return null
   const [, user, expStr, rand, mac] = parts
-  if (user !== username) return null
+  if (user !== username && user !== SIWH_ANY_USER) return null
   const exp = Number(expStr)
   if (!Number.isFinite(exp) || Date.now() > exp) return null
   const expected = crypto.createHmac('sha256', SESSION_SIGNING_SECRET).update(`siwh:${user}:${expStr}:${rand}`).digest('hex')
@@ -1366,9 +1390,15 @@ const walletAuthLimiter = rateLimit({
 })
 
 // POST /api/auth/wallet/challenge — { username } → { challenge } to be signed.
+// { any: true } → a challenge for whichever account signs it (the login popup's
+// message, see SIWH_ANY_USER).
 app.post('/api/auth/wallet/challenge', walletAuthLimiter, (req, res) => {
   try {
     if (!SESSION_SIGNING_SECRET) return res.status(503).json({ error: 'Sessions not configured' })
+    if (req.body?.any === true) {
+      res.set('Cache-Control', 'no-store')
+      return res.json({ challenge: issueSiwhChallenge(SIWH_ANY_USER) })
+    }
     const username = typeof req.body?.username === 'string' ? req.body.username.trim().toLowerCase() : ''
     if (!HIVE_USER_RE.test(username)) return res.status(400).json({ error: 'Invalid username' })
     res.set('Cache-Control', 'no-store')
@@ -1461,8 +1491,8 @@ app.post('/api/auth/hivesigner/session', walletAuthLimiter, async (req, res) => 
 // claims — so a creator who switched to another account kept watching their own
 // supporters-only videos as themselves. This lets the client notice and rotate.
 app.get('/api/auth/wallet/status', (req, res) => {
-  const token = req.cookies?.[WSESSION_COOKIE_NAME]
-  res.json({ user: (token && verifyWalletSession(token)) || null })
+  res.set('Cache-Control', 'no-store')
+  res.json({ user: renewWalletSession(req, res) || null })
 })
 
 // POST /api/auth/wallet/logout — clear the wallet session cookie.
@@ -2617,6 +2647,10 @@ const PODCAST_VOUCH_PAYLOAD = {
   // feedVouch.js, 3speakchecks routes/podcasts.js readerOf), its own action word
   // so a URL in a log proves nothing for points or progress.
   feed: /^session$/,
+  // Spending or sending points (3speakchecks utils/pointsAuth.js
+  // requirePointsSpender): asked for right before each spend and good there for
+  // 15 minutes, so the day-long session vouch never has to move points.
+  spend: /^session$/,
 }
 app.post('/api/podcasts/signature', signChallengeLimiter, async (req, res) => {
   try {
@@ -2651,8 +2685,7 @@ async function resolveVerifiedHiveUsers(req, res) {
   const out = []
   const add = (u) => { const v = String(u || '').toLowerCase(); if (v && HIVE_USER_RE.test(v) && !out.includes(v)) out.push(v) }
   add(await resolveButrUser(req, res))
-  const ws = req.cookies?.[WSESSION_COOKIE_NAME]
-  if (ws) add(verifyWalletSession(ws))
+  add(renewWalletSession(req, res))
   const authHeader = req.headers.authorization || ''
   const bearer = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : ''
   if (bearer) add(await verifyHiveSignerToken(bearer))

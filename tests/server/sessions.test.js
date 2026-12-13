@@ -70,6 +70,53 @@ describe('wallet challenge', () => {
   })
 })
 
+// The login window (App.jsx) asks for a challenge before anyone typed a name and has
+// the wallet sign it as its login message, so the login itself opens the session.
+describe('a login challenge for whoever signs it', () => {
+  async function anyChallenge() {
+    const r = await post('/api/auth/wallet/challenge', { any: true })
+    expect(r.status).toBe(200)
+    expect(r.headers.get('cache-control')).toBe('no-store')
+    return r.body.challenge
+  }
+
+  it('names no account, and the account that signs it gets the session', async () => {
+    const challenge = await anyChallenge()
+    expect(challenge.split(':').slice(0, 2)).toEqual(['3speak-login', '*'])
+    const r = await post('/api/auth/wallet/login', { username: 'alice', challenge, signature: signChallenge(userKey('alice'), challenge) })
+    expect(r.status).toBe(200)
+    expect(r.body).toEqual({ success: true, username: 'alice' })
+    const token = decodeURIComponent(cookieNamed(r, 'threespeak_wsession').split(';')[0].split('=')[1])
+    expect((await api.request('/api/auth/wallet/status', { cookies: { threespeak_wsession: token } })).body).toEqual({ user: 'alice' })
+  })
+
+  it('works once, for one account only', async () => {
+    const challenge = await anyChallenge()
+    expect((await post('/api/auth/wallet/login', { username: 'alice', challenge, signature: signChallenge(userKey('alice'), challenge) })).status).toBe(200)
+    const bob = await post('/api/auth/wallet/login', { username: 'bob', challenge, signature: signChallenge(userKey('bob'), challenge) })
+    expect(bob.status).toBe(400)
+    expect(bob.body).toEqual({ error: 'Challenge already used' })
+  })
+
+  it('still needs that account\'s own key', async () => {
+    const challenge = await anyChallenge()
+    const r = await post('/api/auth/wallet/login', { username: 'alice', challenge, signature: signChallenge(userKey('bob'), challenge) })
+    expect(r.status).toBe(401)
+    expect(cookieNamed(r, 'threespeak_wsession')).toBeUndefined()
+  })
+
+  it('only for an explicit any: true; a forged "*" challenge is refused', async () => {
+    expect((await post('/api/auth/wallet/challenge', { any: 'true' })).status).toBe(400)
+    expect((await post('/api/auth/wallet/challenge', {})).status).toBe(400)
+    const parts = (await challengeFor('alice')).split(':')
+    parts[1] = '*'
+    const forged = parts.join(':')
+    const r = await post('/api/auth/wallet/login', { username: 'alice', challenge: forged, signature: signChallenge(userKey('alice'), forged) })
+    expect(r.status).toBe(400)
+    expect(r.body).toEqual({ error: 'Invalid or expired challenge' })
+  })
+})
+
 describe('wallet login', () => {
   it('a signature from the posting key opens a session', async () => {
     const challenge = await challengeFor('alice')
@@ -195,6 +242,54 @@ describe('wallet login', () => {
 const hsToken = (app) => Buffer.from(JSON.stringify({
   signed_message: { type: 'posting', app }, authors: ['bob'], timestamp: 1, signatures: ['x'],
 })).toString('base64url')
+
+// The session renews itself while it is used (owner 2026-12-13): the wallet login on
+// the page never runs out, so a session that did would want a new signature every
+// 30 days. A valid one made more than a day ago gets a fresh 30 days.
+describe('the wallet session renews itself', () => {
+  const DAY = 24 * 60 * 60 * 1000
+  const sessionFor = (user, expMs) => ({ cookies: { threespeak_wsession: walletSession(api.env.SESSION_SIGNING_SECRET, user, expMs) } })
+  const renewed = (r) => cookieNamed(r, 'threespeak_wsession')
+  const tokenOf = (cookie) => decodeURIComponent(cookie.split(';')[0].split('=')[1])
+
+  it('a day after it was made: 30 more days, as the same account', async () => {
+    const r = await api.request('/api/auth/wallet/status', sessionFor('alice', Date.now() + 28 * DAY))
+    expect(r.body).toEqual({ user: 'alice' })
+    expect(r.headers.get('cache-control')).toBe('no-store')
+    const cookie = renewed(r)
+    expect(cookie).toMatch(/HttpOnly/)
+    expect(cookie).toMatch(/Max-Age=2592000/)
+    expect(cookie).toMatch(/Domain=\.3speak\.tv/)
+    const [, user, exp] = tokenOf(cookie).split(':')
+    expect(user).toBe('alice')
+    expect(Number(exp)).toBeGreaterThan(Date.now() + 29 * DAY)
+    const again = await api.request('/api/auth/wallet/status', { cookies: { threespeak_wsession: tokenOf(cookie) } })
+    expect(again.body).toEqual({ user: 'alice' })
+    expect(renewed(again)).toBeUndefined()
+  })
+
+  it('a session made today is left as it is', async () => {
+    const r = await api.request('/api/auth/wallet/status', sessionFor('alice', Date.now() + 30 * DAY - 60 * 60 * 1000))
+    expect(r.body).toEqual({ user: 'alice' })
+    expect(renewed(r)).toBeUndefined()
+  })
+
+  it('an expired or forged session is not renewed', async () => {
+    const expired = await api.request('/api/auth/wallet/status', sessionFor('alice', Date.now() - 1000))
+    expect(expired.body).toEqual({ user: null })
+    expect(renewed(expired)).toBeUndefined()
+    const forged = await api.request('/api/auth/wallet/status', { cookies: { threespeak_wsession: walletSession('not-our-secret', 'alice', Date.now() + 2 * DAY) } })
+    expect(forged.body).toEqual({ user: null })
+    expect(renewed(forged)).toBeUndefined()
+  })
+
+  it('asking for a vouch renews it too', async () => {
+    const r = await api.request('/api/podcasts/signature', { method: 'POST', json: { action: 'progress', payload: 'session', username: 'alice' }, ...sessionFor('alice', Date.now() + 10 * DAY) })
+    expect(r.status).toBe(200)
+    expect(r.body.username).toBe('alice')
+    expect(tokenOf(renewed(r)).split(':')[1]).toBe('alice')
+  })
+})
 
 describe('HiveSigner tokens of other apps', () => {
   let strict

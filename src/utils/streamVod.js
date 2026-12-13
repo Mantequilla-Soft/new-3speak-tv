@@ -53,7 +53,7 @@ export async function publishStreamVod({
   try {
     const { base, uploadUrl } = await pickEmbedEndpoint();
 
-    const proofMeta = await uploadProofMetadata(owner);
+    const proofMeta = await uploadProofMetadata(owner, { establish: true });
     await new Promise((resolve, reject) => {
       const upload = new tus.Upload(blob, {
         endpoint: uploadUrl,
