@@ -33,6 +33,13 @@
   "inMinutes_many": "em {{count}} minutos",
   "inMinutes_other": "em {{count}} minutos",
   "upcoming": "Próximas estreias",
+  "strip": {
+    "summary_one": "<b>{{count}} estreia</b> em breve",
+    "summary_many": "<b>{{count}} estreias</b> em breve",
+    "summary_other": "<b>{{count}} estreias</b> em breve",
+    "hide": "Ocultar",
+    "hideTitle": "Ocultar até que uma nova estreia seja anunciada"
+  },
   "startedToast": "\"{{title}}\" de @{{owner}} está começando agora.",
   "watch": "Assistir",
   "switch": {

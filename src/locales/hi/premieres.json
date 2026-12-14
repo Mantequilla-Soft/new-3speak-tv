@@ -27,6 +27,12 @@
   "inMinutes_one": "{{count}} मिनट में",
   "inMinutes_other": "{{count}} मिनट में",
   "upcoming": "आने वाले प्रीमियर",
+  "strip": {
+    "summary_one": "<b>{{count}} प्रीमियर</b> आने वाला है",
+    "summary_other": "<b>{{count}} प्रीमियर</b> आने वाले हैं",
+    "hide": "छिपाएँ",
+    "hideTitle": "नया प्रीमियर घोषित होने तक छिपाएँ"
+  },
   "startedToast": "@{{owner}} का \"{{title}}\" अभी शुरू हो रहा है।",
   "watch": "देखें",
   "switch": {

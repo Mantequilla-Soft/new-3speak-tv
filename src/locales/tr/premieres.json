@@ -27,6 +27,12 @@
   "inMinutes_one": "{{count}} dakika sonra",
   "inMinutes_other": "{{count}} dakika sonra",
   "upcoming": "Yaklaşan prömiyerler",
+  "strip": {
+    "summary_one": "<b>{{count}} prömiyer</b> yakında",
+    "summary_other": "<b>{{count}} prömiyer</b> yakında",
+    "hide": "Gizle",
+    "hideTitle": "Yeni bir prömiyer duyurulana kadar gizle"
+  },
   "startedToast": "@{{owner}} kanalından \"{{title}}\" şimdi başlıyor.",
   "watch": "İzle",
   "switch": {

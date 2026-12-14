@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.287',
+    category: 'home',
+    date: '2026-12-14',
+    summary: "Upcoming premieres on Home now sit in a compact strip beside the other cards, and Hide keeps them away until a new one is announced.",
+  },
+  {
     version: '2.0.284',
     category: 'upload',
     date: '2026-12-13',

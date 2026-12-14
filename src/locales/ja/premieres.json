@@ -21,6 +21,11 @@
   "inHours_other": "{{count}}時間後",
   "inMinutes_other": "{{count}}分後",
   "upcoming": "今後のプレミア公開",
+  "strip": {
+    "summary_other": "<b>{{count}} 件のプレミア公開</b>が予定されています",
+    "hide": "非表示",
+    "hideTitle": "新しいプレミア公開が告知されるまで非表示にする"
+  },
   "startedToast": "@{{owner}}の「{{title}}」がまもなく始まります。",
   "watch": "見る",
   "switch": {

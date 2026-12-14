@@ -26,7 +26,7 @@ import ChallengeStrip from "../components/ChallengeBanner/ChallengeStrip";
 import ContinueWatching from "../components/ContinueWatching/ContinueWatching";
 import ShareEarnStrip from "../components/ShareBounty/ShareEarnStrip";
 import LiveFromFollowing from "../components/LiveFromFollowing/LiveFromFollowing";
-import UpcomingPremieres from "../components/Premiere/UpcomingPremieres";
+import { UpcomingPremieresStrip } from "../components/Premiere/UpcomingPremieres";
 import SuggestedCreators from "../components/SuggestedCreators/SuggestedCreators";
 import { useWarmupVideos, useFollowedWarmupVideos } from "../hooks/useWarmupVideos";
 import { useLiveStreams } from "../hooks/useLiveStreams";
@@ -1266,9 +1266,10 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
       {/* Live now from people you follow: full width above the two strips,
           only while someone followed is live. */}
       <LiveFromFollowing />
-      {/* Logged-in only (the challenge strip: everyone); each renders nothing
-          when it has nothing to show. From tablet width up: up to three in one
-          row, four as two rows of two. Stacked on a phone. */}
+      {/* Logged-in only (the challenge and premieres strips: everyone); each
+          renders nothing when it has nothing to show. From tablet width up: up
+          to three in one row, four as two rows of two, five as three and two.
+          Stacked on a phone. */}
       <div className="home-strips">
         <NewFromFollowing />
         <ContinueWatching />
@@ -1276,9 +1277,9 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
         <ShareEarnStrip />
         {/* This week's Shorts challenge (lib/shortsChallenge.js): for everyone */}
         <ChallengeStrip />
+        {/* Premieres coming up (and running), from every creator, with Hide. */}
+        <UpcomingPremieresStrip />
       </div>
-      {/* Premieres coming up (and running), from every creator; nothing when none. */}
-      <UpcomingPremieres />
       {/* A creator blocked from uploading: the banner sits here on Home, under
           the Spotlight and over the feed tabs (the app-level copy hides it). */}
       <UploadBlockNotice inline />

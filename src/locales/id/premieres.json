@@ -21,6 +21,11 @@
   "inHours_other": "{{count}} jam lagi",
   "inMinutes_other": "{{count}} menit lagi",
   "upcoming": "Tayang perdana mendatang",
+  "strip": {
+    "summary_other": "<b>{{count}} tayang perdana</b> akan datang",
+    "hide": "Sembunyikan",
+    "hideTitle": "Sembunyikan sampai ada tayang perdana baru yang diumumkan"
+  },
   "startedToast": "\"{{title}}\" dari @{{owner}} dimulai sekarang.",
   "watch": "Tonton",
   "switch": {

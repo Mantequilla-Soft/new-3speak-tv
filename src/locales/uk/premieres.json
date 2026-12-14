@@ -39,6 +39,14 @@
   "inMinutes_many": "через {{count}} хвилин",
   "inMinutes_other": "через {{count}} хвилини",
   "upcoming": "Найближчі прем'єри",
+  "strip": {
+    "summary_one": "Незабаром <b>{{count}} прем'єра</b>",
+    "summary_few": "Незабаром <b>{{count}} прем'єри</b>",
+    "summary_many": "Незабаром <b>{{count}} прем'єр</b>",
+    "summary_other": "Незабаром <b>{{count}} прем'єри</b>",
+    "hide": "Сховати",
+    "hideTitle": "Сховати, доки не анонсують нову прем'єру"
+  },
   "startedToast": "\"{{title}}\" від @{{owner}} починається.",
   "watch": "Дивитися",
   "switch": {

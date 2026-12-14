@@ -39,6 +39,14 @@
   "inMinutes_many": "через {{count}} минут",
   "inMinutes_other": "через {{count}} минуты",
   "upcoming": "Скоро премьеры",
+  "strip": {
+    "summary_one": "Скоро <b>{{count}} премьера</b>",
+    "summary_few": "Скоро <b>{{count}} премьеры</b>",
+    "summary_many": "Скоро <b>{{count}} премьер</b>",
+    "summary_other": "Скоро <b>{{count}} премьеры</b>",
+    "hide": "Скрыть",
+    "hideTitle": "Скрыть, пока не анонсируют новую премьеру"
+  },
   "startedToast": "\"{{title}}\" от @{{owner}} начинается.",
   "watch": "Смотреть",
   "switch": {

@@ -21,6 +21,11 @@
   "inHours_other": "{{count}} 小时后",
   "inMinutes_other": "{{count}} 分钟后",
   "upcoming": "即将首映",
+  "strip": {
+    "summary_other": "<b>{{count}} 场首映</b>即将开始",
+    "hide": "隐藏",
+    "hideTitle": "隐藏，直到有新的首映公布"
+  },
   "startedToast": "@{{owner}} 的 \"{{title}}\" 现在开始。",
   "watch": "观看",
   "switch": {

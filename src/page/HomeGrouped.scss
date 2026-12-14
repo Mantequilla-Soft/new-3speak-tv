@@ -52,8 +52,8 @@
 
   &:empty { display: none; }
 
-  // Up to four strips (following, continue watching, Share & earn, Shorts
-  // challenge), each rendering nothing when empty. Owner 2026-12-01: up to three
+  // Up to five strips (following, continue watching, Share & earn, Shorts
+  // challenge, upcoming premieres), each rendering nothing when empty. Owner 2026-12-01: up to three
   // share ONE row at equal widths; four make two rows of two (counted with a
   // quantity query on the strips actually rendered).
   // Three in a row only from the wide breakpoint: at tablet widths a third of the
@@ -64,6 +64,13 @@
   > .new-from-following:first-child:nth-last-child(4),
   > .new-from-following:first-child:nth-last-child(4) ~ .new-from-following {
     flex: 0 0 calc(50% - 8px);
+  }
+  // Five (the premieres strip joined 2026-12-14): three, then two at half width.
+  @include v2.wide {
+    > .new-from-following:first-child:nth-last-child(5),
+    > .new-from-following:first-child:nth-last-child(5) ~ .new-from-following {
+      flex: 1 1 calc(33.333% - 11px);
+    }
   }
 
   @include v2.mobile {

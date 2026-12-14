@@ -21,6 +21,11 @@
   "inHours_other": "อีก {{count}} ชั่วโมง",
   "inMinutes_other": "อีก {{count}} นาที",
   "upcoming": "รอบปฐมทัศน์ที่กำลังจะมา",
+  "strip": {
+    "summary_other": "<b>รอบปฐมทัศน์ {{count}} รายการ</b>กำลังจะมา",
+    "hide": "ซ่อน",
+    "hideTitle": "ซ่อนจนกว่าจะมีการประกาศรอบปฐมทัศน์ใหม่"
+  },
   "startedToast": "\"{{title}}\" โดย @{{owner}} กำลังเริ่ม",
   "watch": "ดู",
   "switch": {

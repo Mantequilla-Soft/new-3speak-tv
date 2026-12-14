@@ -21,6 +21,11 @@
   "inHours_other": "sau {{count}} giờ",
   "inMinutes_other": "sau {{count}} phút",
   "upcoming": "Công chiếu sắp tới",
+  "strip": {
+    "summary_other": "<b>{{count}} buổi công chiếu</b> sắp diễn ra",
+    "hide": "Ẩn",
+    "hideTitle": "Ẩn cho đến khi có buổi công chiếu mới được thông báo"
+  },
   "startedToast": "\"{{title}}\" của @{{owner}} đang bắt đầu.",
   "watch": "Xem",
   "switch": {
