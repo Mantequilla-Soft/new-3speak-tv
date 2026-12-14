@@ -37,11 +37,15 @@
     "shorts_other": "{{count}} Shorts",
     "show": "Mostrar",
     "hide": "Ocultar",
-    "markSeen": "Marcar tudo como visto"
+    "markSeen": "Marcar tudo como visto",
+    "dismiss": "Ocultar",
+    "dismissTitle": "Ocultar até alguém que você segue publicar de novo"
   },
   "continueWatching": {
     "aria": "Continuar assistindo",
     "rest": "para continuar assistindo",
+    "dismiss": "Ocultar",
+    "dismissTitle": "Ocultar até haver um novo vídeo para continuar assistindo",
     "remove": "Remover de Continuar assistindo",
     "removed": "Removido de Continuar assistindo",
     "removeFailed": "Não foi possível remover. Tente novamente.",

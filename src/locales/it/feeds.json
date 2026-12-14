@@ -37,11 +37,15 @@
     "shorts_other": "{{count}} Shorts",
     "show": "Mostra",
     "hide": "Nascondi",
-    "markSeen": "Segna tutto come visto"
+    "markSeen": "Segna tutto come visto",
+    "dismiss": "Nascondi",
+    "dismissTitle": "Nascondi finché qualcuno che segui non pubblica di nuovo"
   },
   "continueWatching": {
     "aria": "Continua a guardare",
     "rest": "da continuare a guardare",
+    "dismiss": "Nascondi",
+    "dismissTitle": "Nascondi finché non c'è un nuovo video da riprendere",
     "remove": "Rimuovi da Continua a guardare",
     "removed": "Rimosso da Continua a guardare",
     "removeFailed": "Impossibile rimuoverlo. Riprova.",

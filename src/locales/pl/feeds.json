@@ -39,11 +39,15 @@
     "shorts_other": "{{count}} shorta",
     "show": "Pokaż",
     "hide": "Ukryj",
-    "markSeen": "Oznacz wszystko jako obejrzane"
+    "markSeen": "Oznacz wszystko jako obejrzane",
+    "dismiss": "Ukryj",
+    "dismissTitle": "Ukryj, dopóki ktoś, kogo obserwujesz, znowu czegoś nie opublikuje"
   },
   "continueWatching": {
     "aria": "Oglądaj dalej",
     "rest": "do dokończenia",
+    "dismiss": "Ukryj",
+    "dismissTitle": "Ukryj, dopóki nie pojawi się nowy film do dokończenia",
     "remove": "Usuń z Oglądaj dalej",
     "removed": "Usunięto z Oglądaj dalej",
     "removeFailed": "Nie udało się usunąć. Spróbuj ponownie.",

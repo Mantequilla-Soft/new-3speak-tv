@@ -33,11 +33,15 @@
     "shorts_other": "{{count}} Shorts",
     "show": "Hiện",
     "hide": "Ẩn",
-    "markSeen": "Đánh dấu tất cả là đã xem"
+    "markSeen": "Đánh dấu tất cả là đã xem",
+    "dismiss": "Ẩn",
+    "dismissTitle": "Ẩn cho đến khi người bạn theo dõi đăng bài mới"
   },
   "continueWatching": {
     "aria": "Xem tiếp",
     "rest": "để xem tiếp",
+    "dismiss": "Ẩn",
+    "dismissTitle": "Ẩn cho đến khi có video mới để xem tiếp",
     "remove": "Xóa khỏi Xem tiếp",
     "removed": "Đã xóa khỏi Xem tiếp",
     "removeFailed": "Không xóa được. Vui lòng thử lại.",

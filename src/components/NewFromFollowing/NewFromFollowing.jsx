@@ -124,8 +124,10 @@ export default function NewFromFollowing() {
         <p className="nff-summary">
           <b>{t('feeds.newFromFollowing.summary', { count: total })}</b> {t('feeds.newFromFollowing.fromFollowing')}
         </p>
-        {/* Only once the strip is open (owner 2026-11-12). */}
-        {open && (
+        {/* Open: "Mark all as seen" (owner 2026-11-12). Folded: "Hide" (owner
+            2026-12-14), the same thing without opening the strip first, so it
+            stays away until someone followed posts again. */}
+        {open ? (
           <button
             type="button"
             className="nff-seen"
@@ -135,6 +137,17 @@ export default function NewFromFollowing() {
           >
             <Icon name="done_all" size={18} />
             <span className="nff-seen-label">{t('feeds.newFromFollowing.markSeen')}</span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="nff-seen"
+            onClick={markAllSeen}
+            title={t('feeds.newFromFollowing.dismissTitle')}
+            aria-label={t('feeds.newFromFollowing.dismissTitle')}
+          >
+            <Icon name="visibility_off" size={18} />
+            <span className="nff-seen-label">{t('feeds.newFromFollowing.dismiss')}</span>
           </button>
         )}
         <button

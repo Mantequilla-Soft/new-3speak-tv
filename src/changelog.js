@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.288',
+    category: 'home',
+    date: '2026-12-14',
+    summary: "The New videos and Continue watching strips on Home now have their own Hide button, no need to open them first.",
+  },
+  {
     version: '2.0.287',
     category: 'home',
     date: '2026-12-14',

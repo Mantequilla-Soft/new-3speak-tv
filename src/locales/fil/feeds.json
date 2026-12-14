@@ -35,11 +35,15 @@
     "shorts_other": "{{count}} shorts",
     "show": "Ipakita",
     "hide": "Itago",
-    "markSeen": "Markahang nakita na lahat"
+    "markSeen": "Markahang nakita na lahat",
+    "dismiss": "Itago",
+    "dismissTitle": "Itago hanggang may mag-post ulit sa mga sinusundan mo"
   },
   "continueWatching": {
     "aria": "Ituloy ang panonood",
     "rest": "na itutuloy panoorin",
+    "dismiss": "Itago",
+    "dismissTitle": "Itago hanggang may bagong video na itutuloy panoorin",
     "remove": "Alisin sa Ituloy ang panonood",
     "removed": "Inalis sa Ituloy ang panonood",
     "removeFailed": "Hindi ito maalis. Pakisubukang muli.",

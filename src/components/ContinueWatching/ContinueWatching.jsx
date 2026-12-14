@@ -9,6 +9,7 @@ import { formatRelativeDate } from '../../utils/dateFilters';
 import { watchPath } from '../../utils/urls';
 import { toastIn } from '../../utils/toast';
 import { Icon } from '../v2/Icon';
+import { readHiddenContinue, writeHiddenContinue } from './continueStripHidden';
 import '../NewFromFollowing/NewFromFollowing.scss';
 import './ContinueWatching.scss';
 
@@ -23,6 +24,11 @@ import './ContinueWatching.scss';
  * rewards; for everyone else the checker says `enabled: false` and nothing shows.
  * A card opens the video where it was left; its x takes it off the strip, with
  * Undo, on every device.
+ *
+ * "Hide" (owner 2026-12-14), right on the folded strip: remembers the videos
+ * listed at that moment, per account and browser, and leaves them out; the strip
+ * comes back with only the new ones once another video is left unfinished.
+ * Nothing changes at the checker, so the videos keep their place elsewhere.
  */
 
 const REFRESH_MS = 60 * 1000;
@@ -87,7 +93,12 @@ export default function ContinueWatching() {
     retry: 1,
     queryFn: () => fetchContinueWatching(user),
   });
-  const videos = data?.enabled ? data.videos : [];
+  const listed = data?.enabled ? data.videos : [];
+  // What this strip's own Hide just stored, for the account it was pressed on;
+  // otherwise whatever is stored for the account signed in now.
+  const [justHidden, setJustHidden] = useState(null);
+  const hidden = justHidden && justHidden.user === user ? justHidden.keys : readHiddenContinue(user);
+  const videos = listed.filter((v) => !hidden.has(String(v._progressKey)));
 
   // Folded to the one-line strip until asked for, like the follow strip.
   const [open, setOpen] = useState(false);
@@ -149,6 +160,15 @@ export default function ContinueWatching() {
 
   if (!authenticated || !videos.length) return null;
 
+  // Every video listed now, the ones hidden before included: ones no longer
+  // listed drop out of the stored list on the next Hide.
+  const hideStrip = () => {
+    const keys = listed.map((v) => String(v._progressKey));
+    writeHiddenContinue(user, keys);
+    setJustHidden({ user, keys: new Set(keys) });
+    setOpen(false);
+  };
+
   return (
     <section className="new-from-following continue-watching" aria-label={t('feeds.continueWatching.aria')}>
       <div className="nff-head">
@@ -160,6 +180,16 @@ export default function ContinueWatching() {
         <p className="nff-summary">
           <b>{t('common.units.videos', { count: videos.length })}</b> {t('feeds.continueWatching.rest')}
         </p>
+        <button
+          type="button"
+          className="nff-seen"
+          onClick={hideStrip}
+          title={t('feeds.continueWatching.dismissTitle')}
+          aria-label={t('feeds.continueWatching.dismissTitle')}
+        >
+          <Icon name="visibility_off" size={18} />
+          {!open && <span className="nff-seen-label">{t('feeds.continueWatching.dismiss')}</span>}
+        </button>
         <button
           type="button"
           className="nff-toggle"

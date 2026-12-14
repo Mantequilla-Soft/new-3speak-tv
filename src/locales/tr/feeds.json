@@ -35,11 +35,15 @@
     "shorts_other": "{{count}} short",
     "show": "Göster",
     "hide": "Gizle",
-    "markSeen": "Tümünü görüldü işaretle"
+    "markSeen": "Tümünü görüldü işaretle",
+    "dismiss": "Gizle",
+    "dismissTitle": "Takip ettiğin biri yeniden paylaşım yapana kadar gizle"
   },
   "continueWatching": {
     "aria": "İzlemeye devam et",
     "rest": "izlemeye devam etmek için",
+    "dismiss": "Gizle",
+    "dismissTitle": "İzlemeye devam edilecek yeni bir video olana kadar gizle",
     "remove": "İzlemeye devam et listesinden kaldır",
     "removed": "İzlemeye devam et listesinden kaldırıldı",
     "removeFailed": "Kaldırılamadı. Lütfen tekrar dene.",
