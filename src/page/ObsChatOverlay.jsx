@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LiveKitRoom, useParticipants, useRoomInfo } from "@livekit/components-react";
-import { useChat, resolveStreamCap, BoostAlerts, HangoutsProvider, StudioLivePanel, BoostSettingsPanel } from "@snapie/hangouts-react";
+import { useChat, resolveStreamCap, BoostAlerts, HangoutsProvider, StudioLivePanel, BoostSettingsPanel, useGpuRelay } from "@snapie/hangouts-react";
 import { useShopLabels } from "../components/openpods/shopLabels";
+import GpuRelayBox from "../components/openpods/GpuRelayBox";
 import "@snapie/hangouts-react/src/styles/hangouts.css";
 import { useTranslation } from "react-i18next";
 import { getHangoutsEndpoints, defaultEndpoint } from "../utils/hangoutsEndpoints";
@@ -35,6 +36,9 @@ import mark from "../assets/image/3S_mark.svg";
 // as set in the studio's Boost settings). On by default in the dock, the OBS
 // stand-in for the studio; off over the video, so a streamer running both does
 // not hear every boost twice.
+// GPU relay: with the dock session, where the server has the relay on for the
+// streamer, the dock shows their GPU server and starts it when it opens (the
+// dock is open while OBS is, so it is ready by the time they go live).
 
 const API = (import.meta.env.VITE_HANGOUTS_TEMPLATES_API_URL || import.meta.env.VITE_HANGOUTS_API_URL || "")
   .replace(/\/$/, "");
@@ -436,6 +440,13 @@ export default function ObsChatOverlay() {
   const dockSession = useDockSession(opts.control);
   const controls = dockSession && dockSession !== "invalid" ? dockSession : null;
   const [tab, setTab] = useState("chat");
+  const relay = useGpuRelay({ apiBaseUrl: API, token: controls?.token, warmOnMount: true });
+  // A stream that starts or ends changes what the relay does: read it now,
+  // not at its next poll (a stream through the server would show the
+  // "reconnect" hint meanwhile).
+  const { refresh: refreshRelay } = relay;
+  const roomLive = !!room;
+  useEffect(() => { refreshRelay(); }, [roomLive, refreshRelay]);
 
   // OBS's Browser Source injects a transparent body, but the app's own CSS
   // paints one. Clear it; a dock gets its solid ground from .obs-chat--dock,
@@ -496,6 +507,7 @@ export default function ObsChatOverlay() {
       <div className={cls} style={style} data-theme="dark">
         {opts.dock && <DockBrand />}
         {opts.dock && <p className="obs-chat__status">{t("live.obs.chatOverlay.offline")}</p>}
+        {opts.dock && controls && <GpuRelayBox relay={relay} compact className="obs-chat__relay" />}
         {opts.dock && controls && <DockClipSuggestions session={controls} />}
       </div>
     );
@@ -511,6 +523,7 @@ export default function ObsChatOverlay() {
             <div className="obs-chat__head">
               <DockBrand />
               <DockCounters room={room} session={controls} />
+              {controls && <GpuRelayBox relay={relay} streamLive compact className="obs-chat__relay" />}
               {dockSession === "invalid" && <p className="obs-chat__notice">{t("live.obs.chatOverlay.controlInvalid")}</p>}
               {controls && (
                 <div className="obs-chat__tabs" role="tablist" aria-label={t("live.obs.chatOverlay.tabs.label")}>

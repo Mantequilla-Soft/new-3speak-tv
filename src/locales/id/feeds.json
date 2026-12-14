@@ -33,11 +33,15 @@
     "shorts_other": "{{count}} Shorts",
     "show": "Tampilkan",
     "hide": "Sembunyikan",
-    "markSeen": "Tandai semua sudah dilihat"
+    "markSeen": "Tandai semua sudah dilihat",
+    "dismiss": "Sembunyikan",
+    "dismissTitle": "Sembunyikan sampai orang yang kamu ikuti memposting lagi"
   },
   "continueWatching": {
     "aria": "Lanjutkan menonton",
     "rest": "untuk lanjut ditonton",
+    "dismiss": "Sembunyikan",
+    "dismissTitle": "Sembunyikan sampai ada video baru untuk dilanjutkan",
     "remove": "Hapus dari Lanjutkan menonton",
     "removed": "Dihapus dari Lanjutkan menonton",
     "removeFailed": "Tidak bisa menghapusnya. Coba lagi.",

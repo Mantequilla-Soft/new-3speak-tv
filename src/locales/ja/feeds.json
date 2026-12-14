@@ -33,11 +33,15 @@
     "shorts_other": "ショート {{count}} 本",
     "show": "表示",
     "hide": "非表示",
-    "markSeen": "すべて既読にする"
+    "markSeen": "すべて既読にする",
+    "dismiss": "非表示",
+    "dismissTitle": "フォロー中の誰かが新しく投稿するまで非表示にする"
   },
   "continueWatching": {
     "aria": "続きを見る",
     "rest": "の続きを見る",
+    "dismiss": "非表示",
+    "dismissTitle": "続きを見る新しい動画ができるまで非表示にする",
     "remove": "「続きを見る」から削除",
     "removed": "「続きを見る」から削除しました",
     "removeFailed": "削除できませんでした。もう一度お試しください。",

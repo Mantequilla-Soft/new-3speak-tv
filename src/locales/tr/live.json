@@ -521,5 +521,26 @@
   "createMode": {
     "solo": "Solo",
     "group": "Grup"
+  },
+  "gpuRelay": {
+    "title": "GPU aktarıcı",
+    "about": "OBS yayının önce sana ait bir GPU sunucusundan geçer. Dengesiz bir bağlantıyı dengeler ve görüntüyü 3Speak'e ulaşmadan önce temiz şekilde yeniden kodlar.",
+    "idle": "Çalışmıyor. Canlıya çıkmadan birkaç dakika önce başlat.",
+    "starting": "Yayının için bir GPU sunucusu başlatılıyor ({elapsed}). Bu yaklaşık {min} dakika sürer.",
+    "direct": "Hazır olana kadar OBS, her zamanki gibi doğrudan 3Speak'e yayın yapar.",
+    "ready": "Hazır: {box}. OBS bağlandığında yayının bunun üzerinden geçer.",
+    "readyIdle": "{min} dk içinde yayın başlamazsa kapanır.",
+    "reconnect": "Hazır: {box}. Yayının sunucu hazır olmadan başladı: geçmek için OBS'de yayını durdurup yeniden başlat.",
+    "live": "Yayının {box} üzerinden geçiyor.",
+    "failed": "GPU sunucusu başlatılamadı.",
+    "start": "Başlat",
+    "retry": "Tekrar dene",
+    "state": {
+      "idle": "Kapalı",
+      "starting": "Başlatılıyor",
+      "ready": "Hazır",
+      "live": "Kullanımda",
+      "failed": "Başarısız"
+    }
   }
 }

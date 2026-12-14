@@ -35,11 +35,15 @@
     "shorts_other": "{{count}} shorts",
     "show": "Show",
     "hide": "Hide",
-    "markSeen": "Mark all as seen"
+    "markSeen": "Mark all as seen",
+    "dismiss": "Hide",
+    "dismissTitle": "Hide until someone you follow posts again"
   },
   "continueWatching": {
     "aria": "Continue watching",
     "rest": "to continue watching",
+    "dismiss": "Hide",
+    "dismissTitle": "Hide until there is a new video to continue",
     "remove": "Remove from Continue watching",
     "removed": "Removed from Continue watching",
     "removeFailed": "Couldn't remove it. Please try again.",

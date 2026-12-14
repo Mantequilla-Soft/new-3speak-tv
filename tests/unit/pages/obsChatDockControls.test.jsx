@@ -3,7 +3,7 @@
 // trades its key for a dock session and shows Chat, Polls and raids, and Boosts
 // (payout locked). Without a key, or with an old one, it is the chat only.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 
 const API = 'https://live.example'
 const roomInfo = vi.hoisted(() => ({ metadata: '' }))
@@ -14,18 +14,29 @@ vi.mock('@livekit/components-react', () => ({
   useParticipants: () => [],
   useRoomInfo: () => ({ metadata: roomInfo.metadata }),
 }))
-const seen = { provider: [], live: [], boost: [] }
-vi.mock('@snapie/hangouts-react', () => ({
-  useChat: () => ({ messages: [] }),
-  resolveStreamCap: () => ({ capMs: 4 * 3600 * 1000 }),
-  BoostAlerts: () => null,
-  HangoutsProvider: (props) => { seen.provider.push(props); return props.children },
-  StudioLivePanel: (props) => { seen.live.push(props); return <div data-testid="live-panel" /> },
-  BoostSettingsPanel: (props) => { seen.boost.push(props); return <div data-testid="boost-panel" /> },
-}))
+const seen = { provider: [], live: [], boost: [], relay: [] }
+vi.mock('@snapie/hangouts-react', async () => {
+  // The GPU relay's hook and text helpers are the SDK's own (plain modules),
+  // so the dock talks to the mocked server below like it does to the real one.
+  const relayLib = await vi.importActual('@snapie/hangouts-react/dist/lib/gpuRelay.js')
+  const { useGpuRelay } = await vi.importActual('@snapie/hangouts-react/dist/hooks/useGpuRelay.js')
+  return {
+    useChat: () => ({ messages: [] }),
+    resolveStreamCap: () => ({ capMs: 4 * 3600 * 1000 }),
+    BoostAlerts: () => null,
+    HangoutsProvider: (props) => { seen.provider.push(props); return props.children },
+    StudioLivePanel: (props) => { seen.live.push(props); return <div data-testid="live-panel" /> },
+    BoostSettingsPanel: (props) => { seen.boost.push(props); return <div data-testid="boost-panel" /> },
+    useGpuRelay,
+    describeGpuRelay: relayLib.describeGpuRelay,
+    fillGpuRelayLabel: relayLib.fillGpuRelayLabel,
+  }
+})
 
 let sessionStatus
 let offline = false
+const RELAY_OFF = { enabled: false, eligible: false, state: 'off', since: null, gpu: null, location: null, encoder: null, error: null, idleMinutesLeft: null }
+let relayStatus = RELAY_OFF
 let clips = { room: null, count: 0, clippers: 0 }
 let vod = {}
 function installFetch() {
@@ -39,6 +50,10 @@ function installFetch() {
     if (u.endsWith('/dock/session')) {
       seen.sessionBody = JSON.parse(init.body)
       return sessionStatus === 200 ? ok({ token: 'dock-tok', username: 'badadib' }) : { ok: false, status: sessionStatus, json: async () => ({}) }
+    }
+    if (u.endsWith('/gpu-relay/warm') || u.endsWith('/gpu-relay/status')) {
+      seen.relay.push({ path: u.slice(API.length), method: init?.method, auth: init?.headers?.Authorization })
+      return ok(relayStatus)
     }
     if (u.endsWith('/boost/summary')) return ok({ goal: null, count: 0, totalHbd: 0, top: [] })
     if (u.includes('/rooms/badadib-live')) return ok({ host: 'badadib', liveAt: new Date().toISOString(), boost: { enabled: true, minBoostUsd: 3, creatorPayoutAccount: 'badadib' } })
@@ -57,7 +72,7 @@ async function renderDock(search) {
 }
 
 describe('OBS dock controls', () => {
-  beforeEach(() => { seen.provider.length = 0; seen.live.length = 0; seen.boost.length = 0; sessionStatus = 200; offline = false; clips = { room: null, count: 0, clippers: 0 }; vod = {}; localStorage.clear(); roomInfo.metadata = META; installFetch() })
+  beforeEach(() => { seen.provider.length = 0; seen.live.length = 0; seen.boost.length = 0; seen.relay.length = 0; relayStatus = RELAY_OFF; sessionStatus = 200; offline = false; clips = { room: null, count: 0, clippers: 0 }; vod = {}; localStorage.clear(); roomInfo.metadata = META; installFetch() })
   afterEach(() => { vi.unstubAllEnvs() })
 
   it('with the dock key: Chat, Polls and raids, Boosts, signed in as the dock', async () => {
@@ -103,6 +118,54 @@ describe('OBS dock controls', () => {
     await renderDock('?key=k1&control=badadib.secret')
     await screen.findByTestId('lk-room')
     expect(globalThis.fetch.mock.calls.some(([u]) => String(u).endsWith('/dock/session'))).toBe(false)
+  })
+
+  describe('GPU relay', () => {
+    const relay = (over) => ({ ...RELAY_OFF, enabled: true, eligible: true, ...over })
+
+    it('starts the streamer\'s GPU server when the dock opens, with the dock session, and shows it', async () => {
+      offline = true
+      relayStatus = relay({ state: 'starting', since: Date.now() - 65_000 })
+      await renderDock('?key=k1&dock=1&control=badadib.secret')
+      expect(await screen.findByText(/Starting a GPU server for your stream \(1:0\d\)/)).toBeInTheDocument()
+      expect(screen.getByText('GPU relay')).toBeInTheDocument()
+      expect(screen.getByText(/OBS streams straight to 3Speak/)).toBeInTheDocument()
+      expect(seen.relay[0]).toEqual({ path: '/gpu-relay/warm', method: 'POST', auth: 'Bearer dock-tok' })
+      // Started once, not again for the same dock.
+      expect(seen.relay.filter((r) => r.path === '/gpu-relay/warm')).toHaveLength(1)
+    })
+
+    it('live through a server that was not ready yet: asks to reconnect OBS', async () => {
+      relayStatus = relay({ state: 'ready', gpu: 'RTX 3060', location: 'France, FR', idleMinutesLeft: 9 })
+      await renderDock('?key=k1&dock=1&control=badadib.secret')
+      expect(await screen.findByText(/Ready: RTX 3060 · France\. Your stream started before it was ready/)).toBeInTheDocument()
+    })
+
+    it('live through the server: says so', async () => {
+      relayStatus = relay({ state: 'live', gpu: 'RTX 3060', location: 'France, FR' })
+      await renderDock('?key=k1&dock=1&control=badadib.secret')
+      expect(await screen.findByText('Your stream goes through RTX 3060 · France.')).toBeInTheDocument()
+    })
+
+    it('a failed start offers Try again, which starts it again', async () => {
+      offline = true
+      relayStatus = relay({ state: 'failed', error: 'no_offer' })
+      await renderDock('?key=k1&dock=1&control=badadib.secret')
+      fireEvent.click(await screen.findByRole('button', { name: 'Try again' }))
+      await waitFor(() => expect(seen.relay.filter((r) => r.path === '/gpu-relay/warm')).toHaveLength(2))
+    })
+
+    it('shows nothing where the relay is off, and asks nothing without the dock key', async () => {
+      offline = true
+      await renderDock('?key=k1&dock=1&control=badadib.secret')
+      await screen.findByText(/Not live right now/)
+      await waitFor(() => expect(seen.relay.length).toBeGreaterThan(0))
+      expect(screen.queryByText('GPU relay')).toBeNull()
+      seen.relay.length = 0
+      await renderDock('?key=k1&dock=1')
+      await screen.findAllByText(/Not live right now/)
+      expect(seen.relay).toHaveLength(0)
+    })
   })
 
   describe('after the stream', () => {

@@ -35,11 +35,15 @@
     "shorts_other": "{{count}} Shorts",
     "show": "Tonen",
     "hide": "Verbergen",
-    "markSeen": "Alles als gezien markeren"
+    "markSeen": "Alles als gezien markeren",
+    "dismiss": "Verbergen",
+    "dismissTitle": "Verbergen tot iemand die je volgt weer iets plaatst"
   },
   "continueWatching": {
     "aria": "Verder kijken",
     "rest": "om verder te kijken",
+    "dismiss": "Verbergen",
+    "dismissTitle": "Verbergen tot er een nieuwe video is om verder te kijken",
     "remove": "Verwijderen uit Verder kijken",
     "removed": "Verwijderd uit Verder kijken",
     "removeFailed": "Verwijderen is niet gelukt. Probeer het opnieuw.",

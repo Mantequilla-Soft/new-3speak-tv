@@ -525,5 +525,26 @@
   "createMode": {
     "solo": "Solo",
     "group": "Grupa"
+  },
+  "gpuRelay": {
+    "title": "Przekaźnik GPU",
+    "about": "Twoja transmisja z OBS najpierw trafia na twój własny serwer GPU. Wyrównuje on niestabilne połączenie i czysto koduje obraz na nowo, zanim dotrze do 3Speak.",
+    "idle": "Nie działa. Uruchom go kilka minut przed wejściem na żywo.",
+    "starting": "Uruchamianie serwera GPU dla twojej transmisji ({elapsed}). Trwa to około {min} minut.",
+    "direct": "Dopóki nie będzie gotowy, OBS nadaje jak zwykle bezpośrednio do 3Speak.",
+    "ready": "Gotowy: {box}. Twoja transmisja przejdzie przez niego, gdy OBS się połączy.",
+    "readyIdle": "Wyłączy się, jeśli w ciągu {min} min nie zacznie się żadna transmisja.",
+    "reconnect": "Gotowy: {box}. Twoja transmisja zaczęła się, zanim serwer był gotowy: zatrzymaj streamowanie w OBS i uruchom je ponownie, aby się przełączyć.",
+    "live": "Twoja transmisja przechodzi przez {box}.",
+    "failed": "Nie udało się uruchomić serwera GPU.",
+    "start": "Uruchom",
+    "retry": "Spróbuj ponownie",
+    "state": {
+      "idle": "Wyłączony",
+      "starting": "Uruchamianie",
+      "ready": "Gotowy",
+      "live": "W użyciu",
+      "failed": "Błąd"
+    }
   }
 }

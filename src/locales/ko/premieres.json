@@ -21,6 +21,11 @@
   "inHours_other": "{{count}}시간 후",
   "inMinutes_other": "{{count}}분 후",
   "upcoming": "예정된 최초 공개",
+  "strip": {
+    "summary_other": "<b>최초 공개 {{count}}개</b>가 예정되어 있어요",
+    "hide": "숨기기",
+    "hideTitle": "새 최초 공개가 예고될 때까지 숨기기"
+  },
   "startedToast": "@{{owner}}의 \"{{title}}\"이(가) 지금 시작합니다.",
   "watch": "보기",
   "switch": {

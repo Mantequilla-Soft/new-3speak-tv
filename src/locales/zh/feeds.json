@@ -33,11 +33,15 @@
     "shorts_other": "{{count}} 个短视频",
     "show": "显示",
     "hide": "隐藏",
-    "markSeen": "全部标为已看"
+    "markSeen": "全部标为已看",
+    "dismiss": "隐藏",
+    "dismissTitle": "隐藏，直到你关注的人再次发布"
   },
   "continueWatching": {
     "aria": "继续观看",
     "rest": "可继续观看",
+    "dismiss": "隐藏",
+    "dismissTitle": "隐藏，直到有新的视频可以继续观看",
     "remove": "从“继续观看”中移除",
     "removed": "已从“继续观看”中移除",
     "removeFailed": "无法移除，请重试。",

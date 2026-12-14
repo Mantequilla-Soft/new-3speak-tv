@@ -521,5 +521,26 @@
   "createMode": {
     "solo": "Peke yako",
     "group": "Kikundi"
+  },
+  "gpuRelay": {
+    "title": "Relei ya GPU",
+    "about": "Mtiririko wako wa OBS hupita kwanza kwenye seva yako mwenyewe ya GPU. Hulainisha muunganisho usio thabiti na kusimba upya picha vizuri kabla haijafika 3Speak.",
+    "idle": "Haifanyi kazi. Iwashe dakika chache kabla ya kwenda mubashara.",
+    "starting": "Inawasha seva ya GPU kwa mtiririko wako ({elapsed}). Huchukua takriban dakika {min}.",
+    "direct": "Hadi itakapokuwa tayari, OBS hutiririsha moja kwa moja hadi 3Speak kama kawaida.",
+    "ready": "Tayari: {box}. Mtiririko wako utapita humo OBS itakapounganishwa.",
+    "readyIdle": "Itazima ikiwa hakuna mtiririko utakaoanza ndani ya dakika {min}.",
+    "reconnect": "Tayari: {box}. Mtiririko wako ulianza kabla haijawa tayari: simamisha kisha uanze kutiririsha tena katika OBS ili kuhamia humo.",
+    "live": "Mtiririko wako unapita kupitia {box}.",
+    "failed": "Imeshindwa kuwasha seva ya GPU.",
+    "start": "Washa",
+    "retry": "Jaribu tena",
+    "state": {
+      "idle": "Imezimwa",
+      "starting": "Inawaka",
+      "ready": "Tayari",
+      "live": "Inatumika",
+      "failed": "Imeshindwa"
+    }
   }
 }

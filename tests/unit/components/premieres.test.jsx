@@ -1,6 +1,6 @@
 // Premieres in the app: the countdown with Notify me, the chat (live and the
-// timecoded replay), the Upcoming premieres row, the in-app reminder and the
-// "List as a premiere" switch. The checker calls are stand-ins.
+// timecoded replay), the Upcoming premieres row (channel) and strip (Home, with
+// Hide), the in-app reminder and the "List as a premiere" switch. The checker calls are stand-ins.
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act, screen, waitFor, fireEvent } from '@testing-library/react'
@@ -22,7 +22,7 @@ vi.mock('../../../src/utils/toast', () => ({ toastIn: () => toasts }))
 const { useAppStore } = await import('../../../src/lib/store')
 const { default: PremiereCountdown, splitCountdown } = await import('../../../src/components/Premiere/PremiereCountdown.jsx')
 const { default: PremiereChat } = await import('../../../src/components/Premiere/PremiereChat.jsx')
-const { default: UpcomingPremieres } = await import('../../../src/components/Premiere/UpcomingPremieres.jsx')
+const { default: UpcomingPremieres, UpcomingPremieresStrip } = await import('../../../src/components/Premiere/UpcomingPremieres.jsx')
 const { default: PremiereReminders } = await import('../../../src/components/Premiere/PremiereReminders.jsx')
 const { default: PremiereSwitch } = await import('../../../src/components/Premiere/PremiereSwitch.jsx')
 const { default: PremiereBar } = await import('../../../src/components/Premiere/PremiereBar.jsx')
@@ -166,6 +166,50 @@ describe('Upcoming premieres', () => {
     expect(screen.getByText('in 2 hours')).toBeInTheDocument()
     expect(screen.getByText('Premiere now')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Lake day/ })).toHaveAttribute('href', '/@badadib/p1')
+  })
+})
+
+describe('Upcoming premieres on Home (the strip)', () => {
+  beforeEach(() => { try { localStorage.clear() } catch { /* none */ } })
+
+  it('is not there when there are none', async () => {
+    const { container } = renderWithProviders(<UpcomingPremieresStrip />)
+    await waitFor(() => expect(api.upcoming).toHaveBeenCalledWith({ owner: null, limit: 12 }))
+    expect(container.querySelector('.upcoming-premieres')).toBeNull()
+  })
+
+  it('says how many are coming; Show opens the cards with the creator', async () => {
+    api.upcoming = vi.fn(async () => ({ premieres: [premiere(), premiere({ owner: 'other', permlink: 'p2', title: 'Night ride' })], skew: 0 }))
+    renderWithProviders(<UpcomingPremieresStrip />)
+    const strip = await screen.findByRole('region', { name: 'Upcoming premieres' })
+    expect(strip).toHaveTextContent('2 premieres coming up')
+    expect(screen.queryByRole('link', { name: /Lake day/ })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Show' }))
+    expect(screen.getByRole('link', { name: /Lake day/ })).toHaveAttribute('href', '/@badadib/p1')
+    expect(screen.getByText('@other')).toBeInTheDocument()
+  })
+
+  it('Hide keeps it away until a new premiere is announced, then shows only the new one', async () => {
+    api.upcoming = vi.fn(async () => ({ premieres: [premiere()], skew: 0 }))
+    const first = renderWithProviders(<UpcomingPremieresStrip />)
+    expect(await screen.findByRole('region', { name: 'Upcoming premieres' })).toHaveTextContent('1 premiere coming up')
+    fireEvent.click(screen.getByRole('button', { name: 'Hide until a new premiere is announced' }))
+    expect(screen.queryByRole('region', { name: 'Upcoming premieres' })).toBeNull()
+    first.unmount()
+
+    // The same list on the next visit: still hidden.
+    const again = renderWithProviders(<UpcomingPremieresStrip />)
+    await waitFor(() => expect(api.upcoming).toHaveBeenCalledTimes(2))
+    expect(screen.queryByRole('region', { name: 'Upcoming premieres' })).toBeNull()
+    again.unmount()
+
+    // A new one: back, with only the new premiere.
+    api.upcoming = vi.fn(async () => ({ premieres: [premiere(), premiere({ permlink: 'p3', title: 'Fresh one' })], skew: 0 }))
+    renderWithProviders(<UpcomingPremieresStrip />)
+    expect(await screen.findByRole('region', { name: 'Upcoming premieres' })).toHaveTextContent('1 premiere coming up')
+    fireEvent.click(screen.getByRole('button', { name: 'Show' }))
+    expect(screen.getByRole('link', { name: /Fresh one/ })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /Lake day/ })).toBeNull()
   })
 })
 

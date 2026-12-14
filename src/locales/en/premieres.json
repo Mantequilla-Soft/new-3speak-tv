@@ -27,6 +27,12 @@
   "inMinutes_one": "in {{count}} minute",
   "inMinutes_other": "in {{count}} minutes",
   "upcoming": "Upcoming premieres",
+  "strip": {
+    "summary_one": "<b>{{count}} premiere</b> coming up",
+    "summary_other": "<b>{{count}} premieres</b> coming up",
+    "hide": "Hide",
+    "hideTitle": "Hide until a new premiere is announced"
+  },
   "startedToast": "\"{{title}}\" by @{{owner}} is starting now.",
   "watch": "Watch",
   "switch": {

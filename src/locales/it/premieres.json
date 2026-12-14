@@ -33,6 +33,13 @@
   "inMinutes_many": "tra {{count}} minuti",
   "inMinutes_other": "tra {{count}} minuti",
   "upcoming": "Prossime prime visioni",
+  "strip": {
+    "summary_one": "<b>{{count}} prima visione</b> in arrivo",
+    "summary_many": "<b>{{count}} prime visioni</b> in arrivo",
+    "summary_other": "<b>{{count}} prime visioni</b> in arrivo",
+    "hide": "Nascondi",
+    "hideTitle": "Nascondi finché non viene annunciata una nuova prima visione"
+  },
   "startedToast": "\"{{title}}\" di @{{owner}} inizia ora.",
   "watch": "Guarda",
   "switch": {

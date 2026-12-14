@@ -1,6 +1,7 @@
 // "Mark all as seen" on the new-from-following strip (components/NewFromFollowing):
 // it stores the moment per viewer, hides the strip, and asks the checker only
-// for later uploads (`since`). Owner 2026-11-12.
+// for later uploads (`since`). Owner 2026-11-12. "Hide" does the same from the
+// folded strip (owner 2026-12-14).
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
@@ -44,6 +45,27 @@ describe('new from following: mark all as seen', () => {
     expect(stored).toMatch(/^\d{4}-\d{2}-\d{2}T/)
     await waitFor(() => expect(screen.queryByText(/new videos?/)).toBeNull())
     await waitFor(() => expect(get.mock.calls.at(-1)[1].params.since).toBe(stored))
+  })
+
+  it('Hide does the same without opening the strip first', async () => {
+    get.mockResolvedValue({ data: { creators } })
+    const { user } = renderWithProviders(<NewFromFollowing />)
+    expect(await screen.findByText('5 new videos')).toBeInTheDocument()
+    get.mockResolvedValue({ data: { creators: [] } })
+    await user.click(screen.getByRole('button', { name: 'Hide until someone you follow posts again' }))
+
+    const stored = localStorage.getItem('nff-seen-until:fan')
+    expect(stored).toMatch(/^\d{4}-\d{2}-\d{2}T/)
+    await waitFor(() => expect(screen.queryByText(/new videos?/)).toBeNull())
+    await waitFor(() => expect(get.mock.calls.at(-1)[1].params.since).toBe(stored))
+  })
+
+  it('open, it offers Mark all as seen instead of Hide', async () => {
+    get.mockResolvedValue({ data: { creators } })
+    const { user } = renderWithProviders(<NewFromFollowing />)
+    await user.click(await screen.findByRole('button', { name: 'Show' }))
+    expect(screen.getByRole('button', { name: 'Mark all as seen' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Hide until someone you follow posts again' })).toBeNull()
   })
 
   it('without the checker\'s since, it still leaves out creators with nothing after that moment', async () => {

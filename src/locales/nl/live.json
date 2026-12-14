@@ -521,5 +521,26 @@
   "createMode": {
     "solo": "Solo",
     "group": "Groep"
+  },
+  "gpuRelay": {
+    "title": "GPU-relay",
+    "about": "Je OBS-stream gaat eerst via je eigen GPU-server. Die vangt een wankele verbinding op en codeert het beeld netjes opnieuw voordat het bij 3Speak aankomt.",
+    "idle": "Staat uit. Start hem een paar minuten voordat je live gaat.",
+    "starting": "Een GPU-server voor je stream wordt gestart ({elapsed}). Dit duurt ongeveer {min} minuten.",
+    "direct": "Tot hij klaar is, streamt OBS zoals altijd rechtstreeks naar 3Speak.",
+    "ready": "Klaar: {box}. Je stream gaat erdoorheen zodra OBS verbinding maakt.",
+    "readyIdle": "Gaat uit als er binnen {min} min. geen stream start.",
+    "reconnect": "Klaar: {box}. Je stream begon voordat hij klaar was: stop met streamen in OBS en start opnieuw om over te schakelen.",
+    "live": "Je stream gaat via {box}.",
+    "failed": "Kon geen GPU-server starten.",
+    "start": "Starten",
+    "retry": "Opnieuw proberen",
+    "state": {
+      "idle": "Uit",
+      "starting": "Start op",
+      "ready": "Klaar",
+      "live": "In gebruik",
+      "failed": "Mislukt"
+    }
   }
 }

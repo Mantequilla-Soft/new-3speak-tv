@@ -20,6 +20,10 @@ vi.mock('@snapie/hangouts-react', () => ({
   HangoutsProvider: ({ children }) => children,
   StudioLivePanel: () => null,
   BoostSettingsPanel: () => null,
+  // The GPU relay (no dock session here, so never shown).
+  useGpuRelay: () => ({ status: null, eligible: false, busy: false, warm: async () => {}, refresh: async () => {} }),
+  describeGpuRelay: () => null,
+  fillGpuRelayLabel: (s) => s,
 }))
 
 const SUMMARY = {

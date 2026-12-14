@@ -519,5 +519,26 @@
   "createMode": {
     "solo": "Solo",
     "group": "Grup"
+  },
+  "gpuRelay": {
+    "title": "Relay GPU",
+    "about": "Siaran OBS-mu lewat server GPU milikmu sendiri lebih dulu. Server ini meredam koneksi yang tidak stabil dan mengenkode ulang gambar dengan rapi sebelum sampai ke 3Speak.",
+    "idle": "Tidak berjalan. Nyalakan beberapa menit sebelum kamu live.",
+    "starting": "Menyalakan server GPU untuk siaranmu ({elapsed}). Ini butuh sekitar {min} menit.",
+    "direct": "Sampai siap, OBS tetap mengirim langsung ke 3Speak seperti biasa.",
+    "ready": "Siap: {box}. Siaranmu lewat server ini saat OBS terhubung.",
+    "readyIdle": "Mati sendiri jika tidak ada siaran yang dimulai dalam {min} menit.",
+    "reconnect": "Siap: {box}. Siaranmu dimulai sebelum server siap: hentikan lalu mulai streaming lagi di OBS untuk beralih.",
+    "live": "Siaranmu lewat {box}.",
+    "failed": "Server GPU tidak bisa dinyalakan.",
+    "start": "Nyalakan",
+    "retry": "Coba lagi",
+    "state": {
+      "idle": "Mati",
+      "starting": "Memulai",
+      "ready": "Siap",
+      "live": "Dipakai",
+      "failed": "Gagal"
+    }
   }
 }

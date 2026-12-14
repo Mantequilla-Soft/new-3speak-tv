@@ -523,5 +523,26 @@
   "createMode": {
     "solo": "Solo",
     "group": "Gruppo"
+  },
+  "gpuRelay": {
+    "title": "Relay GPU",
+    "about": "La tua diretta da OBS passa prima dal tuo server GPU. Compensa una connessione instabile e ricodifica l'immagine in modo pulito prima che arrivi su 3Speak.",
+    "idle": "Non è attivo. Avvialo qualche minuto prima di andare in diretta.",
+    "starting": "Avvio di un server GPU per la tua diretta ({elapsed}). Ci vogliono circa {min} minuti.",
+    "direct": "Finché non è pronto, OBS trasmette direttamente a 3Speak, come sempre.",
+    "ready": "Pronto: {box}. La tua diretta passa da lì quando OBS si collega.",
+    "readyIdle": "Si spegne se nessuna diretta parte entro {min} min.",
+    "reconnect": "Pronto: {box}. La tua diretta è partita prima che fosse pronto: interrompi lo streaming in OBS e riavvialo per passare al relay.",
+    "live": "La tua diretta passa da {box}.",
+    "failed": "Impossibile avviare un server GPU.",
+    "start": "Avvia",
+    "retry": "Riprova",
+    "state": {
+      "idle": "Spento",
+      "starting": "Avvio",
+      "ready": "Pronto",
+      "live": "In uso",
+      "failed": "Errore"
+    }
   }
 }

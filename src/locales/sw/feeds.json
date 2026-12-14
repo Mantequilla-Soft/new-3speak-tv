@@ -35,11 +35,15 @@
     "shorts_other": "Shorts {{count}}",
     "show": "Onyesha",
     "hide": "Ficha",
-    "markSeen": "Weka zote kuwa zimeonekana"
+    "markSeen": "Weka zote kuwa zimeonekana",
+    "dismiss": "Ficha",
+    "dismissTitle": "Ficha hadi mtu unayemfuata achapishe tena"
   },
   "continueWatching": {
     "aria": "Endelea kutazama",
     "rest": "za kuendelea kutazama",
+    "dismiss": "Ficha",
+    "dismissTitle": "Ficha hadi kuwe na video mpya ya kuendelea kutazama",
     "remove": "Ondoa kwenye Endelea kutazama",
     "removed": "Imeondolewa kwenye Endelea kutazama",
     "removeFailed": "Imeshindwa kuondoa. Tafadhali jaribu tena.",

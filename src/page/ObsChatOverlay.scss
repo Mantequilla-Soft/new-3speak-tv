@@ -132,6 +132,11 @@
 .obs-chat--dock > .obs-chat__brand { padding-bottom: 8px; }
 .obs-chat--dock > .obs-chat__status { padding: 0 10px; }
 
+// The streamer's GPU relay server (GpuRelayBox, compact): under the offline
+// line, and under the counters while live.
+.obs-chat--dock > .obs-chat__relay { margin: 12px 10px 0; }
+.obs-chat__head > .obs-chat__relay { margin: 0 8px 8px; }
+
 // After the stream: viewers' clips are ready to post (DockClipSuggestions).
 .obs-chat__clips {
   margin: 12px 10px 0;

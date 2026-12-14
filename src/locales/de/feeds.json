@@ -35,11 +35,15 @@
     "shorts_other": "{{count}} Shorts",
     "show": "Anzeigen",
     "hide": "Ausblenden",
-    "markSeen": "Alle als gesehen markieren"
+    "markSeen": "Alle als gesehen markieren",
+    "dismiss": "Ausblenden",
+    "dismissTitle": "Ausblenden, bis jemand, dem du folgst, wieder etwas postet"
   },
   "continueWatching": {
     "aria": "Weiterschauen",
     "rest": "zum Weiterschauen",
+    "dismiss": "Ausblenden",
+    "dismissTitle": "Ausblenden, bis ein neues Video zum Weiterschauen da ist",
     "remove": "Aus Weiterschauen entfernen",
     "removed": "Aus Weiterschauen entfernt",
     "removeFailed": "Konnte nicht entfernt werden. Bitte versuche es noch einmal.",

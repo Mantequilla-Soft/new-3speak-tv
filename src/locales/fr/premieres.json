@@ -33,6 +33,13 @@
   "inMinutes_many": "dans {{count}} minutes",
   "inMinutes_other": "dans {{count}} minutes",
   "upcoming": "Premières à venir",
+  "strip": {
+    "summary_one": "<b>{{count}} première</b> à venir",
+    "summary_many": "<b>{{count}} premières</b> à venir",
+    "summary_other": "<b>{{count}} premières</b> à venir",
+    "hide": "Masquer",
+    "hideTitle": "Masquer jusqu'à l'annonce d'une nouvelle première"
+  },
   "startedToast": "\"{{title}}\" de @{{owner}} commence maintenant.",
   "watch": "Regarder",
   "switch": {

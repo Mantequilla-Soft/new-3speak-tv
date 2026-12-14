@@ -27,6 +27,12 @@
   "inMinutes_one": "baada ya dakika {{count}}",
   "inMinutes_other": "baada ya dakika {{count}}",
   "upcoming": "Maonyesho ya kwanza yajayo",
+  "strip": {
+    "summary_one": "<b>Onyesho {{count}} la kwanza</b> linakuja",
+    "summary_other": "<b>Maonyesho {{count}} ya kwanza</b> yanakuja",
+    "hide": "Ficha",
+    "hideTitle": "Ficha hadi onyesho jipya la kwanza litangazwe"
+  },
   "startedToast": "\"{{title}}\" ya @{{owner}} linaanza sasa.",
   "watch": "Tazama",
   "switch": {

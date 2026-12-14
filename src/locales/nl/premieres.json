@@ -27,6 +27,12 @@
   "inMinutes_one": "over {{count}} minuut",
   "inMinutes_other": "over {{count}} minuten",
   "upcoming": "Komende premières",
+  "strip": {
+    "summary_one": "<b>{{count}} première</b> komt eraan",
+    "summary_other": "<b>{{count}} premières</b> komen eraan",
+    "hide": "Verbergen",
+    "hideTitle": "Verbergen tot er een nieuwe première wordt aangekondigd"
+  },
   "startedToast": "\"{{title}}\" van @{{owner}} begint nu.",
   "watch": "Kijken",
   "switch": {

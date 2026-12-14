@@ -37,11 +37,15 @@
     "shorts_other": "{{count}} Shorts",
     "show": "Afficher",
     "hide": "Masquer",
-    "markSeen": "Tout marquer comme vu"
+    "markSeen": "Tout marquer comme vu",
+    "dismiss": "Masquer",
+    "dismissTitle": "Masquer jusqu'à ce qu'une personne que vous suivez publie à nouveau"
   },
   "continueWatching": {
     "aria": "Reprendre la lecture",
     "rest": "à reprendre",
+    "dismiss": "Masquer",
+    "dismissTitle": "Masquer jusqu'à ce qu'une nouvelle vidéo soit à reprendre",
     "remove": "Retirer de Reprendre la lecture",
     "removed": "Retiré de Reprendre la lecture",
     "removeFailed": "Impossible de le retirer. Réessaie.",

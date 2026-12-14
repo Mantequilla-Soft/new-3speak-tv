@@ -1,6 +1,7 @@
 // Continue watching on Home (components/ContinueWatching): the strip only for a
 // viewer the checker says is opted in, the cards open where the video was left,
-// and the x takes one off the strip with Undo.
+// the x takes one off the strip with Undo, and Hide puts the whole strip away
+// until another video is left unfinished.
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { screen, waitFor, within } from '@testing-library/react'
@@ -28,6 +29,7 @@ beforeEach(() => {
   success.mockReset()
   error.mockReset()
   useAppStore.setState({ authenticated: true, user: 'fan' })
+  localStorage.clear()
 })
 
 describe('continue watching', () => {
@@ -86,5 +88,37 @@ describe('continue watching', () => {
     await user.click(screen.getByRole('button', { name: 'Remove from Continue watching' }))
     await waitFor(() => expect(error).toHaveBeenCalled())
     expect(screen.getAllByRole('link')).toHaveLength(1)
+  })
+
+  it('Hide on the folded strip puts it away until a new video is left unfinished, then shows only that one', async () => {
+    fetchContinueWatching.mockResolvedValue({ enabled: true, videos: [video('a', 120, 600), video('b', 300, 1200)] })
+    const first = renderWithProviders(<ContinueWatching />)
+    expect(await screen.findByText('2 videos')).toBeInTheDocument()
+    await first.user.click(screen.getByRole('button', { name: 'Hide until there is a new video to continue' }))
+    expect(first.container.querySelector('.continue-watching')).toBeNull()
+    // Only on this browser: nothing is taken off at the checker.
+    expect(hideFromContinueWatching).not.toHaveBeenCalled()
+    first.unmount()
+
+    // The same videos on the next visit: still away.
+    const again = renderWithProviders(<ContinueWatching />)
+    await waitFor(() => expect(fetchContinueWatching).toHaveBeenCalledTimes(2))
+    expect(again.container.querySelector('.continue-watching')).toBeNull()
+    again.unmount()
+
+    // Another one left unfinished: back, with only that one.
+    fetchContinueWatching.mockResolvedValue({ enabled: true, videos: [video('c', 60, 600), video('a', 120, 600), video('b', 300, 1200)] })
+    const { user } = renderWithProviders(<ContinueWatching />)
+    expect(await screen.findByText('1 video')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Show' }))
+    expect(screen.getAllByRole('link')).toHaveLength(1)
+    expect(screen.getByRole('link')).toHaveAttribute('href', '/@badadib/c?t=57')
+  })
+
+  it('what one account hid stays hidden for that account only', async () => {
+    localStorage.setItem('3speak_cw_strip_hidden:other', JSON.stringify(['badadib/asset-a']))
+    fetchContinueWatching.mockResolvedValue({ enabled: true, videos: [video('a', 120, 600)] })
+    renderWithProviders(<ContinueWatching />)
+    expect(await screen.findByText('1 video')).toBeInTheDocument()
   })
 })

@@ -27,6 +27,12 @@
   "inMinutes_one": "{{count}} মিনিটে",
   "inMinutes_other": "{{count}} মিনিটে",
   "upcoming": "আসন্ন প্রিমিয়ার",
+  "strip": {
+    "summary_one": "<b>{{count}}টি প্রিমিয়ার</b> আসছে",
+    "summary_other": "<b>{{count}}টি প্রিমিয়ার</b> আসছে",
+    "hide": "লুকান",
+    "hideTitle": "নতুন প্রিমিয়ার ঘোষণা না হওয়া পর্যন্ত লুকান"
+  },
   "startedToast": "@{{owner}}-এর \"{{title}}\" এখন শুরু হচ্ছে।",
   "watch": "দেখুন",
   "switch": {

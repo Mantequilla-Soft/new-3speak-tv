@@ -39,6 +39,14 @@
   "inMinutes_many": "za {{count}} minut",
   "inMinutes_other": "za {{count}} minuty",
   "upcoming": "Nadchodzące premiery",
+  "strip": {
+    "summary_one": "<b>{{count}} premiera</b> wkrótce",
+    "summary_few": "<b>{{count}} premiery</b> wkrótce",
+    "summary_many": "<b>{{count}} premier</b> wkrótce",
+    "summary_other": "<b>{{count}} premiery</b> wkrótce",
+    "hide": "Ukryj",
+    "hideTitle": "Ukryj, dopóki nie zostanie ogłoszona nowa premiera"
+  },
   "startedToast": "\"{{title}}\" od @{{owner}} zaczyna się teraz.",
   "watch": "Oglądaj",
   "switch": {

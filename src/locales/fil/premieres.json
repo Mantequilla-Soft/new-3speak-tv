@@ -27,6 +27,12 @@
   "inMinutes_one": "sa loob ng {{count}} minuto",
   "inMinutes_other": "sa loob ng {{count}} minuto",
   "upcoming": "Mga paparating na premiere",
+  "strip": {
+    "summary_one": "<b>{{count}} premiere</b> ang paparating",
+    "summary_other": "<b>{{count}} premiere</b> ang paparating",
+    "hide": "Itago",
+    "hideTitle": "Itago hanggang may bagong premiere na ianunsyo"
+  },
   "startedToast": "Nagsisimula na ang \"{{title}}\" ni @{{owner}}.",
   "watch": "Panoorin",
   "switch": {
