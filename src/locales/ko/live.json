@@ -519,5 +519,26 @@
   "createMode": {
     "solo": "솔로",
     "group": "그룹"
+  },
+  "gpuRelay": {
+    "title": "GPU 릴레이",
+    "about": "OBS 방송은 먼저 내 전용 GPU 서버를 거쳐요. 불안정한 연결을 다듬고, 3Speak에 도착하기 전에 화면을 깔끔하게 다시 인코딩해요.",
+    "idle": "실행 중이 아니에요. 방송을 시작하기 몇 분 전에 켜 주세요.",
+    "starting": "방송용 GPU 서버를 켜는 중이에요 ({elapsed}). 약 {min}분 걸려요.",
+    "direct": "준비될 때까지 OBS는 평소처럼 3Speak로 바로 송출해요.",
+    "ready": "준비됨: {box}. OBS가 연결되면 방송이 이 서버를 거쳐요.",
+    "readyIdle": "{min}분 안에 방송이 시작되지 않으면 꺼져요.",
+    "reconnect": "준비됨: {box}. 서버가 준비되기 전에 방송이 시작됐어요. 전환하려면 OBS에서 방송을 중지한 뒤 다시 시작하세요.",
+    "live": "방송이 {box} 서버를 거치고 있어요.",
+    "failed": "GPU 서버를 켜지 못했어요.",
+    "start": "시작",
+    "retry": "다시 시도",
+    "state": {
+      "idle": "꺼짐",
+      "starting": "켜는 중",
+      "ready": "준비됨",
+      "live": "사용 중",
+      "failed": "실패"
+    }
   }
 }

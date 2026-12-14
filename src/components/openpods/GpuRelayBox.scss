@@ -1,0 +1,65 @@
+@use "../../styles/v2" as v2;
+
+/* GPU relay box (templates page, OBS dock): the chat box's flat cyan wash.
+   The washes are mixed here, not taken from --cyan-wash / --accent-wash: those
+   are mixed once on :root, and the OBS dock is dark on its own element under a
+   page that may be light, where they would come out light behind light text. */
+.gpu-relay {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--r-xl);
+  background: color-mix(in srgb, var(--cyan) 9%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--cyan) 25%, transparent);
+  color: var(--text);
+
+  @include v2.mobile { flex-wrap: wrap; > .v2-btn { width: 100%; } }
+
+  &[data-state="live"] {
+    background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+    border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+}
+
+.gpu-relay__icon { color: var(--cyan); flex: none; }
+.gpu-relay[data-state="live"] .gpu-relay__icon { color: var(--accent); }
+
+.gpu-relay__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gpu-relay__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  @include v2.text(body-sm);
+  b { font-weight: 700; }
+}
+
+.gpu-relay__line {
+  margin: 0;
+  @include v2.text(body-sm);
+  overflow-wrap: anywhere;
+}
+
+.gpu-relay__note {
+  margin: 0;
+  @include v2.text(meta);
+  color: var(--muted);
+}
+
+.gpu-relay > .v2-btn { flex: none; align-self: center; }
+
+/* The OBS dock: a narrow column, everything a step smaller. */
+.gpu-relay.is-compact {
+  padding: 8px 10px;
+  gap: 8px;
+  border-radius: var(--r-lg);
+  flex-wrap: wrap;
+  > .v2-btn { width: 100%; }
+}

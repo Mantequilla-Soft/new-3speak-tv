@@ -521,5 +521,26 @@
   "createMode": {
     "solo": "Solo",
     "group": "Group"
+  },
+  "gpuRelay": {
+    "title": "GPU relay",
+    "about": "Your OBS stream goes through your own GPU server first. It evens out a shaky connection and re-encodes the picture cleanly before it reaches 3Speak.",
+    "idle": "Not running. Start it a few minutes before you go live.",
+    "starting": "Starting a GPU server for your stream ({elapsed}). This takes about {min} minutes.",
+    "direct": "Until it is ready, OBS streams straight to 3Speak, as usual.",
+    "ready": "Ready: {box}. Your stream goes through it when OBS connects.",
+    "readyIdle": "Switches off if no stream starts within {min} min.",
+    "reconnect": "Ready: {box}. Your stream started before it was ready: stop and start streaming in OBS to switch to it.",
+    "live": "Your stream goes through {box}.",
+    "failed": "Could not start a GPU server.",
+    "start": "Start",
+    "retry": "Try again",
+    "state": {
+      "idle": "Off",
+      "starting": "Starting",
+      "ready": "Ready",
+      "live": "In use",
+      "failed": "Failed"
+    }
   }
 }

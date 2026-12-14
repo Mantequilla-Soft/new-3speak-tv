@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useGpuRelay } from '@snapie/hangouts-react';
 import { ENABLE_SUBS } from '../../utils/config';
 import { toastIn } from '../../utils/toast';
 import { getLanguage } from '../../i18n';
@@ -11,8 +12,10 @@ import {
 import {
   TEMPLATE_LIMITS, listTemplates, createTemplate, updateTemplate, deleteTemplate, getTemplateStatus,
   getStreamSecret, resetStreamSecret, getDockKey, resetDockKey, slugifyTemplateName, emptyTemplate, templateToForm, formToInput,
+  TEMPLATES_API_URL,
 } from '../../utils/streamTemplates';
 import AnnounceOptions from './AnnounceOptions';
+import GpuRelayBox from './GpuRelayBox';
 import MarkdownComposer from '../studio/MarkdownComposer';
 import {
   Banner, Button, ChoiceCard, Dialog, EmptyState, Icon, IconButton, Menu, MenuRow, Segmented, SettingRow, StatusPill, Toggle,
@@ -935,6 +938,11 @@ export function StreamTemplatesPanel({ token, user, isPremium, premiumKnown = tr
   const [editing, setEditing] = useState(null);   // null | 'new' | template
   const [deleting, setDeleting] = useState(null); // template awaiting confirmation
   const [deleteBusy, setDeleteBusy] = useState(false);
+  // The GPU relay for OBS (hangouts lib/gpuRelay.ts), where the server has it
+  // on for this streamer: its status and a Start button. A relay test account
+  // may stream from OBS without Pro (the server lets it), so OBS opens up here
+  // for it too.
+  const relay = useGpuRelay({ apiBaseUrl: TEMPLATES_API_URL, token });
 
   const load = useCallback(async () => {
     if (!token) return;
@@ -1004,17 +1012,18 @@ export function StreamTemplatesPanel({ token, user, isPremium, premiumKnown = tr
       {t('live.obs.newTemplate')}
     </Button>
   );
-  const obsReady = premiumKnown && isPremium;
+  const obsReady = premiumKnown && (isPremium || relay.eligible);
 
   return (
     <div className={cx('stream-templates', obsReady && 'has-guide')}>
       <div className="st-main">
         <p className="st-intro">{t('live.obs.pageIntro')}</p>
 
-        {premiumKnown && (isPremium ? (
+        {premiumKnown && (obsReady ? (
           <>
             <SecretBox token={token} />
             <ChatUrlBox overlayKey={data.chatOverlayKey} token={token} />
+            <GpuRelayBox relay={relay} />
           </>
         ) : (
           <ObsProNotice user={user} />

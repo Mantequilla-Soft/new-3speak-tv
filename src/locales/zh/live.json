@@ -519,5 +519,26 @@
   "createMode": {
     "solo": "单人",
     "group": "群组"
+  },
+  "gpuRelay": {
+    "title": "GPU 中继",
+    "about": "你的 OBS 直播会先经过你专属的 GPU 服务器。它能平滑不稳定的网络，并在画面到达 3Speak 之前重新干净地编码。",
+    "idle": "未运行。请在开播前几分钟启动它。",
+    "starting": "正在为你的直播启动 GPU 服务器（{elapsed}）。大约需要 {min} 分钟。",
+    "direct": "在它准备好之前，OBS 会像往常一样直接推流到 3Speak。",
+    "ready": "已就绪：{box}。OBS 连接后，你的直播会经过它。",
+    "readyIdle": "如果 {min} 分钟内没有开始直播，它会自动关闭。",
+    "reconnect": "已就绪：{box}。你的直播在服务器就绪前就开始了：请在 OBS 中停止推流后重新开始，以切换过去。",
+    "live": "你的直播正经过 {box}。",
+    "failed": "无法启动 GPU 服务器。",
+    "start": "启动",
+    "retry": "重试",
+    "state": {
+      "idle": "未运行",
+      "starting": "启动中",
+      "ready": "已就绪",
+      "live": "使用中",
+      "failed": "失败"
+    }
   }
 }

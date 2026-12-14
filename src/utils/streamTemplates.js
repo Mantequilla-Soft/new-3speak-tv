@@ -24,6 +24,8 @@ import { setAnnounceConfig } from './openpodAnnounce';
 
 const API_URL = (import.meta.env.VITE_HANGOUTS_TEMPLATES_API_URL || import.meta.env.VITE_HANGOUTS_API_URL || '')
   .replace(/\/$/, '');
+/** The deployment templates (and OBS, and its GPU relay) live on. */
+export const TEMPLATES_API_URL = API_URL;
 
 export const TEMPLATE_LIMITS = {
   name: 60,

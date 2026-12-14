@@ -523,5 +523,26 @@
   "createMode": {
     "solo": "Solo",
     "group": "Grupo"
+  },
+  "gpuRelay": {
+    "title": "Relé GPU",
+    "about": "Tu transmisión de OBS pasa primero por tu propio servidor GPU. Suaviza una conexión inestable y vuelve a codificar la imagen con limpieza antes de que llegue a 3Speak.",
+    "idle": "No está en marcha. Inícialo unos minutos antes de salir en vivo.",
+    "starting": "Iniciando un servidor GPU para tu transmisión ({elapsed}). Tarda unos {min} minutos.",
+    "direct": "Hasta que esté listo, OBS transmite directamente a 3Speak, como siempre.",
+    "ready": "Listo: {box}. Tu transmisión pasará por él cuando OBS se conecte.",
+    "readyIdle": "Se apaga si no empieza ninguna transmisión en {min} min.",
+    "reconnect": "Listo: {box}. Tu transmisión empezó antes de que estuviera listo: detén la transmisión en OBS y vuelve a iniciarla para cambiar.",
+    "live": "Tu transmisión pasa por {box}.",
+    "failed": "No se pudo iniciar un servidor GPU.",
+    "start": "Iniciar",
+    "retry": "Reintentar",
+    "state": {
+      "idle": "Apagado",
+      "starting": "Iniciando",
+      "ready": "Listo",
+      "live": "En uso",
+      "failed": "Falló"
+    }
   }
 }

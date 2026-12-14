@@ -521,5 +521,26 @@
   "createMode": {
     "solo": "Solo",
     "group": "Grupo"
+  },
+  "gpuRelay": {
+    "title": "GPU relay",
+    "about": "Dumadaan muna ang OBS stream mo sa sarili mong GPU server. Pinapakinis nito ang pabagu-bagong koneksyon at malinis na nire-re-encode ang larawan bago ito makarating sa 3Speak.",
+    "idle": "Hindi tumatakbo. Simulan ito ilang minuto bago ka mag-live.",
+    "starting": "Sinisimulan ang GPU server para sa stream mo ({elapsed}). Tumatagal ito nang mga {min} minuto.",
+    "direct": "Hangga't hindi pa ito handa, diretso pa ring nagsi-stream ang OBS sa 3Speak gaya ng dati.",
+    "ready": "Handa na: {box}. Dadaan dito ang stream mo kapag kumonekta ang OBS.",
+    "readyIdle": "Mamamatay ito kung walang stream na magsisimula sa loob ng {min} min.",
+    "reconnect": "Handa na: {box}. Nagsimula ang stream mo bago ito naging handa: ihinto at simulan ulit ang pag-stream sa OBS para lumipat.",
+    "live": "Dumadaan ang stream mo sa {box}.",
+    "failed": "Hindi masimulan ang GPU server.",
+    "start": "Simulan",
+    "retry": "Subukan ulit",
+    "state": {
+      "idle": "Naka-off",
+      "starting": "Nagsisimula",
+      "ready": "Handa na",
+      "live": "Ginagamit",
+      "failed": "Nabigo"
+    }
   }
 }

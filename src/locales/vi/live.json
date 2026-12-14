@@ -519,5 +519,26 @@
   "createMode": {
     "solo": "Đơn",
     "group": "Nhóm"
+  },
+  "gpuRelay": {
+    "title": "Bộ chuyển tiếp GPU",
+    "about": "Buổi phát từ OBS của bạn đi qua máy chủ GPU riêng của bạn trước. Nó làm mượt kết nối chập chờn và mã hóa lại hình ảnh gọn gàng trước khi đến 3Speak.",
+    "idle": "Chưa chạy. Hãy khởi động vài phút trước khi bạn phát trực tiếp.",
+    "starting": "Đang khởi động máy chủ GPU cho buổi phát của bạn ({elapsed}). Việc này mất khoảng {min} phút.",
+    "direct": "Cho đến khi sẵn sàng, OBS vẫn phát thẳng lên 3Speak như bình thường.",
+    "ready": "Sẵn sàng: {box}. Buổi phát của bạn sẽ đi qua máy chủ này khi OBS kết nối.",
+    "readyIdle": "Sẽ tắt nếu không có buổi phát nào bắt đầu trong {min} phút.",
+    "reconnect": "Sẵn sàng: {box}. Buổi phát của bạn bắt đầu trước khi máy chủ sẵn sàng: hãy dừng rồi bắt đầu phát lại trong OBS để chuyển sang.",
+    "live": "Buổi phát của bạn đang đi qua {box}.",
+    "failed": "Không thể khởi động máy chủ GPU.",
+    "start": "Khởi động",
+    "retry": "Thử lại",
+    "state": {
+      "idle": "Tắt",
+      "starting": "Đang khởi động",
+      "ready": "Sẵn sàng",
+      "live": "Đang dùng",
+      "failed": "Thất bại"
+    }
   }
 }
