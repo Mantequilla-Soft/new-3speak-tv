@@ -189,6 +189,7 @@
     "submitting": "Wysyłanie...",
     "submit": "Wyślij zgłoszenie",
     "intro": "Zgłoszenia trafiają do zespołu 3Speak. Twórca nie zobaczy, kto zgłosił.",
+    "sentAs": "Zespół 3Speak zobaczy, że to zgłoszenie pochodzi od @{{user}}.",
     "nextDetails": "Dalej: dodaj szczegóły"
   },
   "upload": {

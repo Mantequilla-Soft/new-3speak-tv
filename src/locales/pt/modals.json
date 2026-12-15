@@ -189,6 +189,7 @@
     "submitting": "Enviando...",
     "submit": "Enviar denúncia",
     "intro": "As denúncias vão para a equipe do 3Speak. O criador não vê quem denunciou.",
+    "sentAs": "A equipe do 3Speak vai ver que esta denúncia veio de @{{user}}.",
     "nextDetails": "Próximo: adicionar detalhes"
   },
   "upload": {

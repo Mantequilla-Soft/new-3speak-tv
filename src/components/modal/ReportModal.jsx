@@ -1,6 +1,9 @@
 import { useId, useState } from 'react';
 import { toastIn } from '../../utils/toast';
-import { REPORT_API_URL, REPORT_API_SECRET } from '../../utils/config';
+import { CHECKER_URL } from '../../utils/config';
+import { APP_VERSION } from '../../version';
+import { useAppStore } from '../../lib/store';
+import { pointsAuthHeaders } from '../../utils/pointsApi';
 import { useTranslation } from 'react-i18next';
 import DialogShell, { SheetContext } from './DialogShell';
 import usePostThumb from './usePostThumb';
@@ -84,6 +87,7 @@ const REASON_ICONS = {
  */
 export default function ReportModal({ isOpen, onClose, type = 'video', target }) {
   const { t } = useTranslation();
+  const user = useAppStore((s) => s.user);
   const [reason, setReason] = useState('');
   const [comment, setComment] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -100,7 +104,9 @@ export default function ReportModal({ isOpen, onClose, type = 'video', target })
       return;
     }
     // No sign-in needed: anyone watching can flag a video, comment or
-    // channel. The report carries no account, only what and why.
+    // channel. A signed-in viewer's report carries the session vouch
+    // (pointsAuthHeaders), so the checker can show the 3Speak team who sent
+    // it; without one it is filed as anonymous. The creator never sees it.
 
     setSubmitting(true);
     try {
@@ -110,17 +116,17 @@ export default function ReportModal({ isOpen, onClose, type = 'video', target })
         ? target?.author
         : `${target?.author}/${target?.permlink}`;
 
-      const res = await fetch(`${REPORT_API_URL}/report`, {
+      const proof = user ? await pointsAuthHeaders(user).catch(() => null) : null;
+      const res = await fetch(`${CHECKER_URL}/reports`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Api-Secret': REPORT_API_SECRET,
-        },
+        headers: { 'Content-Type': 'application/json', ...(proof || {}) },
         body: JSON.stringify({
+          kind: objectType,
           object_id: objectId,
-          object_type: objectType,
           reason,
           comment: comment.trim() || undefined,
+          url: typeof window !== 'undefined' ? window.location.href : undefined,
+          app_version: APP_VERSION,
         }),
       });
 
@@ -232,6 +238,7 @@ export default function ReportModal({ isOpen, onClose, type = 'video', target })
               maxLength={500}
               autoFocus
             />
+            {user && <p className="report-intro report-sentas">{t('modals.report.sentAs', { user })}</p>}
           </>
         )}
       </form>

@@ -189,6 +189,7 @@
     "submitting": "送信中...",
     "submit": "報告を送信",
     "intro": "報告は 3Speak チームに届きます。誰が報告したかはクリエイターにはわかりません。",
+    "sentAs": "3Speak チームには、この報告が @{{user}} からだとわかります。",
     "nextDetails": "次へ: 詳細を追加"
   },
   "upload": {

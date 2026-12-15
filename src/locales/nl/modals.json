@@ -189,6 +189,7 @@
     "submitting": "Versturen...",
     "submit": "Melding versturen",
     "intro": "Meldingen gaan naar het 3Speak-team. De maker ziet niet wie heeft gemeld.",
+    "sentAs": "Het 3Speak-team ziet dat deze melding van @{{user}} komt.",
     "nextDetails": "Volgende: details toevoegen"
   },
   "upload": {

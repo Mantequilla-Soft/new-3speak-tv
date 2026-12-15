@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.289',
+    category: 'playlists',
+    date: '2026-12-15',
+    summary: "Audio playlists keep each track's own cover art; the playlist cover now only fills in for tracks without one.",
+  },
+  {
     version: '2.0.288',
     category: 'home',
     date: '2026-12-14',

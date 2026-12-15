@@ -189,6 +189,7 @@
     "submitting": "Envoi...",
     "submit": "Envoyer le signalement",
     "intro": "Les signalements vont à l'équipe 3Speak. Le créateur ne verra pas qui a signalé.",
+    "sentAs": "L'équipe 3Speak verra que ce signalement vient de @{{user}}.",
     "nextDetails": "Suivant : ajouter des détails"
   },
   "upload": {

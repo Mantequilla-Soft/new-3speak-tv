@@ -189,6 +189,7 @@
     "submitting": "제출 중...",
     "submit": "신고 제출",
     "intro": "신고는 3Speak 팀에 전달돼요. 크리에이터는 누가 신고했는지 볼 수 없어요.",
+    "sentAs": "3Speak 팀은 이 신고를 @{{user}}님이 보냈다는 걸 볼 수 있어요.",
     "nextDetails": "다음: 세부 정보 추가"
   },
   "upload": {
