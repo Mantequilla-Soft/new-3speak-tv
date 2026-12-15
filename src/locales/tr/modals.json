@@ -189,6 +189,7 @@
     "submitting": "Gönderiliyor...",
     "submit": "Bildirimi Gönder",
     "intro": "Bildirimler 3Speak ekibine gider. İçerik üreticisi kimin bildirdiğini görmez.",
+    "sentAs": "3Speak ekibi bu bildirimin @{{user}} tarafından gönderildiğini görür.",
     "nextDetails": "Sonraki: ayrıntı ekle"
   },
   "upload": {

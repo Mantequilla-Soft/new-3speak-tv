@@ -189,6 +189,7 @@
     "submitting": "Enviando...",
     "submit": "Enviar reporte",
     "intro": "Los reportes van al equipo de 3Speak. El creador no verá quién reportó.",
+    "sentAs": "El equipo de 3Speak verá que este reporte viene de @{{user}}.",
     "nextDetails": "Siguiente: añadir detalles"
   },
   "upload": {

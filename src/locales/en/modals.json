@@ -189,6 +189,7 @@
     "submitting": "Submitting...",
     "submit": "Submit Report",
     "intro": "Reports go to the 3Speak team. The creator won't see who reported.",
+    "sentAs": "The 3Speak team will see that this report came from @{{user}}.",
     "nextDetails": "Next: add details"
   },
   "upload": {

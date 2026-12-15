@@ -5,6 +5,7 @@ import { toastIn } from '../../utils/toast';
 import { CHECKER_URL } from '../../utils/config';
 import { APP_VERSION } from '../../version';
 import { useAppStore } from '../../lib/store';
+import { pointsAuthHeaders } from '../../utils/pointsApi';
 import { Button, Dialog, DockTile, Field, Icon } from '../v2/ui';
 import './StreamReportButton.scss';
 
@@ -13,8 +14,10 @@ import './StreamReportButton.scss';
 const toast = toastIn('Live');
 
 // Report a live stream / room for abuse. POSTs to the checker's `/reports`
-// collection (processed:false) for moderator triage — same triage pattern as
-// the feedback reviews. Reasons mirror the checker's accepted set.
+// (the shared moderation collection) for moderator triage. A signed-in
+// viewer's report carries the session vouch (pointsAuthHeaders), so the
+// checker can show the 3Speak team who sent it; without one it is anonymous.
+// Reasons mirror the checker's accepted set.
 const REASONS = [
   { value: 'harassment', labelKey: 'live.report.reasons.harassment' },
   { value: 'sexual', labelKey: 'live.report.reasons.sexual' },
@@ -48,17 +51,17 @@ export default function StreamReportButton({ roomName, host, variant = 'inline',
     if (!reason || sending) return;
     setSending(true);
     try {
+      const proof = user ? await pointsAuthHeaders(user).catch(() => null) : null;
       await axios.post(`${CHECKER_URL}/reports`, {
         kind: 'stream',
         reason,
         detail: detail.trim(),
         roomName: roomName || null,
         reported: host || null,
-        reporter: user || null,
         url: typeof window !== 'undefined' ? window.location.href : null,
         app_version: APP_VERSION,
         path: typeof window !== 'undefined' ? window.location.pathname : null,
-      });
+      }, proof ? { headers: proof } : undefined);
       toast.success(t('live.report.sent'));
       setOpen(false); setReason(''); setDetail('');
     } catch {
@@ -122,6 +125,7 @@ export default function StreamReportButton({ roomName, host, variant = 'inline',
           maxLength={4000}
           onChange={(e) => setDetail(e.target.value)}
         />
+        {user && <p className="stream-report__sub">{t('modals.report.sentAs', { user })}</p>}
       </Dialog>
     </>
   );

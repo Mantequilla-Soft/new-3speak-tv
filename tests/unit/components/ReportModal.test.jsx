@@ -1,7 +1,10 @@
 // @vitest-environment jsdom
 // Reporting a video, comment or account (components/modal/ReportModal.jsx): the
 // reasons fit what is reported, a reason is required, anyone (signed in or not)
-// sends it with optional details, and the browser remembers what it already reported.
+// sends it with optional details to the checker's /reports, and the browser
+// remembers what it already reported. A signed-in viewer's report carries the
+// session vouch (pointsAuthHeaders), so the 3Speak team sees who sent it; the
+// window says so before it is sent.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act, screen, waitFor, within } from '@testing-library/react'
 import { renderWithProviders, toastMessages } from './_render.jsx'
@@ -10,13 +13,22 @@ vi.mock('sonner', async () => (await import('./_render.jsx')).sonnerModule())
 vi.mock('../../../src/hive-api/aioha', async () => (await import('./_render.jsx')).aiohaModule())
 vi.mock('../../../src/utils/config', async (importOriginal) => ({
   ...(await importOriginal()),
-  REPORT_API_URL: 'https://reports.example',
-  REPORT_API_SECRET: 'test-report-key',
+  CHECKER_URL: 'https://checker.example',
+}))
+// The session vouch for the signed-in account (utils/pointsApi.js).
+const VOUCH = { 'X-Points-User': 'listener', 'X-Points-Signature': 'sig', 'X-Points-Timestamp': '1' }
+vi.mock('../../../src/utils/pointsApi', async (importOriginal) => ({
+  ...(await importOriginal()),
+  pointsAuthHeaders: vi.fn(async (u) => (u === 'listener' ? VOUCH : null)),
 }))
 
 const { toast } = await import('sonner')
 const { useAppStore } = await import('../../../src/lib/store')
 const { default: ReportModal, isReported } = await import('../../../src/components/modal/ReportModal.jsx')
+const { pointsAuthHeaders } = await import('../../../src/utils/pointsApi')
+const { APP_VERSION } = await import('../../../src/version')
+// What every report sends besides its target, reason and details.
+const EXTRAS = { url: window.location.href, app_version: APP_VERSION }
 
 let fetchMock
 function mount(props = {}) {
@@ -78,10 +90,10 @@ describe('the report window', () => {
     await user.type(screen.getByPlaceholderText('Provide more context...'), '  My song, used without asking  ')
     await user.click(submit())
     const [url, init] = fetchMock.mock.calls[0]
-    expect(url).toBe('https://reports.example/report')
+    expect(url).toBe('https://checker.example/reports')
     expect(init.method).toBe('POST')
-    expect(init.headers['X-Api-Secret']).toBe('test-report-key')
-    expect(JSON.parse(init.body)).toEqual({ object_id: 'badadib/lake-day', object_type: 'post', reason: 'copyright', comment: 'My song, used without asking' })
+    expect(init.headers).toEqual({ 'Content-Type': 'application/json', ...VOUCH })
+    expect(JSON.parse(init.body)).toEqual({ kind: 'post', object_id: 'badadib/lake-day', reason: 'copyright', comment: 'My song, used without asking', ...EXTRAS })
     await waitFor(() => expect(onClose).toHaveBeenCalled())
     expect(toastMessages(toast.success)).toContain('Report submitted. Thank you.')
     expect(isReported('post', 'badadib/lake-day')).toBe(true)
@@ -92,23 +104,42 @@ describe('the report window', () => {
     expect(screen.getByText('@badadib')).toBeInTheDocument()
     await pick(user, 'Impersonation')
     await user.click(submit())
-    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ object_id: 'badadib', object_type: 'user', reason: 'impersonation' })
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ kind: 'user', object_id: 'badadib', reason: 'impersonation', ...EXTRAS })
     await waitFor(() => expect(isReported('user', 'badadib')).toBe(true))
   })
 
   // No sign-in needed: a visitor reports a video or an account just the same.
   it.each([
-    ['a video', {}, 'Spam or misleading', { object_id: 'badadib/lake-day', object_type: 'post', reason: 'spam' }],
-    ['an account', { type: 'user', target: { author: 'badadib' } }, 'Impersonation', { object_id: 'badadib', object_type: 'user', reason: 'impersonation' }],
-  ])('a visitor who is not signed in reports %s', async (_what, props, reason, body) => {
+    ['a video', {}, 'Spam or misleading', { kind: 'post', object_id: 'badadib/lake-day', reason: 'spam' }],
+    ['an account', { type: 'user', target: { author: 'badadib' } }, 'Impersonation', { kind: 'user', object_id: 'badadib', reason: 'impersonation' }],
+  ])('a visitor who is not signed in reports %s, with no name and no proof', async (_what, props, reason, body) => {
     act(() => useAppStore.setState({ user: null }))
     const { user, onClose } = mount(props)
     await pick(user, reason)
+    expect(screen.queryByText(/will see that this report came from/)).not.toBeInTheDocument()
     await user.click(submit())
-    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual(body)
+    const init = fetchMock.mock.calls[0][1]
+    expect(init.headers).toEqual({ 'Content-Type': 'application/json' })
+    expect(JSON.parse(init.body)).toEqual({ ...body, ...EXTRAS })
+    expect(pointsAuthHeaders).not.toHaveBeenCalled()
     await waitFor(() => expect(onClose).toHaveBeenCalled())
     expect(toastMessages(toast.error)).toEqual([])
     expect(toastMessages(toast.success)).toContain('Report submitted. Thank you.')
+  })
+
+  it('tells a signed-in viewer that the team will see their name', async () => {
+    const { user } = mount()
+    await pick(user, 'Spam or misleading')
+    expect(screen.getByText('The 3Speak team will see that this report came from @listener.')).toBeInTheDocument()
+  })
+
+  it('still sends the report, without proof, when the session cannot be proven', async () => {
+    pointsAuthHeaders.mockResolvedValueOnce(null)
+    const { user, onClose } = mount()
+    await pick(user, 'Spam or misleading')
+    await user.click(submit())
+    expect(fetchMock.mock.calls[0][1].headers).toEqual({ 'Content-Type': 'application/json' })
+    await waitFor(() => expect(onClose).toHaveBeenCalled())
   })
 
   it('stays open and says so when the report is refused', async () => {

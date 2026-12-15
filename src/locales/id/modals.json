@@ -189,6 +189,7 @@
     "submitting": "Mengirim...",
     "submit": "Kirim Laporan",
     "intro": "Laporan dikirim ke tim 3Speak. Kreator tidak akan melihat siapa yang melapor.",
+    "sentAs": "Tim 3Speak akan melihat bahwa laporan ini dari @{{user}}.",
     "nextDetails": "Berikutnya: tambahkan detail"
   },
   "upload": {

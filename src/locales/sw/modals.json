@@ -189,6 +189,7 @@
     "submitting": "Inawasilisha...",
     "submit": "Wasilisha ripoti",
     "intro": "Ripoti zinaenda kwa timu ya 3Speak. Mtayarishaji hataona aliyeripoti.",
+    "sentAs": "Timu ya 3Speak itaona kwamba ripoti hii imetoka kwa @{{user}}.",
     "nextDetails": "Inayofuata: ongeza maelezo"
   },
   "upload": {

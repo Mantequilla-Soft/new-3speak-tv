@@ -189,6 +189,7 @@
     "submitting": "Đang gửi...",
     "submit": "Gửi báo cáo",
     "intro": "Báo cáo được gửi đến đội ngũ 3Speak. Nhà sáng tạo sẽ không biết ai đã báo cáo.",
+    "sentAs": "Đội ngũ 3Speak sẽ thấy báo cáo này đến từ @{{user}}.",
     "nextDetails": "Tiếp: thêm chi tiết"
   },
   "upload": {

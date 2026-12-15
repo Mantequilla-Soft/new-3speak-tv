@@ -189,6 +189,7 @@
     "submitting": "Invio...",
     "submit": "Invia segnalazione",
     "intro": "Le segnalazioni vanno al team di 3Speak. Il creator non vedrà chi ha segnalato.",
+    "sentAs": "Il team di 3Speak vedrà che questa segnalazione arriva da @{{user}}.",
     "nextDetails": "Avanti: aggiungi dettagli"
   },
   "upload": {

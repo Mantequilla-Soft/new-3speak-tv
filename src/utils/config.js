@@ -262,8 +262,6 @@ function appendNsfw(url, showNsfw) {
   return `${url}${sep}nsfw=true`;
 }
 
-const REPORT_API_URL = import.meta.env.VITE_REPORT_API_URL;
-const REPORT_API_SECRET = import.meta.env.VITE_REPORT_API_SECRET;
 // Bearer key for the checker's protected PUT /video/thumbnail (Pancreas
 // API). Empty → the immediate-Mongo-update is skipped (Hive→Mongo sync
 // still reconciles it). Must equal the checker's API_SECRET_KEY.
@@ -526,8 +524,6 @@ export {
   EMBED_DEBUG,
   IMAGE_UPLOAD_URL,
   IMAGE_UPLOAD_KEY,
-  REPORT_API_URL,
-  REPORT_API_SECRET,
   CHECKER_API_KEY,
   PPL_BENEFICIARY,
   LISTEN_BEAT_KEY,

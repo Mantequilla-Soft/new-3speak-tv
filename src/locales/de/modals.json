@@ -189,6 +189,7 @@
     "submitting": "Wird gesendet...",
     "submit": "Meldung senden",
     "intro": "Meldungen gehen an das 3Speak-Team. Der Creator sieht nicht, wer gemeldet hat.",
+    "sentAs": "Das 3Speak-Team sieht, dass diese Meldung von @{{user}} kommt.",
     "nextDetails": "Weiter: Details hinzufügen"
   },
   "upload": {

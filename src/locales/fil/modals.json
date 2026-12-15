@@ -189,6 +189,7 @@
     "submitting": "Isinusumite...",
     "submit": "Isumite ang Report",
     "intro": "Napupunta sa 3Speak team ang mga report. Hindi makikita ng creator kung sino ang nag-report.",
+    "sentAs": "Makikita ng 3Speak team na galing kay @{{user}} ang report na ito.",
     "nextDetails": "Susunod: magdagdag ng detalye"
   },
   "upload": {

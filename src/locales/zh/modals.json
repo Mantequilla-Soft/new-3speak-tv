@@ -189,6 +189,7 @@
     "submitting": "提交中...",
     "submit": "提交举报",
     "intro": "举报会发送给 3Speak 团队。创作者不会看到是谁举报的。",
+    "sentAs": "3Speak 团队会看到这条举报来自 @{{user}}。",
     "nextDetails": "下一步：添加详情"
   },
   "upload": {
