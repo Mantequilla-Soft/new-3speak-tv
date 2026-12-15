@@ -42,7 +42,7 @@ function PlaylistVideoTile({ video, to, state, at }) {
  * Props:
  *   entries       from mergeByDate, already filtered
  *   contextItems  the tracks of `entries` in order, so play continues down the list
- *   trackItem     a 3Speak audio item → the track to play (the playlist cover applied)
+ *   trackItem     a 3Speak audio item → the track to play (the playlist cover only where the track has none)
  *   playlist, playlistId, allVideos   for the watch-page links (?playlist=&pos=)
  *   loading, hasMore, loadingMore, onLoadMore, pending (shows not read yet), emptyText
  *   onAddToPlaylist(video)   optional: the Playlist button on 3Speak audio tiles

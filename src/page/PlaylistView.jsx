@@ -49,6 +49,13 @@ const toast = toastIn('Playlist');
 
 dayjs.extend(relativeTime);
 
+/** Whether an audio item has a cover of its own (not empty, not the site's
+ *  stand-in picture). */
+const hasOwnArt = (doc) => {
+  const fixed = fixVideoThumbnail({ thumbnail_url: doc?.thumbnail_url, thumbnail: doc?.thumbnail_url });
+  return !!fixed && fixed !== fallbackImg && fixed !== '/images/speak.jpg';
+};
+
 // ── Loading stand-ins, in the page's own classes (PlaylistView.scss) ──
 
 /** List rows with their boxes empty: number well, thumbnail, two text lines. */
@@ -303,8 +310,12 @@ function PlaylistView() {
   const showCover = playlist?.thumbnail || listedVideos.find((v) => v.audioDoc?.thumbnail_url)?.audioDoc.thumbnail_url || '';
   const outsideArt = outsideFeeds.find((f) => f.art)?.art;
   const headerCover = showCover ? squareCover(showCover) : outsideArt ? artUrl(outsideArt, 512) : PODCAST_PLACEHOLDER;
-  // What a tile plays: the track with the playlist's cover, when it has one.
-  const trackItem = (v) => (playlist?.thumbnail ? { ...v.audioDoc, thumbnail_url: playlist.thumbnail } : v.audioDoc);
+  // What a tile shows and plays: the track with its own cover. The playlist's
+  // cover only stands in for a track without one, as on AudioTile: a playlist
+  // can mix many artists, so its cover must not hide their art.
+  const trackItem = (v) => (playlist?.thumbnail && !hasOwnArt(v.audioDoc)
+    ? { ...v.audioDoc, thumbnail_url: playlist.thumbnail }
+    : v.audioDoc);
   const episodeQuery = episodeSearch.trim().toLowerCase();
   const shownEpisodes = episodeQuery
     ? audioTracks.filter((v) => `${v.title || ''} ${v.audioDoc.title || ''} ${v.summary || ''}`.toLowerCase().includes(episodeQuery))
@@ -813,16 +824,9 @@ function PlaylistView() {
           {displayVideos.map((video) => video.isAudio && video.audioDoc ? (
             <AudioTile
               key={`${video.author}-${video.permlink}`}
-              /* Override the per-track thumbnail with the album cover when this
-                 playlist has one — so all tracks share the album art. */
-              item={playlist?.thumbnail
-                ? { ...video.audioDoc, thumbnail_url: playlist.thumbnail }
-                : video.audioDoc}
-              contextItems={displayVideos.filter(v => v.isAudio && v.audioDoc).map(v => (
-                playlist?.thumbnail
-                  ? { ...v.audioDoc, thumbnail_url: playlist.thumbnail }
-                  : v.audioDoc
-              ))}
+              /* The track's own cover; the playlist's only where it has none. */
+              item={trackItem(video)}
+              contextItems={displayVideos.filter(v => v.isAudio && v.audioDoc).map(trackItem)}
               loggedIn={!!authenticatedUser}
               trackNumber={audioTracks.indexOf(video) + 1}
               hideAlbum

@@ -373,6 +373,20 @@ describe('an all-audio playlist', () => {
     expect(s.audioAutoplayList.map((t) => t._id)).toEqual(['t1', 't2'])
   })
 
+  it('keeps each track\'s own cover; the playlist cover only fills in for a track without one', async () => {
+    m.playlist = { ...m.playlist, thumbnail: 'https://img.example/playlist-cover.jpg' }
+    const own = { ...track(1), audioDoc: { ...track(1).audioDoc, thumbnail_url: 'https://img.example/track-1.jpg' } }
+    m.videos = vi.fn(async () => [own, track(2)])
+    const { user } = mount()
+    await user.click(await screen.findByRole('button', { name: /^Play$/ }))
+    const s = useAppStore.getState()
+    expect(s.audioCurrent.thumbnail_url).toBe('https://img.example/track-1.jpg')
+    expect(s.audioAutoplayList.map((t) => t.thumbnail_url)).toEqual([
+      'https://img.example/track-1.jpg',
+      'https://img.example/playlist-cover.jpg',
+    ])
+  })
+
   it('gives an embed code for the whole playlist', async () => {
     const { user } = mount()
     await user.click(await screen.findByRole('button', { name: /Embed/ }))
