@@ -801,8 +801,9 @@ export default function Recap() {
               </div>
             )}
 
-            {/* The same steps at the sides too, centred on the stage's edges
-                (beside the bottom arrows). Gone at either end of the recap. */}
+            {/* Previous / next at the sides, centred on the stage's edges, on
+                tablets and desktops; phones keep the bottom arrows (CSS).
+                Gone at either end of the recap. */}
             {at > 0 && (
               <IconButton icon="chevron_left" size={40} round variant="secondary" className="recap-side-nav recap-side-nav--prev" onClick={() => go(-1)} label={t('recap.nav.previous')} />
             )}

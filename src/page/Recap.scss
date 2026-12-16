@@ -179,9 +179,10 @@
   &:focus-visible { outline-offset: -4px; }
 }
 
-// Previous / next at the sides, centred on the stage's left and right edges
-// (the bottom arrows stay). Above the scene, the text and the tap halves;
-// under the hover side panel (z 4), which may cover the right one for a moment.
+// Previous / next at the sides, centred on the stage's left and right edges:
+// tablets and desktops only (phones step with the bottom arrows, owner
+// 2026-12-16). Above the scene, the text and the tap halves; under the hover
+// side panel (z 4), which may cover the right one for a moment.
 .recap-side-nav {
   position: absolute;
   top: 50%;
@@ -191,10 +192,7 @@
   &--prev { left: 16px; }
   &--next { right: 16px; }
 
-  @include v2.mobile {
-    &--prev { left: 8px; }
-    &--next { right: 8px; }
-  }
+  @include v2.mobile { display: none; }
 }
 
 // Text sits over the tap halves but lets taps through, except on its links.
@@ -250,9 +248,6 @@
   margin: 0;
   @include v2.text(heading-lg);
   @include v2.tablet-up { font-size: 40px; }
-  // Phones: the side arrows (8 + 40 px) stand at the title's height on the
-  // intro and outro; the title wraps before them.
-  @include v2.mobile { padding-inline: 48px; }
 }
 
 // Kicker: the eyebrow over a big number ("PEOPLE WATCHED YOU FOR").
@@ -730,6 +725,12 @@
     text-align: center;
     color: var(--muted);
     text-shadow: 0 1px 3px var(--media-black);
+  }
+
+  // The arrows here are the phones' (tablets and desktops step with the
+  // side arrows); the slide count stays everywhere.
+  @include v2.tablet-up {
+    .recap-nav-btn { display: none; }
   }
 
   @include v2.mobile {
