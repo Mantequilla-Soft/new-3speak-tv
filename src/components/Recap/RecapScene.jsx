@@ -25,10 +25,10 @@ const MEDAL = [0xe6b800, 0xa8b3bd, 0xc8834d];
 const EMPTY = [];
 const NO_META = {};
 const NO_PRELOAD = { long: [], short: [], avatars: [] };
-// Standee pictures, as a share of the disc: a logo's square (its diagonal then
-// spans 80% of the disc, so the corners keep clear of the rim) and a photo's
-// circle. The rest is a white margin.
-const STANDEE_LOGO = 0.565;
+// Standee pictures, as a share of the disc: a logo's diagonal (whatever its
+// shape, so its corners keep clear of the rim) and a photo's circle. The rest
+// is a white margin.
+const STANDEE_LOGO = 0.8;
 const STANDEE_PHOTO = 0.8;
 // Longest the gallery thumbnails wait for the standee pictures to load first.
 const PICTURES_FIRST_MS = 5000;
@@ -824,23 +824,32 @@ const RecapScene = forwardRef(function RecapScene({ mode, count, values = EMPTY,
               } catch {
                 // Unreadable pixels: treat it as a photo.
               }
-              // Cover-crop to a square first. Both kinds keep a white margin
-              // inside the rim: a logo shrinks until even its corners stay
-              // clear of the edge (the square's diagonal is 80% of the disc),
-              // a photo is cut round a little inside it.
-              const side = Math.min(img.width, img.height);
-              const sx = (img.width - side) / 2;
-              const sy = (img.height - side) / 2;
-              const drawn = size * (logo ? STANDEE_LOGO : STANDEE_PHOTO);
-              const off = (size - drawn) / 2;
-              if (!logo) {
+              // A picture that isn't square is a logo too (a wide one has
+              // white or see-through sides to spare): never cut it.
+              const aspect = img.width / Math.max(1, img.height);
+              if (Math.abs(aspect - 1) > 0.15) logo = true;
+              if (logo) {
+                // Whole, in its own shape, sized so its corners sit on a
+                // circle of STANDEE_LOGO x the disc: a white margin all round.
+                const k = (size * STANDEE_LOGO) / Math.hypot(img.width, img.height);
+                const w = img.width * k;
+                const hh = img.height * k;
+                ctx.drawImage(img, (size - w) / 2, (size - hh) / 2, w, hh);
+              } else {
+                // A photo: cover-cropped to a square, cut round a little
+                // inside the rim.
+                const side = Math.min(img.width, img.height);
+                const sx = (img.width - side) / 2;
+                const sy = (img.height - side) / 2;
+                const drawn = size * STANDEE_PHOTO;
+                const off = (size - drawn) / 2;
                 ctx.save();
                 ctx.beginPath();
                 ctx.arc(size / 2, size / 2, drawn / 2, 0, Math.PI * 2);
                 ctx.clip();
+                ctx.drawImage(img, sx, sy, side, side, off, off, drawn, drawn);
+                ctx.restore();
               }
-              ctx.drawImage(img, sx, sy, side, side, off, off, drawn, drawn);
-              if (!logo) ctx.restore();
               const tex = new THREE.CanvasTexture(canvas);
               tex.colorSpace = THREE.SRGBColorSpace;
               tex.userData.shared = true;

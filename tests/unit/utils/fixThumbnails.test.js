@@ -3,7 +3,7 @@
 import { describe, it, expect } from 'vitest'
 import bs58 from 'bs58'
 import {
-  fixVideoThumbnail, fallbackImg, hiveProxy, hiveProxyRefuses, viaImageCache, squareCover, LANDSCAPE_LARGE,
+  fixVideoThumbnail, fallbackImg, hiveProxy, hiveProxyRefuses, viaImageCache, squareCover, wholePicture, LANDSCAPE_LARGE,
 } from '../../../src/utils/fixThumbnails.js'
 
 const CID = 'QmYwAPJzv5CZsnA625s3Xf2nemtYgPpHdWEz79ojWnPbdG'
@@ -153,5 +153,23 @@ describe('proxy helpers', () => {
     expect(proxied(squareCover('https://x.example/c.png')).query).toBe('format=jpeg&mode=cover&width=512&height=512')
     expect(squareCover('/local.png')).toBe('/local.png')
     expect(squareCover(null)).toBe('')
+  })
+})
+
+describe('wholePicture', () => {
+  it('asks Hive\'s proxy for the whole picture in fit mode, in its own format', () => {
+    const logo = 'https://files.peakd.com/file/peakd-hive/threespeak/3S_logo.svg.png'
+    const p = proxied(wholePicture(logo))
+    expect(p.source).toBe(logo)
+    // fit = never cropped (a wide logo keeps its sides); no format, so PNG keeps its transparency
+    expect(p.query).toBe('mode=fit&width=512&height=512')
+    expect(proxied(wholePicture(logo, 128)).query).toBe('mode=fit&width=128&height=128')
+  })
+
+  it('nothing for pictures the proxy cannot fetch or values that are not URLs', () => {
+    expect(wholePicture('https://images.3speak.tv/a/b.png')).toBeNull()
+    expect(wholePicture('/local.png')).toBeNull()
+    expect(wholePicture('')).toBeNull()
+    expect(wholePicture(null)).toBeNull()
   })
 })

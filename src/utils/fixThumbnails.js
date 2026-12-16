@@ -101,6 +101,20 @@ export function wholeCover(url, box = { w: 720, h: 400 }) {
   return fixVideoThumbnail({ thumbnail_url: u });
 }
 
+/**
+ * A picture WHOLE inside a px square box, in its own shape and format, through
+ * Hive's resize proxy in fit mode (our /img/h/ cache, same origin). For logos:
+ * /img/u/<account>/avatar crops a wide logo to a square (the 3S community logo
+ * lost both its sides), and the original's own host often sends no CORS header,
+ * so WebGL can't use it. No format is forced, so a PNG keeps its transparency.
+ * Null when the proxy can't fetch it (our own images.3speak.tv) or it isn't a URL.
+ */
+export function wholePicture(url, px = 512) {
+  const u = String(url || '').trim();
+  if (!/^https?:\/\//i.test(u) || hiveProxyRefuses(u)) return null;
+  return `/img/h/p/${bs58.encode(Buffer.from(u))}?mode=fit&width=${px}&height=${px}`;
+}
+
 // A card several columns wide (the featured video) asks for this instead.
 export const LANDSCAPE_LARGE = { w: 960, h: 540 };
 

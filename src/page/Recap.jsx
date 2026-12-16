@@ -16,7 +16,7 @@ import { fetchCreatorOverview, fetchCreatorTimeseries, fetchCreatorWeeklyTop, fe
 import { fetchSupporters, fetchSupports } from '../lib/supports';
 import { fetchHiveYear, fetchNewFollowers, fetchCommunityPosts, fetchIncomeYear, notExcluded } from '../lib/hiveYear';
 import { fetchUploadsYear, fetchWatchedYear, usableThumb } from '../lib/recapData';
-import { fixVideoThumbnail, fallbackImg } from '../utils/fixThumbnails';
+import { fixVideoThumbnail, fallbackImg, wholePicture } from '../utils/fixThumbnails';
 import { formatDate, formatNumber, formatTimeAgo } from '../i18n';
 import recapMark from '../assets/image/3S_mark.svg';
 import './Recap.scss';
@@ -33,13 +33,14 @@ const RANKED = METRICS.filter((m) => !['Streaming', 'Points'].includes(m.group))
 // the slides are being tested. REMOVE before the recap goes to production.
 const RECAP_TESTERS = ['tibfox'];
 
-// A standee's picture, as addresses to try in order: our own image cache
-// (same origin, so no CORS and no rate limit on Hive's proxy), the site's route
-// for the account's exact picture (3Speak-hosted art goes through /img/a/), and
-// the original itself (some hosts, e.g. robohash.org, allow it). The scene
-// draws the first that loads, else a lettered disc.
+// A standee's picture, as addresses to try in order: the account's exact
+// picture WHOLE (fit, not cropped: a wide logo keeps its sides), our own image
+// cache of the account's avatar (same origin, so no CORS; a square crop), the
+// site's route for the exact picture (3Speak-hosted art goes through /img/a/),
+// and the original itself (some hosts allow it). The scene draws the first
+// that loads, else a lettered disc.
 function avatarCandidates(name, image) {
-  const list = [hiveAvatarUrl(name, 'large')];
+  const list = [wholePicture(image), hiveAvatarUrl(name, 'large')].filter(Boolean);
   if (image) {
     list.push(cachedProfileImage(name, image, 'large'));
     if (/^https:\/\//i.test(image)) list.push(image);
