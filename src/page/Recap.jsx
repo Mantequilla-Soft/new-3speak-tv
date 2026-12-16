@@ -670,6 +670,16 @@ export default function Recap() {
             label={music.playing ? t('recap.music.stop') : t('recap.music.play')}
           />
         )}
+        {/* The music's licence (CC BY) asks for this credit: a small note
+            under the music button on the last slide, not in the slide's text. */}
+        {!failed && slide?.id === 'outro' && (
+          <p className="recap-music-credit">
+            <a href={RECAP_MUSIC.sourceUrl} target="_blank" rel="noopener noreferrer">
+              {/* No-break spaces: "CC BY 3.0" never splits over two lines. */}
+              {t('recap.music.credit', { title: RECAP_MUSIC.title, artist: RECAP_MUSIC.artist, license: RECAP_MUSIC.license.replace(/ /g, '\u00a0') })}
+            </a>
+          </p>
+        )}
 
         {/* Loading: only the loader, nothing else on the stage. A bar that
             fills per source, and what is being counted right now. */}
@@ -1169,12 +1179,6 @@ function Slide({ slide, user, isOwner, fans, onPickRank }) {
               {t('recap.outro.channel')}
             </Button>
           </div>
-          {/* The music's licence (CC BY) asks for this credit. */}
-          <p className="recap-music-credit">
-            <a href={RECAP_MUSIC.sourceUrl} target="_blank" rel="noopener noreferrer">
-              {t('recap.music.credit', { title: RECAP_MUSIC.title, artist: RECAP_MUSIC.artist, license: RECAP_MUSIC.license })}
-            </a>
-          </p>
         </>
       );
   }
