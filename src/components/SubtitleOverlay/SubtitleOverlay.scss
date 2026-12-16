@@ -47,13 +47,21 @@
   }
 }
 
-// Fullscreen: larger text
+// Fullscreen: larger text, lifted clear of the control bar while it shows
 :fullscreen .subtitle-overlay,
 .landscape-fullscreen .subtitle-overlay {
   bottom: 120px;
+  transition: bottom 0.2s ease;
 
   .subtitle-overlay-text {
     font-size: var(--sub-font-size-fullscreen, 24px);
     padding: 6px 16px;
   }
+}
+
+// Fullscreen with the controls hidden: down at the bottom edge. A phone on its
+// side is only ~360-410px tall, so a fixed 120px put the captions mid-screen.
+:fullscreen:has(.video-controls:not(.visible)) .subtitle-overlay,
+.landscape-fullscreen:has(.video-controls:not(.visible)) .subtitle-overlay {
+  bottom: max(16px, 4vh);
 }

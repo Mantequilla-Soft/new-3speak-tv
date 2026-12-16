@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.291',
+    category: 'watch',
+    date: '2026-12-16',
+    summary: "Captions in fullscreen on phones now sit at the bottom of the screen and only move up while the player controls show.",
+  },
+  {
     version: '2.0.289',
     category: 'playlists',
     date: '2026-12-15',
