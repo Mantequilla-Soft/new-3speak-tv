@@ -9,15 +9,12 @@ import { ReachCard, EarningsCard } from './ReachEarnings';
 import { getFollowers } from '../../hive-api/api';
 import { Segmented, Button, Icon } from '../v2/ui';
 import { Link } from 'react-router-dom';
-
-// The "Your year on 3Speak" link. OFF until the recap launches (planned with a
-// popup around 2026-12-20); /recap itself still works by its address.
-const RECAP_LINK_VISIBLE = false;
 import CreatorPollsCard from '../Polls/CreatorPollsCard';
 import VideoStats from './VideoStats';
 import ShortsFromVideo from '../ShortsFromVideo/ShortsFromVideo';
 import { FEATURE_EDITOR } from '../../utils/config';
 import { WORLD_LAND_PATH } from '../../lib/worldMapPath';
+import { recapSeasonOpen } from '../../lib/recapSeason';
 import './CreatorStats.scss';
 import { useTranslation, Trans } from 'react-i18next';
 import { getLanguage } from '../../i18n';
@@ -525,9 +522,10 @@ export default function CreatorStats({ user }) {
         >
           {t('stats.compare.lastPeriod')}
         </Button>
-        {/* The last 12 months as a short story (page/Recap.jsx). Hidden until the
-            recap launches in December (RECAP_LINK_VISIBLE). */}
-        {RECAP_LINK_VISIBLE && <Link className="cs-recap-link" to="/recap">{t('recap.open')}</Link>}
+        {/* The last 12 months as a short story (page/Recap.jsx), in the recap
+            season like the Home card (lib/recapSeason.js: Dec 20 to the end of
+            January; preview early). /recap itself works by its address anytime. */}
+        {recapSeasonOpen() && <Link className="cs-recap-link" to="/recap">{t('recap.open')}</Link>}
       </div>
     </header>
   );

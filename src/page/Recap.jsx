@@ -29,10 +29,6 @@ const DAYS = 365;
 // offered on the leaderboard either. Points boards too: the recap is about
 // what was made and watched.
 const RANKED = METRICS.filter((m) => !['Streaming', 'Points'].includes(m.group));
-// TEMPORARY (2026-10-30): accounts that may open other people's recaps while
-// the slides are being tested. REMOVE before the recap goes to production.
-const RECAP_TESTERS = ['tibfox'];
-
 // A standee's picture, as addresses to try in order: the account's exact
 // picture WHOLE (fit, not cropped: a wide logo keeps its sides), our own image
 // cache of the account's avatar (same origin, so no CORS; a square crop), the
@@ -260,12 +256,9 @@ export default function Recap() {
   const viewer = useAppStore((s) => s.user);
   // Private: a recap is only ever its viewer's own. /recap/<someone else>
   // lands on your own (/recap); signed out, there is nothing to show.
-  // TEMPORARY: RECAP_TESTERS may open anyone's, to test the slides.
   const raw = String(params.username || '').replace(/^@/, '').toLowerCase();
-  const tester = !!viewer && RECAP_TESTERS.includes(viewer);
-  const user = tester && raw && /^[a-z][a-z0-9.-]{2,15}$/.test(raw) ? raw : viewer || null;
-  // Testers see every slide of the recap they open, the private ones included.
-  const isOwner = !!viewer && (viewer === user || tester);
+  const user = viewer || null;
+  const isOwner = !!viewer;
   const { lb, ov, ts, sup, year, watched, followers, weekTop, communities, uploads, income, tips, adIncome, follows } = useRecapData(user, isOwner);
   // Income by source, each in HBD at the chain's HIVE price (HBD ~ US$).
   // `detail` is the per-currency breakdown shown on hover.
