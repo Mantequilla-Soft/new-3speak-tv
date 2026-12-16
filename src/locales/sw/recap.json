@@ -157,5 +157,12 @@
     "play": "Cheza muziki",
     "stop": "Zima muziki",
     "credit": "Muziki: “{{title}}” na {{artist}} ({{license}})"
+  },
+  "strip": {
+    "aria": "Mwaka wako kwenye 3Speak",
+    "text": "<b>Mwaka wako kwenye 3Speak</b> uko tayari",
+    "show": "Onyesha",
+    "hide": "Ficha",
+    "hideTitle": "Ficha muhtasari kwenye Nyumbani"
   }
 }

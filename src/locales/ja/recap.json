@@ -145,5 +145,12 @@
     "play": "音楽を再生",
     "stop": "音楽をオフにする",
     "credit": "音楽：「{{title}}」{{artist}}（{{license}}）"
+  },
+  "strip": {
+    "aria": "3Speakでのあなたの1年",
+    "text": "<b>3Speakでのあなたの1年</b>ができあがりました",
+    "show": "見る",
+    "hide": "非表示",
+    "hideTitle": "ホームから振り返りを非表示にする"
   }
 }

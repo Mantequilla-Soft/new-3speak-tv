@@ -157,5 +157,12 @@
     "play": "Muziek afspelen",
     "stop": "Muziek uitzetten",
     "credit": "Muziek: ‘{{title}}’ van {{artist}} ({{license}})"
+  },
+  "strip": {
+    "aria": "Jouw jaar op 3Speak",
+    "text": "<b>Jouw jaar op 3Speak</b> staat klaar",
+    "show": "Bekijken",
+    "hide": "Verbergen",
+    "hideTitle": "De terugblik op Home verbergen"
   }
 }

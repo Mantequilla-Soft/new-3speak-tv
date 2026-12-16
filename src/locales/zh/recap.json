@@ -145,5 +145,12 @@
     "play": "播放音乐",
     "stop": "关闭音乐",
     "credit": "音乐：《{{title}}》，{{artist}}（{{license}}）"
+  },
+  "strip": {
+    "aria": "你在 3Speak 的一年",
+    "text": "<b>你在 3Speak 的一年</b>已经准备好了",
+    "show": "查看",
+    "hide": "隐藏",
+    "hideTitle": "从首页隐藏年度回顾"
   }
 }

@@ -145,5 +145,12 @@
     "play": "Putar musik",
     "stop": "Matikan musik",
     "credit": "Musik: “{{title}}” oleh {{artist}} ({{license}})"
+  },
+  "strip": {
+    "aria": "Tahunmu di 3Speak",
+    "text": "<b>Tahunmu di 3Speak</b> sudah siap",
+    "show": "Lihat",
+    "hide": "Sembunyikan",
+    "hideTitle": "Sembunyikan rekap dari Beranda"
   }
 }

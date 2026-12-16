@@ -157,5 +157,12 @@
     "play": "Musik abspielen",
     "stop": "Musik ausschalten",
     "credit": "Musik: „{{title}}“ von {{artist}} ({{license}})"
+  },
+  "strip": {
+    "aria": "Dein Jahr auf 3Speak",
+    "text": "<b>Dein Jahr auf 3Speak</b> ist da",
+    "show": "Ansehen",
+    "hide": "Ausblenden",
+    "hideTitle": "Den Rückblick auf der Startseite ausblenden"
   }
 }

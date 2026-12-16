@@ -145,5 +145,12 @@
     "play": "Phát nhạc",
     "stop": "Tắt nhạc",
     "credit": "Nhạc: “{{title}}” của {{artist}} ({{license}})"
+  },
+  "strip": {
+    "aria": "Năm của bạn trên 3Speak",
+    "text": "<b>Năm của bạn trên 3Speak</b> đã sẵn sàng",
+    "show": "Xem",
+    "hide": "Ẩn",
+    "hideTitle": "Ẩn bản tóm tắt khỏi Trang chủ"
   }
 }

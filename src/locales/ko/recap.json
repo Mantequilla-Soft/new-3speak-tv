@@ -145,5 +145,12 @@
     "play": "음악 재생",
     "stop": "음악 끄기",
     "credit": "음악: “{{title}}” - {{artist}} ({{license}})"
+  },
+  "strip": {
+    "aria": "3Speak에서의 한 해",
+    "text": "<b>3Speak에서의 한 해</b>가 준비됐어요",
+    "show": "보기",
+    "hide": "숨기기",
+    "hideTitle": "홈에서 리캡 숨기기"
   }
 }

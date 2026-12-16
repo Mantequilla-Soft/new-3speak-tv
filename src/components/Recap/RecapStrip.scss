@@ -1,0 +1,30 @@
+@use '../../styles/v2' as v2;
+
+// The recap's Home strip: the "New from following" strip's shape
+// (NewFromFollowing.scss) in the neutral tone, so it stands apart from the
+// cyan follow strip and the red challenge strip beside it.
+.new-from-following.recap-strip {
+  background: color-mix(in srgb, var(--text) 6%, var(--surface));
+  border-color: color-mix(in srgb, var(--text) 18%, transparent);
+
+  .recap-strip__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--text) 12%, var(--surface));
+    color: var(--text);
+
+    @include v2.mobile { width: 32px; height: 32px; }
+  }
+
+  .recap-strip__action {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text);
+    @media (hover: hover) { &:hover { background: var(--text-tint); } }
+  }
+}

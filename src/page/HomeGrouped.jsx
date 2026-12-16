@@ -23,6 +23,7 @@ import ShortsStories from "../components/ShortsStories/ShortsStories";
 import WelcomeBanner from "../components/WelcomeTour/WelcomeBanner";
 import NewFromFollowing from "../components/NewFromFollowing/NewFromFollowing";
 import ChallengeStrip from "../components/ChallengeBanner/ChallengeStrip";
+import RecapStrip from "../components/Recap/RecapStrip";
 import ContinueWatching from "../components/ContinueWatching/ContinueWatching";
 import ShareEarnStrip from "../components/ShareBounty/ShareEarnStrip";
 import LiveFromFollowing from "../components/LiveFromFollowing/LiveFromFollowing";
@@ -1271,6 +1272,9 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
           to three in one row, four as two rows of two, five as three and two.
           Stacked on a phone. */}
       <div className="home-strips">
+        {/* "Your year on 3Speak is ready": signed in, in the recap season
+            (lib/recapSeason.js), with uploads in the last 12 months. */}
+        <RecapStrip />
         <NewFromFollowing />
         <ContinueWatching />
         {/* Videos that pay HBD for sharing (signed in, Share & earn switched on) */}

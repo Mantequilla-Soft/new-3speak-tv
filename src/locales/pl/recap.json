@@ -181,5 +181,12 @@
     "play": "Włącz muzykę",
     "stop": "Wyłącz muzykę",
     "credit": "Muzyka: „{{title}}”, {{artist}} ({{license}})"
+  },
+  "strip": {
+    "aria": "Twój rok na 3Speak",
+    "text": "<b>Twój rok na 3Speak</b> jest gotowy",
+    "show": "Zobacz",
+    "hide": "Ukryj",
+    "hideTitle": "Ukryj podsumowanie na stronie głównej"
   }
 }

@@ -157,5 +157,12 @@
     "play": "I-play ang musika",
     "stop": "Patayin ang musika",
     "credit": "Musika: “{{title}}” ni {{artist}} ({{license}})"
+  },
+  "strip": {
+    "aria": "Ang taon mo sa 3Speak",
+    "text": "Handa na ang <b>taon mo sa 3Speak</b>",
+    "show": "Ipakita",
+    "hide": "Itago",
+    "hideTitle": "Itago ang recap sa Home"
   }
 }
