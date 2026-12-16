@@ -791,6 +791,15 @@ export default function Recap() {
               </div>
             )}
 
+            {/* The same steps at the sides too, centred on the stage's edges
+                (beside the bottom arrows). Gone at either end of the recap. */}
+            {at > 0 && (
+              <IconButton icon="chevron_left" size={40} round variant="secondary" className="recap-side-nav recap-side-nav--prev" onClick={() => go(-1)} label={t('recap.nav.previous')} />
+            )}
+            {at < total - 1 && (
+              <IconButton icon="chevron_right" size={40} round variant="inverse" className="recap-side-nav recap-side-nav--next" onClick={() => go(1)} label={t('recap.nav.next')} />
+            )}
+
             <div className="recap-nav">
               <IconButton icon="chevron_left" size={36} variant="secondary" className="recap-nav-btn" onClick={() => go(-1)} disabled={at === 0} label={t('recap.nav.previous')} />
               <span className="recap-nav-count">{t('recap.nav.slide', { n: at + 1, total })}</span>
