@@ -164,5 +164,10 @@
       "tip5": "Touchez une communauté ou une semaine pour voir ses vidéos.",
       "tip6": "Les scènes tournent lentement toutes seules ; faites glisser les anneaux pour les tourner vous-même."
     }
+  },
+  "music": {
+    "play": "Lancer la musique",
+    "stop": "Couper la musique",
+    "credit": "Musique : « {{title}} » par {{artist}} ({{license}})"
   }
 }

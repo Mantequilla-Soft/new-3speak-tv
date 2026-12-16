@@ -152,5 +152,10 @@
       "tip5": "Videolarını görmek için bir topluluğa veya haftaya dokun.",
       "tip6": "Sahneler kendi kendine yavaşça döner; kendin döndürmek için halkaları sürükle."
     }
+  },
+  "music": {
+    "play": "Müziği çal",
+    "stop": "Müziği kapat",
+    "credit": "Müzik: “{{title}}”, {{artist}} ({{license}})"
   }
 }

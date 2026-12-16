@@ -130,6 +130,32 @@
   img { width: 20px; height: 20px; display: block; }
 }
 
+// Music on / off, top right under the segments (on the loading screen too).
+.recap-music {
+  position: absolute;
+  top: 26px;
+  right: 16px;
+  z-index: 4; // above the invisible tap halves
+}
+
+// The music's credit (CC BY), small under the outro's button. A solid pill
+// (like the chips): plain text was lost on the thumbnails turning behind it.
+.recap-music-credit {
+  margin: 14px 0 0;
+  padding: 4px 10px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+  text-shadow: none;
+  pointer-events: auto;
+
+  a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  a:hover { color: var(--text); }
+}
+
 // Invisible halves: tap left to go back, right to go on.
 .recap-tap {
   position: absolute;

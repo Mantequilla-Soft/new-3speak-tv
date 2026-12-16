@@ -140,5 +140,10 @@
       "tip5": "Chạm vào cộng đồng hoặc một tuần để xem video của nó.",
       "tip6": "Các cảnh tự xoay chậm; kéo các vòng để tự xoay chúng."
     }
+  },
+  "music": {
+    "play": "Phát nhạc",
+    "stop": "Tắt nhạc",
+    "credit": "Nhạc: “{{title}}” của {{artist}} ({{license}})"
   }
 }

@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import HiveAvatar from '../components/HiveAvatar/HiveAvatar';
 import RecapScene from '../components/Recap/RecapScene';
+import useRecapMusic, { RECAP_MUSIC, RECAP_MUSIC_BUTTON } from '../components/Recap/useRecapMusic';
 import { Icon } from '../components/v2/Icon';
 import { Button, IconButton, Progress, StepList, EmptyState } from '../components/v2/ui';
 import { useAppStore } from '../lib/store';
@@ -48,6 +49,8 @@ function avatarCandidates(name, image) {
 
 // Longest the loading screen waits for gallery thumbnails.
 const THUMB_WAIT_MS = 20000;
+// Communities standing on the islands slide (the scene shows the top five).
+const ISLANDS_MAX = 5;
 // Steps on the best-rank staircase (the top of that board, plus the account).
 const LADDER_STEPS = 12;
 
@@ -389,12 +392,22 @@ export default function Recap() {
     long: (list?.videos || []).map((v) => (v.thumbnail ? fixVideoThumbnail({ thumbnail: v.thumbnail }, false) : null)),
     short: (list?.shorts || []).map((v) => (v.thumbnail ? fixVideoThumbnail({ thumbnail: v.thumbnail }, true) : null)),
   });
+  // The standee pictures load first, during the loading screen too: the five
+  // communities on the islands slide and the account's own (rank staircase).
+  // The thumbnails wait until the community list is in, so the pictures are
+  // asked for before them (see warm() in RecapScene).
+  const communitiesIn = !communities.isLoading;
+  const preloadAvatars = useMemo(() => [
+    ...(user ? [{ urls: avatarCandidates(user, null), letter: user }] : []),
+    ...(communityList || []).slice(0, ISLANDS_MAX).map((c) => ({ urls: avatarCandidates(c.name, c.image), letter: c.title || c.name })),
+  ], [user, communityList]);
   const preloadThumbs = useMemo(() => {
+    if (!communitiesIn) return { long: [], short: [], avatars: preloadAvatars };
     const w = galleryThumbs(watched.data);
     const u = galleryThumbs(uploads.data);
-    return { long: [...w.long, ...u.long], short: [...w.short, ...u.short] };
+    return { long: [...w.long, ...u.long], short: [...w.short, ...u.short], avatars: preloadAvatars };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [watched.data, uploads.data]);
+  }, [watched.data, uploads.data, communitiesIn, preloadAvatars]);
 
   // Loading: every source the recap reads, in the order they are shown. The
   // first slide carries the progress until all have answered (or failed).
@@ -408,10 +421,11 @@ export default function Recap() {
   // slow image host can't hold the recap up. Without WebGL there is nothing to wait for.
   const [thumbProgress, setThumbProgress] = useState({ done: 0, total: 0 });
   const [thumbTimeout, setThumbTimeout] = useState(false);
-  const listsIn = !uploads.isLoading && (!isOwner || !watched.isLoading);
+  const listsIn = !uploads.isLoading && (!isOwner || !watched.isLoading) && communitiesIn;
   const expectedThumbs = useMemo(() => new Set([
     ...preloadThumbs.long.filter(Boolean).map((u) => `${u}|l`),
     ...preloadThumbs.short.filter(Boolean).map((u) => `${u}|s`),
+    ...preloadThumbs.avatars.map((p) => `pic|${p.urls.join(' ')}`),
   ]).size, [preloadThumbs]);
   useEffect(() => {
     if (!listsIn || !expectedThumbs) return undefined;
@@ -599,6 +613,9 @@ export default function Recap() {
     return () => window.removeEventListener('keydown', onKey);
   }, [go]);
 
+  // Calm music under the whole recap, loading screen included.
+  const music = useRecapMusic();
+
   if (raw && raw !== user) return <Navigate to="/recap" replace />;
   if (!user) {
     return (
@@ -638,6 +655,19 @@ export default function Recap() {
           <div className="recap-state">
             <div className="v2-failure recap-failure" role="alert"><b>{t('recap.error')}</b></div>
           </div>
+        )}
+
+        {!failed && (
+          <IconButton
+            icon={music.playing ? 'music_note' : 'music_off'}
+            size={32}
+            round
+            variant="secondary"
+            className={`recap-music ${RECAP_MUSIC_BUTTON}`}
+            onClick={music.toggle}
+            aria-pressed={music.playing}
+            label={music.playing ? t('recap.music.stop') : t('recap.music.play')}
+          />
         )}
 
         {/* Loading: only the loader, nothing else on the stage. A bar that
@@ -1129,6 +1159,12 @@ function Slide({ slide, user, isOwner, fans, onPickRank }) {
               {t('recap.outro.channel')}
             </Button>
           </div>
+          {/* The music's licence (CC BY) asks for this credit. */}
+          <p className="recap-music-credit">
+            <a href={RECAP_MUSIC.sourceUrl} target="_blank" rel="noopener noreferrer">
+              {t('recap.music.credit', { title: RECAP_MUSIC.title, artist: RECAP_MUSIC.artist, license: RECAP_MUSIC.license })}
+            </a>
+          </p>
         </>
       );
   }

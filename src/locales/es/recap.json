@@ -164,5 +164,10 @@
       "tip5": "Toca una comunidad o una semana para ver sus videos.",
       "tip6": "Las escenas giran despacio solas; arrastra los anillos para girarlas tú."
     }
+  },
+  "music": {
+    "play": "Reproducir música",
+    "stop": "Apagar la música",
+    "credit": "Música: «{{title}}» de {{artist}} ({{license}})"
   }
 }

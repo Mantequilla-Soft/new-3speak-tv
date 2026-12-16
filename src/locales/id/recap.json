@@ -140,5 +140,10 @@
       "tip5": "Ketuk komunitas atau minggu untuk melihat videonya.",
       "tip6": "Adegan berputar pelan dengan sendirinya; seret cincinnya untuk memutarnya sendiri."
     }
+  },
+  "music": {
+    "play": "Putar musik",
+    "stop": "Matikan musik",
+    "credit": "Musik: “{{title}}” oleh {{artist}} ({{license}})"
   }
 }

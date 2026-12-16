@@ -152,5 +152,10 @@
       "tip5": "Tik op een community of week om de video's te zien.",
       "tip6": "De scènes draaien langzaam vanzelf; sleep aan de ringen om ze zelf te draaien."
     }
+  },
+  "music": {
+    "play": "Muziek afspelen",
+    "stop": "Muziek uitzetten",
+    "credit": "Muziek: ‘{{title}}’ van {{artist}} ({{license}})"
   }
 }
