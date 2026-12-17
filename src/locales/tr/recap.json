@@ -152,5 +152,17 @@
       "tip5": "Videolarını görmek için bir topluluğa veya haftaya dokun.",
       "tip6": "Sahneler kendi kendine yavaşça döner; kendin döndürmek için halkaları sürükle."
     }
+  },
+  "music": {
+    "play": "Müziği çal",
+    "stop": "Müziği kapat",
+    "credit": "Müzik: “{{title}}”, {{artist}} ({{license}})"
+  },
+  "strip": {
+    "aria": "3Speak’te yılın",
+    "text": "<b>3Speak’te yılın</b> hazır",
+    "show": "Göster",
+    "hide": "Gizle",
+    "hideTitle": "Yıl özetini ana sayfadan gizle"
   }
 }

@@ -152,5 +152,17 @@
       "tip5": "Tap a community or a week to see its videos.",
       "tip6": "The scenes turn slowly on their own; drag the rings to turn them yourself."
     }
+  },
+  "music": {
+    "play": "Play music",
+    "stop": "Turn the music off",
+    "credit": "Music: “{{title}}” by {{artist}} ({{license}})"
+  },
+  "strip": {
+    "aria": "Your year on 3Speak",
+    "text": "<b>Your year on 3Speak</b> is ready",
+    "show": "Show",
+    "hide": "Hide",
+    "hideTitle": "Hide the recap from Home"
   }
 }

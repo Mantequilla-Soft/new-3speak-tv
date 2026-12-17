@@ -130,6 +130,37 @@
   img { width: 20px; height: 20px; display: block; }
 }
 
+// Music on / off, top right under the segments (on the loading screen too).
+.recap-music {
+  position: absolute;
+  top: 26px;
+  right: 16px;
+  z-index: 4; // above the invisible tap halves
+}
+
+// The music's credit (CC BY): a small note under the music button, right
+// aligned, on the last slide. A solid pill (like the chips): plain text was
+// lost on the thumbnails turning behind it.
+.recap-music-credit {
+  position: absolute;
+  top: 64px;
+  right: 16px;
+  z-index: 3;
+  max-width: min(360px, calc(100% - 32px));
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: right;
+  color: var(--muted);
+
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+}
+
 // Invisible halves: tap left to go back, right to go on.
 .recap-tap {
   position: absolute;
@@ -146,6 +177,22 @@
   &--next { right: 0; }
   &:disabled { cursor: default; }
   &:focus-visible { outline-offset: -4px; }
+}
+
+// Previous / next at the sides, centred on the stage's left and right edges:
+// tablets and desktops only (phones step with the bottom arrows, owner
+// 2026-12-16). Above the scene, the text and the tap halves; under the hover
+// side panel (z 4), which may cover the right one for a moment.
+.recap-side-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  transform: translateY(-50%);
+
+  &--prev { left: 16px; }
+  &--next { right: 16px; }
+
+  @include v2.mobile { display: none; }
 }
 
 // Text sits over the tap halves but lets taps through, except on its links.
@@ -678,6 +725,12 @@
     text-align: center;
     color: var(--muted);
     text-shadow: 0 1px 3px var(--media-black);
+  }
+
+  // The arrows here are the phones' (tablets and desktops step with the
+  // side arrows); the slide count stays everywhere.
+  @include v2.tablet-up {
+    .recap-nav-btn { display: none; }
   }
 
   @include v2.mobile {

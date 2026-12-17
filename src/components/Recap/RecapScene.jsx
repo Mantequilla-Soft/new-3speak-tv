@@ -24,7 +24,14 @@ import {
 const MEDAL = [0xe6b800, 0xa8b3bd, 0xc8834d];
 const EMPTY = [];
 const NO_META = {};
-const NO_PRELOAD = { long: [], short: [] };
+const NO_PRELOAD = { long: [], short: [], avatars: [] };
+// Standee pictures, as a share of the disc: a logo's diagonal (whatever its
+// shape, so its corners keep clear of the rim) and a photo's circle. The rest
+// is a white margin.
+const STANDEE_LOGO = 0.8;
+const STANDEE_PHOTO = 0.8;
+// Longest the gallery thumbnails wait for the standee pictures to load first.
+const PICTURES_FIRST_MS = 5000;
 const NO_THUMBS = { long: [], short: [], top: [], watched: [] };
 const TILE_COLORS = [PALETTE.red, PALETTE.white, PALETTE.grey];
 // How far (world units) the camera follows the pointer at the stage's edge.
@@ -817,20 +824,44 @@ const RecapScene = forwardRef(function RecapScene({ mode, count, values = EMPTY,
               } catch {
                 // Unreadable pixels: treat it as a photo.
               }
-              // Cover-crop to a square first, then (logos) shrink so the whole
-              // square fits inside the circle.
-              const side = Math.min(img.width, img.height);
-              const sx = (img.width - side) / 2;
-              const sy = (img.height - side) / 2;
-              const drawn = logo ? size * 0.68 : size;
-              const off = (size - drawn) / 2;
-              ctx.drawImage(img, sx, sy, side, side, off, off, drawn, drawn);
+              // A picture that isn't square is a logo too (a wide one has
+              // white or see-through sides to spare): never cut it.
+              const aspect = img.width / Math.max(1, img.height);
+              if (Math.abs(aspect - 1) > 0.15) logo = true;
+              if (logo) {
+                // Whole, in its own shape, sized so its corners sit on a
+                // circle of STANDEE_LOGO x the disc: a white margin all round.
+                const k = (size * STANDEE_LOGO) / Math.hypot(img.width, img.height);
+                const w = img.width * k;
+                const hh = img.height * k;
+                ctx.drawImage(img, (size - w) / 2, (size - hh) / 2, w, hh);
+              } else {
+                // A photo: cover-cropped to a square, cut round a little
+                // inside the rim.
+                const side = Math.min(img.width, img.height);
+                const sx = (img.width - side) / 2;
+                const sy = (img.height - side) / 2;
+                const drawn = size * STANDEE_PHOTO;
+                const off = (size - drawn) / 2;
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(size / 2, size / 2, drawn / 2, 0, Math.PI * 2);
+                ctx.clip();
+                ctx.drawImage(img, sx, sy, side, side, off, off, drawn, drawn);
+                ctx.restore();
+              }
               const tex = new THREE.CanvasTexture(canvas);
               tex.colorSpace = THREE.SRGBColorSpace;
               tex.userData.shared = true;
               resolve(tex);
             };
-            img.onerror = () => resolve(null);
+            // Not remembered: Hive's image proxy refuses our cache for a
+            // while when many pictures are asked at once (403), so the next
+            // ask (the slide itself) tries again.
+            img.onerror = () => {
+              avatars.delete(url);
+              resolve(null);
+            };
             img.src = url;
           }));
         }
@@ -898,22 +929,41 @@ const RecapScene = forwardRef(function RecapScene({ mode, count, values = EMPTY,
       // away (initTexture), during the page's loading screen: done the first
       // time a gallery draws, hundreds of uploads froze the page. Progress is
       // reported so the loading screen can wait for it.
+      // Standee pictures (communities, the account's own) go FIRST and the
+      // thumbnails wait for them (a few seconds at most): hundreds of
+      // thumbnails at once make Hive's image proxy refuse us for a minute,
+      // and a picture asked for in that minute came out as a lettered disc.
       const warmed = new Set();
       let warmedDone = 0;
+      let picturesFirst = Promise.resolve();
+      const upload = (tex) => {
+        if (!tex) return;
+        try { renderer.initTexture(tex); } catch { /* uploaded on first draw instead */ }
+      };
       const warm = () => {
-        const { long = [], short = [] } = preloadRef.current || {};
+        const { long = [], short = [], avatars: pics = [] } = preloadRef.current || {};
+        const report = () => preloadProgressRef.current?.({ done: warmedDone, total: warmed.size });
+        const picJobs = pics.filter((p) => p?.urls?.length && !warmed.has(`pic|${p.urls.join(' ')}`));
+        picJobs.forEach((p) => warmed.add(`pic|${p.urls.join(' ')}`));
         const jobs = [...long.map((u) => [u, TILE_ASPECT]), ...short.map((u) => [u, SHORT_ASPECT])]
           .filter(([u, a]) => u && !warmed.has(`${u}|${a}`));
         jobs.forEach(([u, a]) => warmed.add(`${u}|${a}`));
-        const report = () => preloadProgressRef.current?.({ done: warmedDone, total: warmed.size });
         report();
-        jobs.forEach(([u, a]) => {
-          texture(u, a).then((tex) => {
-            if (tex) {
-              try { renderer.initTexture(tex); } catch { /* uploaded on first draw instead */ }
-            }
+        if (picJobs.length) {
+          const done = picJobs.map((p) => avatarFrom(p.urls, p.letter).then((tex) => {
+            upload(tex);
             warmedDone += 1;
             report();
+          }));
+          picturesFirst = Promise.race([Promise.all(done), new Promise((r) => { setTimeout(r, PICTURES_FIRST_MS); })]);
+        }
+        picturesFirst.then(() => {
+          jobs.forEach(([u, a]) => {
+            texture(u, a).then((tex) => {
+              upload(tex);
+              warmedDone += 1;
+              report();
+            });
           });
         });
       };
@@ -1343,7 +1393,12 @@ RecapScene.propTypes = {
   // The creator's thumbnail URLs: landscape for videos, portrait for shorts.
   // top: the top videos' thumbnails, in rank order (fan mode).
   // Gallery thumbnails to load ahead (same URLs the gallery tiles will use).
-  preload: PropTypes.shape({ long: PropTypes.arrayOf(PropTypes.string), short: PropTypes.arrayOf(PropTypes.string) }),
+  preload: PropTypes.shape({
+    long: PropTypes.arrayOf(PropTypes.string),
+    short: PropTypes.arrayOf(PropTypes.string),
+    // Standee pictures: the addresses to try in order, and the disc's letter if none loads.
+    avatars: PropTypes.arrayOf(PropTypes.shape({ urls: PropTypes.arrayOf(PropTypes.string), letter: PropTypes.string })),
+  }),
   thumbs: PropTypes.shape({
     long: PropTypes.arrayOf(PropTypes.string),
     short: PropTypes.arrayOf(PropTypes.string),

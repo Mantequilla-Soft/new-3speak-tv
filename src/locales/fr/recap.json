@@ -164,5 +164,17 @@
       "tip5": "Touchez une communauté ou une semaine pour voir ses vidéos.",
       "tip6": "Les scènes tournent lentement toutes seules ; faites glisser les anneaux pour les tourner vous-même."
     }
+  },
+  "music": {
+    "play": "Lancer la musique",
+    "stop": "Couper la musique",
+    "credit": "Musique : « {{title}} » par {{artist}} ({{license}})"
+  },
+  "strip": {
+    "aria": "Votre année sur 3Speak",
+    "text": "<b>Votre année sur 3Speak</b> est prête",
+    "show": "Voir",
+    "hide": "Masquer",
+    "hideTitle": "Masquer le récapitulatif de l’accueil"
   }
 }

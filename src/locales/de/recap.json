@@ -152,5 +152,17 @@
       "tip5": "Tippe auf eine Community oder eine Woche, um ihre Videos zu sehen.",
       "tip6": "Die Szenen drehen sich langsam von selbst; zieh an den Ringen, um sie selbst zu drehen."
     }
+  },
+  "music": {
+    "play": "Musik abspielen",
+    "stop": "Musik ausschalten",
+    "credit": "Musik: „{{title}}“ von {{artist}} ({{license}})"
+  },
+  "strip": {
+    "aria": "Dein Jahr auf 3Speak",
+    "text": "<b>Dein Jahr auf 3Speak</b> ist da",
+    "show": "Ansehen",
+    "hide": "Ausblenden",
+    "hideTitle": "Den Rückblick auf der Startseite ausblenden"
   }
 }

@@ -152,5 +152,17 @@
       "tip5": "I-tap ang community o linggo para makita ang mga video nito.",
       "tip6": "Kusang umiikot nang mabagal ang mga eksena; i-drag ang mga ring para ikaw ang magpaikot."
     }
+  },
+  "music": {
+    "play": "I-play ang musika",
+    "stop": "Patayin ang musika",
+    "credit": "Musika: “{{title}}” ni {{artist}} ({{license}})"
+  },
+  "strip": {
+    "aria": "Ang taon mo sa 3Speak",
+    "text": "Handa na ang <b>taon mo sa 3Speak</b>",
+    "show": "Ipakita",
+    "hide": "Itago",
+    "hideTitle": "Itago ang recap sa Home"
   }
 }

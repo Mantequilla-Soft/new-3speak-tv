@@ -2,7 +2,7 @@
 // filters, impressions and CTR next to each video, earnings from every source in
 // the Earned tile, and the CSV exports.
 // @vitest-environment jsdom
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import { renderWithProviders } from './_render.jsx'
 
@@ -17,6 +17,7 @@ vi.mock('../../../src/hive-api/api', () => ({ getFollowers: vi.fn(async () => ({
 vi.mock('../../../src/components/CreatorStats/VideoStats', () => ({ default: ({ permlink, kind }) => <div data-testid="video-stats">{`${permlink}:${kind || 'video'}`}</div> }))
 
 const { default: CreatorStats } = await import('../../../src/components/CreatorStats/CreatorStats.jsx')
+const { RECAP_SEASON } = await import('../../../src/lib/recapSeason.js')
 
 const vid = (permlink, over = {}) => ({
   permlink, hivePermlink: `hive-${permlink}`, title: `Video ${permlink}`, sessions: 10, watchSeconds: 600, avgPct: 50,
@@ -96,3 +97,22 @@ describe('creator stats', () => {
     expect(rows[1]).toMatch(/^Video a,http.*\/@badadib\/hive-a,2026-11-01,10,600,50,2,1,0.5,4,300,5$/)
   })
 })
+
+describe('creator stats: the recap link', () => {
+  afterEach(() => vi.restoreAllMocks())
+
+  it('"Your year on 3Speak" links to /recap in the recap season', async () => {
+    vi.spyOn(Date, 'now').mockReturnValue(RECAP_SEASON.from + 86400000)
+    renderWithProviders(<CreatorStats user="badadib" />)
+    const link = await screen.findByRole('link', { name: 'Your year on 3Speak' })
+    expect(link.getAttribute('href')).toBe('/recap')
+  })
+
+  it('no link before the season (on the live site)', async () => {
+    vi.spyOn(Date, 'now').mockReturnValue(RECAP_SEASON.from - 86400000)
+    renderWithProviders(<CreatorStats user="badadib" />)
+    await screen.findByText('$5.00', { selector: '.cs-tile-v' })
+    expect(screen.queryByRole('link', { name: 'Your year on 3Speak' })).toBeNull()
+  })
+})
+

@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import HiveAvatar from '../components/HiveAvatar/HiveAvatar';
 import RecapScene from '../components/Recap/RecapScene';
+import useRecapMusic, { RECAP_MUSIC, RECAP_MUSIC_BUTTON } from '../components/Recap/useRecapMusic';
 import { Icon } from '../components/v2/Icon';
 import { Button, IconButton, Progress, StepList, EmptyState } from '../components/v2/ui';
 import { useAppStore } from '../lib/store';
@@ -15,7 +16,7 @@ import { fetchCreatorOverview, fetchCreatorTimeseries, fetchCreatorWeeklyTop, fe
 import { fetchSupporters, fetchSupports } from '../lib/supports';
 import { fetchHiveYear, fetchNewFollowers, fetchCommunityPosts, fetchIncomeYear, notExcluded } from '../lib/hiveYear';
 import { fetchUploadsYear, fetchWatchedYear, usableThumb } from '../lib/recapData';
-import { fixVideoThumbnail, fallbackImg } from '../utils/fixThumbnails';
+import { fixVideoThumbnail, fallbackImg, wholePicture } from '../utils/fixThumbnails';
 import { formatDate, formatNumber, formatTimeAgo } from '../i18n';
 import recapMark from '../assets/image/3S_mark.svg';
 import './Recap.scss';
@@ -28,17 +29,14 @@ const DAYS = 365;
 // offered on the leaderboard either. Points boards too: the recap is about
 // what was made and watched.
 const RANKED = METRICS.filter((m) => !['Streaming', 'Points'].includes(m.group));
-// TEMPORARY (2026-10-30): accounts that may open other people's recaps while
-// the slides are being tested. REMOVE before the recap goes to production.
-const RECAP_TESTERS = ['tibfox'];
-
-// A standee's picture, as addresses to try in order: our own image cache
-// (same origin, so no CORS and no rate limit on Hive's proxy), the site's route
-// for the account's exact picture (3Speak-hosted art goes through /img/a/), and
-// the original itself (some hosts, e.g. robohash.org, allow it). The scene
-// draws the first that loads, else a lettered disc.
+// A standee's picture, as addresses to try in order: the account's exact
+// picture WHOLE (fit, not cropped: a wide logo keeps its sides), our own image
+// cache of the account's avatar (same origin, so no CORS; a square crop), the
+// site's route for the exact picture (3Speak-hosted art goes through /img/a/),
+// and the original itself (some hosts allow it). The scene draws the first
+// that loads, else a lettered disc.
 function avatarCandidates(name, image) {
-  const list = [hiveAvatarUrl(name, 'large')];
+  const list = [wholePicture(image), hiveAvatarUrl(name, 'large')].filter(Boolean);
   if (image) {
     list.push(cachedProfileImage(name, image, 'large'));
     if (/^https:\/\//i.test(image)) list.push(image);
@@ -48,6 +46,8 @@ function avatarCandidates(name, image) {
 
 // Longest the loading screen waits for gallery thumbnails.
 const THUMB_WAIT_MS = 20000;
+// Communities standing on the islands slide (the scene shows the top five).
+const ISLANDS_MAX = 5;
 // Steps on the best-rank staircase (the top of that board, plus the account).
 const LADDER_STEPS = 12;
 
@@ -256,12 +256,9 @@ export default function Recap() {
   const viewer = useAppStore((s) => s.user);
   // Private: a recap is only ever its viewer's own. /recap/<someone else>
   // lands on your own (/recap); signed out, there is nothing to show.
-  // TEMPORARY: RECAP_TESTERS may open anyone's, to test the slides.
   const raw = String(params.username || '').replace(/^@/, '').toLowerCase();
-  const tester = !!viewer && RECAP_TESTERS.includes(viewer);
-  const user = tester && raw && /^[a-z][a-z0-9.-]{2,15}$/.test(raw) ? raw : viewer || null;
-  // Testers see every slide of the recap they open, the private ones included.
-  const isOwner = !!viewer && (viewer === user || tester);
+  const user = viewer || null;
+  const isOwner = !!viewer;
   const { lb, ov, ts, sup, year, watched, followers, weekTop, communities, uploads, income, tips, adIncome, follows } = useRecapData(user, isOwner);
   // Income by source, each in HBD at the chain's HIVE price (HBD ~ US$).
   // `detail` is the per-currency breakdown shown on hover.
@@ -389,12 +386,22 @@ export default function Recap() {
     long: (list?.videos || []).map((v) => (v.thumbnail ? fixVideoThumbnail({ thumbnail: v.thumbnail }, false) : null)),
     short: (list?.shorts || []).map((v) => (v.thumbnail ? fixVideoThumbnail({ thumbnail: v.thumbnail }, true) : null)),
   });
+  // The standee pictures load first, during the loading screen too: the five
+  // communities on the islands slide and the account's own (rank staircase).
+  // The thumbnails wait until the community list is in, so the pictures are
+  // asked for before them (see warm() in RecapScene).
+  const communitiesIn = !communities.isLoading;
+  const preloadAvatars = useMemo(() => [
+    ...(user ? [{ urls: avatarCandidates(user, null), letter: user }] : []),
+    ...(communityList || []).slice(0, ISLANDS_MAX).map((c) => ({ urls: avatarCandidates(c.name, c.image), letter: c.title || c.name })),
+  ], [user, communityList]);
   const preloadThumbs = useMemo(() => {
+    if (!communitiesIn) return { long: [], short: [], avatars: preloadAvatars };
     const w = galleryThumbs(watched.data);
     const u = galleryThumbs(uploads.data);
-    return { long: [...w.long, ...u.long], short: [...w.short, ...u.short] };
+    return { long: [...w.long, ...u.long], short: [...w.short, ...u.short], avatars: preloadAvatars };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [watched.data, uploads.data]);
+  }, [watched.data, uploads.data, communitiesIn, preloadAvatars]);
 
   // Loading: every source the recap reads, in the order they are shown. The
   // first slide carries the progress until all have answered (or failed).
@@ -408,10 +415,11 @@ export default function Recap() {
   // slow image host can't hold the recap up. Without WebGL there is nothing to wait for.
   const [thumbProgress, setThumbProgress] = useState({ done: 0, total: 0 });
   const [thumbTimeout, setThumbTimeout] = useState(false);
-  const listsIn = !uploads.isLoading && (!isOwner || !watched.isLoading);
+  const listsIn = !uploads.isLoading && (!isOwner || !watched.isLoading) && communitiesIn;
   const expectedThumbs = useMemo(() => new Set([
     ...preloadThumbs.long.filter(Boolean).map((u) => `${u}|l`),
     ...preloadThumbs.short.filter(Boolean).map((u) => `${u}|s`),
+    ...preloadThumbs.avatars.map((p) => `pic|${p.urls.join(' ')}`),
   ]).size, [preloadThumbs]);
   useEffect(() => {
     if (!listsIn || !expectedThumbs) return undefined;
@@ -599,6 +607,9 @@ export default function Recap() {
     return () => window.removeEventListener('keydown', onKey);
   }, [go]);
 
+  // Calm music under the whole recap, loading screen included.
+  const music = useRecapMusic();
+
   if (raw && raw !== user) return <Navigate to="/recap" replace />;
   if (!user) {
     return (
@@ -638,6 +649,29 @@ export default function Recap() {
           <div className="recap-state">
             <div className="v2-failure recap-failure" role="alert"><b>{t('recap.error')}</b></div>
           </div>
+        )}
+
+        {!failed && (
+          <IconButton
+            icon={music.playing ? 'music_note' : 'music_off'}
+            size={32}
+            round
+            variant="secondary"
+            className={`recap-music ${RECAP_MUSIC_BUTTON}`}
+            onClick={music.toggle}
+            aria-pressed={music.playing}
+            label={music.playing ? t('recap.music.stop') : t('recap.music.play')}
+          />
+        )}
+        {/* The music's licence (CC BY) asks for this credit: a small note
+            under the music button on the last slide, not in the slide's text. */}
+        {!failed && slide?.id === 'outro' && (
+          <p className="recap-music-credit">
+            <a href={RECAP_MUSIC.sourceUrl} target="_blank" rel="noopener noreferrer">
+              {/* No-break spaces: "CC BY 3.0" never splits over two lines. */}
+              {t('recap.music.credit', { title: RECAP_MUSIC.title, artist: RECAP_MUSIC.artist, license: RECAP_MUSIC.license.replace(/ /g, '\u00a0') })}
+            </a>
+          </p>
         )}
 
         {/* Loading: only the loader, nothing else on the stage. A bar that
@@ -758,6 +792,16 @@ export default function Recap() {
                 <strong>{formatDuration(hoveredWeek.secs)}</strong>
                 <span>{t('recap.watch.weekOf', { date: formatDate(hoveredWeek.start, { month: 'short', day: 'numeric', timeZone: 'UTC' }) })}</span>
               </div>
+            )}
+
+            {/* Previous / next at the sides, centred on the stage's edges, on
+                tablets and desktops; phones keep the bottom arrows (CSS).
+                Gone at either end of the recap. */}
+            {at > 0 && (
+              <IconButton icon="chevron_left" size={40} round variant="secondary" className="recap-side-nav recap-side-nav--prev" onClick={() => go(-1)} label={t('recap.nav.previous')} />
+            )}
+            {at < total - 1 && (
+              <IconButton icon="chevron_right" size={40} round variant="inverse" className="recap-side-nav recap-side-nav--next" onClick={() => go(1)} label={t('recap.nav.next')} />
             )}
 
             <div className="recap-nav">

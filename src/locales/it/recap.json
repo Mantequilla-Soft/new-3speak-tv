@@ -164,5 +164,17 @@
       "tip5": "Tocca una community o una settimana per vederne i video.",
       "tip6": "Le scene ruotano lentamente da sole; trascina gli anelli per ruotarle tu."
     }
+  },
+  "music": {
+    "play": "Riproduci la musica",
+    "stop": "Spegni la musica",
+    "credit": "Musica: «{{title}}» di {{artist}} ({{license}})"
+  },
+  "strip": {
+    "aria": "Il tuo anno su 3Speak",
+    "text": "<b>Il tuo anno su 3Speak</b> è pronto",
+    "show": "Mostra",
+    "hide": "Nascondi",
+    "hideTitle": "Nascondi il riepilogo dalla Home"
   }
 }

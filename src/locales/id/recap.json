@@ -140,5 +140,17 @@
       "tip5": "Ketuk komunitas atau minggu untuk melihat videonya.",
       "tip6": "Adegan berputar pelan dengan sendirinya; seret cincinnya untuk memutarnya sendiri."
     }
+  },
+  "music": {
+    "play": "Putar musik",
+    "stop": "Matikan musik",
+    "credit": "Musik: “{{title}}” oleh {{artist}} ({{license}})"
+  },
+  "strip": {
+    "aria": "Tahunmu di 3Speak",
+    "text": "<b>Tahunmu di 3Speak</b> sudah siap",
+    "show": "Lihat",
+    "hide": "Sembunyikan",
+    "hideTitle": "Sembunyikan rekap dari Beranda"
   }
 }

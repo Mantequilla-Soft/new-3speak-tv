@@ -152,5 +152,17 @@
       "tip5": "Gusa jumuiya au wiki ili kuona video zake.",
       "tip6": "Maonyesho huzunguka polepole yenyewe; buruta pete ili uyazungushe mwenyewe."
     }
+  },
+  "music": {
+    "play": "Cheza muziki",
+    "stop": "Zima muziki",
+    "credit": "Muziki: “{{title}}” na {{artist}} ({{license}})"
+  },
+  "strip": {
+    "aria": "Mwaka wako kwenye 3Speak",
+    "text": "<b>Mwaka wako kwenye 3Speak</b> uko tayari",
+    "show": "Onyesha",
+    "hide": "Ficha",
+    "hideTitle": "Ficha muhtasari kwenye Nyumbani"
   }
 }
