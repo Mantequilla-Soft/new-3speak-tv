@@ -14,6 +14,7 @@
 // to the chosen instance, at request time. Media elements (<audio src>, <img>) keep
 // the URL they were given and so stay on the primary, which serves everything,
 // except podcast covers: their tokens are signed per instance (lib/podcasts.js artUrl).
+// Points calls (/points/...) always stay on the primary too: staysOnPrimary().
 //
 // Failover: a network error from the chosen instance benches it for BENCH_MS and
 // moves to the next one in the ranking (the primary last). A GET / HEAD, or one of
@@ -76,10 +77,21 @@ export function getCheckerOrigin() {
   return ranking.find((o) => !(benched.get(o) > t)) || PRIMARY;
 }
 
+// Points calls never move: the primary is the one instance that writes points, and
+// a spend's burn is signed and sent from the instance that takes the request. The
+// other instances answered spends with 503 "not sent" (2026-12), so a viewer routed
+// to them could not send or spend points at all. Reads go along: the balance shown
+// right after a spend then comes from the same instance that made it.
+const PRIMARY_ONLY_PATH = /^\/points(\/|$)/;
+export function staysOnPrimary(url) {
+  try { return PRIMARY_ONLY_PATH.test(new URL(String(url)).pathname); } catch { return false; }
+}
+
 /** `url` with the primary checker's origin swapped for the chosen one. */
 export function rewriteCheckerUrl(url) {
   if (typeof url !== 'string' || !PRIMARY) return url;
   if (url !== PRIMARY && !url.startsWith(`${PRIMARY}/`) && !url.startsWith(`${PRIMARY}?`)) return url;
+  if (staysOnPrimary(url)) return url;
   const target = getCheckerOrigin();
   return target === PRIMARY ? url : target + url.slice(PRIMARY.length);
 }

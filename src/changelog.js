@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.292',
+    category: 'tips',
+    date: '2026-12-18',
+    summary: 'Sending and spending points works again for everyone; it no longer fails with "Points cannot be spent right now".',
+  },
+  {
     version: '2.0.291',
     category: 'watch',
     date: '2026-12-16',
