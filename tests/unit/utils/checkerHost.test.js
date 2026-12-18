@@ -79,6 +79,18 @@ describe('rewriteCheckerUrl', () => {
     ]) expect(mod.rewriteCheckerUrl(u)).toBe(u)
   })
 
+  it('keeps every points call on the primary, whatever the pick', async () => {
+    await load({ stored: { ranking: [US, EU], at: Date.now() } })
+    for (const u of [
+      `${EU}/points`, `${EU}/points/transfer`, `${EU}/points/shop/buy`,
+      `${EU}/points/notifications?limit=30`, `${EU}/points/daily`,
+    ]) expect(mod.rewriteCheckerUrl(u)).toBe(u)
+    // Only the /points path itself: look-alikes and other paths still follow the pick.
+    expect(mod.rewriteCheckerUrl(`${EU}/pointsx`)).toBe(`${US}/pointsx`)
+    expect(mod.rewriteCheckerUrl(`${EU}/users/badadib/points`)).toBe(`${US}/users/badadib/points`)
+    expect(mod.rewriteCheckerUrl(`${EU}/feeds/new?points=1`)).toBe(`${US}/feeds/new?points=1`)
+  })
+
   it('ignores a stale or foreign stored pick', async () => {
     await load({ stored: { ranking: [US], at: Date.now() - 7 * 60 * 60 * 1000 } })
     expect(mod.getCheckerOrigin()).toBe(EU)
@@ -190,6 +202,22 @@ describe('installCheckerRouting', () => {
     expect(await res.json()).toEqual({ ok: 1 })
     expect(calls).toEqual([`${US}/feeds/new`, `${EU}/feeds/new`])
     expect(mod.getCheckerOrigin()).toBe(EU) // benched
+  })
+
+  it('a points spend goes to the primary, and its error answer benches nothing', async () => {
+    await load({ stored: { ranking: [US, EU], at: Date.now() } })
+    const calls = []
+    const native = vi.fn(async (url) => {
+      calls.push(String(url))
+      return json({ code: 'unavailable' }, 503)
+    })
+    vi.stubGlobal('fetch', native)
+    mod._test.reset({ fetchImpl: native })
+    mod.installCheckerRouting()
+    const res = await fetch(`${EU}/points/transfer`, { method: 'POST', body: '{}' })
+    expect(res.status).toBe(503)
+    expect(calls).toEqual([`${EU}/points/transfer`])
+    expect(mod.getCheckerOrigin()).toBe(US) // the pick for everything else is untouched
   })
 
   it('a Cloudflare "origin down" answer (522) benches the instance and a GET is retried', async () => {
