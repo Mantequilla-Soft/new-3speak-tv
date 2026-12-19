@@ -65,7 +65,11 @@
       "help": "Hilfe und 3Speak"
     },
     "points": "Punkte",
-    "pointsTooltip": "Deine 3Speak Points: Wallet öffnen"
+    "pointsTooltip": "Deine 3Speak Points: Wallet öffnen",
+    "helper": "Helfer",
+    "helperTooltip": "Helfer-Wert: Deine Videos ranken höher, weil du anderen Creatorn hilfst",
+    "helperInfo": "Lange Kommentare, die du auf 3Speak schreibst, sowie Remixe, Boosts und Tags bei Beiträgen anderer Creator heben deine eigenen Videos in den Feeds an, um bis zu +{{max}}%.",
+    "helperCount": "Creator, denen du in den letzten {{days}} Tagen geholfen hast: {{count}}"
   },
   "notifications": {
     "pushOff": "Benachrichtigungen für dieses Gerät ausgeschaltet",

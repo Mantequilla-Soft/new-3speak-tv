@@ -65,7 +65,11 @@
       "help": "帮助与 3Speak"
     },
     "points": "积分",
-    "pointsTooltip": "你的 3Speak Points：打开钱包"
+    "pointsTooltip": "你的 3Speak Points：打开钱包",
+    "helper": "助力者",
+    "helperTooltip": "助力分：你帮助其他创作者，你的视频排名就会更高",
+    "helperInfo": "在 3Speak 上给其他创作者写长评论、做混剪、打赏助推和添加标签，可让你自己的视频在推荐中最多提升 +{{max}}%。",
+    "helperCount": "最近 {{days}} 天帮助过的创作者：{{count}}"
   },
   "notifications": {
     "pushOff": "已关闭此设备的通知",

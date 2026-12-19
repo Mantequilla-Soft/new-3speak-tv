@@ -65,7 +65,11 @@
       "help": "ヘルプと3Speak"
     },
     "points": "ポイント",
-    "pointsTooltip": "あなたの3Speak Points: ウォレットを開く"
+    "pointsTooltip": "あなたの3Speak Points: ウォレットを開く",
+    "helper": "ヘルパー",
+    "helperTooltip": "ヘルパースコア：他のクリエイターを応援すると、あなたの動画が上位に表示されます",
+    "helperInfo": "3Speakで書いた長いコメント、他のクリエイターの投稿へのリミックス、ブースト、タグで、あなたの動画がフィードで最大+{{max}}%押し上げられます。",
+    "helperCount": "過去{{days}}日間に応援したクリエイター：{{count}}"
   },
   "notifications": {
     "pushOff": "この端末の通知をオフにしました",

@@ -65,7 +65,11 @@
       "help": "Hulp en 3Speak"
     },
     "points": "Punten",
-    "pointsTooltip": "Je 3Speak Points: open de wallet"
+    "pointsTooltip": "Je 3Speak Points: open de wallet",
+    "helper": "Helper",
+    "helperTooltip": "Helperscore: je video's scoren hoger omdat je andere makers helpt",
+    "helperInfo": "Lange reacties geschreven op 3Speak, remixes, boosts en tags op berichten van andere makers tillen je eigen video's op in de feeds, tot +{{max}}%.",
+    "helperCount": "Makers die je de afgelopen {{days}} dagen hebt geholpen: {{count}}"
   },
   "notifications": {
     "pushOff": "Meldingen uitgeschakeld voor dit apparaat",

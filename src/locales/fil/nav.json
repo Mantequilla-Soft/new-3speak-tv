@@ -65,7 +65,11 @@
       "help": "Tulong at 3Speak"
     },
     "points": "Points",
-    "pointsTooltip": "Ang iyong 3Speak Points: buksan ang wallet"
+    "pointsTooltip": "Ang iyong 3Speak Points: buksan ang wallet",
+    "helper": "Katuwang",
+    "helperTooltip": "Helper score: mas mataas ang ranggo ng mga video mo dahil tumutulong ka sa ibang creator",
+    "helperInfo": "Ang mahahabang komentong isinulat sa 3Speak, remix, boost at tag sa mga post ng ibang creator ay nagpapataas sa sarili mong mga video sa feeds, hanggang +{{max}}%.",
+    "helperCount": "Mga creator na natulungan mo sa nakaraang {{days}} araw: {{count}}"
   },
   "notifications": {
     "pushOff": "Naka-off ang mga notification sa device na ito",

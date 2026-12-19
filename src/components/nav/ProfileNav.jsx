@@ -24,6 +24,7 @@ import { toastIn } from '../../utils/toast';
 import { isTranslatorName } from '../../lib/translatorApi';
 import hiveMark from '../../assets/image/hive-mark.png';
 import { usePointsInfo } from '../Wallet/channelPoints';
+import { useHelperScore } from '../../lib/helperScore';
 import { formatNumber } from '../../i18n';
 import { useShareEarnOpen } from '../../lib/shareBountyApi';
 
@@ -61,6 +62,11 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
   const { user } = useAppStore();
   // The 3Speak Points balance beside the meters, read while the menu shows.
   const pointsInfo = usePointsInfo(isVisible ? user : null);
+  // The helper score (owner 2026-12-19): how much higher this account's own videos
+  // rank because it helps other creators (comments count when written on 3Speak).
+  // A tap opens what it is made of.
+  const helper = useHelperScore(isVisible ? user : null);
+  const [helperOpen, setHelperOpen] = useState(false);
   const effectiveTheme = useAppStore((s) => s.getEffectiveTheme?.() || s.theme);
   const setTheme = useAppStore((s) => s.setTheme);
   const chat = useChat();
@@ -338,7 +344,9 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
           )}
 
           {!isIncubating && (
-            <div className={`pn-meters${pointsInfo ? ' has-points' : ''}`}>
+            // Two rows of two (owner 2026-12-19): voting power and resource credits,
+            // then points and the helper score.
+            <div className={`pn-meters${pointsInfo ? ' has-points' : ''}${helper ? ' has-helper' : ''}`}>
               <div className="pn-meter" title={t('nav.profile.vpTooltip')}>
                 <div className="pn-meter-head">
                   <span className="pn-meter-label">{t('nav.profile.votingPower')}</span>
@@ -361,6 +369,27 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
                     <strong className="num">{formatNumber(pointsInfo.balance, { compact: true })}</strong>
                   </div>
                 </Link>
+              )}
+              {helper && (
+                <button
+                  type="button"
+                  className={`pn-meter is-helper${helperOpen ? ' is-open' : ''}`}
+                  title={t('nav.profile.helperTooltip')}
+                  aria-expanded={helperOpen}
+                  onClick={() => setHelperOpen((o) => !o)}
+                >
+                  <div className="pn-meter-head">
+                    <span className="pn-meter-label">{t('nav.profile.helper')}</span>
+                    <strong className="num">+{formatNumber(helper.percent)}%</strong>
+                  </div>
+                  <div className="pn-meter-track"><div className="pn-meter-fill" style={{ width: `${Math.min(100, (helper.percent / helper.maxPercent) * 100)}%` }} /></div>
+                </button>
+              )}
+              {helper && helperOpen && (
+                <p className="pn-helper-info">
+                  {t('nav.profile.helperInfo', { max: helper.maxPercent })}{' '}
+                  <strong>{t('nav.profile.helperCount', { days: helper.days, count: helper.helped })}</strong>
+                </p>
               )}
             </div>
           )}

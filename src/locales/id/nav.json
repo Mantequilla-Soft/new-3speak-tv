@@ -65,7 +65,11 @@
       "help": "Bantuan dan 3Speak"
     },
     "points": "Poin",
-    "pointsTooltip": "3Speak Points kamu: buka dompet"
+    "pointsTooltip": "3Speak Points kamu: buka dompet",
+    "helper": "Penolong",
+    "helperTooltip": "Skor penolong: videomu naik peringkat karena kamu membantu kreator lain",
+    "helperInfo": "Komentar panjang yang ditulis di 3Speak, remix, boost, dan tag di postingan kreator lain mengangkat videomu sendiri di feed, hingga +{{max}}%.",
+    "helperCount": "Kreator yang kamu bantu dalam {{days}} hari terakhir: {{count}}"
   },
   "notifications": {
     "pushOff": "Notifikasi dimatikan untuk perangkat ini",

@@ -65,7 +65,11 @@
       "help": "Trợ giúp và 3Speak"
     },
     "points": "Điểm",
-    "pointsTooltip": "3Speak Points của bạn: mở ví"
+    "pointsTooltip": "3Speak Points của bạn: mở ví",
+    "helper": "Người giúp",
+    "helperTooltip": "Điểm giúp đỡ: video của bạn xếp hạng cao hơn vì bạn giúp các nhà sáng tạo khác",
+    "helperInfo": "Bình luận dài viết trên 3Speak, remix, boost và gắn thẻ trên bài đăng của nhà sáng tạo khác giúp video của chính bạn lên cao hơn trong bảng tin, tối đa +{{max}}%.",
+    "helperCount": "Nhà sáng tạo bạn đã giúp trong {{days}} ngày qua: {{count}}"
   },
   "notifications": {
     "pushOff": "Đã tắt thông báo trên thiết bị này",

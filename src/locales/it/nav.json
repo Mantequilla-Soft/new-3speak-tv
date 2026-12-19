@@ -65,7 +65,11 @@
       "help": "Aiuto e 3Speak"
     },
     "points": "Punti",
-    "pointsTooltip": "I tuoi 3Speak Points: apri il wallet"
+    "pointsTooltip": "I tuoi 3Speak Points: apri il wallet",
+    "helper": "Aiutante",
+    "helperTooltip": "Punteggio aiutante: i tuoi video salgono in classifica perché aiuti altri creator",
+    "helperInfo": "Commenti lunghi scritti su 3Speak, remix, boost e tag sui post di altri creator spingono i tuoi video nei feed, fino a +{{max}}%.",
+    "helperCount": "Creator che hai aiutato negli ultimi {{days}} giorni: {{count}}"
   },
   "notifications": {
     "pushOff": "Notifiche disattivate su questo dispositivo",

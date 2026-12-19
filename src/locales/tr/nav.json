@@ -65,7 +65,11 @@
       "help": "Yardım ve 3Speak"
     },
     "points": "Puanlar",
-    "pointsTooltip": "3Speak Points’in: cüzdanı aç"
+    "pointsTooltip": "3Speak Points’in: cüzdanı aç",
+    "helper": "Yardımcı",
+    "helperTooltip": "Yardımcı puanı: diğer içerik üreticilerine yardım ettiğin için videoların daha üst sıralarda",
+    "helperInfo": "Diğer içerik üreticilerinin gönderilerine 3Speak'te yazdığın uzun yorumlar, remiksler, boost'lar ve etiketler kendi videolarını akışlarda en fazla %{{max}} öne çıkarır.",
+    "helperCount": "Son {{days}} günde yardım ettiğin içerik üreticileri: {{count}}"
   },
   "notifications": {
     "pushOff": "Bu cihaz için bildirimler kapatıldı",

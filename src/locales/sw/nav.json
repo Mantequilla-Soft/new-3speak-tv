@@ -65,7 +65,11 @@
       "help": "Msaada na 3Speak"
     },
     "points": "Pointi",
-    "pointsTooltip": "3Speak Points zako: fungua pochi"
+    "pointsTooltip": "3Speak Points zako: fungua pochi",
+    "helper": "Msaidizi",
+    "helperTooltip": "Alama ya msaidizi: video zako zinapanda kwa sababu unawasaidia watayarishi wengine",
+    "helperInfo": "Maoni marefu yaliyoandikwa kwenye 3Speak, remix, boost na lebo kwenye machapisho ya watayarishi wengine huinua video zako mwenyewe kwenye milisho, hadi +{{max}}%.",
+    "helperCount": "Watayarishi uliowasaidia katika siku {{days}} zilizopita: {{count}}"
   },
   "notifications": {
     "pushOff": "Arifa zimezimwa kwa kifaa hiki",

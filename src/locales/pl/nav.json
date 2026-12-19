@@ -65,7 +65,11 @@
       "help": "Pomoc i 3Speak"
     },
     "points": "Punkty",
-    "pointsTooltip": "Twoje 3Speak Points: otwórz portfel"
+    "pointsTooltip": "Twoje 3Speak Points: otwórz portfel",
+    "helper": "Pomocnik",
+    "helperTooltip": "Wynik pomocnika: Twoje filmy są wyżej, bo pomagasz innym twórcom",
+    "helperInfo": "Długie komentarze pisane na 3Speak, remiksy, boosty i tagi pod postami innych twórców podnoszą Twoje filmy w feedach, nawet o +{{max}}%.",
+    "helperCount": "Pomoc dla twórców w ciągu ostatnich {{days}} dni: {{count}}"
   },
   "notifications": {
     "pushOff": "Powiadomienia wyłączone na tym urządzeniu",

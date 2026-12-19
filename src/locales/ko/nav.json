@@ -65,7 +65,11 @@
       "help": "도움말 및 3Speak"
     },
     "points": "포인트",
-    "pointsTooltip": "내 3Speak Points: 지갑 열기"
+    "pointsTooltip": "내 3Speak Points: 지갑 열기",
+    "helper": "도우미",
+    "helperTooltip": "도우미 점수: 다른 크리에이터를 도우면 내 영상 순위가 올라갑니다",
+    "helperInfo": "3Speak에서 남긴 긴 댓글, 다른 크리에이터 게시물에 대한 리믹스, 부스트, 태그가 피드에서 내 영상을 최대 +{{max}}%까지 끌어올립니다.",
+    "helperCount": "최근 {{days}}일 동안 도운 크리에이터: {{count}}"
   },
   "notifications": {
     "pushOff": "이 기기의 알림을 껐어요",

@@ -209,11 +209,34 @@
   padding: 0 14px;
 }
 .pn-meter { min-width: 0; }
-// With a points balance: a third column (no bar, points have no top). The two
-// bars and the points take a third of the menu each (owner 2026-11-28).
-.pn-meters.has-points {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+// Two rows of two (owner 2026-12-19): the bars on top, then the points balance
+// (no bar, points have no top) and the helper score (a bar up to its +33% max).
+.pn-meters.has-points,
+.pn-meters.has-helper {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 12px;
+  row-gap: 10px;
+}
+.pn-meter.is-helper {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  strong { color: var(--accent); }
+  &:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+}
+.pn-helper-info {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+  strong { color: var(--text); font-weight: 600; }
 }
 .pn-meter.is-points {
   display: block;

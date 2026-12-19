@@ -33,6 +33,7 @@ vi.mock('../../../src/utils/pwaInstall', () => ({ usePwaInstall: () => m.pwa }))
 vi.mock('../../../src/context/ChatContext', () => ({ useChat: () => ({ ready: false, warmup: false }) }))
 vi.mock('../../../src/lib/shareBountyApi', () => ({ useShareEarnOpen: () => m.shareEarn !== false }))
 vi.mock('../../../src/components/Wallet/channelPoints', () => ({ usePointsInfo: (u) => (u && m.points != null ? { balance: m.points } : null) }))
+vi.mock('../../../src/lib/helperScore', () => ({ useHelperScore: (u) => (u && m.helper ? m.helper : null) }))
 vi.mock('../../../src/hooks/useServerUnread', () => ({ useServerUnread: () => ({ unreadCount: 0 }) }))
 vi.mock('../../../src/components/SettingsModal/SettingsModal', () => ({ default: ({ isOpen }) => (isOpen ? <div role="dialog" aria-label="Settings" /> : null) }))
 
@@ -55,7 +56,7 @@ function mount(props = {}) {
 beforeEach(() => {
   Object.assign(m, {
     votePower: vi.fn(async () => ({ vp: 8750, rcPercent: 64.321 })),
-    ads: false, automations: false, narration: false, backlog: 0, invites: [], translator: false, points: null,
+    ads: false, automations: false, narration: false, backlog: 0, invites: [], translator: false, points: null, helper: null,
     pwa: { canInstallPrompt: false, isIOS: false, showInstall: false, promptInstall: vi.fn() },
   })
   useAppStore.setState({ user: 'badadib', incubationHandle: null, LogOut: vi.fn() })
@@ -91,6 +92,32 @@ describe('the account menu', () => {
     const { menu } = mount()
     expect(within(menu()).queryByRole('link', { name: /^Points/ })).toBeNull()
     expect(menu().querySelector('.pn-meters')).not.toHaveClass('has-points')
+  })
+
+  it('shows the helper score beside the points, two rows of two', async () => {
+    m.points = 4209
+    m.helper = { percent: 18, maxPercent: 33, days: 30, helped: 12 }
+    const { menu, user } = mount()
+    const meters = menu().querySelector('.pn-meters')
+    expect(meters).toHaveClass('has-points')
+    expect(meters).toHaveClass('has-helper')
+    const helper = within(menu()).getByRole('button', { name: /Helper\s*\+18%/ })
+    expect(helper).toHaveAttribute('aria-expanded', 'false')
+    // The bar fills toward the +33% max.
+    expect(helper.querySelector('.pn-meter-fill').style.width).toMatch(/^54\.5/)
+    // A tap says what it is and how many creators were helped.
+    await user.click(helper)
+    expect(helper).toHaveAttribute('aria-expanded', 'true')
+    expect(within(menu()).getByText(/up to \+33%/)).toBeInTheDocument()
+    expect(within(menu()).getByText('Creators you helped in the last 30 days: 12')).toBeInTheDocument()
+    await user.click(helper)
+    expect(within(menu()).queryByText(/up to \+33%/)).toBeNull()
+  })
+
+  it('without a helper score there is no helper tile', () => {
+    const { menu } = mount()
+    expect(within(menu()).queryByRole('button', { name: /^Helper/ })).toBeNull()
+    expect(menu().querySelector('.pn-meters')).not.toHaveClass('has-helper')
   })
 
   it('shows the Hive node in use, without the scheme', async () => {

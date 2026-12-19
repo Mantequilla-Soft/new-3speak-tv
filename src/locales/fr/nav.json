@@ -65,7 +65,11 @@
       "help": "Aide et 3Speak"
     },
     "points": "Points",
-    "pointsTooltip": "Vos 3Speak Points : ouvrir le portefeuille"
+    "pointsTooltip": "Vos 3Speak Points : ouvrir le portefeuille",
+    "helper": "Entraide",
+    "helperTooltip": "Score d'entraide : vos vidéos sont mieux classées parce que vous aidez d'autres créateurs",
+    "helperInfo": "Les longs commentaires écrits sur 3Speak, les remix, boosts et tags sur les publications d'autres créateurs font monter vos propres vidéos dans les fils, jusqu'à +{{max}} %.",
+    "helperCount": "Créateurs aidés ces {{days}} derniers jours : {{count}}"
   },
   "notifications": {
     "pushOff": "Notifications désactivées sur cet appareil",

@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.294',
+    category: 'account',
+    date: '2026-12-19',
+    summary: 'Helping other creators (long comments on 3Speak, remixes, boosts, tags) now lifts your own videos up to 33%. See your score in the account menu.',
+  },
+  {
     version: '2.0.293',
     category: 'tips',
     date: '2026-12-19',
