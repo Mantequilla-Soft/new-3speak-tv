@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { Icon } from "./v2/Icon";
 import { FEATURE_EDITOR, VIDEO_IMPORT_ENABLED, openpodsEnabledFor, storiesEnabledFor } from "../utils/config";
-import { blockIfUploadsPaused } from "../lib/uploadsPaused";
+import { blockIfMaintenance, blockIfUploadsPausedNow } from "../lib/uploadsPaused";
 import { creatorKey, getCreatorSettings, isUploadBlocked } from "../utils/creatorSettings";
 import { useSupportBlock } from "../lib/supportBlockStore";
 import { useAppStore } from "../lib/store";
@@ -66,9 +66,17 @@ export default function UploadLinks({ linkClass, iconClass = "icon", onClick }) 
   // the importer reads), so no tile ends in a dead end.
   const canImport = useCanImportVideos(VIDEO_IMPORT_ENABLED ? user : null);
 
-  // Plain navigation entries (Go Live, Community Snap) — no upload gate, just
-  // pause any playing media and close the dropdown, then let the Link navigate.
-  const go = (e) => { pauseAllMedia(); if (onClick) onClick(e); };
+  // Plain navigation entries (Go Live, Import, the challenge, Community Snap,
+  // Playlist): no upload gate, but the maintenance switch pauses them too
+  // (lib/uploadsPaused.jsx). Pause any playing media, close the dropdown, ask,
+  // then navigate.
+  const go = async (e, to) => {
+    e.preventDefault();
+    pauseAllMedia();
+    if (onClick) onClick(e);
+    if (await blockIfMaintenance()) return;
+    navigate(to);
+  };
 
   // Gate every upload entry at click: a creator with canUpload === false sees
   // the "contact support" modal immediately instead of opening the studio /
@@ -77,7 +85,7 @@ export default function UploadLinks({ linkClass, iconClass = "icon", onClick }) 
     e.preventDefault();
     pauseAllMedia();
     if (onClick) onClick(e); // close the dropdown/menu either way
-    if (blockIfUploadsPaused()) return;
+    if (await blockIfUploadsPausedNow()) return;
     const { user: hiveUser, incubationHandle } = useAppStore.getState();
     const settings = await getCreatorSettings(creatorKey(hiveUser, incubationHandle));
     if (isUploadBlocked(settings)) {
@@ -154,7 +162,7 @@ export default function UploadLinks({ linkClass, iconClass = "icon", onClick }) 
     }
     return (
       <Link key={it.key} to={it.to} className={className} title={title} data-entry={it.key}
-        onClick={it.gated ? (e) => gatedGo(e, () => navigate(it.to)) : go}>
+        onClick={it.gated ? (e) => gatedGo(e, () => navigate(it.to)) : (e) => go(e, it.to)}>
         {body}
       </Link>
     );

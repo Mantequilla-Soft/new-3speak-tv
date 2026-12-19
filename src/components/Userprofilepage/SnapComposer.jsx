@@ -8,6 +8,7 @@ import { publishSnap, SNAP_TAG, MAX_USER_TAGS } from '../../lib/snaps';
 import '../Polls/PollCard.scss';
 import { buildPollMeta, POLL_MIN_OPTIONS, POLL_MAX_OPTIONS } from '../../lib/polls';
 import { useTranslation } from 'react-i18next';
+import { blockIfMaintenance } from '../../lib/uploadsPaused';
 
 // Every toast from this module is headed "Post"; the message becomes the
 // line under it. See utils/toast.js.
@@ -71,6 +72,8 @@ export default function SnapComposer({ onPosted, community = '', placeholder }) 
 
   const handlePost = async () => {
     if (!user) { toast.error(t('profile.snaps.pleaseLogIn')); return; }
+    // Paused for maintenance (lib/uploadsPaused.jsx): the popup, the text stays.
+    if (await blockIfMaintenance()) return;
     const text = body.trim();
     if (!text) { toast.error(t('profile.snaps.writeSomething')); return; }
 

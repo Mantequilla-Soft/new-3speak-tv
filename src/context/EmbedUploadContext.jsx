@@ -8,6 +8,7 @@ import { EMBED_UPLOAD_URL, EMBED_API_URL, EMBED_API_KEY, HIVE_API_URL, EMBED_DEB
 import { uploadThumbnail } from '../utils/uploadThumbnail';
 import { pickEmbedEndpoint } from '../utils/embedEndpoints';
 import { reloadIfStale } from '../utils/checkLatestVersion';
+import { uploadsPausedForMaintenance } from '../lib/uploadsPaused';
 import { commentWithAioha, broadcastWithAioha, signMessageWithAioha, isLoggedIn, getCurrentProvider, Providers, broadcastViaThreespeak, KeyTypes } from '../hive-api/aioha';
 import { hasThreespeakPostingAuth, addThreespeakToPostingAuth } from '../utils/postingAuthority';
 import { proveScheduledPost, scheduledPostWriteError } from '../utils/scheduledPostProof';
@@ -1494,6 +1495,12 @@ export function EmbedUploadProvider({ children }) {
   // whichever path actually produced the bytes, so publish can never commission
   // the encode against an attempt that was abandoned along the way.
   const runUploadWithFallback = useCallback(async (generatedPermlink) => {
+    // 🛠️ Planned maintenance (lib/uploadsPaused.jsx): no upload starts while ops
+    // have paused uploads, whichever page it was started from.
+    if (await uploadsPausedForMaintenance()) {
+      useSupportBlock.getState().showSupportBlock('maintenance');
+      throw new Error(t('app.supportBlock.maintenance.title'));
+    }
     const reliableBase = (EMBED_API_URL || '').replace(/\/+$/, '');
 
     // Chunked, then the single-request last resort if chunked itself is dead.

@@ -14,6 +14,10 @@
     "paused": {
       "title": "Uploads zijn gepauzeerd",
       "body": "We hebben een probleem met onze servers, dus uploads zijn voorlopig gepauzeerd. Kijk op onze Discord voor updates."
+    },
+    "maintenance": {
+      "title": "Gepauzeerd voor onderhoud",
+      "body": "We voeren gepland onderhoud uit, dus nieuwe posts, uploads en streams maken is voorlopig gepauzeerd. Probeer het over ongeveer een uur opnieuw."
     }
   },
   "uploadBlock": {

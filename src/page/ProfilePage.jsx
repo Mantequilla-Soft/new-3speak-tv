@@ -72,6 +72,7 @@ import { usePointsInfo, usePointsShop } from "../components/Wallet/channelPoints
 import { Button, Dialog, Field, Segmented, Progress, EmptyState } from "../components/v2/ui";
 import { Icon } from "../components/v2/Icon";
 import "./ProfilePage.scss";
+import { blockIfMaintenance } from "../lib/uploadsPaused";
 
 // Lazy: the inbox carries the video-reply recorder (tus upload), which no other tab needs.
 const CommentInbox = React.lazy(() => import("../components/CommentInbox/CommentInbox"));
@@ -220,8 +221,9 @@ function ProfilePage({ user: userProp }) {
   // create modal, then drop the param so a reload doesn't reopen it.
   useEffect(() => {
     if (!isOwn || searchParams.get('create') !== 'playlist') return;
-    setShowCreateModal(true);
     navigate('/profile?tab=playlists', { replace: true });
+    // Paused for maintenance (lib/uploadsPaused.jsx): the popup instead.
+    blockIfMaintenance().then((stop) => { if (!stop) setShowCreateModal(true); });
   }, [isOwn, searchParams, navigate]);
 
   // Settings' "Links and payouts are now in Edit profile" lands here with

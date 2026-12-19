@@ -14,6 +14,10 @@
     "paused": {
       "title": "I caricamenti sono in pausa",
       "body": "Abbiamo un problema con i nostri server, quindi i caricamenti sono in pausa per ora. Controlla il nostro Discord per gli aggiornamenti."
+    },
+    "maintenance": {
+      "title": "In pausa per manutenzione",
+      "body": "Stiamo facendo una manutenzione programmata, quindi la creazione di nuovi post, caricamenti e dirette è in pausa per ora. Riprova tra circa un'ora."
     }
   },
   "uploadBlock": {

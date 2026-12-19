@@ -9,7 +9,7 @@ import { useState } from "react";
 import HomeGrouped from "./page/HomeGrouped";
 import { useAppStore } from "./lib/store";
 import { useSupportBlock } from "./lib/supportBlockStore";
-import { blockIfUploadsPaused, uploadRoute } from "./lib/uploadsPaused";
+import { blockIfUploadsPausedNow, uploadRoute, uploadEntryRoute, maintenanceRoute } from "./lib/uploadsPaused";
 import { creatorKey, getCreatorSettings, isBanned } from "./utils/creatorSettings";
 import SupportModal from "./components/SupportModal/SupportModal";
 import UploadBlockNotice from "./components/UploadBlockNotice/UploadBlockNotice";
@@ -412,8 +412,9 @@ function App() {
   // event may carry a payload with a pre-recorded blob (e.g. handed off
   // from the OpenPods modal) that the modal seeds as its first track.
   useEffect(() => {
-    const handleOpenAudioUpload = (e) => {
-      if (blockIfUploadsPaused()) return;
+    const handleOpenAudioUpload = async (e) => {
+      // Paused (lib/uploadsPaused.jsx, incl. the maintenance switch): the popup instead.
+      if (await blockIfUploadsPausedNow()) return;
       const detail = e?.detail;
       if (detail?.blob) {
         setPendingAudioTrack({
@@ -914,7 +915,7 @@ function App() {
               <Route path="/upload" element={<Navigate to="/embed-studio" replace />} />
               {/* Publish the backlog someone made before they had a Hive account. */}
               <Route path="/publish-backlog" element={<PublishBacklog />} />
-              {VIDEO_IMPORT_ENABLED && <Route path="/import" element={uploadRoute(<YoutubeImportPage />)} />}
+              {VIDEO_IMPORT_ENABLED && <Route path="/import" element={uploadEntryRoute(<YoutubeImportPage />)} />}
               {/* The importer's old address (until 2026-11-15): links keep working, query included. */}
               {VIDEO_IMPORT_ENABLED && <Route path="/youtube-import" element={<OldImportRedirect />} />}
               {/* 🤖 Automations: closed beta, the page itself says so to anyone outside it. */}
@@ -948,8 +949,8 @@ function App() {
               <Route path="/studio/details" element={<Navigate to="/embed-studio/details" replace />} />
               <Route path="/studio/preview" element={<Navigate to="/embed-studio/preview" replace />} />
               {/* Embed studio (uses embed.okinoko.io upload service) */}
-              <Route path="/embed-studio" element={uploadRoute(<EmbedStudioPage />)} />
-              <Route path="/embed-studio/record" element={uploadRoute(<EmbedCameraRecord />)} />
+              <Route path="/embed-studio" element={uploadEntryRoute(<EmbedStudioPage />)} />
+              <Route path="/embed-studio/record" element={uploadEntryRoute(<EmbedCameraRecord />)} />
               <Route path="/embed-studio/thumbnail" element={uploadRoute(<EmbedThumbnail />)} />
               <Route path="/embed-studio/details" element={uploadRoute(<EmbedDetails />)} />
               <Route path="/embed-studio/timeline" element={uploadRoute(<EmbedTimeline />)} />
@@ -1017,7 +1018,7 @@ function App() {
               <Route path="/settings/:tab?" element={<SettingsRoute />} />
               <Route path="/wallet/:user" element={<Wallet />} />
               <Route path="/live" element={<Live />} />
-              <Route path="/openpods" element={<OpenPods />} />
+              <Route path="/openpods" element={maintenanceRoute(<OpenPods />)} />
               <Route path="/openpods/publish" element={<OpenPodPublish />} />
               {/* Old address of the OBS templates, now the Stream Studio's
                   Templates tab. A static segment, so it wins over /openpods/:roomName. */}

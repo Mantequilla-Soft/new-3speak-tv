@@ -14,6 +14,10 @@
     "paused": {
       "title": "Upakiaji umesitishwa",
       "body": "Tuna tatizo kwenye seva zetu, kwa hiyo upakiaji umesitishwa kwa sasa. Angalia Discord yetu kwa taarifa mpya."
+    },
+    "maintenance": {
+      "title": "Imesitishwa kwa matengenezo",
+      "body": "Tunafanya matengenezo yaliyopangwa, kwa hiyo kuunda machapisho mapya, upakiaji na matangazo ya moja kwa moja kumesitishwa kwa sasa. Tafadhali jaribu tena baada ya takriban saa moja."
     }
   },
   "uploadBlock": {

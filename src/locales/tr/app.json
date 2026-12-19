@@ -14,6 +14,10 @@
     "paused": {
       "title": "Yüklemeler duraklatıldı",
       "body": "Sunucularımızda bir sorun var, bu yüzden yüklemeler şimdilik duraklatıldı. Güncellemeler için Discord'umuza göz at."
+    },
+    "maintenance": {
+      "title": "Bakım nedeniyle duraklatıldı",
+      "body": "Planlı bir bakım yapıyoruz, bu yüzden yeni gönderi, yükleme ve yayın oluşturma şimdilik duraklatıldı. Lütfen yaklaşık bir saat sonra tekrar dene."
     }
   },
   "uploadBlock": {

@@ -14,6 +14,10 @@
     "paused": {
       "title": "Naka-pause ang mga upload",
       "body": "May problema ang aming mga server, kaya naka-pause muna ang mga upload. Tingnan ang aming Discord para sa mga update."
+    },
+    "maintenance": {
+      "title": "Naka-pause dahil sa maintenance",
+      "body": "May nakaplanong maintenance kami, kaya naka-pause muna ang paggawa ng mga bagong post, upload at stream. Pakisubukang muli makalipas ang mga isang oras."
     }
   },
   "uploadBlock": {
