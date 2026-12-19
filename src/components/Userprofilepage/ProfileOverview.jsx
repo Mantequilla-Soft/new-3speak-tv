@@ -4,12 +4,14 @@ import Card3 from '../Cards/Card3';
 import PlaylistCard from '../Cards/PlaylistCard';
 import CardSkeleton from '../Cards/CardSkeleton';
 import UserAudioList from './UserAudioList';
+import { useUserAudio } from '../../hooks/useUserAudio';
 import ChannelTrailer from './ChannelTrailer';
 import useLayoutMediaQuery from '../../hooks/useLayoutMediaQuery';
 import CommunitySnaps from './CommunitySnaps';
 import ProfileLinksPanel from './ProfileLinksPanel';
 import ProfilePlaylistRails, { PlaylistRail } from './ProfilePlaylistRails';
 import ProfileAudioPlaylists from './ProfileAudioPlaylists';
+import ShowMore from './ShowMore';
 import { LayoutDnd, EditableSection, LayoutEditBar, FreeCell, RowGap, HiddenTray, DockGuide } from './ProfileLayoutEditor';
 import ProfileLayoutTour from './ProfileLayoutTour';
 import { ProfileLiveNow } from './ProfileStreams';
@@ -52,7 +54,8 @@ const toast = toastIn('Profile');
 // straight under the trailer, so the grid carries an accessible name instead.
 // `skeleton`: drawn in place of the children while their list is still loading
 // (otherwise an empty section is left out).
-function Section({ title, count, view = 'row', className = '', onViewMore, bare = false, skeleton = null, children }) {
+// `more`: the list was cut; { onClick, loading } draws "Show more" under it.
+function Section({ title, count, view = 'row', className = '', onViewMore, bare = false, skeleton = null, more = null, children }) {
   const { t } = useTranslation();
   if (!count && !skeleton) return null;
   return (
@@ -68,11 +71,15 @@ function Section({ title, count, view = 'row', className = '', onViewMore, bare 
         </div>
       )}
       {count ? children : skeleton}
+      {count && more ? <ShowMore onClick={more.onClick} loading={more.loading} /> : null}
     </section>
   );
 }
 
 const sameLayout = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+// The most community posts the checker sends at once (routes/snaps.js).
+const COMMUNITY_MAX = 50;
 
 // Undo history: at most this many steps, and changes to the same thing within
 // MERGE_MS of each other count as one step.
@@ -99,6 +106,13 @@ export default function ProfileOverview({
   getViewCount,
   videosLoading = false,
   shortsLoading = false,
+  // More of the channel's videos / shorts than are loaded: "Show more" loads them.
+  videosHasMore = false,
+  shortsHasMore = false,
+  videosLoadingMore = false,
+  shortsLoadingMore = false,
+  onMoreVideos,
+  onMoreShorts,
 }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
@@ -181,9 +195,38 @@ export default function ProfileOverview({
 
   const showablePlaylists = useMemo(() => playlists.filter(isShowablePlaylist), [playlists]);
 
+  // ── show more ──
+  // A section whose list was cut gets "Show more": each press shows another
+  // `count` entries in place, and a sideways row becomes a grid so they show.
+  // Per section, tied to the profile it was pressed on; not while editing (the
+  // editor shows the count as set).
+  const [moreBy, setMoreBy] = useState({ user: null, by: {} });
+  const extraOf = (s) => (moreBy.user === username ? moreBy.by[s.id] || 0 : 0);
+  const shownOf = (s) => (s.count || 0) + extraOf(s);
+  const showMore = (s) => setMoreBy((m) => {
+    const by = m.user === username ? m.by : {};
+    return { user: username, by: { ...by, [s.id]: (by[s.id] || 0) + (s.count || 6) } };
+  });
+  const viewOf = (s) => (extraOf(s) ? 'grid' : s.view);
+
   // Fetched only when the section is on (or being edited, to preview it).
   const audioPlaylistsOn = sections.some((s) => s.type === 'audioPlaylists' && (!s.hidden || editing));
   const { data: audioPlaylists = [] } = useProfileAudioPlaylists(audioPlaylistsOn ? username : null);
+  // The same query the audio section itself reads (UserAudioList): how many there are.
+  const audioOn = sections.some((s) => s.type === 'audio' && !s.hidden);
+  const { data: audioList = [] } = useUserAudio(audioOn ? username : null);
+
+  // More shown than loaded: the next page of videos / shorts. Only once
+  // "Show more" was pressed, so the Overview loads what it always did.
+  const wanted = (type) => Math.max(0, ...sections.filter((s) => s.type === type && extraOf(s)).map(shownOf));
+  const wantVideos = wanted('videos');
+  const wantShorts = wanted('shorts');
+  useEffect(() => {
+    if (wantVideos > videos.length && videosHasMore && !videosLoadingMore) onMoreVideos?.();
+  }, [wantVideos, videos.length, videosHasMore, videosLoadingMore, onMoreVideos]);
+  useEffect(() => {
+    if (wantShorts > shorts.length && shortsHasMore && !shortsLoadingMore) onMoreShorts?.();
+  }, [wantShorts, shorts.length, shortsHasMore, shortsLoadingMore, onMoreShorts]);
 
   // "Customize profile" in the profile header (ProfilePage) opens edit mode
   // here, switching to this tab first if needed: hence the request flag as
@@ -368,59 +411,90 @@ export default function ProfileOverview({
           </>
         );
       case 'videos': {
-        const list = videos.slice(0, s.count);
+        const n = editing ? s.count : shownOf(s);
+        const list = videos.slice(0, n);
+        const cut = !editing && (videos.length > n || videosHasMore);
         // The channel's own videos (20b): no creator line on the cards, and on
         // the default Overview no heading either.
         return (
           <Section
             title={heading(s)}
             count={list.length}
-            view={s.view}
+            view={editing ? s.view : viewOf(s)}
             className="pov-section--channel"
             bare={isDefaultLayout && !editing}
             onViewMore={() => onOpenTab('video')}
             skeleton={videosLoading ? <CardSkeleton count={Math.min(s.count || 8, 8)} /> : null}
+            more={cut ? { onClick: () => showMore(s), loading: videosLoadingMore && n > videos.length } : null}
           >
             <Card3 videos={list} getContentForVideo={getContentForVideo} isWatched={isWatched} getViewCount={getViewCount} hideAuthor />
           </Section>
         );
       }
       case 'shorts': {
-        const list = shorts.slice(0, s.count);
+        const n = editing ? s.count : shownOf(s);
+        const list = shorts.slice(0, n);
+        const cut = !editing && (shorts.length > n || shortsHasMore);
         return (
           <Section
             title={heading(s)}
             count={list.length}
-            view={s.view}
+            view={editing ? s.view : viewOf(s)}
             onViewMore={() => onOpenTab('shorts')}
             skeleton={shortsLoading ? <CardSkeleton count={Math.min(s.count || 6, 6)} shorts /> : null}
+            more={cut ? { onClick: () => showMore(s), loading: shortsLoadingMore && n > shorts.length } : null}
           >
             <Card3 videos={list} shortsGrid linkPrefix="/shorts" getViewCount={getViewCount} />
           </Section>
         );
       }
-      case 'audio':
+      case 'audio': {
         // Audio owns its own data, so it renders limited rather than sliced
         // here, and the stylesheet hides the section when it comes back empty.
+        const n = editing ? s.count : shownOf(s);
         return (
-          <Section title={heading(s)} count={1} view={s.view} className="pov-section--audio" onViewMore={() => onOpenTab('audio')}>
-            <UserAudioList user={username} limit={s.count} />
+          <Section
+            title={heading(s)}
+            count={1}
+            view={editing ? s.view : viewOf(s)}
+            className="pov-section--audio"
+            onViewMore={() => onOpenTab('audio')}
+            more={!editing && audioList.length > n ? { onClick: () => showMore(s) } : null}
+          >
+            <UserAudioList user={username} limit={n} />
           </Section>
         );
+      }
       case 'audioPlaylists': {
-        const list = audioPlaylists.slice(0, s.count);
+        const n = editing ? s.count : shownOf(s);
+        const list = audioPlaylists.slice(0, n);
         return (
-          <Section title={heading(s)} count={list.length} view={s.view} onViewMore={() => onOpenTab('playlists')}>
+          <Section
+            title={heading(s)}
+            count={list.length}
+            view={editing ? s.view : viewOf(s)}
+            onViewMore={() => onOpenTab('playlists')}
+            more={!editing && audioPlaylists.length > n ? { onClick: () => showMore(s) } : null}
+          >
             <ProfileAudioPlaylists playlists={list} />
           </Section>
         );
       }
-      case 'community':
+      case 'community': {
+        // The checker sends at most 50 posts at a time (routes/snaps.js).
+        const n = editing ? s.count : shownOf(s);
         return (
-          <Section title={heading(s)} count={snapCount} view={s.view} onViewMore={() => onOpenTab('community')}>
-            <CommunitySnaps user={username} limit={s.count} hideEmpty onOpenTab={openCommunityTab} />
+          <Section
+            title={heading(s)}
+            count={snapCount}
+            view={editing ? s.view : viewOf(s)}
+            onViewMore={() => onOpenTab('community')}
+            more={!editing && Math.min(snapCount, COMMUNITY_MAX) > n ? { onClick: () => showMore(s) } : null}
+          >
+            <CommunitySnaps user={username} limit={Math.min(n, COMMUNITY_MAX)} hideEmpty onOpenTab={openCommunityTab} />
           </Section>
         );
+      }
       case 'playlistRails':
         // What's actually IN the playlists: one rail per playlist. Each loads
         // only when scrolled to (ProfilePlaylistRails).
@@ -433,6 +507,7 @@ export default function ProfileOverview({
             getContentForVideo={getContentForVideo}
             isWatched={isWatched}
             getViewCount={getViewCount}
+            canShowMore={!editing}
           />
         );
       case 'playlist': {
@@ -447,13 +522,21 @@ export default function ProfileOverview({
             getContentForVideo={getContentForVideo}
             isWatched={isWatched}
             getViewCount={getViewCount}
+            canShowMore={!editing}
           />
         );
       }
       case 'playlists': {
-        const list = playlists.slice(0, s.count);
+        const n = editing ? s.count : shownOf(s);
+        const list = playlists.slice(0, n);
         return (
-          <Section title={heading(s)} count={list.length} view={s.view} onViewMore={() => onOpenTab('playlists')}>
+          <Section
+            title={heading(s)}
+            count={list.length}
+            view={editing ? s.view : viewOf(s)}
+            onViewMore={() => onOpenTab('playlists')}
+            more={!editing && playlists.length > n ? { onClick: () => showMore(s) } : null}
+          >
             <PlaylistCard playlists={list} />
           </Section>
         );

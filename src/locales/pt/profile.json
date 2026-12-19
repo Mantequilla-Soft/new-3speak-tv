@@ -208,7 +208,9 @@
     "audio": "Áudio",
     "community": "Comunidade",
     "playlists": "Playlists",
-    "latestSnap": "Último snap"
+    "latestSnap": "Último snap",
+    "showMore": "Mostrar mais",
+    "morePlaylists": "Mais playlists"
   },
   "streams": {
     "loading": "Carregando transmissões…",
@@ -451,5 +453,16 @@
     "results_other": "{{count}} resultados para “{{query}}”",
     "empty": "Nada neste canal corresponde a “{{query}}”.",
     "older": "Pesquisar envios mais antigos"
+  },
+  "sort": {
+    "sortBy": "Ordenar por",
+    "newest": "Mais recentes primeiro",
+    "oldest": "Mais antigos primeiro",
+    "views": "Mais vistos",
+    "plays": "Mais ouvidos",
+    "votes": "Mais votos",
+    "rewards": "Maiores recompensas",
+    "comments": "Mais comentários",
+    "title": "Título (A-Z)"
   }
 }

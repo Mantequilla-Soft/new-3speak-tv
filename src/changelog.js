@@ -18,6 +18,18 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.297',
+    category: 'profile',
+    date: '2026-12-19',
+    summary: "Sort a channel's Content tab by date, views, votes, rewards, comments or title with the new Sort by menu.",
+  },
+  {
+    version: '2.0.296',
+    category: 'profile',
+    date: '2026-12-19',
+    summary: 'Channel pages now have a Show more button under every shortened list, so you can see more videos, Shorts and posts right there.',
+  },
+  {
     version: '2.0.295',
     category: 'account',
     date: '2026-12-19',

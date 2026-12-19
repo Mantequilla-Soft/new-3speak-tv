@@ -190,7 +190,9 @@
     "audio": "Sauti",
     "community": "Jumuiya",
     "playlists": "Orodha za kucheza",
-    "latestSnap": "Snap ya karibuni"
+    "latestSnap": "Snap ya karibuni",
+    "showMore": "Onyesha zaidi",
+    "morePlaylists": "Orodha zaidi za kucheza"
   },
   "streams": {
     "loading": "Inapakia mitiririko…",
@@ -428,5 +430,16 @@
     "results_other": "Matokeo {{count}} ya “{{query}}”",
     "empty": "Hakuna kwenye chaneli hii kinacholingana na “{{query}}”.",
     "older": "Tafuta upakiaji wa zamani"
+  },
+  "sort": {
+    "sortBy": "Panga kwa",
+    "newest": "Mapya kwanza",
+    "oldest": "Ya zamani kwanza",
+    "views": "Zilizotazamwa zaidi",
+    "plays": "Zilizosikilizwa zaidi",
+    "votes": "Kura nyingi zaidi",
+    "rewards": "Zawadi kubwa zaidi",
+    "comments": "Maoni mengi zaidi",
+    "title": "Kichwa (A-Z)"
   }
 }

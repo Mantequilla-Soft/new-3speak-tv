@@ -208,7 +208,9 @@
     "audio": "Audio",
     "community": "Communauté",
     "playlists": "Playlists",
-    "latestSnap": "Dernier snap"
+    "latestSnap": "Dernier snap",
+    "showMore": "Afficher plus",
+    "morePlaylists": "Plus de playlists"
   },
   "streams": {
     "loading": "Chargement des lives…",
@@ -451,5 +453,16 @@
     "results_other": "{{count}} résultats pour « {{query}} »",
     "empty": "Rien sur cette chaîne ne correspond à « {{query}} ».",
     "older": "Rechercher dans les anciennes vidéos"
+  },
+  "sort": {
+    "sortBy": "Trier par",
+    "newest": "Plus récents d'abord",
+    "oldest": "Plus anciens d'abord",
+    "views": "Les plus vus",
+    "plays": "Les plus écoutés",
+    "votes": "Le plus de votes",
+    "rewards": "Meilleures récompenses",
+    "comments": "Le plus de commentaires",
+    "title": "Titre (A-Z)"
   }
 }

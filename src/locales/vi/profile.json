@@ -172,7 +172,9 @@
     "audio": "Âm thanh",
     "community": "Cộng đồng",
     "playlists": "Danh sách phát",
-    "latestSnap": "Snap mới nhất"
+    "latestSnap": "Snap mới nhất",
+    "showMore": "Hiện thêm",
+    "morePlaylists": "Thêm danh sách phát"
   },
   "streams": {
     "loading": "Đang tải buổi phát…",
@@ -405,5 +407,16 @@
     "results_other": "{{count}} kết quả cho “{{query}}”",
     "empty": "Không có gì trên kênh này khớp với “{{query}}”.",
     "older": "Tìm video tải lên cũ hơn"
+  },
+  "sort": {
+    "sortBy": "Sắp xếp theo",
+    "newest": "Mới nhất trước",
+    "oldest": "Cũ nhất trước",
+    "views": "Xem nhiều nhất",
+    "plays": "Nghe nhiều nhất",
+    "votes": "Nhiều phiếu bầu nhất",
+    "rewards": "Phần thưởng cao nhất",
+    "comments": "Nhiều bình luận nhất",
+    "title": "Tiêu đề (A-Z)"
   }
 }

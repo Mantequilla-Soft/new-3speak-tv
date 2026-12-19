@@ -78,10 +78,51 @@
 .ph-chips {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin: -8px 0 16px;
 
   @include v2.mobile { margin: -4px 0 12px; }
+}
+
+.ph-chips__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+// The Content tab's "Sort by", at the right end of the chips.
+.ph-chips__end { margin-left: auto; }
+
+// Same look as the follow feed's sort: icon inside, label for screen readers.
+.ph-sort {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+
+  > .material-symbols-rounded {
+    position: absolute;
+    left: 10px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  select {
+    width: auto;
+    padding-left: 32px;
+    font-size: 12px;
+    font-weight: 700;
+    background-color: var(--surface);
+  }
+}
+
+.ph-sort__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 // "Search this channel": 280 x 40 on the surface, icon and text muted.

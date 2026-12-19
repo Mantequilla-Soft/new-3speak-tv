@@ -172,7 +172,9 @@
     "audio": "音声",
     "community": "コミュニティ",
     "playlists": "再生リスト",
-    "latestSnap": "最新の Snap"
+    "latestSnap": "最新の Snap",
+    "showMore": "さらに表示",
+    "morePlaylists": "他の再生リスト"
   },
   "streams": {
     "loading": "配信を読み込み中…",
@@ -405,5 +407,16 @@
     "results_other": "「{{query}}」の結果 {{count}} 件",
     "empty": "このチャンネルに「{{query}}」に一致するものはありません。",
     "older": "古いアップロードを検索"
+  },
+  "sort": {
+    "sortBy": "並べ替え",
+    "newest": "新しい順",
+    "oldest": "古い順",
+    "views": "視聴回数の多い順",
+    "plays": "再生回数の多い順",
+    "votes": "投票数の多い順",
+    "rewards": "報酬の高い順",
+    "comments": "コメント数の多い順",
+    "title": "タイトル順"
   }
 }

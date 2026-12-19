@@ -172,7 +172,9 @@
     "audio": "오디오",
     "community": "커뮤니티",
     "playlists": "재생목록",
-    "latestSnap": "최신 Snap"
+    "latestSnap": "최신 Snap",
+    "showMore": "더 보기",
+    "morePlaylists": "재생목록 더 보기"
   },
   "streams": {
     "loading": "방송 불러오는 중…",
@@ -405,5 +407,16 @@
     "results_other": "“{{query}}” 결과 {{count}}개",
     "empty": "이 채널에 “{{query}}”와(과) 일치하는 항목이 없어요.",
     "older": "이전 업로드 검색"
+  },
+  "sort": {
+    "sortBy": "정렬 기준",
+    "newest": "최신순",
+    "oldest": "오래된순",
+    "views": "조회수 높은순",
+    "plays": "재생수 높은순",
+    "votes": "투표 많은순",
+    "rewards": "보상 높은순",
+    "comments": "댓글 많은순",
+    "title": "제목순"
   }
 }

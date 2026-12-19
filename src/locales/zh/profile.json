@@ -172,7 +172,9 @@
     "audio": "音频",
     "community": "社区",
     "playlists": "播放列表",
-    "latestSnap": "最新 Snap"
+    "latestSnap": "最新 Snap",
+    "showMore": "显示更多",
+    "morePlaylists": "更多播放列表"
   },
   "streams": {
     "loading": "正在加载直播…",
@@ -405,5 +407,16 @@
     "results_other": "“{{query}}”共 {{count}} 个结果",
     "empty": "此频道中没有与“{{query}}”匹配的内容。",
     "older": "搜索更早的上传"
+  },
+  "sort": {
+    "sortBy": "排序方式",
+    "newest": "最新优先",
+    "oldest": "最早优先",
+    "views": "观看最多",
+    "plays": "播放最多",
+    "votes": "投票最多",
+    "rewards": "奖励最高",
+    "comments": "评论最多",
+    "title": "标题 (A-Z)"
   }
 }

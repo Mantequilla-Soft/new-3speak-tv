@@ -899,10 +899,12 @@ export async function fetchShortsWithDetails(page = 1, limit = 10, loggedInUser 
 
 // `story`: only the creator's live 24h stories (the story viewer); without it the
 // checker leaves stories out, so a profile's Shorts never lists one.
-export async function fetchUserShortsList(username, page = 1, limit = 20, includeUnlisted = false, { story = false } = {}) {
+// `sort`: the profile's Content tab order (lib/channelSort.js); newest first when left out.
+export async function fetchUserShortsList(username, page = 1, limit = 20, includeUnlisted = false, { story = false, sort = 'newest' } = {}) {
   let url = appendNsfw(`${USER_SHORTS_API}/${username}?page=${page}&limit=${limit}`, useAppStore.getState().showNsfw);
   if (includeUnlisted) url += '&include_unlisted=1';
   if (story) url += '&story=1';
+  if (sort && sort !== 'newest') url += `&sort=${encodeURIComponent(sort)}`;
   // Unlisted shorts are the owner's to see: that list goes with their session vouch.
   const response = await axios.get(url, includeUnlisted ? { headers: await ownDataHeaders(username) } : undefined);
 

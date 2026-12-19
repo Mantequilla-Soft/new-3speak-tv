@@ -56,6 +56,15 @@
 
   .pov-more { color: var(--muted); &:hover { color: var(--text); } }
 
+  // "Show more" under a list the Overview cut short, centred under it.
+  .pov-showmore {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+
+    @include v2.mobile { margin-top: 12px; }
+  }
+
   // The section title while the layout loads (the .pov-skeleton page).
   .pov-skel-title {
     width: 140px;

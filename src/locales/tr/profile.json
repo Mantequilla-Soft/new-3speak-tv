@@ -190,7 +190,9 @@
     "audio": "Ses",
     "community": "Topluluk",
     "playlists": "Oynatma listeleri",
-    "latestSnap": "Son snap"
+    "latestSnap": "Son snap",
+    "showMore": "Daha fazla göster",
+    "morePlaylists": "Daha fazla oynatma listesi"
   },
   "streams": {
     "loading": "Yayınlar yükleniyor…",
@@ -428,5 +430,16 @@
     "results_other": "“{{query}}” için {{count}} sonuç",
     "empty": "Bu kanalda “{{query}}” ile eşleşen bir şey yok.",
     "older": "Eski yüklemelerde ara"
+  },
+  "sort": {
+    "sortBy": "Sırala",
+    "newest": "Önce en yeni",
+    "oldest": "Önce en eski",
+    "views": "En çok izlenen",
+    "plays": "En çok dinlenen",
+    "votes": "En çok oy alan",
+    "rewards": "En yüksek ödül",
+    "comments": "En çok yorum alan",
+    "title": "Başlık (A-Z)"
   }
 }

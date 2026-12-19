@@ -208,7 +208,9 @@
     "audio": "Audio",
     "community": "Comunidad",
     "playlists": "Playlists",
-    "latestSnap": "Último snap"
+    "latestSnap": "Último snap",
+    "showMore": "Mostrar más",
+    "morePlaylists": "Más playlists"
   },
   "streams": {
     "loading": "Cargando transmisiones…",
@@ -451,5 +453,16 @@
     "results_other": "{{count}} resultados para “{{query}}”",
     "empty": "Nada en este canal coincide con “{{query}}”.",
     "older": "Buscar subidas anteriores"
+  },
+  "sort": {
+    "sortBy": "Ordenar por",
+    "newest": "Más recientes primero",
+    "oldest": "Más antiguos primero",
+    "views": "Más vistos",
+    "plays": "Más escuchados",
+    "votes": "Más votos",
+    "rewards": "Mayores recompensas",
+    "comments": "Más comentarios",
+    "title": "Título (A-Z)"
   }
 }

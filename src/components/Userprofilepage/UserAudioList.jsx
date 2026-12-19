@@ -1,14 +1,14 @@
-import { useQuery } from '@tanstack/react-query';
+import { useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import axios from 'axios';
 import { useTranslation } from 'react-i18next';
-import { CHECKER_URL } from '../../utils/config';
 import { useProfileAudioPlaylists } from '../../lib/profileLayout';
 import AudioTile, { AudioTileSkeleton } from '../AudioTile/AudioTile';
 import { audioItemPath } from '../AudioItem/AudioItemView';
 import AudioPlaylistTile from '../AudioPlaylistTile/AudioPlaylistTile';
 import ProfileEmptyState from './ProfileEmptyState';
 import { Segmented } from '../v2/ui';
+import { sortAudioList } from '../../lib/channelSort';
+import { useUserAudio } from '../../hooks/useUserAudio';
 import './UserAudioList.scss';
 
 // A podcast here = a public playlist of this creator's that holds nothing but
@@ -18,18 +18,14 @@ const isAudioOnly = (p) => p.trackCount > 0 && p.trackCount === p.totalItems;
 
 // `limit` renders only the newest N (the Overview tab shows a preview row, and
 // has its own albums section, so podcasts only show on the full Audio tab).
-function UserAudioList({ user, limit = 0, isOwnProfile = false }) {
+// `sort`: the Content tab's order (lib/channelSort.js); all of it is loaded,
+// so it is sorted here.
+function UserAudioList({ user, limit = 0, isOwnProfile = false, sort = 'newest' }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { data: audio = [], isLoading } = useQuery({
-    queryKey: ['user-audio', user],
-    queryFn: async () => {
-      const { data } = await axios.get(`${CHECKER_URL}/audio?owner=${encodeURIComponent(user)}&limit=100&sort=newest`);
-      return data?.audio || [];
-    },
-    enabled: !!user,
-  });
+  const { data: loaded = [], isLoading } = useUserAudio(user);
+  const audio = useMemo(() => (sort === 'newest' ? loaded : sortAudioList(loaded, sort)), [loaded, sort]);
   const { data: playlists = [] } = useProfileAudioPlaylists(limit > 0 ? null : user);
   const podcasts = limit > 0 ? [] : playlists.filter(isAudioOnly);
 

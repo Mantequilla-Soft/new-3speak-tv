@@ -190,7 +190,9 @@
     "audio": "Audio",
     "community": "Community",
     "playlists": "Playlists",
-    "latestSnap": "Nieuwste snap"
+    "latestSnap": "Nieuwste snap",
+    "showMore": "Meer tonen",
+    "morePlaylists": "Meer playlists"
   },
   "streams": {
     "loading": "Streams laden…",
@@ -428,5 +430,16 @@
     "results_other": "{{count}} resultaten voor “{{query}}”",
     "empty": "Niets op dit kanaal komt overeen met “{{query}}”.",
     "older": "Oudere uploads doorzoeken"
+  },
+  "sort": {
+    "sortBy": "Sorteren op",
+    "newest": "Nieuwste eerst",
+    "oldest": "Oudste eerst",
+    "views": "Meest bekeken",
+    "plays": "Meest beluisterd",
+    "votes": "Meeste stemmen",
+    "rewards": "Hoogste beloningen",
+    "comments": "Meeste reacties",
+    "title": "Titel (A-Z)"
   }
 }

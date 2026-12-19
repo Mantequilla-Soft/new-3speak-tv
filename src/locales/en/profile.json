@@ -190,7 +190,9 @@
     "audio": "Audio",
     "community": "Community",
     "playlists": "Playlists",
-    "latestSnap": "Latest snap"
+    "latestSnap": "Latest snap",
+    "showMore": "Show more",
+    "morePlaylists": "More playlists"
   },
   "streams": {
     "loading": "Loading streams…",
@@ -428,5 +430,16 @@
     "results_other": "{{count}} results for “{{query}}”",
     "empty": "Nothing on this channel matches “{{query}}”.",
     "older": "Search older uploads"
+  },
+  "sort": {
+    "sortBy": "Sort by",
+    "newest": "Newest first",
+    "oldest": "Oldest first",
+    "views": "Most viewed",
+    "plays": "Most played",
+    "votes": "Most votes",
+    "rewards": "Highest rewards",
+    "comments": "Most comments",
+    "title": "Title (A-Z)"
   }
 }

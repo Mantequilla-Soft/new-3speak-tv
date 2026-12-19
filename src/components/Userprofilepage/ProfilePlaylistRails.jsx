@@ -7,6 +7,7 @@ import Card3 from '../Cards/Card3';
 import { isShowablePlaylist } from '../../lib/profileLayout';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../v2/ui';
+import ShowMore from './ShowMore';
 
 /**
  * The playlists' actual contents at the foot of the Overview tab: one rail of
@@ -79,10 +80,15 @@ async function fetchPlaylistVideos(items, cap = ITEM_CAP) {
 
 // Also rendered on its own, as a "Playlist" section the creator placed on the
 // Overview (see ProfileOverview): `count`, `title` and `view` come from there.
-export function PlaylistRail({ playlist, count = ITEM_CAP, title, view = 'row', getContentForVideo, isWatched, getViewCount }) {
+// `canShowMore`: a playlist holding more than `count` gets "Show more", which
+// shows another `count` items in place (the row becomes a grid then).
+export function PlaylistRail({ playlist, count = ITEM_CAP, title, view = 'row', getContentForVideo, isWatched, getViewCount, canShowMore = false }) {
   const { t } = useTranslation();
   const ref = useRef(null);
   const [near, setNear] = useState(false);
+  const [extra, setExtra] = useState({ id: null, n: 0 });
+  const more = canShowMore && extra.id === playlist.id ? extra.n : 0;
+  const cap = count + more;
 
   useEffect(() => {
     const el = ref.current;
@@ -95,13 +101,16 @@ export function PlaylistRail({ playlist, count = ITEM_CAP, title, view = 'row', 
     return () => io.disconnect();
   }, []);
 
-  const { data: videos = [] } = useQuery({
-    queryKey: ['profile-playlist-rail', playlist.id, count],
-    queryFn: () => fetchPlaylistVideos(playlist.items, count),
+  const { data: videos = [], isFetching } = useQuery({
+    queryKey: ['profile-playlist-rail', playlist.id, cap],
+    queryFn: () => fetchPlaylistVideos(playlist.items, cap),
     enabled: near && !!playlist.items?.length,
     staleTime: 10 * 60 * 1000,
     retry: false,
+    // "Show more" keeps the rail on screen while the longer list loads.
+    placeholderData: (prev, prevQuery) => (prevQuery?.queryKey?.[1] === playlist.id ? prev : undefined),
   });
+  const cut = canShowMore && (playlist.items?.length || 0) > cap;
 
   // The wrapper always renders (it's what the observer watches) but stays empty
   // until there is something to show — so an all-audio playlist never flashes a
@@ -109,7 +118,7 @@ export function PlaylistRail({ playlist, count = ITEM_CAP, title, view = 'row', 
   return (
     <div ref={ref} className="pov-playlist-rail">
       {videos.length > 0 && (
-        <section className={`pov-section pov-section--${view}`}>
+        <section className={`pov-section pov-section--${more ? 'grid' : view}`}>
           <div className="pov-head">
             <h3>{title || playlist.name}</h3>
             <Button as={Link} variant="ghost" size={32} trailing="arrow_forward" className="pov-more" to={`/playlist/${playlist.id}`}>
@@ -122,26 +131,46 @@ export function PlaylistRail({ playlist, count = ITEM_CAP, title, view = 'row', 
             isWatched={isWatched}
             getViewCount={getViewCount}
           />
+          {cut ? (
+            <ShowMore
+              loading={isFetching}
+              onClick={() => setExtra({ id: playlist.id, n: more + count })}
+            />
+          ) : null}
         </section>
       )}
     </div>
   );
 }
 
-export default function ProfilePlaylistRails({ playlists = [], maxPlaylists = MAX_PLAYLISTS, count = ITEM_CAP, view = 'row', getContentForVideo, isWatched, getViewCount }) {
-  const shown = playlists.filter(isShowablePlaylist).slice(0, maxPlaylists);
+// `canShowMore`: more playlists than `maxPlaylists` get "More playlists" under
+// the last rail, which adds another `maxPlaylists` rails.
+export default function ProfilePlaylistRails({ playlists = [], maxPlaylists = MAX_PLAYLISTS, count = ITEM_CAP, view = 'row', getContentForVideo, isWatched, getViewCount, canShowMore = false }) {
+  const { t } = useTranslation();
+  const [extra, setExtra] = useState(0);
+  const showable = playlists.filter(isShowablePlaylist);
+  const cap = maxPlaylists + (canShowMore ? extra : 0);
+  const shown = showable.slice(0, cap);
 
   if (!shown.length) return null;
 
-  return shown.map((playlist) => (
-    <PlaylistRail
-      key={playlist.id}
-      playlist={playlist}
-      count={count}
-      view={view}
-      getContentForVideo={getContentForVideo}
-      isWatched={isWatched}
-      getViewCount={getViewCount}
-    />
-  ));
+  return (
+    <>
+      {shown.map((playlist) => (
+        <PlaylistRail
+          key={playlist.id}
+          playlist={playlist}
+          count={count}
+          view={view}
+          getContentForVideo={getContentForVideo}
+          isWatched={isWatched}
+          getViewCount={getViewCount}
+          canShowMore={canShowMore}
+        />
+      ))}
+      {canShowMore && showable.length > cap ? (
+        <ShowMore label={t('profile.overview.morePlaylists')} onClick={() => setExtra((n) => n + maxPlaylists)} />
+      ) : null}
+    </>
+  );
 }
