@@ -72,6 +72,7 @@
     "info": {
       "open": "O tym: {{name}}",
       "yours": "Teraz: {{value}}",
+      "wallet": "Otwórz portfel",
       "vp": {
         "p1": "Jak dużą wagę ma Twój następny upvote. Upvote'y nagradzają twórców, których lubisz, i dają Ci nagrody kuratorskie.",
         "p2": "Pełny upvote zużywa około 2%, a moc odnawia się o 20% dziennie, więc po 5 dniach znów jest pełna. Mniejsze głosy zużywają mniej.",
@@ -85,8 +86,7 @@
       "points": {
         "p1": "3Speak Points zdobywa się na 3Speak: oglądając i słuchając, czatując i streamując, za remiksy, cotygodniowe zadania, serie logowań i nie tylko.",
         "p2": "Wydaj je, aby umieścić film na górze Discover, wesprzeć streamera lub dołączyć do przewidywania na transmisji, dać napiwek twórcy albo wysłać je komuś.",
-        "p3": "Portfel pokazuje wszystkie sposoby zdobywania punktów i każdy otrzymany punkt.",
-        "wallet": "Otwórz portfel"
+        "p3": "Portfel pokazuje wszystkie sposoby zdobywania punktów i każdy otrzymany punkt."
       },
       "helper": {
         "p1": "Pomagaj innym twórcom, a Twoje własne filmy będą wyżej w Discover, Shorts, trendach i innych feedach, nawet o +{{max}}%.",

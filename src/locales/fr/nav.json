@@ -72,6 +72,7 @@
     "info": {
       "open": "À propos : {{name}}",
       "yours": "Actuellement : {{value}}",
+      "wallet": "Ouvrir le portefeuille",
       "vp": {
         "p1": "Le poids de votre prochain vote positif. Vos votes récompensent les créateurs que vous aimez et vous rapportent des récompenses de curation.",
         "p2": "Un vote complet en utilise environ 2 %, et il se recharge de 20 % par jour : il est de nouveau plein au bout de 5 jours. Les votes plus petits en utilisent moins.",
@@ -85,8 +86,7 @@
       "points": {
         "p1": "Les 3Speak Points se gagnent sur 3Speak : en regardant et en écoutant, en discutant et en diffusant, avec des remix, des quêtes hebdomadaires, des séries de connexion et plus encore.",
         "p2": "Dépensez-les pour placer une vidéo en tête de Discover, booster un streamer ou participer à une prédiction en direct, donner un pourboire à un créateur ou les envoyer à quelqu'un.",
-        "p3": "Votre portefeuille montre toutes les façons d'en gagner et chaque point reçu.",
-        "wallet": "Ouvrir le portefeuille"
+        "p3": "Votre portefeuille montre toutes les façons d'en gagner et chaque point reçu."
       },
       "helper": {
         "p1": "Aidez d'autres créateurs et vos propres vidéos montent dans Discover, les Shorts, les tendances et les autres fils, jusqu'à +{{max}} %.",

@@ -72,6 +72,7 @@
     "info": {
       "open": "{{name}} hakkında",
       "yours": "Şu an: {{value}}",
+      "wallet": "Cüzdanı aç",
       "vp": {
         "p1": "Bir sonraki beğeni oyunun ne kadar ağırlık taşıdığı. Oyların sevdiğin içerik üreticilerini ödüllendirir ve sana küratörlük ödülü kazandırır.",
         "p2": "Tam bir oy bunun yaklaşık %2'sini kullanır ve günde %20 dolar, yani 5 gün sonra yeniden tamamen dolar. Daha küçük oylar daha az kullanır.",
@@ -85,8 +86,7 @@
       "points": {
         "p1": "3Speak Points 3Speak'te kazanılır: izleyerek ve dinleyerek, sohbet ederek ve yayın yaparak, remikslerle, haftalık görevlerle, giriş serileriyle ve daha fazlasıyla.",
         "p2": "Bir videoyu Discover'ın en üstüne taşımak, bir yayıncıyı desteklemek ya da canlı yayında bir tahmine katılmak, bir içerik üreticisine bahşiş vermek veya birine göndermek için harca.",
-        "p3": "Cüzdanın, puan kazanmanın tüm yollarını ve aldığın her puanı gösterir.",
-        "wallet": "Cüzdanı aç"
+        "p3": "Cüzdanın, puan kazanmanın tüm yollarını ve aldığın her puanı gösterir."
       },
       "helper": {
         "p1": "Diğer içerik üreticilerine yardım et, kendi videoların Discover, Shorts, trendler ve diğer akışlarda en fazla %{{max}} daha üst sıralara çıksın.",

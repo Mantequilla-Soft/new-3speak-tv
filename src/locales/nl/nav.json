@@ -72,6 +72,7 @@
     "info": {
       "open": "Over {{name}}",
       "yours": "Nu: {{value}}",
+      "wallet": "Wallet openen",
       "vp": {
         "p1": "Hoeveel gewicht je volgende upvote heeft. Je upvotes belonen de makers die je leuk vindt en leveren jou curatiebeloningen op.",
         "p2": "Een volle upvote gebruikt ongeveer 2% ervan, en het laadt met 20% per dag op, dus na 5 dagen is het weer vol. Kleinere votes gebruiken minder.",
@@ -85,8 +86,7 @@
       "points": {
         "p1": "3Speak Points verdien je op 3Speak: met kijken en luisteren, chatten en streamen, remixes, wekelijkse quests, inlogreeksen en meer.",
         "p2": "Geef ze uit om een video bovenaan Discover te zetten, een streamer te boosten of mee te doen aan een voorspelling in een livestream, een maker een fooi te geven of ze naar iemand te sturen.",
-        "p3": "Je wallet laat alle manieren zien om ze te verdienen en elk punt dat je kreeg.",
-        "wallet": "Wallet openen"
+        "p3": "Je wallet laat alle manieren zien om ze te verdienen en elk punt dat je kreeg."
       },
       "helper": {
         "p1": "Help andere makers en je eigen video's scoren hoger in Discover, Shorts, trending en de andere feeds, tot +{{max}}%.",

@@ -72,6 +72,7 @@
     "info": {
       "open": "Tentang {{name}}",
       "yours": "Sekarang: {{value}}",
+      "wallet": "Buka dompet",
       "vp": {
         "p1": "Seberapa besar bobot upvote berikutnya. Upvote-mu memberi hadiah kepada kreator yang kamu suka dan memberimu hadiah kurasi.",
         "p2": "Satu upvote penuh memakai sekitar 2%, dan terisi 20% per hari, jadi penuh lagi setelah 5 hari. Vote yang lebih kecil memakai lebih sedikit.",
@@ -85,8 +86,7 @@
       "points": {
         "p1": "3Speak Points didapat di 3Speak: dengan menonton dan mendengarkan, chat dan streaming, remix, misi mingguan, login beruntun, dan lainnya.",
         "p2": "Gunakan untuk menaruh video di puncak Discover, mem-boost streamer atau ikut prediksi di siaran langsung, memberi tip ke kreator, atau mengirimnya ke seseorang.",
-        "p3": "Dompetmu menunjukkan semua cara mendapatkannya dan setiap poin yang kamu terima.",
-        "wallet": "Buka dompet"
+        "p3": "Dompetmu menunjukkan semua cara mendapatkannya dan setiap poin yang kamu terima."
       },
       "helper": {
         "p1": "Bantu kreator lain dan videomu sendiri naik peringkat di Discover, Shorts, trending, dan feed lainnya, hingga +{{max}}%.",

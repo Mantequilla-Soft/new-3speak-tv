@@ -72,6 +72,7 @@
     "info": {
       "open": "Kuhusu {{name}}",
       "yours": "Sasa: {{value}}",
+      "wallet": "Fungua pochi",
       "vp": {
         "p1": "Uzito wa kura yako inayofuata ya kupenda. Kura zako huwazawadia watayarishi unaowapenda na hukuletea zawadi za uratibu.",
         "p2": "Kura kamili moja hutumia takriban 2%, na hujaa kwa 20% kwa siku, kwa hiyo hujaa tena baada ya siku 5. Kura ndogo hutumia kidogo.",
@@ -85,8 +86,7 @@
       "points": {
         "p1": "3Speak Points hupatikana kwenye 3Speak: kwa kutazama na kusikiliza, kuchati na kutiririsha, remix, kazi za kila wiki, kuingia mfululizo na zaidi.",
         "p2": "Zitumie kuweka video juu kabisa ya Discover, kumsaidia mtiririshaji kwa boost au kushiriki utabiri kwenye matangazo mubashara, kumpa mtayarishi tip au kumtumia mtu.",
-        "p3": "Pochi yako inaonyesha njia zote za kuzipata na kila pointi uliyopokea.",
-        "wallet": "Fungua pochi"
+        "p3": "Pochi yako inaonyesha njia zote za kuzipata na kila pointi uliyopokea."
       },
       "helper": {
         "p1": "Wasaidie watayarishi wengine na video zako mwenyewe zitapanda zaidi kwenye Discover, Shorts, zinazovuma na milisho mingine, hadi +{{max}}%.",

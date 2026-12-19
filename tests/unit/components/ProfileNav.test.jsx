@@ -121,6 +121,7 @@ describe('the account menu', () => {
     expect(within(dialog).getByText(/up to \+33%/)).toBeInTheDocument()
     expect(within(dialog).getByText(/It looks at the last 30 days/)).toBeInTheDocument()
     expect(within(dialog).getByText('Creators you helped in the last 30 days: 12')).toBeInTheDocument()
+    expect(within(dialog).queryByRole('link', { name: 'Open the wallet' })).toBeNull()
     expect(within(dialog).getByText('Comments').closest('li')).toHaveTextContent('7')
     expect(within(dialog).getByText('Boosts').closest('li')).toHaveTextContent('3')
     // Escape closes the popup, not the menu under it.
@@ -136,6 +137,7 @@ describe('the account menu', () => {
     let dialog = screen.getByRole('dialog', { name: 'Voting power' })
     expect(within(dialog).getByText('Yours now: 87.50%')).toBeInTheDocument()
     expect(within(dialog).getByText(/refills by 20% a day/)).toBeInTheDocument()
+    expect(within(dialog).getByRole('link', { name: 'Open the wallet' })).toHaveAttribute('href', '/wallet')
     await user.click(within(dialog).getByRole('button', { name: /close/i }))
     expect(screen.queryByRole('dialog')).toBeNull()
 
@@ -143,6 +145,7 @@ describe('the account menu', () => {
     dialog = screen.getByRole('dialog', { name: 'Resource credits' })
     expect(within(dialog).getByText('Yours now: 64.32%')).toBeInTheDocument()
     expect(within(dialog).getByText(/Hive has no fees/)).toBeInTheDocument()
+    expect(within(dialog).getByRole('link', { name: 'Open the wallet' })).toHaveAttribute('href', '/wallet')
     expect(onclose).not.toHaveBeenCalled()
   })
 

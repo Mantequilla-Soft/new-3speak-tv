@@ -72,6 +72,7 @@
     "info": {
       "open": "Tungkol sa {{name}}",
       "yours": "Ngayon: {{value}}",
+      "wallet": "Buksan ang wallet",
       "vp": {
         "p1": "Kung gaano kabigat ang susunod mong upvote. Ginagantimpalaan ng mga upvote mo ang mga creator na gusto mo at nagbibigay sa iyo ng curation rewards.",
         "p2": "Ang isang buong upvote ay gumagamit ng mga 2% nito, at napupuno ito ng 20% bawat araw, kaya puno ulit ito pagkalipas ng 5 araw. Mas kaunti ang nagagamit ng mas maliliit na boto.",
@@ -85,8 +86,7 @@
       "points": {
         "p1": "Kinikita ang 3Speak Points sa 3Speak: sa panonood at pakikinig, pag-chat at pag-stream, mga remix, lingguhang quest, sunod-sunod na pag-login at iba pa.",
         "p2": "Gamitin ang mga ito para ilagay ang isang video sa itaas ng Discover, i-boost ang isang streamer o sumali sa prediction sa live stream, mag-tip sa isang creator o ipadala sa iba.",
-        "p3": "Makikita sa wallet mo ang lahat ng paraan para kumita ng mga ito at bawat puntong natanggap mo.",
-        "wallet": "Buksan ang wallet"
+        "p3": "Makikita sa wallet mo ang lahat ng paraan para kumita ng mga ito at bawat puntong natanggap mo."
       },
       "helper": {
         "p1": "Tumulong sa ibang creator at tataas ang ranggo ng sarili mong mga video sa Discover, Shorts, trending at iba pang feed, hanggang +{{max}}%.",

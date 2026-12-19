@@ -72,6 +72,7 @@
     "info": {
       "open": "Über {{name}}",
       "yours": "Aktuell: {{value}}",
+      "wallet": "Wallet öffnen",
       "vp": {
         "p1": "Wie viel Gewicht dein nächster Upvote hat. Deine Upvotes belohnen die Creator, die du magst, und bringen dir Kurationsbelohnungen.",
         "p2": "Ein voller Upvote verbraucht etwa 2 % davon, und sie lädt sich um 20 % pro Tag auf, nach 5 Tagen ist sie also wieder voll. Kleinere Votes verbrauchen weniger.",
@@ -85,8 +86,7 @@
       "points": {
         "p1": "3Speak Points verdienst du auf 3Speak: beim Schauen und Zuhören, Chatten und Streamen, mit Remixen, wöchentlichen Quests, Login-Serien und mehr.",
         "p2": "Gib sie aus, um ein Video oben in Discover zu platzieren, einen Streamer zu boosten oder bei einer Vorhersage im Livestream mitzumachen, einem Creator Trinkgeld zu geben oder sie jemandem zu senden.",
-        "p3": "Dein Wallet zeigt alle Wege, sie zu verdienen, und jeden Punkt, den du bekommen hast.",
-        "wallet": "Wallet öffnen"
+        "p3": "Dein Wallet zeigt alle Wege, sie zu verdienen, und jeden Punkt, den du bekommen hast."
       },
       "helper": {
         "p1": "Hilf anderen Creatorn, und deine eigenen Videos ranken höher in Discover, Shorts, Trends und den anderen Feeds, um bis zu +{{max}}%.",

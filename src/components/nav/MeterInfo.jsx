@@ -42,9 +42,10 @@ export default function MeterInfo({ kind, value, helper, onClose, onLeave }) {
     helper: t('nav.profile.helper'),
   }[kind];
   const vars = helper ? { max: helper.maxPercent, days: helper.days } : {};
-  const footer = kind === 'points' ? (
+  // Voting power, resource credits and points all live in the wallet.
+  const footer = kind !== 'helper' ? (
     <Link to="/wallet" className="v2-btn v2-btn--primary is-next" onClick={() => { onClose(); onLeave?.(); }}>
-      <span className="v2-btn__label">{t('nav.profile.info.points.wallet')}</span>
+      <span className="v2-btn__label">{t('nav.profile.info.wallet')}</span>
       <Icon name="arrow_forward" size={24} />
     </Link>
   ) : null;

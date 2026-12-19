@@ -72,6 +72,7 @@
     "info": {
       "open": "About {{name}}",
       "yours": "Yours now: {{value}}",
+      "wallet": "Open the wallet",
       "vp": {
         "p1": "How much weight your next upvote carries. Your upvotes reward the creators you like and earn you curation rewards.",
         "p2": "A full upvote uses about 2% of it, and it refills by 20% a day, so it is full again after 5 days. Smaller votes use less.",
@@ -85,8 +86,7 @@
       "points": {
         "p1": "3Speak Points are earned on 3Speak: watching and listening, chatting and streaming, remixes, weekly quests, sign-in streaks and more.",
         "p2": "Spend them to put a video at the top of Discover, boost a streamer or join a prediction in a live stream, tip a creator or send them to someone.",
-        "p3": "Your wallet shows every way to earn them and every point you got.",
-        "wallet": "Open the wallet"
+        "p3": "Your wallet shows every way to earn them and every point you got."
       },
       "helper": {
         "p1": "Help other creators and your own videos rank higher in Discover, Shorts, trending and the other feeds, up to +{{max}}%.",
