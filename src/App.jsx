@@ -1032,7 +1032,7 @@ function App() {
           <OpenPodModalMounter />
         </div>
         {!hideNavOnMobile && (
-          <ProfileNav isVisible={profileMenu.rendered} pinned={profileMenu.open} leaving={profileMenu.leaving} hoverProps={profileMenu.hoverProps} onclose={profileMenu.close} openLoginModal={openLoginModal} />
+          <ProfileNav isVisible={profileMenu.rendered} pinned={profileMenu.open} leaving={profileMenu.leaving} hoverProps={profileMenu.hoverProps} onhold={profileMenu.hold} onclose={profileMenu.close} openLoginModal={openLoginModal} />
         )}
         <MountWhenOpened when={miniPlayerOn} name="mini player"><MiniPlayer /></MountWhenOpened>
         <LazyBoundary name="audio player"><GlobalAudioPlayer /></LazyBoundary>

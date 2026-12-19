@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.295',
+    category: 'account',
+    date: '2026-12-19',
+    summary: 'The account menu has (i) buttons that explain voting power, resource credits, points and your helper score.',
+  },
+  {
     version: '2.0.294',
     category: 'account',
     date: '2026-12-19',

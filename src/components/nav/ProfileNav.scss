@@ -217,27 +217,13 @@
   column-gap: 12px;
   row-gap: 10px;
 }
-.pn-meter.is-helper {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
+// The balance links to the wallet; the (i) beside the label explains points.
+.pn-points-link {
   color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  strong { color: var(--accent); }
-  &:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  text-decoration: none;
+  &:hover strong { text-decoration: underline; }
 }
-.pn-helper-info {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-size: 11px;
-  line-height: 1.45;
-  color: var(--muted);
-  strong { color: var(--text); font-weight: 600; }
-}
+.pn-meter.is-helper strong { color: var(--accent); }
 .pn-meter.is-points {
   display: block;
   color: inherit;
@@ -250,8 +236,9 @@
   gap: 6px;
   font-size: 10px;
 
+  // Label and its (i) on the left, the figure pushed to the right.
   .pn-meter-label {
-    flex: 1;
+    flex: 0 1 auto;
     min-width: 0;
     color: var(--muted);
     white-space: nowrap;
@@ -259,6 +246,7 @@
     text-overflow: ellipsis;
   }
   strong { @include v2.mono(10, 700); color: var(--text); }
+  > strong, > .pn-points-link { margin-left: auto; }
 }
 .pn-meter-track {
   height: 5px;

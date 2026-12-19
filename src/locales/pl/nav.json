@@ -68,8 +68,38 @@
     "pointsTooltip": "Twoje 3Speak Points: otwórz portfel",
     "helper": "Pomocnik",
     "helperTooltip": "Wynik pomocnika: Twoje filmy są wyżej, bo pomagasz innym twórcom",
-    "helperInfo": "Długie komentarze pisane na 3Speak, remiksy, boosty i tagi pod postami innych twórców podnoszą Twoje filmy w feedach, nawet o +{{max}}%.",
-    "helperCount": "Pomoc dla twórców w ciągu ostatnich {{days}} dni: {{count}}"
+    "helperCount": "Pomoc dla twórców w ciągu ostatnich {{days}} dni: {{count}}",
+    "info": {
+      "open": "O tym: {{name}}",
+      "yours": "Teraz: {{value}}",
+      "vp": {
+        "p1": "Jak dużą wagę ma Twój następny upvote. Upvote'y nagradzają twórców, których lubisz, i dają Ci nagrody kuratorskie.",
+        "p2": "Pełny upvote zużywa około 2%, a moc odnawia się o 20% dziennie, więc po 5 dniach znów jest pełna. Mniejsze głosy zużywają mniej.",
+        "p3": "Więcej Hive Power sprawia, że każdy głos jest wart więcej."
+      },
+      "rc": {
+        "p1": "Ile kosztują Twoje działania na Hive: publikowanie, komentowanie, głosowanie i wysyłanie tokenów. Hive nie ma opłat, każda akcja zużywa zamiast tego trochę kredytów.",
+        "p2": "Odnawiają się o 20% dziennie. Gdy się kończą, trzeba chwilę poczekać, zanim znów będzie można publikować lub komentować.",
+        "p3": "Więcej Hive Power daje więcej kredytów zasobów."
+      },
+      "points": {
+        "p1": "3Speak Points zdobywa się na 3Speak: oglądając i słuchając, czatując i streamując, za remiksy, cotygodniowe zadania, serie logowań i nie tylko.",
+        "p2": "Wydaj je, aby umieścić film na górze Discover, wesprzeć streamera lub dołączyć do przewidywania na transmisji, dać napiwek twórcy albo wysłać je komuś.",
+        "p3": "Portfel pokazuje wszystkie sposoby zdobywania punktów i każdy otrzymany punkt.",
+        "wallet": "Otwórz portfel"
+      },
+      "helper": {
+        "p1": "Pomagaj innym twórcom, a Twoje własne filmy będą wyżej w Discover, Shorts, trendach i innych feedach, nawet o +{{max}}%.",
+        "p2": "Co się liczy: długie komentarze pisane na 3Speak, remiksy i reakcje na ich posty, boosty i napiwki oraz tagi na ich filmach.",
+        "p3": "Każdy twórca, któremu pomagasz, liczy się raz, a Twoje własne posty nigdy, więc pomoc dziesięciu osobom daje więcej niż dziesięć komentarzy dla jednego znajomego. Liczone jest ostatnie {{days}} dni, aktualizacja co 2 godziny.",
+        "kinds": {
+          "comments": "Komentarze",
+          "remixes": "Remiksy",
+          "boosts": "Boosty",
+          "tags": "Tagi"
+        }
+      }
+    }
   },
   "notifications": {
     "pushOff": "Powiadomienia wyłączone na tym urządzeniu",

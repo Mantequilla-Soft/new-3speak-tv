@@ -68,8 +68,38 @@
     "pointsTooltip": "Os seus 3Speak Points: abrir a carteira",
     "helper": "Ajudante",
     "helperTooltip": "Pontuação de ajudante: seus vídeos sobem no ranking porque você ajuda outros criadores",
-    "helperInfo": "Comentários longos escritos no 3Speak, remixes, boosts e tags em posts de outros criadores impulsionam seus próprios vídeos nos feeds, até +{{max}}%.",
-    "helperCount": "Criadores que você ajudou nos últimos {{days}} dias: {{count}}"
+    "helperCount": "Criadores que você ajudou nos últimos {{days}} dias: {{count}}",
+    "info": {
+      "open": "Sobre {{name}}",
+      "yours": "Agora: {{value}}",
+      "vp": {
+        "p1": "Quanto peso tem o seu próximo voto positivo. Seus votos recompensam os criadores de que você gosta e rendem recompensas de curadoria.",
+        "p2": "Um voto completo usa cerca de 2% dele, e ele recarrega 20% por dia, então fica cheio de novo após 5 dias. Votos menores usam menos.",
+        "p3": "Mais Hive Power faz cada voto valer mais."
+      },
+      "rc": {
+        "p1": "O que suas ações na Hive custam: publicar, comentar, votar e enviar tokens. A Hive não tem taxas; cada ação usa alguns créditos.",
+        "p2": "Eles recarregam 20% por dia. Quando estão acabando, você precisa esperar um pouco antes de publicar ou comentar de novo.",
+        "p3": "Mais Hive Power dá mais créditos de recursos."
+      },
+      "points": {
+        "p1": "Os 3Speak Points são ganhos no 3Speak: assistindo e ouvindo, conversando no chat e fazendo lives, com remixes, missões semanais, sequências de login e mais.",
+        "p2": "Gaste-os para colocar um vídeo no topo do Discover, impulsionar um streamer ou entrar em uma previsão numa live, dar gorjeta a um criador ou enviá-los a alguém.",
+        "p3": "Sua carteira mostra todas as formas de ganhá-los e cada ponto que você recebeu.",
+        "wallet": "Abrir a carteira"
+      },
+      "helper": {
+        "p1": "Ajude outros criadores e seus próprios vídeos sobem no Discover, Shorts, em alta e nos outros feeds, até +{{max}}%.",
+        "p2": "O que conta: comentários longos que você escreve no 3Speak, remixes e reações aos posts deles, boosts e gorjetas, e tags nos vídeos deles.",
+        "p3": "Cada criador que você ajuda conta uma vez e seus próprios posts nunca contam, então ajudar dez pessoas vale mais do que dez comentários para um amigo. São considerados os últimos {{days}} dias, com atualização a cada 2 horas.",
+        "kinds": {
+          "comments": "Comentários",
+          "remixes": "Remixes",
+          "boosts": "Boosts",
+          "tags": "Tags"
+        }
+      }
+    }
   },
   "notifications": {
     "pushOff": "Notificações desativadas neste dispositivo",

@@ -68,8 +68,38 @@
     "pointsTooltip": "3Speak Points kamu: buka dompet",
     "helper": "Penolong",
     "helperTooltip": "Skor penolong: videomu naik peringkat karena kamu membantu kreator lain",
-    "helperInfo": "Komentar panjang yang ditulis di 3Speak, remix, boost, dan tag di postingan kreator lain mengangkat videomu sendiri di feed, hingga +{{max}}%.",
-    "helperCount": "Kreator yang kamu bantu dalam {{days}} hari terakhir: {{count}}"
+    "helperCount": "Kreator yang kamu bantu dalam {{days}} hari terakhir: {{count}}",
+    "info": {
+      "open": "Tentang {{name}}",
+      "yours": "Sekarang: {{value}}",
+      "vp": {
+        "p1": "Seberapa besar bobot upvote berikutnya. Upvote-mu memberi hadiah kepada kreator yang kamu suka dan memberimu hadiah kurasi.",
+        "p2": "Satu upvote penuh memakai sekitar 2%, dan terisi 20% per hari, jadi penuh lagi setelah 5 hari. Vote yang lebih kecil memakai lebih sedikit.",
+        "p3": "Lebih banyak Hive Power membuat setiap vote lebih bernilai."
+      },
+      "rc": {
+        "p1": "Biaya aksimu di Hive: memposting, berkomentar, memberi vote, dan mengirim token. Hive tidak punya biaya, setiap aksi memakai sedikit kredit sebagai gantinya.",
+        "p2": "Kredit terisi 20% per hari. Saat hampir habis, kamu perlu menunggu sebentar sebelum bisa memposting atau berkomentar lagi.",
+        "p3": "Lebih banyak Hive Power memberimu lebih banyak kredit sumber daya."
+      },
+      "points": {
+        "p1": "3Speak Points didapat di 3Speak: dengan menonton dan mendengarkan, chat dan streaming, remix, misi mingguan, login beruntun, dan lainnya.",
+        "p2": "Gunakan untuk menaruh video di puncak Discover, mem-boost streamer atau ikut prediksi di siaran langsung, memberi tip ke kreator, atau mengirimnya ke seseorang.",
+        "p3": "Dompetmu menunjukkan semua cara mendapatkannya dan setiap poin yang kamu terima.",
+        "wallet": "Buka dompet"
+      },
+      "helper": {
+        "p1": "Bantu kreator lain dan videomu sendiri naik peringkat di Discover, Shorts, trending, dan feed lainnya, hingga +{{max}}%.",
+        "p2": "Yang dihitung: komentar panjang yang kamu tulis di 3Speak, remix dan reaksi atas postingan mereka, boost dan tip, serta tag di video mereka.",
+        "p3": "Setiap kreator yang kamu bantu dihitung sekali dan postinganmu sendiri tidak pernah dihitung, jadi membantu sepuluh orang lebih berarti daripada sepuluh komentar untuk satu teman. Dihitung dari {{days}} hari terakhir dan diperbarui setiap 2 jam.",
+        "kinds": {
+          "comments": "Komentar",
+          "remixes": "Remix",
+          "boosts": "Boost",
+          "tags": "Tag"
+        }
+      }
+    }
   },
   "notifications": {
     "pushOff": "Notifikasi dimatikan untuk perangkat ini",

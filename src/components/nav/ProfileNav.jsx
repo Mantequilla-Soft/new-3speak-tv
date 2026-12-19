@@ -25,6 +25,7 @@ import { isTranslatorName } from '../../lib/translatorApi';
 import hiveMark from '../../assets/image/hive-mark.png';
 import { usePointsInfo } from '../Wallet/channelPoints';
 import { useHelperScore } from '../../lib/helperScore';
+import MeterInfo, { InfoButton } from './MeterInfo';
 import { formatNumber } from '../../i18n';
 import { useShareEarnOpen } from '../../lib/shareBountyApi';
 
@@ -55,7 +56,7 @@ function ChatUnread() {
 
 // `pinned` false = a hover peek (useHoverPeek in App.jsx): the page stays usable
 // around it and leaving it closes it. `leaving` = fading out.
-function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onclose, openLoginModal }) {
+function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onhold, onclose, openLoginModal }) {
   const { t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate()
@@ -64,9 +65,19 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
   const pointsInfo = usePointsInfo(isVisible ? user : null);
   // The helper score (owner 2026-12-19): how much higher this account's own videos
   // rank because it helps other creators (comments count when written on 3Speak).
-  // A tap opens what it is made of.
   const helper = useHelperScore(isVisible ? user : null);
-  const [helperOpen, setHelperOpen] = useState(false);
+  // Which figure's (i) popup is open: 'vp' | 'rc' | 'points' | 'helper' | null.
+  const [info, setInfo] = useState(null);
+  // A popup never outlives the menu (a back button, a route change): reset on hide.
+  const [shownBefore, setShownBefore] = useState(isVisible);
+  if (shownBefore !== isVisible) {
+    setShownBefore(isVisible);
+    if (!isVisible) setInfo(null);
+  }
+  const infoOpen = useRef(false);
+  useEffect(() => { infoOpen.current = !!info; }, [info]);
+  // Opening one pins a hover peek, so the menu stays behind the popup.
+  const openInfo = (kind) => { onhold?.(); setInfo(kind); };
   const effectiveTheme = useAppStore((s) => s.getEffectiveTheme?.() || s.theme);
   const setTheme = useAppStore((s) => s.setTheme);
   const chat = useChat();
@@ -184,7 +195,8 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
   // A dropdown closes on Escape, the same as every other menu people know.
   useEffect(() => {
     if (!isVisible) return undefined;
-    const onKey = (e) => { if (e.key === 'Escape') onclose(); };
+    // With an (i) popup open, Escape closes only the popup (it handles that itself).
+    const onKey = (e) => { if (e.key === 'Escape' && !infoOpen.current) onclose(); };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [isVisible, onclose]);
@@ -350,6 +362,7 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
               <div className="pn-meter" title={t('nav.profile.vpTooltip')}>
                 <div className="pn-meter-head">
                   <span className="pn-meter-label">{t('nav.profile.votingPower')}</span>
+                  <InfoButton label={t('nav.profile.info.open', { name: t('nav.profile.votingPower') })} onClick={() => openInfo('vp')} />
                   <strong className="num">{votingPower}%</strong>
                 </div>
                 <div className="pn-meter-track"><div className="pn-meter-fill" style={{ width: `${Math.min(100, Number(votingPower) || 0)}%` }} /></div>
@@ -357,40 +370,45 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onc
               <div className="pn-meter is-rc" title={t('nav.profile.rcTooltip')}>
                 <div className="pn-meter-head">
                   <span className="pn-meter-label">{t('nav.profile.resourceCredits')}</span>
+                  <InfoButton label={t('nav.profile.info.open', { name: t('nav.profile.resourceCredits') })} onClick={() => openInfo('rc')} />
                   <strong className="num">{rc}%</strong>
                 </div>
                 <div className="pn-meter-track"><div className="pn-meter-fill" style={{ width: `${Math.min(100, Number(rc) || 0)}%` }} /></div>
               </div>
               {pointsInfo && (
-                <Link to="/wallet" className="pn-meter is-points" title={`${t('nav.profile.pointsTooltip')} (${formatNumber(pointsInfo.balance)})`} onClick={onclose}>
-                  {/* One row like the bars' heads, the balance short (1.8K). */}
+                <div className="pn-meter is-points">
+                  {/* One row like the bars' heads, the balance short (1.8K) linking to the wallet. */}
                   <div className="pn-meter-head">
                     <span className="pn-meter-label">{t('nav.profile.points')}</span>
-                    <strong className="num">{formatNumber(pointsInfo.balance, { compact: true })}</strong>
+                    <InfoButton label={t('nav.profile.info.open', { name: t('nav.profile.points') })} onClick={() => openInfo('points')} />
+                    <Link to="/wallet" className="pn-points-link" title={`${t('nav.profile.pointsTooltip')} (${formatNumber(pointsInfo.balance)})`} onClick={onclose}>
+                      <strong className="num">{formatNumber(pointsInfo.balance, { compact: true })}</strong>
+                    </Link>
                   </div>
-                </Link>
+                </div>
               )}
               {helper && (
-                <button
-                  type="button"
-                  className={`pn-meter is-helper${helperOpen ? ' is-open' : ''}`}
-                  title={t('nav.profile.helperTooltip')}
-                  aria-expanded={helperOpen}
-                  onClick={() => setHelperOpen((o) => !o)}
-                >
+                <div className="pn-meter is-helper" title={t('nav.profile.helperTooltip')}>
                   <div className="pn-meter-head">
                     <span className="pn-meter-label">{t('nav.profile.helper')}</span>
+                    <InfoButton label={t('nav.profile.info.open', { name: t('nav.profile.helper') })} onClick={() => openInfo('helper')} />
                     <strong className="num">+{formatNumber(helper.percent)}%</strong>
                   </div>
                   <div className="pn-meter-track"><div className="pn-meter-fill" style={{ width: `${Math.min(100, (helper.percent / helper.maxPercent) * 100)}%` }} /></div>
-                </button>
+                </div>
               )}
-              {helper && helperOpen && (
-                <p className="pn-helper-info">
-                  {t('nav.profile.helperInfo', { max: helper.maxPercent })}{' '}
-                  <strong>{t('nav.profile.helperCount', { days: helper.days, count: helper.helped })}</strong>
-                </p>
-              )}
+              <MeterInfo
+                kind={info}
+                value={{
+                  vp: `${votingPower}%`,
+                  rc: `${rc}%`,
+                  points: pointsInfo ? formatNumber(pointsInfo.balance) : null,
+                  helper: helper ? `+${formatNumber(helper.percent)}%` : null,
+                }[info]}
+                helper={helper}
+                onClose={() => setInfo(null)}
+                onLeave={onclose}
+              />
             </div>
           )}
 
