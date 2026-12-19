@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.293',
+    category: 'tips',
+    date: '2026-12-19',
+    summary: 'Weekly quests now rotate through 11 goals, including comments, uploads, remixes, audio and hypes.',
+  },
+  {
     version: '2.0.292',
     category: 'tips',
     date: '2026-12-18',
