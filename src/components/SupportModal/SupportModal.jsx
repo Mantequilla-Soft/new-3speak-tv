@@ -23,6 +23,11 @@ const COPY = {
     titleKey: 'app.supportBlock.paused.title',
     bodyKey: 'app.supportBlock.paused.body',
   },
+  // Paused for planned maintenance (the runtime switch in lib/uploadsPaused.jsx).
+  maintenance: {
+    titleKey: 'app.supportBlock.maintenance.title',
+    bodyKey: 'app.supportBlock.maintenance.body',
+  },
 };
 
 export default function SupportModal() {
@@ -61,7 +66,7 @@ export default function SupportModal() {
     >
       <div className="support-modal-lead">
         <span className="support-modal-icon" aria-hidden="true">
-          <Icon name={block.reason === 'upload' || block.reason === 'paused' ? 'file_upload_off' : 'block'} size={24} />
+          <Icon name={block.reason === 'upload' || block.reason === 'paused' || block.reason === 'maintenance' ? 'file_upload_off' : 'block'} size={24} />
         </span>
         <p className="support-modal-body">{t(copy.bodyKey)}</p>
       </div>

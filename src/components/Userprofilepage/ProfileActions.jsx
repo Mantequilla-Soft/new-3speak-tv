@@ -5,6 +5,7 @@ import Card3 from '../Cards/Card3';
 import { Icon } from '../v2/Icon';
 import { cx } from '../v2/helpers';
 import useLayoutMediaQuery from '../../hooks/useLayoutMediaQuery';
+import { channelSortsFor, channelSortLabelKey } from '../../lib/channelSort';
 import './ProfileActions.scss';
 
 /**
@@ -135,16 +136,39 @@ export function ProfileTabs({ tabs, value, onChange, label, search }) {
  * Community: Posts, Wall, Members). The chips are { value, label }; nothing is
  * drawn for fewer than two.
  */
-export function ProfileChips({ chips, value, onChange, label }) {
+// `end`: drawn at the right of the chips (the Content tab's "Sort by").
+export function ProfileChips({ chips, value, onChange, label, end = null }) {
   if (!chips || chips.length < 2) return null;
   return (
-    <div className="ph-chips" role="group" aria-label={label}>
-      {chips.map((c) => (
-        <Chip key={c.value} selected={c.value === value} onClick={() => onChange(c.value)}>
-          {c.label}
-        </Chip>
-      ))}
+    <div className="ph-chips">
+      <div className="ph-chips__list" role="group" aria-label={label}>
+        {chips.map((c) => (
+          <Chip key={c.value} selected={c.value === value} onClick={() => onChange(c.value)}>
+            {c.label}
+          </Chip>
+        ))}
+      </div>
+      {end ? <div className="ph-chips__end">{end}</div> : null}
     </div>
+  );
+}
+
+/**
+ * The Content tab's "Sort by" (lib/channelSort.js): the orders the open view
+ * offers, in a 32px select with the sort icon inside, like the follow feed's.
+ */
+export function ChannelSort({ view, value, onChange }) {
+  const { t } = useTranslation();
+  return (
+    <label className="ph-sort" title={t('profile.sort.sortBy')}>
+      <Icon name="sort" size={16} />
+      <span className="ph-sort__label">{t('profile.sort.sortBy')}</span>
+      <select className="v2-input is-select h32" value={value} onChange={(e) => onChange(e.target.value)} aria-label={t('profile.sort.sortBy')}>
+        {channelSortsFor(view).map((s) => (
+          <option key={s} value={s}>{t(channelSortLabelKey(s, view))}</option>
+        ))}
+      </select>
+    </label>
   );
 }
 

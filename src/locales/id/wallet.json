@@ -277,7 +277,13 @@
       "listen30": "Dengarkan selama 30 menit",
       "pollvote2": "Beri suara di 2 polling siaran",
       "tag5": "Beri tag pada 5 video",
-      "live30": "Tonton siaran langsung selama 30 menit"
+      "live30": "Tonton siaran langsung selama 30 menit",
+      "comment10": "Tulis 10 komentar",
+      "short4": "Unggah 4 Shorts",
+      "video2": "Unggah 2 video",
+      "remix1": "Remix 1 video",
+      "audio1": "Unggah 1 audio",
+      "hype5": "Beri hype pada 5 video"
     },
     "questsPanel": {
       "title": "Misi mingguan",

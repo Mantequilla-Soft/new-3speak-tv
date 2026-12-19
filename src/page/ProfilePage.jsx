@@ -46,8 +46,9 @@ import ProfileOverview from "../components/Userprofilepage/ProfileOverview";
 import ProfileEmptyState from "../components/Userprofilepage/ProfileEmptyState";
 import ProfileSkeleton from "../components/Userprofilepage/ProfileSkeleton";
 import { useLinksPageHref } from "../components/Userprofilepage/useLinksPageHref";
-import { ProfileTile, ProfileMoreMenu, ProfileTabs, ProfileChips, ProfileSearch, ProfileSearchResults } from "../components/Userprofilepage/ProfileActions";
-import { parseProfileTab, buildProfileTabs, profileViewForTab, profileTabParam } from "../components/Userprofilepage/profileTabs";
+import { ProfileTile, ProfileMoreMenu, ProfileTabs, ProfileChips, ChannelSort, ProfileSearch, ProfileSearchResults } from "../components/Userprofilepage/ProfileActions";
+import { parseProfileTab, buildProfileTabs, profileViewForTab, profileTabParam, profileGroupOf } from "../components/Userprofilepage/profileTabs";
+import { channelSortFor } from "../lib/channelSort";
 import SpotlightEditor from "../components/Spotlight/SpotlightEditor";
 import LeaderboardBadges from "../components/LeaderboardBadges/LeaderboardBadges";
 import SupportersList from "../components/Supporters/SupportersList";
@@ -71,6 +72,7 @@ import { usePointsInfo, usePointsShop } from "../components/Wallet/channelPoints
 import { Button, Dialog, Field, Segmented, Progress, EmptyState } from "../components/v2/ui";
 import { Icon } from "../components/v2/Icon";
 import "./ProfilePage.scss";
+import { blockIfMaintenance } from "../lib/uploadsPaused";
 
 // Lazy: the inbox carries the video-reply recorder (tus upload), which no other tab needs.
 const CommentInbox = React.lazy(() => import("../components/CommentInbox/CommentInbox"));
@@ -158,9 +160,25 @@ function ProfilePage({ user: userProp }) {
     if (tab && tab !== 'overview') params.set('tab', profileTabParam(tab));
     if (permlink) params.set('snap', permlink);
     if (opts?.openComments) params.set('comments', '1');
+    // The Content tab's order stays while moving between its chips.
+    const sortNow = new URLSearchParams(location.search).get('sort');
+    if (sortNow && profileGroupOf(tab) === 'content') params.set('sort', sortNow);
     const q = params.toString() ? `?${params.toString()}` : '';
     navigate(`${location.pathname}${q}`, { replace: true });
-  }, [navigate, location.pathname]);
+  }, [navigate, location.pathname, location.search]);
+
+  // The Content tab's order (lib/channelSort.js): `?sort=`, newest first by
+  // default; every other tab, the Overview included, is newest first.
+  const channelSort = channelSortFor(show, searchParams.get('sort'));
+  const setChannelSort = (next) => {
+    const params = new URLSearchParams(location.search);
+    if (!next || next === 'newest') params.delete('sort');
+    else params.set('sort', next);
+    const q = params.toString() ? `?${params.toString()}` : '';
+    navigate(`${location.pathname}${q}`, { replace: true });
+  };
+  const videoSort = show === 'video' ? channelSort : 'newest';
+  const shortsSort = show === 'shorts' ? channelSort : 'newest';
 
   // The specific snap an Overview card routed here for (if any).
   const targetSnap = searchParams.get('snap') || null;
@@ -203,8 +221,9 @@ function ProfilePage({ user: userProp }) {
   // create modal, then drop the param so a reload doesn't reopen it.
   useEffect(() => {
     if (!isOwn || searchParams.get('create') !== 'playlist') return;
-    setShowCreateModal(true);
     navigate('/profile?tab=playlists', { replace: true });
+    // Paused for maintenance (lib/uploadsPaused.jsx): the popup instead.
+    blockIfMaintenance().then((stop) => { if (!stop) setShowCreateModal(true); });
   }, [isOwn, searchParams, navigate]);
 
   // Settings' "Links and payouts are now in Edit profile" lands here with
@@ -478,7 +497,8 @@ function ProfilePage({ user: userProp }) {
           limit: PAGE_SIZE,
           offset: pageParam * PAGE_SIZE,
           status: isOwn ? 'all' : 'published',
-          sort: 'newest',
+          // Sorted over the whole channel by the checker, so later pages continue it.
+          sort: videoSort,
           ...(isOwn ? { include_unlisted: 1 } : {}),
         },
         // Your own view goes with your session vouch: the checker shows unlisted
@@ -507,7 +527,11 @@ function ProfilePage({ user: userProp }) {
     isLoading,
     refetch,
   } = useInfiniteQuery({
-    queryKey: [isOwn ? "ProfilePage" : "UserProfilePage", user],
+    // Newest first keeps the key DraftStudio refreshes (['ProfilePage', user]);
+    // another order adds itself as an object, apart from DraftStudio's filters.
+    queryKey: videoSort === 'newest'
+      ? [isOwn ? "ProfilePage" : "UserProfilePage", user]
+      : [isOwn ? "ProfilePage" : "UserProfilePage", user, { sort: videoSort }],
     queryFn: fetchVideos,
     getNextPageParam: (lastPage, allPages) => {
       const originalCount = lastPage?._originalCount ?? lastPage?.length ?? 0;
@@ -545,9 +569,10 @@ function ProfilePage({ user: userProp }) {
   // The Videos list: scheduled (future) on top, then the published feed. Kept
   // apart from `videos` so the on-chain batch hooks below don't try to resolve
   // content/views for posts that don't exist on Hive yet.
+  // Only newest first: in any other order they would have no place.
   const videoListItems = useMemo(
-    () => (scheduledCards.length ? [...scheduledCards, ...videos] : videos),
-    [scheduledCards, videos],
+    () => (scheduledCards.length && videoSort === 'newest' ? [...scheduledCards, ...videos] : videos),
+    [scheduledCards, videos, videoSort],
   );
 
   const { getContentForVideo } = useContentBatch(videos);
@@ -623,9 +648,9 @@ function ProfilePage({ user: userProp }) {
     isFetchingNextPage: isFetchingNextShortsPage,
     isLoading: isShortsLoading,
   } = useInfiniteQuery({
-    queryKey: ["ProfileShorts", user, isOwn],
+    queryKey: shortsSort === 'newest' ? ["ProfileShorts", user, isOwn] : ["ProfileShorts", user, isOwn, shortsSort],
     // Yours include unlisted shorts (badged) so they can be re-listed.
-    queryFn: ({ pageParam = 1 }) => fetchUserShortsWithDetails(user, pageParam, 20, isOwn),
+    queryFn: ({ pageParam = 1 }) => fetchUserShortsWithDetails(user, pageParam, 20, isOwn, { sort: shortsSort }),
     getNextPageParam: (lastPage) => {
       if (lastPage?.page < lastPage?.totalPages) {
         return lastPage.page + 1;
@@ -933,7 +958,13 @@ function ProfilePage({ user: userProp }) {
         search={<ProfileSearch value={channelQuery} onChange={setChannelQuery} />}
       />
       {!channelQuery.trim() && (
-        <ProfileChips chips={chips} value={show} onChange={(v) => selectTab(v)} label={tabs.find((x) => x.value === activeTab)?.label} />
+        <ProfileChips
+          chips={chips}
+          value={show}
+          onChange={(v) => selectTab(v)}
+          label={tabs.find((x) => x.value === activeTab)?.label}
+          end={activeTab === 'content' ? <ChannelSort view={show} value={channelSort} onChange={setChannelSort} /> : null}
+        />
       )}
 
       {/* Your uploads still encoding (37a): one card, a cyan spinner and a bar each. */}
@@ -996,6 +1027,12 @@ function ProfilePage({ user: userProp }) {
             onOpenTab={selectTab}
             videosLoading={isLoading}
             shortsLoading={isShortsLoading}
+            videosHasMore={!!hasNextPage}
+            shortsHasMore={!!hasNextShortsPage}
+            videosLoadingMore={isFetchingNextPage}
+            shortsLoadingMore={isFetchingNextShortsPage}
+            onMoreVideos={fetchNextPage}
+            onMoreShorts={fetchNextShortsPage}
             getContentForVideo={getContentForVideo}
             isWatched={isWatched}
             getViewCount={getViewCount}
@@ -1027,7 +1064,7 @@ function ProfilePage({ user: userProp }) {
             </>
           )
         ) : show === "audio" ? (
-          <UserAudioList user={user} isOwnProfile={isOwn} />
+          <UserAudioList user={user} isOwnProfile={isOwn} sort={channelSort} />
         ) : show === "wall" ? (
           <MembersWall channel={user} />
         ) : show === "members" ? (
@@ -1043,7 +1080,7 @@ function ProfilePage({ user: userProp }) {
             <SupportersList user={user} isOwnProfile={isOwn} />
           </>
         ) : show === "streams" ? (
-          <ProfileStreams user={user} getViewCount={getViewCount} />
+          <ProfileStreams user={user} getViewCount={getViewCount} sort={channelSort} />
         ) : show === "community" ? (
           <CommunitySnaps user={user} canPost={isOwn && !!user} targetPermlink={targetSnap} openComments={openSnapComments} />
         ) : show === "links" ? (

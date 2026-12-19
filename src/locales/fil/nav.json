@@ -65,7 +65,41 @@
       "help": "Tulong at 3Speak"
     },
     "points": "Points",
-    "pointsTooltip": "Ang iyong 3Speak Points: buksan ang wallet"
+    "pointsTooltip": "Ang iyong 3Speak Points: buksan ang wallet",
+    "helper": "Katuwang",
+    "helperTooltip": "Helper score: mas mataas ang ranggo ng mga video mo dahil tumutulong ka sa ibang creator",
+    "helperCount": "Mga creator na natulungan mo sa nakaraang {{days}} araw: {{count}}",
+    "info": {
+      "open": "Tungkol sa {{name}}",
+      "yours": "Ngayon: {{value}}",
+      "wallet": "Buksan ang wallet",
+      "vp": {
+        "p1": "Kung gaano kabigat ang susunod mong upvote. Ginagantimpalaan ng mga upvote mo ang mga creator na gusto mo at nagbibigay sa iyo ng curation rewards.",
+        "p2": "Ang isang buong upvote ay gumagamit ng mga 2% nito, at napupuno ito ng 20% bawat araw, kaya puno ulit ito pagkalipas ng 5 araw. Mas kaunti ang nagagamit ng mas maliliit na boto.",
+        "p3": "Mas maraming Hive Power, mas mahalaga ang bawat boto."
+      },
+      "rc": {
+        "p1": "Ang halaga ng mga ginagawa mo sa Hive: pag-post, pagkomento, pagboto at pagpapadala ng token. Walang bayad sa Hive, sa halip ay gumagamit ang bawat aksyon ng kaunting credits.",
+        "p2": "Napupuno ang mga ito ng 20% bawat araw. Kapag paubos na, kailangan mong maghintay nang kaunti bago ka makapag-post o makapagkomento ulit.",
+        "p3": "Mas maraming Hive Power, mas maraming resource credits."
+      },
+      "points": {
+        "p1": "Kinikita ang 3Speak Points sa 3Speak: sa panonood at pakikinig, pag-chat at pag-stream, mga remix, lingguhang quest, sunod-sunod na pag-login at iba pa.",
+        "p2": "Gamitin ang mga ito para ilagay ang isang video sa itaas ng Discover, i-boost ang isang streamer o sumali sa prediction sa live stream, mag-tip sa isang creator o ipadala sa iba.",
+        "p3": "Makikita sa wallet mo ang lahat ng paraan para kumita ng mga ito at bawat puntong natanggap mo."
+      },
+      "helper": {
+        "p1": "Tumulong sa ibang creator at tataas ang ranggo ng sarili mong mga video sa Discover, Shorts, trending at iba pang feed, hanggang +{{max}}%.",
+        "p2": "Ang binibilang: mahahabang komentong isinusulat mo sa 3Speak, mga remix at reaction sa mga post nila, mga boost at tip, at mga tag sa mga video nila.",
+        "p3": "Isang beses lang binibilang ang bawat creator na natulungan mo at hindi kailanman binibilang ang sarili mong mga post, kaya mas malaki ang epekto ng pagtulong sa sampung tao kaysa sampung komento para sa iisang kaibigan. Tinitingnan ang huling {{days}} araw at ina-update bawat 2 oras.",
+        "kinds": {
+          "comments": "Komento",
+          "remixes": "Remix",
+          "boosts": "Boost",
+          "tags": "Tag"
+        }
+      }
+    }
   },
   "notifications": {
     "pushOff": "Naka-off ang mga notification sa device na ito",

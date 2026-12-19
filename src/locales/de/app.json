@@ -14,6 +14,10 @@
     "paused": {
       "title": "Uploads sind pausiert",
       "body": "Wir haben ein Problem mit unseren Servern, deshalb sind Uploads vorerst pausiert. Neuigkeiten findest du auf unserem Discord."
+    },
+    "maintenance": {
+      "title": "Wegen Wartung pausiert",
+      "body": "Wir führen eine geplante Wartung durch, deshalb sind neue Beiträge, Uploads und Streams vorerst pausiert. Bitte versuche es in etwa einer Stunde erneut."
     }
   },
   "uploadBlock": {

@@ -65,7 +65,41 @@
       "help": "Hilfe und 3Speak"
     },
     "points": "Punkte",
-    "pointsTooltip": "Deine 3Speak Points: Wallet öffnen"
+    "pointsTooltip": "Deine 3Speak Points: Wallet öffnen",
+    "helper": "Helfer",
+    "helperTooltip": "Helfer-Wert: Deine Videos ranken höher, weil du anderen Creatorn hilfst",
+    "helperCount": "Creator, denen du in den letzten {{days}} Tagen geholfen hast: {{count}}",
+    "info": {
+      "open": "Über {{name}}",
+      "yours": "Aktuell: {{value}}",
+      "wallet": "Wallet öffnen",
+      "vp": {
+        "p1": "Wie viel Gewicht dein nächster Upvote hat. Deine Upvotes belohnen die Creator, die du magst, und bringen dir Kurationsbelohnungen.",
+        "p2": "Ein voller Upvote verbraucht etwa 2 % davon, und sie lädt sich um 20 % pro Tag auf, nach 5 Tagen ist sie also wieder voll. Kleinere Votes verbrauchen weniger.",
+        "p3": "Mehr Hive Power macht jeden Vote mehr wert."
+      },
+      "rc": {
+        "p1": "Was deine Aktionen auf Hive kosten: Posten, Kommentieren, Voten und Token senden. Hive hat keine Gebühren, jede Aktion verbraucht stattdessen ein paar Credits.",
+        "p2": "Sie laden sich um 20 % pro Tag auf. Wenn sie knapp werden, musst du eine Weile warten, bevor du wieder posten oder kommentieren kannst.",
+        "p3": "Mehr Hive Power gibt dir mehr Resource Credits."
+      },
+      "points": {
+        "p1": "3Speak Points verdienst du auf 3Speak: beim Schauen und Zuhören, Chatten und Streamen, mit Remixen, wöchentlichen Quests, Login-Serien und mehr.",
+        "p2": "Gib sie aus, um ein Video oben in Discover zu platzieren, einen Streamer zu boosten oder bei einer Vorhersage im Livestream mitzumachen, einem Creator Trinkgeld zu geben oder sie jemandem zu senden.",
+        "p3": "Dein Wallet zeigt alle Wege, sie zu verdienen, und jeden Punkt, den du bekommen hast."
+      },
+      "helper": {
+        "p1": "Hilf anderen Creatorn, und deine eigenen Videos ranken höher in Discover, Shorts, Trends und den anderen Feeds, um bis zu +{{max}}%.",
+        "p2": "Was zählt: lange Kommentare, die du auf 3Speak schreibst, Remixe und Reaktionen auf ihre Beiträge, Boosts und Trinkgelder sowie Tags auf ihren Videos.",
+        "p3": "Jeder Creator, dem du hilfst, zählt einmal, und deine eigenen Beiträge zählen nie. Zehn Leuten zu helfen bringt also mehr als zehn Kommentare für einen Freund. Gezählt werden die letzten {{days}} Tage, aktualisiert alle 2 Stunden.",
+        "kinds": {
+          "comments": "Kommentare",
+          "remixes": "Remixe",
+          "boosts": "Boosts",
+          "tags": "Tags"
+        }
+      }
+    }
   },
   "notifications": {
     "pushOff": "Benachrichtigungen für dieses Gerät ausgeschaltet",

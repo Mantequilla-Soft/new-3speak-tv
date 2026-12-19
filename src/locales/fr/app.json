@@ -14,6 +14,10 @@
     "paused": {
       "title": "Les mises en ligne sont en pause",
       "body": "Nous avons un problème avec nos serveurs, les mises en ligne sont donc en pause pour le moment. Suis notre Discord pour les nouvelles."
+    },
+    "maintenance": {
+      "title": "En pause pour maintenance",
+      "body": "Nous effectuons une maintenance planifiée, la création de nouvelles publications, mises en ligne et diffusions est donc en pause pour le moment. Réessaie dans environ une heure."
     }
   },
   "uploadBlock": {

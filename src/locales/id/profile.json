@@ -172,7 +172,9 @@
     "audio": "Audio",
     "community": "Komunitas",
     "playlists": "Playlist",
-    "latestSnap": "Snap terbaru"
+    "latestSnap": "Snap terbaru",
+    "showMore": "Tampilkan lebih banyak",
+    "morePlaylists": "Playlist lainnya"
   },
   "streams": {
     "loading": "Memuat siaran…",
@@ -405,5 +407,16 @@
     "results_other": "{{count}} hasil untuk “{{query}}”",
     "empty": "Tidak ada yang cocok dengan “{{query}}” di channel ini.",
     "older": "Cari unggahan lama"
+  },
+  "sort": {
+    "sortBy": "Urutkan",
+    "newest": "Terbaru dulu",
+    "oldest": "Terlama dulu",
+    "views": "Paling banyak ditonton",
+    "plays": "Paling banyak diputar",
+    "votes": "Vote terbanyak",
+    "rewards": "Hadiah tertinggi",
+    "comments": "Komentar terbanyak",
+    "title": "Judul (A-Z)"
   }
 }

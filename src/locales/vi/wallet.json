@@ -277,7 +277,13 @@
       "listen30": "Nghe trong 30 phút",
       "pollvote2": "Bình chọn trong 2 cuộc thăm dò của buổi phát",
       "tag5": "Gắn thẻ 5 video",
-      "live30": "Xem một buổi phát trực tiếp trong 30 phút"
+      "live30": "Xem một buổi phát trực tiếp trong 30 phút",
+      "comment10": "Viết 10 bình luận",
+      "short4": "Tải lên 4 Shorts",
+      "video2": "Tải lên 2 video",
+      "remix1": "Remix 1 video",
+      "audio1": "Tải lên 1 bản âm thanh",
+      "hype5": "Hype 5 video"
     },
     "questsPanel": {
       "title": "Nhiệm vụ hằng tuần",

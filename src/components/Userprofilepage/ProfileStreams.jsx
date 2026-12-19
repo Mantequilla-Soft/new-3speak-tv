@@ -25,9 +25,9 @@ async function fetchHostStreams(username) {
   }
 }
 
-/** Past sessions whose recording was published as a VOD. */
-async function fetchStreamVods(username) {
-  const url = `${MY_VIDEOS_URL}/api/my-videos?username=${encodeURIComponent(username)}&limit=50&status=published&sort=newest&openpod=1`;
+/** Past sessions whose recording was published as a VOD, in the Content tab's order. */
+async function fetchStreamVods(username, sort = 'newest') {
+  const url = `${MY_VIDEOS_URL}/api/my-videos?username=${encodeURIComponent(username)}&limit=50&status=published&sort=${encodeURIComponent(sort)}&openpod=1`;
   const res = await axios.get(url);
   return res.data?.data?.videos || [];
 }
@@ -89,13 +89,14 @@ export function ProfileLiveNow({ user }) {
  * finished ones. The VODs deliberately ALSO stay in the Videos tab — this is a
  * filtered view, not a move.
  */
-export default function ProfileStreams({ user, getViewCount }) {
+// `sort`: the Content tab's order for the recordings (lib/channelSort.js).
+export default function ProfileStreams({ user, getViewCount, sort = 'newest' }) {
   const { t } = useTranslation();
   const { data: liveRooms = [] } = useHostRooms(user);
 
   const { data: vods = [], isLoading } = useQuery({
-    queryKey: ['profile-streams-vods', user],
-    queryFn: () => fetchStreamVods(user),
+    queryKey: ['profile-streams-vods', user, sort],
+    queryFn: () => fetchStreamVods(user, sort),
     enabled: !!user,
     staleTime: 5 * 60 * 1000,
   });

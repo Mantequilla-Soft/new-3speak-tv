@@ -190,7 +190,9 @@
     "audio": "Audio",
     "community": "Komunidad",
     "playlists": "Mga Playlist",
-    "latestSnap": "Pinakabagong snap"
+    "latestSnap": "Pinakabagong snap",
+    "showMore": "Ipakita pa",
+    "morePlaylists": "Iba pang playlist"
   },
   "streams": {
     "loading": "Naglo-load ng streams…",
@@ -428,5 +430,16 @@
     "results_other": "{{count}} resulta para sa “{{query}}”",
     "empty": "Walang tumutugma sa “{{query}}” sa channel na ito.",
     "older": "Maghanap sa mas lumang upload"
+  },
+  "sort": {
+    "sortBy": "Ayusin ayon sa",
+    "newest": "Pinakabago muna",
+    "oldest": "Pinakaluma muna",
+    "views": "Pinakamaraming nanood",
+    "plays": "Pinakamaraming nakinig",
+    "votes": "Pinakamaraming boto",
+    "rewards": "Pinakamataas na gantimpala",
+    "comments": "Pinakamaraming komento",
+    "title": "Pamagat (A-Z)"
   }
 }

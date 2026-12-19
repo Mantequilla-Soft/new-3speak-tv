@@ -278,7 +278,13 @@
       "listen30": "Makinig nang 30 minuto",
       "pollvote2": "Bumoto sa 2 poll ng stream",
       "tag5": "Mag-tag ng 5 video",
-      "live30": "Manood ng live stream nang 30 minuto"
+      "live30": "Manood ng live stream nang 30 minuto",
+      "comment10": "Sumulat ng 10 komento",
+      "short4": "Mag-upload ng 4 Shorts",
+      "video2": "Mag-upload ng 2 video",
+      "remix1": "Mag-remix ng 1 video",
+      "audio1": "Mag-upload ng 1 audio",
+      "hype5": "I-hype ang 5 video"
     },
     "questsPanel": {
       "title": "Mga lingguhang quest",

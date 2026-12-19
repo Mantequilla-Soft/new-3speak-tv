@@ -65,7 +65,41 @@
       "help": "Hulp en 3Speak"
     },
     "points": "Punten",
-    "pointsTooltip": "Je 3Speak Points: open de wallet"
+    "pointsTooltip": "Je 3Speak Points: open de wallet",
+    "helper": "Helper",
+    "helperTooltip": "Helperscore: je video's scoren hoger omdat je andere makers helpt",
+    "helperCount": "Makers die je de afgelopen {{days}} dagen hebt geholpen: {{count}}",
+    "info": {
+      "open": "Over {{name}}",
+      "yours": "Nu: {{value}}",
+      "wallet": "Wallet openen",
+      "vp": {
+        "p1": "Hoeveel gewicht je volgende upvote heeft. Je upvotes belonen de makers die je leuk vindt en leveren jou curatiebeloningen op.",
+        "p2": "Een volle upvote gebruikt ongeveer 2% ervan, en het laadt met 20% per dag op, dus na 5 dagen is het weer vol. Kleinere votes gebruiken minder.",
+        "p3": "Meer Hive Power maakt elke vote meer waard."
+      },
+      "rc": {
+        "p1": "Wat je acties op Hive kosten: posten, reageren, stemmen en tokens versturen. Hive heeft geen kosten, elke actie gebruikt in plaats daarvan een paar credits.",
+        "p2": "Ze laden met 20% per dag op. Als ze bijna op zijn, moet je even wachten voordat je weer kunt posten of reageren.",
+        "p3": "Meer Hive Power geeft je meer resource credits."
+      },
+      "points": {
+        "p1": "3Speak Points verdien je op 3Speak: met kijken en luisteren, chatten en streamen, remixes, wekelijkse quests, inlogreeksen en meer.",
+        "p2": "Geef ze uit om een video bovenaan Discover te zetten, een streamer te boosten of mee te doen aan een voorspelling in een livestream, een maker een fooi te geven of ze naar iemand te sturen.",
+        "p3": "Je wallet laat alle manieren zien om ze te verdienen en elk punt dat je kreeg."
+      },
+      "helper": {
+        "p1": "Help andere makers en je eigen video's scoren hoger in Discover, Shorts, trending en de andere feeds, tot +{{max}}%.",
+        "p2": "Wat telt: lange reacties die je op 3Speak schrijft, remixes en reacties op hun berichten, boosts en fooien, en tags op hun video's.",
+        "p3": "Elke maker die je helpt telt één keer en je eigen berichten tellen nooit, dus tien mensen helpen levert meer op dan tien reacties voor één vriend. Het kijkt naar de afgelopen {{days}} dagen en wordt elke 2 uur bijgewerkt.",
+        "kinds": {
+          "comments": "Reacties",
+          "remixes": "Remixes",
+          "boosts": "Boosts",
+          "tags": "Tags"
+        }
+      }
+    }
   },
   "notifications": {
     "pushOff": "Meldingen uitgeschakeld voor dit apparaat",

@@ -14,6 +14,10 @@
     "paused": {
       "title": "Os envios estão pausados",
       "body": "Estamos com um problema nos nossos servidores, então os envios estão pausados por enquanto. Confira nosso Discord para novidades."
+    },
+    "maintenance": {
+      "title": "Pausado para manutenção",
+      "body": "Estamos fazendo uma manutenção programada, então a criação de novas publicações, envios e transmissões está pausada por enquanto. Tente novamente em cerca de uma hora."
     }
   },
   "uploadBlock": {

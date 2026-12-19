@@ -14,6 +14,10 @@
     "paused": {
       "title": "Las subidas están en pausa",
       "body": "Tenemos un problema con nuestros servidores, así que las subidas están en pausa por ahora. Revisa nuestro Discord para ver las novedades."
+    },
+    "maintenance": {
+      "title": "En pausa por mantenimiento",
+      "body": "Estamos haciendo un mantenimiento programado, así que crear publicaciones, subidas y transmisiones nuevas está en pausa por ahora. Vuelve a intentarlo en aproximadamente una hora."
     }
   },
   "uploadBlock": {

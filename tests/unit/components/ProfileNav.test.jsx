@@ -33,6 +33,7 @@ vi.mock('../../../src/utils/pwaInstall', () => ({ usePwaInstall: () => m.pwa }))
 vi.mock('../../../src/context/ChatContext', () => ({ useChat: () => ({ ready: false, warmup: false }) }))
 vi.mock('../../../src/lib/shareBountyApi', () => ({ useShareEarnOpen: () => m.shareEarn !== false }))
 vi.mock('../../../src/components/Wallet/channelPoints', () => ({ usePointsInfo: (u) => (u && m.points != null ? { balance: m.points } : null) }))
+vi.mock('../../../src/lib/helperScore', () => ({ useHelperScore: (u) => (u && m.helper ? m.helper : null) }))
 vi.mock('../../../src/hooks/useServerUnread', () => ({ useServerUnread: () => ({ unreadCount: 0 }) }))
 vi.mock('../../../src/components/SettingsModal/SettingsModal', () => ({ default: ({ isOpen }) => (isOpen ? <div role="dialog" aria-label="Settings" /> : null) }))
 
@@ -55,7 +56,7 @@ function mount(props = {}) {
 beforeEach(() => {
   Object.assign(m, {
     votePower: vi.fn(async () => ({ vp: 8750, rcPercent: 64.321 })),
-    ads: false, automations: false, narration: false, backlog: 0, invites: [], translator: false, points: null,
+    ads: false, automations: false, narration: false, backlog: 0, invites: [], translator: false, points: null, helper: null,
     pwa: { canInstallPrompt: false, isIOS: false, showInstall: false, promptInstall: vi.fn() },
   })
   useAppStore.setState({ user: 'badadib', incubationHandle: null, LogOut: vi.fn() })
@@ -81,16 +82,92 @@ describe('the account menu', () => {
     m.points = 4209
     const { menu } = mount()
     // Label and balance in one row, the balance short; the full number in the tooltip.
-    const link = within(menu()).getByRole('link', { name: /Points\s*4\.2K/ })
+    const link = within(menu()).getByRole('link', { name: '4.2K' })
     expect(link).toHaveAttribute('href', '/wallet')
     expect(link.getAttribute('title')).toContain('4,209')
+    expect(link.closest('.pn-meter')).toHaveTextContent('Points')
     expect(link.closest('.pn-meters')).toHaveClass('has-points')
   })
 
   it('without a points balance there is no third column', () => {
     const { menu } = mount()
-    expect(within(menu()).queryByRole('link', { name: /^Points/ })).toBeNull()
+    expect(within(menu()).queryByRole('button', { name: 'About Points' })).toBeNull()
     expect(menu().querySelector('.pn-meters')).not.toHaveClass('has-points')
+  })
+
+  it('shows the helper score beside the points, two rows of two', () => {
+    m.points = 4209
+    m.helper = { percent: 18, maxPercent: 33, days: 30, helped: 12, comments: 7, remixes: 1, boosts: 3, tags: 2 }
+    const { menu } = mount()
+    const meters = menu().querySelector('.pn-meters')
+    expect(meters).toHaveClass('has-points')
+    expect(meters).toHaveClass('has-helper')
+    const tile = meters.querySelector('.pn-meter.is-helper')
+    expect(tile).toHaveTextContent(/Helper.*\+18%/)
+    // The bar fills toward the +33% max; no explainer text in the menu itself.
+    expect(tile.querySelector('.pn-meter-fill').style.width).toMatch(/^54\.5/)
+    expect(within(menu()).queryByText(/up to \+33%/)).toBeNull()
+  })
+
+  it('the helper (i) opens a popup with what counts and what this account did', async () => {
+    m.helper = { percent: 18, maxPercent: 33, days: 30, helped: 12, comments: 7, remixes: 1, boosts: 3, tags: 2 }
+    const onhold = vi.fn()
+    const { user, onclose } = mount({ onhold })
+    await user.click(screen.getByRole('button', { name: 'About Helper' }))
+    const dialog = screen.getByRole('dialog', { name: 'Helper' })
+    // A hover peek stays open behind it.
+    expect(onhold).toHaveBeenCalled()
+    expect(within(dialog).getByText('Yours now: +18%')).toBeInTheDocument()
+    expect(within(dialog).getByText(/up to \+33%/)).toBeInTheDocument()
+    expect(within(dialog).getByText(/It looks at the last 30 days/)).toBeInTheDocument()
+    expect(within(dialog).getByText('Creators you helped in the last 30 days: 12')).toBeInTheDocument()
+    expect(within(dialog).queryByRole('link', { name: 'Open the wallet' })).toBeNull()
+    expect(within(dialog).getByText('Comments').closest('li')).toHaveTextContent('7')
+    expect(within(dialog).getByText('Boosts').closest('li')).toHaveTextContent('3')
+    // Escape closes the popup, not the menu under it.
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog', { name: 'Helper' })).toBeNull()
+    expect(onclose).not.toHaveBeenCalled()
+  })
+
+  it('voting power and resource credits each have an (i) that explains them', async () => {
+    const { user, onclose } = mount()
+    await screen.findByText('87.50%')
+    await user.click(screen.getByRole('button', { name: 'About Voting power' }))
+    let dialog = screen.getByRole('dialog', { name: 'Voting power' })
+    expect(within(dialog).getByText('Yours now: 87.50%')).toBeInTheDocument()
+    expect(within(dialog).getByText(/refills by 20% a day/)).toBeInTheDocument()
+    expect(within(dialog).getByRole('link', { name: 'Open the wallet' })).toHaveAttribute('href', '/wallet')
+    await user.click(within(dialog).getByRole('button', { name: /close/i }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+
+    await user.click(screen.getByRole('button', { name: 'About Resource credits' }))
+    dialog = screen.getByRole('dialog', { name: 'Resource credits' })
+    expect(within(dialog).getByText('Yours now: 64.32%')).toBeInTheDocument()
+    expect(within(dialog).getByText(/Hive has no fees/)).toBeInTheDocument()
+    expect(within(dialog).getByRole('link', { name: 'Open the wallet' })).toHaveAttribute('href', '/wallet')
+    expect(onclose).not.toHaveBeenCalled()
+  })
+
+  it('the points (i) says how to earn and spend them and leads to the wallet', async () => {
+    m.points = 4209
+    const { user, onclose } = mount()
+    await user.click(screen.getByRole('button', { name: 'About Points' }))
+    const dialog = screen.getByRole('dialog', { name: 'Points' })
+    expect(within(dialog).getByText('Yours now: 4,209')).toBeInTheDocument()
+    expect(within(dialog).getByText(/weekly quests/)).toBeInTheDocument()
+    const wallet = within(dialog).getByRole('link', { name: 'Open the wallet' })
+    expect(wallet).toHaveAttribute('href', '/wallet')
+    await user.click(wallet)
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(onclose).toHaveBeenCalled()
+  })
+
+  it('without a helper score there is no helper tile', () => {
+    const { menu } = mount()
+    expect(menu().querySelector('.pn-meter.is-helper')).toBeNull()
+    expect(within(menu()).queryByRole('button', { name: 'About Helper' })).toBeNull()
+    expect(menu().querySelector('.pn-meters')).not.toHaveClass('has-helper')
   })
 
   it('shows the Hive node in use, without the scheme', async () => {

@@ -65,7 +65,41 @@
       "help": "Ayuda y 3Speak"
     },
     "points": "Puntos",
-    "pointsTooltip": "Tus 3Speak Points: abrir la billetera"
+    "pointsTooltip": "Tus 3Speak Points: abrir la billetera",
+    "helper": "Ayudante",
+    "helperTooltip": "Puntuación de ayudante: tus videos suben en el ranking porque ayudas a otros creadores",
+    "helperCount": "Creadores a los que ayudaste en los últimos {{days}} días: {{count}}",
+    "info": {
+      "open": "Sobre {{name}}",
+      "yours": "Ahora: {{value}}",
+      "wallet": "Abrir la billetera",
+      "vp": {
+        "p1": "Cuánto peso tiene tu próximo voto positivo. Tus votos recompensan a los creadores que te gustan y te dan recompensas de curación.",
+        "p2": "Un voto completo usa alrededor del 2 %, y se recarga un 20 % al día, así que vuelve a estar lleno en 5 días. Los votos más pequeños usan menos.",
+        "p3": "Más Hive Power hace que cada voto valga más."
+      },
+      "rc": {
+        "p1": "Lo que cuestan tus acciones en Hive: publicar, comentar, votar y enviar tokens. Hive no tiene comisiones; cada acción usa unos pocos créditos.",
+        "p2": "Se recargan un 20 % al día. Cuando se agotan, tienes que esperar un rato antes de volver a publicar o comentar.",
+        "p3": "Más Hive Power te da más créditos de recursos."
+      },
+      "points": {
+        "p1": "Los 3Speak Points se ganan en 3Speak: viendo y escuchando, chateando y transmitiendo, con remixes, misiones semanales, rachas de inicio de sesión y más.",
+        "p2": "Gástalos para poner un video arriba en Discover, impulsar a un streamer o participar en una predicción en un directo, dar propina a un creador o enviarlos a alguien.",
+        "p3": "Tu billetera muestra todas las formas de ganarlos y cada punto que recibiste."
+      },
+      "helper": {
+        "p1": "Ayuda a otros creadores y tus propios videos subirán en Discover, Shorts, tendencias y los demás feeds, hasta un +{{max}}%.",
+        "p2": "Lo que cuenta: comentarios largos que escribes en 3Speak, remixes y reacciones de sus publicaciones, boosts y propinas, y etiquetas en sus videos.",
+        "p3": "Cada creador al que ayudas cuenta una vez y tus propias publicaciones nunca cuentan, así que ayudar a diez personas vale más que diez comentarios para un amigo. Se miran los últimos {{days}} días y se actualiza cada 2 horas.",
+        "kinds": {
+          "comments": "Comentarios",
+          "remixes": "Remixes",
+          "boosts": "Boosts",
+          "tags": "Etiquetas"
+        }
+      }
+    }
   },
   "notifications": {
     "pushOff": "Notificaciones desactivadas en este dispositivo",

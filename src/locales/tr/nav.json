@@ -65,7 +65,41 @@
       "help": "Yardım ve 3Speak"
     },
     "points": "Puanlar",
-    "pointsTooltip": "3Speak Points’in: cüzdanı aç"
+    "pointsTooltip": "3Speak Points’in: cüzdanı aç",
+    "helper": "Yardımcı",
+    "helperTooltip": "Yardımcı puanı: diğer içerik üreticilerine yardım ettiğin için videoların daha üst sıralarda",
+    "helperCount": "Son {{days}} günde yardım ettiğin içerik üreticileri: {{count}}",
+    "info": {
+      "open": "{{name}} hakkında",
+      "yours": "Şu an: {{value}}",
+      "wallet": "Cüzdanı aç",
+      "vp": {
+        "p1": "Bir sonraki beğeni oyunun ne kadar ağırlık taşıdığı. Oyların sevdiğin içerik üreticilerini ödüllendirir ve sana küratörlük ödülü kazandırır.",
+        "p2": "Tam bir oy bunun yaklaşık %2'sini kullanır ve günde %20 dolar, yani 5 gün sonra yeniden tamamen dolar. Daha küçük oylar daha az kullanır.",
+        "p3": "Daha fazla Hive Power her oyunu daha değerli yapar."
+      },
+      "rc": {
+        "p1": "Hive'daki işlemlerinin maliyeti: paylaşım, yorum, oy ve token gönderme. Hive'da ücret yoktur, her işlem bunun yerine biraz kredi kullanır.",
+        "p2": "Günde %20 dolarlar. Azaldıklarında yeniden paylaşım ya da yorum yapabilmek için bir süre beklemen gerekir.",
+        "p3": "Daha fazla Hive Power sana daha fazla kaynak kredisi verir."
+      },
+      "points": {
+        "p1": "3Speak Points 3Speak'te kazanılır: izleyerek ve dinleyerek, sohbet ederek ve yayın yaparak, remikslerle, haftalık görevlerle, giriş serileriyle ve daha fazlasıyla.",
+        "p2": "Bir videoyu Discover'ın en üstüne taşımak, bir yayıncıyı desteklemek ya da canlı yayında bir tahmine katılmak, bir içerik üreticisine bahşiş vermek veya birine göndermek için harca.",
+        "p3": "Cüzdanın, puan kazanmanın tüm yollarını ve aldığın her puanı gösterir."
+      },
+      "helper": {
+        "p1": "Diğer içerik üreticilerine yardım et, kendi videoların Discover, Shorts, trendler ve diğer akışlarda en fazla %{{max}} daha üst sıralara çıksın.",
+        "p2": "Neler sayılır: 3Speak'te yazdığın uzun yorumlar, gönderilerinin remiksleri ve tepki videoları, boost'lar ve bahşişler, videolarına eklediğin etiketler.",
+        "p3": "Yardım ettiğin her içerik üreticisi bir kez sayılır, kendi gönderilerin hiç sayılmaz; yani on kişiye yardım etmek bir arkadaşa on yorumdan daha fazlasını sağlar. Son {{days}} güne bakılır ve her 2 saatte bir güncellenir.",
+        "kinds": {
+          "comments": "Yorumlar",
+          "remixes": "Remiksler",
+          "boosts": "Boost'lar",
+          "tags": "Etiketler"
+        }
+      }
+    }
   },
   "notifications": {
     "pushOff": "Bu cihaz için bildirimler kapatıldı",

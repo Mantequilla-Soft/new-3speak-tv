@@ -280,7 +280,13 @@
       "listen30": "Słuchaj przez 30 minut",
       "pollvote2": "Zagłosuj w 2 ankietach na streamach",
       "tag5": "Otaguj 5 filmów",
-      "live30": "Oglądaj stream na żywo przez 30 minut"
+      "live30": "Oglądaj stream na żywo przez 30 minut",
+      "comment10": "Napisz 10 komentarzy",
+      "short4": "Wgraj 4 Shorts",
+      "video2": "Wgraj 2 filmy",
+      "remix1": "Zrób remiks 1 filmu",
+      "audio1": "Wgraj 1 nagranie audio",
+      "hype5": "Daj hype 5 filmom"
     },
     "questsPanel": {
       "title": "Zadania tygodniowe",

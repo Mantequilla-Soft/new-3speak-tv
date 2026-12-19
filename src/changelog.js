@@ -18,6 +18,36 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.297',
+    category: 'profile',
+    date: '2026-12-19',
+    summary: "Sort a channel's Content tab by date, views, votes, rewards, comments or title with the new Sort by menu.",
+  },
+  {
+    version: '2.0.296',
+    category: 'profile',
+    date: '2026-12-19',
+    summary: 'Channel pages now have a Show more button under every shortened list, so you can see more videos, Shorts and posts right there.',
+  },
+  {
+    version: '2.0.295',
+    category: 'account',
+    date: '2026-12-19',
+    summary: 'The account menu has (i) buttons that explain voting power, resource credits, points and your helper score.',
+  },
+  {
+    version: '2.0.294',
+    category: 'account',
+    date: '2026-12-19',
+    summary: 'Helping other creators (long comments on 3Speak, remixes, boosts, tags) now lifts your own videos up to 33%. See your score in the account menu.',
+  },
+  {
+    version: '2.0.293',
+    category: 'tips',
+    date: '2026-12-19',
+    summary: 'Weekly quests now rotate through 11 goals, including comments, uploads, remixes, audio and hypes.',
+  },
+  {
     version: '2.0.292',
     category: 'tips',
     date: '2026-12-18',

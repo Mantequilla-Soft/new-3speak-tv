@@ -278,7 +278,13 @@
       "listen30": "Luister 30 minuten",
       "pollvote2": "Stem in 2 streampeilingen",
       "tag5": "Tag 5 video's",
-      "live30": "Kijk 30 minuten naar een livestream"
+      "live30": "Kijk 30 minuten naar een livestream",
+      "comment10": "Schrijf 10 reacties",
+      "short4": "Upload 4 Shorts",
+      "video2": "Upload 2 video's",
+      "remix1": "Remix 1 video",
+      "audio1": "Upload 1 audio",
+      "hype5": "Hype 5 video's"
     },
     "questsPanel": {
       "title": "Wekelijkse quests",

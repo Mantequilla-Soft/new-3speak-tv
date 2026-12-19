@@ -14,6 +14,10 @@
     "paused": {
       "title": "Tải lên đang tạm dừng",
       "body": "Máy chủ của chúng tôi đang gặp sự cố nên việc tải lên tạm dừng. Hãy xem Discord của chúng tôi để biết cập nhật."
+    },
+    "maintenance": {
+      "title": "Tạm dừng để bảo trì",
+      "body": "Chúng tôi đang bảo trì theo kế hoạch nên việc tạo bài đăng, tải lên và phát trực tiếp mới tạm dừng. Vui lòng thử lại sau khoảng một giờ."
     }
   },
   "uploadBlock": {

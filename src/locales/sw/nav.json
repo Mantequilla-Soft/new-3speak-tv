@@ -65,7 +65,41 @@
       "help": "Msaada na 3Speak"
     },
     "points": "Pointi",
-    "pointsTooltip": "3Speak Points zako: fungua pochi"
+    "pointsTooltip": "3Speak Points zako: fungua pochi",
+    "helper": "Msaidizi",
+    "helperTooltip": "Alama ya msaidizi: video zako zinapanda kwa sababu unawasaidia watayarishi wengine",
+    "helperCount": "Watayarishi uliowasaidia katika siku {{days}} zilizopita: {{count}}",
+    "info": {
+      "open": "Kuhusu {{name}}",
+      "yours": "Sasa: {{value}}",
+      "wallet": "Fungua pochi",
+      "vp": {
+        "p1": "Uzito wa kura yako inayofuata ya kupenda. Kura zako huwazawadia watayarishi unaowapenda na hukuletea zawadi za uratibu.",
+        "p2": "Kura kamili moja hutumia takriban 2%, na hujaa kwa 20% kwa siku, kwa hiyo hujaa tena baada ya siku 5. Kura ndogo hutumia kidogo.",
+        "p3": "Hive Power zaidi hufanya kila kura iwe na thamani zaidi."
+      },
+      "rc": {
+        "p1": "Gharama ya vitendo vyako kwenye Hive: kuchapisha, kutoa maoni, kupiga kura na kutuma tokeni. Hive haina ada, badala yake kila kitendo hutumia mikopo kidogo.",
+        "p2": "Hujaa kwa 20% kwa siku. Zinapokaribia kwisha, unahitaji kusubiri kidogo kabla ya kuchapisha au kutoa maoni tena.",
+        "p3": "Hive Power zaidi hukupa mikopo zaidi ya rasilimali."
+      },
+      "points": {
+        "p1": "3Speak Points hupatikana kwenye 3Speak: kwa kutazama na kusikiliza, kuchati na kutiririsha, remix, kazi za kila wiki, kuingia mfululizo na zaidi.",
+        "p2": "Zitumie kuweka video juu kabisa ya Discover, kumsaidia mtiririshaji kwa boost au kushiriki utabiri kwenye matangazo mubashara, kumpa mtayarishi tip au kumtumia mtu.",
+        "p3": "Pochi yako inaonyesha njia zote za kuzipata na kila pointi uliyopokea."
+      },
+      "helper": {
+        "p1": "Wasaidie watayarishi wengine na video zako mwenyewe zitapanda zaidi kwenye Discover, Shorts, zinazovuma na milisho mingine, hadi +{{max}}%.",
+        "p2": "Kinachohesabiwa: maoni marefu unayoandika kwenye 3Speak, remix na reaction za machapisho yao, boost na tip, na lebo kwenye video zao.",
+        "p3": "Kila mtayarishi unayemsaidia huhesabiwa mara moja na machapisho yako mwenyewe hayahesabiwi kamwe, kwa hiyo kuwasaidia watu kumi kuna faida zaidi kuliko maoni kumi kwa rafiki mmoja. Inaangalia siku {{days}} zilizopita na husasishwa kila saa 2.",
+        "kinds": {
+          "comments": "Maoni",
+          "remixes": "Remix",
+          "boosts": "Boost",
+          "tags": "Lebo"
+        }
+      }
+    }
   },
   "notifications": {
     "pushOff": "Arifa zimezimwa kwa kifaa hiki",

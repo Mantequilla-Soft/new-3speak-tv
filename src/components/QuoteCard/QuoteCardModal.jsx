@@ -18,6 +18,7 @@ import {
 } from '../../lib/quoteCard';
 import markUrl from '../../assets/image/3S_mark.svg';
 import './QuoteCardModal.scss';
+import { blockIfMaintenance } from '../../lib/uploadsPaused';
 
 const toast = toastIn('Video');
 
@@ -68,6 +69,8 @@ export default function QuoteCardModal({ open, onClose, author, permlink, title,
 
   const post = async () => {
     if (!line || !user) return;
+    // Posted as a snap: paused for maintenance too (lib/uploadsPaused.jsx).
+    if (await blockIfMaintenance()) return;
     setBusy('post');
     try {
       const blob = await canvasBlob(canvasRef.current);

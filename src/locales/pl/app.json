@@ -14,6 +14,10 @@
     "paused": {
       "title": "Przesyłanie jest wstrzymane",
       "body": "Mamy problem z naszymi serwerami, więc przesyłanie jest na razie wstrzymane. Sprawdzaj nasz Discord, aby być na bieżąco."
+    },
+    "maintenance": {
+      "title": "Wstrzymane z powodu konserwacji",
+      "body": "Trwa zaplanowana konserwacja, więc tworzenie nowych wpisów, przesyłanie i transmisje są na razie wstrzymane. Spróbuj ponownie za mniej więcej godzinę."
     }
   },
   "uploadBlock": {

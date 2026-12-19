@@ -278,7 +278,13 @@
       "listen30": "Sikiliza kwa dakika 30",
       "pollvote2": "Piga kura kwenye kura 2 za maoni za mitiririko",
       "tag5": "Weka lebo kwenye video 5",
-      "live30": "Tazama mtiririko mubashara kwa dakika 30"
+      "live30": "Tazama mtiririko mubashara kwa dakika 30",
+      "comment10": "Andika maoni 10",
+      "short4": "Pakia Shorts 4",
+      "video2": "Pakia video 2",
+      "remix1": "Fanya remix ya video 1",
+      "audio1": "Pakia sauti 1",
+      "hype5": "Zipe hype video 5"
     },
     "questsPanel": {
       "title": "Majukumu ya wiki",

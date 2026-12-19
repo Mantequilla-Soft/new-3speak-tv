@@ -8,7 +8,7 @@
  * The sections themselves are stand-ins: only the frame is under test.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { screen, within } from '@testing-library/react'
+import { screen, within, waitFor } from '@testing-library/react'
 import { renderWithProviders } from './_render.jsx'
 
 const h = vi.hoisted(() => ({ follows: false, wall: false, linksHref: null, exists: true, moderated: false }))
@@ -80,6 +80,8 @@ const { useAppStore } = await import('../../../src/lib/store')
 const { default: axios } = await import('axios')
 const { default: ProfilePage } = await import('../../../src/page/ProfilePage.jsx')
 const inProgressCalls = () => axios.get.mock.calls.filter(([url]) => String(url).includes('/api/upload/in-progress'))
+// The Videos list (its paging in `params`), not the stream-recordings count.
+const videoListCalls = () => axios.get.mock.calls.filter(([url, config]) => String(url).endsWith('/api/my-videos') && config?.params)
 
 const tabNames = () => within(screen.getByRole('tablist', { name: 'Customize your profile' })).getAllByRole('tab').map((b) => b.textContent)
 const selectedTab = () => within(screen.getByRole('tablist', { name: 'Customize your profile' })).getByRole('tab', { selected: true }).textContent
@@ -140,6 +142,36 @@ describe('someone else\'s channel', () => {
     await user.click(within(chips()).getByRole('button', { name: 'Audio' }))
     expect(where()).toBe('/@badadib?tab=audio')
     expect(await screen.findByText('audio list')).toBeInTheDocument()
+  })
+
+  it('Content has Sort by: the order goes to the checker and stays across its chips', async () => {
+    const { user } = visit('/@badadib?tab=content')
+    await screen.findByTestId('actions')
+    const sort = screen.getByRole('combobox', { name: 'Sort by' })
+    expect(within(sort).getAllByRole('option').map((o) => o.textContent)).toEqual([
+      'Newest first', 'Oldest first', 'Most viewed', 'Most votes', 'Highest rewards', 'Most comments', 'Title (A-Z)',
+    ])
+    expect(videoListCalls().at(-1)[1].params).toMatchObject({ sort: 'newest' })
+    await user.selectOptions(sort, 'votes')
+    expect(where()).toBe('/@badadib?tab=content&sort=votes')
+    await waitFor(() => expect(videoListCalls().at(-1)[1].params).toMatchObject({ sort: 'votes' }))
+    await user.click(within(chips()).getByRole('button', { name: 'Shorts' }))
+    expect(where()).toBe('/@badadib?tab=shorts&sort=votes')
+    await user.click(within(chips()).getByRole('button', { name: 'Audio' }))
+    // Audio has no votes: newest first there, plays instead of views.
+    const audioSort = screen.getByRole('combobox', { name: 'Sort by' })
+    expect(audioSort).toHaveValue('newest')
+    expect(within(audioSort).getAllByRole('option').map((o) => o.textContent)).toEqual(['Newest first', 'Oldest first', 'Most played', 'Title (A-Z)'])
+  })
+
+  it('the Overview has no Sort by, and its videos stay newest first', async () => {
+    const { user } = visit('/@badadib?tab=content&sort=views')
+    await screen.findByTestId('actions')
+    await waitFor(() => expect(videoListCalls().at(-1)[1].params).toMatchObject({ sort: 'views' }))
+    await user.click(screen.getByRole('tab', { name: 'Overview' }))
+    expect(where()).toBe('/@badadib')
+    expect(screen.queryByRole('combobox', { name: 'Sort by' })).toBeNull()
+    await waitFor(() => expect(videoListCalls().at(-1)[1].params).toMatchObject({ sort: 'newest' }))
   })
 
   it('Community holds the members wall as a chip', async () => {

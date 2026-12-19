@@ -14,6 +14,10 @@
     "paused": {
       "title": "Uploads are paused",
       "body": "We have a problem with our servers, so uploads are paused for now. Check our Discord for updates."
+    },
+    "maintenance": {
+      "title": "Paused for maintenance",
+      "body": "We are doing planned maintenance, so creating new posts, uploads and streams is paused for now. Please try again in about an hour."
     }
   },
   "uploadBlock": {

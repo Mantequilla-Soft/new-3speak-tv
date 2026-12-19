@@ -65,7 +65,41 @@
       "help": "Trợ giúp và 3Speak"
     },
     "points": "Điểm",
-    "pointsTooltip": "3Speak Points của bạn: mở ví"
+    "pointsTooltip": "3Speak Points của bạn: mở ví",
+    "helper": "Người giúp",
+    "helperTooltip": "Điểm giúp đỡ: video của bạn xếp hạng cao hơn vì bạn giúp các nhà sáng tạo khác",
+    "helperCount": "Nhà sáng tạo bạn đã giúp trong {{days}} ngày qua: {{count}}",
+    "info": {
+      "open": "Về {{name}}",
+      "yours": "Hiện tại: {{value}}",
+      "wallet": "Mở ví",
+      "vp": {
+        "p1": "Sức nặng của lượt upvote tiếp theo của bạn. Upvote của bạn thưởng cho những nhà sáng tạo bạn thích và mang lại cho bạn phần thưởng tuyển chọn.",
+        "p2": "Một upvote đầy dùng khoảng 2%, và nó hồi 20% mỗi ngày, nên sau 5 ngày lại đầy. Phiếu nhỏ hơn dùng ít hơn.",
+        "p3": "Càng nhiều Hive Power, mỗi phiếu càng có giá trị."
+      },
+      "rc": {
+        "p1": "Chi phí cho các hành động của bạn trên Hive: đăng bài, bình luận, bỏ phiếu và gửi token. Hive không thu phí, thay vào đó mỗi hành động dùng một ít tín dụng.",
+        "p2": "Chúng hồi 20% mỗi ngày. Khi sắp hết, bạn phải chờ một lúc rồi mới đăng bài hoặc bình luận lại được.",
+        "p3": "Càng nhiều Hive Power, bạn càng có nhiều tín dụng tài nguyên."
+      },
+      "points": {
+        "p1": "3Speak Points kiếm được trên 3Speak: khi xem và nghe, trò chuyện và phát trực tiếp, làm remix, nhiệm vụ hằng tuần, chuỗi đăng nhập và hơn thế nữa.",
+        "p2": "Dùng chúng để đưa video lên đầu Discover, boost một streamer hoặc tham gia dự đoán trong buổi phát trực tiếp, tặng tip cho nhà sáng tạo hoặc gửi cho ai đó.",
+        "p3": "Ví của bạn hiển thị mọi cách kiếm điểm và từng điểm bạn đã nhận."
+      },
+      "helper": {
+        "p1": "Giúp các nhà sáng tạo khác và video của chính bạn sẽ xếp hạng cao hơn trong Discover, Shorts, thịnh hành và các bảng tin khác, tối đa +{{max}}%.",
+        "p2": "Những gì được tính: bình luận dài bạn viết trên 3Speak, remix và video phản hồi bài đăng của họ, boost và tip, và thẻ trên video của họ.",
+        "p3": "Mỗi nhà sáng tạo bạn giúp chỉ được tính một lần và bài đăng của chính bạn không bao giờ được tính, nên giúp mười người có tác dụng hơn mười bình luận cho một người bạn. Tính trong {{days}} ngày gần nhất và cập nhật mỗi 2 giờ.",
+        "kinds": {
+          "comments": "Bình luận",
+          "remixes": "Remix",
+          "boosts": "Boost",
+          "tags": "Thẻ"
+        }
+      }
+    }
   },
   "notifications": {
     "pushOff": "Đã tắt thông báo trên thiết bị này",

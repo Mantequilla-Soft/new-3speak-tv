@@ -217,6 +217,14 @@ describe('a creator\'s shorts', () => {
     expect(seen.getConfig.at(-1)).toEqual({ headers: { 'X-Points-User': 'bob' } })
   })
 
+  it('asks for another order than newest first only when told to (the Content tab\'s sort)', async () => {
+    checker.user.bob = { shorts: [] }
+    await api.fetchUserShortsList('bob', 2, 20, false, { sort: 'views' })
+    expect(seen.get.at(-1)).toBe(`${USER_SHORTS}/bob?page=2&limit=20&sort=views`)
+    await api.fetchUserShortsList('bob', 1, 20, false, { sort: 'newest' })
+    expect(seen.get.at(-1)).toBe(`${USER_SHORTS}/bob?page=1&limit=20`)
+  })
+
   it('marks the owner\'s unlisted shorts on the cards', async () => {
     checker.user.bob = { page: 1, total: 2, totalPages: 1, shorts: [listed({ unlisted: true }), listed({ permlink: 'p2' })] }
     const res = await api.fetchUserShortsWithDetails('bob', 1, 20, true)

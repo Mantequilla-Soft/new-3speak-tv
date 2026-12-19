@@ -757,11 +757,15 @@ export default function CommunitySnaps({ user, community = '', canPost = false, 
   const [optimistic, setOptimistic] = useState([]);
   const queryClient = useQueryClient();
 
+  // The Overview's "Show more" can ask for more than the first 20 (up to the
+  // checker's 50): a page of that size, kept on screen while it loads.
+  const pageSize = !community && limit > 20 ? Math.min(limit, 50) : 0;
   const { data, isLoading, refetch } = useQuery({
-    queryKey: community ? ['community-discussion', community] : ['community-snaps', user],
-    queryFn: () => (community ? fetchCommunitySnaps(community) : fetchSnaps(user)),
+    queryKey: community ? ['community-discussion', community] : pageSize ? ['community-snaps', user, pageSize] : ['community-snaps', user],
+    queryFn: () => (community ? fetchCommunitySnaps(community) : fetchSnaps(user, 1, pageSize || 20)),
     enabled: !!(community || user),
     staleTime: 30_000,
+    placeholderData: (prev, prevQuery) => (!community && prevQuery?.queryKey?.[1] === user ? prev : undefined),
   });
 
   const snaps = useMemo(() => {

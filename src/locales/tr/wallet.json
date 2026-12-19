@@ -278,7 +278,13 @@
       "listen30": "30 dakika dinle",
       "pollvote2": "2 yayın anketinde oy ver",
       "tag5": "5 videoyu etiketle",
-      "live30": "30 dakika canlı yayın izle"
+      "live30": "30 dakika canlı yayın izle",
+      "comment10": "10 yorum yaz",
+      "short4": "4 Shorts yükle",
+      "video2": "2 video yükle",
+      "remix1": "1 videoyu remiksle",
+      "audio1": "1 ses kaydı yükle",
+      "hype5": "5 videoya hype ver"
     },
     "questsPanel": {
       "title": "Haftalık görevler",

@@ -1,0 +1,49 @@
+@use "../../styles/v2" as v2;
+
+// The account menu's (i) buttons and the popup each one opens (MeterInfo.jsx).
+
+.pn-info {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin: -3px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  &:hover { color: var(--text); background: var(--surface-2); }
+  &:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+}
+
+.meter-info {
+  .v2-dialog__body p {
+    margin: 0 0 10px;
+    @include v2.text(body);
+    color: var(--text);
+    line-height: 1.5;
+  }
+}
+
+.meter-info__mine {
+  margin-top: 6px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+
+  > strong { display: block; margin-bottom: 8px; font-weight: 700; }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); }
+  b { color: var(--text); }
+}

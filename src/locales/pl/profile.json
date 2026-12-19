@@ -226,7 +226,9 @@
     "audio": "Audio",
     "community": "Społeczność",
     "playlists": "Playlisty",
-    "latestSnap": "Najnowszy snap"
+    "latestSnap": "Najnowszy snap",
+    "showMore": "Pokaż więcej",
+    "morePlaylists": "Więcej playlist"
   },
   "streams": {
     "loading": "Wczytywanie transmisji…",
@@ -474,5 +476,16 @@
     "results_other": "{{count}} wyniku dla „{{query}}”",
     "empty": "Nic na tym kanale nie pasuje do „{{query}}”.",
     "older": "Szukaj w starszych filmach"
+  },
+  "sort": {
+    "sortBy": "Sortuj według",
+    "newest": "Najnowsze najpierw",
+    "oldest": "Najstarsze najpierw",
+    "views": "Najczęściej oglądane",
+    "plays": "Najczęściej słuchane",
+    "votes": "Najwięcej głosów",
+    "rewards": "Najwyższe nagrody",
+    "comments": "Najwięcej komentarzy",
+    "title": "Tytuł (A-Z)"
   }
 }
