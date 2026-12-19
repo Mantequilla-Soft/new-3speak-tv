@@ -279,7 +279,13 @@
       "listen30": "Escucha durante 30 minutos",
       "pollvote2": "Vota en 2 encuestas de directos",
       "tag5": "Etiqueta 5 videos",
-      "live30": "Mira un directo durante 30 minutos"
+      "live30": "Mira un directo durante 30 minutos",
+      "comment10": "Escribe 10 comentarios",
+      "short4": "Sube 4 Shorts",
+      "video2": "Sube 2 videos",
+      "remix1": "Haz un remix de 1 video",
+      "audio1": "Sube 1 audio",
+      "hype5": "Dale hype a 5 videos"
     },
     "questsPanel": {
       "title": "Misiones semanales",

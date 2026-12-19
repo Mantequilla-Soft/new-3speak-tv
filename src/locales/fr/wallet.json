@@ -279,7 +279,13 @@
       "listen30": "Écoutez pendant 30 minutes",
       "pollvote2": "Votez à 2 sondages de live",
       "tag5": "Ajoutez des tags à 5 vidéos",
-      "live30": "Regardez un live pendant 30 minutes"
+      "live30": "Regardez un live pendant 30 minutes",
+      "comment10": "Écrivez 10 commentaires",
+      "short4": "Mettez en ligne 4 Shorts",
+      "video2": "Mettez en ligne 2 vidéos",
+      "remix1": "Remixez 1 vidéo",
+      "audio1": "Mettez en ligne 1 audio",
+      "hype5": "Donnez du hype à 5 vidéos"
     },
     "questsPanel": {
       "title": "Quêtes hebdomadaires",

@@ -278,7 +278,13 @@
       "listen30": "Listen for 30 minutes",
       "pollvote2": "Vote in 2 stream polls",
       "tag5": "Tag 5 videos",
-      "live30": "Watch a live stream for 30 minutes"
+      "live30": "Watch a live stream for 30 minutes",
+      "comment10": "Write 10 comments",
+      "short4": "Upload 4 Shorts",
+      "video2": "Upload 2 videos",
+      "remix1": "Remix 1 video",
+      "audio1": "Upload 1 audio",
+      "hype5": "Hype 5 videos"
     },
     "questsPanel": {
       "title": "Weekly quests",

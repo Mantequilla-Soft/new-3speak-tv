@@ -278,7 +278,13 @@
       "listen30": "Hör 30 Minuten lang zu",
       "pollvote2": "Stimm bei 2 Stream-Umfragen ab",
       "tag5": "Tagge 5 Videos",
-      "live30": "Schau 30 Minuten einen Livestream"
+      "live30": "Schau 30 Minuten einen Livestream",
+      "comment10": "Schreib 10 Kommentare",
+      "short4": "Lade 4 Shorts hoch",
+      "video2": "Lade 2 Videos hoch",
+      "remix1": "Remixe 1 Video",
+      "audio1": "Lade 1 Audio hoch",
+      "hype5": "Hype 5 Videos"
     },
     "questsPanel": {
       "title": "Wochenquests",

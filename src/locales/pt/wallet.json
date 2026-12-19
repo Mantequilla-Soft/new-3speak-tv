@@ -279,7 +279,13 @@
       "listen30": "Ouça por 30 minutos",
       "pollvote2": "Vote em 2 enquetes de lives",
       "tag5": "Adicione tags a 5 vídeos",
-      "live30": "Assista a uma live por 30 minutos"
+      "live30": "Assista a uma live por 30 minutos",
+      "comment10": "Escreva 10 comentários",
+      "short4": "Envie 4 Shorts",
+      "video2": "Envie 2 vídeos",
+      "remix1": "Faça um remix de 1 vídeo",
+      "audio1": "Envie 1 áudio",
+      "hype5": "Dê hype em 5 vídeos"
     },
     "questsPanel": {
       "title": "Missões semanais",
