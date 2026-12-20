@@ -9,6 +9,7 @@ import IdeaTab from '../../components/Scripts/IdeaTab';
 import ScriptTab from '../../components/Scripts/ScriptTab';
 import ShotsTab from '../../components/Scripts/ShotsTab';
 import StoryboardTab from '../../components/Scripts/StoryboardTab';
+import MoodTab from '../../components/Scripts/MoodTab';
 import { deleteScript, listComments, removeCollaborator, scriptsAccount } from '../../lib/scriptsApi';
 import { COLORS, KINDS, LIMITS, STAGES, can, projectStats, spokenText, uploadDescription, uploadTitle } from '../../lib/scriptsModel';
 import { saveUploadHandoff, recordState } from '../../lib/scriptsHandoff';
@@ -25,8 +26,8 @@ const StoryboardPlayer = lazy(() => import('../../components/Scripts/StoryboardP
 const PrintView = lazy(() => import('../../components/Scripts/PrintView'));
 
 const toast = toastIn('Scripts');
-const TABS = ['idea', 'script', 'shots', 'storyboard'];
-const TAB_PART = { idea: 'idea', script: 'script', shots: 'shots', storyboard: 'frames' };
+const TABS = ['idea', 'script', 'shots', 'storyboard', 'mood'];
+const TAB_PART = { idea: 'idea', script: 'script', shots: 'shots', storyboard: 'frames', mood: 'mood' };
 
 function SaveState({ status, error }) {
   const { t } = useTranslation();
@@ -98,6 +99,15 @@ export default function ScriptProject({ openLoginModal }) {
   }, [me, id]);
   useEffect(() => { if (project?.id) loadComments(); }, [project?.id, commentsRev, loadComments]);
 
+  // On a phone the tab bar scrolls sideways: keep the open tab in sight.
+  useEffect(() => {
+    const bar = document.querySelector('.scripts-tabs');
+    const on = bar?.querySelector('[aria-selected="true"]');
+    if (!bar || !on || bar.scrollWidth <= bar.clientWidth) return;
+    const off = on.getBoundingClientRect().left - bar.getBoundingClientRect().left;
+    bar.scrollLeft = Math.max(0, bar.scrollLeft + off - (bar.clientWidth - on.offsetWidth) / 2);
+  }, [tab, project?.id]);
+
   useEffect(() => {
     if (!menuOpen) return undefined;
     const close = (e) => { if (!menuRef.current?.contains(e.target)) setMenuOpen(false); };
@@ -121,7 +131,7 @@ export default function ScriptProject({ openLoginModal }) {
   const showComments = (target = null) => { setCommentTarget(target); setOverlay('comments'); };
   const jumpTo = (target) => {
     if (!target) return;
-    const tabFor = { block: 'script', shot: 'shots', frame: 'storyboard', project: 'idea' }[target.kind];
+    const tabFor = { block: 'script', shot: 'shots', frame: 'storyboard', mood: 'mood', project: 'idea' }[target.kind];
     if (tabFor) setTab(tabFor);
     setFocus({ ...target, at: Date.now() });
     if (window.matchMedia?.('(max-width: 767px)').matches) setOverlay(null);
@@ -205,7 +215,11 @@ export default function ScriptProject({ openLoginModal }) {
     { value: 'script', label: t('scripts.tabs.script'), icon: 'article', count: stats.blocks || undefined },
     { value: 'shots', label: t('scripts.tabs.shots'), icon: 'photo_camera', count: stats.shots || undefined },
     { value: 'storyboard', label: t('scripts.tabs.storyboard'), icon: 'view_carousel', count: stats.frames || undefined },
+    // A checker without the mood board sends no `mood` part: no tab then.
+    ...(project.mood ? [{ value: 'mood', label: t('scripts.tabs.mood'), icon: 'palette', count: stats.moods || undefined }] : []),
   ];
+  // ?tab=mood on a checker without the mood board shows the idea.
+  const view = tab === 'mood' && !project.mood ? 'idea' : tab;
   const tabProps = { project, canEdit, canComment, editPart, editMeta, openByTarget, onComment: showComments, focus, me };
 
   return (
@@ -303,7 +317,7 @@ export default function ScriptProject({ openLoginModal }) {
       )}
 
       <Segmented
-        value={tab}
+        value={view}
         onChange={setTab}
         options={tabs}
         size={40}
@@ -313,10 +327,11 @@ export default function ScriptProject({ openLoginModal }) {
       />
 
       <div className="scripts-panel" role="tabpanel">
-        {tab === 'idea' && <IdeaTab {...tabProps} />}
-        {tab === 'script' && <ScriptTab {...tabProps} stats={stats} onPrompter={() => setOverlay('prompter')} onVersions={() => setOverlay('versions')} />}
-        {tab === 'shots' && <ShotsTab {...tabProps} onPrint={() => print('shots')} />}
-        {tab === 'storyboard' && <StoryboardTab {...tabProps} stats={stats} onPlay={() => setOverlay('player')} onPrint={() => print('storyboard')} />}
+        {view === 'idea' && <IdeaTab {...tabProps} />}
+        {view === 'script' && <ScriptTab {...tabProps} stats={stats} onPrompter={() => setOverlay('prompter')} onVersions={() => setOverlay('versions')} />}
+        {view === 'shots' && <ShotsTab {...tabProps} onPrint={() => print('shots')} />}
+        {view === 'storyboard' && <StoryboardTab {...tabProps} stats={stats} onPlay={() => setOverlay('player')} onPrint={() => print('storyboard')} />}
+        {view === 'mood' && <MoodTab {...tabProps} />}
       </div>
 
       <Suspense fallback={null}>

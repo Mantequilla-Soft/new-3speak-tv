@@ -51,7 +51,7 @@
   "card": {
     "words": "{{n}} words",
     "shots": "{{done}} of {{n}} shots done",
-    "frames": "{{n}} storyboard frames",
+    "frames": "{{n}} storyboard frames", "mood": "{{n}} on the mood board",
     "comments": "{{n}} open comments",
     "move": "Move or open",
     "moveTitle": "Move to",
@@ -87,14 +87,14 @@
   "parts": {
     "script": "the script",
     "shots": "the shot list",
-    "frames": "the storyboard"
+    "frames": "the storyboard", "mood": "the mood board"
   },
   "tabs": {
     "label": "Parts of the project",
     "idea": "Idea",
     "script": "Script",
     "shots": "Shots",
-    "storyboard": "Storyboard"
+    "storyboard": "Storyboard", "mood": "Mood board"
   },
   "save": {
     "saved": "Saved",
@@ -299,6 +299,52 @@
     "emptyTitle": "No storyboard yet",
     "empty": "Sketch each moment of the video: a picture, what happens and what is said. Then play it to see the flow."
   },
+  "mood": {
+    "find": "Find images",
+    "upload": "Upload",
+    "addColor": "Color",
+    "addNote": "Note",
+    "copyCredits": "Copy credits",
+    "creditsCopied": "Credits copied. Paste them into your video description.",
+    "copyFailed": "Copying did not work here.",
+    "noCredits": "Credits appear once the board has pictures from Commons.",
+    "creditLine": "\"{{title}}\" by {{credit}}, {{license}}: {{page}}",
+    "creditLineNoBy": "\"{{title}}\", {{license}}: {{page}}",
+    "stats": "{{n}} on the board",
+    "palette": "Colors",
+    "copyHex": "Copy {{hex}}",
+    "hexCopied": "{{hex}} copied",
+    "emptyTitle": "No mood board yet",
+    "empty": "Collect the look of your video: film stills, photos, colors and notes. Search free pictures on Wikimedia Commons, or upload your own.",
+    "dropHint": "Drop or paste a picture anywhere here to add it.",
+    "notePlaceholder": "A note: the light, the feeling, a reference",
+    "captionPlaceholder": "Why this one (optional)",
+    "note": "Note",
+    "caption": "Note on this picture",
+    "deleteConfirm": "Delete this item and its note?",
+    "full": "The board is full ({{n}} items). Remove some to add more.",
+    "open": "Open {{title}}",
+    "image": "Picture",
+    "pickColor": "Change the color",
+    "uploading": "Uploading",
+    "yourUpload": "Your upload",
+    "source": "Source page",
+    "license": "License",
+    "searchTitle": "Find images",
+    "searchSub": "Free pictures you may use when you credit them",
+    "searchPlaceholder": "Like \"rainy street at night\"",
+    "search": "Search",
+    "add": "Add to the board",
+    "added": "On the board",
+    "more": "Load more",
+    "none": "Nothing found. Try other words (English finds the most).",
+    "busy": "Wikimedia Commons is busy. Try again in a moment.",
+    "failed": "The search did not work. Try again.",
+    "start": "Type what you are looking for and press Search.",
+    "from": "Pictures come from Wikimedia Commons and stay there. Check each license and credit the creators: Copy credits on the board gives you the lines.",
+    "previous": "Previous picture",
+    "next": "Next picture"
+  },
   "prompter": {
     "title": "Teleprompter",
     "start": "Start",
@@ -355,7 +401,7 @@
     "onProject": "The idea",
     "onBlock": "Script: {{name}}",
     "onShot": "Shot {{n}}",
-    "onFrame": "Frame {{n}}",
+    "onFrame": "Frame {{n}}", "onMood": "Mood board item {{n}}",
     "gone": "Something that was deleted"
   },
   "versions": {

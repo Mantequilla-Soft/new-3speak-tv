@@ -80,6 +80,23 @@ describe('one project: loading and tabs', () => {
     expect(screen.getByText('No storyboard yet')).toBeInTheDocument()
   })
 
+  it('the Mood board tab comes after Storyboard when the checker has the part; ?tab=mood without it shows the idea', async () => {
+    api.getScript = vi.fn(async () => project({ mood: { items: [], rev: 0 } }))
+    const first = mount('/scripts/p1?tab=mood')
+    expect(await screen.findByText('No mood board yet')).toBeInTheDocument()
+    const names = screen.getAllByRole('tab').map((x) => x.textContent)
+    expect(names.findIndex((n) => /Mood board/.test(n))).toBe(names.findIndex((n) => /Storyboard/.test(n)) + 1)
+    await waitFor(() => expect(api.pingScript).toHaveBeenCalledWith('badadib', 'p1', 'mood'))
+    first.unmount()
+
+    api.getScript = vi.fn(async () => project())
+    mount('/scripts/p1?tab=mood')
+    expect(await screen.findByRole('textbox', { name: 'Title' })).toBeInTheDocument()
+    expect(screen.queryByRole('tab', { name: /Mood board/ })).toBe(null)
+    expect(screen.getByRole('tab', { name: /Idea/ })).toHaveAttribute('aria-selected', 'true')
+    await waitFor(() => expect(api.pingScript).toHaveBeenLastCalledWith('badadib', 'p1', 'idea'))
+  })
+
   it('a session it cannot prove asks to confirm, then the project opens', async () => {
     api.getScript = vi.fn(async (_u, _id, opts) => {
       if (!opts?.interactive) throw refusal('session')

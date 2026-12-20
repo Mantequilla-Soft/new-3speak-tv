@@ -12,23 +12,24 @@ import { toastIn } from '../../utils/toast';
 
 const toast = toastIn('Scripts');
 
-/** What a comment is about, in words: "Script: Intro", "Shot 4", "Frame 2", "The idea". */
+/** What a comment is about, in words: "Script: Intro", "Shot 4", "Frame 2", "Mood board item 3", "The idea". */
 export function targetLabel(t, project, target) {
   if (!target || target.kind === 'project') return t('scripts.comments.onProject');
   if (target.kind === 'block') {
     const name = blockLabel(t, project.script?.blocks, target.id);
     return name ? t('scripts.comments.onBlock', { name }) : t('scripts.comments.gone');
   }
-  const list = target.kind === 'shot' ? project.shots?.items : project.frames?.items;
-  const i = (list || []).findIndex((x) => x.id === target.id);
+  const lists = { shot: project.shots?.items, frame: project.frames?.items, mood: project.mood?.items };
+  const i = (lists[target.kind] || []).findIndex((x) => x.id === target.id);
   if (i < 0) return t('scripts.comments.gone');
-  return t(target.kind === 'shot' ? 'scripts.comments.onShot' : 'scripts.comments.onFrame', { n: i + 1 });
+  const key = { shot: 'onShot', frame: 'onFrame', mood: 'onMood' }[target.kind];
+  return t(`scripts.comments.${key}`, { n: i + 1 });
 }
 
 const sameTarget = (a, b) => a && b && a.kind === b.kind && (a.id || '') === (b.id || '');
 
 /**
- * Comments on the project, a script block, a shot or a frame. A side sheet on
+ * Comments on the project, a script block, a shot, a frame or a mood board item. A side sheet on
  * a wide screen, a bottom sheet on a phone. Opened from a badge, it shows that
  * item's comments and a new comment goes there.
  */

@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.317',
+    category: 'upload',
+    date: '2026-12-20',
+    summary: 'Scripts has a Mood board tab: search free Wikimedia Commons photos, add your own, colours and notes, and copy the credits.',
+  },
+  {
     version: '2.0.316',
     category: 'sharing',
     date: '2026-12-20',

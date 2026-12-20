@@ -26,7 +26,7 @@ function summaryOf(p) {
   return {
     id: p.id, owner: p.owner, role: p.role || 'owner', title: p.title, stage: p.stage, kind: p.kind,
     color: p.color || '', score: p.idea?.score || 0, tags: p.idea?.tags || [], updatedAt: p.updatedAt,
-    createdAt: p.createdAt, words: 0, blocks: 0, shots: 0, shotsDone: 0, frames: 0, cover: '',
+    createdAt: p.createdAt, words: 0, blocks: 0, shots: 0, shotsDone: 0, frames: 0, mood: 0, cover: '',
     openComments: 0, collaborators: [],
   };
 }
@@ -74,6 +74,7 @@ function ProjectCard({ s, me, onMove, draggable }) {
           {s.words > 0 && <span className="num" title={t('scripts.card.words', { n: s.words })}><Icon name="article" size={14} />{formatClock(seconds)}</span>}
           {s.shots > 0 && <span className="num" title={t('scripts.card.shots', { done: s.shotsDone, n: s.shots })}><Icon name="photo_camera" size={14} />{s.shotsDone}/{s.shots}</span>}
           {s.frames > 0 && <span className="num" title={t('scripts.card.frames', { n: s.frames })}><Icon name="view_carousel" size={14} />{s.frames}</span>}
+          {s.mood > 0 && <span className="num" title={t('scripts.card.mood', { n: s.mood })}><Icon name="palette" size={14} />{s.mood}</span>}
           {s.openComments > 0 && <span className="num is-cyan" title={t('scripts.card.comments', { n: s.openComments })}><Icon name="forum" size={14} />{s.openComments}</span>}
         </span>
         {(s.collaborators || []).length > 0 && (

@@ -39,8 +39,8 @@ export default function useScriptProject(user, id, { part: activePart = '', ping
   const [commentsRev, setCommentsRev] = useState(0);
 
   const ref = useRef(null); // the newest project, for callbacks
-  const edits = useRef({ script: 0, shots: 0, frames: 0, meta: 0 }); // edit counters
-  const saved = useRef({ script: 0, shots: 0, frames: 0, meta: 0 }); // counter the server has
+  const edits = useRef({ script: 0, shots: 0, frames: 0, mood: 0, meta: 0 }); // edit counters
+  const saved = useRef({ script: 0, shots: 0, frames: 0, mood: 0, meta: 0 }); // counter the server has
   const inflight = useRef({});
   const timers = useRef({});
   const tries = useRef({});
@@ -244,7 +244,9 @@ export default function useScriptProject(user, id, { part: activePart = '', ping
     if (!ref.current || !user || !id) return;
     let r;
     try {
-      r = await api.pingScript(user, id, partRef.current || '');
+      // A checker without the mood board would refuse it as a part: say "idea" there.
+      const part = partRef.current === 'mood' && !ref.current.mood ? 'idea' : partRef.current;
+      r = await api.pingScript(user, id, part || '');
     } catch {
       return;
     }

@@ -99,10 +99,10 @@ export const createScript = (user, body) => call(user, 'post', '', body);
 export const getScript = (user, id, opts) => call(user, 'get', `/${enc(id)}`, undefined, opts);
 /** Changed meta fields only (idea merged field by field). -> Project */
 export const patchScript = (user, id, patch) => call(user, 'patch', `/${enc(id)}`, patch);
-/** part: script | shots | frames; body has `rev`. -> { rev, updatedAt, updatedBy } */
+/** part: script | shots | frames | mood; body has `rev`. -> { rev, updatedAt, updatedBy } */
 export const putPart = (user, id, part, body) => call(user, 'put', `/${enc(id)}/${part}`, body);
 export const deleteScript = (user, id) => call(user, 'delete', `/${enc(id)}`);
-/** "I am here, on `part`" -> { metaRev, script, shots, frames, comments, openComments, here } */
+/** "I am here, on `part`" -> { metaRev, script, shots, frames, mood, comments, openComments, here } */
 export const pingScript = (user, id, part = '') => call(user, 'post', `/${enc(id)}/ping`, { part });
 
 export const listVersions = (user, id) => call(user, 'get', `/${enc(id)}/versions`);

@@ -15,7 +15,9 @@ export const SHOT_SIZES = ['', 'ews', 'ws', 'fs', 'ms', 'mcu', 'cu', 'ecu', 'ins
 export const SHOT_ANGLES = ['', 'eye', 'high', 'low', 'overhead', 'dutch', 'pov', 'ots'];
 export const SHOT_MOVES = ['', 'static', 'pan', 'tilt', 'push', 'pull', 'track', 'handheld', 'gimbal', 'drone', 'zoom'];
 export const ROLES = ['view', 'comment', 'edit'];
-export const PARTS = ['script', 'shots', 'frames'];
+export const PARTS = ['script', 'shots', 'frames', 'mood'];
+export const MOOD_KINDS = ['image', 'color', 'note'];
+export const MOOD_PROVIDERS = ['upload', 'commons'];
 
 export const KIND_ICONS = { video: 'smart_display', short: 'crop_portrait', audio: 'graphic_eq', live: 'sensors' };
 export const BLOCK_ICONS = { hook: 'bolt', intro: 'play_arrow', section: 'notes', cta: 'campaign', outro: 'flag', note: 'info' };
@@ -43,6 +45,12 @@ export const LIMITS = {
   frames: 400,
   caption: 1000,
   dialogue: 2000,
+  moods: 200,
+  moodNote: 1000,
+  moodTitle: 200,
+  moodCredit: 200,
+  moodLicense: 80,
+  palette: 6,
   durationMin: 0.5,
   durationMax: 120,
   wpmMin: 80,
@@ -57,6 +65,8 @@ export const TAG_RE = /^[a-z0-9][a-z0-9-]{0,31}$/;
 export const NAME_RE = /^[a-z][a-z0-9.-]{2,15}$/;
 // Storyboard pictures may come from these hosts only (the checker checks too).
 export const IMAGE_HOSTS = ['images.3speak.tv', 'images.hive.blog', 'files.peakd.com', 'images.ecency.com'];
+// Mood board pictures may also come from Wikimedia Commons (kept where they are).
+export const MOOD_IMAGE_HOSTS = [...IMAGE_HOSTS, 'upload.wikimedia.org'];
 
 const RANK = { view: 1, comment: 2, edit: 3, owner: 4 };
 /** May `role` do what `need` asks (view < comment < edit < owner)? */
@@ -81,6 +91,57 @@ export const clampNum = (v, lo, hi, dflt) => {
 export const newBlock = (kind = 'section') => ({ id: newId(), kind, title: '', text: '', visual: '' });
 export const newShot = (blockId = '') => ({ id: newId(), blockId, size: '', angle: '', move: '', lens: '', location: '', desc: '', notes: '', done: false });
 export const newFrame = (fields = {}) => ({ id: newId(), shotId: '', blockId: '', image: '', caption: '', dialogue: '', duration: DEFAULT_DURATION, ...fields });
+const NO_SOURCE = { provider: 'upload', title: '', credit: '', license: '', licenseUrl: '', page: '' };
+/** A mood board item: a picture, a colour or a note. */
+export const newMood = (kind = 'note', fields = {}) => ({
+  id: newId(), kind, image: '', thumb: '', w: 0, h: 0, color: '', palette: [], note: '',
+  ...fields,
+  source: { ...NO_SOURCE, ...(fields.source || {}) },
+});
+
+/** "\"Rain\" by Ann, CC BY 4.0: https://..." lines for a video description; uploads are the creator's own. */
+export function moodCredits(items, line) {
+  const out = [];
+  const seen = new Set();
+  for (const it of items || []) {
+    const s = it.kind === 'image' ? it.source || {} : null;
+    if (!s || s.provider === 'upload' || !s.page || seen.has(s.page)) continue;
+    seen.add(s.page);
+    out.push(line({ title: s.title || '', credit: s.credit || '', license: s.license || '', page: s.page }));
+  }
+  return out;
+}
+
+/** Picture size as the checker keeps it: whole numbers, 20000 px at most a side, same shape. */
+export function moodDims(w, h) {
+  const W = Number(w) > 0 ? Number(w) : 0;
+  const H = Number(h) > 0 ? Number(h) : 0;
+  if (!W || !H) return [0, 0];
+  const k = Math.min(1, 20000 / Math.max(W, H));
+  return [Math.max(1, Math.round(W * k)), Math.max(1, Math.round(H * k))];
+}
+
+const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+/**
+ * Every colour on the board: picked colours first, then the pictures' accents
+ * (a picture's palette is two main tones, then accents), then their tones.
+ * Near-black and near twins once; picked colours always stay.
+ */
+export function moodPalette(items, max = 12) {
+  const out = [];
+  const add = (c, picked) => {
+    const v = String(c || '').toLowerCase();
+    if (!/^#[0-9a-f]{6}$/.test(v) || out.includes(v)) return;
+    const rgb = rgbOf(v);
+    if (!picked && (Math.max(...rgb) < 40 || out.some((o) => Math.hypot(...rgbOf(o).map((x, i) => x - rgb[i])) < 40))) return;
+    out.push(v);
+  };
+  const images = (items || []).filter((it) => it.kind === 'image');
+  for (const it of items || []) if (it.kind === 'color') add(it.color, true);
+  for (const it of images) (it.palette || []).slice(2).forEach((c) => add(c));
+  for (const it of images) (it.palette || []).slice(0, 2).forEach((c) => add(c));
+  return out.slice(0, max);
+}
 
 /** The usual shape of a creator video: a hook, an intro, three parts, the ask, the end. */
 export const templateBlocks = () => ['hook', 'intro', 'section', 'section', 'section', 'cta', 'outro'].map(newBlock);
@@ -251,6 +312,7 @@ export function projectStats(project) {
   const blocks = project?.script?.blocks || [];
   const shots = project?.shots?.items || [];
   const frames = project?.frames?.items || [];
+  const mood = project?.mood?.items || [];
   const words = scriptWords(blocks);
   return {
     words,
@@ -259,6 +321,7 @@ export function projectStats(project) {
     shots: shots.length,
     shotsDone: shots.filter((s) => s.done).length,
     frames: frames.length,
+    moods: mood.length,
     storyboardSeconds: frames.reduce((n, f) => n + clampNum(f.duration, LIMITS.durationMin, LIMITS.durationMax, DEFAULT_DURATION), 0),
   };
 }
