@@ -273,7 +273,8 @@
       "video": "Выбрать видео",
       "short": "Выбрать Shorts",
       "story": "Выбрать Историю"
-    }
+    },
+    "shortProHint": "С 3Speak Pro Shorts могут длиться до {{max}}."
   },
   "details": {
     "guests": {

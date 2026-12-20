@@ -335,7 +335,24 @@
     "pointsPending": "Poinmu sedang dipakai. Ini bisa memakan waktu satu menit.",
     "pointsIneligible": "Video ini tidak bisa dipromosikan sekarang.",
     "pointsTimeout": "Belum dikonfirmasi. Cek poinmu dalam beberapa menit.",
-    "pointsSignInFailed": "Tidak bisa masuk ke Poin 3Speak. Silakan coba lagi."
+    "pointsSignInFailed": "Tidak bisa masuk ke Poin 3Speak. Silakan coba lagi.",
+    "free": {
+      "choose": "Cara promosi",
+      "title": "Promosikan gratis selama 24 jam",
+      "sub": "3Speak Pro, seminggu sekali",
+      "paidTitle": "Bayar promosi",
+      "paidSub": "Pilih berapa hari lalu bayar.",
+      "button": "Promosikan gratis 24 jam",
+      "note": "Gratis dengan 3Speak Pro: video ini dipromosikan selama 24 jam. Promosi gratis berikutnya datang seminggu kemudian.",
+      "next": "Promosi Pro gratis berikutnya: {{date}}",
+      "proHint": "3Speak Pro termasuk satu promosi gratis 24 jam setiap minggu.",
+      "errors": {
+        "proRequired": "Promosi gratis hanya dengan 3Speak Pro.",
+        "used": "Kamu sudah memakai promosi gratis minggu ini.",
+        "days": "Promosi gratis berlangsung 24 jam.",
+        "unavailable": "Promosi gratis sedang tidak tersedia. Coba lagi nanti."
+      }
+    }
   },
   "wizard": {
     "optionsFailed": "Opsi iklan tidak dapat dimuat saat ini.",

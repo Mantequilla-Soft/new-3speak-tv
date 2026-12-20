@@ -341,7 +341,24 @@
     "pointsPending": "Puanların harcanıyor. Bu bir dakika sürebilir.",
     "pointsIneligible": "Bu video şu anda öne çıkarılamaz.",
     "pointsTimeout": "Henüz onaylanmadı. Birkaç dakika sonra puanlarına bak.",
-    "pointsSignInFailed": "3Speak puanlarına giriş yapılamadı. Lütfen tekrar dene."
+    "pointsSignInFailed": "3Speak puanlarına giriş yapılamadı. Lütfen tekrar dene.",
+    "free": {
+      "choose": "Nasıl öne çıkarılsın",
+      "title": "24 saat ücretsiz öne çıkar",
+      "sub": "3Speak Pro, haftada bir",
+      "paidTitle": "Tanıtım için öde",
+      "paidSub": "Kaç gün olacağını seç ve öde.",
+      "button": "24 saat ücretsiz öne çıkar",
+      "note": "3Speak Pro ile ücretsiz: bu video 24 saat öne çıkarılır. Sonraki ücretsiz tanıtımın bir hafta sonra gelir.",
+      "next": "Sonraki ücretsiz Pro tanıtımın: {{date}}",
+      "proHint": "3Speak Pro her hafta 24 saatlik bir ücretsiz tanıtım içerir.",
+      "errors": {
+        "proRequired": "Ücretsiz tanıtımlar 3Speak Pro ile gelir.",
+        "used": "Bu haftanın ücretsiz tanıtımını zaten kullandın.",
+        "days": "Ücretsiz tanıtım 24 saat sürer.",
+        "unavailable": "Ücretsiz tanıtımlar şu anda kullanılamıyor. Lütfen daha sonra tekrar dene."
+      }
+    }
   },
   "wizard": {
     "optionsFailed": "Reklam seçenekleri şu an yüklenemedi.",

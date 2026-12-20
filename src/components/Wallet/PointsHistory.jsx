@@ -91,6 +91,10 @@ export default function PointsHistory({ user, ttlDays }) {
                   <> · <Link to={`/watch?v=${promo.author}/${promo.permlink}`}>{t('wallet.points.openVideo')}</Link></>
                 )}
                 {link && <> · <RefLink link={link} /></>}
+                {/* 3Speak Pro's bonus on this award (checker `proBonus`, 1.25 = +25%). */}
+                {up && Number(it.proBonus) > 1 && (
+                  <> · <span className="trx__pro">{t('wallet.points.history.proBonus', { n: Math.round((Number(it.proBonus) - 1) * 100) })}</span></>
+                )}
                 {it.tx && (
                   <> · <a href={`https://hivehub.dev/tx/${it.tx}`} target="_blank" rel="noopener noreferrer">{t('wallet.points.onHive')}</a></>
                 )}

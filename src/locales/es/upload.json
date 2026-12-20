@@ -273,7 +273,8 @@
       "video": "Seleccionar un video",
       "short": "Seleccionar un Short",
       "story": "Seleccionar una Historia"
-    }
+    },
+    "shortProHint": "Con 3Speak Pro, los Shorts pueden durar hasta {{max}}."
   },
   "details": {
     "guests": {

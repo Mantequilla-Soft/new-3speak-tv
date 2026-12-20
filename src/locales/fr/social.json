@@ -33,7 +33,8 @@
     "liveNow": "@{{user}} est en direct",
     "wasLive": "@{{user}} est passé en direct",
     "collabInvite": "@{{user}} vous a invité à une collaboration",
-    "premiereStarted": "La première de @{{user}} a commencé"
+    "premiereStarted": "La première de @{{user}} a commencé",
+    "proGift": "@{{user}} vous a offert un jour de 3Speak Pro"
   },
   "push": {
     "live": {

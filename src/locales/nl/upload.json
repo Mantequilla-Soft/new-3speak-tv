@@ -273,7 +273,8 @@
       "video": "Selecteer een video",
       "short": "Selecteer een Short",
       "story": "Selecteer een Story"
-    }
+    },
+    "shortProHint": "Met 3Speak Pro mogen Shorts tot {{max}} duren."
   },
   "details": {
     "guests": {

@@ -52,7 +52,8 @@
     },
     "formats": {
       "q": "Co mogę przesłać i jak duże mogą być pliki?",
-      "a": "Filmy w formacie MP4, MOV, AVI lub WMV, do 5 GB każdy. Pionowe filmy do {{shortMinutes}} minut mogą trafić do <b>Shorts</b>, które pojawiają się w kanale do przewijania. Możesz też publikować muzykę, audio i podcasty. Wszystko zaczyna się od przycisku <b>Utwórz</b> u góry."
+      "a": "Filmy w formacie MP4, MOV, AVI lub WMV, do 5 GB każdy. Pionowe filmy do {{shortMinutes}} minut mogą trafić do <b>Shorts</b>, które pojawiają się w kanale do przewijania. Możesz też publikować muzykę, audio i podcasty. Wszystko zaczyna się od przycisku <b>Utwórz</b> u góry.",
+      "aPro": "Filmy w formacie MP4, MOV, AVI lub WMV, do 5 GB każdy. Pionowe filmy do {{shortMinutes}} minut mogą trafić do <b>Shorts</b>, które pojawiają się w kanale do przewijania. Z 3Speak Pro Shorts mogą trwać do {{proShortMinutes}} minut. Możesz też publikować muzykę, audio i podcasty. Wszystko zaczyna się od przycisku <b>Utwórz</b> u góry."
     },
     "import": {
       "q": "Czy mogę zaimportować swoje filmy z YouTube lub TikToka?",

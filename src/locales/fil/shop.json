@@ -121,7 +121,8 @@
       "reset": "I-reset",
       "tryNamed": "Subukan ang {{name}}",
       "you": "Ikaw"
-    }
+    },
+    "proPrice": "Pro: {{n}}"
   },
   "cosmetics": {
     "color-gold": "Ginto",

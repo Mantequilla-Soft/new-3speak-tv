@@ -121,7 +121,8 @@
       "reset": "リセット",
       "tryNamed": "{{name}}を試す",
       "you": "あなた"
-    }
+    },
+    "proPrice": "Pro: {{n}}"
   },
   "cosmetics": {
     "color-gold": "ゴールド",

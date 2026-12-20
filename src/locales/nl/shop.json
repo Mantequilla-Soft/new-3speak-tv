@@ -121,7 +121,8 @@
       "reset": "Herstellen",
       "tryNamed": "{{name}} passen",
       "you": "Jij"
-    }
+    },
+    "proPrice": "Pro: {{n}}"
   },
   "cosmetics": {
     "color-gold": "Goud",

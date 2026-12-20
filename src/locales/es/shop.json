@@ -121,7 +121,8 @@
       "reset": "Restablecer",
       "tryNamed": "Probar {{name}}",
       "you": "Tú"
-    }
+    },
+    "proPrice": "Pro: {{n}}"
   },
   "cosmetics": {
     "color-gold": "Dorado",

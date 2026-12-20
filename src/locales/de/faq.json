@@ -52,7 +52,8 @@
     },
     "formats": {
       "q": "Was kann ich hochladen, und wie groß dürfen Dateien sein?",
-      "a": "Videos als MP4, MOV, AVI oder WMV, jeweils bis zu 5 GB. Hochkant-Videos bis {{shortMinutes}} Minuten können als <b>Shorts</b> erscheinen, die im Wisch-Feed auftauchen. Du kannst auch Musik, Audio und Podcasts veröffentlichen. Alles startet über den Button <b>Erstellen</b> oben."
+      "a": "Videos als MP4, MOV, AVI oder WMV, jeweils bis zu 5 GB. Hochkant-Videos bis {{shortMinutes}} Minuten können als <b>Shorts</b> erscheinen, die im Wisch-Feed auftauchen. Du kannst auch Musik, Audio und Podcasts veröffentlichen. Alles startet über den Button <b>Erstellen</b> oben.",
+      "aPro": "Videos als MP4, MOV, AVI oder WMV, jeweils bis zu 5 GB. Hochkant-Videos bis {{shortMinutes}} Minuten können als <b>Shorts</b> erscheinen, die im Wisch-Feed auftauchen. Mit 3Speak Pro dürfen Shorts bis zu {{proShortMinutes}} Minuten lang sein. Du kannst auch Musik, Audio und Podcasts veröffentlichen. Alles startet über den Button <b>Erstellen</b> oben."
     },
     "import": {
       "q": "Kann ich meine YouTube- oder TikTok-Videos importieren?",

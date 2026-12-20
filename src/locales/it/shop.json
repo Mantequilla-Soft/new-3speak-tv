@@ -121,7 +121,8 @@
       "reset": "Ripristina",
       "tryNamed": "Prova {{name}}",
       "you": "Tu"
-    }
+    },
+    "proPrice": "Pro: {{n}}"
   },
   "cosmetics": {
     "color-gold": "Oro",

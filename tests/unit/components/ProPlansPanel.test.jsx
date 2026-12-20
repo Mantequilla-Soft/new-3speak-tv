@@ -18,6 +18,10 @@ vi.mock('../../../src/hive-api/aioha', () => ({ default: {}, broadcastWithAioha:
 const bot = vi.hoisted(() => ({ enabled: true }))
 vi.mock('../../../src/lib/askBot', () => ({ useAskBotStatus: () => ({ data: { enabled: bot.enabled } }) }))
 vi.mock('../../../src/utils/hangoutsEndpoints', () => ({ defaultEndpoint: () => ({ api: 'https://api.test', lk: 'wss://lk.test' }) }))
+// The gift card asks the checker; its own states: ProGiftCard.test.jsx.
+vi.mock('../../../src/components/Wallet/ProGiftCard', () => ({ default: ({ user }) => <div data-testid="gift-card">{user}</div> }))
+const narr = vi.hoisted(() => ({ on: false }))
+vi.mock('../../../src/utils/config', async (orig) => ({ ...(await orig()), narrationEnabledFor: (u) => narr.on && !!u }))
 
 const { useAppStore } = await import('../../../src/lib/store')
 const { default: ProPlansPanel } = await import('../../../src/components/Wallet/ProPlansPanel.jsx')
@@ -41,6 +45,28 @@ describe('Pro panel perks', () => {
     render(<ProPlansPanel />)
     expect(screen.queryByRole('rowheader', { name: 'Speaky AI questions a day' })).toBeNull()
     bot.enabled = true
+  })
+
+  it('puts the gift card under the plans, for the signed-in user', () => {
+    useAppStore.setState({ user: 'badadib' })
+    render(<ProPlansPanel />)
+    expect(screen.getByTestId('gift-card')).toHaveTextContent('badadib')
+    expect(screen.getByTestId('gift-card').closest('.wallet-v2__pro-col')).not.toBeNull()
+  })
+
+  it('lists the Blog to podcast rows only where /narrate is open', async () => {
+    const { fireEvent } = await import('@testing-library/react')
+    useAppStore.setState({ user: 'badadib' })
+    narr.on = false
+    const { unmount } = render(<ProPlansPanel />)
+    fireEvent.click(screen.getByRole('tab', { name: /^Uploads/ }))
+    expect(screen.queryByRole('rowheader', { name: 'Post narration a day' })).toBeNull()
+    unmount()
+    narr.on = true
+    render(<ProPlansPanel />)
+    fireEvent.click(screen.getByRole('tab', { name: /^Uploads/ }))
+    expect(screen.getByRole('rowheader', { name: 'Post narration a day' })).toBeInTheDocument()
+    narr.on = false
   })
 })
 

@@ -347,7 +347,24 @@
     "pointsPending": "Stiamo spendendo i tuoi punti. Può volerci un minuto.",
     "pointsIneligible": "Questo video non può essere promosso ora.",
     "pointsTimeout": "Non ancora confermato. Controlla i tuoi punti tra qualche minuto.",
-    "pointsSignInFailed": "Accesso ai punti 3Speak non riuscito. Riprova."
+    "pointsSignInFailed": "Accesso ai punti 3Speak non riuscito. Riprova.",
+    "free": {
+      "choose": "Come promuovere",
+      "title": "Promuovi gratis per 24 ore",
+      "sub": "3Speak Pro, una volta a settimana",
+      "paidTitle": "Paga una promozione",
+      "paidSub": "Scegli quanti giorni e pagali.",
+      "button": "Promuovi gratis per 24 ore",
+      "note": "Gratis con 3Speak Pro: questo video viene promosso per 24 ore. La tua prossima promozione gratuita arriva una settimana dopo.",
+      "next": "La tua prossima promozione Pro gratuita: {{date}}",
+      "proHint": "3Speak Pro include una promozione gratuita di 24 ore ogni settimana.",
+      "errors": {
+        "proRequired": "Le promozioni gratuite sono incluse in 3Speak Pro.",
+        "used": "Hai già usato la promozione gratuita di questa settimana.",
+        "days": "Una promozione gratuita dura 24 ore.",
+        "unavailable": "Le promozioni gratuite non sono disponibili al momento. Riprova più tardi."
+      }
+    }
   },
   "wizard": {
     "optionsFailed": "Al momento non riusciamo a caricare le opzioni degli annunci.",

@@ -73,7 +73,8 @@
     "groups": {
       "general": "Algemeen",
       "uploads": "Uploads",
-      "live": "Livestreamen"
+      "live": "Livestreamen",
+      "points": "Punten"
     },
     "rows": {
       "noAds": "Geen advertenties",
@@ -97,7 +98,20 @@
       "obs": "Live gaan met OBS",
       "quality": "Streamkwaliteit",
       "noWatermark": "Geen watermerk",
-      "captions": "Live ondertiteling"
+      "captions": "Live ondertiteling",
+      "upNextOwn": "Hierna bij je video's: die van jou eerst",
+      "embedNoLogo": "Embeds zonder het 3Speak-logo",
+      "statsCsv": "Weergaven en kijkersbehoud als CSV",
+      "giftDay": "Een Pro-dag cadeau doen",
+      "shortLength": "Lengte van een Short",
+      "editorDrafts": "Opgeslagen editorconcepten",
+      "draftDays": "Concepten bewaard",
+      "narrateTime": "Voorleestijd per dag",
+      "narrateVoices": "Voorleesstemmen",
+      "narrateMusic": "Voorlezen: nummers en je eigen muziek",
+      "pointsBonus": "Bonus op punten die je verdient",
+      "freePromo": "Gratis promotie van 24 uur",
+      "shopDiscount": "Korting op badges en randen in de shop"
     },
     "values": {
       "percent": "{{n}}%",
@@ -112,7 +126,14 @@
       "fastestFirst": "Snelste eerst",
       "wholeStream": "Hele stream",
       "medium": "Gemiddeld",
-      "high": "Hoog"
+      "high": "Hoog",
+      "perMonth": "{{n}} per maand",
+      "perWeek": "{{n}} per week",
+      "plusPercent": "+{{n}}%",
+      "percentOff": "{{n}}% korting",
+      "days_one": "{{count}} dag",
+      "days_other": "{{count}} dagen",
+      "all": "Alle"
     }
   },
   "coins": {
@@ -305,7 +326,8 @@
       "memberJoined": "Lid geworden van @{{user}}",
       "postUnlocked": "Video van @{{user}} ontgrendeld",
       "playlistBought": "Playlist gekocht",
-      "membersCollected": "Verlengingen van leden uitbetaald"
+      "membersCollected": "Verlengingen van leden uitbetaald",
+      "proBonus": "Pro +{{n}}%"
     },
     "empty": "Nog geen puntenbewegingen.",
     "more": "Meer tonen",
@@ -385,5 +407,29 @@
     },
     "receive": "Punten ontvangen",
     "slow": "Dit kan tot een minuut duren."
+  },
+  "proGift": {
+    "title": "Een Pro-dag cadeau doen",
+    "sub": "Geef een vriend één keer per maand 24 uur 3Speak Pro.",
+    "to": "Hive-account",
+    "send": "Versturen",
+    "confirm": "@{{user}} 24 uur 3Speak Pro geven? Je kunt één Pro-dag per maand cadeau doen.",
+    "confirmYes": "Cadeau doen",
+    "done": "@{{user}} heeft 24 uur 3Speak Pro",
+    "next": "Je volgende cadeau: {{date}}",
+    "last": "Je laatste cadeau ging naar @{{user}}.",
+    "lastOn": "Je laatste cadeau ging op {{date}} naar @{{user}}.",
+    "subscriberOnly": "Een Pro-dag cadeau doen hoort bij een betaald 3Speak Pro-abonnement.",
+    "errors": {
+      "invalid": "Vul een Hive-accountnaam in.",
+      "self": "Je kunt jezelf geen Pro-dag cadeau doen.",
+      "notPro": "Cadeaus zijn voor 3Speak Pro-leden.",
+      "used": "Je hebt de Pro-dag van deze maand al weggegeven.",
+      "noAccount": "Er bestaat geen Hive-account @{{user}}.",
+      "alreadyPro": "@{{user}} heeft al 3Speak Pro.",
+      "banned": "Dit cadeau kan niet worden verstuurd.",
+      "unavailable": "Cadeaus zijn nu niet beschikbaar. Probeer het later opnieuw.",
+      "failed": "Het cadeau is niet gelukt. Probeer het opnieuw."
+    }
   }
 }

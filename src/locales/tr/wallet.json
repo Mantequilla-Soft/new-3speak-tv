@@ -73,7 +73,8 @@
     "groups": {
       "general": "Genel",
       "uploads": "Yüklemeler",
-      "live": "Canlı yayın"
+      "live": "Canlı yayın",
+      "points": "Puanlar"
     },
     "rows": {
       "noAds": "Reklam yok",
@@ -97,7 +98,20 @@
       "obs": "OBS ile canlı yayın",
       "quality": "Yayın kalitesi",
       "noWatermark": "Filigran yok",
-      "captions": "Canlı altyazılar"
+      "captions": "Canlı altyazılar",
+      "upNextOwn": "Videolarında sıradaki: önce seninkiler",
+      "embedNoLogo": "3Speak logosu olmadan yerleştirme",
+      "statsCsv": "Görüntülenme ve izleyici tutma CSV olarak",
+      "giftDay": "Bir arkadaşına Pro günü hediye et",
+      "shortLength": "Short uzunluğu",
+      "editorDrafts": "Kaydedilen düzenleyici taslakları",
+      "draftDays": "Taslakların saklanma süresi",
+      "narrateTime": "Günlük gönderi seslendirme",
+      "narrateVoices": "Seslendirme sesleri",
+      "narrateMusic": "Seslendirme: şarkılar ve kendi müziğin",
+      "pointsBonus": "Kazandığın puanlara bonus",
+      "freePromo": "24 saatlik ücretsiz tanıtım",
+      "shopDiscount": "Mağazada rozet ve çerçevelerde indirim"
     },
     "values": {
       "percent": "%{{n}}",
@@ -112,7 +126,14 @@
       "fastestFirst": "Önce en hızlılar",
       "wholeStream": "Yayının tamamı",
       "medium": "Orta",
-      "high": "Yüksek"
+      "high": "Yüksek",
+      "perMonth": "Ayda {{n}}",
+      "perWeek": "Haftada {{n}}",
+      "plusPercent": "+%{{n}}",
+      "percentOff": "%{{n}} indirim",
+      "days_one": "{{count}} gün",
+      "days_other": "{{count}} gün",
+      "all": "Tümü"
     }
   },
   "coins": {
@@ -305,7 +326,8 @@
       "memberJoined": "@{{user}} kanalına katıldın",
       "postUnlocked": "@{{user}} videosunun kilidi açıldı",
       "playlistBought": "Oynatma listesi satın alındı",
-      "membersCollected": "Üye yenilemeleri ödendi"
+      "membersCollected": "Üye yenilemeleri ödendi",
+      "proBonus": "Pro +%{{n}}"
     },
     "empty": "Henüz puan hareketi yok.",
     "more": "Daha fazla göster",
@@ -385,5 +407,29 @@
     },
     "receive": "Puan al",
     "slow": "Bu bir dakikaya kadar sürebilir."
+  },
+  "proGift": {
+    "title": "Pro günü hediye et",
+    "sub": "Ayda bir kez bir arkadaşına 24 saatlik 3Speak Pro hediye et.",
+    "to": "Hive hesabı",
+    "send": "Gönder",
+    "confirm": "@{{user}} hesabına 24 saatlik 3Speak Pro hediye edilsin mi? Ayda bir Pro günü hediye edebilirsin.",
+    "confirmYes": "Hediye et",
+    "done": "@{{user}} artık 24 saat boyunca 3Speak Pro",
+    "next": "Sonraki hediyen: {{date}}",
+    "last": "Son hediyen @{{user}} hesabına gitti.",
+    "lastOn": "Son hediyen {{date}} tarihinde @{{user}} hesabına gitti.",
+    "subscriberOnly": "Pro günü hediye etmek, ücretli 3Speak Pro aboneliğiyle gelir.",
+    "errors": {
+      "invalid": "Bir Hive hesap adı gir.",
+      "self": "Kendine Pro günü hediye edemezsin.",
+      "notPro": "Hediyeler 3Speak Pro üyeleri içindir.",
+      "used": "Bu ayın Pro gününü zaten hediye ettin.",
+      "noAccount": "@{{user}} adında bir Hive hesabı yok.",
+      "alreadyPro": "@{{user}} zaten 3Speak Pro kullanıyor.",
+      "banned": "Bu hediye gönderilemiyor.",
+      "unavailable": "Hediyeler şu anda kullanılamıyor. Lütfen daha sonra tekrar dene.",
+      "failed": "Hediye gönderilemedi. Lütfen tekrar dene."
+    }
   }
 }

@@ -121,7 +121,8 @@
       "reset": "रीसेट करें",
       "tryNamed": "{{name}} आज़माएँ",
       "you": "आप"
-    }
+    },
+    "proPrice": "Pro: {{n}}"
   },
   "cosmetics": {
     "color-gold": "सुनहरा",

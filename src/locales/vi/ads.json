@@ -335,7 +335,24 @@
     "pointsPending": "Đang dùng điểm của bạn. Việc này có thể mất một phút.",
     "pointsIneligible": "Hiện không thể quảng bá video này.",
     "pointsTimeout": "Chưa được xác nhận. Hãy kiểm tra điểm của bạn sau vài phút.",
-    "pointsSignInFailed": "Không thể đăng nhập vào điểm 3Speak. Vui lòng thử lại."
+    "pointsSignInFailed": "Không thể đăng nhập vào điểm 3Speak. Vui lòng thử lại.",
+    "free": {
+      "choose": "Cách quảng bá",
+      "title": "Quảng bá miễn phí trong 24 giờ",
+      "sub": "3Speak Pro, mỗi tuần một lần",
+      "paidTitle": "Trả tiền cho quảng bá",
+      "paidSub": "Chọn số ngày rồi thanh toán.",
+      "button": "Quảng bá miễn phí 24 giờ",
+      "note": "Miễn phí với 3Speak Pro: video này được quảng bá trong 24 giờ. Lượt quảng bá miễn phí tiếp theo có sau một tuần.",
+      "next": "Lượt quảng bá Pro miễn phí tiếp theo: {{date}}",
+      "proHint": "3Speak Pro có một lượt quảng bá miễn phí 24 giờ mỗi tuần.",
+      "errors": {
+        "proRequired": "Quảng bá miễn phí đi kèm 3Speak Pro.",
+        "used": "Bạn đã dùng lượt quảng bá miễn phí của tuần này.",
+        "days": "Một lượt quảng bá miễn phí kéo dài 24 giờ.",
+        "unavailable": "Quảng bá miễn phí hiện không khả dụng. Vui lòng thử lại sau."
+      }
+    }
   },
   "wizard": {
     "optionsFailed": "Hiện chúng tôi không thể tải các tùy chọn quảng cáo.",

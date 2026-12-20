@@ -131,5 +131,14 @@
     "title": "Publiek",
     "topCountry": "Topland",
     "topDevice": "Topapparaat"
+  },
+  "csv": {
+    "download": "CSV downloaden",
+    "proOnly": "Statistieken als CSV horen bij 3Speak Pro",
+    "newFollowers": "Nieuwe volgers",
+    "position": "Positie (%)",
+    "seconds": "Tijd (seconden)",
+    "retention": "Kijken nog (%)",
+    "replay": "Vaakst herbekeken (0 tot 1)"
   }
 }

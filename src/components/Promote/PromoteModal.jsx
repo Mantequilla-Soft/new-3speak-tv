@@ -2,14 +2,16 @@ import React, { useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 import { useTranslation, Trans } from 'react-i18next';
 import { toastIn } from '../../utils/toast';
-import { CHECKER_URL, CHECKER_API_KEY, selfPromoEnabledFor } from '../../utils/config';
+import { Link } from 'react-router-dom';
+import { CHECKER_URL, CHECKER_API_KEY, selfPromoEnabledFor, ENABLE_SUBS } from '../../utils/config';
 import { transferWithAioha, isLoggedIn, broadcastWithAioha } from '../../hive-api/aioha';
 import { fetchBalances } from '../../hive-api/api';
 import { useAppStore } from '../../lib/store';
 import { spendPointsAs, walletSigner } from '../../lib/pointsSpend';
-import { pointsApiBase, notifyPointsChanged } from '../../utils/pointsApi';
+import { pointsApiBase, notifyPointsChanged, pointsAuthedFetch } from '../../utils/pointsApi';
+import { proPlansPath } from '../../lib/uploadQuota';
 import { usePointsInfo } from '../Wallet/channelPoints';
-import { formatNumber } from '../../i18n';
+import { formatNumber, formatDate } from '../../i18n';
 import AdWizardModal from './AdWizardModal';
 import { Button, Segmented, Banner } from '../v2/ui';
 import { cx } from '../v2/helpers';
@@ -46,6 +48,29 @@ async function fetchPointsQuote(api, signal) {
 }
 
 /**
+ * 3Speak Pro's free promotion (owner 2026-12-20): one 24-hour promotion a week,
+ * nothing to pay. The checker's GET /points/promote/free answer
+ * `{ pro, available, nextAt, days }`, cleaned, or null when it is not one (an
+ * older checker without the route, which answers 404 and never gets here).
+ */
+export function parseFreePromo(r) {
+  if (!r || typeof r !== 'object' || typeof r.pro !== 'boolean') return null;
+  return {
+    pro: r.pro,
+    available: r.pro && r.available === true,
+    nextAt: Number(r.nextAt) > 0 ? Number(r.nextAt) : null,
+  };
+}
+
+// The checker's codes for a refused free promotion, as the text shown.
+const FREE_ERRORS = {
+  pro_required: 'ads.promote.free.errors.proRequired',
+  free_used: 'ads.promote.free.errors.used',
+  free_days: 'ads.promote.free.errors.days',
+  unavailable: 'ads.promote.free.errors.unavailable',
+};
+
+/**
  * Promote a video by transferring HBD (or the HIVE equivalent) to the promotion
  * account, signed with the user's front-facing wallet via aioha. After the
  * transfer the checker verifies it on-chain and sets `promotedUntil`.
@@ -79,6 +104,12 @@ export default function PromoteModal({ open, onClose, author, permlink, promoted
   // server, its quote route is missing or failed, or points promotion is off.
   const [pointsQuote, setPointsQuote] = useState(null);
   const [pointsSlow, setPointsSlow] = useState(false);
+  // 3Speak Pro's free 24-hour promotion a week (parseFreePromo). null = the
+  // modal exactly as before: signed out, an older checker, any error. When one
+  // is free it is the first choice (`payFree`), the paid form the second.
+  const [freePromo, setFreePromo] = useState(null);
+  const [payFree, setPayFree] = useState(true);
+  const [freeAttempt, setFreeAttempt] = useState(0);
 
   const { user: me, authenticated } = useAppStore();
   const post = usePostThumb(author, permlink, open);
@@ -93,6 +124,9 @@ export default function PromoteModal({ open, onClose, author, permlink, promoted
 
   const activeUntil = freshUntil ? new Date(freshUntil).getTime() : 0;
   const isActive = activeUntil > Date.now();
+  // A Pro member's free promotion this week: picked first, nothing to pay.
+  const freeOffered = !!(freePromo?.pro && freePromo.available);
+  const isFree = freeOffered && payFree;
 
   useEffect(() => {
     if (!open) return;
@@ -140,6 +174,19 @@ export default function PromoteModal({ open, onClose, author, permlink, promoted
       .finally(() => clearTimeout(timer));
     return () => { clearTimeout(timer); ac.abort(); };
   }, [open, me]);
+
+  // Is a free Pro promotion there to use? Asked as the signed-in account (the
+  // session vouch, never a wallet prompt); quietly nothing on any failure.
+  useEffect(() => {
+    setFreePromo(null);
+    if (!open || !me || !authenticated) return undefined;
+    let cancelled = false;
+    withTimeout(pointsAuthedFetch({ user: me, path: '/points/promote/free' }), LOAD_TIMEOUT_MS)
+      .then((r) => { if (!cancelled) setFreePromo(parseFreePromo(r)); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [open, me, authenticated, freeAttempt]);
+  useEffect(() => { if (open) setPayFree(true); }, [open]);
 
   // A points balance that never arrives reads "–", not "…" for good (#580).
   useEffect(() => {
@@ -214,6 +261,61 @@ export default function PromoteModal({ open, onClose, author, permlink, promoted
     }
   };
 
+  // Done on the points server (points or free): its promotedUntil, said and
+  // handed back, then the modal closes.
+  const promoted = async (body) => {
+    let until = body?.promotedUntil || null;
+    if (!until) {
+      // An older server that does not say: ask the checker.
+      const s = await axios.get(`${CHECKER_URL}/promote/status/${author}/${permlink}`, { timeout: LOAD_TIMEOUT_MS }).catch(() => null);
+      until = s?.data?.promotedUntil || null;
+    }
+    if (until && new Date(until).getTime() > Date.now()) {
+      toast.success(t('ads.promote.promotedUntil', { date: new Date(until).toLocaleString() }));
+      onPromoted?.(until);
+    } else {
+      toast.info(t('ads.promote.paymentSentPending'));
+    }
+    onClose?.();
+  };
+
+  // Pro's free promotion: the same signed request as a points promotion (the
+  // spend vouch; nothing is burnt, so no wallet signature is asked for), with
+  // `free: true` for one day. A refusal says why and asks the checker again, so
+  // the modal falls back to the paid form when the free one is gone.
+  const handleFreePromote = async () => {
+    if (!me) { toast.error(t('ads.promote.loginRequired')); return; }
+    setBusy(true);
+    try {
+      const outcome = await spendPointsAs({
+        user: me,
+        path: '/points/promote',
+        body: { author, permlink, days: 1, free: true },
+        sign: walletSigner((ops) => broadcastWithAioha(ops, 'posting')),
+      });
+      if (!outcome.ok) {
+        if (outcome.code === 'session') { toast.error(t('ads.promote.pointsSignInFailed')); return; }
+        if (outcome.code === 'sign' && /cancel|reject|denied/i.test(outcome.message || '')) return;
+        // Switched off on the checker: the free choice goes, the paid form stays.
+        if (outcome.code === 'free_off') {
+          setFreePromo(null);
+          toast.error(outcome.message || t('ads.promote.free.errors.unavailable'));
+          return;
+        }
+        const key = FREE_ERRORS[outcome.code];
+        toast.error(key ? t(key) : outcome.message || t('ads.promote.failed'));
+        if (outcome.code === 'pro_required' || outcome.code === 'free_used') setFreeAttempt((n) => n + 1);
+        return;
+      }
+      await promoted(outcome.body);
+    } catch (err) {
+      const msg = err?.message || t('ads.promote.failed');
+      if (!/cancel|reject|denied/i.test(msg)) toast.error(msg);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   // Points: the points server burns them and extends promotedUntil. It knows
   // who asks from the session vouch (never a wallet prompt); a 428 asks the
   // wallet to sign the burn, a 202 is followed until done.
@@ -242,19 +344,7 @@ export default function PromoteModal({ open, onClose, author, permlink, promoted
       }
 
       notifyPointsChanged();
-      let until = outcome.body?.promotedUntil || null;
-      if (!until) {
-        // An older server that does not say: ask the checker.
-        const s = await axios.get(`${CHECKER_URL}/promote/status/${author}/${permlink}`, { timeout: LOAD_TIMEOUT_MS }).catch(() => null);
-        until = s?.data?.promotedUntil || null;
-      }
-      if (until && new Date(until).getTime() > Date.now()) {
-        toast.success(t('ads.promote.promotedUntil', { date: new Date(until).toLocaleString() }));
-        onPromoted?.(until);
-      } else {
-        toast.info(t('ads.promote.paymentSentPending'));
-      }
-      onClose?.();
+      await promoted(outcome.body);
     } catch (err) {
       const msg = err?.message || t('ads.promote.failed');
       if (!/cancel|reject|denied/i.test(msg)) toast.error(msg);
@@ -270,7 +360,7 @@ export default function PromoteModal({ open, onClose, author, permlink, promoted
     ? (pointsBalance != null ? points(pointsBalance) : pointsSlow ? '–' : '…')
     : walletBalance != null ? `${walletBalance.toFixed(3)} ${currency}` : balanceFailed ? '–' : '…';
   // The HBD price and the wallet balance do not matter to a points payment.
-  const loadFailed = !isPoints && (quoteFailed || (balanceFailed && !balances));
+  const loadFailed = !isFree && !isPoints && (quoteFailed || (balanceFailed && !balances));
   const currencyOptions = [{ value: 'HBD', label: 'HBD' }, { value: 'HIVE', label: 'HIVE' }];
   if (pointsAvailable) currencyOptions.push({ value: POINTS, label: t('ads.promote.pointsOption') });
   const buttonText = busy ? t('common.status.processing')
@@ -288,7 +378,20 @@ export default function PromoteModal({ open, onClose, author, permlink, promoted
       title={t('ads.promote.title')}
       width={420}
       className="promote-v2"
-      footer={mode === 'boost' && !isActive ? (
+      footer={mode === 'boost' && !isActive && isFree ? (
+        <Button
+          variant="primary"
+          size={48}
+          block
+          className="dlg-main"
+          trailing="campaign"
+          onClick={handleFreePromote}
+          disabled={busy}
+          loading={busy}
+        >
+          {busy ? t('common.status.processing') : t('ads.promote.free.button')}
+        </Button>
+      ) : mode === 'boost' && !isActive ? (
         <>
           <div className={cx('dlg-note promote-v2__balance', insufficient && 'is-low')}>
             <span>{t('ads.promote.yourBalance')}: <span className="num">{balanceText}</span></span>
@@ -345,7 +448,39 @@ export default function PromoteModal({ open, onClose, author, permlink, promoted
         />
       )}
 
-      {mode === 'boost' && !isActive && (
+      {/* 3Speak Pro (owner 2026-12-20): the week's free 24-hour promotion as
+          the first choice; once used, when the next one comes; for a free
+          account the checker answered for, one line about it. */}
+      {mode === 'boost' && !isActive && freeOffered && (
+        <div className="promote-v2__modes" role="radiogroup" aria-label={t('ads.promote.free.choose')}>
+          {[
+            { free: true, title: t('ads.promote.free.title'), sub: t('ads.promote.free.sub') },
+            { free: false, title: t('ads.promote.free.paidTitle'), sub: t('ads.promote.free.paidSub') },
+          ].map((o) => (
+            <button key={String(o.free)} type="button" role="radio" aria-checked={payFree === o.free}
+              className={cx('promote-v2__tile', payFree === o.free && 'is-on')} disabled={busy} onClick={() => setPayFree(o.free)}>
+              <b>{o.title}</b>
+              <span>{o.sub}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {mode === 'boost' && !isActive && isFree && (
+        <p className="v2-meta-sm">{t('ads.promote.free.note')}</p>
+      )}
+      {mode === 'boost' && !isActive && freePromo?.pro && !freePromo.available && freePromo.nextAt && (
+        <p className="v2-meta-sm promote-v2__free-next">
+          {t('ads.promote.free.next', { date: formatDate(freePromo.nextAt, { dateStyle: 'medium', timeStyle: 'short' }) })}
+        </p>
+      )}
+      {mode === 'boost' && !isActive && freePromo && !freePromo.pro && ENABLE_SUBS && (
+        <p className="v2-meta-sm promote-v2__free-hint">
+          {t('ads.promote.free.proHint')}{' '}
+          <Link to={proPlansPath(me)} onClick={() => onClose?.()}>{t('uploadLimits.goPro')}</Link>
+        </p>
+      )}
+
+      {mode === 'boost' && !isActive && !isFree && (
         <div className="promote-v2__form">
           <div className="promote-v2__days" role="group" aria-label={t('ads.promote.duration', { count: days }).replace(/<\/?b>/g, '')}>
             {dayTiles.map((d) => {

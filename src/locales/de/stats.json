@@ -131,5 +131,14 @@
     "title": "Publikum",
     "topCountry": "Top-Land",
     "topDevice": "Top-Gerät"
+  },
+  "csv": {
+    "download": "CSV herunterladen",
+    "proOnly": "Statistiken als CSV gibt es mit 3Speak Pro",
+    "newFollowers": "Neue Follower",
+    "position": "Position (%)",
+    "seconds": "Zeit (Sekunden)",
+    "retention": "Schauen noch zu (%)",
+    "replay": "Am häufigsten wiederholt (0 bis 1)"
   }
 }

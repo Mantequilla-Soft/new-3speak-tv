@@ -121,7 +121,8 @@
       "reset": "Sıfırla",
       "tryNamed": "{{name}} dene",
       "you": "Sen"
-    }
+    },
+    "proPrice": "Pro: {{n}}"
   },
   "cosmetics": {
     "color-gold": "Altın",

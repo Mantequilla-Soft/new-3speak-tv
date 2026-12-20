@@ -7,6 +7,7 @@ import { Icon } from '../v2/Icon';
 import { formatNotifTime } from '../../utils/notificationHelpers';
 import { respondToCollab } from '../../lib/collabs';
 import { moneyText } from '../ShareBounty/poolMoney';
+import { proPlansPath } from '../../lib/uploadQuota';
 import { toastIn } from '../../utils/toast';
 import TimelineRow, { RowMeta } from './TimelineRow';
 import './StoryNotifications.scss';
@@ -25,6 +26,9 @@ const TYPES = {
   stream_clips: { icon: 'content_cut', tone: 'accent' },
   // Someone else put HBD on one of your videos for Share & earn; opens the video.
   share_funded: { icon: 'payments', tone: 'accent' },
+  // A 3Speak Pro member gave you a Pro day (checker POST /points/pro/gift);
+  // opens your wallet's Pro panel.
+  pro_gift: { icon: 'redeem', tone: 'accent' },
 };
 
 function message(n, t) {
@@ -36,6 +40,7 @@ function message(n, t) {
       ? t('streamClips.notif.host', { count: n.count || 1 })
       : t('streamClips.notif.clipper', { user: n.actor, count: n.count || 1 });
   }
+  if (n.type === 'pro_gift') return t('social.notifs.proGift', { user: n.actor });
   if (n.type === 'share_funded') {
     return t('shareEarn.notif.fundedOf', { user: n.actor, amount: moneyText(t, n.amount, n.symbol || 'HBD') });
   }
@@ -88,9 +93,12 @@ export default function CheckerRow({ item: n, user, onOpen, variant = 'section' 
   const navigate = useNavigate();
   const kind = TYPES[n.type] || { icon: 'notifications', tone: 'muted' };
 
+  // A Pro day gift opens the receiver's own Pro panel (/wallet/<user>#pro).
+  const viewer = user ?? n._viewer;
+  const target = n.type === 'pro_gift' && viewer ? proPlansPath(viewer) : n.url;
   const open = () => {
     onOpen?.();
-    if (n.url) navigate(n.url);
+    if (target) navigate(target);
   };
   const imgClass = variant === 'bell' ? 'notif-avatar' : variant === 'page' ? 'notifications-avatar' : 'podcast-notif-cover';
   // The page's Hive rows show the Pro badge on their avatars; the bell's and the
@@ -109,7 +117,7 @@ export default function CheckerRow({ item: n, user, onOpen, variant = 'section' 
       unseen={!n.seen}
       onOpen={open}
       media={variant === 'section' ? <span className="podcast-notif-art">{avatar}{chip}</span> : <>{avatar}{chip}</>}
-      msg={<><b>{message(n, t)}</b>{n.title ? `: ${n.title}` : ''}</>}
+      msg={<><b>{message(n, t)}</b>{n.title && n.type !== 'pro_gift' ? `: ${n.title}` : ''}</>}
       meta={<RowMeta variant={variant} label={t('social.notifs.heading')} time={formatNotifTime(n.at)}>{liveTag}</RowMeta>}
       extra={n.type === 'collab_invite' ? <CollabActions n={n} user={user ?? n._viewer} /> : null}
     />

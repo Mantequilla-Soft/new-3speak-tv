@@ -5,7 +5,8 @@ import { Banner, Button, Icon, Progress, Segmented } from "../components/v2/ui";
 import { useAppStore } from "../lib/store";
 import { toastIn } from "../utils/toast";
 import { BatchForm, BatchStatus } from "./ImportBatch";
-import { SHORTS_MAX_DURATION_SEC, ENABLE_SUBS } from "../utils/config";
+import { shortsMaxDurationSec, ENABLE_SUBS } from "../utils/config";
+import { usePremiumStatus } from "../hooks/usePremiumStatus";
 import {
   IMPORT_MODE_PLATFORMS, getImportStatus, listChannelVideos, listTikTokVideos, listInstagramVideos, listPlatformVideos, resolveImportUrl, getImportBatches, startImportJob, getImportJob, cancelImportJob,
   downloadImportFile, fetchThumbnailDataUrl, handOffToStudio, youtubeStudioUrl, fmtDuration, refreshImportLists,
@@ -72,8 +73,11 @@ export default function YoutubeImportPage() {
   const [searchParams] = useSearchParams();
   const mode = ['shorts', 'videos', 'audio'].includes(searchParams.get('mode')) ? searchParams.get('mode') : null;
   const types = useMemo(() => (mode === 'shorts' ? ['shorts'] : mode === 'videos' ? ['videos', 'live'] : TYPES), [mode]);
-  const shortMinutes = Math.round(SHORTS_MAX_DURATION_SEC / 60);
   const { user, authenticated } = useAppStore();
+  // Shorts: 2 minutes, 3 for Pro (utils/config.js shortsMaxDurationSec; a Pro
+  // status still loading counts as free).
+  const shortsCap = shortsMaxDurationSec(usePremiumStatus(user)?.premium === true);
+  const shortMinutes = Math.round(shortsCap / 60);
 
   const [status, setStatus] = useState(null);
   const [statusError, setStatusError] = useState('');
@@ -401,21 +405,21 @@ export default function YoutubeImportPage() {
     const duration = media?.duration || video.duration || 0;
     // Short mode: a TikTok only reveals its length once downloaded. Too long for a
     // Short means stop here rather than quietly turning it into a regular video.
-    if (mode === 'shorts' && duration > SHORTS_MAX_DURATION_SEC) {
+    if (mode === 'shorts' && duration > shortsCap) {
       setFailure({ message: t('ytimport.errors.tooLongForShort', { minutes: shortMinutes }), code: 'too_long_short' });
       setPhase('failed');
       return;
     }
     const asShort = mode === 'shorts' ? true
       : mode === 'videos' ? false
-        : portrait && (duration > 0 ? duration <= SHORTS_MAX_DURATION_SEC : video.platform !== 'youtube');
+        : portrait && (duration > 0 ? duration <= shortsCap : video.platform !== 'youtube');
     // Short thumbnails come as 16:9 frames (YouTube) or ship with the file; a
     // portrait Short keeps the frames the studio grabs from the file instead.
     const thumb = asShort ? null : await fetchThumbnailDataUrl(video);
     setPicked((list) => list.filter((x) => x.id !== video.id));
     handOffToStudio(file, video, thumb, asShort ? 'shorts' : 'longform');
     navigate(asShort ? '/embed-studio?from=shorts' : '/embed-studio');
-  }, [navigate, mode, shortMinutes, t, user]);
+  }, [navigate, mode, shortsCap, shortMinutes, t, user]);
 
   // The counter an import of `video` uses up, as decided before it is downloaded
   // (the studio checks again with the real file).
@@ -503,7 +507,7 @@ export default function YoutubeImportPage() {
       const max = v.platform === 'rss' ? status?.limits?.podcastMaxDurationS : status?.limits?.maxDurationS;
       return max ? Math.round(max / 60) : null;
     }
-    if (mode === 'shorts' && v.duration > SHORTS_MAX_DURATION_SEC) return shortMinutes;
+    if (mode === 'shorts' && v.duration > shortsCap) return shortMinutes;
     return null;
   };
 

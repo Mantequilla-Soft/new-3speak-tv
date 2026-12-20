@@ -128,5 +128,14 @@
     "title": "Penonton",
     "topCountry": "Negara teratas",
     "topDevice": "Perangkat teratas"
+  },
+  "csv": {
+    "download": "Unduh CSV",
+    "proOnly": "Statistik sebagai CSV termasuk dalam 3Speak Pro",
+    "newFollowers": "Pengikut baru",
+    "position": "Posisi (%)",
+    "seconds": "Waktu (detik)",
+    "retention": "Masih menonton (%)",
+    "replay": "Paling sering diputar ulang (0 sampai 1)"
   }
 }

@@ -11,13 +11,16 @@ import './ProCompareTable.scss';
  * in place of the SDK's perk tabs, a table with a row per perk and what each
  * tier gets. The rows and where each one is enforced: ./proCompare.js.
  *
- * The three groups (General, Uploads, Live streaming) are tabs over the table,
- * each counting its perks; General is open first (owner 2026-12-20: tabs, not
- * collapsible headers).
+ * The four groups (General, Uploads, Live streaming, Points) are tabs over the
+ * table, each counting its perks; General is open first (owner 2026-12-20: tabs,
+ * not collapsible headers).
+ *
+ * `askBot`: the Speaky AI row (the bot is on). `narrate`: the Blog to podcast
+ * rows (/narrate is open to this viewer, utils/config.js narrationEnabledFor).
  */
-export default function ProCompareTable({ askBot = false }) {
+export default function ProCompareTable({ askBot = false, narrate = false }) {
   const { t } = useTranslation();
-  const groups = proCompareGroups({ askBot });
+  const groups = proCompareGroups({ askBot, narrate });
   const [active, setActive] = useState(groups[0].id);
   const group = groups.find((g) => g.id === active) || groups[0];
   const groupName = (g) => t(`wallet.proCompare.groups.${g.id}`);

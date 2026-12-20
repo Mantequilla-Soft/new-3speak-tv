@@ -73,7 +73,8 @@
     "groups": {
       "general": "通用",
       "uploads": "上传",
-      "live": "直播"
+      "live": "直播",
+      "points": "积分"
     },
     "rows": {
       "noAds": "无广告",
@@ -97,7 +98,20 @@
       "obs": "用 OBS 直播",
       "quality": "直播画质",
       "noWatermark": "无水印",
-      "captions": "直播字幕"
+      "captions": "直播字幕",
+      "upNextOwn": "你视频的接下来播放：优先你的视频",
+      "embedNoLogo": "嵌入时不显示 3Speak 标志",
+      "statsCsv": "观看次数和留存导出为 CSV",
+      "giftDay": "送朋友一天 Pro",
+      "shortLength": "短视频时长",
+      "editorDrafts": "编辑器保存的草稿",
+      "draftDays": "草稿保留",
+      "narrateTime": "每天帖子朗读时长",
+      "narrateVoices": "朗读声音",
+      "narrateMusic": "朗读：歌曲和你自己的音乐",
+      "pointsBonus": "所得积分加成",
+      "freePromo": "免费推广 24 小时",
+      "shopDiscount": "商店徽章和头像框折扣"
     },
     "values": {
       "percent": "{{n}}%",
@@ -111,7 +125,13 @@
       "fastestFirst": "最快优先",
       "wholeStream": "整场直播",
       "medium": "中",
-      "high": "高"
+      "high": "高",
+      "perMonth": "每月 {{n}} 次",
+      "perWeek": "每周 {{n}} 次",
+      "plusPercent": "+{{n}}%",
+      "percentOff": "减 {{n}}%",
+      "days_other": "{{count}} 天",
+      "all": "全部"
     }
   },
   "coins": {
@@ -303,7 +323,8 @@
       "memberJoined": "加入了 @{{user}}",
       "postUnlocked": "解锁了 @{{user}} 的视频",
       "playlistBought": "购买了播放列表",
-      "membersCollected": "会员续费已支付"
+      "membersCollected": "会员续费已支付",
+      "proBonus": "Pro +{{n}}%"
     },
     "empty": "暂无积分变动。",
     "more": "显示更多",
@@ -383,5 +404,29 @@
     },
     "receive": "接收积分",
     "slow": "这可能需要最多一分钟。"
+  },
+  "proGift": {
+    "title": "赠送一天 Pro",
+    "sub": "每月一次，送朋友 24 小时的 3Speak Pro。",
+    "to": "Hive 账户",
+    "send": "发送",
+    "confirm": "要送 @{{user}} 24 小时的 3Speak Pro 吗？你每月可以赠送一天 Pro。",
+    "confirmYes": "赠送",
+    "done": "@{{user}} 已获得 24 小时的 3Speak Pro",
+    "next": "下次可赠送：{{date}}",
+    "last": "你上次的礼物送给了 @{{user}}。",
+    "lastOn": "你上次的礼物于 {{date}} 送给了 @{{user}}。",
+    "subscriberOnly": "赠送一天 Pro 是付费 3Speak Pro 订阅的权益。",
+    "errors": {
+      "invalid": "请输入 Hive 账户名。",
+      "self": "不能把 Pro 天数送给自己。",
+      "notPro": "赠送功能仅限 3Speak Pro 会员。",
+      "used": "你本月已经赠送过一天 Pro。",
+      "noAccount": "Hive 账户 @{{user}} 不存在。",
+      "alreadyPro": "@{{user}} 已经有 3Speak Pro。",
+      "banned": "这份礼物无法发送。",
+      "unavailable": "暂时无法赠送。请稍后再试。",
+      "failed": "礼物未能送出。请重试。"
+    }
   }
 }

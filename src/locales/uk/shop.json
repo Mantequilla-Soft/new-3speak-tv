@@ -121,7 +121,8 @@
       "reset": "Скинути",
       "tryNamed": "Приміряти {{name}}",
       "you": "Ви"
-    }
+    },
+    "proPrice": "Pro: {{n}}"
   },
   "cosmetics": {
     "color-gold": "Золотий",

@@ -273,7 +273,8 @@
       "video": "Chagua video",
       "short": "Chagua Short",
       "story": "Chagua Hadithi"
-    }
+    },
+    "shortProHint": "Ukiwa na 3Speak Pro, Shorts zinaweza kuwa hadi {{max}}."
   },
   "details": {
     "guests": {

@@ -9,17 +9,31 @@
 
   &__title { @include v2.text(title-sm); margin: 0 0 12px; }
 
-  // General | Uploads | Live streaming, each with its perk count, over the
-  // table (owner 2026-12-20). The three share the width; on a narrow screen
-  // the track scrolls instead of squeezing.
+  // General | Uploads | Live streaming | Points, each with its perk count,
+  // over the table (owner 2026-12-20). The four share the width; on a narrow
+  // screen the track scrolls instead of squeezing.
   &__tabs.v2-seg {
     display: flex;
     margin-bottom: 8px;
     .v2-seg__opt { flex: 1 0 auto; padding: 0 10px; }
     .v2-seg__n { @include v2.mono(10, 700); }
-    // Phones: no icons, so all three names fit without scrolling.
+    // Phones: no icons, and two by two, so all four fit a 360 px screen in
+    // every language ("Transmisión en directo" alone is wider than a quarter);
+    // a long name wraps inside its half instead of scrolling.
     @include v2.mobile {
-      .v2-seg__opt { padding: 0 8px; gap: 4px; }
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      overflow: visible;
+      .v2-seg__opt {
+        min-width: 0;
+        height: auto;
+        min-height: 32px;
+        padding: 4px 8px;
+        gap: 4px;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.2;
+      }
       .v2-seg__opt > .material-symbols-rounded { display: none; }
     }
   }

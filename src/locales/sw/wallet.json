@@ -73,7 +73,8 @@
     "groups": {
       "general": "Jumla",
       "uploads": "Upakiaji",
-      "live": "Mitiririko mubashara"
+      "live": "Mitiririko mubashara",
+      "points": "Pointi"
     },
     "rows": {
       "noAds": "Bila matangazo",
@@ -97,7 +98,20 @@
       "obs": "Tiririsha kutoka OBS",
       "quality": "Ubora wa mtiririko",
       "noWatermark": "Bila alama ya maji",
-      "captions": "Manukuu mubashara"
+      "captions": "Manukuu mubashara",
+      "upNextOwn": "Inayofuata kwenye video zako: zako kwanza",
+      "embedNoLogo": "Upachikaji bila nembo ya 3Speak",
+      "statsCsv": "Utazamaji na uhifadhi kama CSV",
+      "giftDay": "Mpe rafiki zawadi ya siku ya Pro",
+      "shortLength": "Urefu wa Short",
+      "editorDrafts": "Rasimu zilizohifadhiwa kwenye kihariri",
+      "draftDays": "Rasimu huhifadhiwa kwa",
+      "narrateTime": "Usomaji wa machapisho kwa siku",
+      "narrateVoices": "Sauti za usomaji",
+      "narrateMusic": "Usomaji: nyimbo na muziki wako mwenyewe",
+      "pointsBonus": "Bonasi kwenye pointi unazopata",
+      "freePromo": "Utangazaji wa bure wa saa 24",
+      "shopDiscount": "Punguzo la beji na fremu dukani"
     },
     "values": {
       "percent": "{{n}}%",
@@ -112,7 +126,14 @@
       "fastestFirst": "Zenye kasi zaidi kwanza",
       "wholeStream": "Mtiririko wote",
       "medium": "Wastani",
-      "high": "Juu"
+      "high": "Juu",
+      "perMonth": "{{n}} kwa mwezi",
+      "perWeek": "{{n}} kwa wiki",
+      "plusPercent": "+{{n}}%",
+      "percentOff": "Punguzo la {{n}}%",
+      "days_one": "Siku {{count}}",
+      "days_other": "Siku {{count}}",
+      "all": "Zote"
     }
   },
   "coins": {
@@ -305,7 +326,8 @@
       "memberJoined": "Umejiunga na @{{user}}",
       "postUnlocked": "Umefungua video ya @{{user}}",
       "playlistBought": "Umenunua orodha ya kucheza",
-      "membersCollected": "Malipo ya kusasisha uanachama yamelipwa"
+      "membersCollected": "Malipo ya kusasisha uanachama yamelipwa",
+      "proBonus": "Pro +{{n}}%"
     },
     "empty": "Bado hakuna miamala ya pointi.",
     "more": "Onyesha zaidi",
@@ -385,5 +407,29 @@
     },
     "receive": "Pokea pointi",
     "slow": "Hii inaweza kuchukua hadi dakika moja."
+  },
+  "proGift": {
+    "title": "Toa zawadi ya siku ya Pro",
+    "sub": "Mara moja kwa mwezi, mpe rafiki saa 24 za 3Speak Pro.",
+    "to": "Akaunti ya Hive",
+    "send": "Tuma",
+    "confirm": "Umpe @{{user}} saa 24 za 3Speak Pro? Unaweza kutoa siku moja ya Pro kila mwezi.",
+    "confirmYes": "Toa zawadi",
+    "done": "@{{user}} ana 3Speak Pro kwa saa 24",
+    "next": "Zawadi yako inayofuata: {{date}}",
+    "last": "Zawadi yako ya mwisho ilienda kwa @{{user}}.",
+    "lastOn": "Zawadi yako ya mwisho ilienda kwa @{{user}} tarehe {{date}}.",
+    "subscriberOnly": "Kutoa siku ya Pro huja na usajili wa kulipia wa 3Speak Pro.",
+    "errors": {
+      "invalid": "Weka jina la akaunti ya Hive.",
+      "self": "Huwezi kujipa siku ya Pro mwenyewe.",
+      "notPro": "Zawadi ni za wanachama wa 3Speak Pro.",
+      "used": "Tayari umetoa siku ya Pro ya mwezi huu.",
+      "noAccount": "Hakuna akaunti ya Hive @{{user}}.",
+      "alreadyPro": "@{{user}} tayari ana 3Speak Pro.",
+      "banned": "Zawadi hii haiwezi kutumwa.",
+      "unavailable": "Zawadi hazipatikani kwa sasa. Tafadhali jaribu tena baadaye.",
+      "failed": "Zawadi haikutumwa. Tafadhali jaribu tena."
+    }
   }
 }

@@ -128,5 +128,14 @@
     "title": "Khán giả",
     "topCountry": "Quốc gia hàng đầu",
     "topDevice": "Thiết bị hàng đầu"
+  },
+  "csv": {
+    "download": "Tải CSV",
+    "proOnly": "Thống kê dạng CSV đi kèm 3Speak Pro",
+    "newFollowers": "Người theo dõi mới",
+    "position": "Vị trí (%)",
+    "seconds": "Thời gian (giây)",
+    "retention": "Vẫn đang xem (%)",
+    "replay": "Được xem lại nhiều nhất (0 đến 1)"
   }
 }

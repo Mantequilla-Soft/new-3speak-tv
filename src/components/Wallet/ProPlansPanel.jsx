@@ -12,7 +12,9 @@ import { useHangout } from '../../context/HangoutContext';
 import aioha, { broadcastWithAioha, getOperationUser } from '../../hive-api/aioha';
 import { defaultEndpoint } from '../../utils/hangoutsEndpoints';
 import { useAskBotStatus } from '../../lib/askBot';
+import { narrationEnabledFor } from '../../utils/config';
 import ProCompareTable from './ProCompareTable';
+import ProGiftCard from './ProGiftCard';
 
 // Every toast from this module is headed "Wallet"; the message becomes the
 // line under it. See utils/toast.js.
@@ -77,12 +79,17 @@ export default function ProPlansPanel() {
       onRequestAuth={() => retryLogin(user)}
       pro={pro}
     >
-      <ProPlans
-        benefits={NO_SDK_PERKS}
-        onSelectUser={(u) => navigate(`/@${u}`)}
-        onNotify={(kind, message) => (kind === 'success' ? toast.success(message) : toast.error(message))}
-      />
-      <ProCompareTable askBot={askBotOn} />
+      {/* The plans card, and under it a Pro member's monthly gift of a Pro day
+          (ProGiftCard, nothing for anyone else); the table beside them. */}
+      <div className="wallet-v2__pro-col">
+        <ProPlans
+          benefits={NO_SDK_PERKS}
+          onSelectUser={(u) => navigate(`/@${u}`)}
+          onNotify={(kind, message) => (kind === 'success' ? toast.success(message) : toast.error(message))}
+        />
+        <ProGiftCard user={user} />
+      </div>
+      <ProCompareTable askBot={askBotOn} narrate={narrationEnabledFor(user)} />
     </HangoutsProvider>
   );
 }

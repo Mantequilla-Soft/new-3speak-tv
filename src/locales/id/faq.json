@@ -52,7 +52,8 @@
     },
     "formats": {
       "q": "Apa yang bisa aku unggah, dan seberapa besar file-nya?",
-      "a": "Video dalam format MP4, MOV, AVI, atau WMV, maksimal 5 GB per video. Video vertikal hingga {{shortMinutes}} menit bisa diterbitkan sebagai <b>Shorts</b>, yang muncul di feed geser. Kamu juga bisa menerbitkan musik, audio, dan podcast. Semuanya dimulai dari tombol <b>Buat</b> di bagian atas."
+      "a": "Video dalam format MP4, MOV, AVI, atau WMV, maksimal 5 GB per video. Video vertikal hingga {{shortMinutes}} menit bisa diterbitkan sebagai <b>Shorts</b>, yang muncul di feed geser. Kamu juga bisa menerbitkan musik, audio, dan podcast. Semuanya dimulai dari tombol <b>Buat</b> di bagian atas.",
+      "aPro": "Video dalam format MP4, MOV, AVI, atau WMV, maksimal 5 GB per video. Video vertikal hingga {{shortMinutes}} menit bisa diterbitkan sebagai <b>Shorts</b>, yang muncul di feed geser. Dengan 3Speak Pro, Shorts bisa sampai {{proShortMinutes}} menit. Kamu juga bisa menerbitkan musik, audio, dan podcast. Semuanya dimulai dari tombol <b>Buat</b> di bagian atas."
     },
     "import": {
       "q": "Bisakah aku mengimpor video YouTube atau TikTok-ku?",

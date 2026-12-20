@@ -73,7 +73,8 @@
     "groups": {
       "general": "Umum",
       "uploads": "Unggahan",
-      "live": "Siaran langsung"
+      "live": "Siaran langsung",
+      "points": "Poin"
     },
     "rows": {
       "noAds": "Tanpa iklan",
@@ -97,7 +98,20 @@
       "obs": "Siaran dari OBS",
       "quality": "Kualitas siaran",
       "noWatermark": "Tanpa watermark",
-      "captions": "Teks langsung"
+      "captions": "Teks langsung",
+      "upNextOwn": "Berikutnya di videomu: videomu dulu",
+      "embedNoLogo": "Sematan tanpa logo 3Speak",
+      "statsCsv": "Penayangan dan retensi sebagai CSV",
+      "giftDay": "Hadiahkan sehari Pro untuk teman",
+      "shortLength": "Durasi Short",
+      "editorDrafts": "Draf editor tersimpan",
+      "draftDays": "Draf disimpan selama",
+      "narrateTime": "Narasi postingan per hari",
+      "narrateVoices": "Suara narasi",
+      "narrateMusic": "Narasi: lagu dan musikmu sendiri",
+      "pointsBonus": "Bonus untuk poin yang kamu dapat",
+      "freePromo": "Promosi gratis 24 jam",
+      "shopDiscount": "Diskon lencana dan bingkai di toko"
     },
     "values": {
       "percent": "{{n}}%",
@@ -111,7 +125,13 @@
       "fastestFirst": "Tercepat dulu",
       "wholeStream": "Seluruh siaran",
       "medium": "Sedang",
-      "high": "Tinggi"
+      "high": "Tinggi",
+      "perMonth": "{{n}} per bulan",
+      "perWeek": "{{n}} per minggu",
+      "plusPercent": "+{{n}}%",
+      "percentOff": "Diskon {{n}}%",
+      "days_other": "{{count}} hari",
+      "all": "Semua"
     }
   },
   "coins": {
@@ -303,7 +323,8 @@
       "memberJoined": "Bergabung dengan @{{user}}",
       "postUnlocked": "Membuka video dari @{{user}}",
       "playlistBought": "Membeli playlist",
-      "membersCollected": "Perpanjangan anggota dibayarkan"
+      "membersCollected": "Perpanjangan anggota dibayarkan",
+      "proBonus": "Pro +{{n}}%"
     },
     "empty": "Belum ada pergerakan poin.",
     "more": "Tampilkan lebih banyak",
@@ -383,5 +404,29 @@
     },
     "receive": "Terima poin",
     "slow": "Ini bisa memakan waktu hingga satu menit."
+  },
+  "proGift": {
+    "title": "Hadiahkan sehari Pro",
+    "sub": "Sebulan sekali, beri temanmu 24 jam 3Speak Pro.",
+    "to": "Akun Hive",
+    "send": "Kirim",
+    "confirm": "Beri @{{user}} 24 jam 3Speak Pro? Kamu bisa menghadiahkan sehari Pro setiap bulan.",
+    "confirmYes": "Hadiahkan",
+    "done": "@{{user}} punya 3Speak Pro selama 24 jam",
+    "next": "Hadiah berikutnya: {{date}}",
+    "last": "Hadiah terakhirmu untuk @{{user}}.",
+    "lastOn": "Hadiah terakhirmu untuk @{{user}} pada {{date}}.",
+    "subscriberOnly": "Menghadiahkan sehari Pro termasuk dalam langganan berbayar 3Speak Pro.",
+    "errors": {
+      "invalid": "Masukkan nama akun Hive.",
+      "self": "Kamu tidak bisa menghadiahkan sehari Pro untuk dirimu sendiri.",
+      "notPro": "Hadiah hanya untuk anggota 3Speak Pro.",
+      "used": "Kamu sudah menghadiahkan sehari Pro bulan ini.",
+      "noAccount": "Tidak ada akun Hive @{{user}}.",
+      "alreadyPro": "@{{user}} sudah punya 3Speak Pro.",
+      "banned": "Hadiah ini tidak bisa dikirim.",
+      "unavailable": "Hadiah sedang tidak tersedia. Coba lagi nanti.",
+      "failed": "Hadiah gagal dikirim. Coba lagi."
+    }
   }
 }

@@ -52,7 +52,8 @@
     },
     "formats": {
       "q": "Ninaweza kupakia nini, na faili zinaweza kuwa kubwa kiasi gani?",
-      "a": "Video za MP4, MOV, AVI au WMV, hadi GB 5 kila moja. Video za wima za hadi dakika {{shortMinutes}} zinaweza kuchapishwa kama <b>Shorts</b>, zinazoonekana kwenye mlisho wa kutelezesha. Unaweza pia kuchapisha muziki, sauti na podikasti. Kila kitu huanzia kwenye kitufe cha <b>Unda</b> juu."
+      "a": "Video za MP4, MOV, AVI au WMV, hadi GB 5 kila moja. Video za wima za hadi dakika {{shortMinutes}} zinaweza kuchapishwa kama <b>Shorts</b>, zinazoonekana kwenye mlisho wa kutelezesha. Unaweza pia kuchapisha muziki, sauti na podikasti. Kila kitu huanzia kwenye kitufe cha <b>Unda</b> juu.",
+      "aPro": "Video za MP4, MOV, AVI au WMV, hadi GB 5 kila moja. Video za wima za hadi dakika {{shortMinutes}} zinaweza kuchapishwa kama <b>Shorts</b>, zinazoonekana kwenye mlisho wa kutelezesha. Ukiwa na 3Speak Pro, Shorts zinaweza kuwa hadi dakika {{proShortMinutes}}. Unaweza pia kuchapisha muziki, sauti na podikasti. Kila kitu huanzia kwenye kitufe cha <b>Unda</b> juu."
     },
     "import": {
       "q": "Je, ninaweza kuleta video zangu za YouTube au TikTok?",

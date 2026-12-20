@@ -128,5 +128,14 @@
     "title": "시청자",
     "topCountry": "상위 국가",
     "topDevice": "상위 기기"
+  },
+  "csv": {
+    "download": "CSV 다운로드",
+    "proOnly": "CSV 통계는 3Speak Pro에 포함돼요",
+    "newFollowers": "새 팔로워",
+    "position": "위치(%)",
+    "seconds": "시간(초)",
+    "retention": "계속 시청 중(%)",
+    "replay": "가장 많이 다시 본 구간(0~1)"
   }
 }

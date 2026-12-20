@@ -52,7 +52,8 @@
     },
     "formats": {
       "q": "Neler yükleyebilirim, dosyalar ne kadar büyük olabilir?",
-      "a": "MP4, MOV, AVI veya WMV biçiminde, her biri en fazla 5 GB olan videolar. {{shortMinutes}} dakikaya kadar olan dikey videolar, kaydırmalı akışta görünen <b>Shorts</b> olarak yayınlanabilir. Müzik, ses ve podcast de yayınlayabilirsin. Her şey üstteki <b>Oluştur</b> düğmesinden başlar."
+      "a": "MP4, MOV, AVI veya WMV biçiminde, her biri en fazla 5 GB olan videolar. {{shortMinutes}} dakikaya kadar olan dikey videolar, kaydırmalı akışta görünen <b>Shorts</b> olarak yayınlanabilir. Müzik, ses ve podcast de yayınlayabilirsin. Her şey üstteki <b>Oluştur</b> düğmesinden başlar.",
+      "aPro": "MP4, MOV, AVI veya WMV biçiminde, her biri en fazla 5 GB olan videolar. {{shortMinutes}} dakikaya kadar olan dikey videolar, kaydırmalı akışta görünen <b>Shorts</b> olarak yayınlanabilir. 3Speak Pro ile Shorts {{proShortMinutes}} dakikaya kadar olabilir. Müzik, ses ve podcast de yayınlayabilirsin. Her şey üstteki <b>Oluştur</b> düğmesinden başlar."
     },
     "import": {
       "q": "YouTube veya TikTok videolarımı içe aktarabilir miyim?",

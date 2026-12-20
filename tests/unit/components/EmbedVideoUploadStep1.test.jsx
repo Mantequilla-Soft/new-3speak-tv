@@ -36,7 +36,12 @@ vi.mock('../../../src/hooks/useUploadQuota', () => ({ default: () => m.quota, us
 vi.mock('../../../src/hooks/usePublishQuota', () => ({
   default: (opts) => { m.publishAsked?.(opts); return { ready: true, quota: m.publish?.[opts.kind] ?? null, blocked: !!m.publish?.[opts.kind] } },
 }))
-vi.mock('../../../src/utils/config', async (importOriginal) => ({ ...(await importOriginal()), ENABLE_SUBS: true, FEATURE_EDITOR: true }))
+// Pro Shorts are switched on here (3 minutes): off by default until the encoder
+// takes longer Shorts (utils/config.js SHORTS_PRO_LONGER).
+vi.mock('../../../src/utils/config', async (importOriginal) => {
+  vi.stubEnv('VITE_SHORTS_PRO_MAX_DURATION_SEC', '180')
+  return { ...(await importOriginal()), ENABLE_SUBS: true, FEATURE_EDITOR: true }
+})
 vi.mock('../../../src/hooks/usePremiumStatus', () => ({ usePremiumStatus: () => m.premium }))
 vi.mock('ldrs/react', () => ({ TailChase: () => <span role="status">Working</span> }))
 // 🗜️ "Make it smaller" opens Simple Encode in a popup through this client, steered per test
@@ -383,6 +388,65 @@ describe('upload step 1: shorts and stories', () => {
     await user.click(typeTile('Story \\(24h\\)'))
     await waitFor(() => expect(toastMessages(toast.error)[0]).toMatch(/^Shorts must be .* or less\./))
     expect(screen.getByTestId('location')).toHaveTextContent(/^\/embed-studio\?from=video$/)
+  })
+})
+
+describe('upload step 1: longer Shorts for 3Speak Pro', () => {
+  // 2 minutes free, 3 for Pro (utils/config.js shortsMaxDurationSec, owner 2026-12-20).
+  beforeEach(() => { m.route = SHORTS })
+  const refusal = () => document.querySelector('.upload-check.is-error')
+
+  it('Pro takes a vertical Short of 2 to 3 minutes, and the hint says 3 minutes', async () => {
+    m.premium = { premium: true }
+    m.meta = { duration: 150, width: 1080, height: 1920 }
+    const { user } = mount()
+    await ready()
+    expect(screen.getByText(/Shorts must be under 3 minutes and recorded vertically/)).toBeInTheDocument()
+    await user.upload(input(), video())
+    await screen.findByText('Video selected')
+    expect(m.calls.setVideoMode).toHaveBeenCalledWith('shorts')
+    expect(toastMessages(toast.error)).toEqual([])
+  })
+
+  it('a free account is told the Short is too long, and that Pro takes up to 3 minutes', async () => {
+    m.meta = { duration: 150, width: 1080, height: 1920 }
+    const { user } = mount()
+    await ready()
+    expect(screen.getByText(/Shorts must be under 2 minutes and recorded vertically/)).toBeInTheDocument()
+    await user.upload(input(), video())
+    await waitFor(() => expect(toastMessages(toast.error)).toEqual(['Shorts must be 2 minutes or less. Your video is 150s.']))
+    // The toast's button opens the Pro plans.
+    const [, opts] = toast.error.mock.calls[0]
+    expect(opts.action.label).toBe('Get 3Speak Pro')
+    act(() => opts.action.onClick())
+    expect(screen.getByTestId('location')).toHaveTextContent('/wallet/uploader')
+    expect(m.calls.setVideoFile).not.toHaveBeenCalled()
+  })
+
+  it('the refusal under the picker names the Pro length, with the way to the plans', async () => {
+    m.meta = { duration: 150, width: 1080, height: 1920 }
+    const { user } = mount()
+    await ready()
+    await user.upload(input(), video())
+    await waitFor(() => expect(refusal()).not.toBeNull())
+    expect(refusal()).toHaveTextContent('Shorts must be 2 minutes or less. Your video is 150s. With 3Speak Pro, Shorts can be up to 3 minutes.')
+    expect(within(refusal()).getByRole('link', { name: 'Get 3Speak Pro' })).toHaveAttribute('href', '/wallet/uploader#pro')
+  })
+
+  it('no Pro hint when Pro would not take it either, or the status is still loading', async () => {
+    for (const [premium, duration, max] of [[{ premium: false }, 600, '2 minutes'], [{ premium: true }, 200, '3 minutes'], [{}, 150, '2 minutes']]) {
+      m.premium = premium
+      m.meta = { duration, width: 1080, height: 1920 }
+      toast.error.mockClear()
+      const { user, unmount } = mount()
+      await ready()
+      await user.upload(input(), video())
+      await waitFor(() => expect(toastMessages(toast.error)).toEqual([`Shorts must be ${max} or less. Your video is ${duration}s.`]))
+      expect(toast.error.mock.calls[0][1]?.action).toBeUndefined()
+      expect(refusal()).not.toHaveTextContent(/With 3Speak Pro/)
+      expect(within(refusal()).queryByRole('link')).toBeNull()
+      unmount()
+    }
   })
 })
 

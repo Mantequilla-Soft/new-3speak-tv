@@ -273,7 +273,8 @@
       "video": "Chọn video",
       "short": "Chọn Shorts",
       "story": "Chọn Tin"
-    }
+    },
+    "shortProHint": "Với 3Speak Pro, Shorts có thể dài tối đa {{max}}."
   },
   "details": {
     "guests": {

@@ -137,5 +137,14 @@
     "title": "Widownia",
     "topCountry": "Główny kraj",
     "topDevice": "Główne urządzenie"
+  },
+  "csv": {
+    "download": "Pobierz CSV",
+    "proOnly": "Statystyki w CSV są częścią 3Speak Pro",
+    "newFollowers": "Nowi obserwujący",
+    "position": "Pozycja (%)",
+    "seconds": "Czas (sekundy)",
+    "retention": "Nadal oglądają (%)",
+    "replay": "Najczęściej odtwarzane ponownie (0 do 1)"
   }
 }

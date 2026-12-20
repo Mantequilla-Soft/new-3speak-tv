@@ -73,7 +73,8 @@
     "groups": {
       "general": "일반",
       "uploads": "업로드",
-      "live": "라이브 방송"
+      "live": "라이브 방송",
+      "points": "포인트"
     },
     "rows": {
       "noAds": "광고 없음",
@@ -97,7 +98,20 @@
       "obs": "OBS로 방송",
       "quality": "방송 화질",
       "noWatermark": "워터마크 없음",
-      "captions": "실시간 자막"
+      "captions": "실시간 자막",
+      "upNextOwn": "내 동영상의 다음 동영상: 내 동영상 먼저",
+      "embedNoLogo": "3Speak 로고 없는 퍼가기",
+      "statsCsv": "조회수와 시청 지속률 CSV",
+      "giftDay": "친구에게 Pro 하루 선물",
+      "shortLength": "쇼츠 길이",
+      "editorDrafts": "편집기에 저장되는 초안",
+      "draftDays": "초안 보관 기간",
+      "narrateTime": "하루 게시물 읽어 주기",
+      "narrateVoices": "읽어 주기 목소리",
+      "narrateMusic": "읽어 주기: 노래와 내 음악",
+      "pointsBonus": "획득 포인트 보너스",
+      "freePromo": "24시간 무료 프로모션",
+      "shopDiscount": "상점 배지와 프레임 할인"
     },
     "values": {
       "percent": "{{n}}%",
@@ -111,7 +125,13 @@
       "fastestFirst": "가장 빠른 곳 먼저",
       "wholeStream": "방송 전체",
       "medium": "중간",
-      "high": "높음"
+      "high": "높음",
+      "perMonth": "월 {{n}}회",
+      "perWeek": "주 {{n}}회",
+      "plusPercent": "+{{n}}%",
+      "percentOff": "{{n}}% 할인",
+      "days_other": "{{count}}일",
+      "all": "전체"
     }
   },
   "coins": {
@@ -303,7 +323,8 @@
       "memberJoined": "@{{user}} 채널 가입",
       "postUnlocked": "@{{user}}님의 동영상 잠금 해제",
       "playlistBought": "재생목록 구매",
-      "membersCollected": "멤버 갱신 금액 지급"
+      "membersCollected": "멤버 갱신 금액 지급",
+      "proBonus": "Pro +{{n}}%"
     },
     "empty": "아직 포인트 내역이 없어요.",
     "more": "더보기",
@@ -383,5 +404,29 @@
     },
     "receive": "포인트 받기",
     "slow": "최대 1분 정도 걸릴 수 있습니다."
+  },
+  "proGift": {
+    "title": "Pro 하루 선물하기",
+    "sub": "한 달에 한 번, 친구에게 3Speak Pro 24시간을 선물하세요.",
+    "to": "Hive 계정",
+    "send": "보내기",
+    "confirm": "@{{user}} 님에게 3Speak Pro 24시간을 선물할까요? Pro 하루는 한 달에 한 번 선물할 수 있어요.",
+    "confirmYes": "선물하기",
+    "done": "@{{user}} 님이 24시간 동안 3Speak Pro를 사용할 수 있어요",
+    "next": "다음 선물: {{date}}",
+    "last": "마지막 선물은 @{{user}} 님에게 갔어요.",
+    "lastOn": "마지막 선물은 {{date}}에 @{{user}} 님에게 갔어요.",
+    "subscriberOnly": "Pro 하루 선물은 유료 3Speak Pro 구독에 포함돼요.",
+    "errors": {
+      "invalid": "Hive 계정 이름을 입력하세요.",
+      "self": "나 자신에게는 Pro 하루를 선물할 수 없어요.",
+      "notPro": "선물은 3Speak Pro 멤버만 보낼 수 있어요.",
+      "used": "이번 달 Pro 하루는 이미 선물했어요.",
+      "noAccount": "@{{user}} Hive 계정이 없어요.",
+      "alreadyPro": "@{{user}} 님은 이미 3Speak Pro를 사용 중이에요.",
+      "banned": "이 선물은 보낼 수 없어요.",
+      "unavailable": "지금은 선물할 수 없어요. 나중에 다시 시도하세요.",
+      "failed": "선물을 보내지 못했어요. 다시 시도하세요."
+    }
   }
 }

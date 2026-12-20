@@ -32,7 +32,8 @@
     "liveNow": "@{{user}} canlı yayında",
     "wasLive": "@{{user}} canlı yayın açtı",
     "collabInvite": "@{{user}} seni bir ortak yapıma davet etti",
-    "premiereStarted": "@{{user}} kullanıcısının prömiyeri başladı"
+    "premiereStarted": "@{{user}} kullanıcısının prömiyeri başladı",
+    "proGift": "@{{user}} sana bir 3Speak Pro günü hediye etti"
   },
   "push": {
     "live": {

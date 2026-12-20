@@ -276,7 +276,8 @@
       "video": "Select a video",
       "short": "Select a Short",
       "story": "Select a Story"
-    }
+    },
+    "shortProHint": "With 3Speak Pro, Shorts can be up to {{max}}."
   },
   "details": {
     "guests": {

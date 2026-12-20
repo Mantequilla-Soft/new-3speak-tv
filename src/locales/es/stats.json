@@ -134,5 +134,14 @@
     "title": "Audiencia",
     "topCountry": "País principal",
     "topDevice": "Dispositivo principal"
+  },
+  "csv": {
+    "download": "Descargar CSV",
+    "proOnly": "Las estadísticas en CSV vienen con 3Speak Pro",
+    "newFollowers": "Nuevos seguidores",
+    "position": "Posición (%)",
+    "seconds": "Tiempo (segundos)",
+    "retention": "Siguen viendo (%)",
+    "replay": "Más repetido (0 a 1)"
   }
 }

@@ -131,5 +131,14 @@
     "title": "Hadhira",
     "topCountry": "Nchi inayoongoza",
     "topDevice": "Kifaa kinachoongoza"
+  },
+  "csv": {
+    "download": "Pakua CSV",
+    "proOnly": "Takwimu kama CSV huja na 3Speak Pro",
+    "newFollowers": "Wafuasi wapya",
+    "position": "Nafasi (%)",
+    "seconds": "Muda (sekunde)",
+    "retention": "Bado wanatazama (%)",
+    "replay": "Zinazorudiwa zaidi (0 hadi 1)"
   }
 }

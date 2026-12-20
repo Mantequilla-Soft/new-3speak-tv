@@ -32,7 +32,8 @@
     "liveNow": "@{{user}} is live",
     "wasLive": "@{{user}} ging live",
     "collabInvite": "@{{user}} heeft je uitgenodigd voor een collab",
-    "premiereStarted": "De première van @{{user}} is begonnen"
+    "premiereStarted": "De première van @{{user}} is begonnen",
+    "proGift": "@{{user}} heeft je een 3Speak Pro-dag gegeven"
   },
   "push": {
     "live": {

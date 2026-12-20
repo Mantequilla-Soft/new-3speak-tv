@@ -341,7 +341,24 @@
     "pointsPending": "Je punten worden uitgegeven. Dit kan een minuut duren.",
     "pointsIneligible": "Deze video kan nu niet gepromoot worden.",
     "pointsTimeout": "Nog niet bevestigd. Kijk over een paar minuten naar je punten.",
-    "pointsSignInFailed": "Inloggen bij 3Speak-punten is mislukt. Probeer het opnieuw."
+    "pointsSignInFailed": "Inloggen bij 3Speak-punten is mislukt. Probeer het opnieuw.",
+    "free": {
+      "choose": "Hoe promoten",
+      "title": "24 uur gratis promoten",
+      "sub": "3Speak Pro, één keer per week",
+      "paidTitle": "Betaal voor een promotie",
+      "paidSub": "Kies het aantal dagen en betaal ervoor.",
+      "button": "24 uur gratis promoten",
+      "note": "Gratis met 3Speak Pro: deze video wordt 24 uur gepromoot. Je volgende gratis promotie komt een week later.",
+      "next": "Je volgende gratis Pro-promotie: {{date}}",
+      "proHint": "3Speak Pro bevat elke week een gratis promotie van 24 uur.",
+      "errors": {
+        "proRequired": "Gratis promoties horen bij 3Speak Pro.",
+        "used": "Je hebt de gratis promotie van deze week al gebruikt.",
+        "days": "Een gratis promotie duurt 24 uur.",
+        "unavailable": "Gratis promoties zijn nu niet beschikbaar. Probeer het later opnieuw."
+      }
+    }
   },
   "wizard": {
     "optionsFailed": "We konden de advertentieopties nu niet laden.",

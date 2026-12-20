@@ -121,7 +121,8 @@
       "reset": "Réinitialiser",
       "tryNamed": "Essayer {{name}}",
       "you": "Toi"
-    }
+    },
+    "proPrice": "Pro : {{n}}"
   },
   "cosmetics": {
     "color-gold": "Or",

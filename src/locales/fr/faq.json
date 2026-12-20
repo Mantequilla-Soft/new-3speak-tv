@@ -52,7 +52,8 @@
     },
     "formats": {
       "q": "Que puis-je mettre en ligne, et quelle taille peuvent faire les fichiers ?",
-      "a": "Des vidéos en MP4, MOV, AVI ou WMV, jusqu'à 5 Go chacune. Les vidéos verticales de {{shortMinutes}} minutes maximum peuvent être publiées en <b>Shorts</b>, qui apparaissent dans le fil à faire défiler. Vous pouvez aussi publier de la musique, de l'audio et des podcasts. Tout commence avec le bouton <b>Créer</b> en haut."
+      "a": "Des vidéos en MP4, MOV, AVI ou WMV, jusqu'à 5 Go chacune. Les vidéos verticales de {{shortMinutes}} minutes maximum peuvent être publiées en <b>Shorts</b>, qui apparaissent dans le fil à faire défiler. Vous pouvez aussi publier de la musique, de l'audio et des podcasts. Tout commence avec le bouton <b>Créer</b> en haut.",
+      "aPro": "Des vidéos en MP4, MOV, AVI ou WMV, jusqu'à 5 Go chacune. Les vidéos verticales de {{shortMinutes}} minutes maximum peuvent être publiées en <b>Shorts</b>, qui apparaissent dans le fil à faire défiler. Avec 3Speak Pro, les Shorts peuvent durer jusqu'à {{proShortMinutes}} minutes. Vous pouvez aussi publier de la musique, de l'audio et des podcasts. Tout commence avec le bouton <b>Créer</b> en haut."
     },
     "import": {
       "q": "Puis-je importer mes vidéos YouTube ou TikTok ?",

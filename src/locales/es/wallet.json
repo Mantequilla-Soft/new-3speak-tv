@@ -73,7 +73,8 @@
     "groups": {
       "general": "General",
       "uploads": "Subidas",
-      "live": "Transmisión en directo"
+      "live": "Transmisión en directo",
+      "points": "Puntos"
     },
     "rows": {
       "noAds": "Sin anuncios",
@@ -97,7 +98,20 @@
       "obs": "Transmitir desde OBS",
       "quality": "Calidad del directo",
       "noWatermark": "Sin marca de agua",
-      "captions": "Subtítulos en directo"
+      "captions": "Subtítulos en directo",
+      "upNextOwn": "A continuación en tus videos: los tuyos primero",
+      "embedNoLogo": "Inserciones sin el logo de 3Speak",
+      "statsCsv": "Vistas y retención en CSV",
+      "giftDay": "Regala un día Pro a un amigo",
+      "shortLength": "Duración de un Short",
+      "editorDrafts": "Borradores guardados en el editor",
+      "draftDays": "Borradores guardados durante",
+      "narrateTime": "Narración al día",
+      "narrateVoices": "Voces de narración",
+      "narrateMusic": "Narración: canciones y tu propia música",
+      "pointsBonus": "Bonificación en los puntos que ganas",
+      "freePromo": "Promoción gratis de 24 horas",
+      "shopDiscount": "Descuento en insignias y marcos de la tienda"
     },
     "values": {
       "percent": "{{n}} %",
@@ -113,7 +127,15 @@
       "fastestFirst": "Los más rápidos primero",
       "wholeStream": "Todo el directo",
       "medium": "Media",
-      "high": "Alta"
+      "high": "Alta",
+      "perMonth": "{{n}} al mes",
+      "perWeek": "{{n}} a la semana",
+      "plusPercent": "+{{n}} %",
+      "percentOff": "{{n}} % menos",
+      "days_one": "{{count}} día",
+      "days_many": "{{count}} días",
+      "days_other": "{{count}} días",
+      "all": "Todas"
     }
   },
   "coins": {
@@ -307,7 +329,8 @@
       "memberJoined": "Te uniste a @{{user}}",
       "postUnlocked": "Desbloqueaste un video de @{{user}}",
       "playlistBought": "Compraste una lista",
-      "membersCollected": "Renovaciones de miembros pagadas"
+      "membersCollected": "Renovaciones de miembros pagadas",
+      "proBonus": "Pro +{{n}} %"
     },
     "empty": "Todavía no hay movimientos de puntos.",
     "more": "Ver más",
@@ -387,5 +410,29 @@
     },
     "receive": "Recibir puntos",
     "slow": "Esto puede tardar hasta un minuto."
+  },
+  "proGift": {
+    "title": "Regala un día Pro",
+    "sub": "Una vez al mes, regala a un amigo 24 horas de 3Speak Pro.",
+    "to": "Cuenta de Hive",
+    "send": "Enviar",
+    "confirm": "¿Regalar 24 horas de 3Speak Pro a @{{user}}? Puedes regalar un día Pro al mes.",
+    "confirmYes": "Regalar",
+    "done": "@{{user}} tiene 3Speak Pro durante 24 horas",
+    "next": "Tu próximo regalo: {{date}}",
+    "last": "Tu último regalo fue para @{{user}}.",
+    "lastOn": "Tu último regalo fue para @{{user}} el {{date}}.",
+    "subscriberOnly": "Regalar un día Pro viene con una suscripción de pago a 3Speak Pro.",
+    "errors": {
+      "invalid": "Escribe un nombre de cuenta de Hive.",
+      "self": "No puedes regalarte un día Pro a ti mismo.",
+      "notPro": "Los regalos son para miembros de 3Speak Pro.",
+      "used": "Ya regalaste el día Pro de este mes.",
+      "noAccount": "No existe la cuenta de Hive @{{user}}.",
+      "alreadyPro": "@{{user}} ya tiene 3Speak Pro.",
+      "banned": "Este regalo no se puede enviar.",
+      "unavailable": "Los regalos no están disponibles ahora. Inténtalo más tarde.",
+      "failed": "El regalo no se pudo enviar. Inténtalo de nuevo."
+    }
   }
 }

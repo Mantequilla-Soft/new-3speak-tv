@@ -52,7 +52,8 @@
     },
     "formats": {
       "q": "Wat kan ik uploaden, en hoe groot mogen bestanden zijn?",
-      "a": "Video's in MP4, MOV, AVI of WMV, tot 5 GB per stuk. Staande video's tot {{shortMinutes}} minuten kunnen als <b>Shorts</b> verschijnen, in de swipe-feed. Je kunt ook muziek, audio en podcasts publiceren. Alles begint bij de knop <b>Maken</b> bovenaan."
+      "a": "Video's in MP4, MOV, AVI of WMV, tot 5 GB per stuk. Staande video's tot {{shortMinutes}} minuten kunnen als <b>Shorts</b> verschijnen, in de swipe-feed. Je kunt ook muziek, audio en podcasts publiceren. Alles begint bij de knop <b>Maken</b> bovenaan.",
+      "aPro": "Video's in MP4, MOV, AVI of WMV, tot 5 GB per stuk. Staande video's tot {{shortMinutes}} minuten kunnen als <b>Shorts</b> verschijnen, in de swipe-feed. Met 3Speak Pro mogen Shorts tot {{proShortMinutes}} minuten duren. Je kunt ook muziek, audio en podcasts publiceren. Alles begint bij de knop <b>Maken</b> bovenaan."
     },
     "import": {
       "q": "Kan ik mijn YouTube- of TikTok-video's importeren?",

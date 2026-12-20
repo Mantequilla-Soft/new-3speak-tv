@@ -1,7 +1,8 @@
 // The checker's notifications in the bell and on /notifications: they come in
 // the stories list as `_checker` items (lib/stories.js) and StoryNotifications
 // draws them as rows: "is live" / "went live", and a collab invite with Accept
-// and Decline that answer the checker (stand-in).
+// and Decline that answer the checker (stand-in); a gifted 3Speak Pro day opens
+// the receiver's own Pro panel.
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
@@ -66,6 +67,16 @@ describe('checker notifications', () => {
     expect(screen.getByText('LIVE')).toBeInTheDocument()
     await user.click(screen.getByText("@badadib's premiere has started"))
     expect(screen.getByTestId('location').textContent).toBe('/watch?v=badadib/p2')
+  })
+
+  it('a gifted Pro day says who gave it and opens your own Pro panel', async () => {
+    const gift = { _checker: true, _viewer: 'badadib', id: 'pro-gift:g1', type: 'pro_gift', actor: 'mallory', title: '@mallory gave you a 3Speak Pro day', url: '/wallet', thumbnail: null, at, expiresAt: Date.now() + 86400000, seen: false }
+    const { user } = renderWithProviders(<StoryNotifications stories={[gift]} />)
+    // The server's own title is not added after the line.
+    const line = screen.getByText('@mallory gave you a 3Speak Pro day')
+    expect(line.parentElement.textContent).toBe('@mallory gave you a 3Speak Pro day')
+    await user.click(line)
+    expect(screen.getByTestId('location').textContent).toBe('/wallet/badadib')
   })
 
   it('no checker items: nothing extra', () => {

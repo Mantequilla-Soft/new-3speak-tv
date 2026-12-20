@@ -121,7 +121,8 @@
       "reset": "Resetuj",
       "tryNamed": "Przymierz {{name}}",
       "you": "Ty"
-    }
+    },
+    "proPrice": "Pro: {{n}}"
   },
   "cosmetics": {
     "color-gold": "Złoty",
