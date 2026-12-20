@@ -58,3 +58,26 @@ describe('the creator side', () => {
     expect(axios.post).not.toHaveBeenCalled()
   })
 })
+
+// Pools take HBD, HIVE and points (owner 2026-12-20). An older checker sends
+// neither `pots` nor `currencies`: then it is HBD only, from the flat fields.
+describe('currencies', () => {
+  it('lists a pool\'s pots in HBD, HIVE, points order, only the ones holding something', () => {
+    const b = { funded: 2, estRemaining: 1.5, pots: { POINTS: { funded: 1000, estRemaining: 800 }, HIVE: { funded: 0 }, HBD: { funded: 2, estRemaining: 1.5 } } }
+    expect(api.poolPots(b)).toEqual([
+      { symbol: 'HBD', funded: 2, estRemaining: 1.5 },
+      { symbol: 'POINTS', funded: 1000, estRemaining: 800 },
+    ])
+    expect(api.poolPots({ funded: 3, estRemaining: 2, myEstimate: 0.1 })).toEqual([{ symbol: 'HBD', funded: 3, estRemaining: 2, myEstimate: 0.1 }])
+    expect(api.poolPots(null)).toEqual([])
+  })
+
+  it('takes what the checker offers: HIVE only with a price, points only when on', () => {
+    expect(api.fundingCurrencies({ minHbd: 2 })).toEqual([{ symbol: 'HBD', minOpen: 2, perView: null }])
+    expect(api.fundingCurrencies(null)).toEqual([{ symbol: 'HBD', minOpen: 1, perView: null }])
+    const all = { minHbd: 1, currencies: { HBD: { minOpen: 1, perView: 0.005 }, HIVE: { minOpen: 31.25, perView: 0.156 }, POINTS: { minOpen: 1000, perView: 10, enabled: true } } }
+    expect(api.fundingCurrencies(all).map((c) => [c.symbol, c.minOpen])).toEqual([['HBD', 1], ['HIVE', 31.25], ['POINTS', 1000]])
+    const noPrice = { currencies: { HBD: { minOpen: 1 }, HIVE: { minOpen: null, perView: null }, POINTS: { minOpen: 1000, perView: 10, enabled: false } } }
+    expect(api.fundingCurrencies(noPrice).map((c) => c.symbol)).toEqual(['HBD'])
+  })
+})

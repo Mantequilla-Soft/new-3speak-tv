@@ -3,6 +3,7 @@
   "menuEntry": "Partager et gagner",
   "sub": "Partagez des vidéos qui ont une cagnotte et gagnez des HBD pour de vraies vues.",
   "hbd": "{{amount}} HBD",
+  "hive": "{{amount}} HIVE",
   "copied": "Lien copié. Partagez-le où vous voulez.",
   "how": {
     "title": "Comment ça marche",
@@ -18,7 +19,7 @@
     "empty": "Aucune vidéo à partager pour le moment",
     "emptySub": "Revenez bientôt. Tout le monde peut financer le partage de n'importe quelle vidéo.",
     "loadFailed": "Impossible de charger les vidéos à partager.",
-    "pool": "Cagnotte de {{amount}} HBD",
+    "poolOf": "Cagnotte de {{amount}}",
     "ends": "Se termine {{when}}",
     "views": "Vues : {{n}}",
     "copy": "Copier mon lien",
@@ -36,20 +37,22 @@
     "active": "En cours",
     "paidList": "Versés",
     "myViews": "Vos vues : {{n}}",
-    "estimate": "Environ {{amount}} HBD",
+    "estimateOf": "Environ {{amount}}",
     "paidAt": "Payé {{when}}",
     "empty": "Rien pour l'instant. Copiez un lien ci-dessus pour commencer à gagner.",
     "loadFailed": "Impossible de charger vos gains de partage."
   },
   "card": {
-    "badge": "{{amount}} HBD à partager",
-    "badgeTitle": "Partagez cette vidéo et gagnez des HBD"
+    "badgeOf": "{{amount}} à partager",
+    "badgeMore": "{{amount}} et plus à partager",
+    "badgeTitle": "Partagez cette vidéo et gagnez des HBD",
+    "badgeTitleOf": "Partagez cette vidéo et gagnez {{amount}}"
   },
   "watch": {
     "shareAndEarn": "Partager et gagner",
     "addToPool": "Ajouter à la cagnotte",
-    "note": "Cagnotte de {{amount}} HBD, se termine {{when}}. Les vues venant de votre lien comptent pour vous.",
-    "noteSignedOut": "Cagnotte de {{amount}} HBD, se termine {{when}}. Connectez-vous pour obtenir votre propre lien et gagner.",
+    "noteOf": "Cagnotte de {{amount}}, se termine {{when}}. Les vues venant de votre lien comptent pour vous.",
+    "noteSignedOutOf": "Cagnotte de {{amount}}, se termine {{when}}. Connectez-vous pour obtenir votre propre lien et gagner.",
     "howLink": "Comment ça marche"
   },
   "fund": {
@@ -58,14 +61,28 @@
     "addTitle": "Mettez plus de HBD dans la cagnotte de cette vidéo pour que les gens gagnent en la partageant",
     "title": "Financer le partage",
     "intro": "Ceux qui partagent votre vidéo gagnent des HBD pour de vraies vues. Vous gagnez en visibilité.",
+    "introHive": "Ceux qui partagent votre vidéo gagnent des HIVE pour de vraies vues. Vous gagnez en visibilité.",
+    "introPoints": "Ceux qui partagent votre vidéo gagnent des points pour de vraies vues. Vous gagnez en visibilité.",
     "amount": "Montant en HBD",
+    "amountHive": "Montant en HIVE",
+    "amountPoints": "Montant en points",
     "min": "Au moins {{min}} HBD",
+    "minHive": "Au moins {{min}} HIVE",
+    "minPoints": "Au moins {{amount}}",
     "rule1": "Dure {{days}} jours.",
     "rule2": "3Speak garde {{fee}}% uniquement de ce qui est versé.",
     "rule3": "Les HBD que personne ne gagne reviennent aux financeurs, selon ce que chacun a mis.",
+    "rule3Hive": "Les HIVE que personne ne gagne reviennent aux financeurs, selon ce que chacun a mis.",
+    "rule3Points": "Les points que personne ne gagne reviennent aux financeurs, selon ce que chacun a mis.",
     "send": "Financer avec {{amount}} HBD",
+    "sendHive": "Financer avec {{amount}} HIVE",
+    "sendPoints": "Financer avec {{amount}}",
     "topUp": "Ajouter {{amount}} HBD",
+    "topUpHive": "Ajouter {{amount}} HIVE",
+    "topUpPoints": "Ajouter {{amount}}",
     "topUpTitle": "Ajouter des HBD",
+    "topUpTitleHive": "Ajouter des HIVE",
+    "topUpTitlePoints": "Ajouter des points",
     "checking": "Paiement envoyé. Vérification en cours.",
     "live": "Le partage est financé. Les gens peuvent partager votre vidéo dès maintenant.",
     "pending": "Paiement envoyé. Il peut falloir quelques minutes pour qu'il apparaisse.",
@@ -78,7 +95,11 @@
     "sharers": "Partageurs",
     "ends": "Fin",
     "signNote": "Vous signez un transfert de HBD vers @{{account}} dans votre portefeuille.",
+    "signNoteHive": "Vous signez un transfert de HIVE vers @{{account}} dans votre portefeuille.",
     "introOther": "Ceux qui partagent cette vidéo gagnent des HBD pour de vraies vues. @{{author}} gagne en visibilité.",
+    "introOtherHive": "Ceux qui partagent cette vidéo gagnent des HIVE pour de vraies vues. @{{author}} gagne en visibilité.",
+    "introOtherPoints": "Ceux qui partagent cette vidéo gagnent des points pour de vraies vues. @{{author}} gagne en visibilité.",
+    "balance": "Vous avez {{amount}}",
     "liveOther": "Le partage est financé. Les gens peuvent partager cette vidéo dès maintenant.",
     "rule4": "Les financeurs ne gagnent rien en partageant cette vidéo, et leurs noms sont affichés avec la cagnotte.",
     "refused": "Ce créateur n'accepte pas les cagnottes Partager et gagner venant d'autres personnes.",
@@ -111,7 +132,7 @@
     "saveFailed": "Impossible d'enregistrer le réglage."
   },
   "notif": {
-    "funded": "@{{user}} a mis {{amount}} HBD sur votre vidéo pour Partager et gagner"
+    "fundedOf": "@{{user}} a mis {{amount}} sur votre vidéo pour Partager et gagner"
   },
   "earn": {
     "title": "Gagner",

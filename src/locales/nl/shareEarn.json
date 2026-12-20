@@ -3,6 +3,7 @@
   "menuEntry": "Delen & verdienen",
   "sub": "Deel video's met een pot en verdien HBD voor echte weergaven.",
   "hbd": "{{amount}} HBD",
+  "hive": "{{amount}} HIVE",
   "copied": "Link gekopieerd. Deel hem waar je wilt.",
   "how": {
     "title": "Zo werkt het",
@@ -18,7 +19,7 @@
     "empty": "Nu geen video's om te delen",
     "emptySub": "Kom snel terug. Iedereen kan het delen van elke video financieren.",
     "loadFailed": "De video's om te delen konden niet worden geladen.",
-    "pool": "Pot van {{amount}} HBD",
+    "poolOf": "Pot van {{amount}}",
     "ends": "Eindigt {{when}}",
     "views": "Weergaven: {{n}}",
     "copy": "Kopieer mijn link",
@@ -36,20 +37,22 @@
     "active": "Loopt nu",
     "paidList": "Uitbetaald",
     "myViews": "Jouw weergaven: {{n}}",
-    "estimate": "Ongeveer {{amount}} HBD",
+    "estimateOf": "Ongeveer {{amount}}",
     "paidAt": "Uitbetaald {{when}}",
     "empty": "Nog niets. Kopieer hierboven een link om te beginnen.",
     "loadFailed": "Je verdiensten met delen konden niet worden geladen."
   },
   "card": {
-    "badge": "{{amount}} HBD om te delen",
-    "badgeTitle": "Deel deze video en verdien HBD"
+    "badgeOf": "{{amount}} om te delen",
+    "badgeMore": "{{amount}} en meer om te delen",
+    "badgeTitle": "Deel deze video en verdien HBD",
+    "badgeTitleOf": "Deel deze video en verdien {{amount}}"
   },
   "watch": {
     "shareAndEarn": "Delen & verdienen",
     "addToPool": "Aan de pot toevoegen",
-    "note": "Pot van {{amount}} HBD, eindigt {{when}}. Weergaven via jouw link tellen voor jou.",
-    "noteSignedOut": "Pot van {{amount}} HBD, eindigt {{when}}. Log in voor je eigen link en verdien mee.",
+    "noteOf": "Pot van {{amount}}, eindigt {{when}}. Weergaven via jouw link tellen voor jou.",
+    "noteSignedOutOf": "Pot van {{amount}}, eindigt {{when}}. Log in voor je eigen link en verdien mee.",
     "howLink": "Zo werkt het"
   },
   "fund": {
@@ -58,14 +61,28 @@
     "addTitle": "Zet meer HBD in de pot van deze video zodat mensen verdienen door hem te delen",
     "title": "Delen financieren",
     "intro": "Wie je video deelt, verdient HBD voor echte weergaven. Jij krijgt meer bereik.",
+    "introHive": "Wie je video deelt, verdient HIVE voor echte weergaven. Jij krijgt meer bereik.",
+    "introPoints": "Wie je video deelt, verdient punten voor echte weergaven. Jij krijgt meer bereik.",
     "amount": "Bedrag in HBD",
+    "amountHive": "Bedrag in HIVE",
+    "amountPoints": "Bedrag in punten",
     "min": "Minstens {{min}} HBD",
+    "minHive": "Minstens {{min}} HIVE",
+    "minPoints": "Minstens {{amount}}",
     "rule1": "Loopt {{days}} dagen.",
     "rule2": "3Speak houdt {{fee}}% alleen van wat wordt uitbetaald.",
     "rule3": "HBD die niemand verdient, gaat terug naar de financiers, naar wat ieder heeft ingelegd.",
+    "rule3Hive": "HIVE die niemand verdient, gaat terug naar de financiers, naar wat ieder heeft ingelegd.",
+    "rule3Points": "Punten die niemand verdient, gaan terug naar de financiers, naar wat ieder heeft ingelegd.",
     "send": "Financier met {{amount}} HBD",
+    "sendHive": "Financier met {{amount}} HIVE",
+    "sendPoints": "Financier met {{amount}}",
     "topUp": "{{amount}} HBD toevoegen",
+    "topUpHive": "{{amount}} HIVE toevoegen",
+    "topUpPoints": "{{amount}} toevoegen",
     "topUpTitle": "Meer HBD toevoegen",
+    "topUpTitleHive": "Meer HIVE toevoegen",
+    "topUpTitlePoints": "Meer punten toevoegen",
     "checking": "Betaling verstuurd. We controleren hem nu.",
     "live": "Delen is gefinancierd. Mensen kunnen je video nu delen.",
     "pending": "Betaling verstuurd. Het kan een paar minuten duren voor hij verschijnt.",
@@ -78,7 +95,11 @@
     "sharers": "Delers",
     "ends": "Eindigt",
     "signNote": "Je ondertekent één HBD-overboeking naar @{{account}} in je wallet.",
+    "signNoteHive": "Je ondertekent één HIVE-overboeking naar @{{account}} in je wallet.",
     "introOther": "Wie deze video deelt, verdient HBD voor echte weergaven. @{{author}} krijgt meer bereik.",
+    "introOtherHive": "Wie deze video deelt, verdient HIVE voor echte weergaven. @{{author}} krijgt meer bereik.",
+    "introOtherPoints": "Wie deze video deelt, verdient punten voor echte weergaven. @{{author}} krijgt meer bereik.",
+    "balance": "Je hebt {{amount}}",
     "liveOther": "Delen is gefinancierd. Mensen kunnen deze video nu delen.",
     "rule4": "Financiers verdienen niet aan het delen van deze video, en hun namen staan bij de pot.",
     "refused": "Deze maker neemt geen Delen-&-verdienen-potten van anderen aan.",
@@ -110,7 +131,7 @@
     "saveFailed": "Kon de instelling niet opslaan."
   },
   "notif": {
-    "funded": "@{{user}} heeft {{amount}} HBD op je video gezet voor Delen & verdienen"
+    "fundedOf": "@{{user}} heeft {{amount}} op je video gezet voor Delen & verdienen"
   },
   "earn": {
     "title": "Verdienen",

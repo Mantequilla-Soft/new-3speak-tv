@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.300',
+    category: 'sharing',
+    date: '2026-12-20',
+    summary: 'You can now put HIVE or 3Speak Points into a Share & earn pool, not just HBD. Sharers are paid in the same currency.',
+  },
+  {
     version: '2.0.297',
     category: 'profile',
     date: '2026-12-19',

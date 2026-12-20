@@ -3,6 +3,7 @@
   "menuEntry": "Udostępniaj i zarabiaj",
   "sub": "Udostępniaj filmy z pulą i zarabiaj HBD za prawdziwe wyświetlenia.",
   "hbd": "{{amount}} HBD",
+  "hive": "{{amount}} HIVE",
   "copied": "Link skopiowany. Udostępnij go, gdzie chcesz.",
   "how": {
     "title": "Jak to działa",
@@ -18,7 +19,7 @@
     "empty": "Teraz nie ma filmów do udostępnienia",
     "emptySub": "Zajrzyj wkrótce. Każdy może sfinansować udostępnianie dowolnego filmu.",
     "loadFailed": "Nie udało się wczytać filmów do udostępnienia.",
-    "pool": "Pula: {{amount}} HBD",
+    "poolOf": "Pula: {{amount}}",
     "ends": "Kończy się {{when}}",
     "views": "Wyświetlenia: {{n}}",
     "copy": "Kopiuj mój link",
@@ -36,20 +37,22 @@
     "active": "Trwają teraz",
     "paidList": "Wypłacone",
     "myViews": "Twoje wyświetlenia: {{n}}",
-    "estimate": "Około {{amount}} HBD",
+    "estimateOf": "Około {{amount}}",
     "paidAt": "Wypłacono {{when}}",
     "empty": "Jeszcze nic. Skopiuj link powyżej, aby zacząć zarabiać.",
     "loadFailed": "Nie udało się wczytać Twoich zarobków z udostępniania."
   },
   "card": {
-    "badge": "{{amount}} HBD za udostępnianie",
-    "badgeTitle": "Udostępnij ten film i zarabiaj HBD"
+    "badgeOf": "{{amount}} za udostępnianie",
+    "badgeMore": "{{amount}} i więcej za udostępnianie",
+    "badgeTitle": "Udostępnij ten film i zarabiaj HBD",
+    "badgeTitleOf": "Udostępnij ten film i zarabiaj {{amount}}"
   },
   "watch": {
     "shareAndEarn": "Udostępniaj i zarabiaj",
     "addToPool": "Dorzuć do puli",
-    "note": "Pula: {{amount}} HBD, kończy się {{when}}. Wyświetlenia z Twojego linku liczą się dla Ciebie.",
-    "noteSignedOut": "Pula: {{amount}} HBD, kończy się {{when}}. Zaloguj się, aby dostać własny link i zarabiać.",
+    "noteOf": "Pula: {{amount}}, kończy się {{when}}. Wyświetlenia z Twojego linku liczą się dla Ciebie.",
+    "noteSignedOutOf": "Pula: {{amount}}, kończy się {{when}}. Zaloguj się, aby dostać własny link i zarabiać.",
     "howLink": "Jak to działa"
   },
   "fund": {
@@ -58,14 +61,28 @@
     "addTitle": "Wpłać więcej HBD do puli tego filmu, aby ludzie zarabiali na jego udostępnianiu",
     "title": "Sfinansuj udostępnianie",
     "intro": "Osoby, które udostępniają Twój film, zarabiają HBD za prawdziwe wyświetlenia. Ty zyskujesz większy zasięg.",
+    "introHive": "Osoby, które udostępniają Twój film, zarabiają HIVE za prawdziwe wyświetlenia. Ty zyskujesz większy zasięg.",
+    "introPoints": "Osoby, które udostępniają Twój film, zarabiają punkty za prawdziwe wyświetlenia. Ty zyskujesz większy zasięg.",
     "amount": "Kwota w HBD",
+    "amountHive": "Kwota w HIVE",
+    "amountPoints": "Kwota w punktach",
     "min": "Co najmniej {{min}} HBD",
+    "minHive": "Co najmniej {{min}} HIVE",
+    "minPoints": "Co najmniej {{amount}}",
     "rule1": "Trwa {{days}} dni.",
     "rule2": "3Speak zatrzymuje {{fee}}% tylko z tego, co zostanie wypłacone.",
     "rule3": "HBD, którego nikt nie zarobi, wraca do fundatorów, według tego, ile każdy wpłacił.",
+    "rule3Hive": "HIVE, którego nikt nie zarobi, wraca do fundatorów, według tego, ile każdy wpłacił.",
+    "rule3Points": "Punkty, których nikt nie zarobi, wracają do fundatorów, według tego, ile każdy wpłacił.",
     "send": "Sfinansuj kwotą {{amount}} HBD",
+    "sendHive": "Sfinansuj kwotą {{amount}} HIVE",
+    "sendPoints": "Sfinansuj kwotą {{amount}}",
     "topUp": "Dodaj {{amount}} HBD",
+    "topUpHive": "Dodaj {{amount}} HIVE",
+    "topUpPoints": "Dodaj {{amount}}",
     "topUpTitle": "Dodaj więcej HBD",
+    "topUpTitleHive": "Dodaj więcej HIVE",
+    "topUpTitlePoints": "Dodaj więcej punktów",
     "checking": "Płatność wysłana. Sprawdzamy ją teraz.",
     "live": "Udostępnianie jest sfinansowane. Ludzie mogą już udostępniać Twój film.",
     "pending": "Płatność wysłana. Może minąć kilka minut, zanim się pojawi.",
@@ -78,7 +95,11 @@
     "sharers": "Udostępniający",
     "ends": "Koniec",
     "signNote": "Podpisujesz w portfelu jeden przelew HBD do @{{account}}.",
+    "signNoteHive": "Podpisujesz w portfelu jeden przelew HIVE do @{{account}}.",
     "introOther": "Osoby, które udostępniają ten film, zarabiają HBD za prawdziwe wyświetlenia. @{{author}} zyskuje większy zasięg.",
+    "introOtherHive": "Osoby, które udostępniają ten film, zarabiają HIVE za prawdziwe wyświetlenia. @{{author}} zyskuje większy zasięg.",
+    "introOtherPoints": "Osoby, które udostępniają ten film, zarabiają punkty za prawdziwe wyświetlenia. @{{author}} zyskuje większy zasięg.",
+    "balance": "Masz {{amount}}",
     "liveOther": "Udostępnianie jest sfinansowane. Ludzie mogą już udostępniać ten film.",
     "rule4": "Fundatorzy nie zarabiają na udostępnianiu tego filmu, a ich nazwy są widoczne przy puli.",
     "refused": "Ten twórca nie przyjmuje pul Udostępniaj i zarabiaj od innych.",
@@ -112,7 +133,7 @@
     "saveFailed": "Nie udało się zapisać ustawienia."
   },
   "notif": {
-    "funded": "Nowa wpłata od @{{user}}: {{amount}} HBD na Twój film w Udostępniaj i zarabiaj"
+    "fundedOf": "Nowa wpłata od @{{user}}: {{amount}} na Twój film w Udostępniaj i zarabiaj"
   },
   "earn": {
     "title": "Zarabiaj",

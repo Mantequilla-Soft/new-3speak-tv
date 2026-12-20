@@ -3,6 +3,7 @@
   "menuEntry": "シェアして稼ぐ",
   "sub": "報酬プールのある動画をシェアして、実際の視聴ごとにHBDを獲得しましょう。",
   "hbd": "{{amount}} HBD",
+  "hive": "{{amount}} HIVE",
   "copied": "リンクをコピーしました。どこでもシェアできます。",
   "how": {
     "title": "仕組み",
@@ -18,7 +19,7 @@
     "empty": "今シェアできる動画はありません",
     "emptySub": "また後で見てください。誰でもどの動画のシェアにも資金を出せます。",
     "loadFailed": "シェアできる動画を読み込めませんでした。",
-    "pool": "{{amount}} HBDのプール",
+    "poolOf": "{{amount}}のプール",
     "ends": "{{when}}に終了",
     "views": "視聴数: {{n}}",
     "copy": "自分のリンクをコピー",
@@ -36,20 +37,22 @@
     "active": "進行中",
     "paidList": "支払い済み",
     "myViews": "あなたの視聴数: {{n}}",
-    "estimate": "約{{amount}} HBD",
+    "estimateOf": "約{{amount}}",
     "paidAt": "{{when}}に支払い",
     "empty": "まだありません。上のリンクをコピーして稼ぎ始めましょう。",
     "loadFailed": "シェアの収益を読み込めませんでした。"
   },
   "card": {
-    "badge": "シェアで{{amount}} HBD",
-    "badgeTitle": "この動画をシェアしてHBDを獲得"
+    "badgeOf": "シェアで{{amount}}",
+    "badgeMore": "シェアで{{amount}}ほか",
+    "badgeTitle": "この動画をシェアしてHBDを獲得",
+    "badgeTitleOf": "この動画をシェアして{{amount}}を獲得"
   },
   "watch": {
     "shareAndEarn": "シェアして稼ぐ",
     "addToPool": "プールに追加",
-    "note": "{{amount}} HBDのプール、{{when}}に終了。あなたのリンクからの視聴があなたにカウントされます。",
-    "noteSignedOut": "{{amount}} HBDのプール、{{when}}に終了。ログインして自分のリンクで稼ぎましょう。",
+    "noteOf": "{{amount}}のプール、{{when}}に終了。あなたのリンクからの視聴があなたにカウントされます。",
+    "noteSignedOutOf": "{{amount}}のプール、{{when}}に終了。ログインして自分のリンクで稼ぎましょう。",
     "howLink": "仕組み"
   },
   "fund": {
@@ -58,14 +61,28 @@
     "addTitle": "この動画のプールにHBDを追加して、シェアした人が稼げるようにします",
     "title": "シェアに資金を出す",
     "intro": "動画をシェアした人は実際の視聴ごとにHBDを獲得します。あなたはより多くの人に届きます。",
+    "introHive": "動画をシェアした人は実際の視聴ごとにHIVEを獲得します。あなたはより多くの人に届きます。",
+    "introPoints": "動画をシェアした人は実際の視聴ごとにポイントを獲得します。あなたはより多くの人に届きます。",
     "amount": "金額(HBD)",
+    "amountHive": "金額(HIVE)",
+    "amountPoints": "金額(ポイント)",
     "min": "{{min}} HBD以上",
+    "minHive": "{{min}} HIVE以上",
+    "minPoints": "{{amount}}以上",
     "rule1": "{{days}}日間続きます。",
     "rule2": "3Speakの手数料は支払われた分の{{fee}}%だけです。",
     "rule3": "誰も獲得しなかったHBDは、出した額に応じて資金提供者に戻ります。",
+    "rule3Hive": "誰も獲得しなかったHIVEは、出した額に応じて資金提供者に戻ります。",
+    "rule3Points": "誰も獲得しなかったポイントは、出した額に応じて資金提供者に戻ります。",
     "send": "{{amount}} HBDで資金を出す",
+    "sendHive": "{{amount}} HIVEで資金を出す",
+    "sendPoints": "{{amount}}で資金を出す",
     "topUp": "{{amount}} HBDを追加",
+    "topUpHive": "{{amount}} HIVEを追加",
+    "topUpPoints": "{{amount}}を追加",
     "topUpTitle": "HBDを追加",
+    "topUpTitleHive": "HIVEを追加",
+    "topUpTitlePoints": "ポイントを追加",
     "checking": "支払いを送りました。確認しています。",
     "live": "シェアに資金が入りました。もう動画をシェアしてもらえます。",
     "pending": "支払いを送りました。表示まで数分かかることがあります。",
@@ -78,7 +95,11 @@
     "sharers": "シェアした人",
     "ends": "終了",
     "signNote": "ウォレットで@{{account}}へのHBD送金に1回署名します。",
+    "signNoteHive": "ウォレットで@{{account}}へのHIVE送金に1回署名します。",
     "introOther": "この動画をシェアした人は実際の視聴ごとにHBDを獲得します。@{{author}}さんはより多くの人に届きます。",
+    "introOtherHive": "この動画をシェアした人は実際の視聴ごとにHIVEを獲得します。@{{author}}さんはより多くの人に届きます。",
+    "introOtherPoints": "この動画をシェアした人は実際の視聴ごとにポイントを獲得します。@{{author}}さんはより多くの人に届きます。",
+    "balance": "保有：{{amount}}",
     "liveOther": "シェアに資金が入りました。もうこの動画をシェアしてもらえます。",
     "rule4": "資金提供者はこの動画のシェアでは獲得できず、名前はプールと一緒に表示されます。",
     "refused": "このクリエイターは他の人からの「シェアして稼ぐ」プールを受け付けていません。",
@@ -109,7 +130,7 @@
     "saveFailed": "設定を保存できませんでした。"
   },
   "notif": {
-    "funded": "@{{user}}さんが「シェアして稼ぐ」のためにあなたの動画に{{amount}} HBDを用意しました"
+    "fundedOf": "@{{user}}さんが「シェアして稼ぐ」のためにあなたの動画に{{amount}}を用意しました"
   },
   "earn": {
     "title": "稼ぐ",

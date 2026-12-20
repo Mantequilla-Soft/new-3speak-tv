@@ -3,6 +3,7 @@
   "menuEntry": "Share & earn",
   "sub": "Share videos that have a pool and earn HBD for real views.",
   "hbd": "{{amount}} HBD",
+  "hive": "{{amount}} HIVE",
   "copied": "Link copied. Share it anywhere.",
   "earn": {
     "title": "Earn",
@@ -24,7 +25,7 @@
     "empty": "No videos to share right now",
     "emptySub": "Check back soon. Anyone can fund sharing on any video.",
     "loadFailed": "Could not load the videos to share.",
-    "pool": "{{amount}} HBD pool",
+    "poolOf": "{{amount}} pool",
     "ends": "Ends {{when}}",
     "views": "Views: {{n}}",
     "copy": "Copy my link",
@@ -42,20 +43,22 @@
     "active": "Running now",
     "paidList": "Paid out",
     "myViews": "Your views: {{n}}",
-    "estimate": "About {{amount}} HBD",
+    "estimateOf": "About {{amount}}",
     "paidAt": "Paid {{when}}",
     "empty": "Nothing yet. Copy a link above to start earning.",
     "loadFailed": "Could not load your share earnings."
   },
   "card": {
-    "badge": "{{amount}} HBD to share",
-    "badgeTitle": "Share this video and earn HBD"
+    "badgeOf": "{{amount}} to share",
+    "badgeMore": "{{amount}} and more to share",
+    "badgeTitle": "Share this video and earn HBD",
+    "badgeTitleOf": "Share this video and earn {{amount}}"
   },
   "watch": {
     "shareAndEarn": "Share & earn",
     "addToPool": "Add to the pool",
-    "note": "{{amount}} HBD pool, ends {{when}}. Views from your link count for you.",
-    "noteSignedOut": "{{amount}} HBD pool, ends {{when}}. Sign in to get your own link and earn.",
+    "noteOf": "{{amount}} pool, ends {{when}}. Views from your link count for you.",
+    "noteSignedOutOf": "{{amount}} pool, ends {{when}}. Sign in to get your own link and earn.",
     "howLink": "How it works"
   },
   "fund": {
@@ -64,14 +67,28 @@
     "addTitle": "Put more HBD into this video's pool so people earn by sharing it",
     "title": "Fund sharing",
     "intro": "People who share your video earn HBD for real views. You get more reach.",
+    "introHive": "People who share your video earn HIVE for real views. You get more reach.",
+    "introPoints": "People who share your video earn points for real views. You get more reach.",
     "amount": "Amount in HBD",
+    "amountHive": "Amount in HIVE",
+    "amountPoints": "Amount in points",
     "min": "At least {{min}} HBD",
+    "minHive": "At least {{min}} HIVE",
+    "minPoints": "At least {{amount}}",
     "rule1": "Runs for {{days}} days.",
     "rule2": "3Speak keeps {{fee}}% only of what is paid out.",
     "rule3": "HBD nobody earns goes back to the funders, by what each put in.",
+    "rule3Hive": "HIVE nobody earns goes back to the funders, by what each put in.",
+    "rule3Points": "Points nobody earns go back to the funders, by what each put in.",
     "send": "Fund with {{amount}} HBD",
+    "sendHive": "Fund with {{amount}} HIVE",
+    "sendPoints": "Fund with {{amount}}",
     "topUp": "Add {{amount}} HBD",
+    "topUpHive": "Add {{amount}} HIVE",
+    "topUpPoints": "Add {{amount}}",
     "topUpTitle": "Add more HBD",
+    "topUpTitleHive": "Add more HIVE",
+    "topUpTitlePoints": "Add more points",
     "checking": "Payment sent. Checking it now.",
     "live": "Sharing is funded. People can share your video now.",
     "pending": "Payment sent. It can take a few minutes to show up.",
@@ -84,7 +101,11 @@
     "sharers": "Sharers",
     "ends": "Ends",
     "signNote": "You sign one HBD transfer to @{{account}} in your wallet.",
+    "signNoteHive": "You sign one HIVE transfer to @{{account}} in your wallet.",
     "introOther": "People who share this video earn HBD for real views. @{{author}} gets more reach.",
+    "introOtherHive": "People who share this video earn HIVE for real views. @{{author}} gets more reach.",
+    "introOtherPoints": "People who share this video earn points for real views. @{{author}} gets more reach.",
+    "balance": "You have {{amount}}",
     "liveOther": "Sharing is funded. People can share this video now.",
     "rule4": "Funders do not earn from sharing this video, and their names are shown with the pool.",
     "refused": "This creator does not take Share & earn pools from others.",
@@ -116,6 +137,6 @@
     "saveFailed": "Could not save the setting."
   },
   "notif": {
-    "funded": "@{{user}} put {{amount}} HBD on your video for Share & earn"
+    "fundedOf": "@{{user}} put {{amount}} on your video for Share & earn"
   }
 }

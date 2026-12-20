@@ -3,6 +3,7 @@
   "menuEntry": "Shiriki upate",
   "sub": "Shiriki video zenye mfuko na upate HBD kwa watazamaji halisi.",
   "hbd": "{{amount}} HBD",
+  "hive": "{{amount}} HIVE",
   "copied": "Kiungo kimenakiliwa. Kishiriki popote.",
   "how": {
     "title": "Inavyofanya kazi",
@@ -18,7 +19,7 @@
     "empty": "Hakuna video za kushiriki kwa sasa",
     "emptySub": "Rudi baadaye. Yeyote anaweza kufadhili kushiriki video yoyote.",
     "loadFailed": "Imeshindwa kupakia video za kushiriki.",
-    "pool": "Mfuko wa HBD {{amount}}",
+    "poolOf": "Mfuko wa {{amount}}",
     "ends": "Inaisha {{when}}",
     "views": "Matazamo: {{n}}",
     "copy": "Nakili kiungo changu",
@@ -36,20 +37,22 @@
     "active": "Yanaendelea sasa",
     "paidList": "Yaliyolipwa",
     "myViews": "Matazamo yako: {{n}}",
-    "estimate": "Takriban HBD {{amount}}",
+    "estimateOf": "Takriban {{amount}}",
     "paidAt": "Imelipwa {{when}}",
     "empty": "Bado hakuna. Nakili kiungo hapo juu ili uanze kupata.",
     "loadFailed": "Imeshindwa kupakia mapato yako ya kushiriki."
   },
   "card": {
-    "badge": "HBD {{amount}} kwa kushiriki",
-    "badgeTitle": "Shiriki video hii upate HBD"
+    "badgeOf": "{{amount}} kwa kushiriki",
+    "badgeMore": "{{amount}} na zaidi kwa kushiriki",
+    "badgeTitle": "Shiriki video hii upate HBD",
+    "badgeTitleOf": "Shiriki video hii upate {{amount}}"
   },
   "watch": {
     "shareAndEarn": "Shiriki upate",
     "addToPool": "Ongeza kwenye mfuko",
-    "note": "Mfuko wa HBD {{amount}}, inaisha {{when}}. Matazamo kutoka kiungo chako yanahesabiwa kwako.",
-    "noteSignedOut": "Mfuko wa HBD {{amount}}, inaisha {{when}}. Ingia ili upate kiungo chako na upate mapato.",
+    "noteOf": "Mfuko wa {{amount}}, inaisha {{when}}. Matazamo kutoka kiungo chako yanahesabiwa kwako.",
+    "noteSignedOutOf": "Mfuko wa {{amount}}, inaisha {{when}}. Ingia ili upate kiungo chako na upate mapato.",
     "howLink": "Inavyofanya kazi"
   },
   "fund": {
@@ -58,14 +61,28 @@
     "addTitle": "Weka HBD zaidi kwenye mfuko wa video hii ili watu wapate kwa kuishiriki",
     "title": "Fadhili kushiriki",
     "intro": "Wanaoshiriki video yako hupata HBD kwa matazamo halisi. Unawafikia watu wengi zaidi.",
+    "introHive": "Wanaoshiriki video yako hupata HIVE kwa matazamo halisi. Unawafikia watu wengi zaidi.",
+    "introPoints": "Wanaoshiriki video yako hupata pointi kwa matazamo halisi. Unawafikia watu wengi zaidi.",
     "amount": "Kiasi kwa HBD",
+    "amountHive": "Kiasi kwa HIVE",
+    "amountPoints": "Kiasi kwa pointi",
     "min": "Angalau HBD {{min}}",
+    "minHive": "Angalau HIVE {{min}}",
+    "minPoints": "Angalau {{amount}}",
     "rule1": "Inadumu siku {{days}}.",
     "rule2": "3Speak huchukua {{fee}}% tu ya kinacholipwa.",
     "rule3": "HBD ambayo hakuna aliyeipata inarudi kwa wafadhili, kulingana na kiasi alichoweka kila mmoja.",
+    "rule3Hive": "HIVE ambayo hakuna aliyeipata inarudi kwa wafadhili, kulingana na kiasi alichoweka kila mmoja.",
+    "rule3Points": "Pointi ambazo hakuna aliyezipata zinarudi kwa wafadhili, kulingana na kiasi alichoweka kila mmoja.",
     "send": "Fadhili kwa HBD {{amount}}",
+    "sendHive": "Fadhili kwa HIVE {{amount}}",
+    "sendPoints": "Fadhili kwa {{amount}}",
     "topUp": "Ongeza HBD {{amount}}",
+    "topUpHive": "Ongeza HIVE {{amount}}",
+    "topUpPoints": "Ongeza {{amount}}",
     "topUpTitle": "Ongeza HBD zaidi",
+    "topUpTitleHive": "Ongeza HIVE zaidi",
+    "topUpTitlePoints": "Ongeza pointi zaidi",
     "checking": "Malipo yametumwa. Tunayakagua sasa.",
     "live": "Kushiriki kumefadhiliwa. Watu wanaweza kushiriki video yako sasa.",
     "pending": "Malipo yametumwa. Huenda ikachukua dakika chache kuonekana.",
@@ -78,7 +95,11 @@
     "sharers": "Wanaoshiriki",
     "ends": "Inaisha",
     "signNote": "Unatia saini uhamisho mmoja wa HBD kwenda @{{account}} kwenye pochi yako.",
+    "signNoteHive": "Unatia saini uhamisho mmoja wa HIVE kwenda @{{account}} kwenye pochi yako.",
     "introOther": "Wanaoshiriki video hii hupata HBD kwa matazamo halisi. @{{author}} anawafikia watu wengi zaidi.",
+    "introOtherHive": "Wanaoshiriki video hii hupata HIVE kwa matazamo halisi. @{{author}} anawafikia watu wengi zaidi.",
+    "introOtherPoints": "Wanaoshiriki video hii hupata pointi kwa matazamo halisi. @{{author}} anawafikia watu wengi zaidi.",
+    "balance": "Una {{amount}}",
     "liveOther": "Kushiriki kumefadhiliwa. Watu wanaweza kushiriki video hii sasa.",
     "rule4": "Wafadhili hawapati mapato kwa kushiriki video hii, na majina yao yanaonyeshwa pamoja na mfuko.",
     "refused": "Mtayarishi huyu hapokei mifuko ya Shiriki upate kutoka kwa wengine.",
@@ -110,7 +131,7 @@
     "saveFailed": "Imeshindikana kuhifadhi mpangilio."
   },
   "notif": {
-    "funded": "@{{user}} ameweka HBD {{amount}} kwenye video yako kwa Shiriki upate"
+    "fundedOf": "@{{user}} ameweka {{amount}} kwenye video yako kwa Shiriki upate"
   },
   "earn": {
     "title": "Pata mapato",

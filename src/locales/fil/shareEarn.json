@@ -3,6 +3,7 @@
   "menuEntry": "Ibahagi at kumita",
   "sub": "Ibahagi ang mga video na may pondo at kumita ng HBD sa totoong views.",
   "hbd": "{{amount}} HBD",
+  "hive": "{{amount}} HIVE",
   "copied": "Nakopya ang link. Ibahagi kahit saan.",
   "how": {
     "title": "Paano ito gumagana",
@@ -18,7 +19,7 @@
     "empty": "Wala pang video na puwedeng ibahagi",
     "emptySub": "Bumalik ka maya-maya. Puwedeng pondohan ng kahit sino ang pagbabahagi ng kahit anong video.",
     "loadFailed": "Hindi ma-load ang mga video na puwedeng ibahagi.",
-    "pool": "Pondong {{amount}} HBD",
+    "poolOf": "Pondong {{amount}}",
     "ends": "Matatapos {{when}}",
     "views": "Views: {{n}}",
     "copy": "Kopyahin ang link ko",
@@ -36,20 +37,22 @@
     "active": "Tumatakbo ngayon",
     "paidList": "Nabayaran na",
     "myViews": "Views mo: {{n}}",
-    "estimate": "Mga {{amount}} HBD",
+    "estimateOf": "Mga {{amount}}",
     "paidAt": "Binayaran {{when}}",
     "empty": "Wala pa. Kopyahin ang isang link sa itaas para magsimulang kumita.",
     "loadFailed": "Hindi ma-load ang kita mo sa pagbabahagi."
   },
   "card": {
-    "badge": "{{amount}} HBD sa pagbabahagi",
-    "badgeTitle": "Ibahagi ang video na ito at kumita ng HBD"
+    "badgeOf": "{{amount}} sa pagbabahagi",
+    "badgeMore": "{{amount}} at higit pa sa pagbabahagi",
+    "badgeTitle": "Ibahagi ang video na ito at kumita ng HBD",
+    "badgeTitleOf": "Ibahagi ang video na ito at kumita ng {{amount}}"
   },
   "watch": {
     "shareAndEarn": "Ibahagi at kumita",
     "addToPool": "Dagdagan ang pondo",
-    "note": "Pondong {{amount}} HBD, matatapos {{when}}. Sa iyo nabibilang ang views mula sa link mo.",
-    "noteSignedOut": "Pondong {{amount}} HBD, matatapos {{when}}. Mag-sign in para makuha ang sarili mong link at kumita.",
+    "noteOf": "Pondong {{amount}}, matatapos {{when}}. Sa iyo nabibilang ang views mula sa link mo.",
+    "noteSignedOutOf": "Pondong {{amount}}, matatapos {{when}}. Mag-sign in para makuha ang sarili mong link at kumita.",
     "howLink": "Paano ito gumagana"
   },
   "fund": {
@@ -58,14 +61,28 @@
     "addTitle": "Maglagay ng mas maraming HBD sa pondo ng video na ito para kumita ang mga tao sa pagbabahagi nito",
     "title": "Pondohan ang pagbabahagi",
     "intro": "Kumikita ng HBD ang mga nagbabahagi ng video mo para sa totoong views. Mas marami ang naaabot mo.",
+    "introHive": "Kumikita ng HIVE ang mga nagbabahagi ng video mo para sa totoong views. Mas marami ang naaabot mo.",
+    "introPoints": "Kumikita ng points ang mga nagbabahagi ng video mo para sa totoong views. Mas marami ang naaabot mo.",
     "amount": "Halaga sa HBD",
+    "amountHive": "Halaga sa HIVE",
+    "amountPoints": "Halaga sa points",
     "min": "Hindi bababa sa {{min}} HBD",
+    "minHive": "Hindi bababa sa {{min}} HIVE",
+    "minPoints": "Hindi bababa sa {{amount}}",
     "rule1": "Tatagal ng {{days}} araw.",
     "rule2": "Kumukuha ang 3Speak ng {{fee}}% lang sa naibayad.",
     "rule3": "Babalik sa mga nagpondo ang HBD na walang kumita, ayon sa inilagay ng bawat isa.",
+    "rule3Hive": "Babalik sa mga nagpondo ang HIVE na walang kumita, ayon sa inilagay ng bawat isa.",
+    "rule3Points": "Babalik sa mga nagpondo ang points na walang kumita, ayon sa inilagay ng bawat isa.",
     "send": "Pondohan ng {{amount}} HBD",
+    "sendHive": "Pondohan ng {{amount}} HIVE",
+    "sendPoints": "Pondohan ng {{amount}}",
     "topUp": "Magdagdag ng {{amount}} HBD",
+    "topUpHive": "Magdagdag ng {{amount}} HIVE",
+    "topUpPoints": "Magdagdag ng {{amount}}",
     "topUpTitle": "Magdagdag pa ng HBD",
+    "topUpTitleHive": "Magdagdag pa ng HIVE",
+    "topUpTitlePoints": "Magdagdag pa ng points",
     "checking": "Naipadala ang bayad. Sinusuri na ngayon.",
     "live": "Napondohan na ang pagbabahagi. Puwede nang ibahagi ng mga tao ang video mo.",
     "pending": "Naipadala ang bayad. Baka ilang minuto bago ito lumabas.",
@@ -78,7 +95,11 @@
     "sharers": "Mga nagbabahagi",
     "ends": "Matatapos",
     "signNote": "Pipirma ka ng isang HBD transfer sa @{{account}} sa wallet mo.",
+    "signNoteHive": "Pipirma ka ng isang HIVE transfer sa @{{account}} sa wallet mo.",
     "introOther": "Kumikita ng HBD ang mga nagbabahagi ng video na ito para sa totoong views. Mas marami ang naaabot ni @{{author}}.",
+    "introOtherHive": "Kumikita ng HIVE ang mga nagbabahagi ng video na ito para sa totoong views. Mas marami ang naaabot ni @{{author}}.",
+    "introOtherPoints": "Kumikita ng points ang mga nagbabahagi ng video na ito para sa totoong views. Mas marami ang naaabot ni @{{author}}.",
+    "balance": "Mayroon kang {{amount}}",
     "liveOther": "Napondohan na ang pagbabahagi. Puwede nang ibahagi ng mga tao ang video na ito.",
     "rule4": "Hindi kumikita ang mga nagpondo sa pagbabahagi ng video na ito, at ipinapakita ang mga pangalan nila kasama ng pondo.",
     "refused": "Hindi tumatanggap ang creator na ito ng pondo ng Ibahagi at kumita mula sa iba.",
@@ -110,7 +131,7 @@
     "saveFailed": "Hindi ma-save ang setting."
   },
   "notif": {
-    "funded": "Naglagay si @{{user}} ng {{amount}} HBD sa video mo para sa Ibahagi at kumita"
+    "fundedOf": "Naglagay si @{{user}} ng {{amount}} sa video mo para sa Ibahagi at kumita"
   },
   "earn": {
     "title": "Kumita",

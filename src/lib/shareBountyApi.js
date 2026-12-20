@@ -14,9 +14,15 @@ import { sessionVouch } from './podcastProgress';
  *   GET  /share-bounties/prefs/:account            the creator's setting { acceptOthers }
  *   POST /share-bounties/prefs                     change it (session vouch)
  *   POST /share-bounties/end   { permlink }        the creator ends a pool others funded
+ *   POST /share-bounties/fund-points               points into a pool (points server, lib/pointsSpend)
+ *
+ * Pools take HBD, HIVE and 3Speak Points (owner 2026-12-20). A checker that can
+ * says so in its terms (`currencies`), and every bounty then carries `pots`, one
+ * per currency it holds; an older checker has neither and means HBD only (the
+ * flat `funded`, `estRemaining`, `myEstimate` are always the HBD pot).
  *
  * Anyone can fund a pool on any video (owner, 2026-12-01). Every bounty carries
- * `funders`: [{ name, amount }], biggest first; funders earn nothing from it. The
+ * `funders`: [{ name, amount, hive?, points? }], biggest first; funders earn nothing from it. The
  * video answer says `acceptsOthers`: false when the creator refuses pools from
  * others, or nobody may earn from the video at all.
  *
@@ -97,7 +103,7 @@ export function loadShareBounties({ force = false } = {}) {
     .then((data) => {
       const list = Array.isArray(data?.bounties) ? data.bounties.filter(isActive) : [];
       const index = new Map(list.map((b) => [keyOf(b.author, b.permlink), b]));
-      const meta = data ? { enabled: data.enabled === true, account: data.account, minHbd: data.minHbd, days: data.days, feePct: data.feePct } : null;
+      const meta = data ? { enabled: data.enabled === true, account: data.account, minHbd: data.minHbd, days: data.days, feePct: data.feePct, currencies: data.currencies || null } : null;
       set({ loaded: true, loading: false, error: false, at: Date.now(), bounties: list, index, meta });
       return state;
     })
@@ -213,4 +219,59 @@ export function daysLeft(endsAt, now = Date.now()) {
   const ms = new Date(endsAt).getTime() - now;
   if (!Number.isFinite(ms) || ms <= 0) return 0;
   return Math.ceil(ms / (24 * 60 * 60 * 1000));
+}
+
+/* ---------- Currencies: HBD, HIVE and points ---------- */
+
+/** Every currency a pool can hold, in the order the screens list them. */
+export const SHARE_CURRENCIES = ['HBD', 'HIVE', 'POINTS'];
+
+const positive = (v) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : null);
+
+/**
+ * A pool's pots, in SHARE_CURRENCIES order: `[{ symbol, funded, estRemaining,
+ * perView?, myEstimate? }]`, only the ones that hold something. A bounty from an
+ * older checker (no `pots`) is one HBD pot from its flat fields.
+ */
+export function poolPots(bounty) {
+  if (!bounty) return [];
+  const pots = bounty.pots && typeof bounty.pots === 'object' ? bounty.pots : null;
+  if (pots) {
+    const list = SHARE_CURRENCIES.filter((s) => pots[s] && Number(pots[s].funded) > 0).map((s) => ({ symbol: s, ...pots[s] }));
+    if (list.length) return list;
+  }
+  return [{ symbol: 'HBD', funded: bounty.funded, estRemaining: bounty.estRemaining, myEstimate: bounty.myEstimate }];
+}
+
+/**
+ * The currencies the checker takes for funding, from its terms (the video
+ * answer or the list): `[{ symbol, minOpen, perView }]`. HIVE only while the
+ * checker knows its price, points only while it can take them. An older checker
+ * (no `currencies`) takes HBD only, from `minHbd` (default 1).
+ */
+export function fundingCurrencies(terms) {
+  const minHbd = positive(terms?.minHbd) ?? 1;
+  const c = terms?.currencies;
+  if (!c || typeof c !== 'object') return [{ symbol: 'HBD', minOpen: minHbd, perView: null }];
+  const out = [{ symbol: 'HBD', minOpen: positive(c.HBD?.minOpen) ?? minHbd, perView: positive(c.HBD?.perView) }];
+  if (positive(c.HIVE?.minOpen) && positive(c.HIVE?.perView)) {
+    out.push({ symbol: 'HIVE', minOpen: positive(c.HIVE.minOpen), perView: positive(c.HIVE.perView) });
+  }
+  if (c.POINTS?.enabled === true && positive(c.POINTS?.minOpen)) {
+    out.push({ symbol: 'POINTS', minOpen: Math.ceil(positive(c.POINTS.minOpen)), perView: positive(c.POINTS.perView) });
+  }
+  return out;
+}
+
+const POINTS_SPEND_PATH = '/share-bounties/fund-points';
+
+/**
+ * Put `amount` points into the pool on author/permlink, through the points
+ * server like Promote with points: the session vouch, a wallet signature when
+ * the server asks for one (428), a pending burn followed until done (202).
+ * Resolves spendPointsAs's outcome ({ ok, body } or { ok: false, code, message }).
+ */
+export async function fundPoolWithPoints({ user, author, permlink, amount, sign }) {
+  const { spendPointsAs } = await import('./pointsSpend');
+  return spendPointsAs({ user, path: POINTS_SPEND_PATH, body: { author, permlink, amount: Math.floor(Number(amount)) }, sign });
 }

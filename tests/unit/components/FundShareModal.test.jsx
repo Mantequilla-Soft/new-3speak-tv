@@ -12,6 +12,14 @@ import { renderWithProviders, toastMessages } from './_render.jsx'
 vi.mock('sonner', async () => (await import('./_render.jsx')).sonnerModule())
 vi.mock('../../../src/hive-api/aioha', async () => (await import('./_render.jsx')).aiohaModule())
 vi.mock('../../../src/components/modal/usePostThumb', () => ({ default: () => ({ title: 'My video' }) }))
+// Points go through the points server (lib/pointsSpend): a stand-in here, and a
+// balance from the wallet hook.
+const pts = vi.hoisted(() => ({ balance: 4209, spendPointsAs: null }))
+vi.mock('../../../src/lib/pointsSpend', () => ({
+  spendPointsAs: (...a) => pts.spendPointsAs(...a),
+  walletSigner: (fn) => fn,
+}))
+vi.mock('../../../src/components/Wallet/channelPoints', () => ({ usePointsInfo: (u) => (u && pts.balance != null ? { balance: pts.balance } : null) }))
 
 const aioha = await import('../../../src/hive-api/aioha')
 const { default: axios } = await import('axios')
@@ -41,6 +49,8 @@ beforeEach(() => {
   })
   aioha.isLoggedIn.mockReturnValue(true)
   aioha.transferWithAioha.mockResolvedValue({ success: true })
+  pts.balance = 4209
+  pts.spendPointsAs = vi.fn(async () => ({ ok: true, body: { ok: true, outcome: 'opened', balance: 3209 } }))
   useAppStore.setState({ authenticated: true, user: 'badadib' })
 })
 
@@ -189,5 +199,87 @@ describe('funding sharing', () => {
     await user.click(screen.getAllByRole('button', { name: 'End this pool' }).at(-1))
     expect(toastMessages(toast.error)).toContain('Could not end the pool.')
     expect(onClose).not.toHaveBeenCalled()
+  })
+})
+
+// Pools take HBD, HIVE and 3Speak Points (owner 2026-12-20). "Pay with" shows
+// only what the checker offers; an older checker (no `currencies`) is HBD only.
+describe('funding with HIVE or points', () => {
+  const currencies = { HBD: { minOpen: 1, perView: 0.005 }, HIVE: { minOpen: 31.25, perView: 0.156 }, POINTS: { minOpen: 1000, perView: 10, enabled: true } }
+
+  it('an older checker: HBD only, no "Pay with"', async () => {
+    mount()
+    expect(await screen.findByText('Runs for 7 days.')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Fund with 1 HBD' })).toBeEnabled()
+    expect(screen.queryByRole('tablist', { name: 'Pay with' })).toBeNull()
+  })
+
+  it('HIVE: its own minimum, the same memo, a HIVE transfer', async () => {
+    video.currencies = currencies
+    const { user } = mount()
+    await user.click(await screen.findByRole('tab', { name: 'HIVE' }))
+    expect(screen.getByLabelText('Amount in HIVE')).toHaveValue(31.25)
+    expect(screen.getByText('At least 31.25 HIVE')).toBeInTheDocument()
+    expect(screen.getByText('You sign one HIVE transfer to @threespeakfund in your wallet.')).toBeInTheDocument()
+    expect(screen.getByText('HIVE nobody earns goes back to the funders, by what each put in.')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Fund with 31.25 HIVE' }))
+    expect(aioha.transferWithAioha).toHaveBeenCalledWith('threespeakfund', 31.25, 'HIVE', MEMO)
+    expect(await screen.findByText('Sharing is running')).toBeInTheDocument()
+  })
+
+  it('points: the balance, spent on the points server, no transfer', async () => {
+    video.currencies = currencies
+    const { user } = mount()
+    await user.click(await screen.findByRole('tab', { name: 'Points' }))
+    expect(screen.getByLabelText('Amount in points')).toHaveValue(1000)
+    expect(screen.getByText('At least 1,000 points · You have 4,209 points')).toBeInTheDocument()
+    expect(screen.getByText('Paid with your 3Speak Points. Your wallet may ask you to sign once.')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Fund with 1,000 points' }))
+    expect(pts.spendPointsAs).toHaveBeenCalledWith(expect.objectContaining({
+      user: 'badadib', path: '/share-bounties/fund-points', body: { author: 'badadib', permlink: 'my-video', amount: 1000 },
+    }))
+    expect(aioha.transferWithAioha).not.toHaveBeenCalled()
+    expect(toastMessages(toast.success)).toContain('Sharing is funded. People can share your video now.')
+  })
+
+  it('points: more than the balance or a part of a point cannot be sent', async () => {
+    video.currencies = currencies
+    pts.balance = 500
+    const { user } = mount()
+    await user.click(await screen.findByRole('tab', { name: 'Points' }))
+    expect(screen.getByRole('button', { name: 'Not enough points' })).toBeDisabled()
+    pts.balance = 9000
+    const amount = screen.getByLabelText('Amount in points')
+    await user.clear(amount)
+    await user.type(amount, '1500.5')
+    expect(screen.getByRole('button', { name: 'Fund sharing' })).toBeDisabled()
+  })
+
+  it('points the creator does not take from others: says so, nothing spent', async () => {
+    useAppStore.setState({ authenticated: true, user: 'fan' })
+    video.currencies = currencies
+    video.acceptsOthers = true
+    pts.spendPointsAs = vi.fn(async () => ({ ok: false, code: 'creator_declined', message: 'no' }))
+    const { user } = mount()
+    await user.click(await screen.findByRole('tab', { name: 'Points' }))
+    expect(screen.getByText('People who share this video earn points for real views. @badadib gets more reach.')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Fund with 1,000 points' }))
+    expect(toastMessages(toast.error)).toContain('This creator does not take Share & earn pools from others.')
+    expect(toast.success).not.toHaveBeenCalled()
+  })
+
+  it('HIVE without a price and points switched off are not offered', async () => {
+    video.currencies = { HBD: { minOpen: 1 }, HIVE: { minOpen: null, perView: null }, POINTS: { minOpen: 1000, perView: 10, enabled: false } }
+    mount()
+    expect(await screen.findByText('Runs for 7 days.')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Fund with 1 HBD' })).toBeEnabled()
+    expect(screen.queryByRole('tablist', { name: 'Pay with' })).toBeNull()
+  })
+
+  it('a running pool in several currencies shows every pot', async () => {
+    video.currencies = currencies
+    video.bounty = { ...running, funded: 5, pots: { HBD: { funded: 5 }, HIVE: { funded: 40 }, POINTS: { funded: 2000 } } }
+    mount()
+    expect(await screen.findByText('5 HBD + 40 HIVE + 2,000 points')).toBeInTheDocument()
   })
 })

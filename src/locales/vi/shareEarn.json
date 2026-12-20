@@ -3,6 +3,7 @@
   "menuEntry": "Chia sẻ & kiếm tiền",
   "sub": "Chia sẻ video có quỹ thưởng và kiếm HBD cho lượt xem thật.",
   "hbd": "{{amount}} HBD",
+  "hive": "{{amount}} HIVE",
   "copied": "Đã sao chép liên kết. Hãy chia sẻ ở bất cứ đâu.",
   "how": {
     "title": "Cách hoạt động",
@@ -18,7 +19,7 @@
     "empty": "Hiện chưa có video để chia sẻ",
     "emptySub": "Hãy quay lại sau. Bất kỳ ai cũng có thể tài trợ chia sẻ cho bất kỳ video nào.",
     "loadFailed": "Không thể tải video để chia sẻ.",
-    "pool": "Quỹ {{amount}} HBD",
+    "poolOf": "Quỹ {{amount}}",
     "ends": "Kết thúc {{when}}",
     "views": "Lượt xem: {{n}}",
     "copy": "Sao chép liên kết của tôi",
@@ -36,20 +37,22 @@
     "active": "Đang diễn ra",
     "paidList": "Đã chi trả",
     "myViews": "Lượt xem của bạn: {{n}}",
-    "estimate": "Khoảng {{amount}} HBD",
+    "estimateOf": "Khoảng {{amount}}",
     "paidAt": "Đã trả {{when}}",
     "empty": "Chưa có gì. Sao chép một liên kết ở trên để bắt đầu kiếm tiền.",
     "loadFailed": "Không thể tải thu nhập chia sẻ của bạn."
   },
   "card": {
-    "badge": "{{amount}} HBD để chia sẻ",
-    "badgeTitle": "Chia sẻ video này và kiếm HBD"
+    "badgeOf": "{{amount}} để chia sẻ",
+    "badgeMore": "{{amount}} và hơn thế để chia sẻ",
+    "badgeTitle": "Chia sẻ video này và kiếm HBD",
+    "badgeTitleOf": "Chia sẻ video này và kiếm {{amount}}"
   },
   "watch": {
     "shareAndEarn": "Chia sẻ & kiếm tiền",
     "addToPool": "Thêm vào quỹ",
-    "note": "Quỹ {{amount}} HBD, kết thúc {{when}}. Lượt xem từ liên kết của bạn được tính cho bạn.",
-    "noteSignedOut": "Quỹ {{amount}} HBD, kết thúc {{when}}. Đăng nhập để nhận liên kết riêng và kiếm tiền.",
+    "noteOf": "Quỹ {{amount}}, kết thúc {{when}}. Lượt xem từ liên kết của bạn được tính cho bạn.",
+    "noteSignedOutOf": "Quỹ {{amount}}, kết thúc {{when}}. Đăng nhập để nhận liên kết riêng và kiếm tiền.",
     "howLink": "Cách hoạt động"
   },
   "fund": {
@@ -58,14 +61,28 @@
     "addTitle": "Đặt thêm HBD vào quỹ của video này để mọi người kiếm tiền khi chia sẻ",
     "title": "Tài trợ chia sẻ",
     "intro": "Người chia sẻ video của bạn kiếm HBD cho lượt xem thật. Bạn có thêm lượt tiếp cận.",
+    "introHive": "Người chia sẻ video của bạn kiếm HIVE cho lượt xem thật. Bạn có thêm lượt tiếp cận.",
+    "introPoints": "Người chia sẻ video của bạn kiếm điểm cho lượt xem thật. Bạn có thêm lượt tiếp cận.",
     "amount": "Số tiền bằng HBD",
+    "amountHive": "Số tiền bằng HIVE",
+    "amountPoints": "Số điểm",
     "min": "Ít nhất {{min}} HBD",
+    "minHive": "Ít nhất {{min}} HIVE",
+    "minPoints": "Ít nhất {{amount}}",
     "rule1": "Kéo dài {{days}} ngày.",
     "rule2": "3Speak giữ {{fee}}% chỉ trên phần được chi trả.",
     "rule3": "HBD không ai kiếm được sẽ trả lại cho người tài trợ, theo phần mỗi người đã góp.",
+    "rule3Hive": "HIVE không ai kiếm được sẽ trả lại cho người tài trợ, theo phần mỗi người đã góp.",
+    "rule3Points": "Điểm không ai kiếm được sẽ trả lại cho người tài trợ, theo phần mỗi người đã góp.",
     "send": "Tài trợ {{amount}} HBD",
+    "sendHive": "Tài trợ {{amount}} HIVE",
+    "sendPoints": "Tài trợ {{amount}}",
     "topUp": "Thêm {{amount}} HBD",
+    "topUpHive": "Thêm {{amount}} HIVE",
+    "topUpPoints": "Thêm {{amount}}",
     "topUpTitle": "Thêm HBD",
+    "topUpTitleHive": "Thêm HIVE",
+    "topUpTitlePoints": "Thêm điểm",
     "checking": "Đã gửi thanh toán. Đang kiểm tra.",
     "live": "Đã tài trợ chia sẻ. Mọi người có thể chia sẻ video của bạn ngay.",
     "pending": "Đã gửi thanh toán. Có thể mất vài phút để hiển thị.",
@@ -78,7 +95,11 @@
     "sharers": "Người chia sẻ",
     "ends": "Kết thúc",
     "signNote": "Bạn ký một lệnh chuyển HBD tới @{{account}} trong ví của mình.",
+    "signNoteHive": "Bạn ký một lệnh chuyển HIVE tới @{{account}} trong ví của mình.",
     "introOther": "Người chia sẻ video này kiếm HBD cho lượt xem thật. @{{author}} có thêm lượt tiếp cận.",
+    "introOtherHive": "Người chia sẻ video này kiếm HIVE cho lượt xem thật. @{{author}} có thêm lượt tiếp cận.",
+    "introOtherPoints": "Người chia sẻ video này kiếm điểm cho lượt xem thật. @{{author}} có thêm lượt tiếp cận.",
+    "balance": "Bạn có {{amount}}",
     "liveOther": "Đã tài trợ chia sẻ. Mọi người có thể chia sẻ video này ngay.",
     "rule4": "Người tài trợ không kiếm tiền từ việc chia sẻ video này, và tên của họ được hiển thị cùng quỹ.",
     "refused": "Nhà sáng tạo này không nhận quỹ Chia sẻ & kiếm tiền từ người khác.",
@@ -109,7 +130,7 @@
     "saveFailed": "Không thể lưu cài đặt."
   },
   "notif": {
-    "funded": "@{{user}} đã đặt {{amount}} HBD vào video của bạn cho Chia sẻ & kiếm tiền"
+    "fundedOf": "@{{user}} đã đặt {{amount}} vào video của bạn cho Chia sẻ & kiếm tiền"
   },
   "earn": {
     "title": "Kiếm tiền",
