@@ -335,7 +335,24 @@
     "pointsPending": "포인트를 사용하는 중이에요. 1분 정도 걸릴 수 있어요.",
     "pointsIneligible": "이 동영상은 지금 홍보할 수 없어요.",
     "pointsTimeout": "아직 확인되지 않았어요. 몇 분 뒤에 포인트를 확인해 주세요.",
-    "pointsSignInFailed": "3Speak 포인트에 로그인하지 못했어요. 다시 시도해 주세요."
+    "pointsSignInFailed": "3Speak 포인트에 로그인하지 못했어요. 다시 시도해 주세요.",
+    "free": {
+      "choose": "프로모션 방법",
+      "title": "24시간 무료로 프로모션",
+      "sub": "3Speak Pro, 일주일에 한 번",
+      "paidTitle": "유료 프로모션",
+      "paidSub": "기간을 고르고 결제하세요.",
+      "button": "24시간 무료로 프로모션",
+      "note": "3Speak Pro로 무료: 이 동영상이 24시간 동안 프로모션돼요. 다음 무료 프로모션은 일주일 뒤에 생겨요.",
+      "next": "다음 무료 Pro 프로모션: {{date}}",
+      "proHint": "3Speak Pro에는 매주 24시간 무료 프로모션이 한 번 포함돼요.",
+      "errors": {
+        "proRequired": "무료 프로모션은 3Speak Pro에 포함돼요.",
+        "used": "이번 주 무료 프로모션을 이미 사용했어요.",
+        "days": "무료 프로모션은 24시간 동안 진행돼요.",
+        "unavailable": "지금은 무료 프로모션을 사용할 수 없어요. 나중에 다시 시도하세요."
+      }
+    }
   },
   "wizard": {
     "optionsFailed": "지금은 광고 옵션을 불러올 수 없어요.",

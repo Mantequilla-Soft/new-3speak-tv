@@ -5,6 +5,8 @@ import {
   fmtDuration, fmtCount, timeAgo, countryFlag, countryName, countryLatLng,
 } from '../../lib/creatorStats';
 import { toCsv, downloadCsv } from '../../lib/csvExport';
+import { channelStatsCsv } from '../../lib/statsCsv';
+import ProCsvButton from './ProCsvButton';
 import { ReachCard, EarningsCard } from './ReachEarnings';
 import { getFollowers } from '../../hive-api/api';
 import { Segmented, Button, Icon } from '../v2/ui';
@@ -492,6 +494,13 @@ export default function CreatorStats({ user }) {
     return () => { cancelled = true; };
   }, [user, days]);
 
+  // The day by day views, viewers, watch time and new followers of the range,
+  // built from what is loaded (lib/statsCsv.js), for the Pro download above.
+  const exportStats = () => {
+    const { filename, text } = channelStatsCsv({ t, user, days, content, series, followsPerDay: follows?.perDay });
+    downloadCsv(filename, text);
+  };
+
   const header = (
     <header className="cs-head">
       <h2 className="cs-title">{t('stats.title')}</h2>
@@ -526,6 +535,11 @@ export default function CreatorStats({ user }) {
             season like the Home card (lib/recapSeason.js: Dec 20 to the end of
             January; preview early). /recap itself works by its address anytime. */}
         {recapSeasonOpen() && <Link className="cs-recap-link" to="/recap">{t('recap.open')}</Link>}
+        {/* The range's daily numbers as CSV, a 3Speak Pro perk (owner
+            2026-12-20); a free account sees it with the Pro badge. */}
+        {!loading && Array.isArray(series) && series.length > 0 && (
+          <ProCsvButton className="cs-csv-btn" size={44} onDownload={exportStats} />
+        )}
       </div>
     </header>
   );

@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "Overzicht",
     "transactions": "Transacties",
-    "aria": "Wallet-onderdelen"
+    "aria": "Wallet-onderdelen",
+    "general": "Algemeen"
   },
   "errors": {
     "fetchBalances": "Saldo's ophalen mislukt",
@@ -61,6 +62,80 @@
   "total": "Totaal saldo",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "Gratis vs Pro",
+    "feature": "Functie",
+    "free": "Gratis",
+    "pro": "Pro",
+    "included": "Inbegrepen",
+    "notIncluded": "Niet inbegrepen",
+    "footnote": "Nieuwe voordelen worden automatisch aan je abonnement toegevoegd.",
+    "groups": {
+      "general": "Algemeen",
+      "uploads": "Uploads",
+      "live": "Livestreamen",
+      "points": "Punten"
+    },
+    "rows": {
+      "noAds": "Geen advertenties",
+      "fee": "Platform- en encoderkosten",
+      "translations": "Vertaaltalen",
+      "ranking": "Je video's in feeds",
+      "askBot": "Vragen aan Speaky AI per dag",
+      "videos": "Video's per dag",
+      "shorts": "Shorts per dag",
+      "audio": "Audio-uploads per dag",
+      "audioLength": "Audiolengte",
+      "encoding": "Uploadkwaliteit",
+      "encoderQueue": "Encodeerwachtrij",
+      "ytImport": "YouTube-imports",
+      "landscapeEditor": "Video-editor liggend",
+      "streamLength": "Streamlengte",
+      "replayLength": "Lengte van de opname",
+      "download": "De opname downloaden",
+      "viewerClips": "Kijkersclips",
+      "restream": "Restreamen naar andere platforms",
+      "obs": "Live gaan met OBS",
+      "quality": "Streamkwaliteit",
+      "noWatermark": "Geen watermerk",
+      "captions": "Live ondertiteling",
+      "upNextOwn": "Hierna bij je video's: die van jou eerst",
+      "embedNoLogo": "Embeds zonder het 3Speak-logo",
+      "statsCsv": "Weergaven en kijkersbehoud als CSV",
+      "giftDay": "Een Pro-dag cadeau doen",
+      "shortLength": "Lengte van een Short",
+      "editorDrafts": "Opgeslagen editorconcepten",
+      "draftDays": "Concepten bewaard",
+      "narrateTime": "Voorleestijd per dag",
+      "narrateVoices": "Voorleesstemmen",
+      "narrateMusic": "Voorlezen: nummers en je eigen muziek",
+      "pointsBonus": "Bonus op punten die je verdient",
+      "freePromo": "Gratis promotie van 24 uur",
+      "shopDiscount": "Korting op badges en randen in de shop"
+    },
+    "values": {
+      "percent": "{{n}}%",
+      "minutes": "{{n}} min",
+      "hours_one": "{{count}} uur",
+      "hours_other": "{{count}} uur",
+      "unlimited": "Onbeperkt",
+      "noLimit": "Geen limiet",
+      "normal": "Normaal",
+      "higher": "Hoger",
+      "standard": "Standaard",
+      "fastestFirst": "Snelste eerst",
+      "wholeStream": "Hele stream",
+      "medium": "Gemiddeld",
+      "high": "Hoog",
+      "perMonth": "{{n}} per maand",
+      "perWeek": "{{n}} per week",
+      "plusPercent": "+{{n}}%",
+      "percentOff": "{{n}}% korting",
+      "days_one": "{{count}} dag",
+      "days_other": "{{count}} dagen",
+      "all": "Alle"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "HBD-spaarrekening"
@@ -251,7 +326,8 @@
       "memberJoined": "Lid geworden van @{{user}}",
       "postUnlocked": "Video van @{{user}} ontgrendeld",
       "playlistBought": "Playlist gekocht",
-      "membersCollected": "Verlengingen van leden uitbetaald"
+      "membersCollected": "Verlengingen van leden uitbetaald",
+      "proBonus": "Pro +{{n}}%"
     },
     "empty": "Nog geen puntenbewegingen.",
     "more": "Meer tonen",
@@ -329,6 +405,38 @@
       "done": "{{n}} punten naar @{{user}} gestuurd.",
       "failed": "De punten konden niet worden verstuurd. Probeer het opnieuw."
     },
+    "receive": "Punten ontvangen",
     "slow": "Dit kan tot een minuut duren."
+  },
+  "helper": {
+    "title": "Helperscore",
+    "sub": "Je eigen video's scoren hoger in de feeds als je andere makers helpt.",
+    "ofMax": "van maximaal +{{max}}%",
+    "empty": "Nog geen extra zetje. Lange reacties op 3Speak, remixes, boosts en tags op posts van andere makers tellen allemaal mee.",
+    "find": "Video's vinden om te helpen"
+  },
+  "proGift": {
+    "title": "Een Pro-dag cadeau doen",
+    "sub": "Geef een vriend één keer per maand 24 uur 3Speak Pro.",
+    "to": "Hive-account",
+    "send": "Versturen",
+    "confirm": "@{{user}} 24 uur 3Speak Pro geven? Je kunt één Pro-dag per maand cadeau doen.",
+    "confirmYes": "Cadeau doen",
+    "done": "@{{user}} heeft 24 uur 3Speak Pro",
+    "next": "Je volgende cadeau: {{date}}",
+    "last": "Je laatste cadeau ging naar @{{user}}.",
+    "lastOn": "Je laatste cadeau ging op {{date}} naar @{{user}}.",
+    "subscriberOnly": "Een Pro-dag cadeau doen hoort bij een betaald 3Speak Pro-abonnement.",
+    "errors": {
+      "invalid": "Vul een Hive-accountnaam in.",
+      "self": "Je kunt jezelf geen Pro-dag cadeau doen.",
+      "notPro": "Cadeaus zijn voor 3Speak Pro-leden.",
+      "used": "Je hebt de Pro-dag van deze maand al weggegeven.",
+      "noAccount": "Er bestaat geen Hive-account @{{user}}.",
+      "alreadyPro": "@{{user}} heeft al 3Speak Pro.",
+      "banned": "Dit cadeau kan niet worden verstuurd.",
+      "unavailable": "Cadeaus zijn nu niet beschikbaar. Probeer het later opnieuw.",
+      "failed": "Het cadeau is niet gelukt. Probeer het opnieuw."
+    }
   }
 }

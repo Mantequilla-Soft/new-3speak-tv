@@ -31,7 +31,8 @@
     "liveNow": "@{{user}} sedang live",
     "wasLive": "@{{user}} mulai live",
     "collabInvite": "@{{user}} mengundangmu ke kolaborasi",
-    "premiereStarted": "Premiere @{{user}} sudah dimulai"
+    "premiereStarted": "Premiere @{{user}} sudah dimulai",
+    "proGift": "@{{user}} memberimu sehari 3Speak Pro"
   },
   "push": {
     "live": {

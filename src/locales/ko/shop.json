@@ -121,7 +121,8 @@
       "reset": "초기화",
       "tryNamed": "{{name}} 미리 보기",
       "you": "나"
-    }
+    },
+    "proPrice": "Pro: {{n}}"
   },
   "cosmetics": {
     "color-gold": "골드",

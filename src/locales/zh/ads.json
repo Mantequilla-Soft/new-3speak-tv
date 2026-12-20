@@ -335,7 +335,24 @@
     "pointsPending": "正在使用你的积分，可能需要一分钟。",
     "pointsIneligible": "这个视频现在无法推广。",
     "pointsTimeout": "尚未确认。请几分钟后查看你的积分。",
-    "pointsSignInFailed": "无法登录 3Speak 积分，请重试。"
+    "pointsSignInFailed": "无法登录 3Speak 积分，请重试。",
+    "free": {
+      "choose": "推广方式",
+      "title": "免费推广 24 小时",
+      "sub": "3Speak Pro，每周一次",
+      "paidTitle": "付费推广",
+      "paidSub": "选择天数并付款。",
+      "button": "免费推广 24 小时",
+      "note": "3Speak Pro 免费：这个视频将推广 24 小时。下一次免费推广在一周后。",
+      "next": "下一次免费 Pro 推广：{{date}}",
+      "proHint": "3Speak Pro 每周包含一次 24 小时免费推广。",
+      "errors": {
+        "proRequired": "免费推广是 3Speak Pro 的权益。",
+        "used": "你已经用过本周的免费推广。",
+        "days": "免费推广持续 24 小时。",
+        "unavailable": "暂时无法免费推广。请稍后再试。"
+      }
+    }
   },
   "wizard": {
     "optionsFailed": "暂时无法加载广告选项。",

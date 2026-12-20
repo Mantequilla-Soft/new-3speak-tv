@@ -121,7 +121,8 @@
       "reset": "重置",
       "tryNamed": "试穿{{name}}",
       "you": "你"
-    }
+    },
+    "proPrice": "Pro：{{n}}"
   },
   "cosmetics": {
     "color-gold": "金色",

@@ -273,7 +273,8 @@
       "video": "동영상 선택",
       "short": "쇼츠 선택",
       "story": "스토리 선택"
-    }
+    },
+    "shortProHint": "3Speak Pro라면 쇼츠를 최대 {{max}}까지 올릴 수 있어요."
   },
   "details": {
     "guests": {

@@ -25,6 +25,14 @@
   // The private footnote under the watch-page panel (45a).
   .vs-foot { margin: 0; font-size: 10px; line-height: 1.4; color: var(--muted); }
 
+  // Download CSV (ProCsvButton, Pro) under the curves, at the end of the row.
+  .vs-export {
+    display: flex;
+    justify-content: flex-end;
+    &:empty { display: none; }
+    .v2-btn { text-decoration: none; }
+  }
+
   // Detail (profile, 45a): four small wells, numbers in mono.
   .vs-wells {
     display: grid;

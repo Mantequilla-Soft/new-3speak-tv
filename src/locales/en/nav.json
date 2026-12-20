@@ -99,6 +99,11 @@
           "tags": "Tags"
         }
       }
+    },
+    "getPro": {
+      "title": "Get 3Speak Pro",
+      "sub": "No ads, no daily upload limits, longer live streams",
+      "hide": "Hide on this device"
     }
   },
   "notifications": {

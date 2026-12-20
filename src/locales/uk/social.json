@@ -34,7 +34,8 @@
     "liveNow": "@{{user}} в ефірі",
     "wasLive": "@{{user}} розпочав(ла) ефір",
     "collabInvite": "@{{user}} запрошує вас до спільного допису",
-    "premiereStarted": "Прем'єра @{{user}} почалася"
+    "premiereStarted": "Прем'єра @{{user}} почалася",
+    "proGift": "@{{user}} подарував(-ла) вам день 3Speak Pro"
   },
   "push": {
     "live": {

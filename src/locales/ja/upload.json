@@ -273,7 +273,8 @@
       "video": "動画を選択",
       "short": "ショートを選択",
       "story": "ストーリーを選択"
-    }
+    },
+    "shortProHint": "3Speak Pro なら、ショートは {{max}} まで公開できます。"
   },
   "details": {
     "guests": {

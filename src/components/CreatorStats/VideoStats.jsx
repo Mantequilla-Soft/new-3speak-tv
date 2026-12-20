@@ -2,6 +2,9 @@ import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { fetchVideoAnalytics, fmtCount } from '../../lib/creatorStats';
 import { Icon } from '../v2/Icon';
 import useSeekPreview from '../../hooks/useSeekPreview';
+import { downloadCsv } from '../../lib/csvExport';
+import { videoStatsCsv } from '../../lib/statsCsv';
+import ProCsvButton from './ProCsvButton';
 import './VideoStats.scss';
 import { useTranslation, Trans } from 'react-i18next';
 
@@ -277,6 +280,13 @@ export default function VideoStats({ username, permlink, compact = false, varian
         bars={30}
         axis={false}
       />
+      {/* Both curves as CSV, a 3Speak Pro perk (owner 2026-12-20). */}
+      <div className="vs-export">
+        <ProCsvButton size={32} onDownload={() => {
+          const { filename, text } = videoStatsCsv({ t, permlink: data.permlink || permlink, data });
+          downloadCsv(filename, text);
+        }} />
+      </div>
       {!detail && <p className="vs-foot">{t('stats.footnote')}</p>}
     </div>
   );

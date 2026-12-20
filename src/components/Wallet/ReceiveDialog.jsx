@@ -17,12 +17,13 @@ const origin = () => (typeof window !== 'undefined' && window.location?.origin) 
  * Scan and Hive wallets that read payment codes fill in. With `points` (the
  * points server sends points) a Points chip asks for 3Speak Points instead:
  * the code is a 3Speak link that opens the Send window on Points
- * (pointsReceiveCode), whole points and no memo.
+ * (pointsReceiveCode), whole points and no memo. `coin` is the chip it opens
+ * on (the wallet's coin tiles open it on their own coin).
  */
-export default function ReceiveDialog({ open, onClose, user, points = false }) {
+export default function ReceiveDialog({ open, onClose, user, points = false, coin: startCoin = 'HBD' }) {
   const { t } = useTranslation();
   const [amount, setAmount] = useState('');
-  const [coin, setCoin] = useState('HBD');
+  const [coin, setCoin] = useState(startCoin === 'POINTS' && !points ? 'HBD' : startCoin);
   const [memo, setMemo] = useState('');
 
   const isPoints = points && coin === 'POINTS';

@@ -273,7 +273,8 @@
       "video": "ভিডিও বাছুন",
       "short": "শর্ট বাছুন",
       "story": "স্টোরি বাছুন"
-    }
+    },
+    "shortProHint": "3Speak Pro থাকলে শর্টস {{max}} পর্যন্ত হতে পারে।"
   },
   "details": {
     "guests": {

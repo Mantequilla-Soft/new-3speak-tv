@@ -9,7 +9,9 @@ import { screen, within, fireEvent, waitFor } from '@testing-library/react'
 import i18n from 'i18next'
 import { renderWithProviders, toastMessages } from './_render.jsx'
 
-const m = vi.hoisted(() => ({ user: 'badadib' }))
+const m = vi.hoisted(() => ({ user: 'badadib', premium: { premium: false } }))
+// 3Speak Pro pays the catalog's proPrice for badges and frames (owner 2026-12-20).
+vi.mock('../../../src/hooks/usePremiumStatus', () => ({ usePremiumStatus: () => m.premium }))
 vi.mock('sonner', async () => (await import('./_render.jsx')).sonnerModule())
 // Who asks the points server: the session vouch.
 vi.mock('../../../src/lib/podcastProgress', () => ({ sessionVouch: async (user) => ({ user, signature: 'SIG', timestamp: 7 }) }))
@@ -56,6 +58,7 @@ let shopDown = 0
 const json = (body, ok = true, status = 200) => ({ ok, status, json: async () => body })
 beforeEach(() => {
   m.user = 'badadib'
+  m.premium = { premium: false }
   buys = []
   puts = []
   calls = []
@@ -216,6 +219,55 @@ describe('the shop window', () => {
       delete SHOP.items.cosmetic.items['frame-anim-disco']
       delete SHOP.items.cosmetic.items['theme-midnight']
     }
+  })
+
+  it('Style: a Pro price shows as "Pro: N" for everyone else, and is what a Pro member pays', async () => {
+    const star = SHOP.items.cosmetic.items['badge-star']
+    star.proPrice = 2400
+    try {
+      // Free: the regular price, the Pro one beside it; 2,500 points do not cover it.
+      const free = open('style', { balance: 2500 })
+      let badges = await screen.findByRole('region', { name: 'Badge' })
+      expect(within(badges).getByText('3,000 points each')).toBeTruthy()
+      expect(within(badges).getByText('Pro: 2,400')).toBeTruthy()
+      fireEvent.click(within(badges).getByRole('button', { name: 'Try on Star' }))
+      expect(within(badges).getByRole('button', { name: 'Buy Star for 3,000 points' })).toBeDisabled()
+      expect(within(badges).getByText('You need 500 more points.')).toBeTruthy()
+      free.unmount()
+
+      // Pro: the Pro price, the regular one struck through; 2,500 points cover it.
+      m.premium = { premium: true }
+      open('style', { balance: 2500 })
+      badges = await screen.findByRole('region', { name: 'Badge' })
+      expect(within(badges).getByText('2,400 points each')).toBeTruthy()
+      expect(badges.querySelector('.shop-group__each s').textContent).toBe('3,000')
+      expect(within(badges).queryByText('Pro: 2,400')).toBeNull()
+      fireEvent.click(within(badges).getByRole('button', { name: 'Try on Star' }))
+      const buy = within(badges).getByRole('button', { name: 'Buy Star for 2,400 points' })
+      expect(buy).toBeEnabled()
+      expect(within(badges).queryByText(/more points/)).toBeNull()
+      fireEvent.click(buy)
+      // The same buy request: the checker charges the Pro price by itself.
+      await waitFor(() => expect(buys[0].body).toEqual({ item: 'cosmetic', id: 'badge-star' }))
+    } finally {
+      delete star.proPrice
+    }
+  })
+
+  it('Style: a status still loading, or a Pro price that is not below the price, changes nothing', async () => {
+    const star = SHOP.items.cosmetic.items['badge-star']
+    for (const [premium, proPrice] of [[{ loading: true }, 2400], [{ premium: true }, 3000]]) {
+      m.premium = premium
+      star.proPrice = proPrice
+      const { unmount } = open('style')
+      const badges = await screen.findByRole('region', { name: 'Badge' })
+      expect(within(badges).getByText('3,000 points each')).toBeTruthy()
+      expect(badges.querySelector('.shop-group__each s')).toBeNull()
+      fireEvent.click(within(badges).getByRole('button', { name: 'Try on Star' }))
+      expect(within(badges).getByRole('button', { name: 'Buy Star for 3,000 points' })).toBeTruthy()
+      unmount()
+    }
+    delete star.proPrice
   })
 
   it('Style: try a style on without buying it, take it off, reset', async () => {

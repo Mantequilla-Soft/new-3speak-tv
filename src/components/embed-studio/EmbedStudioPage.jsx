@@ -7,7 +7,8 @@ import axios from "axios";
 import { has3SpeakPostAuth } from "../../utils/hiveUtils";
 import { useEmbedUpload } from "../../context/EmbedUploadContext";
 import { splitRef } from "../../lib/derived";
-import { HIVE_API_URL, SHORTS_MAX_DURATION_SEC, storiesEnabledFor } from "../../utils/config";
+import { HIVE_API_URL, shortsMaxDurationSec, storiesEnabledFor } from "../../utils/config";
+import { usePremiumStatus } from "../../hooks/usePremiumStatus";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { generateVideoThumbnailsAt, THUMBNAIL_FRAME_POINTS } from "../../utils/videoThumbnails";
@@ -136,6 +137,13 @@ function EmbedStudioPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.search]);
 
+  // Pro may post longer Shorts (utils/config.js shortsMaxDurationSec). Read
+  // through a ref: the hand-off below runs once, after its awaits, by when the
+  // status has usually arrived; until then it counts as free.
+  const isPro = usePremiumStatus(user)?.premium === true;
+  const isProRef = useRef(isPro);
+  useEffect(() => { isProRef.current = isPro; }, [isPro]);
+
   // Pick up file shared from StudioPage (vertical short redirect) or PWA file_handlers
   const sharedFileHandled = useRef(false);
   useEffect(() => {
@@ -183,7 +191,7 @@ function EmbedStudioPage() {
       // TikTok is sent as a Short before anyone measured it; if the file is longer
       // than a Short may be, it goes in as a normal video instead.
       let mode = ytMeta?.mode || (fromStories ? 'shorts' : 'longform');
-      if (ytMeta?.mode === 'shorts' && duration > SHORTS_MAX_DURATION_SEC) {
+      if (ytMeta?.mode === 'shorts' && duration > shortsMaxDurationSec(isProRef.current)) {
         mode = 'longform';
         setFromStories(false);
       }

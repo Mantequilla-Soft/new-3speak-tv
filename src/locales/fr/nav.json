@@ -99,6 +99,11 @@
           "tags": "Tags"
         }
       }
+    },
+    "getPro": {
+      "title": "Passer à 3Speak Pro",
+      "sub": "Sans pub, sans limite d'envoi par jour, des directs plus longs",
+      "hide": "Masquer sur cet appareil"
     }
   },
   "notifications": {

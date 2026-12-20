@@ -39,7 +39,8 @@ function TileTabs({ label, groups, value, onChange, children }) {
  *          how far the balance is (pointsSpend.js). Shop tiles open the points
  *          shop window (ShopDialog) on the right tab; with `onSend` (the
  *          points server sends points) a send button and a "Send points" tile
- *          open the wallet's Send window on Points.
+ *          open the wallet's Send window on Points, and with `onReceive` a
+ *          receive button opens the Receive window on Points.
  *   Earn   every way to earn them, one tab per group, with what each pays
  *          (pointsEarn.js, the amounts from the live server's awards config).
  * Above the tabs: until when the points are kept, the 3SP line once points are
@@ -49,7 +50,7 @@ function TileTabs({ label, groups, value, onChange, children }) {
  * usePointsInfo; nothing shows without it, except a skeleton row of the same
  * size while `loading` (the first read is still out).
  */
-export default function PointsTile({ info, own, onSend, onShowHistory, defaultOpen = false, loading = false }) {
+export default function PointsTile({ info, own, onSend, onReceive, onShowHistory, defaultOpen = false, loading = false }) {
   const { t } = useTranslation();
   const promoteQuote = usePointsPromoteQuote(!!info && !!own);
   const [shopTry, setShopTry] = useState(0);
@@ -138,8 +139,19 @@ export default function PointsTile({ info, own, onSend, onShowHistory, defaultOp
           <IconButton icon="storefront" size={40} variant="ghost" label={t('shop.title')} className="points-tile__shop"
             onClick={() => { setShopTab('pro'); if (!shop) setShopTry((n) => n + 1); }} />
         )}
-        {canSend && (
-          <IconButton icon="send" size={40} variant="ghost" label={t('wallet.points.send.title')} onClick={onSend} className="wallet-v2__coin-send points-tile__send" />
+        {/* Send and Receive (owner 2026-12-20): icon buttons here, on a phone a
+            second line of two labelled buttons, like the HIVE and HBD tiles. */}
+        {(canSend || (own && onReceive)) && (
+          <div className="points-tile__acts">
+            {canSend && (
+              <Button variant="ghost" size={40} icon="send" title={t('wallet.points.send.title')} onClick={onSend}
+                className="wallet-v2__coin-send points-tile__send">{t('wallet.points.send.title')}</Button>
+            )}
+            {own && onReceive && (
+              <Button variant="ghost" size={40} icon="qr_code_2" title={t('wallet.points.receive')} onClick={onReceive}
+                className="points-tile__receive">{t('wallet.points.receive')}</Button>
+            )}
+          </div>
         )}
       </div>
       {canOpen && open && (

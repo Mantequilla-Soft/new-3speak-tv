@@ -128,5 +128,14 @@
     "title": "ผู้ชม",
     "topCountry": "ประเทศอันดับต้น",
     "topDevice": "อุปกรณ์อันดับต้น"
+  },
+  "csv": {
+    "download": "ดาวน์โหลด CSV",
+    "proOnly": "สถิติแบบ CSV มาพร้อม 3Speak Pro",
+    "newFollowers": "ผู้ติดตามใหม่",
+    "position": "ตำแหน่ง (%)",
+    "seconds": "เวลา (วินาที)",
+    "retention": "ยังดูอยู่ (%)",
+    "replay": "ถูกดูซ้ำมากที่สุด (0 ถึง 1)"
   }
 }

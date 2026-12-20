@@ -28,12 +28,13 @@ import ProfileModal from "../modal/ProfileModal";
 import useHoverPreview from "../../hooks/useHoverPreview";
 import { useCardWindowing, useWindowedCard } from "../../hooks/useCardWindowing";
 import { AiPill } from "../AiBadge/AiBadge";
-import { useShareBounties, bountyFor } from "../../lib/shareBountyApi";
+import { useShareBounties, bountyFor, poolPots } from "../../lib/shareBountyApi";
+import { moneyText, potsText } from "../ShareBounty/poolMoney";
 import { aiKey, isAiFlagged, useAiFlags } from "../../utils/aiFlags";
 import { useAppStore } from "../../lib/store";
 import { useDismissals, isDismissed } from "../../utils/userFilters";
 import { useTranslation } from "react-i18next";
-import { formatDate, formatNumber } from "../../i18n";
+import { formatDate } from "../../i18n";
 import { watchPath } from '../../utils/urls';
 import { shortHeading } from '../../utils/shortTitle';
 import { surfaceForPath, useCardSeen, rememberOpenSource } from '../../lib/cardReach';
@@ -560,12 +561,18 @@ function Card3({ videos = [], loading = false, error = null, interleaveEvery = 0
                     <span className="card-pill card-promoted-badge"><Icon name="campaign" size={12} fill /> {t('feeds.promoted')}</span>
                   )}
 
-                  {/* Share & earn: HBD to earn by sharing this video (its pool). */}
-                  {shareBounty && (
-                    <span className="card-pill card-share-badge" title={t('shareEarn.card.badgeTitle')}>
-                      {t('shareEarn.card.badge', { amount: formatNumber(Number(shareBounty.funded) || 0, { maximumFractionDigits: 3 }) })}
-                    </span>
-                  )}
+                  {/* Share & earn: what there is to earn by sharing this video (its pool).
+                      Short on a card: the first pot, "and more" when it holds more
+                      currencies; all of them in the tooltip. */}
+                  {shareBounty && (() => {
+                    const pots = poolPots(shareBounty);
+                    const first = moneyText(t, pots[0]?.funded, pots[0]?.symbol, { compact: true });
+                    return (
+                      <span className="card-pill card-share-badge" title={pots.length > 1 ? t('shareEarn.card.badgeTitleOf', { amount: potsText(t, shareBounty) }) : t('shareEarn.card.badgeTitle')}>
+                        {pots.length > 1 ? t('shareEarn.card.badgeMore', { amount: first }) : t('shareEarn.card.badgeOf', { amount: first })}
+                      </span>
+                    );
+                  })()}
 
                   {/* A page-wide label, cyan (First Uploads: "First", 49c) */}
                   {badgeLabel && <span className="card-pill card-page-badge">{badgeLabel}</span>}

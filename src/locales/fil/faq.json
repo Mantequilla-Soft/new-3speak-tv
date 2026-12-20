@@ -52,7 +52,8 @@
     },
     "formats": {
       "q": "Ano ang puwede kong i-upload, at gaano kalaki ang mga file?",
-      "a": "Mga video na MP4, MOV, AVI o WMV, hanggang 5 GB bawat isa. Ang mga patayong video na hanggang {{shortMinutes}} minuto ay puwedeng i-publish bilang <b>Shorts</b>, na lumalabas sa swipe feed. Puwede ka ring mag-publish ng music, audio at podcast. Nagsisimula ang lahat sa button na <b>Gumawa</b> sa itaas."
+      "a": "Mga video na MP4, MOV, AVI o WMV, hanggang 5 GB bawat isa. Ang mga patayong video na hanggang {{shortMinutes}} minuto ay puwedeng i-publish bilang <b>Shorts</b>, na lumalabas sa swipe feed. Puwede ka ring mag-publish ng music, audio at podcast. Nagsisimula ang lahat sa button na <b>Gumawa</b> sa itaas.",
+      "aPro": "Mga video na MP4, MOV, AVI o WMV, hanggang 5 GB bawat isa. Ang mga patayong video na hanggang {{shortMinutes}} minuto ay puwedeng i-publish bilang <b>Shorts</b>, na lumalabas sa swipe feed. Sa 3Speak Pro, puwedeng umabot nang hanggang {{proShortMinutes}} minuto ang Shorts. Puwede ka ring mag-publish ng music, audio at podcast. Nagsisimula ang lahat sa button na <b>Gumawa</b> sa itaas."
     },
     "import": {
       "q": "Puwede ko bang i-import ang mga YouTube o TikTok video ko?",

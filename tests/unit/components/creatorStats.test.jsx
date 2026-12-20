@@ -1,6 +1,7 @@
 // Creator stats page (components/CreatorStats): the Streams / Audio / Podcasts
 // filters, impressions and CTR next to each video, earnings from every source in
-// the Earned tile, and the CSV exports.
+// the Earned tile, and the CSV exports (the range's daily numbers as CSV are a
+// 3Speak Pro perk, owner 2026-12-20).
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
@@ -14,10 +15,14 @@ vi.mock('../../../src/lib/creatorStats', async () => ({ ...(await vi.importActua
 const downloadCsv = vi.hoisted(() => vi.fn())
 vi.mock('../../../src/lib/csvExport', async () => ({ ...(await vi.importActual('../../../src/lib/csvExport')), downloadCsv }))
 vi.mock('../../../src/hive-api/api', () => ({ getFollowers: vi.fn(async () => ({ follower_count: 3 })) }))
+const prem = vi.hoisted(() => ({ v: { premium: false } }))
+vi.mock('../../../src/hooks/usePremiumStatus', () => ({ usePremiumStatus: (u) => (u ? prem.v : null) }))
+vi.mock('../../../src/utils/config', async (orig) => ({ ...(await orig()), ENABLE_SUBS: true }))
 vi.mock('../../../src/components/CreatorStats/VideoStats', () => ({ default: ({ permlink, kind }) => <div data-testid="video-stats">{`${permlink}:${kind || 'video'}`}</div> }))
 
 const { default: CreatorStats } = await import('../../../src/components/CreatorStats/CreatorStats.jsx')
 const { RECAP_SEASON } = await import('../../../src/lib/recapSeason.js')
+const { useAppStore } = await import('../../../src/lib/store')
 
 const vid = (permlink, over = {}) => ({
   permlink, hivePermlink: `hive-${permlink}`, title: `Video ${permlink}`, sessions: 10, watchSeconds: 600, avgPct: 50,
@@ -25,6 +30,8 @@ const vid = (permlink, over = {}) => ({
 })
 
 beforeEach(() => {
+  prem.v = { premium: false }
+  useAppStore.setState({ user: 'badadib' })
   Object.values(api).forEach((f) => f.mockReset())
   downloadCsv.mockReset()
   api.fetchCreatorOverview.mockResolvedValue({ totals: { videos: 2, sessions: 20, watchSeconds: 1200, payout: 1 }, videos: [vid('a'), vid('b', { sessions: 5 })] })
@@ -95,6 +102,42 @@ describe('creator stats', () => {
     expect(rows[0]).toMatch(/^Title,Link,Published,Views,Watch time \(seconds\),/)
     expect(rows[0]).toMatch(/Earned from votes \(HBD\),Impressions,Click-through rate \(%\)$/)
     expect(rows[1]).toMatch(/^Video a,http.*\/@badadib\/hive-a,2026-11-01,10,600,50,2,1,0.5,4,300,5$/)
+  })
+})
+
+describe('creator stats: the range as CSV, for 3Speak Pro', () => {
+  const SERIES = [
+    { date: '2026-12-19', views: 10, viewers: 7, watchSeconds: 300 },
+    { date: '2026-12-20', views: 4, viewers: 3, watchSeconds: 60 },
+  ]
+
+  it('Pro downloads the days of the range, named after the channel and the range', async () => {
+    prem.v = { premium: true }
+    api.fetchCreatorTimeseries.mockResolvedValue({ series: SERIES })
+    const { user } = renderWithProviders(<CreatorStats user="badadib" />)
+    await user.click(await screen.findByRole('button', { name: 'Download CSV' }))
+    const [name, csv] = downloadCsv.mock.calls[0]
+    expect(name).toBe('3speak-stats-badadib-28d.csv')
+    expect(csv.split('\r\n').filter(Boolean)).toEqual([
+      'Date,Views,Unique viewers,Watch time (seconds)',
+      '2026-12-19,10,7,300',
+      '2026-12-20,4,3,60',
+    ])
+  })
+
+  it('a free account sees it with the Pro badge, leading to the Pro plans', async () => {
+    api.fetchCreatorTimeseries.mockResolvedValue({ series: SERIES })
+    renderWithProviders(<CreatorStats user="badadib" />)
+    const link = await screen.findByRole('link', { name: /^Download CSV/ })
+    expect(link).toHaveAttribute('href', '/wallet/badadib#pro')
+    expect(downloadCsv).not.toHaveBeenCalled()
+  })
+
+  it('no days in the range: no button', async () => {
+    prem.v = { premium: true }
+    renderWithProviders(<CreatorStats user="badadib" />)
+    await screen.findByText('$5.00', { selector: '.cs-tile-v' })
+    expect(screen.queryByRole('button', { name: 'Download CSV' })).toBeNull()
   })
 })
 

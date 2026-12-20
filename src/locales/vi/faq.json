@@ -52,7 +52,8 @@
     },
     "formats": {
       "q": "Tôi có thể tải lên những gì, và tệp lớn tối đa bao nhiêu?",
-      "a": "Video định dạng MP4, MOV, AVI hoặc WMV, mỗi video tối đa 5 GB. Video dọc dài tối đa {{shortMinutes}} phút có thể đăng dưới dạng <b>Shorts</b>, xuất hiện trong bảng tin vuốt. Bạn cũng có thể đăng nhạc, âm thanh và podcast. Mọi thứ đều bắt đầu từ nút <b>Tạo</b> ở phía trên."
+      "a": "Video định dạng MP4, MOV, AVI hoặc WMV, mỗi video tối đa 5 GB. Video dọc dài tối đa {{shortMinutes}} phút có thể đăng dưới dạng <b>Shorts</b>, xuất hiện trong bảng tin vuốt. Bạn cũng có thể đăng nhạc, âm thanh và podcast. Mọi thứ đều bắt đầu từ nút <b>Tạo</b> ở phía trên.",
+      "aPro": "Video định dạng MP4, MOV, AVI hoặc WMV, mỗi video tối đa 5 GB. Video dọc dài tối đa {{shortMinutes}} phút có thể đăng dưới dạng <b>Shorts</b>, xuất hiện trong bảng tin vuốt. Với 3Speak Pro, Shorts có thể dài tối đa {{proShortMinutes}} phút. Bạn cũng có thể đăng nhạc, âm thanh và podcast. Mọi thứ đều bắt đầu từ nút <b>Tạo</b> ở phía trên."
     },
     "import": {
       "q": "Tôi có thể nhập video YouTube hoặc TikTok của mình không?",

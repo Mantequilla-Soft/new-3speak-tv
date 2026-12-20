@@ -3,7 +3,7 @@ import "../legacy-studio/VideoUploadStep1.scss"
 import { generateVideoThumbnailsAt } from "../../utils/videoThumbnails";
 import { toastIn } from '../../utils/toast';
 import { useEmbedUpload } from '../../context/EmbedUploadContext';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { getCurrentProvider, Providers } from '../../hive-api/aioha';
 import { hasThreespeakPostingAuth, addThreespeakToPostingAuth } from '../../utils/postingAuthority';
 import { useAppStore } from '../../lib/store';
@@ -17,12 +17,12 @@ import EmbedUploadProgressBar from './EmbedUploadProgressBar';
 import { Button, Icon, StatusPill } from '../v2/ui';
 import { EDITOR_VIDEO_MAX_SEC } from '../../utils/editorFormat';
 import ChallengeBanner from '../ChallengeBanner/ChallengeBanner';
-import { SHORTS_MAX_DURATION_SEC, shortsMaxDurationLabel, cameraRecordEnabledFor, VIDEO_IMPORT_ENABLED, FEATURE_EDITOR, storiesEnabledFor } from '../../utils/config';
+import { SHORTS_PRO_MAX_DURATION_SEC, shortsMaxDurationSec, shortsMaxDurationLabel, cameraRecordEnabledFor, VIDEO_IMPORT_ENABLED, FEATURE_EDITOR, storiesEnabledFor, ENABLE_SUBS } from '../../utils/config';
 import { isChromium } from '../../utils/browser';
 import { useTranslation, Trans } from 'react-i18next';
 import useUploadQuota from '../../hooks/useUploadQuota';
 import UploadStatusLine from './UploadStatusLine';
-import { isUsedUp, uploadLimitMessage, usedUpInfo } from '../../lib/uploadQuota';
+import { isUsedUp, uploadLimitMessage, usedUpInfo, proPlansPath } from '../../lib/uploadQuota';
 import usePublishQuota from '../../hooks/usePublishQuota';
 import { usePremiumStatus } from '../../hooks/usePremiumStatus';
 import { landscapeEditorAllowed } from '../../utils/editorFormat';
@@ -91,15 +91,32 @@ function EmbedVideoUploadStep1() {
   const publishQuota = usePublishQuota({ kind: quotaKind, enabled: !!user })
   // 🔒 "Edit video" on a regular video opens the landscape editor: Pro only. A
   // free account sees a Pro badge, the tap opens the upsell (useEditorLauncher).
-  const landscapeLocked = landscapeEditorAllowed(user, usePremiumStatus(user)) === false
+  const premiumStatus = usePremiumStatus(user)
+  const landscapeLocked = landscapeEditorAllowed(user, premiumStatus) === false
+  // ⏱️ Shorts: 2 minutes, 3 for Pro (owner 2026-12-20, utils/config.js
+  // shortsMaxDurationSec). A Pro status still loading counts as free.
+  const isPro = premiumStatus?.premium === true
+  const shortsCap = shortsMaxDurationSec(isPro)
+  const shortsCapLabel = shortsMaxDurationLabel(isPro)
+  // A free account's Short that is too long for free but would fit Pro: the
+  // refusal says so, with a way to the Pro plans.
+  const proWouldFit = (duration) => ENABLE_SUBS && !!user && premiumStatus?.premium === false
+    && isFinite(duration) && duration > shortsCap && duration <= SHORTS_PRO_MAX_DURATION_SEC
+  const shortTooLongText = (duration) => t('upload.select.shortTooLong', { max: shortsCapLabel, seconds: Math.round(duration) })
+  // The toast's "Get 3Speak Pro" button, for such a Short.
+  const proToastAction = (duration) => (proWouldFit(duration)
+    ? { action: { label: t('uploadLimits.goPro'), onClick: () => navigate(proPlansPath(user)) } }
+    : undefined)
 
   const [loading, setLoading] = useState(false)
   const [dragging, setDragging] = useState(false)
   const [previewError, setPreviewError] = useState(false)
   // The last file refused here (not a video, too big, a Short too long or not
   // vertical). The toast says it once; this keeps it beside the picker, as a
-  // check row (design 35b), until a file is taken.
+  // check row (design 35b), until a file is taken. `rejectedPro`: the Short
+  // was refused for its length and would fit 3Speak Pro's longer Shorts.
   const [rejected, setRejected] = useState('')
+  const [rejectedPro, setRejectedPro] = useState(false)
   const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 767px)').matches)
   // @threespeak posting gate: embed posts are broadcast by @threespeak, which
   // requires the user to have granted @threespeak posting authority before they
@@ -261,7 +278,7 @@ function EmbedVideoUploadStep1() {
   };
 
   // 📐 What the picked file is, for the Video / Short / Story switch: a Short
-  // has to be vertical and no longer than SHORTS_MAX_DURATION_SEC. Read again
+  // has to be vertical and no longer than shortsCap. Read again
   // when coming Back here with a file already picked (this step remounts).
   const [pickedMeta, setPickedMeta] = useState(null)
   useEffect(() => {
@@ -277,14 +294,12 @@ function EmbedVideoUploadStep1() {
   const shortMismatch = (meta) => {
     if (!meta) return null;
     const { duration, width, height } = meta;
-    if (isFinite(duration) && duration > SHORTS_MAX_DURATION_SEC) {
-      return t('upload.select.shortTooLong', { max: shortsMaxDurationLabel(), seconds: Math.round(duration) });
-    }
+    if (isFinite(duration) && duration > shortsCap) return shortTooLongText(duration);
     if (width > 0 && height > 0 && width > height) return t('upload.select.shortNotVertical');
     return null;
   };
   const fitsShort = (meta) => !!meta && isFinite(meta.duration) && meta.duration > 0
-    && meta.width > 0 && meta.height > meta.width && meta.duration <= SHORTS_MAX_DURATION_SEC;
+    && meta.width > 0 && meta.height > meta.width && meta.duration <= shortsCap;
 
   // 🗂️ What is posted is chosen first, on three big tiles (owner 2026-12-09:
   // people uploaded Shorts as regular videos). The choice lives in the URL
@@ -313,7 +328,7 @@ function EmbedVideoUploadStep1() {
   const pickMode = (next) => {
     if (next !== 'video' && videoFile) {
       const why = shortMismatch(pickedMeta);
-      if (why) { toast.error(why); return; }
+      if (why) { toast.error(why, proToastAction(pickedMeta?.duration)); return; }
     }
     switchMode(next);
   };
@@ -341,7 +356,7 @@ function EmbedVideoUploadStep1() {
 
     if (!file.type.startsWith("video/")) {
       toast.error(t("upload.select.invalidVideo"));
-      setRejected(t("upload.select.invalidVideo"));
+      setRejected(t("upload.select.invalidVideo")); setRejectedPro(false);
       return;
     }
 
@@ -349,7 +364,7 @@ function EmbedVideoUploadStep1() {
     const MAX_FILE_SIZE = 5 * 1024 * 1024 * 1024; // 5GB
     if (file.size > MAX_FILE_SIZE) {
       toast.error(t("upload.select.tooLarge"));
-      setRejected(t("upload.select.tooLarge"));
+      setRejected(t("upload.select.tooLarge")); setRejectedPro(false);
       return;
     }
 
@@ -362,15 +377,16 @@ function EmbedVideoUploadStep1() {
 
       // Shorts checks only run when we could actually read the metadata — a
       // metadata-less file shouldn't be blocked here (the server validates too).
-      if (fromStories && hasDuration && duration > SHORTS_MAX_DURATION_SEC) {
-        toast.error(t('upload.select.shortTooLong', { max: shortsMaxDurationLabel(), seconds: Math.round(duration) }));
-        setRejected(t('upload.select.shortTooLong', { max: shortsMaxDurationLabel(), seconds: Math.round(duration) }));
+      if (fromStories && hasDuration && duration > shortsCap) {
+        toast.error(shortTooLongText(duration), proToastAction(duration));
+        setRejected(shortTooLongText(duration));
+        setRejectedPro(proWouldFit(duration));
         setLoading(false);
         return;
       }
       if (fromStories && hasDimensions && width > height) {
         toast.error(t("upload.select.shortNotVertical"));
-        setRejected(t("upload.select.shortNotVertical"));
+        setRejected(t("upload.select.shortNotVertical")); setRejectedPro(false);
         setLoading(false);
         return;
       }
@@ -392,7 +408,7 @@ function EmbedVideoUploadStep1() {
       // once the new file passed every check, so a rejected pick keeps the old one.
       if (videoFile && videoFile !== file) clearVideoSelection();
       setGeneratedThumbnail(thumbs);
-      setRejected('');
+      setRejected(''); setRejectedPro(false);
 
       // Store video for next step
       setVideoFile(file);
@@ -519,7 +535,7 @@ function EmbedVideoUploadStep1() {
   // The type tiles. Story only where it was offered before (storiesEnabledFor).
   const typeOptions = [
     { value: 'video', tone: 'accent', icon: 'smart_display', label: t('upload.select.mode.video'), sub: t('upload.select.type.videoSub') },
-    { value: 'short', tone: 'cyan', icon: 'view_day', label: t('upload.select.mode.short'), sub: t('upload.select.type.shortSub', { max: shortsMaxDurationLabel() }) },
+    { value: 'short', tone: 'cyan', icon: 'view_day', label: t('upload.select.mode.short'), sub: t('upload.select.type.shortSub', { max: shortsCapLabel }) },
     storiesOn && { value: 'story', tone: 'cyan', icon: 'history_toggle_off', label: t('upload.select.mode.story'), sub: t('upload.select.type.storySub') },
   ].filter(Boolean);
 
@@ -822,13 +838,21 @@ function EmbedVideoUploadStep1() {
                         {fromStories && (
                           <div className="upload-check is-info">
                             <Icon name="screen_rotation" size={18} />
-                            <span className="formats short-hint">{t("upload.select.shortHint", { max: shortsMaxDurationLabel() })}</span>
+                            <span className="formats short-hint">{t("upload.select.shortHint", { max: shortsCapLabel })}</span>
                           </div>
                         )}
                         {rejected && (
                           <div className="upload-check is-error">
                             <Icon name="error" size={18} />
-                            <span>{rejected}</span>
+                            <span>
+                              {rejected}
+                              {rejectedPro && (
+                                <>
+                                  {' '}{t('upload.select.shortProHint', { max: shortsMaxDurationLabel(true) })}{' '}
+                                  <Link to={proPlansPath(user)}>{t('uploadLimits.goPro')}</Link>
+                                </>
+                              )}
+                            </span>
                           </div>
                         )}
                       </div>

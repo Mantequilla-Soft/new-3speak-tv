@@ -4,8 +4,9 @@ import { toastIn } from '../../utils/toast';
 import { useEmbedUpload } from '../../context/EmbedUploadContext';
 import { useVoiceTeleprompter } from '../../hooks/useVoiceTeleprompter';
 import { generateVideoThumbnailsAt } from '../../utils/videoThumbnails';
-import { cameraRecordEnabledFor, storiesEnabledFor, SHORTS_MAX_DURATION_SEC, STT_WS_URL } from '../../utils/config';
+import { cameraRecordEnabledFor, storiesEnabledFor, shortsMaxDurationSec, STT_WS_URL } from '../../utils/config';
 import { useAppStore } from '../../lib/store';
+import { usePremiumStatus } from '../../hooks/usePremiumStatus';
 import { detectScriptLang, modelIdToTag } from '../../utils/detectLang';
 import { createSttStream } from '../../utils/sttClient';
 import './EmbedCameraRecord.scss';
@@ -179,7 +180,10 @@ function EmbedCameraRecord() {
   const chunksRef = useRef([]);
   const timerRef = useRef(null);
   const elapsedRef = useRef(0);
-  const shortsCap = fromStories ? SHORTS_MAX_DURATION_SEC : Infinity;
+  // A Short stops at 2 minutes, at 3 for Pro (utils/config.js shortsMaxDurationSec;
+  // a Pro status still loading counts as free).
+  const isPro = usePremiumStatus(user)?.premium === true;
+  const shortsCap = fromStories ? shortsMaxDurationSec(isPro) : Infinity;
 
   const [phase, setPhase] = useState('script'); // script → setup → recording → review
   const [script, setScript] = useState('');

@@ -56,6 +56,10 @@
     text-decoration: none;
   }
 
+  // Download CSV (ProCsvButton, Pro): beside Compare; a link with the Pro
+  // badge for a free account.
+  .cs-csv-btn.v2-btn { font-size: 13px; text-decoration: none; }
+
   // ── Grid of cards ───────────────────────────────────────────
   .cs-grid {
     display: grid;

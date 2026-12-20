@@ -273,7 +273,8 @@
       "video": "Video seç",
       "short": "Shorts seç",
       "story": "Hikâye seç"
-    }
+    },
+    "shortProHint": "3Speak Pro ile Shorts en fazla {{max}} olabilir."
   },
   "details": {
     "guests": {

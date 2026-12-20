@@ -121,7 +121,8 @@
       "reset": "Atur ulang",
       "tryNamed": "Coba {{name}}",
       "you": "Kamu"
-    }
+    },
+    "proPrice": "Pro: {{n}}"
   },
   "cosmetics": {
     "color-gold": "Emas",

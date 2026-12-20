@@ -341,7 +341,24 @@
     "pointsPending": "Deine Punkte werden ausgegeben. Das kann eine Minute dauern.",
     "pointsIneligible": "Dieses Video kann gerade nicht beworben werden.",
     "pointsTimeout": "Noch nicht bestätigt. Sieh in ein paar Minuten nach deinen Punkten.",
-    "pointsSignInFailed": "Anmeldung bei 3Speak-Punkten fehlgeschlagen. Bitte versuche es noch einmal."
+    "pointsSignInFailed": "Anmeldung bei 3Speak-Punkten fehlgeschlagen. Bitte versuche es noch einmal.",
+    "free": {
+      "choose": "So wird beworben",
+      "title": "24 Stunden kostenlos bewerben",
+      "sub": "3Speak Pro, einmal pro Woche",
+      "paidTitle": "Werbung bezahlen",
+      "paidSub": "Wähle die Anzahl der Tage und bezahle sie.",
+      "button": "24 Stunden kostenlos bewerben",
+      "note": "Kostenlos mit 3Speak Pro: Dieses Video wird 24 Stunden beworben. Deine nächste kostenlose Werbung gibt es eine Woche später.",
+      "next": "Deine nächste kostenlose Pro-Werbung: {{date}}",
+      "proHint": "3Speak Pro enthält jede Woche eine kostenlose Werbung für 24 Stunden.",
+      "errors": {
+        "proRequired": "Kostenlose Werbung gibt es mit 3Speak Pro.",
+        "used": "Du hast die kostenlose Werbung dieser Woche schon genutzt.",
+        "days": "Eine kostenlose Werbung läuft 24 Stunden.",
+        "unavailable": "Kostenlose Werbung ist gerade nicht möglich. Bitte versuch es später noch einmal."
+      }
+    }
   },
   "wizard": {
     "optionsFailed": "Die Werbeoptionen konnten gerade nicht geladen werden.",

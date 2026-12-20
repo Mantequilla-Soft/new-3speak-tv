@@ -6,6 +6,8 @@ import { formatNumber } from '../../i18n';
 import { POINTS_ACCOUNT_RE } from '../../lib/pointsTransfer';
 import { COSMETIC_KINDS, COSMETIC_LOOK, notifyCosmeticsChanged } from '../../lib/cosmetics';
 import { pointsApiBase } from '../../utils/pointsApi';
+import { usePremiumStatus } from '../../hooks/usePremiumStatus';
+import { groupPrice, shopPriceFor } from '../../lib/shopPrice';
 import HiveAvatar from '../HiveAvatar/HiveAvatar';
 import GiftFor, { giftAccount } from './GiftFor';
 import './cosmetics.scss';
@@ -70,11 +72,17 @@ export function TryOnPreview({ user, look, onReset }) {
  * (PUT /points/cosmetics); "For someone else" gives it to another account.
  * Tapping a style tries it on in the preview at the top (TryOnPreview), owned
  * or not, one per kind on top of what is worn; tapping it again takes it off.
+ *
+ * 3Speak Pro pays less for badges and frames (owner 2026-12-20) where the
+ * catalog names a `proPrice` (lib/shopPrice.js): a Pro member sees it with the
+ * regular price struck through, everyone else the regular price and "Pro: N".
+ * No `proPrice` in the catalog: the prices as before.
  */
 export default function StylePanel({ shop, balance }) {
   const { t } = useTranslation();
   const catalog = shop.items.cosmetic?.items || shop.cosmetics || {};
   const { user, call, run, busy, error, setError } = useShopAction();
+  const isPro = usePremiumStatus(user || null)?.premium === true;
   const [mine, setMine] = useState(null);
   const [gift, setGift] = useState(false);
   const [to, setTo] = useState('');
@@ -137,14 +145,16 @@ export default function StylePanel({ shop, balance }) {
           </div>
         );
       }
-      const price = catalog[picked].price;
-      const short = balance < price;
+      // What this buyer pays: the Pro price for a Pro member, where there is one.
+      const price = shopPriceFor(catalog[picked], isPro);
+      const short = balance < price.pay;
       return (
         <div className="shop-group__action">
           <Button variant="primary" size={44} block center loading={busy === 'cosmetic'} disabled={!!busy || short} onClick={() => buy(picked)}>
-            {t('shop.buyNamed', { name, n: formatNumber(price) })}
+            {t('shop.buyNamed', { name, n: formatNumber(price.pay) })}
+            {price.discounted && <s className="shop-price__was num" aria-hidden="true">{formatNumber(price.regular)}</s>}
           </Button>
-          {short && <p className="v2-meta">{t('shop.style.needMore', { n: formatNumber(price - balance) })}</p>}
+          {short && <p className="v2-meta">{t('shop.style.needMore', { n: formatNumber(price.pay - balance) })}</p>}
         </div>
       );
     }
@@ -169,13 +179,26 @@ export default function StylePanel({ shop, balance }) {
       {GROUPS.map(({ key, kind, test }) => {
         const ids = Object.keys(catalog).filter((id) => catalog[id].kind === kind && COSMETIC_LOOK[id] && (!test || test(id)));
         if (!ids.length) return null;
-        const prices = new Set(ids.map((id) => catalog[id].price));
-        const each = prices.size === 1 ? [...prices][0] : null;
+        // One price for the group: Pro members see theirs with the regular one
+        // struck through, everyone else the regular one and "Pro: N".
+        const each = groupPrice(ids.map((id) => catalog[id]));
         return (
           <section key={key} className="shop-group" aria-label={t(`shop.style.kinds.${key}`)}>
             <div className="shop-group__head">
               <div className="v2-eyebrow">{t(`shop.style.kinds.${key}`)}</div>
-              {each != null && <span className="shop-group__each num">{t('shop.style.each', { n: formatNumber(each) })}</span>}
+              {each != null && (
+                each.pro != null && isPro ? (
+                  <span className="shop-group__each num is-pro">
+                    <s className="shop-price__was" aria-hidden="true">{formatNumber(each.regular)}</s>
+                    {t('shop.style.each', { n: formatNumber(each.pro) })}
+                  </span>
+                ) : (
+                  <span className="shop-group__each num">
+                    {t('shop.style.each', { n: formatNumber(each.regular) })}
+                    {each.pro != null && <span className="shop-price__pro">{t('shop.style.proPrice', { n: formatNumber(each.pro) })}</span>}
+                  </span>
+                )
+              )}
             </div>
             <p className="v2-meta"><Trans i18nKey={`shop.style.where.${key}`} components={{ b: <b /> }} /></p>
             <ul className="shop-grid">

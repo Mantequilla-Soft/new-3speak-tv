@@ -3,6 +3,7 @@
   "menuEntry": "Bagikan & dapatkan",
   "sub": "Bagikan video yang punya dana dan dapatkan HBD untuk tontonan nyata.",
   "hbd": "{{amount}} HBD",
+  "hive": "{{amount}} HIVE",
   "copied": "Tautan disalin. Bagikan di mana saja.",
   "how": {
     "title": "Cara kerjanya",
@@ -18,7 +19,7 @@
     "empty": "Belum ada video untuk dibagikan",
     "emptySub": "Cek lagi nanti. Siapa pun bisa mendanai pembagian video apa pun.",
     "loadFailed": "Tidak dapat memuat video untuk dibagikan.",
-    "pool": "Dana {{amount}} HBD",
+    "poolOf": "Dana {{amount}}",
     "ends": "Berakhir {{when}}",
     "views": "Tontonan: {{n}}",
     "copy": "Salin tautanku",
@@ -36,20 +37,22 @@
     "active": "Sedang berjalan",
     "paidList": "Sudah dibayar",
     "myViews": "Tontonanmu: {{n}}",
-    "estimate": "Sekitar {{amount}} HBD",
+    "estimateOf": "Sekitar {{amount}}",
     "paidAt": "Dibayar {{when}}",
     "empty": "Belum ada. Salin tautan di atas untuk mulai menghasilkan.",
     "loadFailed": "Tidak dapat memuat penghasilan berbagimu."
   },
   "card": {
-    "badge": "{{amount}} HBD untuk dibagikan",
-    "badgeTitle": "Bagikan video ini dan dapatkan HBD"
+    "badgeOf": "{{amount}} untuk dibagikan",
+    "badgeMore": "{{amount}} dan lainnya untuk dibagikan",
+    "badgeTitle": "Bagikan video ini dan dapatkan HBD",
+    "badgeTitleOf": "Bagikan video ini dan dapatkan {{amount}}"
   },
   "watch": {
     "shareAndEarn": "Bagikan & dapatkan",
     "addToPool": "Tambah ke dana",
-    "note": "Dana {{amount}} HBD, berakhir {{when}}. Tontonan dari tautanmu dihitung untukmu.",
-    "noteSignedOut": "Dana {{amount}} HBD, berakhir {{when}}. Masuk untuk mendapatkan tautanmu sendiri dan menghasilkan.",
+    "noteOf": "Dana {{amount}}, berakhir {{when}}. Tontonan dari tautanmu dihitung untukmu.",
+    "noteSignedOutOf": "Dana {{amount}}, berakhir {{when}}. Masuk untuk mendapatkan tautanmu sendiri dan menghasilkan.",
     "howLink": "Cara kerjanya"
   },
   "fund": {
@@ -58,14 +61,28 @@
     "addTitle": "Taruh lebih banyak HBD ke dana video ini agar orang mendapat hasil dengan membagikannya",
     "title": "Danai berbagi",
     "intro": "Orang yang membagikan videomu mendapatkan HBD untuk tontonan nyata. Jangkauanmu jadi lebih luas.",
+    "introHive": "Orang yang membagikan videomu mendapatkan HIVE untuk tontonan nyata. Jangkauanmu jadi lebih luas.",
+    "introPoints": "Orang yang membagikan videomu mendapatkan poin untuk tontonan nyata. Jangkauanmu jadi lebih luas.",
     "amount": "Jumlah dalam HBD",
+    "amountHive": "Jumlah dalam HIVE",
+    "amountPoints": "Jumlah dalam poin",
     "min": "Minimal {{min}} HBD",
+    "minHive": "Minimal {{min}} HIVE",
+    "minPoints": "Minimal {{amount}}",
     "rule1": "Berlangsung {{days}} hari.",
     "rule2": "3Speak mengambil {{fee}}% hanya dari yang dibayarkan.",
     "rule3": "HBD yang tidak didapat siapa pun kembali ke para pendana, sesuai yang dimasukkan masing-masing.",
+    "rule3Hive": "HIVE yang tidak didapat siapa pun kembali ke para pendana, sesuai yang dimasukkan masing-masing.",
+    "rule3Points": "Poin yang tidak didapat siapa pun kembali ke para pendana, sesuai yang dimasukkan masing-masing.",
     "send": "Danai dengan {{amount}} HBD",
+    "sendHive": "Danai dengan {{amount}} HIVE",
+    "sendPoints": "Danai dengan {{amount}}",
     "topUp": "Tambah {{amount}} HBD",
+    "topUpHive": "Tambah {{amount}} HIVE",
+    "topUpPoints": "Tambah {{amount}}",
     "topUpTitle": "Tambah HBD lagi",
+    "topUpTitleHive": "Tambah HIVE lagi",
+    "topUpTitlePoints": "Tambah poin lagi",
     "checking": "Pembayaran terkirim. Sedang diperiksa.",
     "live": "Berbagi sudah didanai. Orang sekarang bisa membagikan videomu.",
     "pending": "Pembayaran terkirim. Mungkin perlu beberapa menit untuk muncul.",
@@ -78,7 +95,11 @@
     "sharers": "Pembagi",
     "ends": "Berakhir",
     "signNote": "Kamu menandatangani satu transfer HBD ke @{{account}} di dompetmu.",
+    "signNoteHive": "Kamu menandatangani satu transfer HIVE ke @{{account}} di dompetmu.",
     "introOther": "Orang yang membagikan video ini mendapatkan HBD untuk tontonan nyata. Jangkauan @{{author}} jadi lebih luas.",
+    "introOtherHive": "Orang yang membagikan video ini mendapatkan HIVE untuk tontonan nyata. Jangkauan @{{author}} jadi lebih luas.",
+    "introOtherPoints": "Orang yang membagikan video ini mendapatkan poin untuk tontonan nyata. Jangkauan @{{author}} jadi lebih luas.",
+    "balance": "Kamu punya {{amount}}",
     "liveOther": "Berbagi sudah didanai. Orang sekarang bisa membagikan video ini.",
     "rule4": "Pendana tidak mendapatkan apa pun dari membagikan video ini, dan nama mereka ditampilkan bersama dana.",
     "refused": "Kreator ini tidak menerima dana Bagikan & dapatkan dari orang lain.",
@@ -109,7 +130,7 @@
     "saveFailed": "Tidak bisa menyimpan pengaturan."
   },
   "notif": {
-    "funded": "@{{user}} menaruh {{amount}} HBD pada videomu untuk Bagikan & dapatkan"
+    "fundedOf": "@{{user}} menaruh {{amount}} pada videomu untuk Bagikan & dapatkan"
   },
   "earn": {
     "title": "Hasilkan",

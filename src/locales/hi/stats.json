@@ -131,5 +131,14 @@
     "title": "दर्शक",
     "topCountry": "टॉप देश",
     "topDevice": "टॉप डिवाइस"
+  },
+  "csv": {
+    "download": "CSV डाउनलोड करें",
+    "proOnly": "CSV में आँकड़े 3Speak Pro के साथ मिलते हैं",
+    "newFollowers": "नए फ़ॉलोअर",
+    "position": "स्थिति (%)",
+    "seconds": "समय (सेकंड)",
+    "retention": "अब भी देख रहे हैं (%)",
+    "replay": "सबसे ज़्यादा दोबारा देखा गया (0 से 1)"
   }
 }

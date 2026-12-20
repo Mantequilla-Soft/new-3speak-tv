@@ -32,7 +32,8 @@
     "liveNow": "Live si @{{user}}",
     "wasLive": "Nag-live si @{{user}}",
     "collabInvite": "Inimbitahan ka ni @{{user}} sa isang collab",
-    "premiereStarted": "Nagsimula na ang premiere ni @{{user}}"
+    "premiereStarted": "Nagsimula na ang premiere ni @{{user}}",
+    "proGift": "Binigyan ka ni @{{user}} ng isang 3Speak Pro day"
   },
   "push": {
     "live": {

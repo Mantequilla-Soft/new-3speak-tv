@@ -409,4 +409,23 @@ describe('the Share & earn badge', () => {
     expect(axios.get.mock.calls.filter(([u]) => String(u).endsWith('/share-bounties'))).toHaveLength(1)
     _resetShareBounties()
   })
+
+  // Pools in several currencies (owner 2026-12-20): the pill stays short, the
+  // first pot and "and more", every pot in its tooltip; points alone read short.
+  it('a pool in several currencies: the first pot and "and more", all of them in the tooltip', async () => {
+    const { _resetShareBounties } = await import('../../../src/lib/shareBountyApi.js')
+    _resetShareBounties()
+    const ends = new Date(Date.now() + 3 * 86400000).toISOString()
+    axios.get.mockImplementation(async (url) => (String(url).endsWith('/share-bounties')
+      ? { data: { success: true, bounties: [
+        { author: 'badadib', permlink: 'mixed', funded: 2, endsAt: ends, status: 'active', pots: { HBD: { funded: 2 }, HIVE: { funded: 50 }, POINTS: { funded: 1000 } } },
+        { author: 'badadib', permlink: 'points', funded: 0, endsAt: ends, status: 'active', pots: { POINTS: { funded: 2500 } } },
+      ] } }
+      : { data: {} }))
+    mount({ videos: [video('badadib', 'mixed'), video('badadib', 'points')] })
+    const pill = await within(card('Title mixed')).findByText('2 HBD and more to share')
+    expect(pill).toHaveAttribute('title', 'Share this video and earn 2 HBD + 50 HIVE + 1,000 points')
+    expect(within(card('Title points')).getByText('2.5K points to share')).toBeInTheDocument()
+    _resetShareBounties()
+  })
 })

@@ -128,5 +128,14 @@
     "title": "观众",
     "topCountry": "主要国家/地区",
     "topDevice": "主要设备"
+  },
+  "csv": {
+    "download": "下载 CSV",
+    "proOnly": "CSV 统计是 3Speak Pro 的权益",
+    "newFollowers": "新关注者",
+    "position": "位置（%）",
+    "seconds": "时间（秒）",
+    "retention": "仍在观看（%）",
+    "replay": "重播最多（0 到 1）"
   }
 }

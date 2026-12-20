@@ -18,6 +18,78 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.311',
+    category: 'account',
+    date: '2026-12-20',
+    summary: 'Your wallet now shows your helper score beside the weekly quests: how much helping other creators lifts your own videos.',
+  },
+  {
+    version: '2.0.310',
+    category: 'account',
+    date: '2026-12-20',
+    summary: 'Videos from Pro creators now play without the 3Speak logo, and Up next on them shows their own videos first.',
+  },
+  {
+    version: '2.0.309',
+    category: 'profile',
+    date: '2026-12-20',
+    summary: 'Pro creators can now download their channel and video stats as a CSV file.',
+  },
+  {
+    version: '2.0.308',
+    category: 'account',
+    date: '2026-12-20',
+    summary: 'Pro members can now give a friend a free day of 3Speak Pro once a month, from the wallet.',
+  },
+  {
+    version: '2.0.307',
+    category: 'account',
+    date: '2026-12-20',
+    summary: 'Pro members now pay 20% less for badges and frames in the points shop.',
+  },
+  {
+    version: '2.0.306',
+    category: 'account',
+    date: '2026-12-20',
+    summary: '3Speak Pro members now earn up to 25% more points, and can promote one video free every week.',
+  },
+  {
+    version: '2.0.305',
+    category: 'account',
+    date: '2026-12-20',
+    summary: 'The Free vs Pro table in your wallet now lists every Pro perk, with a new Points tab.',
+  },
+  {
+    version: '2.0.304',
+    category: 'account',
+    date: '2026-12-20',
+    summary: 'Send and Receive now sit on the HIVE, HBD and channel points tiles in your wallet, instead of beside the total.',
+  },
+  {
+    version: '2.0.303',
+    category: 'account',
+    date: '2026-12-20',
+    summary: 'Your wallet now has two tabs, General and Activity; General shows balances, quests, points and 3Speak Pro in one column.',
+  },
+  {
+    version: '2.0.302',
+    category: 'account',
+    date: '2026-12-20',
+    summary: 'The 3Speak Pro panel in your wallet now shows a Free vs Pro table of what each plan gets.',
+  },
+  {
+    version: '2.0.301',
+    category: 'account',
+    date: '2026-12-20',
+    summary: 'Get 3Speak Pro now has its own button in the account menu, under your points; its x hides it on this device.',
+  },
+  {
+    version: '2.0.300',
+    category: 'sharing',
+    date: '2026-12-20',
+    summary: 'You can now put HIVE or 3Speak Points into a Share & earn pool, not just HBD. Sharers are paid in the same currency.',
+  },
+  {
     version: '2.0.297',
     category: 'profile',
     date: '2026-12-19',

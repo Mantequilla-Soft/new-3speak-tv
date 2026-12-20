@@ -121,7 +121,8 @@
       "reset": "รีเซ็ต",
       "tryNamed": "ลอง {{name}}",
       "you": "คุณ"
-    }
+    },
+    "proPrice": "Pro: {{n}}"
   },
   "cosmetics": {
     "color-gold": "ทอง",

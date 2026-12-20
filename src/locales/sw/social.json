@@ -32,7 +32,8 @@
     "liveNow": "@{{user}} yuko mubashara",
     "wasLive": "@{{user}} alianza mubashara",
     "collabInvite": "@{{user}} amekualika kwenye ushirikiano",
-    "premiereStarted": "Onyesho la kwanza la @{{user}} limeanza"
+    "premiereStarted": "Onyesho la kwanza la @{{user}} limeanza",
+    "proGift": "@{{user}} amekupa zawadi ya siku ya 3Speak Pro"
   },
   "push": {
     "live": {

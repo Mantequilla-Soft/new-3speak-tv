@@ -121,7 +121,8 @@
       "reset": "রিসেট করুন",
       "tryNamed": "{{name}} পরে দেখুন",
       "you": "আপনি"
-    }
+    },
+    "proPrice": "Pro: {{n}}"
   },
   "cosmetics": {
     "color-gold": "সোনালি",

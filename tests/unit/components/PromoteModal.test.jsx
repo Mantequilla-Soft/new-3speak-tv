@@ -4,6 +4,8 @@
 // and offers Retry. Paying with 3Speak Points: the option shows only when the
 // points server sells it and someone is signed in, the spend goes as the
 // session vouch and follows the 428 sign / 202 pending protocol (lib/pointsSpend.js).
+// 3Speak Pro's free 24-hour promotion a week (owner 2026-12-20): offered first
+// when the checker says it is there, otherwise the paid form as before.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { screen, waitFor, within } from '@testing-library/react'
 import { renderWithProviders } from './_render.jsx'
@@ -23,6 +25,7 @@ vi.mock('../../../src/components/modal/usePostThumb', () => ({ default: () => ({
 vi.mock('../../../src/utils/config', async (importOriginal) => ({
   ...(await importOriginal()),
   selfPromoEnabledFor: () => false,
+  ENABLE_SUBS: true,
 }))
 
 const { useAppStore } = await import('../../../src/lib/store')
@@ -249,5 +252,156 @@ describe('promoting with 3Speak Points', () => {
     expect(banner).toBeInTheDocument()
     expect(within(document.body).queryByRole('button', { name: /Promote for/ })).not.toBeInTheDocument()
     expect(screen.queryByRole('tab', { name: 'Points' })).not.toBeInTheDocument()
+  })
+})
+
+describe('3Speak Pro free promotion', () => {
+  const LIVE = 'https://live.example'
+  const future = () => new Date(Date.now() + 2 * 86400000).toISOString()
+  const json = (status, body) => ({ ok: status >= 200 && status < 300, status, json: async () => body })
+  const NEXT_AT = Date.UTC(2026, 11, 27, 12, 0)
+  let posts
+  let frees
+  let onPromoted
+  let onClose
+
+  // The live server: GET /points/promote/free answers in turn (the last one
+  // stays), POST /points/promote takes `posts` in turn; no points quote.
+  function liveServer(...free) {
+    posts = []
+    frees = free
+    const f = vi.fn(async (url, init = {}) => {
+      if (url === `${LIVE}/points/promote/free`) return frees.length > 1 ? frees.shift() : frees[0]
+      if (url === `${LIVE}/points/promote` && init.method === 'POST') return posts.shift() || json(500, {})
+      return json(404, {})
+    })
+    vi.stubGlobal('fetch', f)
+    return f
+  }
+  const freeGets = (f) => f.mock.calls.filter(([url]) => url === `${LIVE}/points/promote/free`)
+  const promoteCalls = (f) => f.mock.calls.filter(([url]) => url === `${LIVE}/points/promote`)
+  const mountFree = () => renderWithProviders(
+    <PromoteModal open onClose={onClose} onPromoted={onPromoted} author="badadib" permlink="abc" />,
+  )
+  const freeButton = () => screen.findByRole('button', { name: 'Promote free for 24 hours' })
+
+  beforeEach(() => {
+    vi.stubEnv('VITE_POINTS_API_URL', LIVE)
+    onPromoted = vi.fn()
+    onClose = vi.fn()
+  })
+
+  it('offers the week\'s free promotion first, and the paid form one tap away', async () => {
+    liveServer(json(200, { pro: true, available: true, nextAt: null, days: 1 }))
+    const { user } = mountFree()
+    expect(await freeButton()).toBeEnabled()
+    const radios = screen.getAllByRole('radio')
+    expect(radios).toHaveLength(2)
+    expect(radios[0]).toHaveAttribute('aria-checked', 'true')
+    expect(screen.getByText(/Free with 3Speak Pro: this video is promoted for 24 hours/)).toBeInTheDocument()
+    expect(screen.queryByRole('tab', { name: 'HBD' })).not.toBeInTheDocument()
+    await user.click(radios[1])
+    expect(await screen.findByRole('tab', { name: 'HBD' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Promote free for 24 hours' })).not.toBeInTheDocument()
+  })
+
+  it('sends the free promotion as the signed request and hands back promotedUntil', async () => {
+    const f = liveServer(json(200, { pro: true, available: true, nextAt: null, days: 1 }))
+    const until = future()
+    const { user } = mountFree()
+    posts.push(json(201, { promotedUntil: until, balance: 100, free: true }))
+    await user.click(await freeButton())
+    await waitFor(() => expect(onPromoted).toHaveBeenCalledWith(until))
+    expect(onClose).toHaveBeenCalled()
+    const [, init] = promoteCalls(f)[0]
+    expect(init.headers).toMatchObject({ 'X-Points-User': 'badadib' })
+    expect(JSON.parse(init.body)).toEqual({ author: 'badadib', permlink: 'abc', days: 1, free: true })
+    expect(m.toast.success).toHaveBeenCalled()
+    expect(m.broadcast).not.toHaveBeenCalled()
+  })
+
+  it('once used, says when the next one comes and shows the paid form', async () => {
+    liveServer(json(200, { pro: true, available: false, nextAt: NEXT_AT, days: 1 }))
+    mountFree()
+    expect(await screen.findByText(/Your next free Pro promotion:/)).toBeInTheDocument()
+    expect(screen.queryByRole('radio')).not.toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'HBD' })).toBeInTheDocument()
+  })
+
+  it('tells a free account that Pro includes one, with the way to the plans', async () => {
+    liveServer(json(200, { pro: false, available: false, nextAt: null, days: 1 }))
+    mountFree()
+    expect(await screen.findByText(/3Speak Pro includes one free 24-hour promotion every week/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Get 3Speak Pro' })).toHaveAttribute('href', '/wallet/badadib#pro')
+    expect(screen.queryByRole('radio')).not.toBeInTheDocument()
+  })
+
+  it('shows nothing new without the route or with an answer that is not one', async () => {
+    for (const answer of [json(404, {}), json(200, { hello: 1 }), json(500, { message: 'boom' })]) {
+      liveServer(answer)
+      const { unmount } = mountFree()
+      await screen.findByRole('tab', { name: 'HBD' })
+      await new Promise((r) => setTimeout(r, 20))
+      expect(screen.queryByRole('radio')).not.toBeInTheDocument()
+      expect(screen.queryByText(/3Speak Pro includes one free/)).not.toBeInTheDocument()
+      expect(m.toast.error).not.toHaveBeenCalled()
+      unmount()
+    }
+  })
+
+  it('a week already used: says so, asks the checker again and falls back to the paid form', async () => {
+    const f = liveServer(
+      json(200, { pro: true, available: true, nextAt: null, days: 1 }),
+      json(200, { pro: true, available: false, nextAt: NEXT_AT, days: 1 }),
+    )
+    const { user } = mountFree()
+    posts.push(json(409, { code: 'free_used', message: 'used', nextAt: NEXT_AT }))
+    await user.click(await freeButton())
+    await waitFor(() => expect(m.toast.error).toHaveBeenCalledWith("You already used this week's free promotion."))
+    expect(await screen.findByText(/Your next free Pro promotion:/)).toBeInTheDocument()
+    expect(freeGets(f).length).toBeGreaterThanOrEqual(2)
+    expect(screen.getByRole('tab', { name: 'HBD' })).toBeInTheDocument()
+    expect(onClose).not.toHaveBeenCalled()
+  })
+
+  it('switched off on the checker: the free choice goes, with the server\'s message', async () => {
+    liveServer(json(200, { pro: true, available: true, nextAt: null, days: 1 }))
+    const { user } = mountFree()
+    posts.push(json(403, { code: 'free_off', message: 'Free promotions are paused.' }))
+    await user.click(await freeButton())
+    await waitFor(() => expect(m.toast.error).toHaveBeenCalledWith('Free promotions are paused.'))
+    expect(screen.queryByRole('radio')).not.toBeInTheDocument()
+    expect(await screen.findByRole('tab', { name: 'HBD' })).toBeInTheDocument()
+  })
+
+  it('says each refusal in its own words and stays open', async () => {
+    liveServer(json(200, { pro: true, available: true, nextAt: null, days: 1 }))
+    const { user } = mountFree()
+    posts.push(
+      json(503, { code: 'unavailable', message: 'x' }),
+      json(400, { code: 'free_days', message: 'x' }),
+      json(500, { message: 'Something broke.' }),
+    )
+    await user.click(await freeButton())
+    await waitFor(() => expect(m.toast.error).toHaveBeenCalledWith('Free promotions are not available right now. Please try again later.'))
+    await user.click(await freeButton())
+    await waitFor(() => expect(m.toast.error).toHaveBeenCalledWith('A free promotion runs for 24 hours.'))
+    await user.click(await freeButton())
+    await waitFor(() => expect(m.toast.error).toHaveBeenCalledWith('Something broke.'))
+    expect(onClose).not.toHaveBeenCalled()
+    expect(onPromoted).not.toHaveBeenCalled()
+  })
+
+  it('Pro no longer: says so and asks the checker again', async () => {
+    const f = liveServer(
+      json(200, { pro: true, available: true, nextAt: null, days: 1 }),
+      json(200, { pro: false, available: false, nextAt: null, days: 1 }),
+    )
+    const { user } = mountFree()
+    posts.push(json(403, { code: 'pro_required', message: 'x' }))
+    await user.click(await freeButton())
+    await waitFor(() => expect(m.toast.error).toHaveBeenCalledWith('Free promotions come with 3Speak Pro.'))
+    expect(await screen.findByText(/3Speak Pro includes one free 24-hour promotion every week/)).toBeInTheDocument()
+    expect(freeGets(f).length).toBeGreaterThanOrEqual(2)
   })
 })

@@ -341,7 +341,24 @@
     "pointsPending": "Tunatumia pointi zako. Hii inaweza kuchukua dakika moja.",
     "pointsIneligible": "Video hii haiwezi kutangazwa kwa sasa.",
     "pointsTimeout": "Bado haijathibitishwa. Angalia pointi zako baada ya dakika chache.",
-    "pointsSignInFailed": "Imeshindwa kuingia kwenye pointi za 3Speak. Tafadhali jaribu tena."
+    "pointsSignInFailed": "Imeshindwa kuingia kwenye pointi za 3Speak. Tafadhali jaribu tena.",
+    "free": {
+      "choose": "Jinsi ya kutangaza",
+      "title": "Tangaza bure kwa saa 24",
+      "sub": "3Speak Pro, mara moja kwa wiki",
+      "paidTitle": "Lipia utangazaji",
+      "paidSub": "Chagua idadi ya siku na uzilipie.",
+      "button": "Tangaza bure kwa saa 24",
+      "note": "Bure ukiwa na 3Speak Pro: video hii inatangazwa kwa saa 24. Utangazaji wako wa bure unaofuata unakuja baada ya wiki moja.",
+      "next": "Utangazaji wako wa bure wa Pro unaofuata: {{date}}",
+      "proHint": "3Speak Pro inajumuisha utangazaji mmoja wa bure wa saa 24 kila wiki.",
+      "errors": {
+        "proRequired": "Utangazaji wa bure huja na 3Speak Pro.",
+        "used": "Tayari umetumia utangazaji wa bure wa wiki hii.",
+        "days": "Utangazaji wa bure hudumu saa 24.",
+        "unavailable": "Utangazaji wa bure haupatikani kwa sasa. Tafadhali jaribu tena baadaye."
+      }
+    }
   },
   "wizard": {
     "optionsFailed": "Hatukuweza kupakia chaguo za matangazo kwa sasa.",

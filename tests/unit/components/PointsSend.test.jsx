@@ -85,8 +85,21 @@ describe('the points row', () => {
   })
 
   it('someone else\'s wallet has no send button', () => {
-    renderWithProviders(<PointsTile info={info(6000)} onSend={vi.fn()} />)
+    renderWithProviders(<PointsTile info={info(6000)} onSend={vi.fn()} onReceive={vi.fn()} />)
     expect(screen.queryByRole('button', { name: 'Send points' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Receive points' })).toBeNull()
+  })
+
+  it('a receive button next to send opens Receive (owner 2026-12-20), also with 0 points', () => {
+    const onReceive = vi.fn()
+    renderWithProviders(<PointsTile info={info(0)} own onSend={vi.fn()} onReceive={onReceive} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Receive points' }))
+    expect(onReceive).toHaveBeenCalledTimes(1)
+  })
+
+  it('no receive button without onReceive (an older server)', () => {
+    renderWithProviders(<PointsTile info={info(6000)} own onSend={vi.fn()} />)
+    expect(screen.queryByRole('button', { name: 'Receive points' })).toBeNull()
   })
 })
 

@@ -54,6 +54,10 @@
     gap: 8px;
   }
   &__form { display: flex; flex-direction: column; gap: 12px; }
+  // "Pay with HBD | HIVE | Points" above the amount, only when there is a choice.
+  &__pay { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  // Several currencies in one pool: the Funded tile's value may wrap.
+  &__stats .v2-stat { min-width: 0; overflow-wrap: anywhere; }
   &__funders { display: block; @include v2.text(body-sm); color: var(--muted); overflow-wrap: anywhere; }
   // The creator's "End this pool": a quiet button under the pool, a confirm
   // banner with Cancel / End once pressed.

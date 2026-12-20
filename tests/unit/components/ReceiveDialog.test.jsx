@@ -35,12 +35,28 @@ describe('the Receive window', () => {
     expect(parseScannedRecipient(qr())).toEqual({ to: 'badadib', memo: 'Invoice 42' })
     expect(screen.getByText(/fills in your account name and the memo/)).toBeInTheDocument()
   })
+
+  it("opens on the coin it is given (a coin tile's Receive)", () => {
+    renderWithProviders(<ReceiveDialog open onClose={vi.fn()} user="badadib" coin="HIVE" />)
+    expect(screen.getByRole('radio', { name: 'HIVE' })).toHaveAttribute('aria-checked', 'true')
+    expect(screen.getByRole('radio', { name: 'HBD' })).toHaveAttribute('aria-checked', 'false')
+  })
 })
 
 describe('the Receive window: points', () => {
   it('no Points chip unless the points server sends points', () => {
     mount()
     expect(screen.queryByRole('radio', { name: 'Points' })).not.toBeInTheDocument()
+  })
+
+  it('Points as the start coin: on Points with the points server, else HBD', () => {
+    const { unmount } = renderWithProviders(<ReceiveDialog open onClose={vi.fn()} user="badadib" points coin="POINTS" />)
+    expect(screen.getByRole('radio', { name: 'Points' })).toHaveAttribute('aria-checked', 'true')
+    expect(qr()).toMatch(/\/wallet\?send=points&to=badadib$/)
+    unmount()
+    renderWithProviders(<ReceiveDialog open onClose={vi.fn()} user="badadib" coin="POINTS" />)
+    expect(screen.queryByRole('radio', { name: 'Points' })).not.toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: 'HBD' })).toHaveAttribute('aria-checked', 'true')
   })
 
   it('on Points the code is a 3Speak link asking for whole points, and there is no memo', async () => {

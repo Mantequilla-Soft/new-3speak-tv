@@ -99,6 +99,11 @@
           "tags": "Tag"
         }
       }
+    },
+    "getPro": {
+      "title": "Passa a 3Speak Pro",
+      "sub": "Niente pubblicità, nessun limite giornaliero di caricamento, dirette più lunghe",
+      "hide": "Nascondi su questo dispositivo"
     }
   },
   "notifications": {

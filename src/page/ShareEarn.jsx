@@ -14,10 +14,10 @@ import { formatNumber, formatTimeAgo } from '../i18n';
 import { copyShareLink } from '../components/ShareBounty/copyShareLink';
 import './ShareEarn.scss';
 import FundedBy from '../components/ShareBounty/FundedBy';
+import { moneyText, potsText, sharerTotalsText } from '../components/ShareBounty/poolMoney';
 
 // Why the invite links could not be read, in words (401: the session ran out).
 const inviteLoadError = (e, t) => (e?.status === 401 ? t('auth.invite.sessionExpired') : t('auth.invite.loadFailed'));
-const hbd = (n) => formatNumber(Number(n) || 0, { maximumFractionDigits: 3 });
 const watchPath = (b) => `${b.short ? '/shorts' : '/watch'}?v=${b.author}/${b.permlink}`;
 
 function Thumb({ b }) {
@@ -62,7 +62,7 @@ function BountyRow({ b, me, openLoginModal }) {
           <b>{b.title || b.permlink}</b>
           <span className="share-earn__meta">@{b.author}</span>
           <span className="share-earn__facts">
-            <span className="share-earn__pool money">{t('shareEarn.list.pool', { amount: hbd(b.funded) })}</span>
+            <span className="share-earn__pool money">{t('shareEarn.list.poolOf', { amount: potsText(t, b) })}</span>
             {b.endsAt && <span>{t('shareEarn.list.ends', { when: formatTimeAgo(b.endsAt) })}</span>}
             <span className="num">{t('shareEarn.list.views', { n: formatNumber(Number(b.views) || 0) })}</span>
           </span>
@@ -87,6 +87,7 @@ function Earnings({ me }) {
   const { data, isLoading, isError, refetch } = useSharerEarnings(me);
   const active = Array.isArray(data?.active) ? data.active : [];
   const paid = Array.isArray(data?.paid) ? data.paid : [];
+  const totals = sharerTotalsText(t, data);
 
   return (
     <section className="share-earn__section" aria-labelledby="share-earn-earnings">
@@ -108,8 +109,8 @@ function Earnings({ me }) {
       ) : (
         <>
           <div className="share-earn__stats">
-            <StatTile label={t('shareEarn.earnings.pending')} value={t('shareEarn.hbd', { amount: hbd(data?.totals?.pending) })} money />
-            <StatTile label={t('shareEarn.earnings.paid')} value={t('shareEarn.hbd', { amount: hbd(data?.totals?.paid) })} money />
+            <StatTile label={t('shareEarn.earnings.pending')} value={totals.pending} money />
+            <StatTile label={t('shareEarn.earnings.paid')} value={totals.paid} money />
           </div>
           {active.length === 0 && paid.length === 0 ? (
             <p className="share-earn__note">{t('shareEarn.earnings.empty')}</p>
@@ -131,7 +132,7 @@ function Earnings({ me }) {
                             </span>
                           </span>
                         </Link>
-                        <span className="share-earn__amount money">{t('shareEarn.earnings.estimate', { amount: hbd(b.myEstimate) })}</span>
+                        <span className="share-earn__amount money">{t('shareEarn.earnings.estimateOf', { amount: potsText(t, b, 'myEstimate') })}</span>
                       </li>
                     ))}
                   </ul>
@@ -151,7 +152,7 @@ function Earnings({ me }) {
                             </span>
                           </span>
                         </Link>
-                        <span className="share-earn__amount money">{t('shareEarn.hbd', { amount: hbd(p.amount) })}</span>
+                        <span className="share-earn__amount money">{moneyText(t, p.amount, p.symbol || 'HBD')}</span>
                       </li>
                     ))}
                   </ul>

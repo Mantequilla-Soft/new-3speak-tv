@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 // The wallet's 3Speak Pro panel (components/Wallet/ProPlansPanel): the SDK's
-// perk tabs, plus what is Pro on 3Speak only: the feed ranking boost (General),
-// 1080p YouTube imports and no daily publish limit (Uploads) and live captions
-// (Live streaming).
+// plans, and under them our Free vs Pro table (owner 2026-12-20) in place of the
+// SDK's perk tabs. The rows themselves: ProCompareTable.test.jsx.
 import { describe, it, expect, vi } from 'vitest'
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+import '../../../src/i18n'
 
 const m = vi.hoisted(() => ({ props: null, providerPro: [] }))
 vi.mock('@snapie/hangouts-react', () => ({
@@ -18,64 +18,55 @@ vi.mock('../../../src/hive-api/aioha', () => ({ default: {}, broadcastWithAioha:
 const bot = vi.hoisted(() => ({ enabled: true }))
 vi.mock('../../../src/lib/askBot', () => ({ useAskBotStatus: () => ({ data: { enabled: bot.enabled } }) }))
 vi.mock('../../../src/utils/hangoutsEndpoints', () => ({ defaultEndpoint: () => ({ api: 'https://api.test', lk: 'wss://lk.test' }) }))
+// The gift card asks the checker; its own states: ProGiftCard.test.jsx.
+vi.mock('../../../src/components/Wallet/ProGiftCard', () => ({ default: ({ user }) => <div data-testid="gift-card">{user}</div> }))
+const narr = vi.hoisted(() => ({ on: false }))
+vi.mock('../../../src/utils/config', async (orig) => ({ ...(await orig()), narrationEnabledFor: (u) => narr.on && !!u }))
 
 const { useAppStore } = await import('../../../src/lib/store')
 const { default: ProPlansPanel } = await import('../../../src/components/Wallet/ProPlansPanel.jsx')
-const { PRO_PERK_GROUPS } = await import('@snapie/hangouts-react/dist/lib/proBenefits.js')
 
 describe('Pro panel perks', () => {
-  it('adds the 3Speak-only perks after the SDK ones, and keeps every SDK perk', () => {
+  it('gives the SDK no perk list of its own: the Free vs Pro table shows them', () => {
     useAppStore.setState({ user: 'badadib' })
     render(<ProPlansPanel />)
-    const groups = m.props.benefitGroups
-    expect(groups.map((g) => g.id)).toEqual(PRO_PERK_GROUPS.map((g) => g.id))
-    const added = { general: 'Ranked higher', uploads: 'YouTube imports in 1080p', streaming: 'Live captions' }
-    for (const [id, title] of Object.entries(added)) {
-      const ours = groups.find((g) => g.id === id)
-      const sdk = PRO_PERK_GROUPS.find((g) => g.id === id)
-      expect(ours.perks.slice(0, sdk.perks.length)).toEqual(sdk.perks)
-      expect(ours.perks[sdk.perks.length]).toMatchObject({ title })
-    }
-  })
-  it('lists 50 Speaky AI questions a day under General, after the ranking boost', () => {
-    useAppStore.setState({ user: 'badadib' })
-    render(<ProPlansPanel />)
-    const general = m.props.benefitGroups.find((g) => g.id === 'general')
-    const sdk = PRO_PERK_GROUPS.find((g) => g.id === 'general')
-    const bot = general.perks[sdk.perks.length + 1]
-    expect(bot.title).toBe('50 questions a day to Speaky AI')
-    expect(bot.body).toMatch(/up to 50 times a day\. Free accounts get 10\./)
-    expect(`${bot.title} ${bot.body}`).not.toMatch(/[\u2014\u2013]/)
+    expect(m.props.benefits).toEqual([])
+    expect(m.props.benefitGroups).toBeUndefined()
+    expect(screen.getByRole('table')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Free vs Pro' })).toBeInTheDocument()
   })
 
-  it('leaves the Speaky AI perk out while the bot is off', () => {
+  it('lists the Speaky AI row only while the bot is on', () => {
+    bot.enabled = true
+    const { unmount } = render(<ProPlansPanel />)
+    expect(screen.getByRole('rowheader', { name: 'Speaky AI questions a day' })).toBeInTheDocument()
+    unmount()
     bot.enabled = false
     render(<ProPlansPanel />)
-    const titles = m.props.benefitGroups.flatMap((g) => g.perks.map((p) => p.title))
-    expect(titles).not.toContain('50 questions a day to Speaky AI')
+    expect(screen.queryByRole('rowheader', { name: 'Speaky AI questions a day' })).toBeNull()
     bot.enabled = true
   })
 
-  it('no longer promises higher upload limits (Pro has none)', () => {
-    render(<ProPlansPanel />)
-    const titles = m.props.benefitGroups.flatMap((g) => g.perks.map((p) => p.title))
-    expect(titles).not.toContain('Higher upload limits')
-  })
-
-  it('lists no daily publish limit, long audio and the landscape editor under Uploads, after every SDK perk', () => {
+  it('puts the gift card under the plans, for the signed-in user', () => {
     useAppStore.setState({ user: 'badadib' })
     render(<ProPlansPanel />)
-    const uploads = m.props.benefitGroups.find((g) => g.id === 'uploads')
-    const sdk = PRO_PERK_GROUPS.find((g) => g.id === 'uploads')
-    expect(uploads.perks.slice(0, sdk.perks.length)).toEqual(sdk.perks)
-    const extra = uploads.perks.slice(sdk.perks.length + 1)   // after YouTube imports in 1080p
-    expect(extra.map((p) => p.title)).toEqual(['Publish as often as you like', 'Audio longer than 20 minutes', 'Landscape video editor'])
-    expect(extra[2].body).toMatch(/Shorts and audio editors stay free/)
-    expect(extra[0].body).toMatch(/Publish as many videos and Shorts as you like/)
-    expect(extra[0].body).toMatch(/Free accounts publish 1 video and 3 Shorts a day and upload 2 audio a day/)
-    expect(extra[1].body).toMatch(/20 minutes/)
-    // No em dashes in the copy
-    for (const p of extra) expect(`${p.title} ${p.body}`).not.toMatch(/[\u2014\u2013]/)
+    expect(screen.getByTestId('gift-card')).toHaveTextContent('badadib')
+    expect(screen.getByTestId('gift-card').closest('.wallet-v2__pro-col')).not.toBeNull()
+  })
+
+  it('lists the Blog to podcast rows only where /narrate is open', async () => {
+    const { fireEvent } = await import('@testing-library/react')
+    useAppStore.setState({ user: 'badadib' })
+    narr.on = false
+    const { unmount } = render(<ProPlansPanel />)
+    fireEvent.click(screen.getByRole('tab', { name: /^Uploads/ }))
+    expect(screen.queryByRole('rowheader', { name: 'Post narration a day' })).toBeNull()
+    unmount()
+    narr.on = true
+    render(<ProPlansPanel />)
+    fireEvent.click(screen.getByRole('tab', { name: /^Uploads/ }))
+    expect(screen.getByRole('rowheader', { name: 'Post narration a day' })).toBeInTheDocument()
+    narr.on = false
   })
 })
 

@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "Tổng quan",
     "transactions": "Giao dịch",
-    "aria": "Các mục của ví"
+    "aria": "Các mục của ví",
+    "general": "Chung"
   },
   "errors": {
     "fetchBalances": "Không tải được số dư",
@@ -61,6 +62,78 @@
   "total": "Tổng số dư",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "Miễn phí và Pro",
+    "feature": "Tính năng",
+    "free": "Miễn phí",
+    "pro": "Pro",
+    "included": "Có",
+    "notIncluded": "Không có",
+    "footnote": "Quyền lợi mới được tự động thêm vào gói của bạn.",
+    "groups": {
+      "general": "Chung",
+      "uploads": "Tải lên",
+      "live": "Phát trực tiếp",
+      "points": "Điểm"
+    },
+    "rows": {
+      "noAds": "Không quảng cáo",
+      "fee": "Phí nền tảng và bộ mã hóa",
+      "translations": "Ngôn ngữ dịch",
+      "ranking": "Video của bạn trong bảng tin",
+      "askBot": "Câu hỏi cho Speaky AI mỗi ngày",
+      "videos": "Video mỗi ngày",
+      "shorts": "Shorts mỗi ngày",
+      "audio": "Lượt tải âm thanh mỗi ngày",
+      "audioLength": "Độ dài âm thanh",
+      "encoding": "Chất lượng tải lên",
+      "encoderQueue": "Hàng đợi mã hóa",
+      "ytImport": "Nhập từ YouTube",
+      "landscapeEditor": "Trình chỉnh sửa video ngang",
+      "streamLength": "Thời lượng phát",
+      "replayLength": "Thời lượng bản phát lại",
+      "download": "Tải bản ghi về",
+      "viewerClips": "Clip của người xem",
+      "restream": "Phát lại lên nền tảng khác",
+      "obs": "Phát trực tiếp từ OBS",
+      "quality": "Chất lượng phát",
+      "noWatermark": "Không hình mờ",
+      "captions": "Phụ đề trực tiếp",
+      "upNextOwn": "Tiếp theo trên video của bạn: video của bạn trước",
+      "embedNoLogo": "Nhúng không có logo 3Speak",
+      "statsCsv": "Lượt xem và tỷ lệ giữ chân dạng CSV",
+      "giftDay": "Tặng bạn bè một ngày Pro",
+      "shortLength": "Độ dài Short",
+      "editorDrafts": "Bản nháp đã lưu trong trình chỉnh sửa",
+      "draftDays": "Bản nháp được giữ trong",
+      "narrateTime": "Đọc bài viết mỗi ngày",
+      "narrateVoices": "Giọng đọc",
+      "narrateMusic": "Đọc bài: bài hát và nhạc của riêng bạn",
+      "pointsBonus": "Thưởng thêm trên điểm bạn kiếm được",
+      "freePromo": "Quảng bá miễn phí 24 giờ",
+      "shopDiscount": "Giảm giá huy hiệu và khung trong cửa hàng"
+    },
+    "values": {
+      "percent": "{{n}}%",
+      "minutes": "{{n}} phút",
+      "hours_other": "{{count}} giờ",
+      "unlimited": "Không giới hạn",
+      "noLimit": "Không giới hạn",
+      "normal": "Bình thường",
+      "higher": "Xếp hạng cao hơn",
+      "standard": "Tiêu chuẩn",
+      "fastestFirst": "Nhanh nhất trước",
+      "wholeStream": "Toàn bộ buổi phát",
+      "medium": "Trung bình",
+      "high": "Cao",
+      "perMonth": "{{n}} mỗi tháng",
+      "perWeek": "{{n}} mỗi tuần",
+      "plusPercent": "+{{n}}%",
+      "percentOff": "Giảm {{n}}%",
+      "days_other": "{{count}} ngày",
+      "all": "Tất cả"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "Tiết kiệm HBD"
@@ -250,7 +323,8 @@
       "memberJoined": "Đã tham gia @{{user}}",
       "postUnlocked": "Đã mở khóa video của @{{user}}",
       "playlistBought": "Đã mua một danh sách phát",
-      "membersCollected": "Đã trả phí gia hạn của thành viên"
+      "membersCollected": "Đã trả phí gia hạn của thành viên",
+      "proBonus": "Pro +{{n}}%"
     },
     "empty": "Chưa có biến động điểm nào.",
     "more": "Hiện thêm",
@@ -328,6 +402,38 @@
       "done": "Đã gửi {{n}} điểm cho @{{user}}.",
       "failed": "Không gửi được điểm. Hãy thử lại."
     },
+    "receive": "Nhận điểm",
     "slow": "Việc này có thể mất tới một phút."
+  },
+  "helper": {
+    "title": "Điểm giúp đỡ",
+    "sub": "Video của chính bạn xếp hạng cao hơn trong các bảng tin khi bạn giúp các nhà sáng tạo khác.",
+    "ofMax": "trên tối đa +{{max}}%",
+    "empty": "Chưa có mức tăng nào. Bình luận dài trên 3Speak, remix, boost và thẻ trên bài của các nhà sáng tạo khác đều được tính.",
+    "find": "Tìm video để giúp"
+  },
+  "proGift": {
+    "title": "Tặng một ngày Pro",
+    "sub": "Mỗi tháng một lần, tặng bạn bè 24 giờ 3Speak Pro.",
+    "to": "Tài khoản Hive",
+    "send": "Gửi",
+    "confirm": "Tặng @{{user}} 24 giờ 3Speak Pro? Bạn có thể tặng một ngày Pro mỗi tháng.",
+    "confirmYes": "Tặng",
+    "done": "@{{user}} có 3Speak Pro trong 24 giờ",
+    "next": "Món quà tiếp theo của bạn: {{date}}",
+    "last": "Món quà gần nhất của bạn đã gửi cho @{{user}}.",
+    "lastOn": "Món quà gần nhất của bạn đã gửi cho @{{user}} vào {{date}}.",
+    "subscriberOnly": "Tặng một ngày Pro đi kèm gói đăng ký 3Speak Pro trả phí.",
+    "errors": {
+      "invalid": "Nhập tên tài khoản Hive.",
+      "self": "Bạn không thể tự tặng mình một ngày Pro.",
+      "notPro": "Quà tặng dành cho thành viên 3Speak Pro.",
+      "used": "Bạn đã tặng ngày Pro của tháng này rồi.",
+      "noAccount": "Không có tài khoản Hive @{{user}}.",
+      "alreadyPro": "@{{user}} đã có 3Speak Pro.",
+      "banned": "Không thể gửi món quà này.",
+      "unavailable": "Quà tặng hiện không khả dụng. Vui lòng thử lại sau.",
+      "failed": "Không gửi được món quà. Vui lòng thử lại."
+    }
   }
 }

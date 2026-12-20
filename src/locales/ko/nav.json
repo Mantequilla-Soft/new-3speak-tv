@@ -99,6 +99,11 @@
           "tags": "태그"
         }
       }
+    },
+    "getPro": {
+      "title": "3Speak Pro 시작하기",
+      "sub": "광고 없음, 하루 업로드 제한 없음, 더 긴 라이브 방송",
+      "hide": "이 기기에서 숨기기"
     }
   },
   "notifications": {

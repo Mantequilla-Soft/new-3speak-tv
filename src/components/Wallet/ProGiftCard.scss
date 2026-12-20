@@ -1,0 +1,49 @@
+@use "../../styles/v2" as v2;
+
+// Gift a Pro day (ProGiftCard.jsx): a flat card under the plans card in the
+// wallet's Pro panel, like the Free vs Pro table beside it (3Speak CI).
+.pro-gift {
+  @include v2.card;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__head { display: flex; align-items: flex-start; gap: 12px; }
+  &__icon { color: var(--accent); flex: none; margin-top: 1px; }
+  &__title { @include v2.text(title-sm); margin: 0; }
+  &__sub { @include v2.text(body-sm); color: var(--muted); margin: 2px 0 0; }
+
+  // The account field and Send on one row; Send drops under it on a phone.
+  &__form {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    > .v2-field { flex: 1; min-width: 0; }
+    @include v2.mobile {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  &__confirm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    border-radius: var(--r-md);
+    background: var(--bg);
+    p { @include v2.text(body-sm); margin: 0; overflow-wrap: anywhere; }
+  }
+  &__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+  &__used, &__note {
+    @include v2.text(body-sm);
+    margin: 0;
+    p { margin: 0; }
+  }
+  &__used { display: flex; flex-direction: column; gap: 4px; }
+  &__last, &__note { color: var(--muted); overflow-wrap: anywhere; }
+
+  @include v2.mobile { padding: 16px 12px; }
+}

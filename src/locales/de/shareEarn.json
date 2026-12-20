@@ -3,6 +3,7 @@
   "menuEntry": "Teilen & verdienen",
   "sub": "Teile Videos mit einem Topf und verdiene HBD für echte Aufrufe.",
   "hbd": "{{amount}} HBD",
+  "hive": "{{amount}} HIVE",
   "copied": "Link kopiert. Teile ihn, wo du willst.",
   "how": {
     "title": "So funktioniert es",
@@ -18,7 +19,7 @@
     "empty": "Gerade gibt es keine Videos zum Teilen",
     "emptySub": "Schau bald wieder vorbei. Jeder kann das Teilen jedes Videos finanzieren.",
     "loadFailed": "Die Videos zum Teilen konnten nicht geladen werden.",
-    "pool": "Topf: {{amount}} HBD",
+    "poolOf": "Topf: {{amount}}",
     "ends": "Endet {{when}}",
     "views": "Aufrufe: {{n}}",
     "copy": "Meinen Link kopieren",
@@ -36,20 +37,22 @@
     "active": "Läuft gerade",
     "paidList": "Ausgezahlt",
     "myViews": "Deine Aufrufe: {{n}}",
-    "estimate": "Etwa {{amount}} HBD",
+    "estimateOf": "Etwa {{amount}}",
     "paidAt": "Ausgezahlt {{when}}",
     "empty": "Noch nichts. Kopiere oben einen Link und verdiene mit.",
     "loadFailed": "Deine Einnahmen durch Teilen konnten nicht geladen werden."
   },
   "card": {
-    "badge": "{{amount}} HBD fürs Teilen",
-    "badgeTitle": "Teile dieses Video und verdiene HBD"
+    "badgeOf": "{{amount}} fürs Teilen",
+    "badgeMore": "{{amount}} und mehr fürs Teilen",
+    "badgeTitle": "Teile dieses Video und verdiene HBD",
+    "badgeTitleOf": "Teile dieses Video und verdiene {{amount}}"
   },
   "watch": {
     "shareAndEarn": "Teilen & verdienen",
     "addToPool": "In den Topf legen",
-    "note": "Topf: {{amount}} HBD, endet {{when}}. Aufrufe über deinen Link zählen für dich.",
-    "noteSignedOut": "Topf: {{amount}} HBD, endet {{when}}. Melde dich an, um deinen eigenen Link zu bekommen und zu verdienen.",
+    "noteOf": "Topf: {{amount}}, endet {{when}}. Aufrufe über deinen Link zählen für dich.",
+    "noteSignedOutOf": "Topf: {{amount}}, endet {{when}}. Melde dich an, um deinen eigenen Link zu bekommen und zu verdienen.",
     "howLink": "So funktioniert es"
   },
   "fund": {
@@ -58,14 +61,28 @@
     "addTitle": "Lege mehr HBD in den Topf dieses Videos, damit Leute durch Teilen verdienen",
     "title": "Teilen finanzieren",
     "intro": "Wer dein Video teilt, verdient HBD für echte Aufrufe. Du bekommst mehr Reichweite.",
+    "introHive": "Wer dein Video teilt, verdient HIVE für echte Aufrufe. Du bekommst mehr Reichweite.",
+    "introPoints": "Wer dein Video teilt, verdient Punkte für echte Aufrufe. Du bekommst mehr Reichweite.",
     "amount": "Betrag in HBD",
+    "amountHive": "Betrag in HIVE",
+    "amountPoints": "Betrag in Punkten",
     "min": "Mindestens {{min}} HBD",
+    "minHive": "Mindestens {{min}} HIVE",
+    "minPoints": "Mindestens {{amount}}",
     "rule1": "Läuft {{days}} Tage.",
     "rule2": "3Speak behält {{fee}}% nur von dem, was ausgezahlt wird.",
     "rule3": "HBD, das niemand verdient, geht an die Geldgeber zurück, je nachdem, wie viel jeder eingezahlt hat.",
+    "rule3Hive": "HIVE, das niemand verdient, geht an die Geldgeber zurück, je nachdem, wie viel jeder eingezahlt hat.",
+    "rule3Points": "Punkte, die niemand verdient, gehen an die Geldgeber zurück, je nachdem, wie viel jeder eingezahlt hat.",
     "send": "Mit {{amount}} HBD finanzieren",
+    "sendHive": "Mit {{amount}} HIVE finanzieren",
+    "sendPoints": "Mit {{amount}} finanzieren",
     "topUp": "{{amount}} HBD hinzufügen",
+    "topUpHive": "{{amount}} HIVE hinzufügen",
+    "topUpPoints": "{{amount}} hinzufügen",
     "topUpTitle": "Mehr HBD hinzufügen",
+    "topUpTitleHive": "Mehr HIVE hinzufügen",
+    "topUpTitlePoints": "Mehr Punkte hinzufügen",
     "checking": "Zahlung gesendet. Wird gerade geprüft.",
     "live": "Das Teilen ist finanziert. Leute können dein Video jetzt teilen.",
     "pending": "Zahlung gesendet. Es kann ein paar Minuten dauern, bis sie erscheint.",
@@ -78,7 +95,11 @@
     "sharers": "Teilende",
     "ends": "Endet",
     "signNote": "Du signierst eine HBD-Überweisung an @{{account}} in deiner Wallet.",
+    "signNoteHive": "Du signierst eine HIVE-Überweisung an @{{account}} in deiner Wallet.",
     "introOther": "Wer dieses Video teilt, verdient HBD für echte Aufrufe. @{{author}} bekommt mehr Reichweite.",
+    "introOtherHive": "Wer dieses Video teilt, verdient HIVE für echte Aufrufe. @{{author}} bekommt mehr Reichweite.",
+    "introOtherPoints": "Wer dieses Video teilt, verdient Punkte für echte Aufrufe. @{{author}} bekommt mehr Reichweite.",
+    "balance": "Du hast {{amount}}",
     "liveOther": "Das Teilen ist finanziert. Leute können dieses Video jetzt teilen.",
     "rule4": "Geldgeber verdienen nicht am Teilen dieses Videos, und ihre Namen werden beim Topf angezeigt.",
     "refused": "Dieser Creator nimmt keine Teilen-&-verdienen-Töpfe von anderen an.",
@@ -110,7 +131,7 @@
     "saveFailed": "Die Einstellung konnte nicht gespeichert werden."
   },
   "notif": {
-    "funded": "@{{user}} hat {{amount}} HBD für Teilen & verdienen auf dein Video gelegt"
+    "fundedOf": "@{{user}} hat {{amount}} für Teilen & verdienen auf dein Video gelegt"
   },
   "earn": {
     "title": "Verdienen",

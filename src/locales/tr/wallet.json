@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "Genel bakış",
     "transactions": "İşlemler",
-    "aria": "Cüzdan bölümleri"
+    "aria": "Cüzdan bölümleri",
+    "general": "Genel"
   },
   "errors": {
     "fetchBalances": "Bakiyeler alınamadı",
@@ -61,6 +62,80 @@
   "total": "Toplam bakiye",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "Ücretsiz ve Pro",
+    "feature": "Özellik",
+    "free": "Ücretsiz",
+    "pro": "Pro",
+    "included": "Dahil",
+    "notIncluded": "Dahil değil",
+    "footnote": "Yeni avantajlar planına otomatik olarak eklenir.",
+    "groups": {
+      "general": "Genel",
+      "uploads": "Yüklemeler",
+      "live": "Canlı yayın",
+      "points": "Puanlar"
+    },
+    "rows": {
+      "noAds": "Reklam yok",
+      "fee": "Platform ve kodlayıcı ücreti",
+      "translations": "Çeviri dilleri",
+      "ranking": "Akışlarda videoların",
+      "askBot": "Günlük Speaky AI sorusu",
+      "videos": "Günlük video",
+      "shorts": "Günlük Shorts",
+      "audio": "Günlük ses yüklemesi",
+      "audioLength": "Ses uzunluğu",
+      "encoding": "Yükleme kalitesi",
+      "encoderQueue": "Kodlama sırası",
+      "ytImport": "YouTube içe aktarmaları",
+      "landscapeEditor": "Yatay video düzenleyici",
+      "streamLength": "Yayın süresi",
+      "replayLength": "Kayıt süresi",
+      "download": "Kaydı indirme",
+      "viewerClips": "İzleyici klipleri",
+      "restream": "Diğer platformlara yeniden yayın",
+      "obs": "OBS ile canlı yayın",
+      "quality": "Yayın kalitesi",
+      "noWatermark": "Filigran yok",
+      "captions": "Canlı altyazılar",
+      "upNextOwn": "Videolarında sıradaki: önce seninkiler",
+      "embedNoLogo": "3Speak logosu olmadan yerleştirme",
+      "statsCsv": "Görüntülenme ve izleyici tutma CSV olarak",
+      "giftDay": "Bir arkadaşına Pro günü hediye et",
+      "shortLength": "Short uzunluğu",
+      "editorDrafts": "Kaydedilen düzenleyici taslakları",
+      "draftDays": "Taslakların saklanma süresi",
+      "narrateTime": "Günlük gönderi seslendirme",
+      "narrateVoices": "Seslendirme sesleri",
+      "narrateMusic": "Seslendirme: şarkılar ve kendi müziğin",
+      "pointsBonus": "Kazandığın puanlara bonus",
+      "freePromo": "24 saatlik ücretsiz tanıtım",
+      "shopDiscount": "Mağazada rozet ve çerçevelerde indirim"
+    },
+    "values": {
+      "percent": "%{{n}}",
+      "minutes": "{{n}} dk",
+      "hours_one": "{{count}} saat",
+      "hours_other": "{{count}} saat",
+      "unlimited": "Sınırsız",
+      "noLimit": "Sınır yok",
+      "normal": "Normal",
+      "higher": "Daha üstte",
+      "standard": "Standart",
+      "fastestFirst": "Önce en hızlılar",
+      "wholeStream": "Yayının tamamı",
+      "medium": "Orta",
+      "high": "Yüksek",
+      "perMonth": "Ayda {{n}}",
+      "perWeek": "Haftada {{n}}",
+      "plusPercent": "+%{{n}}",
+      "percentOff": "%{{n}} indirim",
+      "days_one": "{{count}} gün",
+      "days_other": "{{count}} gün",
+      "all": "Tümü"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "HBD birikimi"
@@ -251,7 +326,8 @@
       "memberJoined": "@{{user}} kanalına katıldın",
       "postUnlocked": "@{{user}} videosunun kilidi açıldı",
       "playlistBought": "Oynatma listesi satın alındı",
-      "membersCollected": "Üye yenilemeleri ödendi"
+      "membersCollected": "Üye yenilemeleri ödendi",
+      "proBonus": "Pro +%{{n}}"
     },
     "empty": "Henüz puan hareketi yok.",
     "more": "Daha fazla göster",
@@ -329,6 +405,38 @@
       "done": "@{{user}} hesabına {{n}} puan gönderildi.",
       "failed": "Puanlar gönderilemedi. Tekrar dene."
     },
+    "receive": "Puan al",
     "slow": "Bu bir dakikaya kadar sürebilir."
+  },
+  "helper": {
+    "title": "Yardımcı puanı",
+    "sub": "Diğer içerik üreticilerine yardım ettiğinde kendi videoların akışlarda daha üst sıralara çıkar.",
+    "ofMax": "en fazla %{{max}}",
+    "empty": "Henüz artış yok. 3Speak'te yazılan uzun yorumlar, remiksler, boost'lar ve diğer içerik üreticilerinin gönderilerine eklenen etiketler sayılır.",
+    "find": "Yardım edilecek videoları bul"
+  },
+  "proGift": {
+    "title": "Pro günü hediye et",
+    "sub": "Ayda bir kez bir arkadaşına 24 saatlik 3Speak Pro hediye et.",
+    "to": "Hive hesabı",
+    "send": "Gönder",
+    "confirm": "@{{user}} hesabına 24 saatlik 3Speak Pro hediye edilsin mi? Ayda bir Pro günü hediye edebilirsin.",
+    "confirmYes": "Hediye et",
+    "done": "@{{user}} artık 24 saat boyunca 3Speak Pro",
+    "next": "Sonraki hediyen: {{date}}",
+    "last": "Son hediyen @{{user}} hesabına gitti.",
+    "lastOn": "Son hediyen {{date}} tarihinde @{{user}} hesabına gitti.",
+    "subscriberOnly": "Pro günü hediye etmek, ücretli 3Speak Pro aboneliğiyle gelir.",
+    "errors": {
+      "invalid": "Bir Hive hesap adı gir.",
+      "self": "Kendine Pro günü hediye edemezsin.",
+      "notPro": "Hediyeler 3Speak Pro üyeleri içindir.",
+      "used": "Bu ayın Pro gününü zaten hediye ettin.",
+      "noAccount": "@{{user}} adında bir Hive hesabı yok.",
+      "alreadyPro": "@{{user}} zaten 3Speak Pro kullanıyor.",
+      "banned": "Bu hediye gönderilemiyor.",
+      "unavailable": "Hediyeler şu anda kullanılamıyor. Lütfen daha sonra tekrar dene.",
+      "failed": "Hediye gönderilemedi. Lütfen tekrar dene."
+    }
   }
 }

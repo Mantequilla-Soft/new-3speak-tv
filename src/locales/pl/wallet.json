@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "Przegląd",
     "transactions": "Transakcje",
-    "aria": "Sekcje portfela"
+    "aria": "Sekcje portfela",
+    "general": "Ogólne"
   },
   "errors": {
     "fetchBalances": "Nie udało się pobrać sald",
@@ -61,6 +62,84 @@
   "total": "Saldo łączne",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "Darmowy vs Pro",
+    "feature": "Funkcja",
+    "free": "Darmowy",
+    "pro": "Pro",
+    "included": "W pakiecie",
+    "notIncluded": "Brak",
+    "footnote": "Nowe korzyści są dodawane do Twojego planu automatycznie.",
+    "groups": {
+      "general": "Ogólne",
+      "uploads": "Przesyłanie",
+      "live": "Transmisje na żywo",
+      "points": "Punkty"
+    },
+    "rows": {
+      "noAds": "Bez reklam",
+      "fee": "Opłata platformy i enkodera",
+      "translations": "Języki tłumaczeń",
+      "ranking": "Twoje filmy w feedach",
+      "askBot": "Pytania do Speaky AI dziennie",
+      "videos": "Filmy dziennie",
+      "shorts": "Shorts dziennie",
+      "audio": "Przesłane audio dziennie",
+      "audioLength": "Długość audio",
+      "encoding": "Jakość przesyłania",
+      "encoderQueue": "Kolejka kodowania",
+      "ytImport": "Importy z YouTube",
+      "landscapeEditor": "Edytor wideo poziomego",
+      "streamLength": "Długość transmisji",
+      "replayLength": "Długość powtórki",
+      "download": "Pobranie nagrania",
+      "viewerClips": "Klipy widzów",
+      "restream": "Restream na inne platformy",
+      "obs": "Transmisja z OBS",
+      "quality": "Jakość transmisji",
+      "noWatermark": "Bez znaku wodnego",
+      "captions": "Napisy na żywo",
+      "upNextOwn": "Następne przy Twoich filmach: najpierw Twoje",
+      "embedNoLogo": "Osadzenia bez logo 3Speak",
+      "statsCsv": "Wyświetlenia i utrzymanie widzów w CSV",
+      "giftDay": "Podaruj znajomemu dzień Pro",
+      "shortLength": "Długość Shorta",
+      "editorDrafts": "Zapisane wersje robocze w edytorze",
+      "draftDays": "Wersje robocze przechowywane przez",
+      "narrateTime": "Czytanie wpisów dziennie",
+      "narrateVoices": "Głosy lektora",
+      "narrateMusic": "Czytanie: utwory i Twoja własna muzyka",
+      "pointsBonus": "Bonus do zdobytych punktów",
+      "freePromo": "Darmowa promocja na 24 godziny",
+      "shopDiscount": "Zniżka na odznaki i ramki w sklepie"
+    },
+    "values": {
+      "percent": "{{n}}%",
+      "minutes": "{{n}} min",
+      "hours_one": "{{count}} godzina",
+      "hours_few": "{{count}} godziny",
+      "hours_many": "{{count}} godzin",
+      "hours_other": "{{count}} godziny",
+      "unlimited": "Bez limitu",
+      "noLimit": "Bez limitu",
+      "normal": "Normalnie",
+      "higher": "Wyżej",
+      "standard": "Standardowa",
+      "fastestFirst": "Najszybsze najpierw",
+      "wholeStream": "Cała transmisja",
+      "medium": "Średnia",
+      "high": "Wysoka",
+      "perMonth": "{{n}} w miesiącu",
+      "perWeek": "{{n}} w tygodniu",
+      "plusPercent": "+{{n}}%",
+      "percentOff": "{{n}}% taniej",
+      "days_one": "{{count}} dzień",
+      "days_few": "{{count}} dni",
+      "days_many": "{{count}} dni",
+      "days_other": "{{count}} dnia",
+      "all": "Wszystkie"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "Oszczędności HBD"
@@ -253,7 +332,8 @@
       "memberJoined": "Dołączono do @{{user}}",
       "postUnlocked": "Odblokowano film od @{{user}}",
       "playlistBought": "Kupiono playlistę",
-      "membersCollected": "Wypłacone odnowienia członków"
+      "membersCollected": "Wypłacone odnowienia członków",
+      "proBonus": "Pro +{{n}}%"
     },
     "empty": "Na razie brak ruchów punktów.",
     "more": "Pokaż więcej",
@@ -331,6 +411,38 @@
       "done": "Wysłano {{n}} pkt. do @{{user}}.",
       "failed": "Nie udało się wysłać punktów. Spróbuj ponownie."
     },
+    "receive": "Odbierz punkty",
     "slow": "To może potrwać do minuty."
+  },
+  "helper": {
+    "title": "Wynik pomocnika",
+    "sub": "Twoje własne filmy są wyżej w feedach, gdy pomagasz innym twórcom.",
+    "ofMax": "z maksymalnie +{{max}}%",
+    "empty": "Na razie bez wzmocnienia. Liczą się długie komentarze na 3Speak, remiksy, boosty i tagi na postach innych twórców.",
+    "find": "Znajdź filmy, którym możesz pomóc"
+  },
+  "proGift": {
+    "title": "Podaruj dzień Pro",
+    "sub": "Raz w miesiącu podaruj znajomemu 24 godziny 3Speak Pro.",
+    "to": "Konto Hive",
+    "send": "Wyślij",
+    "confirm": "Podarować @{{user}} 24 godziny 3Speak Pro? Możesz podarować jeden dzień Pro w miesiącu.",
+    "confirmYes": "Podaruj",
+    "done": "@{{user}} ma 3Speak Pro na 24 godziny",
+    "next": "Twój następny prezent: {{date}}",
+    "last": "Twój ostatni prezent trafił do @{{user}}.",
+    "lastOn": "Twój ostatni prezent trafił do @{{user}} {{date}}.",
+    "subscriberOnly": "Podarowanie dnia Pro jest częścią płatnej subskrypcji 3Speak Pro.",
+    "errors": {
+      "invalid": "Wpisz nazwę konta Hive.",
+      "self": "Nie możesz podarować dnia Pro sobie.",
+      "notPro": "Prezenty są dla członków 3Speak Pro.",
+      "used": "Dzień Pro na ten miesiąc został już podarowany.",
+      "noAccount": "Nie ma konta Hive @{{user}}.",
+      "alreadyPro": "@{{user}} ma już 3Speak Pro.",
+      "banned": "Tego prezentu nie można wysłać.",
+      "unavailable": "Prezenty są teraz niedostępne. Spróbuj ponownie później.",
+      "failed": "Nie udało się wysłać prezentu. Spróbuj ponownie."
+    }
   }
 }

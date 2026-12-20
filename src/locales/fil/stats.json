@@ -131,5 +131,14 @@
     "title": "Audience",
     "topCountry": "Nangungunang bansa",
     "topDevice": "Nangungunang device"
+  },
+  "csv": {
+    "download": "I-download ang CSV",
+    "proOnly": "Kasama sa 3Speak Pro ang stats bilang CSV",
+    "newFollowers": "Mga bagong follower",
+    "position": "Posisyon (%)",
+    "seconds": "Oras (segundo)",
+    "retention": "Nanonood pa (%)",
+    "replay": "Pinakamadalas ulitin (0 hanggang 1)"
   }
 }

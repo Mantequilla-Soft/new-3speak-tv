@@ -3,6 +3,7 @@
   "menuEntry": "Paylaş ve kazan",
   "sub": "Havuzu olan videoları paylaş, gerçek izlenmeler için HBD kazan.",
   "hbd": "{{amount}} HBD",
+  "hive": "{{amount}} HIVE",
   "copied": "Bağlantı kopyalandı. İstediğin yerde paylaş.",
   "how": {
     "title": "Nasıl çalışır",
@@ -18,7 +19,7 @@
     "empty": "Şu anda paylaşılacak video yok",
     "emptySub": "Yakında tekrar bak. Herkes herhangi bir videonun paylaşımını fonlayabilir.",
     "loadFailed": "Paylaşılacak videolar yüklenemedi.",
-    "pool": "{{amount}} HBD havuz",
+    "poolOf": "{{amount}} havuz",
     "ends": "{{when}} bitiyor",
     "views": "İzlenme: {{n}}",
     "copy": "Bağlantımı kopyala",
@@ -36,20 +37,22 @@
     "active": "Şu an sürenler",
     "paidList": "Ödenenler",
     "myViews": "İzlenmelerin: {{n}}",
-    "estimate": "Yaklaşık {{amount}} HBD",
+    "estimateOf": "Yaklaşık {{amount}}",
     "paidAt": "{{when}} ödendi",
     "empty": "Henüz bir şey yok. Kazanmaya başlamak için yukarıdan bir bağlantı kopyala.",
     "loadFailed": "Paylaşım kazançların yüklenemedi."
   },
   "card": {
-    "badge": "Paylaşmaya {{amount}} HBD",
-    "badgeTitle": "Bu videoyu paylaş ve HBD kazan"
+    "badgeOf": "Paylaşmaya {{amount}}",
+    "badgeMore": "Paylaşmaya {{amount}} ve fazlası",
+    "badgeTitle": "Bu videoyu paylaş ve HBD kazan",
+    "badgeTitleOf": "Bu videoyu paylaş ve {{amount}} kazan"
   },
   "watch": {
     "shareAndEarn": "Paylaş ve kazan",
     "addToPool": "Havuza ekle",
-    "note": "{{amount}} HBD havuz, {{when}} bitiyor. Bağlantından gelen izlenmeler senin için sayılır.",
-    "noteSignedOut": "{{amount}} HBD havuz, {{when}} bitiyor. Kendi bağlantını alıp kazanmak için giriş yap.",
+    "noteOf": "{{amount}} havuz, {{when}} bitiyor. Bağlantından gelen izlenmeler senin için sayılır.",
+    "noteSignedOutOf": "{{amount}} havuz, {{when}} bitiyor. Kendi bağlantını alıp kazanmak için giriş yap.",
     "howLink": "Nasıl çalışır"
   },
   "fund": {
@@ -58,14 +61,28 @@
     "addTitle": "İnsanlar paylaşarak kazansın diye bu videonun havuzuna daha fazla HBD koy",
     "title": "Paylaşımı fonla",
     "intro": "Videonu paylaşanlar gerçek izlenmeler için HBD kazanır. Sen daha fazla kişiye ulaşırsın.",
+    "introHive": "Videonu paylaşanlar gerçek izlenmeler için HIVE kazanır. Sen daha fazla kişiye ulaşırsın.",
+    "introPoints": "Videonu paylaşanlar gerçek izlenmeler için puan kazanır. Sen daha fazla kişiye ulaşırsın.",
     "amount": "HBD tutarı",
+    "amountHive": "HIVE tutarı",
+    "amountPoints": "Puan tutarı",
     "min": "En az {{min}} HBD",
+    "minHive": "En az {{min}} HIVE",
+    "minPoints": "En az {{amount}}",
     "rule1": "{{days}} gün sürer.",
     "rule2": "3Speak yalnızca ödenen kısmın %{{fee}} kadarını alır.",
     "rule3": "Kimsenin kazanmadığı HBD, herkesin koyduğu miktara göre fonlayanlara geri döner.",
+    "rule3Hive": "Kimsenin kazanmadığı HIVE, herkesin koyduğu miktara göre fonlayanlara geri döner.",
+    "rule3Points": "Kimsenin kazanmadığı puanlar, herkesin koyduğu miktara göre fonlayanlara geri döner.",
     "send": "{{amount}} HBD ile fonla",
+    "sendHive": "{{amount}} HIVE ile fonla",
+    "sendPoints": "{{amount}} ile fonla",
     "topUp": "{{amount}} HBD ekle",
+    "topUpHive": "{{amount}} HIVE ekle",
+    "topUpPoints": "{{amount}} ekle",
     "topUpTitle": "Daha fazla HBD ekle",
+    "topUpTitleHive": "Daha fazla HIVE ekle",
+    "topUpTitlePoints": "Daha fazla puan ekle",
     "checking": "Ödeme gönderildi. Şimdi kontrol ediliyor.",
     "live": "Paylaşım fonlandı. İnsanlar artık videonu paylaşabilir.",
     "pending": "Ödeme gönderildi. Görünmesi birkaç dakika sürebilir.",
@@ -78,7 +95,11 @@
     "sharers": "Paylaşanlar",
     "ends": "Bitiş",
     "signNote": "Cüzdanında @{{account}} hesabına tek bir HBD transferi imzalarsın.",
+    "signNoteHive": "Cüzdanında @{{account}} hesabına tek bir HIVE transferi imzalarsın.",
     "introOther": "Bu videoyu paylaşanlar gerçek izlenmeler için HBD kazanır. @{{author}} daha fazla kişiye ulaşır.",
+    "introOtherHive": "Bu videoyu paylaşanlar gerçek izlenmeler için HIVE kazanır. @{{author}} daha fazla kişiye ulaşır.",
+    "introOtherPoints": "Bu videoyu paylaşanlar gerçek izlenmeler için puan kazanır. @{{author}} daha fazla kişiye ulaşır.",
+    "balance": "Bakiyen: {{amount}}",
     "liveOther": "Paylaşım fonlandı. İnsanlar artık bu videoyu paylaşabilir.",
     "rule4": "Fonlayanlar bu videoyu paylaşarak kazanmaz ve adları havuzla birlikte gösterilir.",
     "refused": "Bu içerik üreticisi başkalarından Paylaş ve kazan havuzu kabul etmiyor.",
@@ -110,7 +131,7 @@
     "saveFailed": "Ayar kaydedilemedi."
   },
   "notif": {
-    "funded": "@{{user}}, Paylaş ve kazan için videona {{amount}} HBD koydu"
+    "fundedOf": "@{{user}}, Paylaş ve kazan için videona {{amount}} koydu"
   },
   "earn": {
     "title": "Kazan",

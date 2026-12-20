@@ -99,6 +99,11 @@
           "tags": "Tagi"
         }
       }
+    },
+    "getPro": {
+      "title": "Kup 3Speak Pro",
+      "sub": "Bez reklam, bez dziennych limitów przesyłania, dłuższe transmisje na żywo",
+      "hide": "Ukryj na tym urządzeniu"
     }
   },
   "notifications": {

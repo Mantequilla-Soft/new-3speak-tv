@@ -121,7 +121,8 @@
       "reset": "Đặt lại",
       "tryNamed": "Thử {{name}}",
       "you": "Bạn"
-    }
+    },
+    "proPrice": "Pro: {{n}}"
   },
   "cosmetics": {
     "color-gold": "Vàng kim",

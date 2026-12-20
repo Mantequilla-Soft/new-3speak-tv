@@ -273,7 +273,8 @@
       "video": "Pumili ng video",
       "short": "Pumili ng Short",
       "story": "Pumili ng Story"
-    }
+    },
+    "shortProHint": "Sa 3Speak Pro, puwedeng umabot nang hanggang {{max}} ang Shorts."
   },
   "details": {
     "guests": {

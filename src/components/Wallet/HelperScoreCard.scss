@@ -1,0 +1,79 @@
+@use "../../styles/v2" as v2;
+
+// The helper score in the wallet (HelperScoreCard.jsx), on the right of the
+// weekly quests: the lift with its bar, the four kinds of help, then how many
+// creators and a way to help more at the bottom. It lays itself out by its own
+// width (container queries): the kinds two by two when narrow, four across from
+// 380px, and the lift beside them when it has a whole row (720px, no quests).
+
+.helper-card {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+
+  &__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px 24px;
+    align-items: center;
+    margin-top: 14px;
+    @container (min-width: 720px) { grid-template-columns: minmax(200px, 1fr) minmax(0, 2fr); }
+  }
+
+  &__value {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin-bottom: 8px;
+    strong { @include v2.text(heading); color: var(--accent); }
+    span { @include v2.text(meta); color: var(--muted); }
+  }
+  &.is-none &__value strong { color: var(--muted); }
+
+  &__kinds {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    @container (min-width: 380px) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    > div {
+      @include v2.well;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+    dt { @include v2.text(meta); color: var(--muted); }
+    dd { margin: 2px 0 0; @include v2.text(title-sm); }
+  }
+
+  &__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    // At the bottom when the card is as tall as the quests beside it.
+    margin-top: auto;
+    padding-top: 14px;
+    > span { @include v2.text(meta); color: var(--muted); min-width: 0; }
+  }
+
+  &__find {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: auto;
+    @include v2.text(label);
+    color: var(--accent);
+    text-decoration: none;
+    white-space: nowrap;
+    &:hover { text-decoration: underline; }
+    &:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  }
+}

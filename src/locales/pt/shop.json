@@ -121,7 +121,8 @@
       "reset": "Redefinir",
       "tryNamed": "Experimentar {{name}}",
       "you": "Você"
-    }
+    },
+    "proPrice": "Pro: {{n}}"
   },
   "cosmetics": {
     "color-gold": "Dourado",

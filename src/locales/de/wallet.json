@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "Übersicht",
     "transactions": "Transaktionen",
-    "aria": "Wallet-Bereiche"
+    "aria": "Wallet-Bereiche",
+    "general": "Allgemein"
   },
   "errors": {
     "fetchBalances": "Guthaben konnten nicht geladen werden",
@@ -61,6 +62,80 @@
   "total": "Gesamtguthaben",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "Kostenlos vs. Pro",
+    "feature": "Funktion",
+    "free": "Kostenlos",
+    "pro": "Pro",
+    "included": "Enthalten",
+    "notIncluded": "Nicht enthalten",
+    "footnote": "Neue Vorteile kommen automatisch zu deinem Abo dazu.",
+    "groups": {
+      "general": "Allgemein",
+      "uploads": "Uploads",
+      "live": "Livestreaming",
+      "points": "Punkte"
+    },
+    "rows": {
+      "noAds": "Keine Werbung",
+      "fee": "Plattform- und Encoder-Gebühr",
+      "translations": "Übersetzungssprachen",
+      "ranking": "Deine Videos in Feeds",
+      "askBot": "Fragen an Speaky AI pro Tag",
+      "videos": "Videos pro Tag",
+      "shorts": "Shorts pro Tag",
+      "audio": "Audio-Uploads pro Tag",
+      "audioLength": "Audiolänge",
+      "encoding": "Upload-Qualität",
+      "encoderQueue": "Encoding-Warteschlange",
+      "ytImport": "YouTube-Importe",
+      "landscapeEditor": "Video-Editor im Querformat",
+      "streamLength": "Streamlänge",
+      "replayLength": "Länge der Aufzeichnung",
+      "download": "Aufzeichnung herunterladen",
+      "viewerClips": "Zuschauer-Clips",
+      "restream": "Restream auf andere Plattformen",
+      "obs": "Live gehen mit OBS",
+      "quality": "Streamqualität",
+      "noWatermark": "Kein Wasserzeichen",
+      "captions": "Live-Untertitel",
+      "upNextOwn": "Als Nächstes bei deinen Videos: deine zuerst",
+      "embedNoLogo": "Einbettungen ohne 3Speak-Logo",
+      "statsCsv": "Aufrufe und Zuschauerbindung als CSV",
+      "giftDay": "Einen Pro-Tag verschenken",
+      "shortLength": "Länge eines Shorts",
+      "editorDrafts": "Gespeicherte Editor-Entwürfe",
+      "draftDays": "Entwürfe bleiben",
+      "narrateTime": "Vorlesezeit pro Tag",
+      "narrateVoices": "Vorlesestimmen",
+      "narrateMusic": "Vorlesen: Songs und eigene Musik",
+      "pointsBonus": "Bonus auf verdiente Punkte",
+      "freePromo": "Kostenlose Werbung für 24 Stunden",
+      "shopDiscount": "Shop-Rabatt auf Badges und Rahmen"
+    },
+    "values": {
+      "percent": "{{n}} %",
+      "minutes": "{{n}} Min.",
+      "hours_one": "{{count}} Stunde",
+      "hours_other": "{{count}} Stunden",
+      "unlimited": "Unbegrenzt",
+      "noLimit": "Kein Limit",
+      "normal": "Normal",
+      "higher": "Weiter oben",
+      "standard": "Standard",
+      "fastestFirst": "Schnellste zuerst",
+      "wholeStream": "Ganzer Stream",
+      "medium": "Mittel",
+      "high": "Hoch",
+      "perMonth": "{{n}} pro Monat",
+      "perWeek": "{{n}} pro Woche",
+      "plusPercent": "+{{n}} %",
+      "percentOff": "{{n}} % Rabatt",
+      "days_one": "{{count}} Tag",
+      "days_other": "{{count}} Tage",
+      "all": "Alle"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "HBD-Sparkonto"
@@ -251,7 +326,8 @@
       "memberJoined": "@{{user}} beigetreten",
       "postUnlocked": "Video von @{{user}} freigeschaltet",
       "playlistBought": "Playlist gekauft",
-      "membersCollected": "Verlängerungen von Mitgliedern ausgezahlt"
+      "membersCollected": "Verlängerungen von Mitgliedern ausgezahlt",
+      "proBonus": "Pro +{{n}} %"
     },
     "empty": "Noch keine Punktebewegungen.",
     "more": "Mehr anzeigen",
@@ -329,6 +405,38 @@
       "done": "{{n}} Punkte an @{{user}} gesendet.",
       "failed": "Die Punkte konnten nicht gesendet werden. Versuch es noch einmal."
     },
+    "receive": "Punkte empfangen",
     "slow": "Das kann bis zu einer Minute dauern."
+  },
+  "helper": {
+    "title": "Helfer-Wert",
+    "sub": "Deine eigenen Videos ranken in den Feeds höher, wenn du anderen Creatorn hilfst.",
+    "ofMax": "von bis zu +{{max}}%",
+    "empty": "Noch kein Bonus. Lange Kommentare auf 3Speak, Remixe, Boosts und Tags auf Beiträgen anderer Creator zählen alle.",
+    "find": "Videos zum Helfen finden"
+  },
+  "proGift": {
+    "title": "Einen Pro-Tag verschenken",
+    "sub": "Schenke einmal im Monat jemandem 24 Stunden 3Speak Pro.",
+    "to": "Hive-Konto",
+    "send": "Senden",
+    "confirm": "@{{user}} 24 Stunden 3Speak Pro schenken? Du kannst einen Pro-Tag pro Monat verschenken.",
+    "confirmYes": "Verschenken",
+    "done": "@{{user}} hat jetzt 24 Stunden 3Speak Pro",
+    "next": "Dein nächstes Geschenk: {{date}}",
+    "last": "Dein letztes Geschenk ging an @{{user}}.",
+    "lastOn": "Dein letztes Geschenk ging am {{date}} an @{{user}}.",
+    "subscriberOnly": "Einen Pro-Tag verschenken kannst du mit einem bezahlten 3Speak-Pro-Abo.",
+    "errors": {
+      "invalid": "Gib einen Hive-Kontonamen ein.",
+      "self": "Du kannst dir selbst keinen Pro-Tag schenken.",
+      "notPro": "Geschenke gibt es für 3Speak-Pro-Mitglieder.",
+      "used": "Du hast den Pro-Tag dieses Monats schon verschenkt.",
+      "noAccount": "Es gibt kein Hive-Konto @{{user}}.",
+      "alreadyPro": "@{{user}} hat schon 3Speak Pro.",
+      "banned": "Dieses Geschenk kann nicht gesendet werden.",
+      "unavailable": "Geschenke sind gerade nicht möglich. Bitte versuch es später noch einmal.",
+      "failed": "Das Geschenk hat nicht geklappt. Bitte versuch es noch einmal."
+    }
   }
 }

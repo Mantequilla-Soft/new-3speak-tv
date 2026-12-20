@@ -341,7 +341,24 @@
     "pointsPending": "Ginagastos ang iyong points. Maaaring tumagal ito nang isang minuto.",
     "pointsIneligible": "Hindi mapo-promote ang video na ito sa ngayon.",
     "pointsTimeout": "Hindi pa kumpirmado. Tingnan ang iyong points pagkalipas ng ilang minuto.",
-    "pointsSignInFailed": "Hindi makapag-sign in sa 3Speak Points. Pakisubukang muli."
+    "pointsSignInFailed": "Hindi makapag-sign in sa 3Speak Points. Pakisubukang muli.",
+    "free": {
+      "choose": "Paano i-promote",
+      "title": "I-promote nang libre sa loob ng 24 na oras",
+      "sub": "3Speak Pro, isang beses kada linggo",
+      "paidTitle": "Magbayad para sa promotion",
+      "paidSub": "Piliin kung ilang araw at bayaran ang mga ito.",
+      "button": "I-promote nang libre sa 24 na oras",
+      "note": "Libre sa 3Speak Pro: naka-promote ang video na ito sa loob ng 24 na oras. Darating ang susunod mong libreng promotion pagkalipas ng isang linggo.",
+      "next": "Susunod mong libreng Pro promotion: {{date}}",
+      "proHint": "May kasamang isang libreng 24 na oras na promotion bawat linggo ang 3Speak Pro.",
+      "errors": {
+        "proRequired": "Kasama sa 3Speak Pro ang mga libreng promotion.",
+        "used": "Nagamit mo na ang libreng promotion ngayong linggo.",
+        "days": "Tumatagal nang 24 na oras ang libreng promotion.",
+        "unavailable": "Hindi available ang mga libreng promotion ngayon. Subukan ulit mamaya."
+      }
+    }
   },
   "wizard": {
     "optionsFailed": "Hindi namin ma-load ang mga opsyon sa ad ngayon.",

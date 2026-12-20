@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "概览",
     "transactions": "交易记录",
-    "aria": "钱包分区"
+    "aria": "钱包分区",
+    "general": "通用"
   },
   "errors": {
     "fetchBalances": "获取余额失败",
@@ -61,6 +62,78 @@
   "total": "总余额",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "免费与 Pro",
+    "feature": "功能",
+    "free": "免费",
+    "pro": "Pro",
+    "included": "包含",
+    "notIncluded": "不包含",
+    "footnote": "新权益会自动加入你的方案。",
+    "groups": {
+      "general": "通用",
+      "uploads": "上传",
+      "live": "直播",
+      "points": "积分"
+    },
+    "rows": {
+      "noAds": "无广告",
+      "fee": "平台和编码费",
+      "translations": "翻译语言",
+      "ranking": "你的视频在推荐流中",
+      "askBot": "每天向 Speaky AI 提问",
+      "videos": "每天视频数",
+      "shorts": "每天 Shorts 数",
+      "audio": "每天音频上传数",
+      "audioLength": "音频时长",
+      "encoding": "上传画质",
+      "encoderQueue": "编码队列",
+      "ytImport": "YouTube 导入",
+      "landscapeEditor": "横屏视频编辑器",
+      "streamLength": "直播时长",
+      "replayLength": "回放时长",
+      "download": "下载录像",
+      "viewerClips": "观众剪辑",
+      "restream": "转推到其他平台",
+      "obs": "用 OBS 直播",
+      "quality": "直播画质",
+      "noWatermark": "无水印",
+      "captions": "直播字幕",
+      "upNextOwn": "你视频的接下来播放：优先你的视频",
+      "embedNoLogo": "嵌入时不显示 3Speak 标志",
+      "statsCsv": "观看次数和留存导出为 CSV",
+      "giftDay": "送朋友一天 Pro",
+      "shortLength": "短视频时长",
+      "editorDrafts": "编辑器保存的草稿",
+      "draftDays": "草稿保留",
+      "narrateTime": "每天帖子朗读时长",
+      "narrateVoices": "朗读声音",
+      "narrateMusic": "朗读：歌曲和你自己的音乐",
+      "pointsBonus": "所得积分加成",
+      "freePromo": "免费推广 24 小时",
+      "shopDiscount": "商店徽章和头像框折扣"
+    },
+    "values": {
+      "percent": "{{n}}%",
+      "minutes": "{{n}} 分钟",
+      "hours_other": "{{count}} 小时",
+      "unlimited": "无限",
+      "noLimit": "无限制",
+      "normal": "普通",
+      "higher": "排名更高",
+      "standard": "标准",
+      "fastestFirst": "最快优先",
+      "wholeStream": "整场直播",
+      "medium": "中",
+      "high": "高",
+      "perMonth": "每月 {{n}} 次",
+      "perWeek": "每周 {{n}} 次",
+      "plusPercent": "+{{n}}%",
+      "percentOff": "减 {{n}}%",
+      "days_other": "{{count}} 天",
+      "all": "全部"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "HBD 储蓄"
@@ -250,7 +323,8 @@
       "memberJoined": "加入了 @{{user}}",
       "postUnlocked": "解锁了 @{{user}} 的视频",
       "playlistBought": "购买了播放列表",
-      "membersCollected": "会员续费已支付"
+      "membersCollected": "会员续费已支付",
+      "proBonus": "Pro +{{n}}%"
     },
     "empty": "暂无积分变动。",
     "more": "显示更多",
@@ -328,6 +402,38 @@
       "done": "已向 @{{user}} 发送 {{n}} 积分。",
       "failed": "积分发送失败,请重试。"
     },
+    "receive": "接收积分",
     "slow": "这可能需要最多一分钟。"
+  },
+  "helper": {
+    "title": "助力分",
+    "sub": "帮助其他创作者，你自己的视频在推荐流中排名就会更高。",
+    "ofMax": "最高 +{{max}}%",
+    "empty": "还没有提升。在 3Speak 上写的长评论、混剪、助推以及给其他创作者帖子加的标签都算数。",
+    "find": "寻找可以助力的视频"
+  },
+  "proGift": {
+    "title": "赠送一天 Pro",
+    "sub": "每月一次，送朋友 24 小时的 3Speak Pro。",
+    "to": "Hive 账户",
+    "send": "发送",
+    "confirm": "要送 @{{user}} 24 小时的 3Speak Pro 吗？你每月可以赠送一天 Pro。",
+    "confirmYes": "赠送",
+    "done": "@{{user}} 已获得 24 小时的 3Speak Pro",
+    "next": "下次可赠送：{{date}}",
+    "last": "你上次的礼物送给了 @{{user}}。",
+    "lastOn": "你上次的礼物于 {{date}} 送给了 @{{user}}。",
+    "subscriberOnly": "赠送一天 Pro 是付费 3Speak Pro 订阅的权益。",
+    "errors": {
+      "invalid": "请输入 Hive 账户名。",
+      "self": "不能把 Pro 天数送给自己。",
+      "notPro": "赠送功能仅限 3Speak Pro 会员。",
+      "used": "你本月已经赠送过一天 Pro。",
+      "noAccount": "Hive 账户 @{{user}} 不存在。",
+      "alreadyPro": "@{{user}} 已经有 3Speak Pro。",
+      "banned": "这份礼物无法发送。",
+      "unavailable": "暂时无法赠送。请稍后再试。",
+      "failed": "礼物未能送出。请重试。"
+    }
   }
 }

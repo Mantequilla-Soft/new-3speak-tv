@@ -35,13 +35,10 @@
 
   &__error { margin-top: 8px; }
 
-  // Hero: total balance on the left, action tiles on the right
+  // Hero: the total balance. Send and Receive are on the coin tiles (owner
+  // 2026-12-20), no row of action buttons here any more.
   &__hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 24px;
-    align-items: end;
-    @include v2.mobile { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 12px 4px 0; }
+    @include v2.mobile { padding: 12px 4px 0; }
   }
   &__hero-main { min-width: 0; }
   &__label { @include v2.text(body-sm); color: var(--muted); }
@@ -64,41 +61,6 @@
     background: var(--cyan-tint-strong);
     color: var(--cyan);
     @include v2.mono(12, 700);
-  }
-
-  &__acts {
-    display: flex;
-    gap: 8px;
-    // Phones: the buttons share the width, however many there are.
-    @include v2.mobile { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-  }
-  &__act {
-    width: 72px;
-    height: 72px;
-    border-radius: var(--r-xl);
-    border: 0;
-    background: var(--surface-2);
-    color: var(--text);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    padding: 0 4px;
-    font: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
-    > span:last-child { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    &:hover { background: color-mix(in srgb, var(--text) 10%, var(--surface-2)); }
-    &:active { transform: scale(.98); }
-    &.is-primary { background: var(--text); color: var(--bg); &:hover { filter: brightness(.92); background: var(--text); } }
-    @include v2.mobile {
-      width: auto;
-      font-size: 11px;
-      .material-symbols-rounded { font-size: 24px !important; }
-    }
   }
 
   // Unclaimed rewards
@@ -140,8 +102,7 @@
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
-    // Beside Pro the left column is narrower: two by two.
-    @media (min-width: v2.$bp-wide) { .has-pro & { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    // Four in a row on a wide screen, Earn at its end; two by two below that.
     @include v2.below-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     @include v2.mobile { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   }
@@ -151,8 +112,9 @@
     min-width: 0;
     @include v2.mobile {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 10px 12px;
       padding: 10px;
       border-radius: var(--r-xl);
     }
@@ -228,21 +190,44 @@
     @include v2.mobile { font-size: 11px; margin-top: 0; min-height: 0; }
     .v2-skeleton { display: block; width: 56px; height: 10px; margin-top: 4px; }
   }
+  // Send and Receive on the HIVE and HBD tiles (owner 2026-12-20): two buttons
+  // across the bottom of the card; on a phone a second line under the row.
+  &__coin-acts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 12px;
+    .v2-btn { min-width: 0; }
+    .v2-btn__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @include v2.mobile { flex: 1 0 100%; order: 2; margin-top: 0; }
+  }
 
-  // Two columns under the hero: assets, their actions and Activity on the left
-  // (__main); 3Speak Pro on top of the side cards on the right (__right). Pro
-  // needs room for its three plan cards, so the right column is wider with it.
+  // General | Activity (owner 2026-12-20), under the total and the claim bar.
+  // The page background is the track's own, so it gets the card surface here.
+  &__tabs {
+    margin-top: 20px;
+    scroll-margin-top: calc(var(--topbar-h) + 16px);
+    // The same track as Activity's own filters (TrxHistory.scss).
+    .v2-seg { background: var(--surface); border-radius: var(--r-lg); }
+    @include v2.mobile {
+      margin-top: 14px;
+      .v2-seg { display: flex; }
+    }
+  }
+
+  // Each tab's grid. General: one column (is-single), coins, quests (the helper
+  // score beside them), points and Pro under each other in __main. Activity: the history on the left,
+  // the earnings chart on the right (__right).
   &__grid {
+    &[hidden] { display: none; }
     display: grid;
     grid-template-columns: minmax(0, 1fr) 360px;
     gap: 20px;
     margin-top: 14px;
     align-items: start;
     @include v2.below-wide { grid-template-columns: minmax(0, 1fr) 300px; }
-    &.has-pro {
-      grid-template-columns: minmax(0, 1fr) 520px;
-      @include v2.below-wide { grid-template-columns: minmax(0, 1fr) 440px; }
-    }
+    // General: no right column.
+    &.is-single { grid-template-columns: minmax(0, 1fr); }
 
     // Two columns: the activity column runs as tall as the right column and its
     // list takes the rest of it (never shorter than the list's fixed height).
@@ -256,11 +241,11 @@
     // order, with Pro straight under the actions instead of after all of Activity.
     @media (max-width: 960px) {
       grid-template-columns: minmax(0, 1fr);
-      &.has-pro { grid-template-columns: minmax(0, 1fr); }
       > .wallet-v2__main, > .wallet-v2__right { display: contents; }
-      .wallet-v2__balances { order: 1; }
+      .wallet-v2__top { order: 1; }
+      .points-double, .wallet-v2__quests-row, .wallet-v2__points { order: 2; }
       .wallet-v2__pro { order: 3; }
-      .wallet-v2__main > .trx { order: 4; margin-top: 4px; }
+      .wallet-v2__main > .trx { order: 4; }
       .wallet-v2__side { order: 5; }
     }
   }
@@ -268,7 +253,63 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
-    > .trx { margin-top: 24px; }
+    gap: 10px;
+  }
+  // The coins with Earn at the end of their row (owner 2026-12-20): four and
+  // Earn on a wide screen, two by two and Earn below that, as tall as both rows.
+  // Without Earn (somebody else's wallet) the coins have the row.
+  &__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    &.has-earn {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 1fr);
+      @include v2.below-wide { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+      @media (max-width: 960px) { grid-template-columns: minmax(0, 1fr); }
+    }
+    @include v2.mobile { gap: 8px; }
+    // Earn's text at the top, its note at the bottom of the tall card.
+    > .wallet-v2__share-earn {
+      display: flex;
+      flex-direction: column;
+      > .wallet-v2__card-sub { margin-top: auto; padding-top: 8px; }
+    }
+  }
+  &__points:empty { display: none; }
+  // The Activity tab already says "Activity": its list keeps the heading for
+  // screen readers only, and the Hive / Points / In progress tabs lead the row.
+  &__grid .trx__head h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  // The weekly quests with the helper score on their right (owner 2026-12-20),
+  // half and half, as tall as each other; one under the other at
+  // <=960px. Either one alone has the row (no quests this week, no score), and
+  // the row goes when neither shows.
+  &__quests-row {
+    display: flex;
+    gap: 10px;
+    > .wallet-v2__quests { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+    > .wallet-v2__quests > .points-quests { flex: 1 1 auto; }
+    > .helper-card { flex: 1 1 0; }
+    @media (max-width: 960px) { flex-direction: column; }
+    @include v2.mobile { gap: 8px; }
+    &:not(:has(> :not(:empty))) { display: none; }
+  }
+  &__quests:empty { display: none; }
+  // The quests sit side by side in their column, as many as fit.
+  &__quests {
+    .points-quests__list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px 24px;
+    }
   }
   &__right {
     min-width: 0;
@@ -308,11 +349,8 @@
     dt { font-size: 12px; color: var(--muted); }
     dd { margin: 2px 0 0; font-size: 16px; font-weight: 700; }
   }
-  // Loading lines in a card (the earnings sub, the RC card's skeleton).
+  // Loading lines in a card (the earnings sub).
   &__card-sub .v2-skeleton { display: block; width: 70%; }
-  &__card-skel-title { width: 120px; }
-  &__card-skel-pct { width: 36px; }
-  &__card-skel-bar { height: 10px; margin-top: 12px; border-radius: var(--r-xs); }
   &__bars {
     display: flex;
     align-items: flex-end;
@@ -328,17 +366,28 @@
     &.is-now { background: var(--accent); }
     &.is-empty { height: 6px; background: var(--surface-2); border-radius: var(--r-bar); }
   }
-  &__rc-pct { @include v2.mono(13, 700); color: var(--cyan); }
-  &__rc {
-    height: 10px;
-    border-radius: var(--r-xs);
-    background: var(--surface-2);
-    margin-top: 12px;
-    overflow: hidden;
-    span { display: block; height: 100%; border-radius: var(--r-xs); background: var(--cyan); transition: width var(--t-slow) var(--ease); }
-  }
 
-  &__pro { min-width: 0; scroll-margin-top: calc(var(--topbar-h) + 16px); }
+  // Pro last, the whole width (owner 2026-12-20): the plans card beside the
+  // Free vs Pro table, one above the other where that gets too narrow.
+  &__pro {
+    min-width: 0;
+    margin-top: 14px;
+    scroll-margin-top: calc(var(--topbar-h) + 16px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    @media (max-width: 1100px) { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    > .pro-compare { margin-top: 0; }
+    // The plans card with the Pro day gift under it (ProGiftCard).
+    > .wallet-v2__pro-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      @media (max-width: 1100px) { gap: 10px; }
+    }
+  }
 
   // Receive dialog
   &__receive { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
@@ -392,32 +441,14 @@
     gap: 16px;
     font-family: var(--font-sans);
   }
-  // In the right column the SDK's two columns (perks | plans) are too narrow side
-  // by side: stack them, plans first, since that is what the panel is for.
+  // The SDK's own two columns (perks | plans): one, the plans. Its perks are
+  // our Free vs Pro table beside the card.
   .hh-pro__grid { grid-template-columns: minmax(0, 1fr); }
-  .hh-pro__plans-col { order: -1; }
+  // The perks are our Free vs Pro table under this card (ProCompareTable).
+  .hh-pro__perks-col { display: none; }
   .hh-pro__title { @include v2.text(heading); font-size: 24px; }
   .hh-pro__subtitle { @include v2.text(body-sm); color: var(--muted); margin-top: 4px; }
   .hh-pro__badge { height: 20px; padding: 0 8px; border: 0; border-radius: 7px; background: var(--cyan-tint); color: var(--cyan); font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: .04em; display: inline-flex; align-items: center; }
-  .hh-pro__tabs { gap: 4px; padding: 4px; border-radius: var(--r-md); background: var(--bg); }
-  .hh-pro__tab {
-    border: 0;
-    border-radius: var(--r-md);
-    background: transparent;
-    color: var(--muted);
-    padding: 8px 4px;
-    &:hover { color: var(--text); border: 0; }
-    &:focus-visible { outline: 2px solid var(--accent); }
-  }
-  .hh-pro__tab--active { background: var(--surface-2); color: var(--text); }
-  .hh-pro__tab-label { font-size: 11px; font-weight: 700; }
-  .hh-pro__tab-count { font-size: 10px; font-family: var(--font-mono); background: var(--bg); color: var(--muted); }
-  .hh-pro__tab--active .hh-pro__tab-count { background: var(--bg); color: var(--text); }
-  .hh-pro__perk { border-radius: var(--r-md); padding: 6px 8px; }
-  .hh-pro__perk-icon { flex-basis: 32px; height: 32px; border-radius: var(--r-md); background: var(--surface-2); font-size: 14px; }
-  .hh-pro__perk-title { font-size: 13px; font-weight: 700; }
-  .hh-pro__perk-body { font-size: 12px; }
-  .hh-pro__perks-footnote { font-style: normal; font-size: 11px; }
   .hh-pro__trial-btn,
   .hh-pro__subscribe-btn {
     @include v2.btn(primary, 48);
@@ -467,12 +498,4 @@
 .trx__row.wallet-v2__pending {
   .trx__body b, .trx__body > span { white-space: normal; overflow-wrap: anywhere; }
   .v2-btn { margin-right: 4px; }
-}
-
-// Every perk of the open tab in view (owner 2026-11-17): the SDK gives the list
-// a fixed 13rem (9.75rem on a phone) and scrolls the rest inside it, which hid
-// half of Live streaming.
-.wallet-v2__pro .hh-pro__perklist {
-  height: auto;
-  overflow: visible;
 }

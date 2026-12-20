@@ -273,7 +273,8 @@
       "video": "Pilih video",
       "short": "Pilih Shorts",
       "story": "Pilih Story"
-    }
+    },
+    "shortProHint": "Dengan 3Speak Pro, Shorts bisa sampai {{max}}."
   },
   "details": {
     "guests": {

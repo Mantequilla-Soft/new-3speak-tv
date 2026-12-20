@@ -236,3 +236,43 @@ describe('the share sheet\'s pool line', () => {
     await waitFor(() => expect(screen.getByText(/Sign in to get your own link and earn\./)).toBeInTheDocument())
   })
 })
+
+// Pools in HBD, HIVE and points (owner 2026-12-20): every pot shows, and a
+// sharer's earnings in each currency.
+describe('the Earn page: HIVE and points in pools', () => {
+  const pots = { HBD: { funded: 2, estRemaining: 1 }, HIVE: { funded: 50, estRemaining: 40 }, POINTS: { funded: 1000, estRemaining: 900 } }
+
+  it('a pool row names every currency in it', async () => {
+    answers['/share-bounties'] = { success: true, enabled: true, bounties: [bounty({ funded: 2, pots })] }
+    mount()
+    const row = (await screen.findByText('My video')).closest('li')
+    expect(within(row).getByText('2 HBD + 50 HIVE + 1,000 points pool')).toBeInTheDocument()
+  })
+
+  it('earnings per currency: totals, the estimate per pool and each payout\'s currency', async () => {
+    useAppStore.setState({ user: 'alice', authenticated: true })
+    answers['/share-bounties/sharer/alice'] = {
+      success: true,
+      totals: { pending: 0.02, paid: 0 },
+      totalsBy: { HBD: { pending: 0.02, paid: 0 }, HIVE: { pending: 0, paid: 1.5 }, POINTS: { pending: 40, paid: 0 } },
+      active: [{ ...bounty(), myViews: 4, myEstimate: 0.02, pots: { HBD: { funded: 2, myEstimate: 0.02 }, POINTS: { funded: 1000, myEstimate: 40 } } }],
+      paid: [{ author: 'bob', permlink: 'old', title: 'Old one', amount: 1.5, symbol: 'HIVE', paidAt: inDays(-3) }],
+    }
+    answers['/share-bounties'] = { success: true, enabled: true, bounties: [] }
+    mount()
+    const section = (await screen.findByRole('heading', { name: 'Your share earnings' })).closest('section')
+    expect(await within(section).findByText('0.02 HBD + 40 points')).toBeInTheDocument()
+    expect(within(section).getAllByText('1.5 HIVE').length).toBe(2)
+    expect(within(section).getByText('About 0.02 HBD + 40 points')).toBeInTheDocument()
+  })
+
+  it('the wallet card and the share sheet line show every currency too', async () => {
+    answers['/share-bounties/sharer/alice'] = { success: true, totals: { pending: 0, paid: 0 }, totalsBy: { HBD: { pending: 0, paid: 0 }, HIVE: { pending: 2, paid: 0 }, POINTS: { pending: 0, paid: 300 } }, active: [], paid: [] }
+    renderWithProviders(<ShareEarningsTile user="alice" />)
+    const card = screen.getByRole('link', { name: /^Earn/ })
+    expect(await within(card).findByText('2 HIVE')).toBeInTheDocument()
+    expect(within(card).getByText('300 points')).toBeInTheDocument()
+    renderWithProviders(<ShareEarnNote bounty={bounty({ funded: 2, pots })} signedIn />)
+    expect(screen.getByText(/2 HBD \+ 50 HIVE \+ 1,000 points pool, ends in 5 days\./)).toBeInTheDocument()
+  })
+})

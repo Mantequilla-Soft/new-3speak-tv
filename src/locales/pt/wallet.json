@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "Visão geral",
     "transactions": "Transações",
-    "aria": "Seções da carteira"
+    "aria": "Seções da carteira",
+    "general": "Geral"
   },
   "errors": {
     "fetchBalances": "Não foi possível carregar os saldos",
@@ -61,6 +62,82 @@
   "total": "Saldo total",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "Grátis vs Pro",
+    "feature": "Recurso",
+    "free": "Grátis",
+    "pro": "Pro",
+    "included": "Incluído",
+    "notIncluded": "Não incluído",
+    "footnote": "Novos benefícios são adicionados ao seu plano automaticamente.",
+    "groups": {
+      "general": "Geral",
+      "uploads": "Envios",
+      "live": "Transmissão ao vivo",
+      "points": "Pontos"
+    },
+    "rows": {
+      "noAds": "Sem anúncios",
+      "fee": "Taxa da plataforma e do codificador",
+      "translations": "Idiomas de tradução",
+      "ranking": "Seus vídeos nos feeds",
+      "askBot": "Perguntas ao Speaky AI por dia",
+      "videos": "Vídeos por dia",
+      "shorts": "Shorts por dia",
+      "audio": "Envios de áudio por dia",
+      "audioLength": "Duração do áudio",
+      "encoding": "Qualidade do envio",
+      "encoderQueue": "Fila de codificação",
+      "ytImport": "Importações do YouTube",
+      "landscapeEditor": "Editor de vídeo horizontal",
+      "streamLength": "Duração da transmissão",
+      "replayLength": "Duração da gravação",
+      "download": "Baixar a gravação",
+      "viewerClips": "Clipes dos espectadores",
+      "restream": "Retransmitir para outras plataformas",
+      "obs": "Transmitir pelo OBS",
+      "quality": "Qualidade da transmissão",
+      "noWatermark": "Sem marca d'água",
+      "captions": "Legendas ao vivo",
+      "upNextOwn": "A seguir nos seus vídeos: os seus primeiro",
+      "embedNoLogo": "Incorporações sem o logo da 3Speak",
+      "statsCsv": "Visualizações e retenção em CSV",
+      "giftDay": "Dar um dia Pro a um amigo",
+      "shortLength": "Duração de um Short",
+      "editorDrafts": "Rascunhos salvos no editor",
+      "draftDays": "Rascunhos guardados por",
+      "narrateTime": "Narração por dia",
+      "narrateVoices": "Vozes de narração",
+      "narrateMusic": "Narração: músicas e sua própria trilha",
+      "pointsBonus": "Bônus nos pontos que você ganha",
+      "freePromo": "Promoção grátis de 24 horas",
+      "shopDiscount": "Desconto em selos e molduras na loja"
+    },
+    "values": {
+      "percent": "{{n}}%",
+      "minutes": "{{n}} min",
+      "hours_one": "{{count}} hora",
+      "hours_many": "{{count}} horas",
+      "hours_other": "{{count}} horas",
+      "unlimited": "Ilimitado",
+      "noLimit": "Sem limite",
+      "normal": "Normal",
+      "higher": "Mais destaque",
+      "standard": "Padrão",
+      "fastestFirst": "Os mais rápidos primeiro",
+      "wholeStream": "A transmissão inteira",
+      "medium": "Média",
+      "high": "Alta",
+      "perMonth": "{{n}} por mês",
+      "perWeek": "{{n}} por semana",
+      "plusPercent": "+{{n}}%",
+      "percentOff": "{{n}}% de desconto",
+      "days_one": "{{count}} dia",
+      "days_many": "{{count}} dias",
+      "days_other": "{{count}} dias",
+      "all": "Todas"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "Poupança em HBD"
@@ -252,7 +329,8 @@
       "memberJoined": "Entrou em @{{user}}",
       "postUnlocked": "Desbloqueou um vídeo de @{{user}}",
       "playlistBought": "Comprou uma playlist",
-      "membersCollected": "Renovações de membros pagas"
+      "membersCollected": "Renovações de membros pagas",
+      "proBonus": "Pro +{{n}}%"
     },
     "empty": "Nenhuma movimentação de pontos ainda.",
     "more": "Mostrar mais",
@@ -330,6 +408,38 @@
       "done": "{{n}} pontos enviados para @{{user}}.",
       "failed": "Não foi possível enviar os pontos. Tente de novo."
     },
+    "receive": "Receber pontos",
     "slow": "Isso pode levar até um minuto."
+  },
+  "helper": {
+    "title": "Pontuação de ajudante",
+    "sub": "Seus próprios vídeos sobem nos feeds quando você ajuda outros criadores.",
+    "ofMax": "de até +{{max}}%",
+    "empty": "Ainda sem impulso. Comentários longos no 3Speak, remixes, boosts e tags em posts de outros criadores contam.",
+    "find": "Encontrar vídeos para ajudar"
+  },
+  "proGift": {
+    "title": "Dar um dia Pro",
+    "sub": "Uma vez por mês, dê a um amigo 24 horas de 3Speak Pro.",
+    "to": "Conta Hive",
+    "send": "Enviar",
+    "confirm": "Dar 24 horas de 3Speak Pro para @{{user}}? Você pode dar um dia Pro por mês.",
+    "confirmYes": "Dar de presente",
+    "done": "@{{user}} tem 3Speak Pro por 24 horas",
+    "next": "Seu próximo presente: {{date}}",
+    "last": "Seu último presente foi para @{{user}}.",
+    "lastOn": "Seu último presente foi para @{{user}} em {{date}}.",
+    "subscriberOnly": "Dar um dia Pro vem com uma assinatura paga do 3Speak Pro.",
+    "errors": {
+      "invalid": "Digite o nome de uma conta Hive.",
+      "self": "Você não pode dar um dia Pro para si mesmo.",
+      "notPro": "Os presentes são para membros do 3Speak Pro.",
+      "used": "Você já deu o dia Pro deste mês.",
+      "noAccount": "Não existe a conta Hive @{{user}}.",
+      "alreadyPro": "@{{user}} já tem 3Speak Pro.",
+      "banned": "Este presente não pode ser enviado.",
+      "unavailable": "Os presentes não estão disponíveis agora. Tente de novo mais tarde.",
+      "failed": "O presente não foi enviado. Tente de novo."
+    }
   }
 }

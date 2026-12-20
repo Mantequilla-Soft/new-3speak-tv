@@ -99,6 +99,11 @@
           "tags": "Tags"
         }
       }
+    },
+    "getPro": {
+      "title": "3Speak Pro holen",
+      "sub": "Keine Werbung, keine Tageslimits beim Hochladen, längere Livestreams",
+      "hide": "Auf diesem Gerät ausblenden"
     }
   },
   "notifications": {

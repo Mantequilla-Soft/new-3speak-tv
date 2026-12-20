@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "概要",
     "transactions": "取引",
-    "aria": "ウォレットのセクション"
+    "aria": "ウォレットのセクション",
+    "general": "全般"
   },
   "errors": {
     "fetchBalances": "残高を取得できませんでした",
@@ -61,6 +62,78 @@
   "total": "残高合計",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "無料とPro",
+    "feature": "機能",
+    "free": "無料",
+    "pro": "Pro",
+    "included": "あり",
+    "notIncluded": "なし",
+    "footnote": "新しい特典は自動的にプランに追加されます。",
+    "groups": {
+      "general": "全般",
+      "uploads": "アップロード",
+      "live": "ライブ配信",
+      "points": "ポイント"
+    },
+    "rows": {
+      "noAds": "広告なし",
+      "fee": "プラットフォーム・エンコーダー手数料",
+      "translations": "翻訳言語",
+      "ranking": "フィードでのあなたの動画",
+      "askBot": "1日の Speaky AI への質問数",
+      "videos": "1日の動画数",
+      "shorts": "1日の Shorts 数",
+      "audio": "1日の音声アップロード数",
+      "audioLength": "音声の長さ",
+      "encoding": "アップロード画質",
+      "encoderQueue": "エンコード待ち",
+      "ytImport": "YouTube インポート",
+      "landscapeEditor": "横長動画エディター",
+      "streamLength": "配信の長さ",
+      "replayLength": "アーカイブの長さ",
+      "download": "録画のダウンロード",
+      "viewerClips": "視聴者クリップ",
+      "restream": "他のプラットフォームへ同時配信",
+      "obs": "OBS から配信",
+      "quality": "配信画質",
+      "noWatermark": "透かしなし",
+      "captions": "ライブ字幕",
+      "upNextOwn": "自分の動画の次の動画: 自分の動画を優先",
+      "embedNoLogo": "3Speak ロゴなしの埋め込み",
+      "statsCsv": "再生数と視聴者維持率の CSV",
+      "giftDay": "友だちに Pro を1日プレゼント",
+      "shortLength": "ショートの長さ",
+      "editorDrafts": "エディターの下書き保存数",
+      "draftDays": "下書きの保存期間",
+      "narrateTime": "1日の投稿読み上げ時間",
+      "narrateVoices": "読み上げの声",
+      "narrateMusic": "読み上げ: 楽曲と自分の音楽",
+      "pointsBonus": "獲得ポイントのボーナス",
+      "freePromo": "24時間の無料プロモーション",
+      "shopDiscount": "ショップのバッジとフレームの割引"
+    },
+    "values": {
+      "percent": "{{n}}%",
+      "minutes": "{{n}}分",
+      "hours_other": "{{count}}時間",
+      "unlimited": "無制限",
+      "noLimit": "制限なし",
+      "normal": "通常",
+      "higher": "上位に表示",
+      "standard": "標準",
+      "fastestFirst": "最速を優先",
+      "wholeStream": "配信全体",
+      "medium": "中",
+      "high": "高",
+      "perMonth": "月{{n}}回",
+      "perWeek": "週{{n}}回",
+      "plusPercent": "+{{n}}%",
+      "percentOff": "{{n}}%オフ",
+      "days_other": "{{count}}日",
+      "all": "すべて"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "HBD 貯蓄"
@@ -250,7 +323,8 @@
       "memberJoined": "@{{user}} のメンバーになりました",
       "postUnlocked": "@{{user}} さんの動画のロックを解除",
       "playlistBought": "再生リストを購入",
-      "membersCollected": "メンバーの更新分の支払い"
+      "membersCollected": "メンバーの更新分の支払い",
+      "proBonus": "Pro +{{n}}%"
     },
     "empty": "ポイントの動きはまだありません。",
     "more": "もっと見る",
@@ -328,6 +402,38 @@
       "done": "@{{user}} さんに {{n}} ポイントを送りました。",
       "failed": "ポイントを送れませんでした。もう一度お試しください。"
     },
+    "receive": "ポイントを受け取る",
     "slow": "最大1分ほどかかることがあります。"
+  },
+  "helper": {
+    "title": "ヘルパースコア",
+    "sub": "他のクリエイターを応援すると、あなたの動画がフィードで上位に表示されます。",
+    "ofMax": "最大 +{{max}}%",
+    "empty": "まだブーストはありません。3Speak で書いた長いコメント、リミックス、ブースト、他のクリエイターの投稿へのタグがすべてカウントされます。",
+    "find": "応援する動画を探す"
+  },
+  "proGift": {
+    "title": "Pro を1日プレゼント",
+    "sub": "月に1回、友だちに 3Speak Pro を24時間プレゼントできます。",
+    "to": "Hive アカウント",
+    "send": "送る",
+    "confirm": "@{{user}} さんに 3Speak Pro を24時間プレゼントしますか？ Pro は月に1日プレゼントできます。",
+    "confirmYes": "プレゼントする",
+    "done": "@{{user}} さんは24時間 3Speak Pro を使えます",
+    "next": "次にプレゼントできる日時: {{date}}",
+    "last": "前回のプレゼントは @{{user}} さんに贈りました。",
+    "lastOn": "前回のプレゼントは {{date}} に @{{user}} さんに贈りました。",
+    "subscriberOnly": "Pro の1日プレゼントは有料の 3Speak Pro サブスクリプションの特典です。",
+    "errors": {
+      "invalid": "Hive アカウント名を入力してください。",
+      "self": "自分に Pro をプレゼントすることはできません。",
+      "notPro": "プレゼントは 3Speak Pro メンバー向けです。",
+      "used": "今月の Pro はすでにプレゼントしました。",
+      "noAccount": "Hive アカウント @{{user}} は存在しません。",
+      "alreadyPro": "@{{user}} さんはすでに 3Speak Pro を利用しています。",
+      "banned": "このプレゼントは送れません。",
+      "unavailable": "現在プレゼントは利用できません。しばらくしてからもう一度お試しください。",
+      "failed": "プレゼントを送れませんでした。もう一度お試しください。"
+    }
   }
 }

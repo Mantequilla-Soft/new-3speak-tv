@@ -31,7 +31,8 @@
     "liveNow": "@{{user}}さんがライブ配信中です",
     "wasLive": "@{{user}}さんがライブ配信を開始しました",
     "collabInvite": "@{{user}}さんからコラボに招待されました",
-    "premiereStarted": "@{{user}} さんのプレミア公開が始まりました"
+    "premiereStarted": "@{{user}} さんのプレミア公開が始まりました",
+    "proGift": "@{{user}} さんから 3Speak Pro 1日分のプレゼントが届きました"
   },
   "push": {
     "live": {

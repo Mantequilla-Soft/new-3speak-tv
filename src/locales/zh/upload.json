@@ -273,7 +273,8 @@
       "video": "选择视频",
       "short": "选择短视频",
       "story": "选择快拍"
-    }
+    },
+    "shortProHint": "使用 3Speak Pro，短视频最长可达 {{max}}。"
   },
   "details": {
     "guests": {

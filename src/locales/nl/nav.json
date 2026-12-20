@@ -99,6 +99,11 @@
           "tags": "Tags"
         }
       }
+    },
+    "getPro": {
+      "title": "Neem 3Speak Pro",
+      "sub": "Geen advertenties, geen daglimiet voor uploads, langere livestreams",
+      "hide": "Verbergen op dit apparaat"
     }
   },
   "notifications": {

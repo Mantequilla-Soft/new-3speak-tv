@@ -99,6 +99,11 @@
           "tags": "Tag"
         }
       }
+    },
+    "getPro": {
+      "title": "Kumuha ng 3Speak Pro",
+      "sub": "Walang ads, walang araw-araw na limitasyon sa upload, mas mahabang live stream",
+      "hide": "Itago sa device na ito"
     }
   },
   "notifications": {

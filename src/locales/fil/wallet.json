@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "Overview",
     "transactions": "Mga Transaksyon",
-    "aria": "Mga seksyon ng wallet"
+    "aria": "Mga seksyon ng wallet",
+    "general": "Pangkalahatan"
   },
   "errors": {
     "fetchBalances": "Hindi makuha ang mga balance",
@@ -61,6 +62,80 @@
   "total": "Kabuuang balance",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "Libre vs Pro",
+    "feature": "Feature",
+    "free": "Libre",
+    "pro": "Pro",
+    "included": "Kasama",
+    "notIncluded": "Hindi kasama",
+    "footnote": "Awtomatikong nadadagdag sa plan mo ang mga bagong benepisyo.",
+    "groups": {
+      "general": "Pangkalahatan",
+      "uploads": "Mga upload",
+      "live": "Live streaming",
+      "points": "Points"
+    },
+    "rows": {
+      "noAds": "Walang ads",
+      "fee": "Bayad sa platform at encoder",
+      "translations": "Mga wika ng pagsasalin",
+      "ranking": "Mga video mo sa feeds",
+      "askBot": "Tanong kay Speaky AI bawat araw",
+      "videos": "Mga video bawat araw",
+      "shorts": "Mga Shorts bawat araw",
+      "audio": "Mga audio upload bawat araw",
+      "audioLength": "Haba ng audio",
+      "encoding": "Kalidad ng upload",
+      "encoderQueue": "Pila ng encoding",
+      "ytImport": "Mga import mula YouTube",
+      "landscapeEditor": "Landscape na video editor",
+      "streamLength": "Haba ng stream",
+      "replayLength": "Haba ng replay",
+      "download": "I-download ang recording",
+      "viewerClips": "Mga clip ng manonood",
+      "restream": "Mag-restream sa ibang platform",
+      "obs": "Mag-live mula sa OBS",
+      "quality": "Kalidad ng stream",
+      "noWatermark": "Walang watermark",
+      "captions": "Live captions",
+      "upNextOwn": "Susunod sa mga video mo: sa iyo muna",
+      "embedNoLogo": "Mga embed na walang logo ng 3Speak",
+      "statsCsv": "Views at retention bilang CSV",
+      "giftDay": "Iregalo ang isang Pro day sa kaibigan",
+      "shortLength": "Haba ng Short",
+      "editorDrafts": "Mga naka-save na draft sa editor",
+      "draftDays": "Itinatago ang mga draft nang",
+      "narrateTime": "Pagbasa ng post bawat araw",
+      "narrateVoices": "Mga boses sa pagbasa",
+      "narrateMusic": "Pagbasa: mga kanta at sarili mong musika",
+      "pointsBonus": "Bonus sa points na kinikita mo",
+      "freePromo": "Libreng 24 na oras na promotion",
+      "shopDiscount": "Discount sa mga badge at frame sa shop"
+    },
+    "values": {
+      "percent": "{{n}}%",
+      "minutes": "{{n}} min",
+      "hours_one": "{{count}} oras",
+      "hours_other": "{{count}} oras",
+      "unlimited": "Walang limitasyon",
+      "noLimit": "Walang limitasyon",
+      "normal": "Normal",
+      "higher": "Mas mataas",
+      "standard": "Standard",
+      "fastestFirst": "Pinakamabilis muna",
+      "wholeStream": "Buong stream",
+      "medium": "Katamtaman",
+      "high": "Mataas",
+      "perMonth": "{{n}} bawat buwan",
+      "perWeek": "{{n}} bawat linggo",
+      "plusPercent": "+{{n}}%",
+      "percentOff": "{{n}}% off",
+      "days_one": "{{count}} araw",
+      "days_other": "{{count}} araw",
+      "all": "Lahat"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "Savings na HBD"
@@ -251,7 +326,8 @@
       "memberJoined": "Sumali sa @{{user}}",
       "postUnlocked": "Na-unlock ang video ni @{{user}}",
       "playlistBought": "Bumili ng playlist",
-      "membersCollected": "Naibayad ang mga renewal ng miyembro"
+      "membersCollected": "Naibayad ang mga renewal ng miyembro",
+      "proBonus": "Pro +{{n}}%"
     },
     "empty": "Wala pang galaw ng points.",
     "more": "Ipakita pa",
@@ -329,6 +405,38 @@
       "done": "Naipadala ang {{n}} points kay @{{user}}.",
       "failed": "Hindi naipadala ang points. Subukan ulit."
     },
+    "receive": "Tumanggap ng points",
     "slow": "Maaaring abutin ito ng hanggang isang minuto."
+  },
+  "helper": {
+    "title": "Helper score",
+    "sub": "Mas tumataas ang ranggo ng sarili mong mga video sa mga feed kapag tumutulong ka sa ibang creator.",
+    "ofMax": "sa hanggang +{{max}}%",
+    "empty": "Wala pang pag-angat. Bilang lahat ang mahahabang komento sa 3Speak, mga remix, boost at tag sa mga post ng ibang creator.",
+    "find": "Maghanap ng mga video na matutulungan"
+  },
+  "proGift": {
+    "title": "Magregalo ng Pro day",
+    "sub": "Minsan sa isang buwan, bigyan ang kaibigan ng 24 na oras ng 3Speak Pro.",
+    "to": "Hive account",
+    "send": "Ipadala",
+    "confirm": "Bigyan si @{{user}} ng 24 na oras ng 3Speak Pro? Puwede kang magregalo ng isang Pro day bawat buwan.",
+    "confirmYes": "Iregalo",
+    "done": "May 3Speak Pro si @{{user}} sa loob ng 24 na oras",
+    "next": "Susunod mong regalo: {{date}}",
+    "last": "Napunta kay @{{user}} ang huli mong regalo.",
+    "lastOn": "Napunta kay @{{user}} ang huli mong regalo noong {{date}}.",
+    "subscriberOnly": "Kasama sa bayad na 3Speak Pro subscription ang pagregalo ng Pro day.",
+    "errors": {
+      "invalid": "Maglagay ng pangalan ng Hive account.",
+      "self": "Hindi mo puwedeng iregalo ang Pro day sa sarili mo.",
+      "notPro": "Para sa mga 3Speak Pro member ang mga regalo.",
+      "used": "Naibigay mo na ang Pro day ngayong buwan.",
+      "noAccount": "Walang Hive account na @{{user}}.",
+      "alreadyPro": "May 3Speak Pro na si @{{user}}.",
+      "banned": "Hindi maipapadala ang regalong ito.",
+      "unavailable": "Hindi available ang mga regalo ngayon. Subukan ulit mamaya.",
+      "failed": "Hindi naipadala ang regalo. Subukan ulit."
+    }
   }
 }

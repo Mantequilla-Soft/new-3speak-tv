@@ -3,6 +3,7 @@
   "menuEntry": "分享赚钱",
   "sub": "分享设有奖池的视频，按真实观看赚取 HBD。",
   "hbd": "{{amount}} HBD",
+  "hive": "{{amount}} HIVE",
   "copied": "链接已复制，随处分享吧。",
   "how": {
     "title": "如何运作",
@@ -18,7 +19,7 @@
     "empty": "现在没有可分享的视频",
     "emptySub": "稍后再来看看。任何人都可以为任意视频出资分享。",
     "loadFailed": "无法加载可分享的视频。",
-    "pool": "{{amount}} HBD 奖池",
+    "poolOf": "{{amount}} 奖池",
     "ends": "{{when}}结束",
     "views": "观看：{{n}}",
     "copy": "复制我的链接",
@@ -36,20 +37,22 @@
     "active": "进行中",
     "paidList": "已发放",
     "myViews": "你的观看：{{n}}",
-    "estimate": "约 {{amount}} HBD",
+    "estimateOf": "约 {{amount}}",
     "paidAt": "{{when}}发放",
     "empty": "还没有。复制上面的链接开始赚钱吧。",
     "loadFailed": "无法加载你的分享收益。"
   },
   "card": {
-    "badge": "分享赚 {{amount}} HBD",
-    "badgeTitle": "分享这个视频赚取 HBD"
+    "badgeOf": "分享赚 {{amount}}",
+    "badgeMore": "分享赚 {{amount}} 等",
+    "badgeTitle": "分享这个视频赚取 HBD",
+    "badgeTitleOf": "分享这个视频赚取 {{amount}}"
   },
   "watch": {
     "shareAndEarn": "分享赚钱",
     "addToPool": "追加奖池",
-    "note": "{{amount}} HBD 奖池，{{when}}结束。通过你的链接带来的观看计入你名下。",
-    "noteSignedOut": "{{amount}} HBD 奖池，{{when}}结束。登录获取你自己的链接来赚钱。",
+    "noteOf": "{{amount}} 奖池，{{when}}结束。通过你的链接带来的观看计入你名下。",
+    "noteSignedOutOf": "{{amount}} 奖池，{{when}}结束。登录获取你自己的链接来赚钱。",
     "howLink": "如何运作"
   },
   "fund": {
@@ -58,14 +61,28 @@
     "addTitle": "为这个视频的奖池追加 HBD，让分享的人赚钱",
     "title": "资助分享",
     "intro": "分享你视频的人按真实观看赚取 HBD。你的视频能触达更多人。",
+    "introHive": "分享你视频的人按真实观看赚取 HIVE。你的视频能触达更多人。",
+    "introPoints": "分享你视频的人按真实观看赚取积分。你的视频能触达更多人。",
     "amount": "金额（HBD）",
+    "amountHive": "金额（HIVE）",
+    "amountPoints": "金额（积分）",
     "min": "至少 {{min}} HBD",
+    "minHive": "至少 {{min}} HIVE",
+    "minPoints": "至少 {{amount}}",
     "rule1": "持续 {{days}} 天。",
     "rule2": "3Speak 只从发放的部分收取 {{fee}}%。",
     "rule3": "没人赚到的 HBD 会按各自投入的比例退还给出资者。",
+    "rule3Hive": "没人赚到的 HIVE 会按各自投入的比例退还给出资者。",
+    "rule3Points": "没人赚到的积分会按各自投入的比例退还给出资者。",
     "send": "投入 {{amount}} HBD",
+    "sendHive": "投入 {{amount}} HIVE",
+    "sendPoints": "投入 {{amount}}",
     "topUp": "追加 {{amount}} HBD",
+    "topUpHive": "追加 {{amount}} HIVE",
+    "topUpPoints": "追加 {{amount}}",
     "topUpTitle": "追加 HBD",
+    "topUpTitleHive": "追加 HIVE",
+    "topUpTitlePoints": "追加积分",
     "checking": "付款已发送，正在确认。",
     "live": "分享已获资助，大家现在可以分享你的视频了。",
     "pending": "付款已发送，可能需要几分钟才会显示。",
@@ -78,7 +95,11 @@
     "sharers": "分享者",
     "ends": "结束",
     "signNote": "你将在钱包中签署一笔转给 @{{account}} 的 HBD 转账。",
+    "signNoteHive": "你将在钱包中签署一笔转给 @{{account}} 的 HIVE 转账。",
     "introOther": "分享此视频的人按真实观看赚取 HBD。@{{author}} 的视频能触达更多人。",
+    "introOtherHive": "分享此视频的人按真实观看赚取 HIVE。@{{author}} 的视频能触达更多人。",
+    "introOtherPoints": "分享此视频的人按真实观看赚取积分。@{{author}} 的视频能触达更多人。",
+    "balance": "你有 {{amount}}",
     "liveOther": "分享已获资助，大家现在可以分享此视频了。",
     "rule4": "出资者不能通过分享此视频赚取收益，他们的名字会和奖池一起显示。",
     "refused": "该创作者不接受他人设立的分享赚钱奖池。",
@@ -109,7 +130,7 @@
     "saveFailed": "无法保存设置。"
   },
   "notif": {
-    "funded": "@{{user}} 为你的视频放入了 {{amount}} HBD 用于分享赚钱"
+    "fundedOf": "@{{user}} 为你的视频放入了 {{amount}} 用于分享赚钱"
   },
   "earn": {
     "title": "赚钱",

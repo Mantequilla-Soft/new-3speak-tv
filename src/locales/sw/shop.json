@@ -121,7 +121,8 @@
       "reset": "Weka upya",
       "tryNamed": "Jaribu {{name}}",
       "you": "Wewe"
-    }
+    },
+    "proPrice": "Pro: {{n}}"
   },
   "cosmetics": {
     "color-gold": "Dhahabu",

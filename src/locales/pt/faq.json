@@ -52,7 +52,8 @@
     },
     "formats": {
       "q": "O que posso enviar e qual o tamanho máximo dos arquivos?",
-      "a": "Vídeos em MP4, MOV, AVI ou WMV, com até 5 GB cada. Vídeos na vertical com até {{shortMinutes}} minutos podem ser publicados como <b>Shorts</b>, que aparecem no feed de deslizar. Você também pode publicar música, áudio e podcasts. Tudo começa pelo botão <b>Criar</b> no topo."
+      "a": "Vídeos em MP4, MOV, AVI ou WMV, com até 5 GB cada. Vídeos na vertical com até {{shortMinutes}} minutos podem ser publicados como <b>Shorts</b>, que aparecem no feed de deslizar. Você também pode publicar música, áudio e podcasts. Tudo começa pelo botão <b>Criar</b> no topo.",
+      "aPro": "Vídeos em MP4, MOV, AVI ou WMV, com até 5 GB cada. Vídeos na vertical com até {{shortMinutes}} minutos podem ser publicados como <b>Shorts</b>, que aparecem no feed de deslizar. Com o 3Speak Pro, os Shorts podem ter até {{proShortMinutes}} minutos. Você também pode publicar música, áudio e podcasts. Tudo começa pelo botão <b>Criar</b> no topo."
     },
     "import": {
       "q": "Posso importar meus vídeos do YouTube ou do TikTok?",

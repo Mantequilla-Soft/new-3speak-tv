@@ -28,6 +28,12 @@
 .shop-group { display: flex; flex-direction: column; gap: 6px; .v2-meta { margin: 0; } }
 .shop-group__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .shop-group__each { font-size: 12px; font-weight: 700; color: var(--muted); }
+// 3Speak Pro prices (StylePanel, lib/shopPrice.js): the regular price struck
+// through before a Pro member's, "Pro: N" after a free account's.
+.shop-group__each.is-pro { color: var(--text); }
+.shop-price__was { margin-right: 6px; font-weight: 400; color: var(--muted); }
+.shop-price__pro { margin-left: 6px; color: var(--accent); }
+.shop-group__action .shop-price__was { margin: 0 0 0 8px; color: inherit; opacity: .7; }
 .shop-group__action { margin-top: 4px; display: flex; flex-direction: column; gap: 6px; .v2-meta { text-align: center; } }
 
 // Badges and frames (StylePanel GRID_KINDS): tiles of a swatch, the name, and

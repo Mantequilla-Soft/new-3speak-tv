@@ -121,7 +121,8 @@
       "reset": "Сбросить",
       "tryNamed": "Примерить {{name}}",
       "you": "Вы"
-    }
+    },
+    "proPrice": "Pro: {{n}}"
   },
   "cosmetics": {
     "color-gold": "Золотой",

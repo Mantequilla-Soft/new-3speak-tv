@@ -102,14 +102,33 @@ const FIRST_UPLOADS_URL = `${CHECKER_URL}/feeds/firstUploads`;
 // this as the single source of truth for the upload gate, the react-video
 // classifier and the user-facing hints so they can never drift apart.
 const SHORTS_MAX_DURATION_SEC = parseInt(import.meta.env.VITE_SHORTS_MAX_DURATION_SEC, 10) || 120;
-
-/** "2 minutes" / "90 seconds" — for hint + error copy. */
-// Localised via Intl unit formatting (current interface language).
-const shortsMaxDurationLabel = () => (
-  SHORTS_MAX_DURATION_SEC % 60 === 0
-    ? new Intl.NumberFormat(getLanguage(), { style: 'unit', unit: 'minute', unitDisplay: 'long' }).format(SHORTS_MAX_DURATION_SEC / 60)
-    : new Intl.NumberFormat(getLanguage(), { style: 'unit', unit: 'second', unitDisplay: 'long' }).format(SHORTS_MAX_DURATION_SEC)
+// 3Speak Pro creators may post longer Shorts (owner 2026-12-20: 3 minutes), set
+// with VITE_SHORTS_PRO_MAX_DURATION_SEC, never below the free cap. OFF by default
+// (Pro = the free cap): the encoder trims every Short to 120 s (3speakencoder
+// VideoProcessor.ts, `-t 120` for short jobs) and the Shorts editor stops at
+// 120 s too (limits.js MAX_SHORT_SECONDS), so set it to 180 only once both take
+// longer Pro Shorts. Until then the perk is hidden everywhere (SHORTS_PRO_LONGER).
+const SHORTS_PRO_MAX_DURATION_SEC = Math.max(
+  SHORTS_MAX_DURATION_SEC,
+  parseInt(import.meta.env.VITE_SHORTS_PRO_MAX_DURATION_SEC, 10) || SHORTS_MAX_DURATION_SEC,
 );
+/** Pro Shorts may be longer than free ones: show the perk (table row, FAQ, upload hint). */
+const SHORTS_PRO_LONGER = SHORTS_PRO_MAX_DURATION_SEC > SHORTS_MAX_DURATION_SEC;
+
+/**
+ * The longest Short this uploader may post, in seconds: the Pro cap only for
+ * `isPro === true` (a Pro status still loading is not Pro).
+ */
+const shortsMaxDurationSec = (isPro = false) => (isPro === true ? SHORTS_PRO_MAX_DURATION_SEC : SHORTS_MAX_DURATION_SEC);
+
+/** "2 minutes" / "90 seconds" (the free cap, or Pro's for `isPro === true`), for hint + error copy. */
+// Localised via Intl unit formatting (current interface language).
+const shortsMaxDurationLabel = (isPro = false) => {
+  const sec = shortsMaxDurationSec(isPro);
+  return sec % 60 === 0
+    ? new Intl.NumberFormat(getLanguage(), { style: 'unit', unit: 'minute', unitDisplay: 'long' }).format(sec / 60)
+    : new Intl.NumberFormat(getLanguage(), { style: 'unit', unit: 'second', unitDisplay: 'long' }).format(sec);
+};
 
 const SHORTS_STORIES_URL = `${CHECKER_URL}/shorts/stories`;
 // 24h stories (checker routes/stories.js): the row on the home page, the follower
@@ -511,6 +530,9 @@ export {
   NEW_CONTENT_URL,
   FIRST_UPLOADS_URL,
   SHORTS_MAX_DURATION_SEC,
+  SHORTS_PRO_MAX_DURATION_SEC,
+  SHORTS_PRO_LONGER,
+  shortsMaxDurationSec,
   shortsMaxDurationLabel,
   SHORTS_STORIES_URL,
   STORIES_URL,

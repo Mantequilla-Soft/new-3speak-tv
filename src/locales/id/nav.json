@@ -99,6 +99,11 @@
           "tags": "Tag"
         }
       }
+    },
+    "getPro": {
+      "title": "Dapatkan 3Speak Pro",
+      "sub": "Tanpa iklan, tanpa batas unggah harian, siaran langsung lebih lama",
+      "hide": "Sembunyikan di perangkat ini"
     }
   },
   "notifications": {

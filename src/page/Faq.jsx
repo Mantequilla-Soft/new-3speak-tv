@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { useAppStore } from '../lib/store';
-import { openpodsEnabledFor, VIDEO_IMPORT_ENABLED, SHORTS_MAX_DURATION_SEC } from '../utils/config';
+import { openpodsEnabledFor, VIDEO_IMPORT_ENABLED, SHORTS_MAX_DURATION_SEC, SHORTS_PRO_MAX_DURATION_SEC, SHORTS_PRO_LONGER } from '../utils/config';
 import { toastIn } from '../utils/toast';
 import { startWelcomeTour } from '../components/WelcomeTour/welcomeState';
 import SettingsLink from '../components/SettingsModal/SettingsLink';
@@ -58,6 +58,8 @@ export default function Faq() {
     if (id === 'import' && !VIDEO_IMPORT_ENABLED) return 'aSoon';
     if (id === 'live' && !openpodsEnabledFor(user)) return 'aSoon';
     if (LINKED_ANSWERS.has(id)) return 'aLinked';
+    // The Pro sentence about longer Shorts only while Pro Shorts are longer.
+    if (id === 'formats' && SHORTS_PRO_LONGER) return 'aPro';
     return 'a';
   };
 
@@ -137,7 +139,7 @@ export default function Faq() {
                     <p>
                       <Trans
                         i18nKey={`faq.items.${id}.${answerKey(id)}`}
-                        values={{ shortMinutes: Math.round(SHORTS_MAX_DURATION_SEC / 60) }}
+                        values={{ shortMinutes: Math.round(SHORTS_MAX_DURATION_SEC / 60), proShortMinutes: Math.round(SHORTS_PRO_MAX_DURATION_SEC / 60) }}
                         components={TAGS}
                       />
                     </p>

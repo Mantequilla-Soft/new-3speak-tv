@@ -1,16 +1,21 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
-import { Banner, Button, Field, StatTile } from '../v2/ui';
+import { Banner, Button, Field, Segmented, StatTile } from '../v2/ui';
 import { Icon } from '../v2/Icon';
 import DialogShell, { SheetContext } from '../modal/DialogShell';
 import usePostThumb from '../modal/usePostThumb';
-import { transferWithAioha, isLoggedIn } from '../../hive-api/aioha';
+import { transferWithAioha, broadcastWithAioha, isLoggedIn } from '../../hive-api/aioha';
 import { useAppStore } from '../../lib/store';
 import {
   useVideoBounty, videoBountyKey, claimShareBounty, loadShareBounties, endSharePool, funderNames,
+  fundingCurrencies, fundPoolWithPoints,
 } from '../../lib/shareBountyApi';
+import { walletSigner } from '../../lib/pointsSpend';
+import { notifyPointsChanged } from '../../utils/pointsApi';
+import { usePointsInfo } from '../Wallet/channelPoints';
 import FundedBy from './FundedBy';
+import { moneyText, potsText } from './poolMoney';
 import { formatNumber, formatTimeAgo } from '../../i18n';
 import { toastIn } from '../../utils/toast';
 import './ShareBounty.scss';
@@ -27,10 +32,19 @@ const sleep = (ms) => new Promise((r) => { setTimeout(r, ms); });
 const hbd = (n) => formatNumber(Number(n) || 0, { maximumFractionDigits: 3 });
 const isActive = (b) => !!b && (b.status ? b.status === 'active' : true) && (!b.endsAt || new Date(b.endsAt).getTime() > Date.now());
 
+// The sheet's words per currency (shareEarn.fund.*). HBD keeps the keys it always had.
+const WORDS = {
+  HBD: { amount: 'amount', min: 'min', send: 'send', topUp: 'topUp', topUpTitle: 'topUpTitle', rule3: 'rule3', intro: 'intro', introOther: 'introOther' },
+  HIVE: { amount: 'amountHive', min: 'minHive', send: 'sendHive', topUp: 'topUpHive', topUpTitle: 'topUpTitleHive', rule3: 'rule3Hive', intro: 'introHive', introOther: 'introOtherHive' },
+  POINTS: { amount: 'amountPoints', min: 'minPoints', send: 'sendPoints', topUp: 'topUpPoints', topUpTitle: 'topUpTitlePoints', rule3: 'rule3Points', intro: 'introPoints', introOther: 'introOtherPoints' },
+};
+
 /**
- * "Share & earn" funding on a video: an HBD transfer to 3Speak's account with the
- * exact memo the checker gives for this video, then a claim so the pool shows up
- * at once. With a pool already running it shows its status and who funded it, and
+ * "Share & earn" funding on a video: an HBD or HIVE transfer to 3Speak's account
+ * with the exact memo the checker gives for this video, then a claim so the pool
+ * shows up at once; or 3Speak Points, spent on the points server like Promote
+ * with points (owner 2026-12-20: pools take all three, "Pay with" picks one, and
+ * only what the checker offers shows). With a pool already running it shows its status and who funded it, and
  * the same form adds to it (the memo is the same).
  *
  * Anyone can fund any video (owner, 2026-12-01), unless its creator refuses pools
@@ -51,46 +65,104 @@ export default function FundShareModal({ open, onClose, author, permlink, title,
   const [pending, setPending] = useState(false);
   const [confirmEnd, setConfirmEnd] = useState(false);
   const [ending, setEnding] = useState(false);
+  const [picked, setPicked] = useState('HBD');
   const user = useAppStore((st) => st.user);
   const me = String(user || '').toLowerCase();
+  // The points balance, only while points are picked.
+  const pointsInfo = usePointsInfo(open && picked === 'POINTS' && me ? me : null);
   const isOwner = !!me && me === String(author || '').toLowerCase().replace(/^@/, '');
 
   // Every open starts clean (state derived from a prop, adjusted during render).
   const [wasOpen, setWasOpen] = useState(open);
   if (open !== wasOpen) {
     setWasOpen(open);
-    if (open) { setTyped(null); setFresh(null); setPending(false); setConfirmEnd(false); }
+    if (open) { setTyped(null); setFresh(null); setPending(false); setConfirmEnd(false); setPicked('HBD'); }
   }
 
   if (!open) return null;
 
   const data = info.data;
-  // The checker's minimum (1 HBD since 2026-12-01); the sheet starts at it.
-  const minHbd = Number(data?.minHbd) > 0 ? Number(data.minHbd) : 1;
+  // What the checker takes, each with its minimum (1 HBD since 2026-12-01); the
+  // sheet starts at the minimum of the picked one.
+  const currencies = fundingCurrencies(data);
+  const currency = currencies.find((c) => c.symbol === picked) || currencies[0];
+  const symbol = currency.symbol;
+  const isPoints = symbol === 'POINTS';
+  const words = WORDS[symbol];
+  const minOpen = currency.minOpen;
   const days = Number(data?.days) || 7;
   const feePct = Number(data?.feePct) >= 0 && data?.feePct != null ? Number(data.feePct) : 10;
   const account = data?.account || '';
   const memo = data?.memo || '';
   const bounty = isActive(fresh) ? fresh : isActive(data?.bounty) ? data.bounty : null;
-  const value = typed ?? String(minHbd);
+  const value = typed ?? String(minOpen);
   const amount = Number(value);
-  const tooLow = !(Number.isFinite(amount) && amount >= minHbd);
+  const tooLow = !(Number.isFinite(amount) && amount >= minOpen) || (isPoints && !Number.isInteger(amount));
+  const balance = isPoints && typeof pointsInfo?.balance === 'number' ? pointsInfo.balance : null;
+  const notEnough = isPoints && balance != null && !tooLow && amount > balance;
+  // The amount in words, "1.5 HIVE" or "1,000 points".
+  const amountIn = (n) => (isPoints ? moneyText(t, n, 'POINTS') : hbd(n));
+  const minText = isPoints ? t('shareEarn.fund.minPoints', { amount: moneyText(t, minOpen, 'POINTS') }) : t(`shareEarn.fund.${words.min}`, { min: hbd(minOpen) });
   // Never fund while the checker has Share & earn switched off: nothing would
   // pick the transfer up.
   const switchedOn = data?.enabled === true;
   // Someone else's video whose creator refuses pools from others: nothing to send.
   const refused = !isOwner && data && data.acceptsOthers === false;
-  const ready = !!(account && memo && switchedOn) && !info.isLoading && !refused;
+  // A transfer needs the account and the memo; points go through the points server.
+  const ready = !!((isPoints || (account && memo)) && switchedOn) && !info.isLoading && !refused;
   // The creator can end a pool that holds someone else's money.
   const canEnd = isOwner && !!bounty && funderNames(bounty).some((n) => n !== me);
   const loadFailed = info.isError || (!info.isLoading && data && !(account && memo && switchedOn));
 
+  // The pool on the cards, the watch page and /share-earn.
+  const refreshPool = () => {
+    loadShareBounties({ force: true });
+    queryClient.invalidateQueries({ queryKey: videoBountyKey(author, permlink) });
+  };
+
+  // Points: burned on the points server, which books them into the pool. It knows
+  // who asks from the session vouch; a 428 asks the wallet to sign the burn, a 202
+  // is followed until done (lib/pointsSpend).
+  const fundWithPoints = async () => {
+    if (!me) { toast.error(t('shareEarn.fund.signIn')); return; }
+    if (!ready || tooLow || notEnough || busy) return;
+    setBusy(true);
+    try {
+      const outcome = await fundPoolWithPoints({
+        user: me, author, permlink, amount, sign: walletSigner((ops) => broadcastWithAioha(ops, 'posting')),
+      });
+      if (!outcome.ok) {
+        if (outcome.code === 'sign' && /cancel|reject|denied/i.test(outcome.message || '')) return;
+        const byCode = {
+          insufficient: t('ads.promote.notEnoughPoints'),
+          below_the_minimum: minText,
+          creator_declined: t('shareEarn.fund.refused'),
+          not_open_to_pools: t('shareEarn.fund.refused'),
+          timeout: t('ads.promote.pointsTimeout'),
+          session: t('ads.promote.pointsSignInFailed'),
+        };
+        toast.error(byCode[outcome.code] || outcome.message || t('shareEarn.fund.failed'));
+        return;
+      }
+      notifyPointsChanged();
+      setTyped(null);
+      setPending(false);
+      toast.success(isOwner ? t('shareEarn.fund.live') : t('shareEarn.fund.liveOther'));
+      refreshPool();
+    } catch (err) {
+      toast.error(err?.message || t('shareEarn.fund.failed'));
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const fund = async () => {
+    if (isPoints) { await fundWithPoints(); return; }
     if (!isLoggedIn()) { toast.error(t('shareEarn.fund.signIn')); return; }
     if (!ready || tooLow || busy) return;
     setBusy(true);
     try {
-      const res = await transferWithAioha(account, Number(amount.toFixed(3)), 'HBD', memo);
+      const res = await transferWithAioha(account, Number(amount.toFixed(3)), symbol, memo);
       if (res && res.success === false) throw new Error(res.error || t('shareEarn.fund.failed'));
     } catch (err) {
       const msg = err?.message || t('shareEarn.fund.failed');
@@ -117,9 +189,7 @@ export default function FundShareModal({ open, onClose, author, permlink, title,
       setPending(true);
       toast.info(t('shareEarn.fund.pending'));
     }
-    // The pool on the cards, the watch page and /share-earn.
-    loadShareBounties({ force: true });
-    queryClient.invalidateQueries({ queryKey: videoBountyKey(author, permlink) });
+    refreshPool();
     setBusy(false);
   };
 
@@ -130,8 +200,7 @@ export default function FundShareModal({ open, onClose, author, permlink, title,
       await endSharePool(user, permlink);
       toast.success(t('shareEarn.fund.ended'));
       setConfirmEnd(false);
-      loadShareBounties({ force: true });
-      queryClient.invalidateQueries({ queryKey: videoBountyKey(author, permlink) });
+      refreshPool();
       onClose?.();
     } catch {
       toast.error(t('shareEarn.fund.endFailed'));
@@ -142,9 +211,19 @@ export default function FundShareModal({ open, onClose, author, permlink, title,
 
   const buttonText = busy
     ? t('common.status.processing')
-    : bounty
-      ? (tooLow ? t('shareEarn.fund.topUpTitle') : t('shareEarn.fund.topUp', { amount: hbd(amount) }))
-      : (tooLow ? t('shareEarn.fund.title') : t('shareEarn.fund.send', { amount: hbd(amount) }));
+    : notEnough
+      ? t('ads.promote.notEnoughPoints')
+      : bounty
+        ? (tooLow ? t(`shareEarn.fund.${words.topUpTitle}`) : t(`shareEarn.fund.${words.topUp}`, { amount: amountIn(amount) }))
+        : (tooLow ? t('shareEarn.fund.title') : t(`shareEarn.fund.${words.send}`, { amount: amountIn(amount) }));
+  const signNote = isPoints
+    ? t('ads.promote.pointsNote')
+    : account ? t(symbol === 'HIVE' ? 'shareEarn.fund.signNoteHive' : 'shareEarn.fund.signNote', { account }) : null;
+  const pick = (next) => {
+    if (busy || next === symbol) return;
+    setPicked(next);
+    setTyped(null);
+  };
 
   return (
     <DialogShell
@@ -158,7 +237,7 @@ export default function FundShareModal({ open, onClose, author, permlink, title,
       className="fund-share"
       footer={(
         <>
-          {account && <div className="dlg-note">{t('shareEarn.fund.signNote', { account })}</div>}
+          {signNote && <div className="dlg-note">{signNote}</div>}
           <Button
             variant="primary"
             size={48}
@@ -166,7 +245,7 @@ export default function FundShareModal({ open, onClose, author, permlink, title,
             className="dlg-main"
             trailing="payments"
             onClick={fund}
-            disabled={busy || ending || !ready || tooLow}
+            disabled={busy || ending || !ready || tooLow || notEnough}
             loading={busy}
           >
             {buttonText}
@@ -193,7 +272,7 @@ export default function FundShareModal({ open, onClose, author, permlink, title,
                 {bounty.endsAt && t('shareEarn.list.ends', { when: formatTimeAgo(bounty.endsAt) })}
               </Banner>
               <div className="fund-share__stats">
-                <StatTile label={t('shareEarn.fund.funded')} value={t('shareEarn.hbd', { amount: hbd(bounty.funded) })} money />
+                <StatTile label={t('shareEarn.fund.funded')} value={potsText(t, bounty)} money />
                 <StatTile label={t('shareEarn.fund.views')} value={formatNumber(Number(bounty.views) || 0)} />
                 <StatTile label={t('shareEarn.fund.sharers')} value={formatNumber(Number(bounty.sharers) || 0)} />
                 <StatTile label={t('shareEarn.fund.ends')} value={bounty.endsAt ? formatTimeAgo(bounty.endsAt) : '–'} />
@@ -216,29 +295,42 @@ export default function FundShareModal({ open, onClose, author, permlink, title,
               ))}
             </>
           ) : (
-            <p className="fund-share__intro">{isOwner ? t('shareEarn.fund.intro') : t('shareEarn.fund.introOther', { author })}</p>
+            <p className="fund-share__intro">{isOwner ? t(`shareEarn.fund.${words.intro}`) : t(`shareEarn.fund.${words.introOther}`, { author })}</p>
           )}
 
           {pending && <Banner tone="info" icon="schedule" title={t('shareEarn.fund.pending')} />}
 
           <div className="fund-share__form">
+            {currencies.length > 1 && (
+              <div className="fund-share__pay">
+                <span className="v2-eyebrow">{t('ads.promote.payWith')}</span>
+                <Segmented
+                  block={false}
+                  size={32}
+                  value={symbol}
+                  onChange={pick}
+                  label={t('ads.promote.payWith')}
+                  options={currencies.map((c) => ({ value: c.symbol, label: c.symbol === 'POINTS' ? t('ads.promote.pointsOption') : c.symbol }))}
+                />
+              </div>
+            )}
             <Field
-              label={bounty ? t('shareEarn.fund.topUpTitle') : t('shareEarn.fund.amount')}
+              label={bounty ? t(`shareEarn.fund.${words.topUpTitle}`) : t(`shareEarn.fund.${words.amount}`)}
               className="fund-share__amount"
               type="number"
-              inputMode="decimal"
-              min={minHbd}
-              step="0.001"
+              inputMode={isPoints ? 'numeric' : 'decimal'}
+              min={minOpen}
+              step={isPoints ? '1' : '0.001'}
               value={value}
               disabled={busy}
               onChange={(e) => setTyped(e.target.value)}
-              error={tooLow ? t('shareEarn.fund.min', { min: hbd(minHbd) }) : null}
-              hint={tooLow ? null : t('shareEarn.fund.min', { min: hbd(minHbd) })}
+              error={tooLow ? minText : notEnough ? t('ads.promote.notEnoughPoints') : null}
+              hint={tooLow || notEnough ? null : balance != null ? `${minText} · ${t('shareEarn.fund.balance', { amount: moneyText(t, balance, 'POINTS') })}` : minText}
             />
             <ul className="fund-share__rules">
               <li><Icon name="schedule" size={18} />{t('shareEarn.fund.rule1', { days })}</li>
               <li><Icon name="payments" size={18} />{t('shareEarn.fund.rule2', { fee: formatNumber(feePct, { maximumFractionDigits: 1 }) })}</li>
-              <li><Icon name="redeem" size={18} />{t('shareEarn.fund.rule3')}</li>
+              <li><Icon name="redeem" size={18} />{t(`shareEarn.fund.${words.rule3}`)}</li>
               <li><Icon name="person" size={18} />{t('shareEarn.fund.rule4')}</li>
             </ul>
           </div>
