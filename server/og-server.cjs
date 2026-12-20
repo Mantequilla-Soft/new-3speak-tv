@@ -925,6 +925,32 @@ const UPLOAD_CARD = {
   description: 'Publish videos and shorts to your own Hive account on 3Speak, with chapters and links.',
   image: '/og/upload.jpg',
 };
+// A recap is private (page/Recap.jsx): /recap/<someone> opens the viewer's own.
+const RECAP_CARD = {
+  title: '3S | Your year on 3Speak',
+  description: 'The last 12 months of your channel, in numbers: uploads, earnings, top videos and the people who supported you.',
+  image: '/og/recap.jpg',
+};
+const CLIPS_CARD = {
+  title: '3S | Stream clips',
+  description: 'Clips of live streams on 3Speak. Pick the best moments and post them as Shorts.',
+  image: '/og/clips.jpg',
+};
+const WATCHED_CARD = {
+  title: '3S | Watch history',
+  description: 'The videos and Shorts you watched on 3Speak. Only you can see your history.',
+  image: '/og/watched.jpg',
+};
+const SCRIPTS_CARD = {
+  title: '3S | Scripts',
+  description: 'Plan your videos: keep every idea, write the script, then plan the shots with a shot list and a storyboard.',
+  image: '/og/scripts.jpg',
+};
+const NARRATE_CARD = {
+  title: '3S | Narrate a post',
+  description: 'A synthetic voice reads your written post out, and you publish it as an audio post that links back to it.',
+  image: '/og/narrate.jpg',
+};
 const PAGE_CARDS = {
   '/advertise': {
     title: '3S | Advertise on 3Speak videos',
@@ -982,7 +1008,96 @@ const PAGE_CARDS = {
     description: 'Stream on 3Speak from your browser or OBS, with live chat.',
     image: '/og/openpods.jpg',
   },
+  // 2026-12-20: the pages that still unfurled as the generic banner.
+  '/recap': RECAP_CARD,
+  '/galaxy': {
+    title: '3S | Hive galaxy',
+    description: 'Who you follow on Hive, drawn as a galaxy of stars, with creators to follow next.',
+    image: '/og/galaxy.jpg',
+  },
+  '/clips': CLIPS_CARD,
+  '/live': {
+    title: '3S | Live on 3Speak',
+    description: 'Streams and OpenPods on 3Speak show up here the moment they start.',
+    image: '/og/live.jpg',
+  },
+  '/explore': {
+    title: '3S | Explore 3Speak',
+    description: 'Videos from all over 3Speak, each with a short summary. Filter by topic, format, language and country.',
+    image: '/og/explore.jpg',
+  },
+  '/witnesses': {
+    title: '3S | Witness voting',
+    description: 'Witnesses run Hive. Vote for up to 30 who keep their node, version and price feed up to date.',
+    image: '/og/witnesses.jpg',
+  },
+  '/downloads': {
+    title: '3S | Downloads',
+    description: 'Videos and audio saved in this browser, to watch and listen without a connection.',
+    image: '/og/downloads.jpg',
+  },
+  '/translate': {
+    title: '3S | Translate 3Speak',
+    description: '3Speak in your language: invited translators edit the text, and changes go live for everyone as soon as they save.',
+    image: '/og/translate.jpg',
+  },
+  '/share-earn': {
+    title: '3S | Share and earn',
+    description: 'Share videos, invite people to 3Speak and see what it earned you.',
+    image: '/og/share-earn.jpg',
+  },
+  '/scripts': SCRIPTS_CARD,
+  // Live only once channel memberships are on: nginx is the switch.
+  '/memberships': {
+    title: '3S | Channel memberships',
+    description: 'Let fans join your channel for a monthly or yearly price. You choose the price, the colour and the perks. Payments go straight to you.',
+    image: '/og/memberships.jpg',
+  },
+  // Beta (VITE_ENABLE_NARRATION, VITE_ENABLE_AD_WIZARD): nginx is the switch.
+  '/narrate': NARRATE_CARD,
+  '/ad-wizard': {
+    title: '3S | Ad Wizard',
+    description: 'Make a short video ad for your 3Speak campaign, right in the browser.',
+    image: '/og/ad-wizard.jpg',
+  },
+  // Nostr and partner uploads, gated on preview until they open: nginx is the switch.
+  '/onboard': {
+    title: '3S | Publish your Nostr videos on 3Speak',
+    description: 'Connect your Nostr key once. After that, the videos you upload from your Nostr app go up on 3Speak by themselves.',
+    image: '/og/onboard.jpg',
+  },
+  '/chat': {
+    title: '3S | Chat on 3Speak',
+    description: 'Messages and public channels with people on Hive. Sign in with your Hive account to send and receive messages.',
+    image: '/og/chat.jpg',
+  },
+  '/shorts/stories': {
+    title: '3S | Stories on 3Speak',
+    description: 'Shorts and 24-hour stories, one creator after another. Swipe, or use the arrow keys, to move to the next creator.',
+    image: '/og/stories.jpg',
+  },
 };
+
+// Pages under a name or an id that show nothing of anyone else's: a recap is
+// always the viewer's own, clips and watch history are private, scripts are
+// your own projects. They carry the card of their section.
+const PAGE_CARD_PATTERNS = [
+  [/^\/recap\/[^/]+$/, RECAP_CARD],
+  [/^\/live\/clips\/[^/]+$/, CLIPS_CARD],
+  [/^\/watched\/[^/]+$/, WATCHED_CARD],
+  [/^\/scripts\/[^/]+$/, SCRIPTS_CARD],
+  [/^\/narrate\/[^/]+$/, NARRATE_CARD],
+];
+
+/** The fixed card of a page, or undefined. */
+function pageCardFor(url) {
+  const p = url.pathname.replace(/\/+$/, '');
+  // /shorts/stories?v=<short> is one short: its own card (the video card below).
+  if (p === '/shorts/stories' && url.searchParams.get('v')) return undefined;
+  if (PAGE_CARDS[p]) return PAGE_CARDS[p];
+  const hit = PAGE_CARD_PATTERNS.find(([re]) => re.test(p));
+  return hit ? hit[1] : undefined;
+}
 
 /**
  * The generic card. `canonical` defaults to the page on 3speak.tv without its
@@ -1311,7 +1426,7 @@ const { cardUrl, validCardId } = require('./og-cards.cjs');
 const ogPages = require('./og-pages.cjs')({
   BASE_URL, CANONICAL_ORIGIN, CHECKER_URL, escapeHtml, fixThumbnail, boundImage, extractDescription,
   parseMeta, getIndexability, lookupHivePost, isMissingError, breadcrumbLd,
-  secondsToISO8601, toIsoDate, ogVideo, cardUrl,
+  secondsToISO8601, toIsoDate, ogVideo, cardUrl, validCardId, FALLBACK_THUMBNAIL,
 });
 
 // Feed, topic and community pages. See og-lists.cjs.
@@ -1529,7 +1644,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   const page = ogPages.match(url);
-  const pageCard = !page && PAGE_CARDS[url.pathname.replace(/\/+$/, '')];
+  const pageCard = !page && pageCardFor(url);
   if (pageCard) {
     return sendHtml(req, res, 200, buildGenericHtml(origin + url.pathname, { ...pageCard, image: origin + pageCard.image }));
   }
