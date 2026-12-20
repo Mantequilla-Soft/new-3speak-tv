@@ -6,7 +6,8 @@
   "signedOut": {
     "title": "Ingia ili kupanga video zako",
     "body": "Mawazo na miswada yako huhifadhiwa kwenye akaunti yako, na ni watu unaoshiriki nao tu wanaoweza kuyaona.",
-    "action": "Ingia"
+    "action": "Ingia",
+    "confirm": "Thibitisha kuwa ni mimi"
   },
   "intro": {
     "title": "Jinsi Miswada inavyofanya kazi",
@@ -216,7 +217,7 @@
   "print": { "action": "Chapisha", "script": "Mswada", "shots": "Orodha ya picha", "storyboard": "Ubao wa hadithi" },
   "errors": {
     "load": "Miradi yako haikuweza kupakiwa.",
-    "session": "Kipindi chako kimeisha. Ingia tena kuona miradi yako.",
+    "session": "Hatukuweza kuthibitisha kuwa ni wewe. Thibitisha ili kufungua miradi yako.",
     "create": "Wazo halikuweza kuhifadhiwa. Jaribu tena.",
     "limitProjects": "Una miradi {{n}}. Futa baadhi kabla ya kuongeza mingine.",
     "move": "Haikuweza kuhamishwa. Jaribu tena.",

@@ -10,6 +10,8 @@ vi.mock('axios', () => ({ default: (...a) => http.fn(...a) }))
 const auth = vi.hoisted(() => ({ fn: null }))
 vi.mock('../../../src/utils/pointsApi', () => ({ pointsAuthHeaders: (...a) => auth.fn(...a) }))
 vi.mock('../../../src/utils/config', () => ({ CHECKER_URL: 'https://checker.test' }))
+const vouch = vi.hoisted(() => ({ fn: null }))
+vi.mock('../../../src/lib/sessionVouch', () => ({ fetchSessionVouch: (...a) => vouch.fn(...a) }))
 
 const api = await import('../../../src/lib/scriptsApi.js')
 
@@ -19,6 +21,8 @@ const refuse = (status, data) => Object.assign(new Error(`HTTP ${status}`), { re
 beforeEach(() => {
   auth.fn = vi.fn(async () => HEADERS)
   http.fn = vi.fn(async () => ({ data: { ok: true } }))
+  vouch.fn = vi.fn(async (_action, user) => ({ user, signature: 'WSIG', timestamp: 9 }))
+  api._resetScriptsAuth()
 })
 
 describe('requests', () => {
@@ -28,7 +32,9 @@ describe('requests', () => {
     await api.getScript('badadib', 'p1')
     await api.patchScript('badadib', 'p1', { stage: 'script' })
     await api.deleteScript('badadib', 'p1')
-    expect(auth.fn).toHaveBeenCalledWith('badadib')
+    // Reads never ask the wallet; writes may sign in once (a wallet login whose session is gone).
+    expect(auth.fn.mock.calls.map(([, o]) => o.signIn)).toEqual([false, true, false, true, true])
+    expect(auth.fn.mock.calls.every(([u]) => u === 'badadib')).toBe(true)
     const calls = http.fn.mock.calls.map(([c]) => [c.method, c.url, c.data])
     expect(calls).toEqual([
       ['get', 'https://checker.test/scripts', undefined],
@@ -106,5 +112,45 @@ describe('errors', () => {
     await expect(api.getScript('badadib', 'p1')).rejects.toMatchObject({ code: 'session' })
     http.fn = vi.fn(async () => { throw new Error('Network Error') })
     await expect(api.getScript('badadib', 'p1')).rejects.toMatchObject({ status: 0, code: 'network' })
+  })
+})
+
+describe('every login type', () => {
+  it('a Hive account (wallet, HiveSigner, Butter Auth) goes as its name; the ping and reads never prompt', async () => {
+    await api.pingScript('badadib', 'p1', 'script')
+    await api.listVersions('badadib', 'p1')
+    await api.putPart('badadib', 'p1', 'script', { rev: 1, blocks: [] })
+    expect(auth.fn.mock.calls.map(([u, o]) => [u, o.signIn])).toEqual([['badadib', false], ['badadib', false], ['badadib', true]])
+    expect(vouch.fn).not.toHaveBeenCalled()
+  })
+
+  it('a read the person asked for again (Confirm it is you) may sign in', async () => {
+    await api.listScripts('badadib', { interactive: true })
+    await api.getScript('badadib', 'p1', { interactive: true })
+    expect(auth.fn.mock.calls.map(([, o]) => o.signIn)).toEqual([true, true])
+  })
+
+  it('a warm-up account goes as ~handle with the unnamed vouch, asked once a day', async () => {
+    await api.listScripts('~newbie')
+    await api.createScript('~newbie', { title: 'First idea' })
+    expect(auth.fn).not.toHaveBeenCalled()
+    expect(vouch.fn).toHaveBeenCalledTimes(1)
+    expect(vouch.fn).toHaveBeenCalledWith('progress', '~newbie')
+    for (const [c] of http.fn.mock.calls) {
+      expect(c.headers).toEqual({ 'X-Points-User': '~newbie', 'X-Points-Signature': 'WSIG', 'X-Points-Timestamp': '9' })
+    }
+  })
+
+  it('a warm-up session our API will not vouch for is code session, and nothing is sent', async () => {
+    vouch.fn = vi.fn(async () => null)
+    await expect(api.listScripts('~newbie')).rejects.toMatchObject({ code: 'session', status: 401 })
+    expect(http.fn).not.toHaveBeenCalled()
+  })
+
+  it('scriptsAccount: the Hive name, else ~handle (lower case), else null', async () => {
+    expect(api.scriptsAccount('badadib', 'x')).toBe('badadib')
+    expect(api.scriptsAccount(null, 'NewBie')).toBe('~newbie')
+    expect(api.scriptsAccount(null, null)).toBe(null)
+    await expect(api.scriptsAuthHeaders(null)).resolves.toBe(null)
   })
 })

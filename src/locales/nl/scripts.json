@@ -6,7 +6,8 @@
   "signedOut": {
     "title": "Log in om je video's te plannen",
     "body": "Je ideeën en scripts blijven bij je account, en alleen de mensen met wie je ze deelt kunnen ze zien.",
-    "action": "Inloggen"
+    "action": "Inloggen",
+    "confirm": "Bevestigen dat ik het ben"
   },
   "intro": {
     "title": "Zo werken Scripts",
@@ -216,7 +217,7 @@
   "print": { "action": "Afdrukken", "script": "Script", "shots": "Shotlijst", "storyboard": "Storyboard" },
   "errors": {
     "load": "Je projecten konden niet worden geladen.",
-    "session": "Je sessie is verlopen. Log opnieuw in om je projecten te zien.",
+    "session": "We konden niet bevestigen dat jij het bent. Bevestig het om je projecten te openen.",
     "create": "Het idee kon niet worden opgeslagen. Probeer het opnieuw.",
     "limitProjects": "Je hebt {{n}} projecten. Verwijder er een paar voordat je nieuwe toevoegt.",
     "move": "Het kon niet worden verplaatst. Probeer het opnieuw.",

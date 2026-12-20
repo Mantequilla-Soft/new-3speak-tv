@@ -6,7 +6,8 @@
   "signedOut": {
     "title": "Mag-log in para planuhin ang mga video mo",
     "body": "Nasa account mo ang mga ideya at script mo, at ang mga pinagbahagian mo lang ang makakakita sa kanila.",
-    "action": "Mag-log in"
+    "action": "Mag-log in",
+    "confirm": "Kumpirmahing ako ito"
   },
   "intro": {
     "title": "Paano gumagana ang Mga Script",
@@ -216,7 +217,7 @@
   "print": { "action": "I-print", "script": "Script", "shots": "Listahan ng shot", "storyboard": "Storyboard" },
   "errors": {
     "load": "Hindi ma-load ang mga proyekto mo.",
-    "session": "Nag-expire ang session mo. Mag-log in ulit para makita ang mga proyekto mo.",
+    "session": "Hindi namin makumpirmang ikaw ito. Kumpirmahin para mabuksan ang mga proyekto mo.",
     "create": "Hindi ma-save ang ideya. Subukan ulit.",
     "limitProjects": "Mayroon kang {{n}} proyekto. Burahin muna ang ilan bago magdagdag.",
     "move": "Hindi ito mailipat. Subukan ulit.",

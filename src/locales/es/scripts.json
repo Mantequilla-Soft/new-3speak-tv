@@ -6,7 +6,8 @@
   "signedOut": {
     "title": "Inicia sesión para planificar tus videos",
     "body": "Tus ideas y guiones se guardan con tu cuenta, y solo las personas con quienes los compartes pueden verlos.",
-    "action": "Iniciar sesión"
+    "action": "Iniciar sesión",
+    "confirm": "Confirmar que soy yo"
   },
   "intro": {
     "title": "Cómo funcionan los Guiones",
@@ -216,7 +217,7 @@
   "print": { "action": "Imprimir", "script": "Guion", "shots": "Lista de tomas", "storyboard": "Storyboard" },
   "errors": {
     "load": "No se pudieron cargar tus proyectos.",
-    "session": "Tu sesión expiró. Inicia sesión de nuevo para ver tus proyectos.",
+    "session": "No pudimos confirmar que eres tú. Confírmalo para abrir tus proyectos.",
     "create": "No se pudo guardar la idea. Inténtalo de nuevo.",
     "limitProjects": "Tienes {{n}} proyectos. Elimina algunos antes de añadir más.",
     "move": "No se pudo mover. Inténtalo de nuevo.",

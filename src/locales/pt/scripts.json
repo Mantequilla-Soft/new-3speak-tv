@@ -6,7 +6,8 @@
   "signedOut": {
     "title": "Entre para planejar seus vídeos",
     "body": "Suas ideias e roteiros ficam na sua conta, e só as pessoas com quem você os compartilha podem vê-los.",
-    "action": "Entrar"
+    "action": "Entrar",
+    "confirm": "Confirmar que sou eu"
   },
   "intro": {
     "title": "Como os Roteiros funcionam",
@@ -216,7 +217,7 @@
   "print": { "action": "Imprimir", "script": "Roteiro", "shots": "Lista de takes", "storyboard": "Storyboard" },
   "errors": {
     "load": "Não foi possível carregar seus projetos.",
-    "session": "Sua sessão expirou. Entre de novo para ver seus projetos.",
+    "session": "Não conseguimos confirmar que é você. Confirme para abrir seus projetos.",
     "create": "Não foi possível salvar a ideia. Tente de novo.",
     "limitProjects": "Você tem {{n}} projetos. Exclua alguns antes de adicionar mais.",
     "move": "Não foi possível mover. Tente de novo.",

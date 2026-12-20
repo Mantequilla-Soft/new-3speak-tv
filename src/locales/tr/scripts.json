@@ -6,7 +6,8 @@
   "signedOut": {
     "title": "Videolarını planlamak için giriş yap",
     "body": "Fikirlerin ve senaryoların hesabında durur, onları yalnızca paylaştığın kişiler görebilir.",
-    "action": "Giriş yap"
+    "action": "Giriş yap",
+    "confirm": "Ben olduğumu doğrula"
   },
   "intro": {
     "title": "Senaryolar nasıl çalışır",
@@ -216,7 +217,7 @@
   "print": { "action": "Yazdır", "script": "Senaryo", "shots": "Çekim listesi", "storyboard": "Storyboard" },
   "errors": {
     "load": "Projelerin yüklenemedi.",
-    "session": "Oturumun sona erdi. Projelerini görmek için yeniden giriş yap.",
+    "session": "Sen olduğunu doğrulayamadık. Projelerini açmak için doğrula.",
     "create": "Fikir kaydedilemedi. Tekrar dene.",
     "limitProjects": "{{n}} projen var. Yenilerini eklemeden önce birkaçını sil.",
     "move": "Taşınamadı. Tekrar dene.",

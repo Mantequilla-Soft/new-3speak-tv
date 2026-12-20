@@ -6,7 +6,7 @@ import DialogShell from '../../components/modal/DialogShell';
 import HiveAvatar from '../../components/HiveAvatar/HiveAvatar';
 import { useAppStore } from '../../lib/store';
 import useLayoutMediaQuery from '../../hooks/useLayoutMediaQuery';
-import { createScript, listScripts, patchScript } from '../../lib/scriptsApi';
+import { createScript, listScripts, patchScript, scriptsAccount } from '../../lib/scriptsApi';
 import { KIND_ICONS, LIMITS, STAGES, formatClock, speakSeconds } from '../../lib/scriptsModel';
 import { colorClass, kindName, roleName, stageName } from '../../components/Scripts/labels';
 import { formatNumber, formatTimeAgo } from '../../i18n';
@@ -157,7 +157,7 @@ function SignedOut({ openLoginModal }) {
  */
 export default function ScriptsHome({ openLoginModal }) {
   const { t } = useTranslation();
-  const me = useAppStore((s) => s.user);
+  const me = useAppStore((s) => scriptsAccount(s.user, s.incubationHandle));
   const navigate = useNavigate();
   const phone = useLayoutMediaQuery(PHONE);
   const [data, setData] = useState({ for: null, mine: [], shared: [], error: null, loaded: false });
@@ -176,16 +176,21 @@ export default function ScriptsHome({ openLoginModal }) {
     try { localStorage.setItem(VIEW_KEY, v); } catch { /* private mode */ }
   };
 
-  const load = useCallback(async () => {
-    if (!me) return;
+  // `interactive`: the person asked (Confirm it is you), so a wallet may sign in once.
+  const load = useCallback(async ({ interactive = false } = {}) => {
+    if (!me) return false;
     try {
-      const r = await listScripts(me);
+      const r = await listScripts(me, { interactive });
       setData({ for: me, mine: r?.mine || [], shared: r?.shared || [], error: null, loaded: true });
+      return true;
     } catch (e) {
       setData((d) => ({ ...d, for: me, error: e, loaded: true }));
+      return false;
     }
   }, [me]);
   useEffect(() => { load(); }, [load]);
+  // A wallet signs in once; a session that still can't be proven needs a new login.
+  const confirmIdentity = async () => { if (!(await load({ interactive: true }))) openLoginModal?.('login'); };
 
   const mine = useMemo(() => (data.for === me ? data.mine : []), [data, me]);
   const shared = useMemo(() => (data.for === me ? data.shared : []), [data, me]);
@@ -298,10 +303,10 @@ export default function ScriptsHome({ openLoginModal }) {
 
           {sessionLost ? (
             <Banner tone="warn" icon="login" title={t('scripts.errors.session')}
-              action={<Button variant="secondary" size={32} onClick={() => openLoginModal?.('login')}>{t('scripts.signedOut.action')}</Button>} />
+              action={<Button variant="secondary" size={32} onClick={confirmIdentity}>{t('scripts.signedOut.confirm')}</Button>} />
           ) : data.error && !mine.length && !shared.length ? (
             <Banner tone="warn" title={t('scripts.errors.load')}
-              action={<Button variant="secondary" size={32} onClick={load}>{t('common.actions.retry')}</Button>} />
+              action={<Button variant="secondary" size={32} onClick={() => load()}>{t('common.actions.retry')}</Button>} />
           ) : null}
 
           {loading ? <BoardSkeleton /> : !data.error && mine.length === 0 && shared.length === 0 ? (

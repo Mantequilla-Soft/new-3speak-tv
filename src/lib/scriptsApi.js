@@ -1,13 +1,22 @@
 import axios from 'axios';
 import { CHECKER_URL } from '../utils/config';
 import { pointsAuthHeaders } from '../utils/pointsApi';
+import { creatorKey } from '../utils/creatorSettings';
+import { fetchSessionVouch } from './sessionVouch';
 
 /**
  * The checker's /scripts routes (Scripts: ideas, scripts, shot lists and
  * storyboards; lib/scriptsModel.js has the shapes). Every call goes as the
  * signed-in account, with the session vouch our API hands out
  * (utils/pointsApi.js pointsAuthHeaders, the X-Points-* headers), to the main
- * checker (CHECKER_URL): projects are private, so there is no public part.
+ * checker (CHECKER_URL; utils/checkerHost.js keeps /scripts there): projects are
+ * private, so there is no public part.
+ *
+ * Every login type: a Hive account (Keychain, PeakVault, HiveAuth, Ledger,
+ * HiveSigner, Butter Auth) goes as its name; a warm-up account as `~handle`
+ * (scriptsAccount). A call the person started (`interactive`, every write) may
+ * have a wallet login whose server session is gone sign in once; HiveSigner
+ * trades its token for one, Butter Auth has its own.
  *
  * Errors are ScriptsApiError with `status` and `code` from the server
  * ({ message, code }): session 401, not_found 404, forbidden 403, invalid 400
@@ -16,6 +25,36 @@ import { pointsAuthHeaders } from '../utils/pointsApi';
  */
 
 const TIMEOUT_MS = 15000;
+const WARMUP_REUSE_MS = 20 * 3600 * 1000;
+
+/** Who Scripts calls go as: the Hive account, else a warm-up user's `~handle`, else null. */
+export const scriptsAccount = (user, incubationHandle) => creatorKey(user, incubationHandle);
+
+// Our API vouches for a warm-up `~handle` only when the page names no account (a
+// named vouch is for Hive accounts), so warm-up users get their own day-long one.
+let warmupVouch = null;
+async function warmupHeaders(user) {
+  if (!(warmupVouch && warmupVouch.user === user && Date.now() - warmupVouch.at < WARMUP_REUSE_MS)) {
+    const v = await fetchSessionVouch('progress', user);
+    if (!v) return null;
+    warmupVouch = { ...v, at: Date.now() };
+  }
+  return {
+    'X-Points-User': warmupVouch.user,
+    'X-Points-Signature': warmupVouch.signature,
+    'X-Points-Timestamp': String(warmupVouch.timestamp),
+  };
+}
+
+/** The X-Points-* headers for `user`, or null when the session can't be proven. */
+export async function scriptsAuthHeaders(user, { interactive = false } = {}) {
+  if (!user) return null;
+  if (String(user).startsWith('~')) return warmupHeaders(user);
+  return pointsAuthHeaders(user, { signIn: interactive });
+}
+
+/** Forget the warm-up vouch (tests, logout). */
+export function _resetScriptsAuth() { warmupVouch = null; }
 const base = () => `${CHECKER_URL}/scripts`;
 const enc = encodeURIComponent;
 
@@ -31,8 +70,10 @@ export class ScriptsApiError extends Error {
   }
 }
 
-async function call(user, method, path = '', data) {
-  const headers = await pointsAuthHeaders(user);
+async function call(user, method, path = '', data, opts = {}) {
+  // Writes are always something the person did; reads only when they asked (a retry).
+  const interactive = opts.interactive ?? (method !== 'get' && !path.endsWith('/ping'));
+  const headers = await scriptsAuthHeaders(user, { interactive });
   if (!headers) throw new ScriptsApiError('No session', { status: 401, code: 'session' });
   try {
     const res = await axios({ method, url: `${base()}${path}`, data, headers, timeout: TIMEOUT_MS });
@@ -52,10 +93,10 @@ async function call(user, method, path = '', data) {
 }
 
 /** { mine: [Summary], shared: [Summary] } */
-export const listScripts = (user) => call(user, 'get');
+export const listScripts = (user, opts) => call(user, 'get', '', undefined, opts);
 /** -> the new Project */
 export const createScript = (user, body) => call(user, 'post', '', body);
-export const getScript = (user, id) => call(user, 'get', `/${enc(id)}`);
+export const getScript = (user, id, opts) => call(user, 'get', `/${enc(id)}`, undefined, opts);
 /** Changed meta fields only (idea merged field by field). -> Project */
 export const patchScript = (user, id, patch) => call(user, 'patch', `/${enc(id)}`, patch);
 /** part: script | shots | frames; body has `rev`. -> { rev, updatedAt, updatedBy } */

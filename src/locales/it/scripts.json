@@ -6,7 +6,8 @@
   "signedOut": {
     "title": "Accedi per pianificare i tuoi video",
     "body": "Le tue idee e i tuoi copioni restano nel tuo account, e solo le persone con cui li condividi possono vederli.",
-    "action": "Accedi"
+    "action": "Accedi",
+    "confirm": "Conferma che sono io"
   },
   "intro": {
     "title": "Come funzionano i Copioni",
@@ -216,7 +217,7 @@
   "print": { "action": "Stampa", "script": "Copione", "shots": "Lista delle riprese", "storyboard": "Storyboard" },
   "errors": {
     "load": "Non è stato possibile caricare i tuoi progetti.",
-    "session": "La tua sessione è scaduta. Accedi di nuovo per vedere i tuoi progetti.",
+    "session": "Non siamo riusciti a confermare che sei tu. Conferma per aprire i tuoi progetti.",
     "create": "Non è stato possibile salvare l'idea. Riprova.",
     "limitProjects": "Hai {{n}} progetti. Eliminane qualcuno prima di aggiungerne altri.",
     "move": "Non è stato possibile spostarla. Riprova.",

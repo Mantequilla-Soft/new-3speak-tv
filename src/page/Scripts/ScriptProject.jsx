@@ -9,7 +9,7 @@ import IdeaTab from '../../components/Scripts/IdeaTab';
 import ScriptTab from '../../components/Scripts/ScriptTab';
 import ShotsTab from '../../components/Scripts/ShotsTab';
 import StoryboardTab from '../../components/Scripts/StoryboardTab';
-import { deleteScript, listComments, removeCollaborator } from '../../lib/scriptsApi';
+import { deleteScript, listComments, removeCollaborator, scriptsAccount } from '../../lib/scriptsApi';
 import { COLORS, KINDS, LIMITS, STAGES, can, projectStats, spokenText, uploadDescription, uploadTitle } from '../../lib/scriptsModel';
 import { saveUploadHandoff, recordState } from '../../lib/scriptsHandoff';
 import { colorClass, kindName, stageName } from '../../components/Scripts/labels';
@@ -75,7 +75,7 @@ function People({ project, here }) {
 export default function ScriptProject({ openLoginModal }) {
   const { t } = useTranslation();
   const { id } = useParams();
-  const me = useAppStore((s) => s.user);
+  const me = useAppStore((s) => scriptsAccount(s.user, s.incubationHandle));
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const tab = TABS.includes(params.get('tab')) ? params.get('tab') : 'idea';
@@ -174,11 +174,16 @@ export default function ScriptProject({ openLoginModal }) {
   }
   if (loadError) {
     const notFound = loadError.code === 'not_found';
+    const session = loadError.code === 'session';
+    // A wallet signs in once; a session that still can't be proven needs a new login.
+    const confirmIdentity = async () => { if (!(await state.reload({ interactive: true }))) openLoginModal?.('login'); };
     return (
       <div className="scripts-project">
         <Link to="/scripts" className="scripts-back"><Icon name="arrow_back" size={18} />{t('scripts.title')}</Link>
-        <EmptyState icon={notFound ? 'lock' : 'cloud_off'} title={t(notFound ? 'scripts.project.notFound' : 'scripts.errors.load')}
-          action={notFound ? null : <Button variant="secondary" size={36} onClick={state.reload}>{t('common.actions.retry')}</Button>}>
+        <EmptyState icon={notFound ? 'lock' : session ? 'login' : 'cloud_off'} title={t(notFound ? 'scripts.project.notFound' : session ? 'scripts.errors.session' : 'scripts.errors.load')}
+          action={notFound ? null : session
+            ? <Button variant="primary" size={36} onClick={confirmIdentity}>{t('scripts.signedOut.confirm')}</Button>
+            : <Button variant="secondary" size={36} onClick={() => state.reload()}>{t('common.actions.retry')}</Button>}>
           {notFound ? t('scripts.project.notFoundSub') : null}
         </EmptyState>
       </div>

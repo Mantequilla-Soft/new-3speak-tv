@@ -15,6 +15,7 @@ vi.mock('../../../src/lib/scriptsApi', () => ({
   listScripts: (...a) => api.listScripts(...a),
   createScript: (...a) => api.createScript(...a),
   patchScript: (...a) => api.patchScript(...a),
+  scriptsAccount: (user, handle) => user || (handle ? `~${String(handle).toLowerCase()}` : null),
 }))
 const media = vi.hoisted(() => ({ phone: false }))
 window.matchMedia = (q) => ({ matches: media.phone && q.includes('max-width'), media: q, addEventListener() {}, removeEventListener() {} })
@@ -40,7 +41,7 @@ beforeEach(() => {
   media.phone = false
   localStorage.clear()
   openLoginModal = vi.fn()
-  useAppStore.setState({ user: 'badadib', authenticated: true })
+  useAppStore.setState({ user: 'badadib', authenticated: true, incubationHandle: null })
   api.listScripts = vi.fn(async () => ({
     mine: [
       summary(),
@@ -169,11 +170,34 @@ describe('Scripts list: filters and views', () => {
     expect(api.patchScript).toHaveBeenCalledWith('badadib', 'p2', { stage: 'filming' })
   })
 
-  it('an ended session asks to log in again', async () => {
+  it('a session it cannot prove asks to confirm; a wallet signs in once and the list loads', async () => {
+    let calls = 0
+    api.listScripts = vi.fn(async (_u, opts) => {
+      calls += 1
+      if (!opts?.interactive) throw Object.assign(new Error('no'), { code: 'session' })
+      return { mine: [summary({ id: 'p7', title: 'Back again' })], shared: [] }
+    })
+    const { user } = mount()
+    expect(await screen.findByText('We could not confirm it is you. Confirm to open your projects.')).toBeInTheDocument()
+    await act(async () => { await user.click(screen.getByRole('button', { name: 'Confirm it is you' })) })
+    expect(await screen.findByText('Back again')).toBeInTheDocument()
+    expect(api.listScripts).toHaveBeenLastCalledWith('badadib', { interactive: true })
+    expect(calls).toBe(2)
+    expect(openLoginModal).not.toHaveBeenCalled()
+  })
+
+  it('when even that fails (a Butter Auth login that ended), it opens the log in', async () => {
     api.listScripts = vi.fn(async () => { throw Object.assign(new Error('no'), { code: 'session' }) })
     const { user } = mount()
-    expect(await screen.findByText('Your session ran out. Log in again to see your projects.')).toBeInTheDocument()
-    await act(async () => { await user.click(screen.getByRole('button', { name: 'Log in' })) })
-    expect(openLoginModal).toHaveBeenCalledWith('login')
+    const confirm = await screen.findByRole('button', { name: 'Confirm it is you' })
+    await act(async () => { await user.click(confirm) })
+    await waitFor(() => expect(openLoginModal).toHaveBeenCalledWith('login'))
+  })
+
+  it('a warm-up account plans as ~handle', async () => {
+    useAppStore.setState({ user: null, authenticated: false, incubationHandle: 'NewBie' })
+    mount()
+    expect(await screen.findByText('Honey at home')).toBeInTheDocument()
+    expect(api.listScripts).toHaveBeenCalledWith('~newbie', { interactive: false })
   })
 })

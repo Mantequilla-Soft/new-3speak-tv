@@ -6,7 +6,8 @@
   "signedOut": {
     "title": "Zaloguj się, aby planować swoje filmy",
     "body": "Twoje pomysły i scenariusze są przy Twoim koncie i widzą je tylko osoby, którym je udostępnisz.",
-    "action": "Zaloguj się"
+    "action": "Zaloguj się",
+    "confirm": "Potwierdź, że to ja"
   },
   "intro": {
     "title": "Jak działają Scenariusze",
@@ -216,7 +217,7 @@
   "print": { "action": "Drukuj", "script": "Scenariusz", "shots": "Lista ujęć", "storyboard": "Storyboard" },
   "errors": {
     "load": "Nie udało się wczytać Twoich projektów.",
-    "session": "Twoja sesja wygasła. Zaloguj się ponownie, aby zobaczyć swoje projekty.",
+    "session": "Nie udało się potwierdzić, że to Ty. Potwierdź, aby otworzyć swoje projekty.",
     "create": "Nie udało się zapisać pomysłu. Spróbuj ponownie.",
     "limitProjects": "Masz już {{n}} projektów. Usuń kilka, zanim dodasz kolejne.",
     "move": "Nie udało się przenieść. Spróbuj ponownie.",

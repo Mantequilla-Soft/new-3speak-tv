@@ -87,6 +87,9 @@ describe('rewriteCheckerUrl', () => {
     ]) expect(mod.rewriteCheckerUrl(u)).toBe(u)
     // Only the /points path itself: look-alikes and other paths still follow the pick.
     expect(mod.rewriteCheckerUrl(`${EU}/pointsx`)).toBe(`${US}/pointsx`)
+    // Scripts too: it runs where it was deployed, and its writes are private.
+    for (const u of [`${EU}/scripts`, `${EU}/scripts/abc/script`, `${EU}/scripts/abc/ping`]) expect(mod.rewriteCheckerUrl(u)).toBe(u)
+    expect(mod.rewriteCheckerUrl(`${EU}/scriptsx`)).toBe(`${US}/scriptsx`)
     expect(mod.rewriteCheckerUrl(`${EU}/users/badadib/points`)).toBe(`${US}/users/badadib/points`)
     expect(mod.rewriteCheckerUrl(`${EU}/feeds/new?points=1`)).toBe(`${US}/feeds/new?points=1`)
   })

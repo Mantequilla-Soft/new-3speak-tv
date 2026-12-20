@@ -10,7 +10,8 @@
   "signedOut": {
     "title": "Log in to plan your videos",
     "body": "Your ideas and scripts are kept with your account, and only the people you share them with can see them.",
-    "action": "Log in"
+    "action": "Log in",
+    "confirm": "Confirm it is you"
   },
   "intro": {
     "title": "How Scripts works",
@@ -381,7 +382,7 @@
   },
   "errors": {
     "load": "Your projects could not be loaded.",
-    "session": "Your session ran out. Log in again to see your projects.",
+    "session": "We could not confirm it is you. Confirm to open your projects.",
     "create": "The idea could not be saved. Try again.",
     "limitProjects": "You have {{n}} projects. Delete a few before you add more.",
     "move": "It could not be moved. Try again.",

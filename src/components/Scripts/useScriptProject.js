@@ -71,16 +71,20 @@ export default function useScriptProject(user, id, { part: activePart = '', ping
     else setStatus(SAVE.saved);
   }, []);
 
-  const load = useCallback(async () => {
-    if (!user || !id) return;
+  // `interactive`: the person asked (Confirm it is you), so a wallet may sign in once.
+  // True when the project loaded.
+  const load = useCallback(async ({ interactive = false } = {}) => {
+    if (!user || !id) return false;
     try {
-      const p = await api.getScript(user, id);
-      if (!alive.current) return;
+      const p = await api.getScript(user, id, { interactive });
+      if (!alive.current) return false;
       ref.current = p;
       setProject(p);
       setLoadError(null);
+      return true;
     } catch (e) {
       if (alive.current) setLoadError(e);
+      return false;
     }
   }, [user, id]);
 

@@ -6,7 +6,8 @@
   "signedOut": {
     "title": "Masuk untuk merencanakan videomu",
     "body": "Ide dan naskahmu tersimpan di akunmu, dan hanya orang yang kamu ajak berbagi yang bisa melihatnya.",
-    "action": "Masuk"
+    "action": "Masuk",
+    "confirm": "Konfirmasi bahwa ini aku"
   },
   "intro": {
     "title": "Cara kerja Naskah",
@@ -216,7 +217,7 @@
   "print": { "action": "Cetak", "script": "Naskah", "shots": "Daftar shot", "storyboard": "Storyboard" },
   "errors": {
     "load": "Proyekmu tidak bisa dimuat.",
-    "session": "Sesimu sudah habis. Masuk lagi untuk melihat proyekmu.",
+    "session": "Kami belum bisa memastikan bahwa ini kamu. Konfirmasi untuk membuka proyekmu.",
     "create": "Ide tidak bisa disimpan. Coba lagi.",
     "limitProjects": "Kamu punya {{n}} proyek. Hapus beberapa sebelum menambah lagi.",
     "move": "Tidak bisa dipindahkan. Coba lagi.",

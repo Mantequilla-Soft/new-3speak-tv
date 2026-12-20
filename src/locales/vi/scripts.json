@@ -6,7 +6,8 @@
   "signedOut": {
     "title": "Đăng nhập để lên kế hoạch cho video",
     "body": "Ý tưởng và kịch bản của bạn được lưu trong tài khoản, và chỉ những người bạn chia sẻ mới xem được.",
-    "action": "Đăng nhập"
+    "action": "Đăng nhập",
+    "confirm": "Xác nhận đây là tôi"
   },
   "intro": {
     "title": "Kịch bản hoạt động thế nào",
@@ -216,7 +217,7 @@
   "print": { "action": "In", "script": "Kịch bản", "shots": "Danh sách cảnh quay", "storyboard": "Storyboard" },
   "errors": {
     "load": "Không tải được các dự án của bạn.",
-    "session": "Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại để xem dự án.",
+    "session": "Chúng tôi chưa xác nhận được đây là bạn. Hãy xác nhận để mở các dự án của bạn.",
     "create": "Không lưu được ý tưởng. Hãy thử lại.",
     "limitProjects": "Bạn có {{n}} dự án. Hãy xóa bớt vài dự án trước khi thêm.",
     "move": "Không chuyển được. Hãy thử lại.",

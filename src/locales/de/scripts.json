@@ -6,7 +6,8 @@
   "signedOut": {
     "title": "Melde dich an, um deine Videos zu planen",
     "body": "Deine Ideen und Skripte bleiben bei deinem Konto, und nur die Leute, mit denen du sie teilst, sehen sie.",
-    "action": "Anmelden"
+    "action": "Anmelden",
+    "confirm": "Bestätigen, dass ich es bin"
   },
   "intro": {
     "title": "So funktionieren Skripte",
@@ -216,7 +217,7 @@
   "print": { "action": "Drucken", "script": "Skript", "shots": "Shotliste", "storyboard": "Storyboard" },
   "errors": {
     "load": "Deine Projekte konnten nicht geladen werden.",
-    "session": "Deine Sitzung ist abgelaufen. Melde dich wieder an, um deine Projekte zu sehen.",
+    "session": "Wir konnten nicht bestätigen, dass du es bist. Bestätige es, um deine Projekte zu öffnen.",
     "create": "Die Idee konnte nicht gespeichert werden. Versuch es noch einmal.",
     "limitProjects": "Du hast {{n}} Projekte. Lösch ein paar, bevor du neue anlegst.",
     "move": "Das ließ sich nicht verschieben. Versuch es noch einmal.",

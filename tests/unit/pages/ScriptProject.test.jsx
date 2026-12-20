@@ -6,7 +6,7 @@
 // someone else saved the same part first (409 stale) nothing is lost: a banner
 // offers their copy or ours. The checker is answered here (lib/scriptsApi mocked).
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { screen, within, waitFor } from '@testing-library/react'
+import { screen, within, waitFor, act } from '@testing-library/react'
 import { renderWithProviders } from '../components/_render.jsx'
 
 vi.mock('sonner', async () => (await import('../components/_render.jsx')).sonnerModule())
@@ -20,7 +20,8 @@ vi.mock('../../../src/lib/scriptsApi', () => {
   class ScriptsApiError extends Error {
     constructor(message, extra = {}) { super(message); Object.assign(this, extra) }
   }
-  return { ...mod, ScriptsApiError }
+  const scriptsAccount = (user, handle) => user || (handle ? `~${String(handle).toLowerCase()}` : null)
+  return { ...mod, ScriptsApiError, scriptsAccount }
 })
 window.matchMedia = (q) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {} })
 
@@ -77,6 +78,18 @@ describe('one project: loading and tabs', () => {
     expect(screen.getByText('No shots yet')).toBeInTheDocument()
     await user.click(screen.getByRole('tab', { name: /Storyboard/ }))
     expect(screen.getByText('No storyboard yet')).toBeInTheDocument()
+  })
+
+  it('a session it cannot prove asks to confirm, then the project opens', async () => {
+    api.getScript = vi.fn(async (_u, _id, opts) => {
+      if (!opts?.interactive) throw refusal('session')
+      return project()
+    })
+    const { user } = mount()
+    expect(await screen.findByText('We could not confirm it is you. Confirm to open your projects.')).toBeInTheDocument()
+    await act(async () => { await user.click(screen.getByRole('button', { name: 'Confirm it is you' })) })
+    expect(api.getScript).toHaveBeenLastCalledWith('badadib', 'p1', { interactive: true })
+    expect(await screen.findByRole('tab', { name: /Script/ })).toBeInTheDocument()
   })
 
   it('a project not shared with this account is simply not there', async () => {
