@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "Visão geral",
     "transactions": "Transações",
-    "aria": "Seções da carteira"
+    "aria": "Seções da carteira",
+    "general": "Geral"
   },
   "errors": {
     "fetchBalances": "Não foi possível carregar os saldos",
@@ -61,6 +62,60 @@
   "total": "Saldo total",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "Grátis vs Pro",
+    "feature": "Recurso",
+    "free": "Grátis",
+    "pro": "Pro",
+    "included": "Incluído",
+    "notIncluded": "Não incluído",
+    "footnote": "Novos benefícios são adicionados ao seu plano automaticamente.",
+    "groups": {
+      "general": "Geral",
+      "uploads": "Envios",
+      "live": "Transmissão ao vivo"
+    },
+    "rows": {
+      "noAds": "Sem anúncios",
+      "fee": "Taxa da plataforma e do codificador",
+      "translations": "Idiomas de tradução",
+      "ranking": "Seus vídeos nos feeds",
+      "askBot": "Perguntas ao Speaky AI por dia",
+      "videos": "Vídeos por dia",
+      "shorts": "Shorts por dia",
+      "audio": "Envios de áudio por dia",
+      "audioLength": "Duração do áudio",
+      "encoding": "Qualidade do envio",
+      "encoderQueue": "Fila de codificação",
+      "ytImport": "Importações do YouTube",
+      "landscapeEditor": "Editor de vídeo horizontal",
+      "streamLength": "Duração da transmissão",
+      "replayLength": "Duração da gravação",
+      "download": "Baixar a gravação",
+      "viewerClips": "Clipes dos espectadores",
+      "restream": "Retransmitir para outras plataformas",
+      "obs": "Transmitir pelo OBS",
+      "quality": "Qualidade da transmissão",
+      "noWatermark": "Sem marca d'água",
+      "captions": "Legendas ao vivo"
+    },
+    "values": {
+      "percent": "{{n}}%",
+      "minutes": "{{n}} min",
+      "hours_one": "{{count}} hora",
+      "hours_many": "{{count}} horas",
+      "hours_other": "{{count}} horas",
+      "unlimited": "Ilimitado",
+      "noLimit": "Sem limite",
+      "normal": "Normal",
+      "higher": "Mais destaque",
+      "standard": "Padrão",
+      "fastestFirst": "Os mais rápidos primeiro",
+      "wholeStream": "A transmissão inteira",
+      "medium": "Média",
+      "high": "Alta"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "Poupança em HBD"
@@ -330,6 +385,7 @@
       "done": "{{n}} pontos enviados para @{{user}}.",
       "failed": "Não foi possível enviar os pontos. Tente de novo."
     },
+    "receive": "Receber pontos",
     "slow": "Isso pode levar até um minuto."
   }
 }

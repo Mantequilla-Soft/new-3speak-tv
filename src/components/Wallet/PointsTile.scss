@@ -8,10 +8,50 @@
 }
 
 .points-tile {
-  &__head { display: flex; align-items: center; gap: 8px; }
-  // The shop and Send buttons (40 px) at the end of the head, kept off its height.
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    @include v2.mobile { flex-wrap: wrap; row-gap: 10px; }
+  }
+  // The shop, Send and Receive buttons (40 px) at the end of the head, kept off
+  // its height; Send and Receive show only their icons there (the label stays
+  // for screen readers). On a phone they make a second line of two labelled
+  // buttons, like the HIVE and HBD tiles (owner 2026-12-20).
   &__shop { margin: -4px 0; }
-  &__head &__send { margin-left: -4px; }
+  &__acts {
+    display: flex;
+    gap: 8px;
+    margin: -4px 0 -4px -4px;
+    .v2-btn { width: 40px; padding: 0; justify-content: center; }
+    .v2-btn__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    @include v2.mobile {
+      flex: 1 0 100%;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: 6px;
+      margin: 0;
+      .v2-btn {
+        width: auto;
+        min-width: 0;
+        height: 32px;
+        padding: 0 10px;
+        justify-content: flex-start;
+        border-radius: v2.radius-for(32);
+        background: var(--surface-2);
+        font-size: 12px;
+      }
+      .v2-btn__label { position: static; width: auto; height: auto; margin: 0; clip: auto; text-overflow: ellipsis; }
+    }
+  }
   &__row {
     flex: 1;
     min-width: 0;

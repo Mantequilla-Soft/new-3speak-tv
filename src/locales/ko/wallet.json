@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "개요",
     "transactions": "거래 내역",
-    "aria": "지갑 섹션"
+    "aria": "지갑 섹션",
+    "general": "일반"
   },
   "errors": {
     "fetchBalances": "잔액을 불러오지 못했어요",
@@ -61,6 +62,58 @@
   "total": "총 잔액",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "무료 vs Pro",
+    "feature": "기능",
+    "free": "무료",
+    "pro": "Pro",
+    "included": "포함",
+    "notIncluded": "미포함",
+    "footnote": "새로운 혜택은 플랜에 자동으로 추가됩니다.",
+    "groups": {
+      "general": "일반",
+      "uploads": "업로드",
+      "live": "라이브 방송"
+    },
+    "rows": {
+      "noAds": "광고 없음",
+      "fee": "플랫폼 및 인코더 수수료",
+      "translations": "번역 언어",
+      "ranking": "피드에서 내 동영상",
+      "askBot": "하루 Speaky AI 질문 수",
+      "videos": "하루 동영상 수",
+      "shorts": "하루 Shorts 수",
+      "audio": "하루 오디오 업로드 수",
+      "audioLength": "오디오 길이",
+      "encoding": "업로드 화질",
+      "encoderQueue": "인코딩 대기열",
+      "ytImport": "YouTube 가져오기",
+      "landscapeEditor": "가로 동영상 편집기",
+      "streamLength": "방송 길이",
+      "replayLength": "다시보기 길이",
+      "download": "녹화본 다운로드",
+      "viewerClips": "시청자 클립",
+      "restream": "다른 플랫폼으로 동시 송출",
+      "obs": "OBS로 방송",
+      "quality": "방송 화질",
+      "noWatermark": "워터마크 없음",
+      "captions": "실시간 자막"
+    },
+    "values": {
+      "percent": "{{n}}%",
+      "minutes": "{{n}}분",
+      "hours_other": "{{count}}시간",
+      "unlimited": "무제한",
+      "noLimit": "제한 없음",
+      "normal": "보통",
+      "higher": "더 높은 순위",
+      "standard": "표준",
+      "fastestFirst": "가장 빠른 곳 먼저",
+      "wholeStream": "방송 전체",
+      "medium": "중간",
+      "high": "높음"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "HBD 저축"
@@ -328,6 +381,7 @@
       "done": "@{{user}}님에게 {{n}} 포인트를 보냈습니다.",
       "failed": "포인트를 보내지 못했습니다. 다시 시도하세요."
     },
+    "receive": "포인트 받기",
     "slow": "최대 1분 정도 걸릴 수 있습니다."
   }
 }

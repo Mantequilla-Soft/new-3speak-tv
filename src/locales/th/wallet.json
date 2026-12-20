@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "ภาพรวม",
     "transactions": "ธุรกรรม",
-    "aria": "ส่วนของกระเป๋าเงิน"
+    "aria": "ส่วนของกระเป๋าเงิน",
+    "general": "ทั่วไป"
   },
   "errors": {
     "fetchBalances": "ดึงยอดคงเหลือไม่สำเร็จ",
@@ -61,6 +62,58 @@
   "total": "ยอดรวมทั้งหมด",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "ฟรี เทียบกับ Pro",
+    "feature": "ฟีเจอร์",
+    "free": "ฟรี",
+    "pro": "Pro",
+    "included": "มี",
+    "notIncluded": "ไม่มี",
+    "footnote": "สิทธิประโยชน์ใหม่จะถูกเพิ่มในแพ็กเกจของคุณโดยอัตโนมัติ",
+    "groups": {
+      "general": "ทั่วไป",
+      "uploads": "การอัปโหลด",
+      "live": "ไลฟ์สตรีม"
+    },
+    "rows": {
+      "noAds": "ไม่มีโฆษณา",
+      "fee": "ค่าธรรมเนียมแพลตฟอร์มและตัวเข้ารหัส",
+      "translations": "ภาษาสำหรับแปล",
+      "ranking": "วิดีโอของคุณในฟีด",
+      "askBot": "คำถามถึง Speaky AI ต่อวัน",
+      "videos": "วิดีโอต่อวัน",
+      "shorts": "Shorts ต่อวัน",
+      "audio": "การอัปโหลดเสียงต่อวัน",
+      "audioLength": "ความยาวเสียง",
+      "encoding": "คุณภาพการอัปโหลด",
+      "encoderQueue": "คิวการเข้ารหัส",
+      "ytImport": "การนำเข้าจาก YouTube",
+      "landscapeEditor": "ตัวตัดต่อวิดีโอแนวนอน",
+      "streamLength": "ความยาวไลฟ์",
+      "replayLength": "ความยาวรีเพลย์",
+      "download": "ดาวน์โหลดไฟล์บันทึก",
+      "viewerClips": "คลิปจากผู้ชม",
+      "restream": "รีสตรีมไปแพลตฟอร์มอื่น",
+      "obs": "ไลฟ์จาก OBS",
+      "quality": "คุณภาพไลฟ์",
+      "noWatermark": "ไม่มีลายน้ำ",
+      "captions": "คำบรรยายสด"
+    },
+    "values": {
+      "percent": "{{n}}%",
+      "minutes": "{{n}} นาที",
+      "hours_other": "{{count}} ชั่วโมง",
+      "unlimited": "ไม่จำกัด",
+      "noLimit": "ไม่จำกัด",
+      "normal": "ปกติ",
+      "higher": "อันดับสูงขึ้น",
+      "standard": "มาตรฐาน",
+      "fastestFirst": "เร็วที่สุดก่อน",
+      "wholeStream": "ทั้งไลฟ์",
+      "medium": "ปานกลาง",
+      "high": "สูง"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "เงินออม HBD"
@@ -328,6 +381,7 @@
       "done": "ส่ง {{n}} แต้มให้ @{{user}} แล้ว",
       "failed": "ส่งแต้มไม่สำเร็จ ลองอีกครั้ง"
     },
+    "receive": "รับแต้ม",
     "slow": "อาจใช้เวลาถึงหนึ่งนาที"
   }
 }

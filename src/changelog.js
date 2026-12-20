@@ -18,6 +18,24 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.304',
+    category: 'account',
+    date: '2026-12-20',
+    summary: 'Send and Receive now sit on the HIVE, HBD and channel points tiles in your wallet, instead of beside the total.',
+  },
+  {
+    version: '2.0.303',
+    category: 'account',
+    date: '2026-12-20',
+    summary: 'Your wallet now has two tabs, General and Activity; General shows balances, quests, points and 3Speak Pro in one column.',
+  },
+  {
+    version: '2.0.302',
+    category: 'account',
+    date: '2026-12-20',
+    summary: 'The 3Speak Pro panel in your wallet now shows a Free vs Pro table of what each plan gets.',
+  },
+  {
     version: '2.0.301',
     category: 'account',
     date: '2026-12-20',

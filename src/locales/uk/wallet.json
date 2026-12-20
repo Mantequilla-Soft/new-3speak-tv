@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "Огляд",
     "transactions": "Транзакції",
-    "aria": "Розділи гаманця"
+    "aria": "Розділи гаманця",
+    "general": "Загальне"
   },
   "errors": {
     "fetchBalances": "Не вдалося отримати баланси",
@@ -61,6 +62,61 @@
   "total": "Загальний баланс",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "Безкоштовно і Pro",
+    "feature": "Функція",
+    "free": "Безкоштовно",
+    "pro": "Pro",
+    "included": "Входить",
+    "notIncluded": "Не входить",
+    "footnote": "Нові переваги додаються до вашого плану автоматично.",
+    "groups": {
+      "general": "Загальне",
+      "uploads": "Завантаження",
+      "live": "Прямі трансляції"
+    },
+    "rows": {
+      "noAds": "Без реклами",
+      "fee": "Комісія платформи та енкодера",
+      "translations": "Мови перекладу",
+      "ranking": "Ваші відео у стрічках",
+      "askBot": "Запитань до Speaky AI на день",
+      "videos": "Відео на день",
+      "shorts": "Shorts на день",
+      "audio": "Завантажень аудіо на день",
+      "audioLength": "Тривалість аудіо",
+      "encoding": "Якість завантаження",
+      "encoderQueue": "Черга кодування",
+      "ytImport": "Імпорт з YouTube",
+      "landscapeEditor": "Редактор горизонтального відео",
+      "streamLength": "Тривалість трансляції",
+      "replayLength": "Тривалість запису",
+      "download": "Завантажити запис",
+      "viewerClips": "Кліпи глядачів",
+      "restream": "Ретрансляція на інші платформи",
+      "obs": "Ефір з OBS",
+      "quality": "Якість трансляції",
+      "noWatermark": "Без водяного знака",
+      "captions": "Субтитри в ефірі"
+    },
+    "values": {
+      "percent": "{{n}}%",
+      "minutes": "{{n}} хв",
+      "hours_one": "{{count}} година",
+      "hours_few": "{{count}} години",
+      "hours_many": "{{count}} годин",
+      "hours_other": "{{count}} години",
+      "unlimited": "Без обмежень",
+      "noLimit": "Без обмежень",
+      "normal": "Звичайно",
+      "higher": "Вище",
+      "standard": "Стандартна",
+      "fastestFirst": "Найшвидші першими",
+      "wholeStream": "Уся трансляція",
+      "medium": "Середня",
+      "high": "Висока"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "Заощадження HBD"
@@ -331,6 +387,7 @@
       "done": "Надіслано {{n}} балів для @{{user}}.",
       "failed": "Не вдалося надіслати бали. Спробуйте ще раз."
     },
+    "receive": "Отримати бали",
     "slow": "Це може зайняти до хвилини."
   }
 }

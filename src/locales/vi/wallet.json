@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "Tổng quan",
     "transactions": "Giao dịch",
-    "aria": "Các mục của ví"
+    "aria": "Các mục của ví",
+    "general": "Chung"
   },
   "errors": {
     "fetchBalances": "Không tải được số dư",
@@ -61,6 +62,58 @@
   "total": "Tổng số dư",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "Miễn phí và Pro",
+    "feature": "Tính năng",
+    "free": "Miễn phí",
+    "pro": "Pro",
+    "included": "Có",
+    "notIncluded": "Không có",
+    "footnote": "Quyền lợi mới được tự động thêm vào gói của bạn.",
+    "groups": {
+      "general": "Chung",
+      "uploads": "Tải lên",
+      "live": "Phát trực tiếp"
+    },
+    "rows": {
+      "noAds": "Không quảng cáo",
+      "fee": "Phí nền tảng và bộ mã hóa",
+      "translations": "Ngôn ngữ dịch",
+      "ranking": "Video của bạn trong bảng tin",
+      "askBot": "Câu hỏi cho Speaky AI mỗi ngày",
+      "videos": "Video mỗi ngày",
+      "shorts": "Shorts mỗi ngày",
+      "audio": "Lượt tải âm thanh mỗi ngày",
+      "audioLength": "Độ dài âm thanh",
+      "encoding": "Chất lượng tải lên",
+      "encoderQueue": "Hàng đợi mã hóa",
+      "ytImport": "Nhập từ YouTube",
+      "landscapeEditor": "Trình chỉnh sửa video ngang",
+      "streamLength": "Thời lượng phát",
+      "replayLength": "Thời lượng bản phát lại",
+      "download": "Tải bản ghi về",
+      "viewerClips": "Clip của người xem",
+      "restream": "Phát lại lên nền tảng khác",
+      "obs": "Phát trực tiếp từ OBS",
+      "quality": "Chất lượng phát",
+      "noWatermark": "Không hình mờ",
+      "captions": "Phụ đề trực tiếp"
+    },
+    "values": {
+      "percent": "{{n}}%",
+      "minutes": "{{n}} phút",
+      "hours_other": "{{count}} giờ",
+      "unlimited": "Không giới hạn",
+      "noLimit": "Không giới hạn",
+      "normal": "Bình thường",
+      "higher": "Xếp hạng cao hơn",
+      "standard": "Tiêu chuẩn",
+      "fastestFirst": "Nhanh nhất trước",
+      "wholeStream": "Toàn bộ buổi phát",
+      "medium": "Trung bình",
+      "high": "Cao"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "Tiết kiệm HBD"
@@ -328,6 +381,7 @@
       "done": "Đã gửi {{n}} điểm cho @{{user}}.",
       "failed": "Không gửi được điểm. Hãy thử lại."
     },
+    "receive": "Nhận điểm",
     "slow": "Việc này có thể mất tới một phút."
   }
 }

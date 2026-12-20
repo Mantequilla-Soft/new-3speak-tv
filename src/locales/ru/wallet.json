@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "Обзор",
     "transactions": "Транзакции",
-    "aria": "Разделы кошелька"
+    "aria": "Разделы кошелька",
+    "general": "Общее"
   },
   "errors": {
     "fetchBalances": "Не удалось получить балансы",
@@ -61,6 +62,61 @@
   "total": "Общий баланс",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "Бесплатно и Pro",
+    "feature": "Функция",
+    "free": "Бесплатно",
+    "pro": "Pro",
+    "included": "Входит",
+    "notIncluded": "Не входит",
+    "footnote": "Новые преимущества добавляются в ваш план автоматически.",
+    "groups": {
+      "general": "Общее",
+      "uploads": "Загрузки",
+      "live": "Прямые трансляции"
+    },
+    "rows": {
+      "noAds": "Без рекламы",
+      "fee": "Комиссия платформы и энкодера",
+      "translations": "Языки перевода",
+      "ranking": "Ваши видео в лентах",
+      "askBot": "Вопросов к Speaky AI в день",
+      "videos": "Видео в день",
+      "shorts": "Shorts в день",
+      "audio": "Загрузок аудио в день",
+      "audioLength": "Длина аудио",
+      "encoding": "Качество загрузки",
+      "encoderQueue": "Очередь кодирования",
+      "ytImport": "Импорт с YouTube",
+      "landscapeEditor": "Редактор горизонтального видео",
+      "streamLength": "Длина трансляции",
+      "replayLength": "Длина записи",
+      "download": "Скачать запись",
+      "viewerClips": "Клипы зрителей",
+      "restream": "Ретрансляция на другие платформы",
+      "obs": "Эфир из OBS",
+      "quality": "Качество трансляции",
+      "noWatermark": "Без водяного знака",
+      "captions": "Субтитры в эфире"
+    },
+    "values": {
+      "percent": "{{n}}%",
+      "minutes": "{{n}} мин",
+      "hours_one": "{{count}} час",
+      "hours_few": "{{count}} часа",
+      "hours_many": "{{count}} часов",
+      "hours_other": "{{count}} часа",
+      "unlimited": "Без ограничений",
+      "noLimit": "Без ограничений",
+      "normal": "Обычно",
+      "higher": "Выше",
+      "standard": "Стандартное",
+      "fastestFirst": "Самые быстрые первыми",
+      "wholeStream": "Вся трансляция",
+      "medium": "Среднее",
+      "high": "Высокое"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "Сбережения HBD"
@@ -331,6 +387,7 @@
       "done": "Отправлено {{n}} очков для @{{user}}.",
       "failed": "Не удалось отправить очки. Попробуйте ещё раз."
     },
+    "receive": "Получить очки",
     "slow": "Это может занять до минуты."
   }
 }

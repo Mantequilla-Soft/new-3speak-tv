@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "ओवरव्यू",
     "transactions": "ट्रांज़ैक्शन",
-    "aria": "वॉलेट सेक्शन"
+    "aria": "वॉलेट सेक्शन",
+    "general": "सामान्य"
   },
   "errors": {
     "fetchBalances": "बैलेंस लोड नहीं हो सका",
@@ -61,6 +62,59 @@
   "total": "कुल बैलेंस",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "फ़्री बनाम Pro",
+    "feature": "सुविधा",
+    "free": "फ़्री",
+    "pro": "Pro",
+    "included": "शामिल",
+    "notIncluded": "शामिल नहीं",
+    "footnote": "नए लाभ आपके प्लान में अपने आप जुड़ जाते हैं।",
+    "groups": {
+      "general": "सामान्य",
+      "uploads": "अपलोड",
+      "live": "लाइव स्ट्रीमिंग"
+    },
+    "rows": {
+      "noAds": "कोई विज्ञापन नहीं",
+      "fee": "प्लेटफ़ॉर्म और एन्कोडर शुल्क",
+      "translations": "अनुवाद की भाषाएँ",
+      "ranking": "फ़ीड में आपके वीडियो",
+      "askBot": "रोज़ Speaky AI से सवाल",
+      "videos": "रोज़ वीडियो",
+      "shorts": "रोज़ Shorts",
+      "audio": "रोज़ ऑडियो अपलोड",
+      "audioLength": "ऑडियो की लंबाई",
+      "encoding": "अपलोड क्वालिटी",
+      "encoderQueue": "एन्कोडिंग कतार",
+      "ytImport": "YouTube इम्पोर्ट",
+      "landscapeEditor": "लैंडस्केप वीडियो एडिटर",
+      "streamLength": "स्ट्रीम की लंबाई",
+      "replayLength": "रीप्ले की लंबाई",
+      "download": "रिकॉर्डिंग डाउनलोड करें",
+      "viewerClips": "दर्शकों की क्लिप",
+      "restream": "दूसरे प्लेटफ़ॉर्म पर रीस्ट्रीम",
+      "obs": "OBS से लाइव जाएँ",
+      "quality": "स्ट्रीम क्वालिटी",
+      "noWatermark": "कोई वॉटरमार्क नहीं",
+      "captions": "लाइव कैप्शन"
+    },
+    "values": {
+      "percent": "{{n}}%",
+      "minutes": "{{n}} मिनट",
+      "hours_one": "{{count}} घंटा",
+      "hours_other": "{{count}} घंटे",
+      "unlimited": "असीमित",
+      "noLimit": "कोई सीमा नहीं",
+      "normal": "सामान्य",
+      "higher": "ऊपर रैंक",
+      "standard": "स्टैंडर्ड",
+      "fastestFirst": "सबसे तेज़ पहले",
+      "wholeStream": "पूरी स्ट्रीम",
+      "medium": "मध्यम",
+      "high": "ऊँची"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "HBD सेविंग्स"
@@ -329,6 +383,7 @@
       "done": "@{{user}} को {{n}} पॉइंट भेजे गए।",
       "failed": "पॉइंट नहीं भेजे जा सके। फिर से कोशिश करें।"
     },
+    "receive": "पॉइंट प्राप्त करें",
     "slow": "इसमें एक मिनट तक लग सकता है।"
   }
 }

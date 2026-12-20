@@ -1,0 +1,97 @@
+@use "../../styles/v2" as v2;
+
+// Free vs Pro (ProCompareTable.jsx): a card under the SDK's plans card, flat
+// (3Speak CI), the Pro column on an accent wash from head to last row.
+.pro-compare {
+  @include v2.card;
+  margin-top: 16px;
+  padding: 20px;
+
+  &__title { @include v2.text(title-sm); margin: 0 0 12px; }
+
+  // General | Uploads | Live streaming, each with its perk count, over the
+  // table (owner 2026-12-20). The three share the width; on a narrow screen
+  // the track scrolls instead of squeezing.
+  &__tabs.v2-seg {
+    display: flex;
+    margin-bottom: 8px;
+    .v2-seg__opt { flex: 1 0 auto; padding: 0 10px; }
+    .v2-seg__n { @include v2.mono(10, 700); }
+    // Phones: no icons, so all three names fit without scrolling.
+    @include v2.mobile {
+      .v2-seg__opt { padding: 0 8px; gap: 4px; }
+      .v2-seg__opt > .material-symbols-rounded { display: none; }
+    }
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    @include v2.text(body-sm);
+  }
+  // Feature name takes what is left; the two tiers get a fixed share each.
+  thead th:first-child { width: auto; }
+  &__tier { width: 26%; }
+
+  th, td { padding: 8px 6px; vertical-align: middle; }
+  thead th {
+    @include v2.text(eyebrow);
+    color: var(--muted);
+    text-align: center;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  thead th.is-pro { color: var(--accent); border-radius: var(--r-md) var(--r-md) 0 0; }
+  &__pro-icon { vertical-align: -2px; margin-right: 4px; }
+
+  // The Pro column on the wash.
+  .is-pro { @include v2.tint(accent, 8%); }
+
+  &__row {
+    th {
+      font-weight: 400;
+      text-align: left;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+    td {
+      text-align: center;
+      @include v2.mono(12, 700);
+      color: var(--muted);
+    }
+    td.is-pro { color: var(--text); }
+    // A hairline between rows, the wash column included.
+    th, td { border-top: 1px solid var(--border); }
+  }
+  // The wash ends with rounded corners under the last row.
+  tbody tr:last-child td.is-pro { border-radius: 0 0 var(--r-md) var(--r-md); }
+
+  &__yes { color: var(--cyan); vertical-align: middle; }
+  &__no { color: var(--muted); opacity: .6; vertical-align: middle; }
+
+  // Read out, not shown.
+  &__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  &__foot { @include v2.text(meta-sm); color: var(--muted); margin: 12px 0 0; }
+
+  // Phones: the two tiers take a bit more, their values a size smaller, so
+  // "Whole stream" fits the Pro column.
+  @include v2.mobile {
+    padding: 16px 12px;
+    &__tier { width: 30%; }
+    th, td { padding: 8px 4px; }
+    &__row td { font-size: 11px; }
+  }
+}

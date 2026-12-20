@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "Overview",
     "transactions": "Mga Transaksyon",
-    "aria": "Mga seksyon ng wallet"
+    "aria": "Mga seksyon ng wallet",
+    "general": "Pangkalahatan"
   },
   "errors": {
     "fetchBalances": "Hindi makuha ang mga balance",
@@ -61,6 +62,59 @@
   "total": "Kabuuang balance",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "Libre vs Pro",
+    "feature": "Feature",
+    "free": "Libre",
+    "pro": "Pro",
+    "included": "Kasama",
+    "notIncluded": "Hindi kasama",
+    "footnote": "Awtomatikong nadadagdag sa plan mo ang mga bagong benepisyo.",
+    "groups": {
+      "general": "Pangkalahatan",
+      "uploads": "Mga upload",
+      "live": "Live streaming"
+    },
+    "rows": {
+      "noAds": "Walang ads",
+      "fee": "Bayad sa platform at encoder",
+      "translations": "Mga wika ng pagsasalin",
+      "ranking": "Mga video mo sa feeds",
+      "askBot": "Tanong kay Speaky AI bawat araw",
+      "videos": "Mga video bawat araw",
+      "shorts": "Mga Shorts bawat araw",
+      "audio": "Mga audio upload bawat araw",
+      "audioLength": "Haba ng audio",
+      "encoding": "Kalidad ng upload",
+      "encoderQueue": "Pila ng encoding",
+      "ytImport": "Mga import mula YouTube",
+      "landscapeEditor": "Landscape na video editor",
+      "streamLength": "Haba ng stream",
+      "replayLength": "Haba ng replay",
+      "download": "I-download ang recording",
+      "viewerClips": "Mga clip ng manonood",
+      "restream": "Mag-restream sa ibang platform",
+      "obs": "Mag-live mula sa OBS",
+      "quality": "Kalidad ng stream",
+      "noWatermark": "Walang watermark",
+      "captions": "Live captions"
+    },
+    "values": {
+      "percent": "{{n}}%",
+      "minutes": "{{n}} min",
+      "hours_one": "{{count}} oras",
+      "hours_other": "{{count}} oras",
+      "unlimited": "Walang limitasyon",
+      "noLimit": "Walang limitasyon",
+      "normal": "Normal",
+      "higher": "Mas mataas",
+      "standard": "Standard",
+      "fastestFirst": "Pinakamabilis muna",
+      "wholeStream": "Buong stream",
+      "medium": "Katamtaman",
+      "high": "Mataas"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "Savings na HBD"
@@ -329,6 +383,7 @@
       "done": "Naipadala ang {{n}} points kay @{{user}}.",
       "failed": "Hindi naipadala ang points. Subukan ulit."
     },
+    "receive": "Tumanggap ng points",
     "slow": "Maaaring abutin ito ng hanggang isang minuto."
   }
 }

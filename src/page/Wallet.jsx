@@ -5,7 +5,7 @@ import { useAppStore } from '../lib/store';
 import { Client } from '@hiveio/dhive';
 import TransferModal from '../components/Wallet/TransferModal';
 import ProPlansPanel from '../components/Wallet/ProPlansPanel';
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import ReceiveDialog from '../components/Wallet/ReceiveDialog';
 import WalletOpModal from '../components/Wallet/WalletOpModal';
 import CoinActionsMenu from '../components/Wallet/CoinActionsMenu';
@@ -20,11 +20,10 @@ import { toastIn } from '../utils/toast';
 import { ENABLE_SUBS } from '../utils/config';
 import { IS_VSC_TESTNET, HIVE_TESTNET_NODES } from '../utils/vscContract';
 import { getHiveClient } from '../utils/hiveNode';
-import { getRcStatus, estimatePostRcCost } from '../utils/rcCheck';
 import { broadcastWithAioha, KeyTypes } from '../hive-api/aioha';
 import { useTranslation } from 'react-i18next';
 import { formatNumber } from '../i18n';
-import { Button, IconButton, Dialog, Icon } from '../components/v2/ui';
+import { Button, IconButton, Dialog, Icon, Segmented } from '../components/v2/ui';
 import { cx } from '../components/v2/helpers';
 
 // Every toast from this module is headed "Wallet"; the message becomes the
@@ -52,16 +51,16 @@ function Wallet() {
   const navigate = useNavigate();
   const [showTransferModal, setShowTransferModal] = useState(false);
   const [showReceive, setShowReceive] = useState(false);
+  // Receive opens from a coin's tile on that coin; each opening starts the
+  // window afresh (its key), closing keeps it as it is.
+  const [receive, setReceive] = useState({ coin: 'HBD', n: 0 });
+  const openReceive = (coin) => { setReceive((r) => ({ coin, n: r.n + 1 })); setShowReceive(true); };
   const [selectedCoin, setSelectedCoin] = useState(null);
   // A points request opened from a Receive code ({ to, amount }), else null.
   const [transferInitial, setTransferInitial] = useState(null);
   const [searchParams, setSearchParams] = useSearchParams();
   const [claiming, setClaiming] = useState(false);
   const [txns, setTxns] = useState(null);
-  const [rc, setRc] = useState(null);
-  // The account whose RC read finished (with or without an answer): until then
-  // the RC card shows a skeleton.
-  const [rcDoneFor, setRcDoneFor] = useState(null);
   // Power, savings, conversions and delegations (lib/walletOps.js), and which
   // of their sheets is open ({ mode, coin, sub } for WalletOpModal), or null.
   const [opState, setOpState] = useState(null);
@@ -116,31 +115,15 @@ function Wallet() {
     setTimeout(() => { fetchBalances(); loadOps(); }, 4000);
   };
 
-  // Resource credits, for the card beside the activity. Read only.
-  useEffect(() => {
-    if (!user || IS_VSC_TESTNET) return undefined;
-    let alive = true;
-    (async () => {
-      const status = await getRcStatus(user);
-      if (alive && !status) setRcDoneFor(user);
-      if (!alive || !status) return;
-      let posts = null;
-      try {
-        const cost = await estimatePostRcCost();
-        if (cost > 0) posts = Math.floor(status.currentMana / cost);
-      } catch { /* the percentage alone is enough */ }
-      if (alive) { setRc({ pct: Math.max(0, Math.min(100, status.percentage)), posts }); setRcDoneFor(user); }
-    })();
-    return () => { alive = false; };
-  }, [user]);
-
   // /wallet/<user>#pro (the importer's Pro button, for one) lands on the Pro
   // plans. They sit below the balances, which load first and move them down.
+  // Also when the wallet is already open (the account menu's Get 3Speak Pro).
+  const { hash, key: locationKey } = useLocation();
   useEffect(() => {
-    if (isLoading || window.location.hash !== '#pro') return undefined;
+    if (isLoading || hash !== '#pro') return undefined;
     const id = setTimeout(() => document.getElementById('pro')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300);
     return () => clearTimeout(id);
-  }, [isLoading]);
+  }, [isLoading, hash, locationKey]);
 
   const fetchBalances = async () => {
     try {
@@ -245,11 +228,24 @@ function Wallet() {
 
   const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
+  // Two tabs under the total (owner 2026-12-20): General (balances, points,
+  // weekly quests, 3Speak Pro and the side cards) and Activity (the history and
+  // the earnings chart). ?tab=activity opens Activity; General has no parameter,
+  // so /wallet#pro still lands on the plans. Both stay mounted (the hidden one
+  // with `hidden`), so Activity keeps its list and the chart its numbers.
+  const tab = searchParams.get('tab') === 'activity' ? 'activity' : 'general';
+  const setTab = (next) => setSearchParams((p) => {
+    if (next === 'activity') p.set('tab', 'activity'); else p.delete('tab');
+    return p;
+  }, { replace: true });
+  // Switch, then scroll once the tab is drawn.
+  const showTab = (next, anchor) => { setTab(next); setTimeout(() => scrollTo(anchor), 50); };
+
   // Channel points: the balance card on the side, the movements in Activity
   // (its Points filter), which the card's button opens.
   const { info: pointsInfo, loading: pointsLoading } = usePointsInfoStatus(user);
   const [activityFilter, setActivityFilter] = useState('all');
-  const showPointsHistory = () => { setActivityFilter('points'); scrollTo('wallet-activity'); };
+  const showPointsHistory = () => { setActivityFilter('points'); showTab('activity', 'wallet-tabs'); };
   // Points in Send and Receive once the points server sends points between
   // accounts (its awards config says `transfer`).
   const awardsConfig = usePointsAwardsConfig(own && !!pointsInfo);
@@ -289,25 +285,19 @@ function Wallet() {
   const earned = bars.reduce((a, b) => a + b, 0);
   const onLoaded = useCallback((list) => setTxns({ list, at: Date.now() }), []);
 
-  // Activity is the clock in the top bar (every wallet, own or not), so it is
-  // not repeated here.
-  const acts = own ? [
-    { id: 'send', icon: 'send', label: t('common.actions.send'), onClick: () => handleTransfer(balances.hbd > 0 ? 'HBD' : 'HIVE'), primary: true },
-    { id: 'receive', icon: 'qr_code_2', label: t('wallet.receive.title'), onClick: () => setShowReceive(true) },
-    ...(ENABLE_SUBS ? [{ id: 'pro', icon: 'workspace_premium', label: t('wallet.pro'), onClick: () => scrollTo('pro') }] : []),
-  ] : [];
-
-  // Each coin's own actions, in its menu (CoinActionsMenu): sending and the
-  // wallet operations (WalletOpModal) on your own wallet only; the curator
-  // page (votes, curation rewards, found-it-early badges) on every wallet.
-  const send = (coin) => ({ id: 'send', icon: 'send', label: t('common.actions.send'), onClick: () => handleTransfer(coin) });
+  // Send and Receive sit on the tiles of the coins you can send, HIVE and HBD
+  // (and the channel points), on your own wallet (owner 2026-12-20; they were a
+  // row of buttons beside the total). Each coin's other actions are in its menu
+  // (CoinActionsMenu): the wallet operations (WalletOpModal) on your own wallet
+  // only; the curator page (votes, curation rewards, found-it-early badges) on
+  // every wallet.
   const walletOp = (mode, icon, extra = {}, label = t(`walletOps.actions.${mode}`)) => ({ id: mode, icon, label, onClick: () => setOp({ mode, ...extra }) });
   const curation = { id: 'curation', icon: 'how_to_vote', label: t('curation.page.open'), to: `/curation/${user}` };
   const cards = [
-    { id: 'hive', sym: 'H', name: 'HIVE', value: balances.hive * usdPrices.HP, amount: amt(balances.hive),
-      actions: own ? [send('HIVE'), walletOp('powerUp', 'trending_up'), walletOp('savings', 'savings', { coin: 'HIVE', sub: 'deposit' })] : [] },
-    { id: 'hbd', sym: '$', name: 'HBD', value: balances.hbd * usdPrices.HBD, amount: amt(balances.hbd),
-      actions: own ? [send('HBD'), walletOp('savings', 'savings', { coin: 'HBD', sub: 'deposit' }), walletOp('convert', 'swap_horiz', { sub: 'hbd' })] : [] },
+    { id: 'hive', sym: 'H', name: 'HIVE', value: balances.hive * usdPrices.HP, amount: amt(balances.hive), transfer: own && 'HIVE',
+      actions: own ? [walletOp('powerUp', 'trending_up'), walletOp('savings', 'savings', { coin: 'HIVE', sub: 'deposit' })] : [] },
+    { id: 'hbd', sym: '$', name: 'HBD', value: balances.hbd * usdPrices.HBD, amount: amt(balances.hbd), transfer: own && 'HBD',
+      actions: own ? [walletOp('savings', 'savings', { coin: 'HBD', sub: 'deposit' }), walletOp('convert', 'swap_horiz', { sub: 'hbd' })] : [] },
     { id: 'hp', sym: 'HP', name: t('wallet.coins.hp'), value: balances.hp * usdPrices.HP, amount: amt(balances.hp),
       actions: own ? [walletOp('powerDown', 'trending_down'), walletOp('delegate', 'group_add'), curation] : [curation] },
     { id: 'savings', icon: 'savings', name: t('wallet.coins.savings'), value: balances.savings_hbd * usdPrices.HBD + (balances.savings_hive || 0) * usdPrices.HP,
@@ -320,7 +310,7 @@ function Wallet() {
       <header className={cx('wallet-v2__bar', own && 'is-own')}>
         <IconButton icon="arrow_back" size={40} label={t('common.actions.back')} onClick={() => navigate(-1)} className="wallet-v2__bar-btn" />
         <h1>{own ? t('wallet.header.mine') : t('wallet.header.ofUser', { user })}</h1>
-        <IconButton icon="history" size={40} label={t('wallet.activity.title')} onClick={() => scrollTo('wallet-activity')} className="wallet-v2__bar-btn" />
+        <IconButton icon="history" size={40} label={t('wallet.activity.title')} onClick={() => showTab('activity', 'wallet-tabs')} className="wallet-v2__bar-btn" />
       </header>
 
       {error ? (
@@ -337,16 +327,6 @@ function Wallet() {
                 <span className="wallet-v2__rate num">{t('wallet.rate', { price: usd(usdPrices.HP) })}</span>
               )}
             </div>
-            {acts.length > 0 && (
-              <div className="wallet-v2__acts">
-                {acts.map((a) => (
-                  <button key={a.id} type="button" className={cx('wallet-v2__act', a.primary && 'is-primary')} onClick={a.onClick}>
-                    <Icon name={a.icon} size={28} />
-                    <span>{a.label}</span>
-                  </button>
-                ))}
-              </div>
-            )}
           </section>
 
           {hasPending && (
@@ -365,48 +345,81 @@ function Wallet() {
             </section>
           )}
 
-          {/* Two columns from here: the assets, their actions and Activity on the left;
-              3Speak Pro (own wallet) at the top of the right column, beside the assets,
-              with the side cards under it (owner 2026-12-06). On a phone it is one
-              column again, ordered assets, Pro, Activity, cards. */}
-          <div className={cx('wallet-v2__grid', showPro && 'has-pro')}>
-            <div className="wallet-v2__main">
-              <section className="wallet-v2__balances" aria-label={t('wallet.assets')}>
-                {cards.map((c) => (
-                  // A phone: a tap on the row opens its actions too (the button stays
-                  // the way in for the keyboard and screen readers).
-                  <div key={c.id} className={cx('wallet-v2__coin', c.actions.length > 0 && 'has-menu')}
-                    onClick={c.actions.length > 0 ? () => { if (window.matchMedia?.('(max-width: 767px)').matches) setCoinMenu(c.id); } : undefined}>
-                    <div className="wallet-v2__coin-head">
-                      <span className="wallet-v2__sym">{c.icon ? <Icon name={c.icon} size={18} /> : c.sym}</span>
-                      <div className="wallet-v2__coin-name">
-                        <b>{c.name}</b>
-                        <span className="wallet-v2__coin-amt is-narrow num">{isLoading ? <span className="v2-skeleton is-line" aria-hidden /> : c.amount}</span>
-                      </div>
-                      <CoinActionsMenu coin={c.name} actions={c.actions} open={coinMenu === c.id}
-                        onOpenChange={(on) => setCoinMenu(on ? c.id : null)} />
-                    </div>
-                    <div className="wallet-v2__coin-usd">{isLoading ? <span className="v2-skeleton is-line" aria-hidden /> : usd(c.value)}</div>
-                    <div className="wallet-v2__coin-amt is-wide num">{isLoading ? '' : c.amount}</div>
-                  </div>
-                ))}
-                <PointsTile info={pointsInfo} own={own} onSend={pointsSend ? () => handleTransfer('POINTS') : null} onShowHistory={showPointsHistory}
-                  defaultOpen={searchParams.get('points') === 'open'} loading={pointsLoading} />
-              </section>
+          <div id="wallet-tabs" className="wallet-v2__tabs">
+            <Segmented
+              block={false}
+              size={40}
+              label={t('wallet.tabs.aria')}
+              value={tab}
+              onChange={setTab}
+              options={[
+                { value: 'general', icon: 'account_balance_wallet', label: t('wallet.tabs.general') },
+                { value: 'activity', icon: 'history', label: t('wallet.activity.title') },
+              ]}
+            />
+          </div>
 
+          {/* General, one column (owner 2026-12-20): the coins with Earn at the end
+              of their row, the weekly quests, the channel points, and last 3Speak Pro
+              (own wallet) across the whole width, its plans beside the Free vs Pro
+              table. On a phone: coins, Earn, quests, points, Pro. */}
+          <div className="wallet-v2__grid is-single" role="tabpanel" aria-label={t('wallet.tabs.general')} hidden={tab !== 'general'}>
+            <div className="wallet-v2__main">
+              <div className={cx('wallet-v2__top', own && 'has-earn')}>
+                <section className="wallet-v2__balances" aria-label={t('wallet.assets')}>
+                  {cards.map((c) => (
+                    // A phone: a tap on the row opens its actions too (the button stays
+                    // the way in for the keyboard and screen readers).
+                    <div key={c.id} className={cx('wallet-v2__coin', c.actions.length > 0 && 'has-menu')}
+                      onClick={c.actions.length > 0 ? () => { if (window.matchMedia?.('(max-width: 767px)').matches) setCoinMenu(c.id); } : undefined}>
+                      <div className="wallet-v2__coin-head">
+                        <span className="wallet-v2__sym">{c.icon ? <Icon name={c.icon} size={18} /> : c.sym}</span>
+                        <div className="wallet-v2__coin-name">
+                          <b>{c.name}</b>
+                          <span className="wallet-v2__coin-amt is-narrow num">{isLoading ? <span className="v2-skeleton is-line" aria-hidden /> : c.amount}</span>
+                        </div>
+                        <CoinActionsMenu coin={c.name} actions={c.actions} open={coinMenu === c.id}
+                          onOpenChange={(on) => setCoinMenu(on ? c.id : null)} />
+                      </div>
+                      <div className="wallet-v2__coin-usd">{isLoading ? <span className="v2-skeleton is-line" aria-hidden /> : usd(c.value)}</div>
+                      <div className="wallet-v2__coin-amt is-wide num">{isLoading ? '' : c.amount}</div>
+                      {c.transfer && (
+                        // stopPropagation: on a phone a tap on the row opens its menu.
+                        <div className="wallet-v2__coin-acts" role="group" aria-label={c.name}>
+                          <Button size={32} icon="send" onClick={(e) => { e.stopPropagation(); handleTransfer(c.transfer); }}>{t('common.actions.send')}</Button>
+                          <Button size={32} icon="qr_code_2" onClick={(e) => { e.stopPropagation(); openReceive(c.transfer); }}>{t('wallet.receive.title')}</Button>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </section>
+                {/* Earn: what your share links earned, opens the Earn page. */}
+                {own && <ShareEarningsTile user={user} />}
+              </div>
+              {pointsInfo && <PointsDoubleBanner />}
+              {/* Above the points, the whole width (owner 2026-12-20). The quests are the signed-in account's own. */}
+              {own && pointsInfo && <div className="wallet-v2__quests"><PointsQuests user={user} /></div>}
+              <div className="wallet-v2__points">
+                <PointsTile info={pointsInfo} own={own} onSend={pointsSend ? () => handleTransfer('POINTS') : null}
+                  onReceive={pointsSend ? () => openReceive('POINTS') : null} onShowHistory={showPointsHistory}
+                  defaultOpen={searchParams.get('points') === 'open'} loading={pointsLoading} />
+              </div>
+              {/* data-no-dither: no dither animation on the Pro panel's loading boxes and
+                  avatars, they drew the eye (owner 2026-12-06). */}
+              {showPro && <div id="pro" className="wallet-v2__pro" data-no-dither><ProPlansPanel /></div>}
+            </div>
+          </div>
+
+          {/* Activity: the history, with the 30-day earnings it adds up beside it. */}
+          <div className="wallet-v2__grid" role="tabpanel" aria-label={t('wallet.activity.title')} hidden={tab !== 'activity'}>
+            <div className="wallet-v2__main">
               <TrxHistory
                 user={user} onLoaded={onLoaded} points={pointsInfo} filter={activityFilter} onFilter={setActivityFilter}
                 pending={ops ? <WalletPending user={user} state={ops} own={own} onChanged={refreshAll} /> : null}
                 pendingCount={pendingCount(ops)} />
             </div>
             <div className="wallet-v2__right">
-              {/* data-no-dither: no dither animation on the Pro panel's loading boxes and
-                  avatars, it sits right beside the balances and drew the eye (owner 2026-12-06). */}
-              {showPro && <div id="pro" className="wallet-v2__pro" data-no-dither><ProPlansPanel /></div>}
               <aside className="wallet-v2__side">
-                {pointsInfo && <PointsDoubleBanner />}
-                {/* The weekly quests are the signed-in account's own. */}
-                {own && pointsInfo && <PointsQuests user={user} />}
                 <div className="wallet-v2__card">
                   <div className="wallet-v2__card-head">
                     <b>{t('wallet.earnings.title')}</b>
@@ -422,30 +435,6 @@ function Wallet() {
                     ? <div className="wallet-v2__card-sub">{t('wallet.earnings.sub')}</div>
                     : <div className="wallet-v2__card-sub" aria-busy="true" aria-label={t('common.status.loading')}><span className="v2-skeleton is-line" /></div>}
                 </div>
-                {/* Earn: what your share links earned, opens the Earn page. */}
-                {own && <ShareEarningsTile user={user} />}
-                {!rc && user && !IS_VSC_TESTNET && rcDoneFor !== user && (
-                  <div className="wallet-v2__card wallet-v2__card-skel" aria-busy="true" aria-label={t('common.status.loading')}>
-                    <div className="wallet-v2__card-head">
-                      <span className="v2-skeleton is-line wallet-v2__card-skel-title" />
-                      <span className="v2-skeleton is-line wallet-v2__card-skel-pct" />
-                    </div>
-                    <div className="v2-skeleton wallet-v2__card-skel-bar" />
-                    <div className="wallet-v2__card-sub"><span className="v2-skeleton is-line" /></div>
-                  </div>
-                )}
-                {rc && (
-                  <div className="wallet-v2__card">
-                    <div className="wallet-v2__card-head">
-                      <b>{t('wallet.rc.title')}</b>
-                      <span className="wallet-v2__rc-pct num">{Math.round(rc.pct)}%</span>
-                    </div>
-                    <div className="wallet-v2__rc"><span style={{ width: `${rc.pct}%` }} /></div>
-                    <div className="wallet-v2__card-sub">
-                      {rc.posts != null ? t('wallet.rc.posts', { count: rc.posts }) : t('wallet.rc.sub')}
-                    </div>
-                  </div>
-                )}
               </aside>
             </div>
           </div>
@@ -469,7 +458,7 @@ function Wallet() {
         <WalletOpModal mode={op.mode} coin={op.coin} sub={op.sub} user={user} state={ops} onClose={() => setOp(null)} onDone={refreshAll} />
       )}
 
-      <ReceiveDialog open={showReceive} onClose={() => setShowReceive(false)} user={user} points={!!pointsSend} />
+      <ReceiveDialog key={receive.n} open={showReceive} onClose={() => setShowReceive(false)} user={user} points={!!pointsSend} coin={receive.coin} />
     </div>
   );
 }

@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "Overview",
     "transactions": "Transactions",
-    "aria": "Wallet sections"
+    "aria": "Wallet sections",
+    "general": "General"
   },
   "errors": {
     "fetchBalances": "Failed to fetch balances",
@@ -61,6 +62,59 @@
   "total": "Total balance",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "Free vs Pro",
+    "feature": "Feature",
+    "free": "Free",
+    "pro": "Pro",
+    "included": "Included",
+    "notIncluded": "Not included",
+    "footnote": "New benefits are added to your plan automatically.",
+    "groups": {
+      "general": "General",
+      "uploads": "Uploads",
+      "live": "Live streaming"
+    },
+    "rows": {
+      "noAds": "No ads",
+      "fee": "Platform and encoder fee",
+      "translations": "Translation languages",
+      "ranking": "Your videos in feeds",
+      "askBot": "Speaky AI questions a day",
+      "videos": "Videos a day",
+      "shorts": "Shorts a day",
+      "audio": "Audio uploads a day",
+      "audioLength": "Audio length",
+      "encoding": "Upload quality",
+      "encoderQueue": "Encoding queue",
+      "ytImport": "YouTube imports",
+      "landscapeEditor": "Landscape video editor",
+      "streamLength": "Stream length",
+      "replayLength": "Replay length",
+      "download": "Download the recording",
+      "viewerClips": "Viewer clips",
+      "restream": "Restream to other platforms",
+      "obs": "Go live from OBS",
+      "quality": "Stream quality",
+      "noWatermark": "No watermark",
+      "captions": "Live captions"
+    },
+    "values": {
+      "percent": "{{n}}%",
+      "minutes": "{{n}} min",
+      "hours_one": "{{count}} hour",
+      "hours_other": "{{count}} hours",
+      "unlimited": "Unlimited",
+      "noLimit": "No limit",
+      "normal": "Normal",
+      "higher": "Ranked higher",
+      "standard": "Standard",
+      "fastestFirst": "Fastest first",
+      "wholeStream": "Whole stream",
+      "medium": "Medium",
+      "high": "High"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "HBD savings"
@@ -329,6 +383,7 @@
       "done": "Sent {{n}} points to @{{user}}.",
       "failed": "The points could not be sent. Try again."
     },
+    "receive": "Receive points",
     "slow": "This can take up to a minute."
   }
 }

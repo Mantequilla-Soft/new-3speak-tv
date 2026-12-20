@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "概览",
     "transactions": "交易记录",
-    "aria": "钱包分区"
+    "aria": "钱包分区",
+    "general": "通用"
   },
   "errors": {
     "fetchBalances": "获取余额失败",
@@ -61,6 +62,58 @@
   "total": "总余额",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "免费与 Pro",
+    "feature": "功能",
+    "free": "免费",
+    "pro": "Pro",
+    "included": "包含",
+    "notIncluded": "不包含",
+    "footnote": "新权益会自动加入你的方案。",
+    "groups": {
+      "general": "通用",
+      "uploads": "上传",
+      "live": "直播"
+    },
+    "rows": {
+      "noAds": "无广告",
+      "fee": "平台和编码费",
+      "translations": "翻译语言",
+      "ranking": "你的视频在推荐流中",
+      "askBot": "每天向 Speaky AI 提问",
+      "videos": "每天视频数",
+      "shorts": "每天 Shorts 数",
+      "audio": "每天音频上传数",
+      "audioLength": "音频时长",
+      "encoding": "上传画质",
+      "encoderQueue": "编码队列",
+      "ytImport": "YouTube 导入",
+      "landscapeEditor": "横屏视频编辑器",
+      "streamLength": "直播时长",
+      "replayLength": "回放时长",
+      "download": "下载录像",
+      "viewerClips": "观众剪辑",
+      "restream": "转推到其他平台",
+      "obs": "用 OBS 直播",
+      "quality": "直播画质",
+      "noWatermark": "无水印",
+      "captions": "直播字幕"
+    },
+    "values": {
+      "percent": "{{n}}%",
+      "minutes": "{{n}} 分钟",
+      "hours_other": "{{count}} 小时",
+      "unlimited": "无限",
+      "noLimit": "无限制",
+      "normal": "普通",
+      "higher": "排名更高",
+      "standard": "标准",
+      "fastestFirst": "最快优先",
+      "wholeStream": "整场直播",
+      "medium": "中",
+      "high": "高"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "HBD 储蓄"
@@ -328,6 +381,7 @@
       "done": "已向 @{{user}} 发送 {{n}} 积分。",
       "failed": "积分发送失败,请重试。"
     },
+    "receive": "接收积分",
     "slow": "这可能需要最多一分钟。"
   }
 }

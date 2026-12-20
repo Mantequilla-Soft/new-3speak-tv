@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "概要",
     "transactions": "取引",
-    "aria": "ウォレットのセクション"
+    "aria": "ウォレットのセクション",
+    "general": "全般"
   },
   "errors": {
     "fetchBalances": "残高を取得できませんでした",
@@ -61,6 +62,58 @@
   "total": "残高合計",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "無料とPro",
+    "feature": "機能",
+    "free": "無料",
+    "pro": "Pro",
+    "included": "あり",
+    "notIncluded": "なし",
+    "footnote": "新しい特典は自動的にプランに追加されます。",
+    "groups": {
+      "general": "全般",
+      "uploads": "アップロード",
+      "live": "ライブ配信"
+    },
+    "rows": {
+      "noAds": "広告なし",
+      "fee": "プラットフォーム・エンコーダー手数料",
+      "translations": "翻訳言語",
+      "ranking": "フィードでのあなたの動画",
+      "askBot": "1日の Speaky AI への質問数",
+      "videos": "1日の動画数",
+      "shorts": "1日の Shorts 数",
+      "audio": "1日の音声アップロード数",
+      "audioLength": "音声の長さ",
+      "encoding": "アップロード画質",
+      "encoderQueue": "エンコード待ち",
+      "ytImport": "YouTube インポート",
+      "landscapeEditor": "横長動画エディター",
+      "streamLength": "配信の長さ",
+      "replayLength": "アーカイブの長さ",
+      "download": "録画のダウンロード",
+      "viewerClips": "視聴者クリップ",
+      "restream": "他のプラットフォームへ同時配信",
+      "obs": "OBS から配信",
+      "quality": "配信画質",
+      "noWatermark": "透かしなし",
+      "captions": "ライブ字幕"
+    },
+    "values": {
+      "percent": "{{n}}%",
+      "minutes": "{{n}}分",
+      "hours_other": "{{count}}時間",
+      "unlimited": "無制限",
+      "noLimit": "制限なし",
+      "normal": "通常",
+      "higher": "上位に表示",
+      "standard": "標準",
+      "fastestFirst": "最速を優先",
+      "wholeStream": "配信全体",
+      "medium": "中",
+      "high": "高"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "HBD 貯蓄"
@@ -328,6 +381,7 @@
       "done": "@{{user}} さんに {{n}} ポイントを送りました。",
       "failed": "ポイントを送れませんでした。もう一度お試しください。"
     },
+    "receive": "ポイントを受け取る",
     "slow": "最大1分ほどかかることがあります。"
   }
 }

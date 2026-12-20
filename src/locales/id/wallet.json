@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "Ringkasan",
     "transactions": "Transaksi",
-    "aria": "Bagian dompet"
+    "aria": "Bagian dompet",
+    "general": "Umum"
   },
   "errors": {
     "fetchBalances": "Gagal memuat saldo",
@@ -61,6 +62,58 @@
   "total": "Total saldo",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "Gratis vs Pro",
+    "feature": "Fitur",
+    "free": "Gratis",
+    "pro": "Pro",
+    "included": "Termasuk",
+    "notIncluded": "Tidak termasuk",
+    "footnote": "Manfaat baru ditambahkan ke paketmu secara otomatis.",
+    "groups": {
+      "general": "Umum",
+      "uploads": "Unggahan",
+      "live": "Siaran langsung"
+    },
+    "rows": {
+      "noAds": "Tanpa iklan",
+      "fee": "Biaya platform dan encoder",
+      "translations": "Bahasa terjemahan",
+      "ranking": "Videomu di feed",
+      "askBot": "Pertanyaan ke Speaky AI per hari",
+      "videos": "Video per hari",
+      "shorts": "Shorts per hari",
+      "audio": "Unggahan audio per hari",
+      "audioLength": "Durasi audio",
+      "encoding": "Kualitas unggahan",
+      "encoderQueue": "Antrean encoding",
+      "ytImport": "Impor YouTube",
+      "landscapeEditor": "Editor video lanskap",
+      "streamLength": "Durasi siaran",
+      "replayLength": "Durasi tayangan ulang",
+      "download": "Unduh rekaman",
+      "viewerClips": "Klip penonton",
+      "restream": "Restream ke platform lain",
+      "obs": "Siaran dari OBS",
+      "quality": "Kualitas siaran",
+      "noWatermark": "Tanpa watermark",
+      "captions": "Teks langsung"
+    },
+    "values": {
+      "percent": "{{n}}%",
+      "minutes": "{{n}} mnt",
+      "hours_other": "{{count}} jam",
+      "unlimited": "Tanpa batas",
+      "noLimit": "Tanpa batas",
+      "normal": "Normal",
+      "higher": "Peringkat lebih tinggi",
+      "standard": "Standar",
+      "fastestFirst": "Tercepat dulu",
+      "wholeStream": "Seluruh siaran",
+      "medium": "Sedang",
+      "high": "Tinggi"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "Tabungan HBD"
@@ -328,6 +381,7 @@
       "done": "{{n}} poin terkirim ke @{{user}}.",
       "failed": "Poin tidak bisa dikirim. Coba lagi."
     },
+    "receive": "Terima poin",
     "slow": "Ini bisa memakan waktu hingga satu menit."
   }
 }

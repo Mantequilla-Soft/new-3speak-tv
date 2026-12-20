@@ -2,7 +2,8 @@
   "tabs": {
     "overview": "Overzicht",
     "transactions": "Transacties",
-    "aria": "Wallet-onderdelen"
+    "aria": "Wallet-onderdelen",
+    "general": "Algemeen"
   },
   "errors": {
     "fetchBalances": "Saldo's ophalen mislukt",
@@ -61,6 +62,59 @@
   "total": "Totaal saldo",
   "rate": "1 HIVE = {{price}}",
   "pro": "Pro",
+  "proCompare": {
+    "title": "Gratis vs Pro",
+    "feature": "Functie",
+    "free": "Gratis",
+    "pro": "Pro",
+    "included": "Inbegrepen",
+    "notIncluded": "Niet inbegrepen",
+    "footnote": "Nieuwe voordelen worden automatisch aan je abonnement toegevoegd.",
+    "groups": {
+      "general": "Algemeen",
+      "uploads": "Uploads",
+      "live": "Livestreamen"
+    },
+    "rows": {
+      "noAds": "Geen advertenties",
+      "fee": "Platform- en encoderkosten",
+      "translations": "Vertaaltalen",
+      "ranking": "Je video's in feeds",
+      "askBot": "Vragen aan Speaky AI per dag",
+      "videos": "Video's per dag",
+      "shorts": "Shorts per dag",
+      "audio": "Audio-uploads per dag",
+      "audioLength": "Audiolengte",
+      "encoding": "Uploadkwaliteit",
+      "encoderQueue": "Encodeerwachtrij",
+      "ytImport": "YouTube-imports",
+      "landscapeEditor": "Video-editor liggend",
+      "streamLength": "Streamlengte",
+      "replayLength": "Lengte van de opname",
+      "download": "De opname downloaden",
+      "viewerClips": "Kijkersclips",
+      "restream": "Restreamen naar andere platforms",
+      "obs": "Live gaan met OBS",
+      "quality": "Streamkwaliteit",
+      "noWatermark": "Geen watermerk",
+      "captions": "Live ondertiteling"
+    },
+    "values": {
+      "percent": "{{n}}%",
+      "minutes": "{{n}} min",
+      "hours_one": "{{count}} uur",
+      "hours_other": "{{count}} uur",
+      "unlimited": "Onbeperkt",
+      "noLimit": "Geen limiet",
+      "normal": "Normaal",
+      "higher": "Hoger",
+      "standard": "Standaard",
+      "fastestFirst": "Snelste eerst",
+      "wholeStream": "Hele stream",
+      "medium": "Gemiddeld",
+      "high": "Hoog"
+    }
+  },
   "coins": {
     "hp": "Hive Power",
     "savings": "HBD-spaarrekening"
@@ -329,6 +383,7 @@
       "done": "{{n}} punten naar @{{user}} gestuurd.",
       "failed": "De punten konden niet worden verstuurd. Probeer het opnieuw."
     },
+    "receive": "Punten ontvangen",
     "slow": "Dit kan tot een minuut duren."
   }
 }
