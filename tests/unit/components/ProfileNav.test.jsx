@@ -15,7 +15,9 @@ vi.mock('sonner', async () => (await import('./_render.jsx')).sonnerModule())
 vi.mock('../../../src/hive-api/aioha', async () => (await import('./_render.jsx')).aiohaModule())
 vi.mock('../../../src/utils/hiveUtils', () => ({ getVotePower: (...a) => m.votePower(...a) }))
 vi.mock('../../../src/utils/hiveNode', () => ({ getHiveUrl: () => 'https://api.hive.example/', ensureHealthyNode: async () => 'https://node.example/' }))
-vi.mock('../../../src/utils/config', async (importOriginal) => ({ ...(await importOriginal()), adsEnabledFor: () => m.ads, automationsEnabledFor: () => m.automations, narrationEnabledFor: () => m.narration }))
+vi.mock('../../../src/utils/config', async (importOriginal) => ({ ...(await importOriginal()), adsEnabledFor: () => m.ads, automationsEnabledFor: () => m.automations, narrationEnabledFor: () => m.narration, ENABLE_SUBS: true }))
+// null = still asking the checker, then { premium }.
+vi.mock('../../../src/hooks/usePremiumStatus', () => ({ usePremiumStatus: (u) => (u ? m.premium : null) }))
 vi.mock('../../../src/hooks/useCanImportVideos', () => ({ default: () => false }))
 vi.mock('../../../src/hooks/getUserDetails', () => ({ useGetMyQuery: () => ({ data: null }) }))
 vi.mock('../../../src/utils/avatarCache', () => ({ useAvatarUrl: (u) => `/img/u/${u}/avatar` }))
@@ -56,7 +58,7 @@ function mount(props = {}) {
 beforeEach(() => {
   Object.assign(m, {
     votePower: vi.fn(async () => ({ vp: 8750, rcPercent: 64.321 })),
-    ads: false, automations: false, narration: false, backlog: 0, invites: [], translator: false, points: null, helper: null,
+    ads: false, automations: false, narration: false, backlog: 0, invites: [], translator: false, points: null, helper: null, premium: null,
     pwa: { canInstallPrompt: false, isIOS: false, showInstall: false, promptInstall: vi.fn() },
   })
   useAppStore.setState({ user: 'badadib', incubationHandle: null, LogOut: vi.fn() })
@@ -421,6 +423,46 @@ describe('the account menu', () => {
     await user.click(moon)
     expect(useAppStore.getState().theme).toBe('light')
     expect(screen.getByRole('switch', { name: 'Dark theme' })).toHaveAttribute('aria-checked', 'false')
+  })
+
+  it('offers Get 3Speak Pro under the meters to an account without Pro, linking to the plans', async () => {
+    m.premium = { premium: false }
+    const { user, onclose, menu } = mount()
+    const link = within(menu()).getByRole('menuitem', { name: /Get 3Speak Pro/ })
+    expect(link).toHaveAttribute('href', '/wallet/badadib#pro')
+    // Right after the meters, before the tiles.
+    expect(link.closest('.pn-pro').previousElementSibling).toHaveClass('pn-meters')
+    await user.click(link)
+    expect(onclose).toHaveBeenCalled()
+  })
+
+  it('does not offer Pro to a Pro account, nor while the answer is not in yet', () => {
+    m.premium = { premium: true }
+    const { unmount } = mount()
+    expect(screen.queryByRole('menuitem', { name: /Get 3Speak Pro/ })).toBeNull()
+    unmount()
+    m.premium = null
+    mount()
+    expect(screen.queryByRole('menuitem', { name: /Get 3Speak Pro/ })).toBeNull()
+  })
+
+  it('its x hides Get 3Speak Pro on this device, and the menu stays open', async () => {
+    m.premium = { premium: false }
+    const { user, onclose, unmount } = mount()
+    await user.click(screen.getByRole('button', { name: 'Hide on this device' }))
+    expect(screen.queryByRole('menuitem', { name: /Get 3Speak Pro/ })).toBeNull()
+    expect(onclose).not.toHaveBeenCalled()
+    expect(localStorage.getItem('3speak_pro_cta_hidden')).toBe('1')
+    unmount()
+    mount()
+    expect(screen.queryByRole('menuitem', { name: /Get 3Speak Pro/ })).toBeNull()
+  })
+
+  it('no Get 3Speak Pro during the warm-up (no Hive account yet)', () => {
+    m.premium = { premium: false }
+    useAppStore.setState({ user: null, incubationHandle: 'newbie' })
+    mount()
+    expect(screen.queryByRole('menuitem', { name: /Get 3Speak Pro/ })).toBeNull()
   })
 
   it('links to 3Speak on Discord, X and Telegram in new tabs, in the Help folder', async () => {

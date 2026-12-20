@@ -11,7 +11,7 @@ import { useServerUnread } from '../../hooks/useServerUnread';
 import useLayoutMediaQuery from '../../hooks/useLayoutMediaQuery';
 import { getVotePower } from '../../utils/hiveUtils';
 import { getHiveUrl, ensureHealthyNode } from '../../utils/hiveNode';
-import { adsEnabledFor, automationsEnabledFor, narrationEnabledFor, isTestUser } from '../../utils/config';
+import { adsEnabledFor, automationsEnabledFor, narrationEnabledFor, isTestUser, ENABLE_SUBS } from '../../utils/config';
 import MountWhenOpened from '../common/LazyMount';
 import { useAvatarUrl } from '../../utils/avatarCache';
 import { useCosmeticLook } from '../../hooks/useCosmetics';
@@ -28,6 +28,8 @@ import { useHelperScore } from '../../lib/helperScore';
 import MeterInfo, { InfoButton } from './MeterInfo';
 import { formatNumber } from '../../i18n';
 import { useShareEarnOpen } from '../../lib/shareBountyApi';
+import { usePremiumStatus } from '../../hooks/usePremiumStatus';
+import { proPlansPath } from '../../lib/uploadQuota';
 
 // Opened from the menu's Settings row: not part of the first download.
 const SettingsModal = lazy(() => import('../SettingsModal/SettingsModal'));
@@ -41,6 +43,13 @@ const installToast = toastIn('Install');
 const FOLDER_KEY = '3speak_menu_folder';
 function readFolder() {
   try { return localStorage.getItem(FOLDER_KEY) || 'creator'; } catch { return 'creator'; }
+}
+
+// "Get 3Speak Pro" under the meters (owner 2026-12-20), until its x hides it on
+// this device. Storage blocked: it shows, and the x hides it for this visit.
+const PRO_CTA_KEY = '3speak_pro_cta_hidden';
+function readProCtaHidden() {
+  try { return localStorage.getItem(PRO_CTA_KEY) === '1'; } catch { return false; }
 }
 
 // Unread chat messages, on the phone-only Chat row (the top bar has the
@@ -66,6 +75,14 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onh
   // The helper score (owner 2026-12-19): how much higher this account's own videos
   // rank because it helps other creators (comments count when written on 3Speak).
   const helper = useHelperScore(isVisible ? user : null);
+  // Pro or not, for "Get 3Speak Pro": shown only once the answer is "not Pro",
+  // so a Pro account never sees it flash while the lookup runs.
+  const premium = usePremiumStatus(isVisible && ENABLE_SUBS ? user : null);
+  const [proCtaHidden, setProCtaHidden] = useState(readProCtaHidden);
+  const hideProCta = () => {
+    setProCtaHidden(true);
+    try { localStorage.setItem(PRO_CTA_KEY, '1'); } catch { /* hidden for this visit only */ }
+  };
   // Which figure's (i) popup is open: 'vp' | 'rc' | 'points' | 'helper' | null.
   const [info, setInfo] = useState(null);
   // A popup never outlives the menu (a back button, a route change): reset on hide.
@@ -409,6 +426,23 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onh
                 onClose={() => setInfo(null)}
                 onLeave={onclose}
               />
+            </div>
+          )}
+
+          {/* Get 3Speak Pro (owner 2026-12-20): to the plans and the Free vs Pro
+              table in the wallet. Its x hides it on this device. */}
+          {!isIncubating && ENABLE_SUBS && premium?.premium === false && !proCtaHidden && (
+            <div className="pn-pro">
+              <Link to={proPlansPath(user)} className="pn-pro-link" role="menuitem" onClick={onclose}>
+                <Icon name="rocket_launch" size={20} fill className="pn-pro-icon" />
+                <span className="pn-pro-text">
+                  <span className="pn-pro-title">{t('nav.profile.getPro.title')}</span>
+                  <span className="pn-pro-sub">{t('nav.profile.getPro.sub')}</span>
+                </span>
+              </Link>
+              <button type="button" className="pn-pro-hide" aria-label={t('nav.profile.getPro.hide')} title={t('nav.profile.getPro.hide')} onClick={hideProCta}>
+                <Icon name="close" size={16} />
+              </button>
             </div>
           )}
 

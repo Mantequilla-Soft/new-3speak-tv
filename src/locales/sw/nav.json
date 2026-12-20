@@ -99,6 +99,11 @@
           "tags": "Lebo"
         }
       }
+    },
+    "getPro": {
+      "title": "Pata 3Speak Pro",
+      "sub": "Bila matangazo, bila kikomo cha kupakia kila siku, mitiririko mirefu zaidi",
+      "hide": "Ficha kwenye kifaa hiki"
     }
   },
   "notifications": {

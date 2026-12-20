@@ -99,6 +99,11 @@
           "tags": "Thẻ"
         }
       }
+    },
+    "getPro": {
+      "title": "Nâng cấp 3Speak Pro",
+      "sub": "Không quảng cáo, không giới hạn tải lên mỗi ngày, phát trực tiếp lâu hơn",
+      "hide": "Ẩn trên thiết bị này"
     }
   },
   "notifications": {

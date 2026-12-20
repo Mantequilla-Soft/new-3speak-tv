@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.301',
+    category: 'account',
+    date: '2026-12-20',
+    summary: 'Get 3Speak Pro now has its own button in the account menu, under your points; its x hides it on this device.',
+  },
+  {
     version: '2.0.300',
     category: 'sharing',
     date: '2026-12-20',

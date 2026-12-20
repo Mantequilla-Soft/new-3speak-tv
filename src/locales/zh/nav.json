@@ -99,6 +99,11 @@
           "tags": "标签"
         }
       }
+    },
+    "getPro": {
+      "title": "获取 3Speak Pro",
+      "sub": "无广告，无每日上传限制，更长的直播",
+      "hide": "在此设备上隐藏"
     }
   },
   "notifications": {

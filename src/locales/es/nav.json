@@ -99,6 +99,11 @@
           "tags": "Etiquetas"
         }
       }
+    },
+    "getPro": {
+      "title": "Consigue 3Speak Pro",
+      "sub": "Sin anuncios, sin límites diarios de subida, directos más largos",
+      "hide": "Ocultar en este dispositivo"
     }
   },
   "notifications": {

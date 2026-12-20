@@ -99,6 +99,11 @@
           "tags": "Etiketler"
         }
       }
+    },
+    "getPro": {
+      "title": "3Speak Pro'ya geç",
+      "sub": "Reklam yok, günlük yükleme sınırı yok, daha uzun canlı yayınlar",
+      "hide": "Bu cihazda gizle"
     }
   },
   "notifications": {

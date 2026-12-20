@@ -99,6 +99,11 @@
           "tags": "Tags"
         }
       }
+    },
+    "getPro": {
+      "title": "Assine o 3Speak Pro",
+      "sub": "Sem anúncios, sem limites diários de envio, transmissões mais longas",
+      "hide": "Ocultar neste dispositivo"
     }
   },
   "notifications": {
