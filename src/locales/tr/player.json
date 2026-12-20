@@ -2,6 +2,7 @@
   "controls": {
     "rewind10": "10 sn geri",
     "forward10": "10 sn ileri",
+    "skipSeconds": "{{n}} saniye",
     "reactToMoment": "Bu ana tepki ver",
     "mute": "Sesi kapat",
     "unmute": "Sesi aç",

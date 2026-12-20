@@ -2,6 +2,7 @@
   "controls": {
     "rewind10": "Atras 10s",
     "forward10": "Abante 10s",
+    "skipSeconds": "{{n}} segundo",
     "reactToMoment": "Mag-react sa sandaling ito",
     "mute": "I-mute",
     "unmute": "I-unmute",

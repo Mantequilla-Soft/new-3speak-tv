@@ -2,6 +2,7 @@
   "controls": {
     "rewind10": "10 s zurück",
     "forward10": "10 s vor",
+    "skipSeconds": "{{n}} Sekunden",
     "reactToMoment": "Auf diesen Moment reagieren",
     "mute": "Stummschalten",
     "unmute": "Ton an",

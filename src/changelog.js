@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.318',
+    category: 'watch',
+    date: '2026-12-20',
+    summary: 'Double tap the left or right side of a video to skip 10 seconds back or forward; keep tapping to skip further.',
+  },
+  {
     version: '2.0.317',
     category: 'upload',
     date: '2026-12-20',

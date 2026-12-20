@@ -2,6 +2,7 @@
   "controls": {
     "rewind10": "Tua lại 10 giây",
     "forward10": "Tua tới 10 giây",
+    "skipSeconds": "{{n}} giây",
     "reactToMoment": "Phản ứng với khoảnh khắc này",
     "mute": "Tắt tiếng",
     "unmute": "Bật tiếng",

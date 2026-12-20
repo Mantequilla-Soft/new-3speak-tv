@@ -1210,6 +1210,39 @@ $wide: 1024px;
   100% { opacity: 0; transform: translate(-50%, -50%) scale(1.08); }
 }
 
+// Double tap to skip (lib/doubleTapSeek.js): the side that was tapped lights up
+// with the seconds skipped so far, then fades.
+.video-dtap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 35%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, .12);
+  color: var(--on-media);
+  z-index: 6;
+  pointer-events: none;
+  animation: video-dtap .7s ease-out forwards;
+
+  &--back { left: 0; border-radius: 0 50% 50% 0 / 0 50% 50% 0; }
+  &--forward { right: 0; border-radius: 50% 0 0 50% / 50% 0 0 50%; }
+
+  .video-dtap__label {
+    font-size: 15px;
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .6);
+  }
+}
+
+@keyframes video-dtap {
+  0%, 60% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
 .video-interact-overlay {
   position: absolute;
   top: 40px;
@@ -1221,6 +1254,8 @@ $wide: 1024px;
   // A long press changes the speed; keep iOS from popping its own callout over it.
   -webkit-touch-callout: none;
   user-select: none;
+  // No double-tap zoom: the second tap of a double tap skips.
+  touch-action: manipulation;
 }
 
 // Tip nudge at 90% of someone else's video (33a), top-right on the player.

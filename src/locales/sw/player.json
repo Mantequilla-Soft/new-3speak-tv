@@ -2,6 +2,7 @@
   "controls": {
     "rewind10": "Rudi nyuma sek 10",
     "forward10": "Songa mbele sek 10",
+    "skipSeconds": "sekunde {{n}}",
     "reactToMoment": "Itikia wakati huu",
     "mute": "Zima sauti",
     "unmute": "Washa sauti",

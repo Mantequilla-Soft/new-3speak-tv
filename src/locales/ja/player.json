@@ -2,6 +2,7 @@
   "controls": {
     "rewind10": "10 秒戻る",
     "forward10": "10 秒進む",
+    "skipSeconds": "{{n}} 秒",
     "reactToMoment": "この場面にリアクション",
     "mute": "ミュート",
     "unmute": "ミュート解除",

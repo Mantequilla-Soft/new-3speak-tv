@@ -2,6 +2,7 @@
   "controls": {
     "rewind10": "Reculer de 10 s",
     "forward10": "Avancer de 10 s",
+    "skipSeconds": "{{n}} secondes",
     "reactToMoment": "Réagir à ce moment",
     "mute": "Couper le son",
     "unmute": "Activer le son",
