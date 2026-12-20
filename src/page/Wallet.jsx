@@ -14,6 +14,7 @@ import PointsTile from '../components/Wallet/PointsTile';
 import PointsQuests from '../components/Wallet/PointsQuests';
 import PointsDoubleBanner from '../components/Wallet/PointsDouble';
 import ShareEarningsTile from '../components/Wallet/ShareEarningsTile';
+import HelperScoreCard from '../components/Wallet/HelperScoreCard';
 import { usePointsAwardsConfig, usePointsInfoStatus } from '../components/Wallet/channelPoints';
 import { loadWalletState } from '../lib/walletOps';
 import { toastIn } from '../utils/toast';
@@ -360,9 +361,10 @@ function Wallet() {
           </div>
 
           {/* General, one column (owner 2026-12-20): the coins with Earn at the end
-              of their row, the weekly quests, the channel points, and last 3Speak Pro
-              (own wallet) across the whole width, its plans beside the Free vs Pro
-              table. On a phone: coins, Earn, quests, points, Pro. */}
+              of their row, the weekly quests with the helper score on their right, the
+              channel points, and last 3Speak Pro (own wallet) across the whole width, its
+              plans beside the Free vs Pro table. On a phone: coins, Earn, quests, helper,
+              points, Pro. */}
           <div className="wallet-v2__grid is-single" role="tabpanel" aria-label={t('wallet.tabs.general')} hidden={tab !== 'general'}>
             <div className="wallet-v2__main">
               <div className={cx('wallet-v2__top', own && 'has-earn')}>
@@ -397,8 +399,15 @@ function Wallet() {
                 {own && <ShareEarningsTile user={user} />}
               </div>
               {pointsInfo && <PointsDoubleBanner />}
-              {/* Above the points, the whole width (owner 2026-12-20). The quests are the signed-in account's own. */}
-              {own && pointsInfo && <div className="wallet-v2__quests"><PointsQuests user={user} /></div>}
+              {/* Above the points, the whole width (owner 2026-12-20): the weekly quests with
+                  the helper score on their right (how much your own videos are lifted for
+                  helping other creators). Both are the signed-in account's own. */}
+              {own && (
+                <div className="wallet-v2__quests-row">
+                  {pointsInfo && <div className="wallet-v2__quests"><PointsQuests user={user} /></div>}
+                  <HelperScoreCard user={user} />
+                </div>
+              )}
               <div className="wallet-v2__points">
                 <PointsTile info={pointsInfo} own={own} onSend={pointsSend ? () => handleTransfer('POINTS') : null}
                   onReceive={pointsSend ? () => openReceive('POINTS') : null} onShowHistory={showPointsHistory}

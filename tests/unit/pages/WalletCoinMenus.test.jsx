@@ -44,6 +44,7 @@ vi.mock('../../../src/components/Wallet/PointsQuests', () => ({ default: () => n
 vi.mock('../../../src/components/Wallet/PointsDouble', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/ProPlansPanel', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/ShareEarningsTile', () => ({ default: () => null }))
+vi.mock('../../../src/components/Wallet/HelperScoreCard', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/ReceiveDialog', () => ({ default: (p) => { m.receive = p.open ? p.coin : null; return null } }))
 vi.mock('../../../src/components/Wallet/WalletPending', () => ({ default: () => null, pendingCount: () => 0 }))
 vi.mock('../../../src/lib/walletOps', () => ({ loadWalletState: vi.fn(async () => ({ hive: 1 })) }))

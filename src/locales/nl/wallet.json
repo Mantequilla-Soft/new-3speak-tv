@@ -408,6 +408,13 @@
     "receive": "Punten ontvangen",
     "slow": "Dit kan tot een minuut duren."
   },
+  "helper": {
+    "title": "Helperscore",
+    "sub": "Je eigen video's scoren hoger in de feeds als je andere makers helpt.",
+    "ofMax": "van maximaal +{{max}}%",
+    "empty": "Nog geen extra zetje. Lange reacties op 3Speak, remixes, boosts en tags op posts van andere makers tellen allemaal mee.",
+    "find": "Video's vinden om te helpen"
+  },
   "proGift": {
     "title": "Een Pro-dag cadeau doen",
     "sub": "Geef een vriend één keer per maand 24 uur 3Speak Pro.",

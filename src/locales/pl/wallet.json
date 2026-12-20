@@ -414,6 +414,13 @@
     "receive": "Odbierz punkty",
     "slow": "To może potrwać do minuty."
   },
+  "helper": {
+    "title": "Wynik pomocnika",
+    "sub": "Twoje własne filmy są wyżej w feedach, gdy pomagasz innym twórcom.",
+    "ofMax": "z maksymalnie +{{max}}%",
+    "empty": "Na razie bez wzmocnienia. Liczą się długie komentarze na 3Speak, remiksy, boosty i tagi na postach innych twórców.",
+    "find": "Znajdź filmy, którym możesz pomóc"
+  },
   "proGift": {
     "title": "Podaruj dzień Pro",
     "sub": "Raz w miesiącu podaruj znajomemu 24 godziny 3Speak Pro.",

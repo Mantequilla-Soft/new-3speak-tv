@@ -38,6 +38,7 @@ vi.mock('../../../src/components/Wallet/PointsQuests', () => ({ default: () => n
 vi.mock('../../../src/components/Wallet/PointsDouble', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/ProPlansPanel', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/ShareEarningsTile', () => ({ default: () => null }))
+vi.mock('../../../src/components/Wallet/HelperScoreCard', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/ReceiveDialog', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/WalletPending', () => ({
   default: ({ state }) => <div data-testid="ops">{`${state.user}:${state.tag}`}</div>,

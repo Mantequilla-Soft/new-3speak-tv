@@ -408,6 +408,13 @@
     "receive": "Receive points",
     "slow": "This can take up to a minute."
   },
+  "helper": {
+    "title": "Helper score",
+    "sub": "Your own videos rank higher in the feeds when you help other creators.",
+    "ofMax": "of up to +{{max}}%",
+    "empty": "No lift yet. Long comments on 3Speak, remixes, boosts and tags on other creators' posts all count.",
+    "find": "Find videos to help"
+  },
   "proGift": {
     "title": "Gift a Pro day",
     "sub": "Once a month, give a friend 24 hours of 3Speak Pro.",

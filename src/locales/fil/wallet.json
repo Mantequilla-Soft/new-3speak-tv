@@ -408,6 +408,13 @@
     "receive": "Tumanggap ng points",
     "slow": "Maaaring abutin ito ng hanggang isang minuto."
   },
+  "helper": {
+    "title": "Helper score",
+    "sub": "Mas tumataas ang ranggo ng sarili mong mga video sa mga feed kapag tumutulong ka sa ibang creator.",
+    "ofMax": "sa hanggang +{{max}}%",
+    "empty": "Wala pang pag-angat. Bilang lahat ang mahahabang komento sa 3Speak, mga remix, boost at tag sa mga post ng ibang creator.",
+    "find": "Maghanap ng mga video na matutulungan"
+  },
   "proGift": {
     "title": "Magregalo ng Pro day",
     "sub": "Minsan sa isang buwan, bigyan ang kaibigan ng 24 na oras ng 3Speak Pro.",

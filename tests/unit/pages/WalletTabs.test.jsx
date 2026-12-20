@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // The wallet page's two tabs (src/page/Wallet.jsx, owner 2026-12-20): General
-// (the coins with Earn beside them, the weekly quests, the points under them and
-// 3Speak Pro; no resource credits card) and Activity (the history and the 30-day
+// (the coins with Earn beside them, the weekly quests with the helper score on
+// their right, the points under them and 3Speak Pro; no resource credits card) and Activity (the history and the 30-day
 // earnings). ?tab=activity
 // opens Activity; both stay mounted, the other one hidden. Nothing is broadcast.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
@@ -43,6 +43,7 @@ vi.mock('../../../src/components/Wallet/PointsQuests', () => ({ default: () => <
 vi.mock('../../../src/components/Wallet/PointsDouble', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/ProPlansPanel', () => ({ default: () => <div data-testid="pro-panel" /> }))
 vi.mock('../../../src/components/Wallet/ShareEarningsTile', () => ({ default: () => <a href="/share-earn" data-testid="earn">Earn</a> }))
+vi.mock('../../../src/components/Wallet/HelperScoreCard', () => ({ default: (p) => <section data-testid="helper" data-user={p.user} /> }))
 vi.mock('../../../src/components/Wallet/ReceiveDialog', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/WalletPending', () => ({ default: () => null, pendingCount: () => 0 }))
 vi.mock('../../../src/lib/walletOps', () => ({ loadWalletState: vi.fn(async () => ({ hive: 1 })) }))
@@ -61,7 +62,7 @@ describe('Wallet page: General and Activity tabs', () => {
     await i18n.changeLanguage('en')
   })
 
-  it('opens on General: one column of coins with Earn, quests, points and Pro last; Activity hidden', async () => {
+  it('opens on General: one column of coins with Earn, quests with the helper score, points and Pro last; Activity hidden', async () => {
     renderWithProviders(<Wallet />, { route: '/wallet/alice', path: '/wallet/:user' })
     expect(await screen.findByRole('tab', { name: /General/ })).toHaveAttribute('aria-selected', 'true')
     const general = panel('General')
@@ -86,10 +87,24 @@ describe('Wallet page: General and Activity tabs', () => {
     const pro = screen.getByTestId('pro-panel').closest('#pro')
     expect(pro.closest('.wallet-v2__main')).toBe(points.closest('.wallet-v2__main'))
     expect(points.compareDocumentPosition(pro) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    // The helper score on the right of the quests, in their row, above the points.
+    const helper = screen.getByTestId('helper')
+    expect(helper).toHaveAttribute('data-user', 'alice')
+    const row = quests.closest('.wallet-v2__quests-row')
+    expect(row).toContainElement(helper)
+    expect(row.parentElement).toBe(points.closest('.wallet-v2__main'))
+    expect(quests.compareDocumentPosition(helper) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(helper.compareDocumentPosition(points) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(panel('Activity')).toHaveAttribute('hidden')
     // Still mounted, so the earnings chart gets its numbers.
     expect(panel('Activity')).toContainElement(screen.getByTestId('activity-list'))
     expect(panel('Activity')).toHaveTextContent('Earnings, 30 days')
+  })
+
+  it("someone else's wallet has no helper score", async () => {
+    renderWithProviders(<Wallet />, { route: '/wallet/bob', path: '/wallet/:user' })
+    expect(await screen.findByRole('tab', { name: /General/ })).toHaveAttribute('aria-selected', 'true')
+    expect(screen.queryByTestId('helper')).toBeNull()
   })
 
   it('Activity shows the history and puts ?tab=activity in the address', async () => {

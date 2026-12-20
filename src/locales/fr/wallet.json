@@ -411,6 +411,13 @@
     "receive": "Recevoir des points",
     "slow": "Cela peut prendre jusqu’à une minute."
   },
+  "helper": {
+    "title": "Score d'entraide",
+    "sub": "Vos propres vidéos sont mieux classées dans les fils quand vous aidez d'autres créateurs.",
+    "ofMax": "sur +{{max}} % maximum",
+    "empty": "Pas encore de coup de pouce. Les longs commentaires sur 3Speak, les remix, les boosts et les tags sur les publications d'autres créateurs comptent tous.",
+    "find": "Trouver des vidéos à aider"
+  },
   "proGift": {
     "title": "Offrir un jour Pro",
     "sub": "Une fois par mois, offrez à un ami 24 heures de 3Speak Pro.",

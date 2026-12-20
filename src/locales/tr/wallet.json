@@ -408,6 +408,13 @@
     "receive": "Puan al",
     "slow": "Bu bir dakikaya kadar sürebilir."
   },
+  "helper": {
+    "title": "Yardımcı puanı",
+    "sub": "Diğer içerik üreticilerine yardım ettiğinde kendi videoların akışlarda daha üst sıralara çıkar.",
+    "ofMax": "en fazla %{{max}}",
+    "empty": "Henüz artış yok. 3Speak'te yazılan uzun yorumlar, remiksler, boost'lar ve diğer içerik üreticilerinin gönderilerine eklenen etiketler sayılır.",
+    "find": "Yardım edilecek videoları bul"
+  },
   "proGift": {
     "title": "Pro günü hediye et",
     "sub": "Ayda bir kez bir arkadaşına 24 saatlik 3Speak Pro hediye et.",

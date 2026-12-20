@@ -405,6 +405,13 @@
     "receive": "Terima poin",
     "slow": "Ini bisa memakan waktu hingga satu menit."
   },
+  "helper": {
+    "title": "Skor penolong",
+    "sub": "Videomu sendiri naik peringkat di feed saat kamu membantu kreator lain.",
+    "ofMax": "dari maksimal +{{max}}%",
+    "empty": "Belum ada dorongan. Komentar panjang di 3Speak, remix, boost, dan tag di postingan kreator lain semuanya dihitung.",
+    "find": "Cari video untuk dibantu"
+  },
   "proGift": {
     "title": "Hadiahkan sehari Pro",
     "sub": "Sebulan sekali, beri temanmu 24 jam 3Speak Pro.",

@@ -408,6 +408,13 @@
     "receive": "Pokea pointi",
     "slow": "Hii inaweza kuchukua hadi dakika moja."
   },
+  "helper": {
+    "title": "Alama ya msaidizi",
+    "sub": "Video zako mwenyewe zinapanda kwenye milisho unapowasaidia watayarishi wengine.",
+    "ofMax": "kati ya hadi +{{max}}%",
+    "empty": "Bado hakuna msukumo. Maoni marefu kwenye 3Speak, remix, boost na lebo kwenye machapisho ya watayarishi wengine yote yanahesabiwa.",
+    "find": "Tafuta video za kusaidia"
+  },
   "proGift": {
     "title": "Toa zawadi ya siku ya Pro",
     "sub": "Mara moja kwa mwezi, mpe rafiki saa 24 za 3Speak Pro.",

@@ -408,6 +408,13 @@
     "receive": "Punkte empfangen",
     "slow": "Das kann bis zu einer Minute dauern."
   },
+  "helper": {
+    "title": "Helfer-Wert",
+    "sub": "Deine eigenen Videos ranken in den Feeds höher, wenn du anderen Creatorn hilfst.",
+    "ofMax": "von bis zu +{{max}}%",
+    "empty": "Noch kein Bonus. Lange Kommentare auf 3Speak, Remixe, Boosts und Tags auf Beiträgen anderer Creator zählen alle.",
+    "find": "Videos zum Helfen finden"
+  },
   "proGift": {
     "title": "Einen Pro-Tag verschenken",
     "sub": "Schenke einmal im Monat jemandem 24 Stunden 3Speak Pro.",

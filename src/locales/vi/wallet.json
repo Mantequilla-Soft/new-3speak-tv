@@ -405,6 +405,13 @@
     "receive": "Nhận điểm",
     "slow": "Việc này có thể mất tới một phút."
   },
+  "helper": {
+    "title": "Điểm giúp đỡ",
+    "sub": "Video của chính bạn xếp hạng cao hơn trong các bảng tin khi bạn giúp các nhà sáng tạo khác.",
+    "ofMax": "trên tối đa +{{max}}%",
+    "empty": "Chưa có mức tăng nào. Bình luận dài trên 3Speak, remix, boost và thẻ trên bài của các nhà sáng tạo khác đều được tính.",
+    "find": "Tìm video để giúp"
+  },
   "proGift": {
     "title": "Tặng một ngày Pro",
     "sub": "Mỗi tháng một lần, tặng bạn bè 24 giờ 3Speak Pro.",

@@ -411,6 +411,13 @@
     "receive": "Recibir puntos",
     "slow": "Esto puede tardar hasta un minuto."
   },
+  "helper": {
+    "title": "Puntuación de ayudante",
+    "sub": "Tus propios videos suben en los feeds cuando ayudas a otros creadores.",
+    "ofMax": "de hasta +{{max}}%",
+    "empty": "Aún sin impulso. Cuentan los comentarios largos en 3Speak, los remixes, los boosts y las etiquetas en publicaciones de otros creadores.",
+    "find": "Encontrar videos para ayudar"
+  },
   "proGift": {
     "title": "Regala un día Pro",
     "sub": "Una vez al mes, regala a un amigo 24 horas de 3Speak Pro.",

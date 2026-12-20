@@ -215,8 +215,8 @@
     }
   }
 
-  // Each tab's grid. General: one column (is-single), coins, quests, points
-  // and Pro under each other in __main. Activity: the history on the left,
+  // Each tab's grid. General: one column (is-single), coins, quests (the helper
+  // score beside them), points and Pro under each other in __main. Activity: the history on the left,
   // the earnings chart on the right (__right).
   &__grid {
     &[hidden] { display: none; }
@@ -243,7 +243,7 @@
       grid-template-columns: minmax(0, 1fr);
       > .wallet-v2__main, > .wallet-v2__right { display: contents; }
       .wallet-v2__top { order: 1; }
-      .points-double, .wallet-v2__quests, .wallet-v2__points { order: 2; }
+      .points-double, .wallet-v2__quests-row, .wallet-v2__points { order: 2; }
       .wallet-v2__pro { order: 3; }
       .wallet-v2__main > .trx { order: 4; }
       .wallet-v2__side { order: 5; }
@@ -288,9 +288,22 @@
     white-space: nowrap;
   }
 
-  // The weekly quests under the points (owner 2026-12-20): the main column is
-  // wide, so the quests sit side by side there, as many as fit.
-  // auto-fit: the quests there are share the whole width between them.
+  // The weekly quests with the helper score on their right (owner 2026-12-20),
+  // half and half, as tall as each other; one under the other at
+  // <=960px. Either one alone has the row (no quests this week, no score), and
+  // the row goes when neither shows.
+  &__quests-row {
+    display: flex;
+    gap: 10px;
+    > .wallet-v2__quests { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+    > .wallet-v2__quests > .points-quests { flex: 1 1 auto; }
+    > .helper-card { flex: 1 1 0; }
+    @media (max-width: 960px) { flex-direction: column; }
+    @include v2.mobile { gap: 8px; }
+    &:not(:has(> :not(:empty))) { display: none; }
+  }
+  &__quests:empty { display: none; }
+  // The quests sit side by side in their column, as many as fit.
   &__quests {
     .points-quests__list {
       display: grid;

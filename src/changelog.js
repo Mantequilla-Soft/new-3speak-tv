@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.311',
+    category: 'account',
+    date: '2026-12-20',
+    summary: 'Your wallet now shows your helper score beside the weekly quests: how much helping other creators lifts your own videos.',
+  },
+  {
     version: '2.0.310',
     category: 'account',
     date: '2026-12-20',
