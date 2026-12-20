@@ -1,0 +1,231 @@
+{
+  "title": "Miswada",
+  "sub": "Panga video zako: mawazo, miswada, orodha za picha na ubao wa hadithi, peke yako au pamoja na wengine.",
+  "untitled": "Bila kichwa",
+  "menu": { "heading": "Panga", "label": "Miswada", "sub": "Mawazo, miswada, orodha za picha na ubao wa hadithi" },
+  "signedOut": {
+    "title": "Ingia ili kupanga video zako",
+    "body": "Mawazo na miswada yako huhifadhiwa kwenye akaunti yako, na ni watu unaoshiriki nao tu wanaoweza kuyaona.",
+    "action": "Ingia",
+    "confirm": "Thibitisha kuwa ni mimi"
+  },
+  "intro": {
+    "title": "Jinsi Miswada inavyofanya kazi",
+    "ideaTitle": "Hifadhi kila wazo",
+    "idea": "Andika wazo kisha bonyeza Enter. Ongeza kivutio, mawazo ya kichwa, maelezo, lebo na viungo ukiwa navyo.",
+    "scriptTitle": "Andika mswada",
+    "script": "Kivutio, utangulizi, sehemu na mwito wa kuchukua hatua, pamoja na urefu kwa kasi yako ya kuongea na sura kutoka kwa sehemu zako.",
+    "boardTitle": "Panga picha",
+    "board": "Orodha ya picha ya kuweka alama unaporekodi na ubao wa hadithi unaoweza kucheza. Kisha rekodi ukitumia teleprompter na upakie."
+  },
+  "home": {
+    "capture": "Wazo jipya: andika kichwa kisha bonyeza Enter",
+    "captureLabel": "Wazo jipya",
+    "add": "Ongeza wazo",
+    "created": "Wazo limehifadhiwa",
+    "viewLabel": "Mwonekano",
+    "board": "Ubao",
+    "list": "Orodha",
+    "search": "Tafuta kwenye vichwa na lebo",
+    "showDropped": "Yaliyoachwa",
+    "tags": "Chuja kwa lebo",
+    "stageLabel": "Hatua",
+    "dropHere": "Buruta mawazo hapa",
+    "stageEmpty": "Bado hakuna kitu katika hatua hii.",
+    "emptyTitle": "Bado hakuna mawazo",
+    "empty": "Andika wazo lako la kwanza hapo juu. Huanza kwenye ubao kama wazo, nawe unalisogeza mbele linapogeuka kuwa video.",
+    "shared": "Yaliyoshirikiwa nawe"
+  },
+  "list": { "title": "Kichwa", "stage": "Hatua", "length": "Urefu", "shots": "Picha", "frames": "Fremu", "updated": "Imesasishwa" },
+  "card": {
+    "words": "Maneno {{n}}",
+    "shots": "Picha {{done}} kati ya {{n}} zimekamilika",
+    "frames": "Fremu {{n}} za ubao wa hadithi",
+    "comments": "Maoni {{n}} yaliyo wazi",
+    "move": "Hamisha au fungua",
+    "moveTitle": "Hamisha hadi",
+    "open": "Fungua"
+  },
+  "stages": {
+    "idea": "Wazo", "research": "Utafiti", "script": "Mswada", "ready": "Tayari kurekodi",
+    "filming": "Kurekodi", "editing": "Kuhariri", "published": "Imechapishwa", "dropped": "Imeachwa"
+  },
+  "kinds": { "video": "Video", "short": "Short", "audio": "Sauti", "live": "Mubashara" },
+  "colors": { "none": "Hakuna alama", "red": "Alama nyekundu", "cyan": "Alama ya samawati" },
+  "roles": { "owner": "Mmiliki", "view": "Anaweza kuona", "comment": "Anaweza kutoa maoni", "edit": "Anaweza kuhariri" },
+  "parts": { "script": "mswada", "shots": "orodha ya picha", "frames": "ubao wa hadithi" },
+  "tabs": { "label": "Sehemu za mradi", "idea": "Wazo", "script": "Mswada", "shots": "Picha", "storyboard": "Ubao wa hadithi" },
+  "save": {
+    "saved": "Imehifadhiwa", "saving": "Inahifadhi", "retrying": "Bado haijahifadhiwa, inajaribu tena",
+    "failed": "Haijahifadhiwa", "conflict": "Imebadilishwa na mtu mwingine"
+  },
+  "people": { "label": "Watu kwenye mradi huu", "here": "@{{user}} yupo hapa sasa {{part}}" },
+  "project": {
+    "titleLabel": "Kichwa", "stage": "Hatua", "kind": "Aina", "color": "Alama", "share": "Shiriki",
+    "comments": "Maoni", "more": "Zaidi", "versions": "Matoleo", "teleprompter": "Teleprompter",
+    "record": "Rekodi kwa mswada huu", "upload": "Pakia video hii", "goLive": "Anza mubashara",
+    "delete": "Futa mradi",
+    "deleteConfirm": "Futa \"{{title}}\" pamoja na mswada, picha, ubao wa hadithi na maoni yake? Hili haliwezi kutenduliwa.",
+    "deleted": "Mradi umefutwa",
+    "leave": "Ondoka kwenye mradi",
+    "leaveConfirm": "Uondoke kwenye mradi huu? Unaweza kurudi tu mmiliki akikuongeza tena.",
+    "notFound": "Mradi huu haupo hapa",
+    "notFoundSub": "Umefutwa, au haukushirikiwa nawe.",
+    "canView": "Unaweza kusoma mradi huu wa @{{owner}}, lakini huwezi kuubadilisha.",
+    "canComment": "Unaweza kutoa maoni kwenye mradi huu wa @{{owner}}, lakini huwezi kuubadilisha."
+  },
+  "conflict": {
+    "title": "Mtu amebadilisha {{part}} ulipokuwa ukiandika",
+    "titleBy": "@{{user}} amebadilisha {{part}} ulipokuwa ukiandika",
+    "body": "Maandishi yako bado yapo. Pakia toleo lao kuona mabadiliko, au baki na lako ili kulihifadhi juu yake.",
+    "theirs": "Pakia lao",
+    "mine": "Baki na langu"
+  },
+  "actions": {
+    "add": "Ongeza", "delete": "Futa", "up": "Sogeza juu", "down": "Sogeza chini",
+    "earlier": "Sogeza mbele", "later": "Sogeza nyuma", "drag": "Buruta ili kusogeza"
+  },
+  "idea": {
+    "hook": "Kivutio",
+    "hookHint": "Sekunde za kwanza: kwa nini watu waendelee kutazama?",
+    "hookPlaceholder": "Nini kinamfanya mtu aache kusogeza?",
+    "titles": "Mawazo ya kichwa",
+    "titlesHint": "Andika machache. Utakalochagua litakuwa kichwa unapopakia.",
+    "titleIdea": "Wazo la kichwa",
+    "pickTitle": "Tumia kichwa hiki",
+    "addTitle": "Wazo jingine la kichwa",
+    "notes": "Maelezo",
+    "notesPlaceholder": "Utafiti, ukweli, watu wa kuuliza, kile wengine walichokwisha kutengeneza",
+    "score": "Ni zuri kiasi gani?",
+    "scoreN": "{{n}} kati ya 5",
+    "scoreHint": "Pima mawazo yako ili uone bora kwanza.",
+    "tags": "Lebo",
+    "tagsPlaceholder": "Andika lebo kisha bonyeza Enter",
+    "tagsHint": "Hutumika kama lebo za video unapopakia.",
+    "addTag": "Ongeza lebo",
+    "removeTag": "Ondoa #{{tag}}",
+    "tagInvalid": "Lebo ni herufi, nambari na vistari, hadi herufi 32.",
+    "links": "Marejeo",
+    "linksHint": "Video, makala na picha za kutazama. Video za 3Speak hufunguka hapa hapa.",
+    "linkUrl": "Bandika kiungo",
+    "linkNote": "Ni cha nini",
+    "linkInvalid": "Hicho si kiungo cha wavuti.",
+    "videoBy": "Video ya 3Speak ya @{{author}}"
+  },
+  "script": {
+    "format": "Mpangilio", "single": "Rahisi", "av": "Safu mbili", "picture": "Picha", "words": "Maneno",
+    "wpm": "Kasi ya kuongea kwa maneno kwa dakika", "wpmUnit": "maneno/dakika",
+    "stats": "Maneno {{words}}, takriban {{time}}", "wordsN": "Maneno {{n}}",
+    "startsAt": "Inaanza saa, kwa kasi yako ya kuongea", "kind": "Aina ya kipande",
+    "blockTitle": "Kichwa (si lazima)", "chapterTitle": "Kichwa cha sura", "blockN": "{{kind}} {{n}}",
+    "insertBelow": "Ongeza kipande chini", "deleteConfirm": "Futa kipande hiki na maandishi yake?",
+    "emptyTitle": "Bado hakuna mswada",
+    "empty": "Anza na muundo wa kawaida wa video, au andika kipande kwa kipande.",
+    "template": "Anza na kiolezo", "addSection": "Ongeza sehemu",
+    "picturePlaceholder": "Kinachoonekana: picha za ziada, skrini, michoro",
+    "wordsPlaceholder": "Kinachosemwa",
+    "chapters": "Sura",
+    "chaptersHint": "Kutoka kwa vichwa vya sehemu zako, kwa kasi yako ya kuongea. Huingia kwenye maelezo unapopakia.",
+    "placeholders": {
+      "hook": "Sentensi ya kwanza. Wafanye wabaki.",
+      "intro": "Wewe ni nani na video hii inawapa nini",
+      "section": "Unasema nini katika sehemu hii",
+      "cta": "Wafanye nini sasa: kufuata, kutoa maoni, kutazama inayofuata",
+      "outro": "Unaagaje",
+      "note": "Kumbukumbu yako, haisomwi kwa sauti"
+    }
+  },
+  "blockKinds": { "hook": "Kivutio", "intro": "Utangulizi", "section": "Sehemu", "cta": "Mwito wa kuchukua hatua", "outro": "Hitimisho", "note": "Kumbukumbu" },
+  "shots": {
+    "done": "Imekamilika", "block": "Sehemu ya mswada", "size": "Ukubwa", "angle": "Pembe", "move": "Mwendo",
+    "lens": "Lenzi", "location": "Mahali", "locationPlaceholder": "Meza, jikoni, nje",
+    "desc": "Kinachoonekana", "descPlaceholder": "Kinachoonekana kwenye picha hii",
+    "notes": "Maelezo", "notesPlaceholder": "Mwanga, vifaa, sauti", "yes": "ndiyo", "any": "-",
+    "noBlock": "Haihusiani na sehemu", "filter": "Onyesha", "allBlocks": "Sehemu zote",
+    "fromScript": "Tengeneza picha kutoka kwa mswada", "add": "Ongeza picha", "csv": "CSV",
+    "progress": "{{done}} kati ya {{n}} zimekamilika", "emptyTitle": "Bado hakuna picha",
+    "empty": "Orodhesha kila picha ya kamera unayohitaji, kisha weka alama unaporekodi.",
+    "sizes": {
+      "ews": "Pana sana", "ws": "Pana", "fs": "Mwili mzima", "ms": "Ya kati", "mcu": "Karibu kiasi",
+      "cu": "Karibu", "ecu": "Karibu sana", "insert": "Kipande maalum"
+    },
+    "angles": {
+      "eye": "Usawa wa macho", "high": "Kutoka juu", "low": "Kutoka chini", "overhead": "Juu kabisa",
+      "dutch": "Iliyoinama", "pov": "Mtazamo wa mhusika", "ots": "Juu ya bega"
+    },
+    "moves": {
+      "static": "Tuli", "pan": "Kugeuka kando", "tilt": "Kuinama", "push": "Kusogea karibu", "pull": "Kusogea mbali",
+      "track": "Kufuatilia", "handheld": "Mkononi", "gimbal": "Gimbal", "drone": "Droni", "zoom": "Kukuza"
+    }
+  },
+  "board": {
+    "fromShots": "Fremu moja kwa kila picha", "stats": "Fremu {{n}}, {{time}}", "play": "Cheza",
+    "playerTitle": "Ubao wa hadithi", "previous": "Fremu iliyotangulia", "next": "Fremu inayofuata",
+    "add": "Ongeza fremu", "dropHint": "Dondosha au bandika picha", "pick": "Picha",
+    "replace": "Badilisha", "removeImage": "Ondoa picha", "duration": "Inaonekana kwa muda gani",
+    "seconds": "s", "caption": "Kinachotokea", "captionPlaceholder": "Kinachotokea kwenye fremu hii",
+    "dialogue": "Kinachosemwa", "dialoguePlaceholder": "Kinachosemwa (si lazima)",
+    "shot": "Picha ya kamera", "noShot": "Hakuna picha", "shotN": "Picha {{n}}",
+    "deleteConfirm": "Futa fremu hii?", "notImage": "Faili hiyo si picha.",
+    "tooBig": "Picha hiyo ni kubwa mno (MB 20 zaidi).",
+    "uploadFailed": "Picha haikuweza kupakiwa. Jaribu tena.",
+    "emptyTitle": "Bado hakuna ubao wa hadithi",
+    "empty": "Chora kila wakati wa video: picha, kinachotokea na kinachosemwa. Kisha icheze uone mtiririko."
+  },
+  "prompter": {
+    "title": "Teleprompter", "start": "Anza", "pause": "Sitisha", "speed": "Kasi", "slower": "Polepole",
+    "faster": "Haraka", "size": "Ukubwa wa maandishi", "smaller": "Maandishi madogo", "bigger": "Maandishi makubwa",
+    "mirror": "Kioo",
+    "keys": "Nafasi huanza na kusitisha, juu na chini hubadilisha kasi, + na - ukubwa, Esc hufunga."
+  },
+  "share": {
+    "title": "Shiriki mradi huu", "name": "Jina la Hive", "namePlaceholder": "jina la hive",
+    "role": "Wanachoweza kufanya", "roleOf": "@{{user}} anachoweza kufanya", "add": "Ongeza", "you": "wewe",
+    "remove": "Ondoa @{{user}}", "empty": "Ni wewe tu unayeona mradi huu.",
+    "badName": "Andika jina la akaunti ya Hive.", "isOwner": "Huyo ndiye mmiliki.",
+    "noAccount": "Hakuna akaunti ya Hive yenye jina hilo.",
+    "full": "Mradi unaweza kushirikiwa na watu {{n}} zaidi.",
+    "failed": "Haikufaulu. Jaribu tena.",
+    "about": {
+      "view": "anasoma kila kitu.",
+      "comment": "anasoma kila kitu na kuacha maoni.",
+      "edit": "anabadilisha wazo, mswada, picha na ubao wa hadithi."
+    }
+  },
+  "comments": {
+    "title": "Maoni", "filter": "Onyesha", "open": "Wazi", "resolved": "Yametatuliwa", "all": "Yote",
+    "add": "Ongeza maoni", "openN": "Maoni {{n}} yaliyo wazi", "placeholder": "Andika maoni",
+    "send": "Tuma", "resolve": "Tatua", "reopen": "Fungua tena", "resolvedBy": "Imetatuliwa na @{{user}}",
+    "deleteConfirm": "Futa maoni haya?", "none": "Hakuna maoni hapa",
+    "noneResolved": "Bado hakuna kilichotatuliwa",
+    "noneSub": "Uliza swali au pendekeza badiliko. Kila mtu kwenye mradi analiona.",
+    "full": "Mradi huu una maoni mengi mno. Futa kwanza baadhi yaliyotatuliwa.",
+    "failed": "Haikufaulu. Jaribu tena.",
+    "onProject": "Wazo", "onBlock": "Mswada: {{name}}", "onShot": "Picha {{n}}", "onFrame": "Fremu {{n}}",
+    "gone": "Kitu kilichofutwa"
+  },
+  "versions": {
+    "title": "Matoleo", "sub": "Hali za awali za mswada", "label": "Jina la toleo hili",
+    "labelPlaceholder": "Lipe jina, kama \"rasimu ya kwanza\"", "save": "Hifadhi toleo hili",
+    "auto": "Imehifadhiwa kiotomatiki", "byWhen": "@{{user}}, {{when}}", "none": "Bado hakuna matoleo",
+    "noneSub": "Mtu anapoandika, toleo hujihifadhi kila dakika 15. Lipe toleo jina ili ulipate tena.",
+    "restore": "Rejesha toleo hili",
+    "restoreConfirm": "Rudisha maandishi ya toleo hili kuwa mswada? Maandishi ya sasa yatabaki kwenye matoleo.",
+    "restored": "Toleo limerejeshwa", "emptyVersion": "Toleo hili lilikuwa tupu.",
+    "failed": "Matoleo hayakuweza kupakiwa."
+  },
+  "print": { "action": "Chapisha", "script": "Mswada", "shots": "Orodha ya picha", "storyboard": "Ubao wa hadithi" },
+  "errors": {
+    "load": "Miradi yako haikuweza kupakiwa.",
+    "session": "Hatukuweza kuthibitisha kuwa ni wewe. Thibitisha ili kufungua miradi yako.",
+    "create": "Wazo halikuweza kuhifadhiwa. Jaribu tena.",
+    "limitProjects": "Una miradi {{n}}. Futa baadhi kabla ya kuongeza mingine.",
+    "move": "Haikuweza kuhamishwa. Jaribu tena.",
+    "save": "Badiliko lako la mwisho halijahifadhiwa.",
+    "limit": "Hii ni zaidi ya kile mradi unaweza kubeba.",
+    "forbidden": "Huwezi tena kubadilisha mradi huu.",
+    "delete": "Mradi haukuweza kufutwa.",
+    "leave": "Hukuweza kuondoka kwenye mradi. Jaribu tena.",
+    "tooMany": "Ni mengi mno kwa wakati mmoja. Subiri dakika moja kisha ujaribu tena."
+  }
+}

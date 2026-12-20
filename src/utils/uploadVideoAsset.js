@@ -226,9 +226,8 @@ function describeHostFailures(path, failures) {
  * POST to the first embed host that accepts it.
  *
  * These are DATABASE writes, and every embed host shares the same MongoDB — so a
- * call only has to reach ONE host, and picking the "least busy" one (which is
- * what pickEmbedEndpoint optimises for, correctly, for uploads) is meaningless
- * here. Worse, the hosts are deployed independently and run different builds, so
+ * call only has to reach ONE host, and picking the fastest one (which is what
+ * pickEmbedEndpoint does, correctly, for uploads) gains nothing here. Worse, the hosts are deployed independently and run different builds, so
  * a load-balanced pick can land on one that predates the route. A 404/501 means
  * "this host is too old", not "the video doesn't exist" — try the next.
  */

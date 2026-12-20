@@ -1,0 +1,231 @@
+{
+  "title": "대본",
+  "sub": "영상을 계획하세요. 아이디어, 대본, 촬영 목록, 스토리보드를 혼자서 또는 다른 사람과 함께.",
+  "untitled": "제목 없음",
+  "menu": { "heading": "계획", "label": "대본", "sub": "아이디어, 대본, 촬영 목록, 스토리보드" },
+  "signedOut": {
+    "title": "로그인하고 영상을 계획하세요",
+    "body": "아이디어와 대본은 내 계정에 보관되며, 공유한 사람만 볼 수 있습니다.",
+    "action": "로그인",
+    "confirm": "본인 확인"
+  },
+  "intro": {
+    "title": "대본 사용법",
+    "ideaTitle": "모든 아이디어 보관",
+    "idea": "아이디어를 입력하고 Enter를 누르세요. 훅, 제목 아이디어, 메모, 태그, 링크는 생길 때 추가하면 됩니다.",
+    "scriptTitle": "대본 쓰기",
+    "script": "훅, 인트로, 섹션, 행동 유도. 내 말하기 속도로 길이를 계산하고 섹션으로 챕터를 만듭니다.",
+    "boardTitle": "촬영 계획",
+    "board": "촬영하면서 체크할 촬영 목록과 재생할 수 있는 스토리보드. 그다음 프롬프터로 녹화하고 업로드하세요."
+  },
+  "home": {
+    "capture": "새 아이디어: 제목을 입력하고 Enter",
+    "captureLabel": "새 아이디어",
+    "add": "아이디어 추가",
+    "created": "아이디어를 저장했습니다",
+    "viewLabel": "보기",
+    "board": "보드",
+    "list": "목록",
+    "search": "제목과 태그 검색",
+    "showDropped": "보류",
+    "tags": "태그로 거르기",
+    "stageLabel": "단계",
+    "dropHere": "아이디어를 여기로 끌어오세요",
+    "stageEmpty": "이 단계에는 아직 아무것도 없습니다.",
+    "emptyTitle": "아직 아이디어가 없습니다",
+    "empty": "위에 첫 아이디어를 입력하세요. 보드에 아이디어로 시작해서, 영상이 되어 가는 대로 옮기면 됩니다.",
+    "shared": "나와 공유됨"
+  },
+  "list": { "title": "제목", "stage": "단계", "length": "길이", "shots": "샷", "frames": "컷", "updated": "수정" },
+  "card": {
+    "words": "{{n}}단어",
+    "shots": "샷 {{n}}개 중 {{done}}개 완료",
+    "frames": "스토리보드 컷 {{n}}개",
+    "comments": "열린 댓글 {{n}}개",
+    "move": "옮기기 또는 열기",
+    "moveTitle": "옮길 곳",
+    "open": "열기"
+  },
+  "stages": {
+    "idea": "아이디어", "research": "조사", "script": "대본", "ready": "촬영 준비 완료",
+    "filming": "촬영", "editing": "편집", "published": "게시됨", "dropped": "보류"
+  },
+  "kinds": { "video": "동영상", "short": "쇼츠", "audio": "오디오", "live": "라이브" },
+  "colors": { "none": "라벨 없음", "red": "빨간 라벨", "cyan": "청록 라벨" },
+  "roles": { "owner": "소유자", "view": "보기 가능", "comment": "댓글 가능", "edit": "편집 가능" },
+  "parts": { "script": "대본", "shots": "촬영 목록", "frames": "스토리보드" },
+  "tabs": { "label": "프로젝트 구성", "idea": "아이디어", "script": "대본", "shots": "샷", "storyboard": "스토리보드" },
+  "save": {
+    "saved": "저장됨", "saving": "저장 중", "retrying": "아직 저장되지 않음, 다시 시도 중",
+    "failed": "저장되지 않음", "conflict": "다른 사람이 변경함"
+  },
+  "people": { "label": "이 프로젝트의 사람들", "here": "@{{user}} 님이 지금 여기 있습니다 {{part}}" },
+  "project": {
+    "titleLabel": "제목", "stage": "단계", "kind": "종류", "color": "라벨", "share": "공유",
+    "comments": "댓글", "more": "더보기", "versions": "버전", "teleprompter": "프롬프터",
+    "record": "이 대본으로 녹화", "upload": "이 영상 업로드", "goLive": "라이브 시작",
+    "delete": "프로젝트 삭제",
+    "deleteConfirm": "\"{{title}}\"을(를) 대본, 샷, 스토리보드, 댓글과 함께 삭제할까요? 되돌릴 수 없습니다.",
+    "deleted": "프로젝트를 삭제했습니다",
+    "leave": "프로젝트 나가기",
+    "leaveConfirm": "이 프로젝트에서 나갈까요? 소유자가 다시 추가해야만 돌아올 수 있습니다.",
+    "notFound": "이 프로젝트가 없습니다",
+    "notFoundSub": "삭제되었거나 나와 공유되지 않았습니다.",
+    "canView": "@{{owner}} 님의 이 프로젝트를 읽을 수는 있지만 바꿀 수는 없습니다.",
+    "canComment": "@{{owner}} 님의 이 프로젝트에 댓글을 달 수는 있지만 바꿀 수는 없습니다."
+  },
+  "conflict": {
+    "title": "입력하는 동안 누군가 {{part}}을(를) 변경했습니다",
+    "titleBy": "입력하는 동안 @{{user}} 님이 {{part}}을(를) 변경했습니다",
+    "body": "내 글은 그대로 있습니다. 상대 버전을 불러와 변경 사항을 보거나, 내 버전을 유지해 덮어쓰세요.",
+    "theirs": "상대 버전 불러오기",
+    "mine": "내 버전 유지"
+  },
+  "actions": {
+    "add": "추가", "delete": "삭제", "up": "위로", "down": "아래로",
+    "earlier": "앞으로", "later": "뒤로", "drag": "끌어서 이동"
+  },
+  "idea": {
+    "hook": "훅",
+    "hookHint": "처음 몇 초: 사람들이 왜 계속 봐야 할까요?",
+    "hookPlaceholder": "무엇이 스크롤을 멈추게 할까요?",
+    "titles": "제목 아이디어",
+    "titlesHint": "몇 개 적어 보세요. 고른 것이 업로드할 때 제목이 됩니다.",
+    "titleIdea": "제목 아이디어",
+    "pickTitle": "이 제목 사용",
+    "addTitle": "다른 제목 아이디어",
+    "notes": "메모",
+    "notesPlaceholder": "조사, 사실, 물어볼 사람, 다른 사람들이 이미 만든 것",
+    "score": "얼마나 좋은가요?",
+    "scoreN": "5점 중 {{n}}점",
+    "scoreHint": "아이디어에 점수를 매기면 좋은 것부터 볼 수 있습니다.",
+    "tags": "태그",
+    "tagsPlaceholder": "태그를 입력하고 Enter",
+    "tagsHint": "업로드할 때 영상의 태그가 됩니다.",
+    "addTag": "태그 추가",
+    "removeTag": "#{{tag}} 제거",
+    "tagInvalid": "태그는 영문자, 숫자, 하이픈으로 32자까지입니다.",
+    "links": "참고 자료",
+    "linksHint": "볼 만한 영상, 글, 이미지. 3Speak 영상은 바로 여기서 열립니다.",
+    "linkUrl": "링크 붙여넣기",
+    "linkNote": "용도",
+    "linkInvalid": "웹 링크가 아닙니다.",
+    "videoBy": "@{{author}} 님의 3Speak 영상"
+  },
+  "script": {
+    "format": "레이아웃", "single": "단순", "av": "2단", "picture": "화면", "words": "대사",
+    "wpm": "분당 단어 수로 나타낸 말하기 속도", "wpmUnit": "단어/분",
+    "stats": "{{words}}단어, 약 {{time}}", "wordsN": "{{n}}단어",
+    "startsAt": "시작 위치 (내 말하기 속도 기준)", "kind": "블록 종류",
+    "blockTitle": "제목 (선택)", "chapterTitle": "챕터 제목", "blockN": "{{kind}} {{n}}",
+    "insertBelow": "아래에 블록 추가", "deleteConfirm": "이 블록과 글을 삭제할까요?",
+    "emptyTitle": "아직 대본이 없습니다",
+    "empty": "흔한 영상 구성으로 시작하거나 블록별로 써 보세요.",
+    "template": "템플릿으로 시작", "addSection": "섹션 추가",
+    "picturePlaceholder": "보이는 것: B롤, 화면, 그래픽",
+    "wordsPlaceholder": "말하는 내용",
+    "chapters": "챕터",
+    "chaptersHint": "섹션 제목에서, 내 말하기 속도로 만듭니다. 업로드할 때 설명에 들어갑니다.",
+    "placeholders": {
+      "hook": "첫 문장. 머무르게 하세요.",
+      "intro": "내가 누구이고 이 영상이 무엇을 주는지",
+      "section": "이 부분에서 하는 말",
+      "cta": "지금 할 일: 팔로우, 댓글, 다음 영상 보기",
+      "outro": "작별 인사",
+      "note": "나를 위한 메모, 읽지 않음"
+    }
+  },
+  "blockKinds": { "hook": "훅", "intro": "인트로", "section": "섹션", "cta": "행동 유도", "outro": "아웃트로", "note": "메모" },
+  "shots": {
+    "done": "완료", "block": "대본 부분", "size": "샷 크기", "angle": "앵글", "move": "카메라 움직임",
+    "lens": "렌즈", "location": "장소", "locationPlaceholder": "책상, 부엌, 야외",
+    "desc": "보이는 것", "descPlaceholder": "이 샷에서 보이는 것",
+    "notes": "메모", "notesPlaceholder": "조명, 소품, 소리", "yes": "예", "any": "-",
+    "noBlock": "부분 없음", "filter": "보기", "allBlocks": "모든 부분",
+    "fromScript": "대본으로 샷 만들기", "add": "샷 추가", "csv": "CSV",
+    "progress": "{{n}}개 중 {{done}}개 완료", "emptyTitle": "아직 샷이 없습니다",
+    "empty": "필요한 카메라 샷을 모두 적고 촬영하면서 체크하세요.",
+    "sizes": {
+      "ews": "익스트림 롱", "ws": "롱", "fs": "풀", "ms": "미디엄", "mcu": "미디엄 클로즈업",
+      "cu": "클로즈업", "ecu": "익스트림 클로즈업", "insert": "인서트"
+    },
+    "angles": {
+      "eye": "눈높이", "high": "하이 앵글", "low": "로우 앵글", "overhead": "오버헤드",
+      "dutch": "기울임", "pov": "시점", "ots": "어깨 너머"
+    },
+    "moves": {
+      "static": "고정", "pan": "팬", "tilt": "틸트", "push": "푸시 인", "pull": "풀 아웃",
+      "track": "트래킹", "handheld": "핸드헬드", "gimbal": "짐벌", "drone": "드론", "zoom": "줌"
+    }
+  },
+  "board": {
+    "fromShots": "샷마다 컷 하나", "stats": "{{n}}컷, {{time}}", "play": "재생",
+    "playerTitle": "스토리보드", "previous": "이전 컷", "next": "다음 컷",
+    "add": "컷 추가", "dropHint": "이미지를 끌어오거나 붙여넣기", "pick": "이미지",
+    "replace": "바꾸기", "removeImage": "이미지 제거", "duration": "보이는 시간",
+    "seconds": "초", "caption": "일어나는 일", "captionPlaceholder": "이 컷에서 일어나는 일",
+    "dialogue": "대사", "dialoguePlaceholder": "대사 (선택)",
+    "shot": "샷", "noShot": "샷 없음", "shotN": "샷 {{n}}",
+    "deleteConfirm": "이 컷을 삭제할까요?", "notImage": "이미지 파일이 아닙니다.",
+    "tooBig": "이미지가 너무 큽니다 (최대 20MB).",
+    "uploadFailed": "이미지를 업로드하지 못했습니다. 다시 시도하세요.",
+    "emptyTitle": "아직 스토리보드가 없습니다",
+    "empty": "영상의 순간마다 스케치하세요. 이미지, 일어나는 일, 대사. 그다음 재생해서 흐름을 확인하세요."
+  },
+  "prompter": {
+    "title": "프롬프터", "start": "시작", "pause": "일시정지", "speed": "속도", "slower": "느리게",
+    "faster": "빠르게", "size": "글자 크기", "smaller": "글자 작게", "bigger": "글자 크게",
+    "mirror": "좌우 반전",
+    "keys": "스페이스는 시작과 일시정지, 위아래는 속도, +와 -는 크기, Esc는 닫기입니다."
+  },
+  "share": {
+    "title": "이 프로젝트 공유", "name": "Hive 이름", "namePlaceholder": "hive 이름",
+    "role": "할 수 있는 일", "roleOf": "@{{user}} 님이 할 수 있는 일", "add": "추가", "you": "나",
+    "remove": "@{{user}} 제거", "empty": "이 프로젝트는 나만 볼 수 있습니다.",
+    "badName": "Hive 계정 이름을 입력하세요.", "isOwner": "소유자입니다.",
+    "noAccount": "그 이름의 Hive 계정이 없습니다.",
+    "full": "프로젝트는 최대 {{n}}명과 공유할 수 있습니다.",
+    "failed": "실패했습니다. 다시 시도하세요.",
+    "about": {
+      "view": "모든 것을 읽습니다.",
+      "comment": "모든 것을 읽고 댓글을 남깁니다.",
+      "edit": "아이디어, 대본, 샷, 스토리보드를 바꿉니다."
+    }
+  },
+  "comments": {
+    "title": "댓글", "filter": "보기", "open": "열림", "resolved": "해결됨", "all": "전체",
+    "add": "댓글 추가", "openN": "열린 댓글 {{n}}개", "placeholder": "댓글 쓰기",
+    "send": "보내기", "resolve": "해결", "reopen": "다시 열기", "resolvedBy": "@{{user}} 님이 해결함",
+    "deleteConfirm": "이 댓글을 삭제할까요?", "none": "댓글이 없습니다",
+    "noneResolved": "아직 해결된 것이 없습니다",
+    "noneSub": "질문하거나 변경을 제안하세요. 프로젝트의 모두가 볼 수 있습니다.",
+    "full": "이 프로젝트에 댓글이 너무 많습니다. 해결된 댓글 몇 개를 먼저 삭제하세요.",
+    "failed": "실패했습니다. 다시 시도하세요.",
+    "onProject": "아이디어", "onBlock": "대본: {{name}}", "onShot": "샷 {{n}}", "onFrame": "컷 {{n}}",
+    "gone": "삭제된 항목"
+  },
+  "versions": {
+    "title": "버전", "sub": "대본의 이전 상태", "label": "이 버전의 이름",
+    "labelPlaceholder": "\"초안\"처럼 이름 붙이기", "save": "이 버전 저장",
+    "auto": "자동 저장됨", "byWhen": "@{{user}}, {{when}}", "none": "아직 버전이 없습니다",
+    "noneSub": "누군가 쓰는 동안 15분마다 버전이 자동으로 저장됩니다. 이름을 붙이면 나중에 찾기 쉽습니다.",
+    "restore": "이 버전으로 복원",
+    "restoreConfirm": "이 버전의 글을 대본으로 되돌릴까요? 지금 글은 버전에 남습니다.",
+    "restored": "버전을 복원했습니다", "emptyVersion": "이 버전은 비어 있었습니다.",
+    "failed": "버전을 불러오지 못했습니다."
+  },
+  "print": { "action": "인쇄", "script": "대본", "shots": "촬영 목록", "storyboard": "스토리보드" },
+  "errors": {
+    "load": "프로젝트를 불러오지 못했습니다.",
+    "session": "본인임을 확인하지 못했습니다. 확인하면 프로젝트가 열립니다.",
+    "create": "아이디어를 저장하지 못했습니다. 다시 시도하세요.",
+    "limitProjects": "프로젝트가 {{n}}개 있습니다. 더 추가하기 전에 몇 개를 삭제하세요.",
+    "move": "옮기지 못했습니다. 다시 시도하세요.",
+    "save": "마지막 변경이 저장되지 않았습니다.",
+    "limit": "프로젝트 하나에 담을 수 있는 양을 넘었습니다.",
+    "forbidden": "더 이상 이 프로젝트를 바꿀 수 없습니다.",
+    "delete": "프로젝트를 삭제하지 못했습니다.",
+    "leave": "프로젝트에서 나가지 못했습니다. 다시 시도하세요.",
+    "tooMany": "한 번에 너무 많았습니다. 1분 기다린 뒤 다시 시도하세요."
+  }
+}

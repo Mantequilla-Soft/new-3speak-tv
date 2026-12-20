@@ -103,6 +103,17 @@ async function uploadTo3Speak(file) {
 }
 
 /**
+ * Upload straight to the 3Speak image server (images.3speak.tv), never to
+ * images.hive.blog: for pictures that are not a post's cover, like Scripts
+ * storyboard frames, which must not use up @threespeak's weekly hive.blog quota.
+ * @param {Blob|File} file
+ * @returns {Promise<string>} The public URL
+ */
+export function uploadStaticImage(file) {
+  return uploadTo3Speak(file);
+}
+
+/**
  * Upload a thumbnail/cover image. Primary path is the @threespeak backend (signs
  * the hive.blog challenge server-side — works for every login). Falls back to the
  * user-signed hive.blog path (when a username is given and not preferStatic) and

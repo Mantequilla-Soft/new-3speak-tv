@@ -14,6 +14,7 @@ import DialogShell from '../modal/DialogShell';
 import { Button, Icon, IconButton, StatusPill } from '../v2/ui';
 import { useTranslation } from 'react-i18next';
 import { t as i18nT } from '../../i18n';
+import { scriptFromState } from '../../lib/scriptsHandoff';
 
 // Every toast from this module is headed "Upload"; the message becomes the
 // line under it. See utils/toast.js.
@@ -186,7 +187,8 @@ function EmbedCameraRecord() {
   const shortsCap = fromStories ? shortsMaxDurationSec(isPro) : Infinity;
 
   const [phase, setPhase] = useState('script'); // script → setup → recording → review
-  const [script, setScript] = useState('');
+  // "Record with this script" (Scripts) hands its words over in the router state.
+  const [script, setScript] = useState(() => scriptFromState(location.state));
   const [settings, setSettings] = useState(() => loadJson(SETTINGS_KEY, { ...DEFAULT_SETTINGS }));
   // Languages the STT server actually has models for (from its /healthz). Empty
   // until fetched / when no STT server is configured.

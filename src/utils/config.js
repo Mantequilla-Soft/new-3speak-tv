@@ -184,7 +184,7 @@ const EMBED_API_KEY = import.meta.env.VITE_EMBED_API_KEY || '';
 
 // Pool of embed-upload server BASE hosts (no trailing /uploads), e.g.
 // "https://embed2.3speak.tv,https://embed3.3speak.tv". The uploader picks the
-// least-busy reachable one per upload (see utils/embedEndpoints.js). Leave unset
+// fastest one that is not full per upload (see utils/embedEndpoints.js). Leave unset
 // to use the single EMBED_API_URL host. Each host must share the same MongoDB +
 // EMBED_API_KEY so any can serve the post-upload /video/* writes.
 const parseHosts = (v) => (v ? v.split(/[\s,]+/) : [])

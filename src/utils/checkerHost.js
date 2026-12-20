@@ -14,7 +14,9 @@
 // to the chosen instance, at request time. Media elements (<audio src>, <img>) keep
 // the URL they were given and so stay on the primary, which serves everything,
 // except podcast covers: their tokens are signed per instance (lib/podcasts.js artUrl).
-// Points calls (/points/...) always stay on the primary too: staysOnPrimary().
+// Points calls (/points/...) and Scripts (/scripts/...) always stay on the primary
+// too: staysOnPrimary(). Scripts runs only where it was deployed first, and its
+// projects are private writes, never a feed worth racing for.
 //
 // Failover: a network error from the chosen instance benches it for BENCH_MS and
 // moves to the next one in the ranking (the primary last). A GET / HEAD, or one of
@@ -82,7 +84,7 @@ export function getCheckerOrigin() {
 // other instances answered spends with 503 "not sent" (2026-12), so a viewer routed
 // to them could not send or spend points at all. Reads go along: the balance shown
 // right after a spend then comes from the same instance that made it.
-const PRIMARY_ONLY_PATH = /^\/points(\/|$)/;
+const PRIMARY_ONLY_PATH = /^\/(?:points|scripts)(\/|$)/;
 export function staysOnPrimary(url) {
   try { return PRIMARY_ONLY_PATH.test(new URL(String(url)).pathname); } catch { return false; }
 }
