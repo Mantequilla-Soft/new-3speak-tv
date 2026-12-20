@@ -1487,7 +1487,7 @@ export function EmbedUploadProvider({ children }) {
     return { embedUrl: res.embed_url, deferral };
   }, [user, fromStories, gated, gatedAllowlist, gatedPublicAt, videoFile, videoDuration, postForm, limitErrorFrom, t]);
 
-  // Upload with automatic fallback. Primary path is TUS on the least-busy host;
+  // Upload with automatic fallback. Primary path is TUS on the fastest host that is not full;
   // if the user forced the reliable path (checkbox) or PATCH was already detected
   // blocked this session, go straight to the chunked fallback. If TUS trips the
   // PATCH-blocked watchdog mid-attempt, switch to chunked and remember it for the
@@ -1592,7 +1592,7 @@ export function EmbedUploadProvider({ children }) {
         // Stale-client guard: if a newer build is deployed, force-reload onto it
         // BEFORE any upload starts, so nobody uploads on cached/retired code.
         if (await reloadIfStale()) return { embedUrl: '', deferral: null };   // page is reloading — bail out
-        // TUS on the least-busy host, auto-falling back to chunked if PATCH is blocked.
+        // TUS on the fastest host that is not full, auto-falling back to chunked if PATCH is blocked.
         const { embedUrl: url, deferral } = await runUploadWithFallback('');
         if (!url) throw new Error(t('upload.errors.noEmbedUrl'));
         if (superseded()) return { embedUrl: url, deferral };

@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.314',
+    category: 'upload',
+    date: '2026-12-20',
+    summary: 'Video uploads now go to the 3Speak upload server that answers fastest for you, instead of a random one.',
+  },
+  {
     version: '2.0.312',
     category: 'upload',
     date: '2026-12-20',
