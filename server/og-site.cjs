@@ -180,7 +180,7 @@ ${trending
   <meta property="og:site_name" content="3Speak" />
   <meta property="og:title" content="${escapeHtml(PAGE_TITLE)}" />
   <meta property="og:description" content="${escapeHtml(PAGE_DESC)}" />
-  <meta property="og:image" content="${escapeHtml(`${BASE_URL}/og-image.jpg`)}" />
+  <meta property="og:image" content="${escapeHtml(path === '/about' ? `${origin}/og/about.jpg` : `${BASE_URL}/og-image.jpg`)}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="${canonical}" />

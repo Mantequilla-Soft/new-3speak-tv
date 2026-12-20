@@ -21,6 +21,14 @@
 //   GET /api/og-card/episode/<feedId>_<hash>.jpg      one of its episodes: cover, title, show
 //   GET /api/og-card/short/<owner>/<asset>.jpg        a short: its thumbnail (portrait), title, whose
 //
+// And since 2026-12-20, for the pages that had none:
+//
+//   GET /api/og-card/galaxy/<account>.jpg         someone's Hive galaxy: their picture and name
+//   GET /api/og-card/wallet/<account>.jpg         someone's wallet: the same, "Wallet of @..."
+//   GET /api/og-card/sound/<sound id>.jpg         a Shorts sound: the original's thumbnail, title, whose
+//   GET /api/og-card/post/<author>/<permlink>.jpg a text post: its first picture (square), title, whose
+//   GET /api/og-card/topic/<slug>.jpg             one of the video index's topics, its glyph in the frame
+//
 // Files live in data/og-cards/<kind>/<id>.jpg (OG_CARD_DIR to move them):
 //   - communities: every Hive community is drawn by the weekly sync below; one
 //     that is new since then is drawn on its first request.
@@ -50,13 +58,14 @@ const { videoTitle } = require('./og-text.cjs')
 const W = 1200
 const H = 630
 const CARD_DIR = process.env.OG_CARD_DIR || path.join(__dirname, 'data', 'og-cards')
-const KINDS = new Set(['community', 'user', 'badge', 'tag', 'invite', 'stream', 'playlist', 'audio', 'podcast', 'episode', 'short'])
+const KINDS = new Set(['community', 'user', 'badge', 'tag', 'invite', 'stream', 'playlist', 'audio', 'podcast', 'episode', 'short',
+  'galaxy', 'wallet', 'sound', 'post', 'topic'])
 // Kinds whose cards the weekly sync draws again (communities are listed from
 // Hive instead). A stream's room is gone once it ends, so its card is only
-// kept for STREAM_KEEP_MS; a tag card never changes.
-const REDRAWN = ['user', 'badge', 'invite', 'playlist', 'audio', 'short']
+// kept for STREAM_KEEP_MS; a tag or topic card never changes.
+const REDRAWN = ['user', 'badge', 'invite', 'playlist', 'audio', 'short', 'galaxy', 'wallet', 'sound', 'post']
 // Kinds whose id is `<account>/<permlink>`, kept as <account>/<permlink>.jpg.
-const NESTED = new Set(['audio', 'short'])
+const NESTED = new Set(['audio', 'short', 'post'])
 const STREAM_KEEP_MS = 14 * 24 * 60 * 60 * 1000
 // Outside podcasts are not ours to keep: their cards go 30 days after they were
 // drawn (the hourly check and the route both see to it), and the next share of
@@ -77,6 +86,26 @@ const SHORT_ID_RE = AUDIO_ID_RE
 // episode `<feedId>:<16 base64url>`, kept as `<feedId>_<hash>` (no ':' in a URL path).
 const PODCAST_ID_RE = /^[0-9a-f]{24}$/
 const EPISODE_FILE_RE = /^[0-9a-f]{24}_[A-Za-z0-9_-]{16}$/
+// A Shorts sound (src/lib/sounds.js, the checker's utils/soundIds.js): a song of
+// the editor's library, a Short's own audio or another credited song. Ids past
+// MAX_FILE_ID get no card (a file name has 255 bytes at most); a post's
+// permlink is held to the same.
+const SOUND_ID_RE = /^(lib-[a-z0-9][a-z0-9-]{0,79}|short_[a-z][a-z0-9.-]{1,14}[a-z0-9]_[a-z0-9-]{1,255}|ext-[0-9a-f]{10})$/
+const MAX_FILE_ID = 200
+const POST_ID_RE = /^[a-z][a-z0-9.-]{2,15}\/[a-z0-9][a-z0-9-]{0,199}$/
+// The video index's topics (/topic/:slug), their English names (as og-lists.cjs
+// reads them) and a glyph each, in the spirit of the app's icons (src/lib/videoIndex.js).
+const INDEX_TOPICS = require('./index-topics.cjs')
+const TOPIC_NAMES = (() => {
+  try { return require('../src/locales/en/tags.json').labels || {} } catch (_) { return {} }
+})()
+const TOPIC_GLYPHS = {
+  gaming: '🎮', music: '🎵', vlog: '📹', lifestyle: '🧘', nature: '🌲', spirituality: '🕊️', education: '🎓',
+  travel: '✈️', technology: '💻', art: '🎨', 'film-tv': '🎬', food: '🍽️', sports: '⚽', cryptocurrency: '🪙',
+  comedy: '😄', news: '📰', 'story-time': '📖', pets: '🐾', politics: '🗳️', health: '❤️', 'diy-crafts': '🛠️',
+  fitness: '🏋️', science: '🔬', commercial: '🏪', business: '💼', finance: '💳', programming: '⌨️',
+  photography: '📷', gardening: '🌱',
+}
 // Where live rooms are looked up (the site's VITE_HANGOUTS_API_URLS servers).
 const HANGOUTS_APIS = (process.env.OG_CARD_HANGOUTS_APIS || 'https://live.3speak.tv')
   .split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean)
@@ -125,7 +154,7 @@ const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 130">
 // names the code, see mountOgCards.
 function validId(kind, id) {
   if (kind === 'community') return COMMUNITY_RE.test(id)
-  if (kind === 'user' || kind === 'badge' || kind === 'invite') return ACCOUNT_RE.test(id)
+  if (kind === 'user' || kind === 'badge' || kind === 'invite' || kind === 'galaxy' || kind === 'wallet') return ACCOUNT_RE.test(id)
   if (kind === 'tag') return TAG_RE.test(id)
   if (kind === 'stream') return ROOM_RE.test(id)
   if (kind === 'playlist') return PLAYLIST_ID_RE.test(id)
@@ -133,6 +162,9 @@ function validId(kind, id) {
   if (kind === 'short') return SHORT_ID_RE.test(id)
   if (kind === 'podcast') return PODCAST_ID_RE.test(id)
   if (kind === 'episode') return EPISODE_FILE_RE.test(id)
+  if (kind === 'sound') return id.length <= MAX_FILE_ID && SOUND_ID_RE.test(id)
+  if (kind === 'post') return POST_ID_RE.test(id)
+  if (kind === 'topic') return INDEX_TOPICS.includes(id)
   return false
 }
 
@@ -826,6 +858,70 @@ async function episodeText(ep, feed) {
   return { headline: head.headline, cjk: [...head.cjk, ...(show ? show.cjk : [])], subtitle }
 }
 
+/**
+ * What a page of someone's says (their Hive galaxy, their wallet): their name,
+ * then the page and the @handle. Exported for the tests.
+ */
+async function accountPageText(account, displayName, what) {
+  const { headline, cjk } = await profileText(account, displayName)
+  const subtitle = headline === `@${account}`
+    ? [[what, true], [' on 3Speak']]
+    : fitSubtitle([[what, true], [' of '], [`@${account}`, true]])
+  return { headline, cjk, subtitle }
+}
+
+/** What a topic card says: its name, and its glyph in the empty frame. Exported for the tests. */
+function topicText(slug) {
+  const name = TOPIC_NAMES[slug] || slug.split('-').map((w, i) => (i ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ')
+  return { headline: name, subtitle: [['Topic', true], [' on 3Speak']], cjk: [], initial: TOPIC_GLYPHS[slug] || '#' }
+}
+
+/** What a sound's card says: its title, whose (an account, else the artist). Exported for the tests. */
+async function soundText(sound) {
+  const by = sound.account ? { text: `@${sound.account}`, cjk: [] } : await subtitleName(sound.artist)
+  const head = await drawnOr(sound.title, 'Original sound')
+  return {
+    headline: head.headline,
+    cjk: [...head.cjk, ...(by ? by.cjk : [])],
+    subtitle: by ? fitSubtitle([['Sound', true], [' by '], [by.text, true]]) : [['Sound', true], [' on 3Speak']],
+  }
+}
+
+/** What a text post's card says: its title, whose. Exported for the tests. */
+async function postText(author, title) {
+  return { ...await drawnOr(title, `Post by @${author}`), subtitle: fitSubtitle([['Post', true], [' by '], [`@${author}`, true]]) }
+}
+
+/** A post's first picture, for the card: null for an NSFW, muted or hidden post. */
+function postPicture(post) {
+  let meta = post.json_metadata
+  if (typeof meta === 'string') { try { meta = JSON.parse(meta) } catch (_) { meta = {} } }
+  meta = meta && typeof meta === 'object' ? meta : {}
+  const tags = (Array.isArray(meta.tags) ? meta.tags : []).map((t) => String(t).toLowerCase())
+  if (tags.includes('nsfw') || (post.stats && (post.stats.hide || post.stats.gray))) return null
+  const first = Array.isArray(meta.image) ? meta.image.find((u) => typeof u === 'string' && /^https:\/\//i.test(u)) : null
+  if (!first) return null
+  try {
+    // Pictures on other hosts come through Hive's image proxy, as every Hive app shows them.
+    return PICTURE_HOSTS.has(new URL(first).hostname) ? first : `https://images.hive.blog/640x0/${first}`
+  } catch (_) {
+    return null
+  }
+}
+
+/** A post's text as one plain line (for a reply, which has no title). */
+function plainLine(body, n = 120) {
+  const t = String(body || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/[#*_~`>|]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+  return t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t
+}
+
 async function checkerJson(checkerUrl, p) {
   const res = await fetch(`${checkerUrl}${p}`, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
   if (res.status === 404) return null
@@ -981,6 +1077,45 @@ async function buildCard(kind, id, { checkerUrl, community } = {}) {
       if (!ep || !ep.title || ep.private) return null
       const cover = await fetchPodcastArt(checkerUrl, ep.art || (data.feed && data.feed.art))
       return renderCard({ ...await episodeText(ep, data.feed), avatar: cover, shape: 'square', initial: initialOf((data.feed && data.feed.title) || ep.title) })
+    }
+    case 'galaxy':
+    case 'wallet': {
+      const name = await liveProfile(checkerUrl, id)
+      if (name === null) return null
+      const text = await accountPageText(id, name, kind === 'galaxy' ? 'Hive galaxy' : 'Wallet')
+      return renderCard({ ...text, avatar: await fetchAvatar(id) })
+    }
+    case 'topic':
+      return renderCard({ ...topicText(id), avatar: null })
+    case 'sound': {
+      // 404 when the Short it comes from is not shown (hidden creator, gone).
+      const data = await checkerJson(checkerUrl, `/sounds/${encodeURIComponent(id)}?limit=1`)
+      const sound = data && data.sound
+      if (!sound) return null
+      // The Short it comes from: its thumbnail, unless it is NSFW.
+      const original = data.original
+      let thumb = null
+      if (original && original.thumbnail_url && original.owner && original.embed_permlink) {
+        const doc = await checkerJson(checkerUrl, `/videodetails/${encodeURIComponent(original.owner)}/${encodeURIComponent(original.embed_permlink)}`).catch(() => null)
+        if (doc && !doc.isNsfwContent) thumb = await fetchPicture(original.thumbnail_url, { portrait: true })
+      }
+      // No thumbnail: the creator's picture, or a note for a song.
+      const avatar = thumb || (sound.account && ACCOUNT_RE.test(sound.account) ? await fetchAvatar(sound.account) : null)
+      return renderCard({ ...await soundText(sound), avatar, shape: thumb ? 'portrait' : 'ring', initial: '🎵' })
+    }
+    case 'post': {
+      const [author, permlink] = id.split('/')
+      const post = await hiveCall('bridge.get_post', { author, permlink, observer: '' })
+      if (!post || !post.author) return null
+      if (await isBanned(checkerUrl, author)) return null
+      const title = String(post.title || '').trim() || plainLine(post.body)
+      const picture = postPicture(post)
+      const cover = picture ? await fetchPicture(picture) : null
+      return renderCard({
+        ...await postText(author, title),
+        avatar: cover || await fetchAvatar(author),
+        shape: cover ? 'square' : 'ring',
+      })
     }
     default:
       return null
@@ -1298,6 +1433,8 @@ function mountOgCards(app, { checkerUrl = 'https://checker.3speak.tv', resolveIn
   app.get('/api/og-card/audio/:author/:file', (req, res) => serve(req, res, 'audio', `${req.params.author}/${jpgName(req.params.file)}`))
   // A short by its embed asset: /api/og-card/short/<owner>/<asset>.jpg.
   app.get('/api/og-card/short/:author/:file', (req, res) => serve(req, res, 'short', `${req.params.author}/${jpgName(req.params.file)}`))
+  // A text post by its author and permlink.
+  app.get('/api/og-card/post/:author/:file', (req, res) => serve(req, res, 'post', `${req.params.author}/${jpgName(req.params.file)}`))
 
   if (process.env.OG_CARD_SYNC !== 'off') scheduleSync(call, { checkerUrl })
 }
@@ -1326,6 +1463,11 @@ module.exports = {
   shortText,
   podcastText,
   episodeText,
+  accountPageText,
+  topicText,
+  soundText,
+  postText,
+  postPicture,
   pruneExpired,
   fitSubtitle,
   prepareText,

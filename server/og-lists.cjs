@@ -353,6 +353,9 @@ module.exports = function createLists(h) {
     return buildPage({
       origin,
       path: `/topic/${slug}`,
+      // The topic's share image (og-cards.cjs): its name and glyph.
+      ogTitle: `${name} on 3speak.tv`,
+      card: { url: cardUrl(origin, 'topic', slug), alt: `${name} videos on 3Speak` },
       title: `${name} videos`,
       h1: `${name} videos`,
       description: `The newest ${name} videos on 3Speak, each with a short summary. 3Speak is ${ABOUT}.`,

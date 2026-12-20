@@ -252,3 +252,77 @@ describe('outside podcast cards', () => {
     expect(fs.existsSync(path.join(dir, 'podcast', `${feed}.jpg`))).toBe(true)
   }, 30000)
 })
+
+// 2026-12-20: cards for the pages that unfurled as the generic banner.
+describe('cards for galaxies, wallets, sounds, text posts and topics', () => {
+  it("someone's galaxy or wallet: their name, then the page and the @handle", async () => {
+    expect(await cards.accountPageText('alice', 'Alice Cook', 'Wallet')).toMatchObject({
+      headline: 'Alice Cook', subtitle: [['Wallet', true], [' of '], ['@alice', true]],
+    })
+    // No display name: the @handle is the headline, so the subtitle does not repeat it.
+    expect(await cards.accountPageText('alice', '', 'Hive galaxy')).toMatchObject({
+      headline: '@alice', subtitle: [['Hive galaxy', true], ON_3SPEAK],
+    })
+  })
+
+  it("a topic: its name as the app shows it, and its glyph in the frame", () => {
+    expect(cards.topicText('film-tv')).toMatchObject({ headline: 'Film & TV', subtitle: [['Topic', true], ON_3SPEAK], initial: '🎬' })
+    expect(cards.topicText('gaming').initial).toBe('🎮')
+  })
+
+  it('a sound: its title, and whose (an account, else the artist)', async () => {
+    expect(await cards.soundText({ title: 'Festive', account: 'alice', artist: '@alice' })).toMatchObject({
+      headline: 'Festive', subtitle: [['Sound', true], [' by '], ['@alice', true]],
+    })
+    expect((await cards.soundText({ title: 'Calm Piano', artist: 'Kevin MacLeod' })).subtitle)
+      .toEqual([['Sound', true], [' by '], ['Kevin MacLeod', true]])
+    expect(await cards.soundText({})).toMatchObject({ headline: 'Original sound', subtitle: [['Sound', true], ON_3SPEAK] })
+  })
+
+  it('a text post: its title, else whose post it is', async () => {
+    expect(await cards.postText('dave', 'Notes from the week')).toMatchObject({
+      headline: 'Notes from the week', subtitle: [['Post', true], [' by '], ['@dave', true]],
+    })
+    expect((await cards.postText('dave', '')).headline).toBe('Post by @dave')
+  })
+
+  it("a post's picture: its first image, through Hive's proxy when the host is not one we fetch", () => {
+    const post = (meta, stats = {}) => ({ json_metadata: meta, stats })
+    expect(cards.postPicture(post({ image: ['https://files.peakd.com/file/a.jpg'] }))).toBe('https://files.peakd.com/file/a.jpg')
+    expect(cards.postPicture(post(JSON.stringify({ image: ['https://images.ecency.com/DQm/b.png'] }))))
+      .toBe('https://images.hive.blog/640x0/https://images.ecency.com/DQm/b.png')
+    expect(cards.postPicture(post({ image: ['http://plain.example/c.jpg', 'https://files.peakd.com/d.jpg'] }))).toBe('https://files.peakd.com/d.jpg')
+  })
+
+  it('no picture for an NSFW, muted or hidden post, or one without images', () => {
+    const img = { image: ['https://files.peakd.com/file/a.jpg'] }
+    expect(cards.postPicture({ json_metadata: { ...img, tags: ['NSFW'] } })).toBe(null)
+    expect(cards.postPicture({ json_metadata: img, stats: { gray: true } })).toBe(null)
+    expect(cards.postPicture({ json_metadata: img, stats: { hide: true } })).toBe(null)
+    expect(cards.postPicture({ json_metadata: {} })).toBe(null)
+    expect(cards.postPicture({ json_metadata: 'not json' })).toBe(null)
+  })
+
+  it('takes only ids a card file can be kept under', () => {
+    expect(cards.validCardId('galaxy', 'alice')).toBe(true)
+    expect(cards.validCardId('wallet', 'A_B')).toBe(false)
+    expect(cards.validCardId('topic', 'gaming')).toBe(true)
+    expect(cards.validCardId('topic', 'not-a-topic')).toBe(false)
+    expect(cards.validCardId('sound', 'short_alice_my-short')).toBe(true)
+    expect(cards.validCardId('sound', 'lib-calm-piano')).toBe(true)
+    expect(cards.validCardId('sound', `short_alice_${'a'.repeat(200)}`)).toBe(false)
+    expect(cards.validCardId('post', 'dave/notes')).toBe(true)
+    expect(cards.validCardId('post', `dave/${'a'.repeat(201)}`)).toBe(false)
+  })
+
+  it('draws a topic card with its glyph, 1200x630, and keeps a post card under its author', async () => {
+    vi.stubGlobal('fetch', async () => new Response('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="#f00"/></svg>', { status: 200 }))
+    const topic = Buffer.from(await cards.renderCard({ ...cards.topicText('gaming'), avatar: null }))
+    const img = jpeg.decode(topic, { useTArray: true })
+    expect([img.width, img.height]).toEqual([1200, 630])
+    expect(await cards.saveCard('post', 'dave/notes', topic)).toBe(true)
+    expect(fs.existsSync(path.join(dir, 'post', 'dave', 'notes.jpg'))).toBe(true)
+    expect(cards.cardUrl('https://3speak.tv', 'post', 'dave/notes'))
+      .toMatch(/^https:\/\/3speak\.tv\/api\/og-card\/post\/dave\/notes\.jpg\?v=/)
+  }, 30000)
+})

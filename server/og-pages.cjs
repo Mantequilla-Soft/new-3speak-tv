@@ -1,5 +1,7 @@
 // Share cards for the pages that are not a single video: creator profiles,
-// playlists / albums, audio posts, badges, live rooms and invite links. Each
+// playlists / albums, audio posts, badges, live rooms and invite links, and
+// (2026-12-20) someone's Hive galaxy and wallet, Shorts sounds and text posts
+// on /post/. Each
 // one's image is drawn by the API (og-cards.cjs). Same job as the video card in
 // og-server.cjs (crawlers run no JavaScript, so without this every one of these
 // links unfurled as the generic 3Speak card), same rules:
@@ -38,6 +40,8 @@ const EPISODE_ID_RE = /^[0-9a-f]{24}:[A-Za-z0-9_-]{16}$/;
 // A 3Speak audio by its own id (embed-audio permlink): /audio?play=<owner>/<id>,
 // the link the player's share menu copies.
 const AUDIO_PERMLINK_RE = /^[A-Za-z0-9_-]{1,64}$/;
+// A Shorts sound (/sound/:id), as src/lib/sounds.js knows them.
+const SOUND_ID_RE = /^(lib-[a-z0-9][a-z0-9-]{0,79}|short_[a-z][a-z0-9.-]{1,14}[a-z0-9]_[a-z0-9-]{1,255}|ext-[0-9a-f]{10})$/;
 // Where live rooms are looked up (the site's VITE_HANGOUTS_API_URLS servers).
 const HANGOUTS_APIS = (process.env.OG_HANGOUTS_APIS || 'https://live.3speak.tv')
   .split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean);
@@ -50,7 +54,7 @@ module.exports = function createPages(h) {
   const {
     CANONICAL_ORIGIN, CHECKER_URL, escapeHtml, fixThumbnail, boundImage, extractDescription,
     parseMeta, getIndexability, lookupHivePost, isMissingError, breadcrumbLd,
-    secondsToISO8601, toIsoDate, ogVideo, cardUrl,
+    secondsToISO8601, toIsoDate, ogVideo, cardUrl, validCardId, FALLBACK_THUMBNAIL,
   } = h;
 
   /** Answered by a handler for a page that does not exist (see the header). */
@@ -157,6 +161,26 @@ module.exports = function createPages(h) {
     if (m) {
       const code = decode(m[1]).toLowerCase();
       return INVITE_CODE_RE.test(code) ? { kind: 'invite', code } : { kind: 'missing' };
+    }
+    // Someone's Hive galaxy and wallet. Bare /galaxy is a page of its own (og-server PAGE_CARDS).
+    m = p.match(/^\/(galaxy|wallet)\/@?([^/]+)$/);
+    if (m) {
+      const account = decode(m[2]).toLowerCase();
+      return ACCOUNT_RE.test(account) ? { kind: 'account', page: m[1], account } : { kind: 'missing' };
+    }
+    m = p.match(/^\/sound\/([^/]+)$/);
+    if (m) {
+      const id = decode(m[1]).toLowerCase();
+      return SOUND_ID_RE.test(id) ? { kind: 'sound', id } : { kind: 'missing' };
+    }
+    // A Hive post by its /post/ address (a text post, a snap, a reply).
+    m = p.match(/^\/post\/@?([^/]+)\/([^/]+)$/);
+    if (m) {
+      const author = decode(m[1]).toLowerCase();
+      const permlink = decode(m[2]);
+      return ACCOUNT_RE.test(author) && PERMLINK_RE.test(permlink)
+        ? { kind: 'post', author, permlink: permlink.toLowerCase() }
+        : { kind: 'missing' };
     }
     return null;
   }
@@ -764,7 +788,119 @@ ${body}
     });
   }
 
+  // ─── Someone's Hive galaxy or wallet: /galaxy/:user, /wallet/:user ─────────
+
+  async function accountPage(req, res, page, origin) {
+    const { account } = page;
+    const [profileState, check] = await Promise.all([
+      hiveCallState('bridge.get_profile', { account, observer: '' }),
+      getJson(`${CHECKER_URL}/check/${encodeURIComponent(account)}`).catch(() => null),
+    ]);
+    if (profileState.missing) return MISSING;
+    const profile = profileState.result;
+    if (!profile || !profile.name) return null;
+    if (check && check.banned === true) return MISSING;
+    const p = (profile.metadata && profile.metadata.profile) || {};
+    const displayName = clip(p.name, 60) || account;
+    // As on the share image (og-cards.cjs profileText).
+    const shareName = displayName === account || displayName === `@${account}` ? `@${account}` : displayName;
+    const galaxy = page.page === 'galaxy';
+    // The page's own words (src/locales/en/galaxy.json, the wallet page).
+    const title = galaxy ? `${shareName}'s Hive galaxy` : `${shareName}'s wallet`;
+    const description = galaxy
+      ? `Who @${account} follows on Hive, drawn as a galaxy of stars, with creators to follow next.`
+      : `The Hive wallet of @${account} on 3Speak: HIVE, HBD and Hive Power.`;
+    const path = `/${page.page}/${account}`;
+    return buildHtml({
+      title,
+      ogTitle: `${title} on 3speak.tv`,
+      description,
+      ...drawnCard(cardUrl(origin, page.page, account), title),
+      url: origin + req.url,
+      canonical: `${CANONICAL_ORIGIN}${path}`,
+      // A tool around a channel, not a page of its own for a search engine.
+      noindex: true,
+      body: `  <h1>${escapeHtml(title)}</h1>
+  <p>${escapeHtml(description)}</p>
+  <p><a href="${escapeHtml(`${origin}/@${account}`)}">@${escapeHtml(account)} on 3Speak</a></p>`,
+    });
+  }
+
+  // ─── A Shorts sound: /sound/:id ──────────────────────────────────────────────
+
+  async function soundPage(req, res, page, origin) {
+    // The checker 404s a sound whose Short is not shown (hidden creator, gone).
+    const state = await getJsonState(`${CHECKER_URL}/sounds/${encodeURIComponent(page.id)}?limit=1`);
+    if (state.missing) return MISSING;
+    const data = state.data;
+    if (!data || !data.sound) return null;
+    const sound = data.sound;
+    const name = clip(sound.title, 100) || 'Original sound';
+    const by = sound.account && ACCOUNT_RE.test(sound.account) ? `@${sound.account}` : clip(sound.artist, 60);
+    const uses = Number(data.uses) || 0;
+    // The sound page's own words (sounds.uses, sounds.shortsUsing).
+    const description = `${by ? `A sound by ${by}. ` : ''}${uses > 0
+      ? `${uses === 1 ? '1 Short uses' : `${uses} Shorts use`} it on 3Speak.`
+      : 'Listen to it and see the Shorts that use it on 3Speak.'}`;
+    const image = validCardId('sound', page.id)
+      ? drawnCard(cardUrl(origin, 'sound', page.id), `${name}, a sound on 3Speak`)
+      : { image: FALLBACK_THUMBNAIL };
+    return buildHtml({
+      title: `${name} (sound)`,
+      ogTitle: `${name} on 3speak.tv`,
+      description,
+      ...image,
+      url: origin + req.url,
+      canonical: `${CANONICAL_ORIGIN}/sound/${page.id}`,
+      noindex: true,
+      body: `  <h1>${escapeHtml(name)}</h1>
+  <p>${escapeHtml(description)}</p>${sound.account && ACCOUNT_RE.test(sound.account)
+    ? `\n  <p>By <a href="${escapeHtml(`${origin}/@${sound.account}`)}">@${escapeHtml(sound.account)}</a></p>` : ''}`,
+    });
+  }
+
+  // ─── A Hive post by its /post/ address: /post/:author/:permlink ─────────────
+
+  async function postPage(req, res, page, origin) {
+    const { author, permlink } = page;
+    const [state, check] = await Promise.all([
+      hiveCallState('bridge.get_post', { author, permlink, observer: '' }),
+      getJson(`${CHECKER_URL}/check/${encodeURIComponent(author)}`).catch(() => null),
+    ]);
+    if (state.missing) return MISSING;
+    if (state.error) return null;
+    const post = state.result;
+    if (!post || !post.author) return MISSING;
+    // A banned creator's posts are not shown on 3Speak.
+    if (check && check.banned === true) return MISSING;
+    // A reply has no title of its own: its first words.
+    const title = clip(post.title, 120) || clip(plainText(post.body, 120), 120) || `Post by @${author}`;
+    const description = clip(extractDescription(post.body)) || `A post by @${author} on 3Speak.`;
+    const id = `${author}/${permlink}`;
+    const image = validCardId('post', id)
+      ? drawnCard(cardUrl(origin, 'post', id), `${title} by @${author}`)
+      : { image: FALLBACK_THUMBNAIL };
+    return buildHtml({
+      title,
+      ogTitle: title,
+      description,
+      ...image,
+      url: origin + req.url,
+      canonical: `${CANONICAL_ORIGIN}/post/${author}/${permlink}`,
+      ogType: 'article',
+      ogExtra: [['article:author', `${CANONICAL_ORIGIN}/@${author}`]],
+      // Link previews only (nginx); the post itself is Hive's to index.
+      noindex: true,
+      body: `  <h1>${escapeHtml(title)}</h1>
+  <p>${escapeHtml(plainText(post.body, 600) || description)}</p>
+  <p>By <a href="${escapeHtml(`${origin}/@${author}`)}">@${escapeHtml(author)}</a></p>`,
+    });
+  }
+
   const HANDLERS = {
+    account: accountPage,
+    sound: soundPage,
+    post: postPage,
     profile: profilePage,
     playlist: playlistPage,
     audio: audioPage,

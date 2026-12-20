@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.316',
+    category: 'sharing',
+    date: '2026-12-20',
+    summary: 'Shared links to recaps, sounds, text posts, topics, wallets, the Hive galaxy and other pages now show a preview picture of their own.',
+  },
+  {
     version: '2.0.314',
     category: 'upload',
     date: '2026-12-20',

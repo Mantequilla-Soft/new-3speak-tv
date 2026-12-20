@@ -3,6 +3,7 @@
 // fixtures (see helpers/preload.cjs); Discord/Telegram teaser videos (ffmpeg) and
 // the live transcript/comment lookups are not exercised.
 import { describe, it, expect, beforeAll, afterAll } from 'vitest'
+import fs from 'fs'
 import { startOg } from './helpers/server.js'
 
 const hivePost = (author, permlink, extra = {}) => ({
@@ -120,6 +121,23 @@ const FIXTURES = {
     { url: 'https://checker.test.invalid/shorts-challenges', json: { success: true, week: '2026-W48', current: { week: '2026-W48', tag: 'challenge2026w48', theme: 'workspace', texts: { en: { title: 'Your workspace', prompt: 'Show where you create.' }, de: { title: 'Dein Arbeitsplatz', prompt: 'x' } }, starts_at: '2026-11-22T00:00:00.000Z', ends_at: '2026-11-28T23:59:59.999Z' }, next: null, past: [] } },
     { url: 'https://checker.test.invalid/shorts-challenges/2026-W49', json: { success: true, challenge: { week: '2026-W49', texts: { en: { title: 'One skill in 60 seconds', prompt: 'Teach one thing you know well.' } }, starts_at: '2026-11-29T00:00:00.000Z', ends_at: '2026-12-05T23:59:59.999Z' } } },
     { url: 'https://checker.test.invalid/shorts-challenges/2031-W02', status: 404, json: { success: false } },
+    // 2026-12-20 cards: a banned creator, a Shorts sound, a text post, a topic.
+    {
+      url: 'https://api.hive.blog', method: 'POST', body: { method: 'bridge.get_profile', params: { account: 'mallory' } },
+      json: { result: { name: 'mallory', metadata: { profile: { name: 'Mallory' } }, stats: {} } },
+    },
+    { url: 'https://checker.test.invalid/check/mallory', json: { banned: true } },
+    {
+      url: 'https://checker.test.invalid/sounds/short_alice_sunset-beat?limit=1',
+      json: { success: true, sound: { id: 'short_alice_sunset-beat', kind: 'short', title: 'Sunset beat', artist: '@alice', account: 'alice' }, original: { author: 'alice', permlink: 'sunset-beat', owner: 'alice', embed_permlink: 'abcd1234', title: 'Sunset beat' }, uses: 3, shorts: [] },
+    },
+    { url: 'https://checker.test.invalid/sounds/', prefix: true, status: 404, json: { success: false, error: 'not_found' } },
+    hivePost('dave', 'week-notes', {
+      title: 'Notes from the week',
+      body: 'Some thoughts on the week, no video in here, only a long enough text to read.',
+      json_metadata: { app: 'peakd/2026.10.1', tags: ['life'], image: ['https://files.peakd.com/file/notes.jpg'] },
+    }),
+    { url: 'https://translate.test.invalid/subtitles/search?topic=gaming&sort=newest&limit=40', json: { hits: [] } },
     // Every other video id: the checker has no such video.
     { url: 'https://checker.test.invalid/videodetails/', prefix: true, status: 404, json: { error: 'Video not found' } },
     // Anything else on Hive: no such post.
@@ -312,6 +330,94 @@ describe('more share cards', () => {
     expect(meta(r.text, 'og:image')).toBe('https://3speak.tv/api/og-card/invite/abcde12345.jpg')
     expect(r.text).toMatch(/<meta name="robots" content="noindex/)
     expect((await crawl('/invite/zzzzz00000', GOOGLEBOT)).status).toBe(404)
+  })
+})
+
+describe('cards for the pages that had none (2026-12-20)', () => {
+  const DISCORD = 'Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)'
+  const PUBLIC = new URL('../../public', import.meta.url).pathname
+
+  it('every feature page has a picture of its own, and the picture is in public/og/', async () => {
+    const pages = {
+      '/recap': 'recap', '/galaxy': 'galaxy', '/clips': 'clips', '/live': 'live', '/explore': 'explore',
+      '/witnesses': 'witnesses', '/downloads': 'downloads', '/translate': 'translate', '/share-earn': 'share-earn',
+      '/scripts': 'scripts', '/memberships': 'memberships', '/narrate': 'narrate', '/ad-wizard': 'ad-wizard',
+      '/onboard': 'onboard', '/chat': 'chat', '/shorts/stories': 'stories',
+    }
+    // One short in the stories player keeps its own card.
+    expect(meta((await crawl('/shorts/stories?v=alice/snap-post', DISCORD)).text, 'og:image') || '').not.toContain('/og/stories.jpg')
+    for (const [path, name] of Object.entries(pages)) {
+      const r = await crawl(path, DISCORD)
+      expect(r.status, path).toBe(200)
+      expect(meta(r.text, 'og:image'), path).toBe(`https://3speak.tv/og/${name}.jpg`)
+      expect(meta(r.text, 'og:title'), path).toMatch(/^3S \| /)
+      expect(fs.existsSync(`${PUBLIC}/og/${name}.jpg`), name).toBe(true)
+    }
+  })
+
+  it('a page under a name that shows only your own gets the card of its section', async () => {
+    const pages = {
+      '/recap/someone': 'recap', '/live/clips/meno-abc1234': 'clips', '/watched/alice': 'watched',
+      '/scripts/abc123': 'scripts', '/narrate/my-post': 'narrate',
+    }
+    for (const [path, name] of Object.entries(pages)) {
+      const r = await crawl(path, DISCORD)
+      expect(meta(r.text, 'og:image'), path).toBe(`https://3speak.tv/og/${name}.jpg`)
+      expect(fs.existsSync(`${PUBLIC}/og/${name}.jpg`), name).toBe(true)
+    }
+    // Nobody's name on a private page.
+    expect(meta((await crawl('/recap/someone', DISCORD)).text, 'og:title')).toBe('3S | Your year on 3Speak')
+  })
+
+  it('/about has its own picture for link previews', async () => {
+    const r = await crawl('/about', DISCORD)
+    expect(meta(r.text, 'og:image')).toBe('https://3speak.tv/og/about.jpg')
+    expect(fs.existsSync(`${PUBLIC}/og/about.jpg`)).toBe(true)
+    // The home page keeps the banner.
+    expect(meta((await crawl('/', DISCORD)).text, 'og:image')).toBe('https://3speak.tv/og-image.jpg')
+  })
+
+  it("someone's galaxy and wallet carry their card; a banned or impossible account is a 404", async () => {
+    let r = await crawl('/galaxy/alice', DISCORD)
+    expect(r.status).toBe(200)
+    expect(meta(r.text, 'og:title')).toBe('Alice Cook&#x27;s Hive galaxy on 3speak.tv')
+    expect(meta(r.text, 'og:image')).toBe('https://3speak.tv/api/og-card/galaxy/alice.jpg')
+    expect(canonical(r.text)).toBe('https://3speak.tv/galaxy/alice')
+    r = await crawl('/wallet/@alice', DISCORD)
+    expect(meta(r.text, 'og:title')).toBe('Alice Cook&#x27;s wallet on 3speak.tv')
+    expect(meta(r.text, 'og:image')).toBe('https://3speak.tv/api/og-card/wallet/alice.jpg')
+    expect(r.text).toMatch(/<meta name="robots" content="noindex/)
+    // Search engines get the 404; a link preview gets the generic card for it.
+    expect((await crawl('/galaxy/mallory', GOOGLEBOT)).status).toBe(404)
+    expect(meta((await crawl('/galaxy/mallory', DISCORD)).text, 'og:image')).toBe('https://3speak.tv/og-image.jpg')
+    expect((await crawl('/wallet/A_B', GOOGLEBOT)).status).toBe(404)
+  })
+
+  it("a sound carries its card, whose it is and how many Shorts use it; one the checker does not show is a 404", async () => {
+    const r = await crawl('/sound/short_alice_sunset-beat', DISCORD)
+    expect(r.status).toBe(200)
+    expect(meta(r.text, 'og:title')).toBe('Sunset beat on 3speak.tv')
+    expect(meta(r.text, 'og:description')).toBe('A sound by @alice. 3 Shorts use it on 3Speak.')
+    expect(meta(r.text, 'og:image')).toBe('https://3speak.tv/api/og-card/sound/short_alice_sunset-beat.jpg')
+    expect((await crawl('/sound/short_alice_gone', GOOGLEBOT)).status).toBe(404)
+    expect((await crawl('/sound/not-a-sound', GOOGLEBOT)).status).toBe(404)
+  })
+
+  it('a text post by its /post/ address carries its card; a post that does not exist is a 404', async () => {
+    const r = await crawl('/post/dave/week-notes', DISCORD)
+    expect(r.status).toBe(200)
+    expect(meta(r.text, 'og:title')).toBe('Notes from the week')
+    expect(meta(r.text, 'og:type')).toBe('article')
+    expect(meta(r.text, 'og:image')).toBe('https://3speak.tv/api/og-card/post/dave/week-notes.jpg')
+    expect(canonical(r.text)).toBe('https://3speak.tv/post/dave/week-notes')
+    expect((await crawl('/post/dave/nothing-here', GOOGLEBOT)).status).toBe(404)
+  })
+
+  it('a topic page carries its topic card', async () => {
+    const r = await crawl('/topic/gaming', DISCORD)
+    expect(r.status).toBe(200)
+    expect(meta(r.text, 'og:title')).toBe('Gaming on 3speak.tv')
+    expect(meta(r.text, 'og:image')).toBe('https://3speak.tv/api/og-card/topic/gaming.jpg')
   })
 })
 
