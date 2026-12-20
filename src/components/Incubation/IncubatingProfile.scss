@@ -705,3 +705,18 @@
 }
 
 .inc-ready-text { flex: 1; min-width: 0; }
+
+// A warm-up account 3Speak banned (ProfileRouter): the same centred "not
+// available" card as a hidden Hive creator's profile (.profile-missing).
+.inc-profile-missing {
+  display: grid;
+  place-items: center;
+  min-height: 360px;
+  padding: 48px 16px;
+
+  .v2-empty {
+    width: min(440px, 100%);
+
+    > b { @include v2.text(heading); }
+  }
+}

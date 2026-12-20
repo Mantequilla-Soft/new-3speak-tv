@@ -1,8 +1,11 @@
 import { Suspense, useEffect, useState } from 'react';
 import lazyRoute from '../../utils/lazyRoute';
-import { Navigate, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { fetchIncubationProfile } from '../../lib/incubation';
 import { useAppStore } from '../../lib/store';
+import { creatorKey, getCreatorSettings, isBanned } from '../../utils/creatorSettings';
+import { Button, EmptyState } from '../v2/ui';
 import IncubatingProfile from './IncubatingProfile';
 import ProfileSkeleton from '../Userprofilepage/ProfileSkeleton';
 
@@ -42,6 +45,8 @@ export default function ProfileRouter({ user: userProp }) {
   const user = userProp || routeUser;
   const handle = String(user || '').toLowerCase();
   const myHandle = useAppStore((s) => s.incubationHandle);
+  const { t } = useTranslation();
+  const navigate = useNavigate();
   const [verdict, setVerdict] = useState(() => cache.get(handle) ?? null);
 
   useEffect(() => {
@@ -55,8 +60,17 @@ export default function ProfileRouter({ user: userProp }) {
         if (p?.status !== 'incubating') return 'hive';
         // Still warming up as far as the warm-up service knows. Only a definite
         // "taken" on chain overrides that; a failed lookup keeps the warm-up page.
+        // Asked alongside: whether 3Speak banned this warm-up account (its
+        // contentcreators row `~handle`). Then the page is not shown at all, the
+        // same "not available" a hidden Hive creator gets. A failed check is null,
+        // so it fails open.
         const { handleStateOnHive } = await import('../../hive-api/api');
-        return (await handleStateOnHive(handle)) === 'taken' ? 'hive' : 'incubating';
+        const [onHive, settings] = await Promise.all([
+          handleStateOnHive(handle),
+          getCreatorSettings(creatorKey(null, handle)),
+        ]);
+        if (onHive === 'taken') return 'hive';
+        return isBanned(settings) ? 'banned' : 'incubating';
       })
       .then((v) => {
         cache.set(handle, v);
@@ -83,6 +97,17 @@ export default function ProfileRouter({ user: userProp }) {
   // still loading): the profile skeleton, not a blank page.
   if (verdict === null) return <ProfileSkeleton />;
   if (verdict === 'incubating') return <IncubatingProfile handle={handle} />;
+  if (verdict === 'banned') {
+    return (
+      <div className="inc-profile-missing">
+        <EmptyState
+          icon="visibility_off"
+          title={t('profile.page.notAvailable')}
+          action={<Button variant="secondary" next onClick={() => navigate('/')}>{t('profile.page.goHome')}</Button>}
+        />
+      </div>
+    );
+  }
   return (
     <Suspense fallback={<ProfileSkeleton />}>
       <ProfilePage user={user} />
