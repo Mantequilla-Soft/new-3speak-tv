@@ -1,0 +1,230 @@
+{
+  "title": "Guiones",
+  "sub": "Planifica tus videos: ideas, guiones, listas de tomas y storyboards, solo o con otras personas.",
+  "untitled": "Sin título",
+  "menu": { "heading": "Planificar", "label": "Guiones", "sub": "Ideas, guiones, listas de tomas y storyboards" },
+  "signedOut": {
+    "title": "Inicia sesión para planificar tus videos",
+    "body": "Tus ideas y guiones se guardan con tu cuenta, y solo las personas con quienes los compartes pueden verlos.",
+    "action": "Iniciar sesión"
+  },
+  "intro": {
+    "title": "Cómo funcionan los Guiones",
+    "ideaTitle": "Guarda cada idea",
+    "idea": "Escribe una idea y pulsa Enter. Añade un gancho, ideas de título, notas, etiquetas y enlaces cuando los tengas.",
+    "scriptTitle": "Escribe el guion",
+    "script": "Gancho, intro, secciones y llamada a la acción, con la duración a tu ritmo al hablar y capítulos sacados de tus secciones.",
+    "boardTitle": "Planifica las tomas",
+    "board": "Una lista de tomas para marcar mientras grabas y un storyboard que puedes reproducir. Luego graba con el teleprompter y súbelo."
+  },
+  "home": {
+    "capture": "Nueva idea: escribe un título y pulsa Enter",
+    "captureLabel": "Nueva idea",
+    "add": "Añadir idea",
+    "created": "Idea guardada",
+    "viewLabel": "Vista",
+    "board": "Tablero",
+    "list": "Lista",
+    "search": "Buscar en títulos y etiquetas",
+    "showDropped": "Descartadas",
+    "tags": "Filtrar por etiqueta",
+    "stageLabel": "Etapa",
+    "dropHere": "Arrastra ideas aquí",
+    "stageEmpty": "Aún no hay nada en esta etapa.",
+    "emptyTitle": "Aún no hay ideas",
+    "empty": "Escribe tu primera idea arriba. Empieza en el tablero como idea, y la vas moviendo a medida que se convierte en un video.",
+    "shared": "Compartidos contigo"
+  },
+  "list": { "title": "Título", "stage": "Etapa", "length": "Duración", "shots": "Tomas", "frames": "Viñetas", "updated": "Actualizado" },
+  "card": {
+    "words": "{{n}} palabras",
+    "shots": "{{done}} de {{n}} tomas hechas",
+    "frames": "{{n}} viñetas del storyboard",
+    "comments": "{{n}} comentarios abiertos",
+    "move": "Mover o abrir",
+    "moveTitle": "Mover a",
+    "open": "Abrir"
+  },
+  "stages": {
+    "idea": "Idea", "research": "Investigación", "script": "Guion", "ready": "Listo para grabar",
+    "filming": "Grabación", "editing": "Edición", "published": "Publicado", "dropped": "Descartado"
+  },
+  "kinds": { "video": "Video", "short": "Short", "audio": "Audio", "live": "Directo" },
+  "colors": { "none": "Sin etiqueta", "red": "Etiqueta roja", "cyan": "Etiqueta cian" },
+  "roles": { "owner": "Propietario", "view": "Puede ver", "comment": "Puede comentar", "edit": "Puede editar" },
+  "parts": { "script": "el guion", "shots": "la lista de tomas", "frames": "el storyboard" },
+  "tabs": { "label": "Partes del proyecto", "idea": "Idea", "script": "Guion", "shots": "Tomas", "storyboard": "Storyboard" },
+  "save": {
+    "saved": "Guardado", "saving": "Guardando", "retrying": "Aún no se guardó, reintentando",
+    "failed": "No guardado", "conflict": "Cambiado por otra persona"
+  },
+  "people": { "label": "Personas en este proyecto", "here": "@{{user}} está aquí ahora {{part}}" },
+  "project": {
+    "titleLabel": "Título", "stage": "Etapa", "kind": "Tipo", "color": "Etiqueta", "share": "Compartir",
+    "comments": "Comentarios", "more": "Más", "versions": "Versiones", "teleprompter": "Teleprompter",
+    "record": "Grabar con este guion", "upload": "Subir este video", "goLive": "Transmitir en directo",
+    "delete": "Eliminar proyecto",
+    "deleteConfirm": "¿Eliminar «{{title}}» con su guion, tomas, storyboard y comentarios? No se puede deshacer.",
+    "deleted": "Proyecto eliminado",
+    "leave": "Salir del proyecto",
+    "leaveConfirm": "¿Salir de este proyecto? Solo podrás volver si el propietario te añade de nuevo.",
+    "notFound": "Este proyecto no está aquí",
+    "notFoundSub": "Se eliminó, o no se compartió contigo.",
+    "canView": "Puedes leer este proyecto de @{{owner}}, pero no cambiarlo.",
+    "canComment": "Puedes comentar este proyecto de @{{owner}}, pero no cambiarlo."
+  },
+  "conflict": {
+    "title": "Alguien cambió {{part}} mientras escribías",
+    "titleBy": "@{{user}} cambió {{part}} mientras escribías",
+    "body": "Tu texto sigue aquí. Carga su versión para ver el cambio, o conserva la tuya para guardarla encima.",
+    "theirs": "Cargar la suya",
+    "mine": "Conservar la mía"
+  },
+  "actions": {
+    "add": "Añadir", "delete": "Eliminar", "up": "Subir", "down": "Bajar",
+    "earlier": "Mover antes", "later": "Mover después", "drag": "Arrastra para mover"
+  },
+  "idea": {
+    "hook": "Gancho",
+    "hookHint": "Los primeros segundos: ¿por qué la gente seguiría mirando?",
+    "hookPlaceholder": "¿Qué hace que alguien deje de deslizar?",
+    "titles": "Ideas de título",
+    "titlesHint": "Escribe unas cuantas. La que elijas será el título al subir el video.",
+    "titleIdea": "Idea de título",
+    "pickTitle": "Usar este título",
+    "addTitle": "Otra idea de título",
+    "notes": "Notas",
+    "notesPlaceholder": "Investigación, datos, a quién preguntar, lo que otros ya hicieron sobre el tema",
+    "score": "¿Qué tan buena es?",
+    "scoreN": "{{n}} de 5",
+    "scoreHint": "Puntúa tus ideas para ver primero las mejores.",
+    "tags": "Etiquetas",
+    "tagsPlaceholder": "Escribe una etiqueta y pulsa Enter",
+    "tagsHint": "Se usan como etiquetas del video al subirlo.",
+    "addTag": "Añadir una etiqueta",
+    "removeTag": "Quitar #{{tag}}",
+    "tagInvalid": "Las etiquetas llevan letras, números y guiones, hasta 32 caracteres.",
+    "links": "Referencias",
+    "linksHint": "Videos, artículos e imágenes para mirar. Los videos de 3Speak se abren aquí mismo.",
+    "linkUrl": "Pega un enlace",
+    "linkNote": "Para qué sirve",
+    "linkInvalid": "Eso no es un enlace web.",
+    "videoBy": "Video de 3Speak de @{{author}}"
+  },
+  "script": {
+    "format": "Diseño", "single": "Simple", "av": "Dos columnas", "picture": "Imagen", "words": "Texto",
+    "wpm": "Ritmo al hablar en palabras por minuto", "wpmUnit": "palabras/min",
+    "stats": "{{words}} palabras, unos {{time}}", "wordsN": "{{n}} palabras",
+    "startsAt": "Empieza en, a tu ritmo al hablar", "kind": "Tipo de bloque",
+    "blockTitle": "Título (opcional)", "chapterTitle": "Título del capítulo", "blockN": "{{kind}} {{n}}",
+    "insertBelow": "Añadir un bloque debajo", "deleteConfirm": "¿Eliminar este bloque y su texto?",
+    "emptyTitle": "Aún no hay guion",
+    "empty": "Empieza con la estructura habitual de un video, o escríbelo bloque a bloque.",
+    "template": "Empezar con una plantilla", "addSection": "Añadir una sección",
+    "picturePlaceholder": "Lo que se ve: recursos, pantalla, gráficos",
+    "wordsPlaceholder": "Lo que se dice",
+    "chapters": "Capítulos",
+    "chaptersHint": "Sacados de los títulos de tus secciones, a tu ritmo al hablar. Van en la descripción al subir el video.",
+    "placeholders": {
+      "hook": "La primera frase. Haz que se queden.",
+      "intro": "Quién eres y qué les da este video",
+      "section": "Lo que dices en esta parte",
+      "cta": "Qué deben hacer ahora: seguirte, comentar, ver el siguiente",
+      "outro": "Cómo te despides",
+      "note": "Una nota para ti, no se lee en voz alta"
+    }
+  },
+  "blockKinds": { "hook": "Gancho", "intro": "Intro", "section": "Sección", "cta": "Llamada a la acción", "outro": "Cierre", "note": "Nota" },
+  "shots": {
+    "done": "Hecha", "block": "Parte del guion", "size": "Plano", "angle": "Ángulo", "move": "Movimiento",
+    "lens": "Lente", "location": "Lugar", "locationPlaceholder": "Escritorio, cocina, afuera",
+    "desc": "Lo que se ve", "descPlaceholder": "Lo que se ve en esta toma",
+    "notes": "Notas", "notesPlaceholder": "Luz, utilería, sonido", "yes": "sí", "any": "-",
+    "noBlock": "Sin parte asignada", "filter": "Mostrar", "allBlocks": "Todas las partes",
+    "fromScript": "Crear tomas desde el guion", "add": "Añadir una toma", "csv": "CSV",
+    "progress": "{{done}} de {{n}} hechas", "emptyTitle": "Aún no hay tomas",
+    "empty": "Enumera cada toma que necesitas y márcalas mientras grabas.",
+    "sizes": {
+      "ews": "Gran plano general", "ws": "Plano general", "fs": "Plano entero", "ms": "Plano medio", "mcu": "Plano medio corto",
+      "cu": "Primer plano", "ecu": "Primerísimo primer plano", "insert": "Plano detalle"
+    },
+    "angles": {
+      "eye": "A la altura de los ojos", "high": "Picado", "low": "Contrapicado", "overhead": "Cenital",
+      "dutch": "Inclinado", "pov": "Subjetivo", "ots": "Sobre el hombro"
+    },
+    "moves": {
+      "static": "Fijo", "pan": "Paneo", "tilt": "Inclinación", "push": "Acercamiento", "pull": "Alejamiento",
+      "track": "Travelling", "handheld": "Cámara en mano", "gimbal": "Gimbal", "drone": "Dron", "zoom": "Zoom"
+    }
+  },
+  "board": {
+    "fromShots": "Una viñeta por toma", "stats": "{{n}} viñetas, {{time}}", "play": "Reproducir",
+    "playerTitle": "Storyboard", "previous": "Viñeta anterior", "next": "Viñeta siguiente",
+    "add": "Añadir una viñeta", "dropHint": "Suelta o pega una imagen", "pick": "Imagen",
+    "replace": "Reemplazar", "removeImage": "Quitar la imagen", "duration": "Cuánto tiempo se muestra",
+    "seconds": "s", "caption": "Qué pasa", "captionPlaceholder": "Qué pasa en esta viñeta",
+    "dialogue": "Qué se dice", "dialoguePlaceholder": "Qué se dice (opcional)",
+    "shot": "Toma", "noShot": "Sin toma", "shotN": "Toma {{n}}",
+    "deleteConfirm": "¿Eliminar esta viñeta?", "notImage": "Ese archivo no es una imagen.",
+    "tooBig": "Esa imagen es demasiado grande (20 MB como máximo).",
+    "uploadFailed": "No se pudo subir la imagen. Inténtalo de nuevo.",
+    "emptyTitle": "Aún no hay storyboard",
+    "empty": "Dibuja cada momento del video: una imagen, qué pasa y qué se dice. Luego reprodúcelo para ver el ritmo."
+  },
+  "prompter": {
+    "title": "Teleprompter", "start": "Empezar", "pause": "Pausa", "speed": "Velocidad", "slower": "Más lento",
+    "faster": "Más rápido", "size": "Tamaño del texto", "smaller": "Texto más pequeño", "bigger": "Texto más grande",
+    "mirror": "Espejo",
+    "keys": "Espacio empieza y pausa, arriba y abajo cambian la velocidad, + y - el tamaño, Esc cierra."
+  },
+  "share": {
+    "title": "Compartir este proyecto", "name": "Nombre de Hive", "namePlaceholder": "nombre de hive",
+    "role": "Qué pueden hacer", "roleOf": "Qué puede hacer @{{user}}", "add": "Añadir", "you": "tú",
+    "remove": "Quitar a @{{user}}", "empty": "Solo tú ves este proyecto.",
+    "badName": "Escribe un nombre de cuenta de Hive.", "isOwner": "Ese es el propietario.",
+    "noAccount": "No hay ninguna cuenta de Hive con ese nombre.",
+    "full": "Un proyecto se puede compartir con {{n}} personas como máximo.",
+    "failed": "No funcionó. Inténtalo de nuevo.",
+    "about": {
+      "view": "lee todo.",
+      "comment": "lee todo y deja comentarios.",
+      "edit": "cambia la idea, el guion, las tomas y el storyboard."
+    }
+  },
+  "comments": {
+    "title": "Comentarios", "filter": "Mostrar", "open": "Abiertos", "resolved": "Resueltos", "all": "Todos",
+    "add": "Añadir un comentario", "openN": "{{n}} comentarios abiertos", "placeholder": "Escribe un comentario",
+    "send": "Enviar", "resolve": "Resolver", "reopen": "Reabrir", "resolvedBy": "Resuelto por @{{user}}",
+    "deleteConfirm": "¿Eliminar este comentario?", "none": "No hay comentarios aquí",
+    "noneResolved": "Aún no hay nada resuelto",
+    "noneSub": "Haz una pregunta o sugiere un cambio. Todos en el proyecto lo ven.",
+    "full": "Este proyecto tiene demasiados comentarios. Elimina primero algunos resueltos.",
+    "failed": "No funcionó. Inténtalo de nuevo.",
+    "onProject": "La idea", "onBlock": "Guion: {{name}}", "onShot": "Toma {{n}}", "onFrame": "Viñeta {{n}}",
+    "gone": "Algo que se eliminó"
+  },
+  "versions": {
+    "title": "Versiones", "sub": "Estados anteriores del guion", "label": "Nombre de esta versión",
+    "labelPlaceholder": "Ponle un nombre, como «primer borrador»", "save": "Guardar esta versión",
+    "auto": "Guardada automáticamente", "byWhen": "@{{user}}, {{when}}", "none": "Aún no hay versiones",
+    "noneSub": "Se guarda una versión sola cada 15 minutos mientras alguien escribe. Ponle nombre a una para encontrarla de nuevo.",
+    "restore": "Restaurar esta versión",
+    "restoreConfirm": "¿Volver a usar el texto de esta versión como guion? El texto actual queda en las versiones.",
+    "restored": "Versión restaurada", "emptyVersion": "Esta versión estaba vacía.",
+    "failed": "No se pudieron cargar las versiones."
+  },
+  "print": { "action": "Imprimir", "script": "Guion", "shots": "Lista de tomas", "storyboard": "Storyboard" },
+  "errors": {
+    "load": "No se pudieron cargar tus proyectos.",
+    "session": "Tu sesión expiró. Inicia sesión de nuevo para ver tus proyectos.",
+    "create": "No se pudo guardar la idea. Inténtalo de nuevo.",
+    "limitProjects": "Tienes {{n}} proyectos. Elimina algunos antes de añadir más.",
+    "move": "No se pudo mover. Inténtalo de nuevo.",
+    "save": "Tu último cambio no se guardó.",
+    "limit": "Es más de lo que cabe en un proyecto.",
+    "forbidden": "Ya no puedes cambiar este proyecto.",
+    "delete": "No se pudo eliminar el proyecto.",
+    "leave": "No pudiste salir del proyecto. Inténtalo de nuevo.",
+    "tooMany": "Fue mucho de golpe. Espera un minuto e inténtalo de nuevo."
+  }
+}

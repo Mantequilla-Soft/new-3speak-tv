@@ -1,0 +1,230 @@
+{
+  "title": "Naskah",
+  "sub": "Rencanakan videomu: ide, naskah, daftar shot, dan storyboard, sendiri atau bersama orang lain.",
+  "untitled": "Tanpa judul",
+  "menu": { "heading": "Rencanakan", "label": "Naskah", "sub": "Ide, naskah, daftar shot, dan storyboard" },
+  "signedOut": {
+    "title": "Masuk untuk merencanakan videomu",
+    "body": "Ide dan naskahmu tersimpan di akunmu, dan hanya orang yang kamu ajak berbagi yang bisa melihatnya.",
+    "action": "Masuk"
+  },
+  "intro": {
+    "title": "Cara kerja Naskah",
+    "ideaTitle": "Simpan setiap ide",
+    "idea": "Ketik ide lalu tekan Enter. Tambahkan hook, ide judul, catatan, tag, dan tautan saat kamu punya.",
+    "scriptTitle": "Tulis naskahnya",
+    "script": "Hook, intro, bagian, dan ajakan bertindak, dengan durasi sesuai kecepatan bicaramu dan bab dari bagian-bagianmu.",
+    "boardTitle": "Rencanakan shot",
+    "board": "Daftar shot untuk dicentang saat syuting dan storyboard yang bisa diputar. Lalu rekam dengan teleprompter dan unggah."
+  },
+  "home": {
+    "capture": "Ide baru: ketik judul lalu tekan Enter",
+    "captureLabel": "Ide baru",
+    "add": "Tambah ide",
+    "created": "Ide tersimpan",
+    "viewLabel": "Tampilan",
+    "board": "Papan",
+    "list": "Daftar",
+    "search": "Cari di judul dan tag",
+    "showDropped": "Dibatalkan",
+    "tags": "Saring menurut tag",
+    "stageLabel": "Tahap",
+    "dropHere": "Seret ide ke sini",
+    "stageEmpty": "Belum ada apa pun di tahap ini.",
+    "emptyTitle": "Belum ada ide",
+    "empty": "Ketik ide pertamamu di atas. Ide itu mulai di papan sebagai ide, lalu kamu geser seiring ia menjadi video.",
+    "shared": "Dibagikan denganmu"
+  },
+  "list": { "title": "Judul", "stage": "Tahap", "length": "Durasi", "shots": "Shot", "frames": "Bingkai", "updated": "Diperbarui" },
+  "card": {
+    "words": "{{n}} kata",
+    "shots": "{{done}} dari {{n}} shot selesai",
+    "frames": "{{n}} bingkai storyboard",
+    "comments": "{{n}} komentar terbuka",
+    "move": "Pindahkan atau buka",
+    "moveTitle": "Pindahkan ke",
+    "open": "Buka"
+  },
+  "stages": {
+    "idea": "Ide", "research": "Riset", "script": "Naskah", "ready": "Siap syuting",
+    "filming": "Syuting", "editing": "Penyuntingan", "published": "Terbit", "dropped": "Dibatalkan"
+  },
+  "kinds": { "video": "Video", "short": "Short", "audio": "Audio", "live": "Siaran langsung" },
+  "colors": { "none": "Tanpa label", "red": "Label merah", "cyan": "Label sian" },
+  "roles": { "owner": "Pemilik", "view": "Bisa melihat", "comment": "Bisa berkomentar", "edit": "Bisa mengedit" },
+  "parts": { "script": "naskah", "shots": "daftar shot", "frames": "storyboard" },
+  "tabs": { "label": "Bagian proyek", "idea": "Ide", "script": "Naskah", "shots": "Shot", "storyboard": "Storyboard" },
+  "save": {
+    "saved": "Tersimpan", "saving": "Menyimpan", "retrying": "Belum tersimpan, mencoba lagi",
+    "failed": "Tidak tersimpan", "conflict": "Diubah orang lain"
+  },
+  "people": { "label": "Orang di proyek ini", "here": "@{{user}} sedang di sini {{part}}" },
+  "project": {
+    "titleLabel": "Judul", "stage": "Tahap", "kind": "Jenis", "color": "Label", "share": "Bagikan",
+    "comments": "Komentar", "more": "Lainnya", "versions": "Versi", "teleprompter": "Teleprompter",
+    "record": "Rekam dengan naskah ini", "upload": "Unggah video ini", "goLive": "Siaran langsung",
+    "delete": "Hapus proyek",
+    "deleteConfirm": "Hapus \"{{title}}\" beserta naskah, shot, storyboard, dan komentarnya? Ini tidak bisa dibatalkan.",
+    "deleted": "Proyek dihapus",
+    "leave": "Keluar dari proyek",
+    "leaveConfirm": "Keluar dari proyek ini? Kamu hanya bisa kembali jika pemilik menambahkanmu lagi.",
+    "notFound": "Proyek ini tidak ada di sini",
+    "notFoundSub": "Proyek ini sudah dihapus, atau tidak dibagikan denganmu.",
+    "canView": "Kamu bisa membaca proyek @{{owner}} ini, tetapi tidak bisa mengubahnya.",
+    "canComment": "Kamu bisa mengomentari proyek @{{owner}} ini, tetapi tidak bisa mengubahnya."
+  },
+  "conflict": {
+    "title": "Seseorang mengubah {{part}} saat kamu mengetik",
+    "titleBy": "@{{user}} mengubah {{part}} saat kamu mengetik",
+    "body": "Teksmu masih ada. Muat versi mereka untuk melihat perubahannya, atau pertahankan versimu untuk menyimpannya di atasnya.",
+    "theirs": "Muat versi mereka",
+    "mine": "Pertahankan versiku"
+  },
+  "actions": {
+    "add": "Tambah", "delete": "Hapus", "up": "Naik", "down": "Turun",
+    "earlier": "Ke depan", "later": "Ke belakang", "drag": "Seret untuk memindahkan"
+  },
+  "idea": {
+    "hook": "Hook",
+    "hookHint": "Detik-detik pertama: kenapa orang mau terus menonton?",
+    "hookPlaceholder": "Apa yang membuat orang berhenti menggulir?",
+    "titles": "Ide judul",
+    "titlesHint": "Tulis beberapa. Yang kamu pilih jadi judul saat mengunggah.",
+    "titleIdea": "Ide judul",
+    "pickTitle": "Pakai judul ini",
+    "addTitle": "Ide judul lain",
+    "notes": "Catatan",
+    "notesPlaceholder": "Riset, fakta, orang yang bisa ditanya, apa yang sudah dibuat orang lain",
+    "score": "Seberapa bagus?",
+    "scoreN": "{{n}} dari 5",
+    "scoreHint": "Beri nilai idemu agar yang terbaik muncul lebih dulu.",
+    "tags": "Tag",
+    "tagsPlaceholder": "Ketik tag lalu tekan Enter",
+    "tagsHint": "Dipakai sebagai tag video saat mengunggah.",
+    "addTag": "Tambah tag",
+    "removeTag": "Hapus #{{tag}}",
+    "tagInvalid": "Tag berisi huruf, angka, dan tanda hubung, paling banyak 32 karakter.",
+    "links": "Referensi",
+    "linksHint": "Video, artikel, dan gambar untuk dilihat. Video 3Speak terbuka langsung di sini.",
+    "linkUrl": "Tempel tautan",
+    "linkNote": "Untuk apa",
+    "linkInvalid": "Itu bukan tautan web.",
+    "videoBy": "Video 3Speak dari @{{author}}"
+  },
+  "script": {
+    "format": "Tata letak", "single": "Sederhana", "av": "Dua kolom", "picture": "Gambar", "words": "Ucapan",
+    "wpm": "Kecepatan bicara dalam kata per menit", "wpmUnit": "kata/menit",
+    "stats": "{{words}} kata, sekitar {{time}}", "wordsN": "{{n}} kata",
+    "startsAt": "Mulai pada, sesuai kecepatan bicaramu", "kind": "Jenis blok",
+    "blockTitle": "Judul (opsional)", "chapterTitle": "Judul bab", "blockN": "{{kind}} {{n}}",
+    "insertBelow": "Tambah blok di bawah", "deleteConfirm": "Hapus blok ini beserta teksnya?",
+    "emptyTitle": "Belum ada naskah",
+    "empty": "Mulai dari susunan video yang biasa, atau tulis blok demi blok.",
+    "template": "Mulai dari templat", "addSection": "Tambah bagian",
+    "picturePlaceholder": "Yang terlihat: B-roll, layar, grafis",
+    "wordsPlaceholder": "Yang diucapkan",
+    "chapters": "Bab",
+    "chaptersHint": "Dari judul bagianmu, sesuai kecepatan bicaramu. Masuk ke deskripsi saat mengunggah.",
+    "placeholders": {
+      "hook": "Kalimat pertama. Buat mereka bertahan.",
+      "intro": "Siapa kamu dan apa yang video ini berikan",
+      "section": "Apa yang kamu katakan di bagian ini",
+      "cta": "Apa yang harus mereka lakukan: ikuti, berkomentar, tonton berikutnya",
+      "outro": "Cara kamu berpamitan",
+      "note": "Catatan untuk dirimu, tidak dibacakan"
+    }
+  },
+  "blockKinds": { "hook": "Hook", "intro": "Intro", "section": "Bagian", "cta": "Ajakan bertindak", "outro": "Penutup", "note": "Catatan" },
+  "shots": {
+    "done": "Selesai", "block": "Bagian naskah", "size": "Ukuran", "angle": "Sudut", "move": "Gerakan",
+    "lens": "Lensa", "location": "Tempat", "locationPlaceholder": "Meja, dapur, luar ruangan",
+    "desc": "Yang terlihat", "descPlaceholder": "Yang terlihat di shot ini",
+    "notes": "Catatan", "notesPlaceholder": "Cahaya, properti, suara", "yes": "ya", "any": "-",
+    "noBlock": "Tidak terkait bagian", "filter": "Tampilkan", "allBlocks": "Semua bagian",
+    "fromScript": "Buat shot dari naskah", "add": "Tambah shot", "csv": "CSV",
+    "progress": "{{done}} dari {{n}} selesai", "emptyTitle": "Belum ada shot",
+    "empty": "Daftarkan setiap shot kamera yang kamu perlukan, lalu centang saat syuting.",
+    "sizes": {
+      "ews": "Sangat lebar", "ws": "Lebar", "fs": "Seluruh badan", "ms": "Sedang", "mcu": "Sedang dekat",
+      "cu": "Dekat", "ecu": "Sangat dekat", "insert": "Sisipan"
+    },
+    "angles": {
+      "eye": "Sejajar mata", "high": "Dari atas", "low": "Dari bawah", "overhead": "Tegak dari atas",
+      "dutch": "Miring", "pov": "Sudut pandang", "ots": "Dari balik bahu"
+    },
+    "moves": {
+      "static": "Diam", "pan": "Pan", "tilt": "Tilt", "push": "Maju", "pull": "Mundur",
+      "track": "Mengikuti", "handheld": "Genggam", "gimbal": "Gimbal", "drone": "Drone", "zoom": "Zoom"
+    }
+  },
+  "board": {
+    "fromShots": "Satu bingkai per shot", "stats": "{{n}} bingkai, {{time}}", "play": "Putar",
+    "playerTitle": "Storyboard", "previous": "Bingkai sebelumnya", "next": "Bingkai berikutnya",
+    "add": "Tambah bingkai", "dropHint": "Jatuhkan atau tempel gambar", "pick": "Gambar",
+    "replace": "Ganti", "removeImage": "Hapus gambar", "duration": "Berapa lama tampil",
+    "seconds": "dtk", "caption": "Yang terjadi", "captionPlaceholder": "Yang terjadi di bingkai ini",
+    "dialogue": "Yang diucapkan", "dialoguePlaceholder": "Yang diucapkan (opsional)",
+    "shot": "Shot", "noShot": "Tanpa shot", "shotN": "Shot {{n}}",
+    "deleteConfirm": "Hapus bingkai ini?", "notImage": "Berkas itu bukan gambar.",
+    "tooBig": "Gambar itu terlalu besar (maksimal 20 MB).",
+    "uploadFailed": "Gambar tidak bisa diunggah. Coba lagi.",
+    "emptyTitle": "Belum ada storyboard",
+    "empty": "Buat sketsa setiap momen video: gambar, yang terjadi, dan yang diucapkan. Lalu putar untuk melihat alurnya."
+  },
+  "prompter": {
+    "title": "Teleprompter", "start": "Mulai", "pause": "Jeda", "speed": "Kecepatan", "slower": "Lebih lambat",
+    "faster": "Lebih cepat", "size": "Ukuran teks", "smaller": "Teks lebih kecil", "bigger": "Teks lebih besar",
+    "mirror": "Cermin",
+    "keys": "Spasi untuk mulai dan jeda, atas dan bawah mengubah kecepatan, + dan - ukuran, Esc menutup."
+  },
+  "share": {
+    "title": "Bagikan proyek ini", "name": "Nama Hive", "namePlaceholder": "nama hive",
+    "role": "Apa yang bisa mereka lakukan", "roleOf": "Apa yang bisa dilakukan @{{user}}", "add": "Tambah", "you": "kamu",
+    "remove": "Hapus @{{user}}", "empty": "Hanya kamu yang melihat proyek ini.",
+    "badName": "Ketik nama akun Hive.", "isOwner": "Itu pemiliknya.",
+    "noAccount": "Tidak ada akun Hive dengan nama itu.",
+    "full": "Satu proyek bisa dibagikan dengan paling banyak {{n}} orang.",
+    "failed": "Tidak berhasil. Coba lagi.",
+    "about": {
+      "view": "membaca semuanya.",
+      "comment": "membaca semuanya dan meninggalkan komentar.",
+      "edit": "mengubah ide, naskah, shot, dan storyboard."
+    }
+  },
+  "comments": {
+    "title": "Komentar", "filter": "Tampilkan", "open": "Terbuka", "resolved": "Selesai", "all": "Semua",
+    "add": "Tambah komentar", "openN": "{{n}} komentar terbuka", "placeholder": "Tulis komentar",
+    "send": "Kirim", "resolve": "Selesaikan", "reopen": "Buka lagi", "resolvedBy": "Diselesaikan oleh @{{user}}",
+    "deleteConfirm": "Hapus komentar ini?", "none": "Belum ada komentar di sini",
+    "noneResolved": "Belum ada yang selesai",
+    "noneSub": "Ajukan pertanyaan atau usulkan perubahan. Semua orang di proyek melihatnya.",
+    "full": "Proyek ini punya terlalu banyak komentar. Hapus dulu beberapa yang sudah selesai.",
+    "failed": "Tidak berhasil. Coba lagi.",
+    "onProject": "Idenya", "onBlock": "Naskah: {{name}}", "onShot": "Shot {{n}}", "onFrame": "Bingkai {{n}}",
+    "gone": "Sesuatu yang sudah dihapus"
+  },
+  "versions": {
+    "title": "Versi", "sub": "Keadaan naskah sebelumnya", "label": "Nama versi ini",
+    "labelPlaceholder": "Beri nama, seperti \"draf pertama\"", "save": "Simpan versi ini",
+    "auto": "Tersimpan otomatis", "byWhen": "@{{user}}, {{when}}", "none": "Belum ada versi",
+    "noneSub": "Selama seseorang menulis, sebuah versi tersimpan sendiri setiap 15 menit. Beri nama satu versi agar mudah ditemukan.",
+    "restore": "Pulihkan versi ini",
+    "restoreConfirm": "Kembalikan teks versi ini sebagai naskah? Teks saat ini tetap ada di versi.",
+    "restored": "Versi dipulihkan", "emptyVersion": "Versi ini kosong.",
+    "failed": "Versi tidak bisa dimuat."
+  },
+  "print": { "action": "Cetak", "script": "Naskah", "shots": "Daftar shot", "storyboard": "Storyboard" },
+  "errors": {
+    "load": "Proyekmu tidak bisa dimuat.",
+    "session": "Sesimu sudah habis. Masuk lagi untuk melihat proyekmu.",
+    "create": "Ide tidak bisa disimpan. Coba lagi.",
+    "limitProjects": "Kamu punya {{n}} proyek. Hapus beberapa sebelum menambah lagi.",
+    "move": "Tidak bisa dipindahkan. Coba lagi.",
+    "save": "Perubahan terakhirmu tidak tersimpan.",
+    "limit": "Ini lebih dari yang bisa ditampung satu proyek.",
+    "forbidden": "Kamu tidak bisa lagi mengubah proyek ini.",
+    "delete": "Proyek tidak bisa dihapus.",
+    "leave": "Kamu tidak bisa keluar dari proyek. Coba lagi.",
+    "tooMany": "Terlalu banyak sekaligus. Tunggu semenit lalu coba lagi."
+  }
+}

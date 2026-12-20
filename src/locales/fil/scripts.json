@@ -1,0 +1,230 @@
+{
+  "title": "Mga Script",
+  "sub": "Planuhin ang mga video mo: mga ideya, script, listahan ng shot at storyboard, mag-isa o kasama ang iba.",
+  "untitled": "Walang pamagat",
+  "menu": { "heading": "Magplano", "label": "Mga Script", "sub": "Mga ideya, script, listahan ng shot at storyboard" },
+  "signedOut": {
+    "title": "Mag-log in para planuhin ang mga video mo",
+    "body": "Nasa account mo ang mga ideya at script mo, at ang mga pinagbahagian mo lang ang makakakita sa kanila.",
+    "action": "Mag-log in"
+  },
+  "intro": {
+    "title": "Paano gumagana ang Mga Script",
+    "ideaTitle": "Itago ang bawat ideya",
+    "idea": "Mag-type ng ideya at pindutin ang Enter. Magdagdag ng hook, mga ideya sa pamagat, tala, tag at link kapag mayroon ka na.",
+    "scriptTitle": "Isulat ang script",
+    "script": "Hook, intro, mga bahagi at call to action, na may haba ayon sa bilis mong magsalita at mga kabanata mula sa mga bahagi mo.",
+    "boardTitle": "Planuhin ang mga shot",
+    "board": "Listahan ng shot na lalagyan ng tsek habang nagre-record at storyboard na puwedeng i-play. Tapos mag-record gamit ang teleprompter at mag-upload."
+  },
+  "home": {
+    "capture": "Bagong ideya: mag-type ng pamagat at pindutin ang Enter",
+    "captureLabel": "Bagong ideya",
+    "add": "Idagdag ang ideya",
+    "created": "Na-save ang ideya",
+    "viewLabel": "View",
+    "board": "Board",
+    "list": "Listahan",
+    "search": "Maghanap sa mga pamagat at tag",
+    "showDropped": "Itinigil",
+    "tags": "I-filter ayon sa tag",
+    "stageLabel": "Yugto",
+    "dropHere": "I-drag dito ang mga ideya",
+    "stageEmpty": "Wala pang laman ang yugtong ito.",
+    "emptyTitle": "Wala pang ideya",
+    "empty": "I-type sa itaas ang una mong ideya. Nagsisimula ito sa board bilang ideya, at isinusulong mo habang nagiging video ito.",
+    "shared": "Ibinahagi sa iyo"
+  },
+  "list": { "title": "Pamagat", "stage": "Yugto", "length": "Haba", "shots": "Mga shot", "frames": "Mga frame", "updated": "Na-update" },
+  "card": {
+    "words": "{{n}} salita",
+    "shots": "{{done}} sa {{n}} shot ang tapos",
+    "frames": "{{n}} frame ng storyboard",
+    "comments": "{{n}} bukas na komento",
+    "move": "Ilipat o buksan",
+    "moveTitle": "Ilipat sa",
+    "open": "Buksan"
+  },
+  "stages": {
+    "idea": "Ideya", "research": "Pananaliksik", "script": "Script", "ready": "Handa nang i-shoot",
+    "filming": "Nagsho-shoot", "editing": "Nag-e-edit", "published": "Nailathala", "dropped": "Itinigil"
+  },
+  "kinds": { "video": "Video", "short": "Short", "audio": "Audio", "live": "Live stream" },
+  "colors": { "none": "Walang label", "red": "Pulang label", "cyan": "Cyan na label" },
+  "roles": { "owner": "May-ari", "view": "Puwedeng tumingin", "comment": "Puwedeng magkomento", "edit": "Puwedeng mag-edit" },
+  "parts": { "script": "ang script", "shots": "ang listahan ng shot", "frames": "ang storyboard" },
+  "tabs": { "label": "Mga bahagi ng proyekto", "idea": "Ideya", "script": "Script", "shots": "Mga shot", "storyboard": "Storyboard" },
+  "save": {
+    "saved": "Na-save", "saving": "Sine-save", "retrying": "Hindi pa na-save, sinusubukan ulit",
+    "failed": "Hindi na-save", "conflict": "Binago ng iba"
+  },
+  "people": { "label": "Mga tao sa proyektong ito", "here": "Nandito ngayon si @{{user}} {{part}}" },
+  "project": {
+    "titleLabel": "Pamagat", "stage": "Yugto", "kind": "Uri", "color": "Label", "share": "Ibahagi",
+    "comments": "Mga komento", "more": "Iba pa", "versions": "Mga bersyon", "teleprompter": "Teleprompter",
+    "record": "Mag-record gamit ang script na ito", "upload": "I-upload ang video na ito", "goLive": "Mag-live",
+    "delete": "Burahin ang proyekto",
+    "deleteConfirm": "Burahin ang \"{{title}}\" kasama ang script, mga shot, storyboard at mga komento nito? Hindi na ito maibabalik.",
+    "deleted": "Nabura ang proyekto",
+    "leave": "Umalis sa proyekto",
+    "leaveConfirm": "Umalis sa proyektong ito? Makakabalik ka lang kung idagdag ka ulit ng may-ari.",
+    "notFound": "Wala rito ang proyektong ito",
+    "notFoundSub": "Nabura na ito, o hindi ito ibinahagi sa iyo.",
+    "canView": "Mababasa mo ang proyektong ito ni @{{owner}}, pero hindi mo ito mababago.",
+    "canComment": "Makakapagkomento ka sa proyektong ito ni @{{owner}}, pero hindi mo ito mababago."
+  },
+  "conflict": {
+    "title": "May nagbago sa {{part}} habang nagta-type ka",
+    "titleBy": "Binago ni @{{user}} ang {{part}} habang nagta-type ka",
+    "body": "Nandito pa rin ang teksto mo. I-load ang sa kanila para makita ang pagbabago, o panatilihin ang sa iyo para i-save ito sa ibabaw.",
+    "theirs": "I-load ang sa kanila",
+    "mine": "Panatilihin ang akin"
+  },
+  "actions": {
+    "add": "Idagdag", "delete": "Burahin", "up": "Itaas", "down": "Ibaba",
+    "earlier": "Iuna", "later": "Ihuli", "drag": "I-drag para ilipat"
+  },
+  "idea": {
+    "hook": "Hook",
+    "hookHint": "Ang unang mga segundo: bakit magpapatuloy manood ang mga tao?",
+    "hookPlaceholder": "Ano ang magpapatigil sa pag-scroll ng isang tao?",
+    "titles": "Mga ideya sa pamagat",
+    "titlesHint": "Sumulat ng ilan. Ang pipiliin mo ang magiging pamagat kapag nag-upload ka.",
+    "titleIdea": "Ideya sa pamagat",
+    "pickTitle": "Gamitin ang pamagat na ito",
+    "addTitle": "Isa pang ideya sa pamagat",
+    "notes": "Mga tala",
+    "notesPlaceholder": "Pananaliksik, mga katotohanan, mga taong tatanungin, ang nagawa na ng iba tungkol dito",
+    "score": "Gaano ito kaganda?",
+    "scoreN": "{{n}} sa 5",
+    "scoreHint": "Bigyan ng marka ang mga ideya mo para mauna ang pinakamaganda.",
+    "tags": "Mga tag",
+    "tagsPlaceholder": "Mag-type ng tag at pindutin ang Enter",
+    "tagsHint": "Magiging mga tag ng video kapag nag-upload ka.",
+    "addTag": "Magdagdag ng tag",
+    "removeTag": "Alisin ang #{{tag}}",
+    "tagInvalid": "Ang tag ay mga titik, numero at gitling, hanggang 32 karakter.",
+    "links": "Mga sanggunian",
+    "linksHint": "Mga video, artikulo at larawang titingnan. Dito mismo bumubukas ang mga 3Speak video.",
+    "linkUrl": "Mag-paste ng link",
+    "linkNote": "Para saan ito",
+    "linkInvalid": "Hindi iyan web link.",
+    "videoBy": "3Speak video ni @{{author}}"
+  },
+  "script": {
+    "format": "Ayos", "single": "Simple", "av": "Dalawang hanay", "picture": "Larawan", "words": "Salita",
+    "wpm": "Bilis ng pagsasalita sa salita bawat minuto", "wpmUnit": "salita/min",
+    "stats": "{{words}} salita, mga {{time}}", "wordsN": "{{n}} salita",
+    "startsAt": "Nagsisimula sa, ayon sa bilis mong magsalita", "kind": "Uri ng block",
+    "blockTitle": "Pamagat (opsyonal)", "chapterTitle": "Pamagat ng kabanata", "blockN": "{{kind}} {{n}}",
+    "insertBelow": "Magdagdag ng block sa ibaba", "deleteConfirm": "Burahin ang block na ito at ang teksto nito?",
+    "emptyTitle": "Wala pang script",
+    "empty": "Magsimula sa karaniwang ayos ng isang video, o isulat ito block kada block.",
+    "template": "Magsimula sa template", "addSection": "Magdagdag ng bahagi",
+    "picturePlaceholder": "Ang nakikita: B-roll, screen, graphics",
+    "wordsPlaceholder": "Ang sinasabi",
+    "chapters": "Mga kabanata",
+    "chaptersHint": "Mula sa mga pamagat ng bahagi mo, ayon sa bilis mong magsalita. Mapupunta sa paglalarawan kapag nag-upload ka.",
+    "placeholders": {
+      "hook": "Ang unang pangungusap. Panatilihin sila.",
+      "intro": "Sino ka at ano ang maibibigay ng video na ito sa kanila",
+      "section": "Ang sasabihin mo sa bahaging ito",
+      "cta": "Ang dapat nilang gawin ngayon: mag-follow, magkomento, panoorin ang susunod",
+      "outro": "Paano ka magpapaalam",
+      "note": "Tala para sa sarili mo, hindi binabasa nang malakas"
+    }
+  },
+  "blockKinds": { "hook": "Hook", "intro": "Intro", "section": "Bahagi", "cta": "Call to action", "outro": "Outro", "note": "Tala" },
+  "shots": {
+    "done": "Tapos", "block": "Bahagi ng script", "size": "Laki", "angle": "Anggulo", "move": "Galaw",
+    "lens": "Lens", "location": "Lugar", "locationPlaceholder": "Mesa, kusina, labas",
+    "desc": "Ang nakikita", "descPlaceholder": "Ang nakikita sa shot na ito",
+    "notes": "Mga tala", "notesPlaceholder": "Ilaw, props, tunog", "yes": "oo", "any": "-",
+    "noBlock": "Hindi nakatali sa bahagi", "filter": "Ipakita", "allBlocks": "Lahat ng bahagi",
+    "fromScript": "Gumawa ng mga shot mula sa script", "add": "Magdagdag ng shot", "csv": "CSV",
+    "progress": "{{done}} sa {{n}} ang tapos", "emptyTitle": "Wala pang shot",
+    "empty": "Ilista ang bawat camera shot na kailangan mo, tapos lagyan ng tsek habang nagsho-shoot.",
+    "sizes": {
+      "ews": "Napakalawak", "ws": "Malawak", "fs": "Buong katawan", "ms": "Katamtaman", "mcu": "Katamtamang malapit",
+      "cu": "Malapit", "ecu": "Napakalapit", "insert": "Insert"
+    },
+    "angles": {
+      "eye": "Kapantay ng mata", "high": "Mula sa itaas", "low": "Mula sa ibaba", "overhead": "Tuwid mula sa itaas",
+      "dutch": "Nakatagilid", "pov": "Point of view", "ots": "Sa ibabaw ng balikat"
+    },
+    "moves": {
+      "static": "Nakapirmi", "pan": "Pan", "tilt": "Tilt", "push": "Palapit", "pull": "Palayo",
+      "track": "Sumusunod", "handheld": "Hawak-kamay", "gimbal": "Gimbal", "drone": "Drone", "zoom": "Zoom"
+    }
+  },
+  "board": {
+    "fromShots": "Isang frame bawat shot", "stats": "{{n}} frame, {{time}}", "play": "I-play",
+    "playerTitle": "Storyboard", "previous": "Naunang frame", "next": "Susunod na frame",
+    "add": "Magdagdag ng frame", "dropHint": "I-drop o i-paste ang larawan", "pick": "Larawan",
+    "replace": "Palitan", "removeImage": "Alisin ang larawan", "duration": "Gaano katagal makikita",
+    "seconds": "s", "caption": "Ang nangyayari", "captionPlaceholder": "Ang nangyayari sa frame na ito",
+    "dialogue": "Ang sinasabi", "dialoguePlaceholder": "Ang sinasabi (opsyonal)",
+    "shot": "Shot", "noShot": "Walang shot", "shotN": "Shot {{n}}",
+    "deleteConfirm": "Burahin ang frame na ito?", "notImage": "Hindi larawan ang file na iyan.",
+    "tooBig": "Masyadong malaki ang larawan (hanggang 20 MB).",
+    "uploadFailed": "Hindi na-upload ang larawan. Subukan ulit.",
+    "emptyTitle": "Wala pang storyboard",
+    "empty": "I-sketch ang bawat sandali ng video: larawan, ang nangyayari at ang sinasabi. Tapos i-play para makita ang daloy."
+  },
+  "prompter": {
+    "title": "Teleprompter", "start": "Simulan", "pause": "I-pause", "speed": "Bilis", "slower": "Mas mabagal",
+    "faster": "Mas mabilis", "size": "Laki ng teksto", "smaller": "Mas maliit na teksto", "bigger": "Mas malaking teksto",
+    "mirror": "Salamin",
+    "keys": "Space para magsimula at mag-pause, pataas at pababa para sa bilis, + at - para sa laki, Esc para isara."
+  },
+  "share": {
+    "title": "Ibahagi ang proyektong ito", "name": "Pangalan sa Hive", "namePlaceholder": "pangalan sa hive",
+    "role": "Ang puwede nilang gawin", "roleOf": "Ang puwedeng gawin ni @{{user}}", "add": "Idagdag", "you": "ikaw",
+    "remove": "Alisin si @{{user}}", "empty": "Ikaw lang ang nakakakita ng proyektong ito.",
+    "badName": "Mag-type ng pangalan ng Hive account.", "isOwner": "Iyan ang may-ari.",
+    "noAccount": "Walang Hive account na may ganyang pangalan.",
+    "full": "Puwedeng ibahagi ang isang proyekto sa hanggang {{n}} tao.",
+    "failed": "Hindi ito gumana. Subukan ulit.",
+    "about": {
+      "view": "nababasa ang lahat.",
+      "comment": "nababasa ang lahat at nakakapag-iwan ng komento.",
+      "edit": "nababago ang ideya, script, mga shot at storyboard."
+    }
+  },
+  "comments": {
+    "title": "Mga komento", "filter": "Ipakita", "open": "Bukas", "resolved": "Naresolba", "all": "Lahat",
+    "add": "Magdagdag ng komento", "openN": "{{n}} bukas na komento", "placeholder": "Sumulat ng komento",
+    "send": "Ipadala", "resolve": "Resolbahin", "reopen": "Buksan ulit", "resolvedBy": "Niresolba ni @{{user}}",
+    "deleteConfirm": "Burahin ang komentong ito?", "none": "Walang komento rito",
+    "noneResolved": "Wala pang naresolba",
+    "noneSub": "Magtanong o magmungkahi ng pagbabago. Makikita ito ng lahat sa proyekto.",
+    "full": "Masyadong marami ang komento sa proyektong ito. Burahin muna ang ilang naresolba na.",
+    "failed": "Hindi ito gumana. Subukan ulit.",
+    "onProject": "Ang ideya", "onBlock": "Script: {{name}}", "onShot": "Shot {{n}}", "onFrame": "Frame {{n}}",
+    "gone": "Isang bagay na nabura"
+  },
+  "versions": {
+    "title": "Mga bersyon", "sub": "Mga naunang anyo ng script", "label": "Pangalan ng bersyong ito",
+    "labelPlaceholder": "Pangalanan ito, gaya ng \"unang draft\"", "save": "I-save ang bersyong ito",
+    "auto": "Awtomatikong na-save", "byWhen": "@{{user}}, {{when}}", "none": "Wala pang bersyon",
+    "noneSub": "Habang may nagsusulat, kusang nase-save ang isang bersyon kada 15 minuto. Pangalanan ang isa para madali itong mahanap.",
+    "restore": "Ibalik ang bersyong ito",
+    "restoreConfirm": "Gawing script ulit ang teksto ng bersyong ito? Mananatili sa mga bersyon ang kasalukuyang teksto.",
+    "restored": "Naibalik ang bersyon", "emptyVersion": "Walang laman ang bersyong ito.",
+    "failed": "Hindi ma-load ang mga bersyon."
+  },
+  "print": { "action": "I-print", "script": "Script", "shots": "Listahan ng shot", "storyboard": "Storyboard" },
+  "errors": {
+    "load": "Hindi ma-load ang mga proyekto mo.",
+    "session": "Nag-expire ang session mo. Mag-log in ulit para makita ang mga proyekto mo.",
+    "create": "Hindi ma-save ang ideya. Subukan ulit.",
+    "limitProjects": "Mayroon kang {{n}} proyekto. Burahin muna ang ilan bago magdagdag.",
+    "move": "Hindi ito mailipat. Subukan ulit.",
+    "save": "Hindi na-save ang huli mong pagbabago.",
+    "limit": "Higit ito sa kayang laman ng isang proyekto.",
+    "forbidden": "Hindi mo na mababago ang proyektong ito.",
+    "delete": "Hindi mabura ang proyekto.",
+    "leave": "Hindi ka nakaalis sa proyekto. Subukan ulit.",
+    "tooMany": "Masyadong marami nang sabay-sabay. Maghintay ng isang minuto at subukan ulit."
+  }
+}

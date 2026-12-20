@@ -1,0 +1,230 @@
+{
+  "title": "台本",
+  "sub": "動画を計画しましょう。アイデア、台本、ショットリスト、絵コンテを、一人でも仲間とでも。",
+  "untitled": "無題",
+  "menu": { "heading": "計画", "label": "台本", "sub": "アイデア、台本、ショットリスト、絵コンテ" },
+  "signedOut": {
+    "title": "ログインして動画を計画しましょう",
+    "body": "アイデアと台本はあなたのアカウントに保存され、共有した人だけが見られます。",
+    "action": "ログイン"
+  },
+  "intro": {
+    "title": "台本の使い方",
+    "ideaTitle": "アイデアを残す",
+    "idea": "アイデアを入力して Enter を押します。つかみ、タイトル案、メモ、タグ、リンクは思いついたときに追加できます。",
+    "scriptTitle": "台本を書く",
+    "script": "つかみ、イントロ、セクション、行動の呼びかけ。話す速さで長さを計算し、セクションからチャプターを作ります。",
+    "boardTitle": "ショットを計画する",
+    "board": "撮影中にチェックするショットリストと、再生できる絵コンテ。あとはプロンプターで録画してアップロードするだけです。"
+  },
+  "home": {
+    "capture": "新しいアイデア: タイトルを入力して Enter",
+    "captureLabel": "新しいアイデア",
+    "add": "アイデアを追加",
+    "created": "アイデアを保存しました",
+    "viewLabel": "表示",
+    "board": "ボード",
+    "list": "リスト",
+    "search": "タイトルとタグを検索",
+    "showDropped": "見送り",
+    "tags": "タグで絞り込む",
+    "stageLabel": "段階",
+    "dropHere": "ここにアイデアをドラッグ",
+    "stageEmpty": "この段階にはまだ何もありません。",
+    "emptyTitle": "まだアイデアがありません",
+    "empty": "上に最初のアイデアを入力してください。ボードにアイデアとして並び、動画に近づくにつれて先へ動かしていきます。",
+    "shared": "共有されたもの"
+  },
+  "list": { "title": "タイトル", "stage": "段階", "length": "長さ", "shots": "ショット", "frames": "コマ", "updated": "更新" },
+  "card": {
+    "words": "{{n}} 語",
+    "shots": "ショット {{n}} 件中 {{done}} 件完了",
+    "frames": "絵コンテ {{n}} コマ",
+    "comments": "未解決のコメント {{n}} 件",
+    "move": "移動または開く",
+    "moveTitle": "移動先",
+    "open": "開く"
+  },
+  "stages": {
+    "idea": "アイデア", "research": "リサーチ", "script": "台本", "ready": "撮影準備完了",
+    "filming": "撮影中", "editing": "編集中", "published": "公開済み", "dropped": "見送り"
+  },
+  "kinds": { "video": "動画", "short": "ショート", "audio": "音声", "live": "ライブ配信" },
+  "colors": { "none": "ラベルなし", "red": "赤ラベル", "cyan": "シアンラベル" },
+  "roles": { "owner": "オーナー", "view": "閲覧のみ", "comment": "コメント可", "edit": "編集可" },
+  "parts": { "script": "台本", "shots": "ショットリスト", "frames": "絵コンテ" },
+  "tabs": { "label": "プロジェクトの各部", "idea": "アイデア", "script": "台本", "shots": "ショット", "storyboard": "絵コンテ" },
+  "save": {
+    "saved": "保存済み", "saving": "保存中", "retrying": "まだ保存されていません。再試行中",
+    "failed": "保存されていません", "conflict": "他の人が変更しました"
+  },
+  "people": { "label": "このプロジェクトのメンバー", "here": "@{{user}} が今ここにいます {{part}}" },
+  "project": {
+    "titleLabel": "タイトル", "stage": "段階", "kind": "種類", "color": "ラベル", "share": "共有",
+    "comments": "コメント", "more": "その他", "versions": "バージョン", "teleprompter": "プロンプター",
+    "record": "この台本で録画", "upload": "この動画をアップロード", "goLive": "ライブ配信する",
+    "delete": "プロジェクトを削除",
+    "deleteConfirm": "「{{title}}」を台本、ショット、絵コンテ、コメントごと削除しますか？元に戻せません。",
+    "deleted": "プロジェクトを削除しました",
+    "leave": "プロジェクトから抜ける",
+    "leaveConfirm": "このプロジェクトから抜けますか？オーナーが再び追加しない限り戻れません。",
+    "notFound": "このプロジェクトはありません",
+    "notFoundSub": "削除されたか、あなたに共有されていません。",
+    "canView": "@{{owner}} のこのプロジェクトは閲覧できますが、変更はできません。",
+    "canComment": "@{{owner}} のこのプロジェクトにはコメントできますが、変更はできません。"
+  },
+  "conflict": {
+    "title": "入力中に誰かが{{part}}を変更しました",
+    "titleBy": "入力中に @{{user}} が{{part}}を変更しました",
+    "body": "あなたの文章はそのまま残っています。相手の版を読み込んで変更を確認するか、自分の版を残して上書き保存してください。",
+    "theirs": "相手の版を読み込む",
+    "mine": "自分の版を残す"
+  },
+  "actions": {
+    "add": "追加", "delete": "削除", "up": "上へ", "down": "下へ",
+    "earlier": "前へ", "later": "後ろへ", "drag": "ドラッグして移動"
+  },
+  "idea": {
+    "hook": "つかみ",
+    "hookHint": "最初の数秒: なぜ見続けたくなるのか？",
+    "hookPlaceholder": "スクロールの手を止めさせるものは？",
+    "titles": "タイトル案",
+    "titlesHint": "いくつか書いてみましょう。選んだものがアップロード時のタイトルになります。",
+    "titleIdea": "タイトル案",
+    "pickTitle": "このタイトルを使う",
+    "addTitle": "別のタイトル案",
+    "notes": "メモ",
+    "notesPlaceholder": "リサーチ、事実、聞きたい人、他の人がすでに作ったもの",
+    "score": "どのくらい良い？",
+    "scoreN": "5 点中 {{n}} 点",
+    "scoreHint": "アイデアを評価すると、良いものから見られます。",
+    "tags": "タグ",
+    "tagsPlaceholder": "タグを入力して Enter",
+    "tagsHint": "アップロード時に動画のタグになります。",
+    "addTag": "タグを追加",
+    "removeTag": "#{{tag}} を外す",
+    "tagInvalid": "タグは英数字とハイフンで、32 文字までです。",
+    "links": "参考",
+    "linksHint": "見ておきたい動画、記事、画像。3Speak の動画はここで開けます。",
+    "linkUrl": "リンクを貼り付け",
+    "linkNote": "何のためか",
+    "linkInvalid": "それはウェブのリンクではありません。",
+    "videoBy": "@{{author}} の 3Speak 動画"
+  },
+  "script": {
+    "format": "レイアウト", "single": "シンプル", "av": "2 列", "picture": "映像", "words": "セリフ",
+    "wpm": "1 分あたりの語数で表した話す速さ", "wpmUnit": "語/分",
+    "stats": "{{words}} 語、約 {{time}}", "wordsN": "{{n}} 語",
+    "startsAt": "開始位置（話す速さで計算）", "kind": "ブロックの種類",
+    "blockTitle": "タイトル（任意）", "chapterTitle": "チャプター名", "blockN": "{{kind}} {{n}}",
+    "insertBelow": "下にブロックを追加", "deleteConfirm": "このブロックと文章を削除しますか？",
+    "emptyTitle": "まだ台本がありません",
+    "empty": "動画のよくある構成から始めるか、ブロックごとに書いていきましょう。",
+    "template": "テンプレートから始める", "addSection": "セクションを追加",
+    "picturePlaceholder": "映るもの: B ロール、画面、グラフィック",
+    "wordsPlaceholder": "話す内容",
+    "chapters": "チャプター",
+    "chaptersHint": "セクション名から、話す速さで作ります。アップロード時に説明文に入ります。",
+    "placeholders": {
+      "hook": "最初のひと言。引き止めましょう。",
+      "intro": "あなたは誰で、この動画で何が得られるか",
+      "section": "このパートで話すこと",
+      "cta": "今してほしいこと: フォロー、コメント、次の動画",
+      "outro": "締めのあいさつ",
+      "note": "自分用のメモ。読み上げません"
+    }
+  },
+  "blockKinds": { "hook": "つかみ", "intro": "イントロ", "section": "セクション", "cta": "行動の呼びかけ", "outro": "締め", "note": "メモ" },
+  "shots": {
+    "done": "完了", "block": "台本のパート", "size": "サイズ", "angle": "アングル", "move": "カメラワーク",
+    "lens": "レンズ", "location": "場所", "locationPlaceholder": "机、キッチン、屋外",
+    "desc": "映るもの", "descPlaceholder": "このショットに映るもの",
+    "notes": "メモ", "notesPlaceholder": "照明、小道具、音", "yes": "はい", "any": "-",
+    "noBlock": "パートなし", "filter": "表示", "allBlocks": "すべてのパート",
+    "fromScript": "台本からショットを作る", "add": "ショットを追加", "csv": "CSV",
+    "progress": "{{n}} 件中 {{done}} 件完了", "emptyTitle": "まだショットがありません",
+    "empty": "必要なカメラショットを並べて、撮影しながらチェックしていきましょう。",
+    "sizes": {
+      "ews": "超ロング", "ws": "ロング", "fs": "フルショット", "ms": "ミディアム", "mcu": "バストショット",
+      "cu": "アップ", "ecu": "超アップ", "insert": "インサート"
+    },
+    "angles": {
+      "eye": "目線の高さ", "high": "俯瞰", "low": "あおり", "overhead": "真上から",
+      "dutch": "斜め", "pov": "主観", "ots": "肩越し"
+    },
+    "moves": {
+      "static": "固定", "pan": "パン", "tilt": "ティルト", "push": "寄り", "pull": "引き",
+      "track": "トラッキング", "handheld": "手持ち", "gimbal": "ジンバル", "drone": "ドローン", "zoom": "ズーム"
+    }
+  },
+  "board": {
+    "fromShots": "ショットごとに 1 コマ", "stats": "{{n}} コマ、{{time}}", "play": "再生",
+    "playerTitle": "絵コンテ", "previous": "前のコマ", "next": "次のコマ",
+    "add": "コマを追加", "dropHint": "画像をドロップまたは貼り付け", "pick": "画像",
+    "replace": "差し替え", "removeImage": "画像を外す", "duration": "表示する長さ",
+    "seconds": "秒", "caption": "何が起きるか", "captionPlaceholder": "このコマで起きること",
+    "dialogue": "セリフ", "dialoguePlaceholder": "セリフ（任意）",
+    "shot": "ショット", "noShot": "ショットなし", "shotN": "ショット {{n}}",
+    "deleteConfirm": "このコマを削除しますか？", "notImage": "そのファイルは画像ではありません。",
+    "tooBig": "画像が大きすぎます（20 MB まで）。",
+    "uploadFailed": "画像をアップロードできませんでした。もう一度お試しください。",
+    "emptyTitle": "まだ絵コンテがありません",
+    "empty": "動画の場面ごとにスケッチしましょう。画像、起きること、セリフ。再生すれば流れがつかめます。"
+  },
+  "prompter": {
+    "title": "プロンプター", "start": "開始", "pause": "一時停止", "speed": "速さ", "slower": "遅く",
+    "faster": "速く", "size": "文字サイズ", "smaller": "文字を小さく", "bigger": "文字を大きく",
+    "mirror": "左右反転",
+    "keys": "スペースで開始と一時停止、上下で速さ、+ と - でサイズ、Esc で閉じます。"
+  },
+  "share": {
+    "title": "このプロジェクトを共有", "name": "Hive 名", "namePlaceholder": "hive 名",
+    "role": "できること", "roleOf": "@{{user}} ができること", "add": "追加", "you": "あなた",
+    "remove": "@{{user}} を外す", "empty": "このプロジェクトはあなただけが見られます。",
+    "badName": "Hive のアカウント名を入力してください。", "isOwner": "それはオーナーです。",
+    "noAccount": "その名前の Hive アカウントはありません。",
+    "full": "共有できるのは最大 {{n}} 人までです。",
+    "failed": "うまくいきませんでした。もう一度お試しください。",
+    "about": {
+      "view": "すべてを読めます。",
+      "comment": "すべてを読み、コメントできます。",
+      "edit": "アイデア、台本、ショット、絵コンテを変更できます。"
+    }
+  },
+  "comments": {
+    "title": "コメント", "filter": "表示", "open": "未解決", "resolved": "解決済み", "all": "すべて",
+    "add": "コメントを追加", "openN": "未解決のコメント {{n}} 件", "placeholder": "コメントを書く",
+    "send": "送信", "resolve": "解決", "reopen": "再開", "resolvedBy": "@{{user}} が解決",
+    "deleteConfirm": "このコメントを削除しますか？", "none": "ここにはコメントがありません",
+    "noneResolved": "まだ解決済みはありません",
+    "noneSub": "質問や変更の提案をどうぞ。プロジェクトのメンバー全員に見えます。",
+    "full": "このプロジェクトはコメントが多すぎます。先に解決済みのものをいくつか削除してください。",
+    "failed": "うまくいきませんでした。もう一度お試しください。",
+    "onProject": "アイデア", "onBlock": "台本: {{name}}", "onShot": "ショット {{n}}", "onFrame": "コマ {{n}}",
+    "gone": "削除されたもの"
+  },
+  "versions": {
+    "title": "バージョン", "sub": "台本の以前の状態", "label": "このバージョンの名前",
+    "labelPlaceholder": "「初稿」のように名前を付ける", "save": "このバージョンを保存",
+    "auto": "自動保存", "byWhen": "@{{user}}、{{when}}", "none": "まだバージョンがありません",
+    "noneSub": "誰かが書いている間、15 分ごとに自動でバージョンが保存されます。名前を付けると後で見つけやすくなります。",
+    "restore": "このバージョンに戻す",
+    "restoreConfirm": "このバージョンの文章を台本に戻しますか？今の文章はバージョンに残ります。",
+    "restored": "バージョンを戻しました", "emptyVersion": "このバージョンは空でした。",
+    "failed": "バージョンを読み込めませんでした。"
+  },
+  "print": { "action": "印刷", "script": "台本", "shots": "ショットリスト", "storyboard": "絵コンテ" },
+  "errors": {
+    "load": "プロジェクトを読み込めませんでした。",
+    "session": "セッションが切れました。もう一度ログインするとプロジェクトが表示されます。",
+    "create": "アイデアを保存できませんでした。もう一度お試しください。",
+    "limitProjects": "プロジェクトが {{n}} 件あります。追加する前にいくつか削除してください。",
+    "move": "移動できませんでした。もう一度お試しください。",
+    "save": "最後の変更は保存されていません。",
+    "limit": "1 つのプロジェクトに入る量を超えています。",
+    "forbidden": "このプロジェクトはもう変更できません。",
+    "delete": "プロジェクトを削除できませんでした。",
+    "leave": "プロジェクトから抜けられませんでした。もう一度お試しください。",
+    "tooMany": "一度に多すぎました。1 分待ってからもう一度お試しください。"
+  }
+}

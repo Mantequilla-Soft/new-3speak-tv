@@ -1,0 +1,230 @@
+{
+  "title": "Scenariusze",
+  "sub": "Planuj swoje filmy: pomysły, scenariusze, listy ujęć i storyboardy, samodzielnie lub z innymi.",
+  "untitled": "Bez tytułu",
+  "menu": { "heading": "Planowanie", "label": "Scenariusze", "sub": "Pomysły, scenariusze, listy ujęć i storyboardy" },
+  "signedOut": {
+    "title": "Zaloguj się, aby planować swoje filmy",
+    "body": "Twoje pomysły i scenariusze są przy Twoim koncie i widzą je tylko osoby, którym je udostępnisz.",
+    "action": "Zaloguj się"
+  },
+  "intro": {
+    "title": "Jak działają Scenariusze",
+    "ideaTitle": "Zachowaj każdy pomysł",
+    "idea": "Wpisz pomysł i naciśnij Enter. Dodaj haczyk, pomysły na tytuł, notatki, tagi i linki, gdy je masz.",
+    "scriptTitle": "Napisz scenariusz",
+    "script": "Haczyk, wstęp, części i wezwanie do działania, z długością w Twoim tempie mówienia i rozdziałami z Twoich części.",
+    "boardTitle": "Zaplanuj ujęcia",
+    "board": "Lista ujęć do odhaczania podczas nagrywania i storyboard, który możesz odtworzyć. Potem nagraj z promptera i wrzuć."
+  },
+  "home": {
+    "capture": "Nowy pomysł: wpisz tytuł i naciśnij Enter",
+    "captureLabel": "Nowy pomysł",
+    "add": "Dodaj pomysł",
+    "created": "Pomysł zapisany",
+    "viewLabel": "Widok",
+    "board": "Tablica",
+    "list": "Lista",
+    "search": "Szukaj w tytułach i tagach",
+    "showDropped": "Porzucone",
+    "tags": "Filtruj według tagu",
+    "stageLabel": "Etap",
+    "dropHere": "Przeciągnij pomysły tutaj",
+    "stageEmpty": "Na tym etapie jeszcze nic nie ma.",
+    "emptyTitle": "Jeszcze nie ma pomysłów",
+    "empty": "Wpisz powyżej swój pierwszy pomysł. Zaczyna na tablicy jako pomysł, a Ty przesuwasz go dalej, gdy staje się filmem.",
+    "shared": "Udostępnione Tobie"
+  },
+  "list": { "title": "Tytuł", "stage": "Etap", "length": "Długość", "shots": "Ujęcia", "frames": "Kadry", "updated": "Zmieniono" },
+  "card": {
+    "words": "Słowa: {{n}}",
+    "shots": "Gotowe ujęcia: {{done}} z {{n}}",
+    "frames": "Kadry storyboardu: {{n}}",
+    "comments": "Otwarte komentarze: {{n}}",
+    "move": "Przenieś lub otwórz",
+    "moveTitle": "Przenieś do",
+    "open": "Otwórz"
+  },
+  "stages": {
+    "idea": "Pomysł", "research": "Research", "script": "Scenariusz", "ready": "Gotowe do nagrania",
+    "filming": "Nagrywanie", "editing": "Montaż", "published": "Opublikowane", "dropped": "Porzucone"
+  },
+  "kinds": { "video": "Film", "short": "Short", "audio": "Audio", "live": "Transmisja na żywo" },
+  "colors": { "none": "Bez etykiety", "red": "Czerwona etykieta", "cyan": "Błękitna etykieta" },
+  "roles": { "owner": "Właściciel", "view": "Może oglądać", "comment": "Może komentować", "edit": "Może edytować" },
+  "parts": { "script": "scenariusz", "shots": "listę ujęć", "frames": "storyboard" },
+  "tabs": { "label": "Części projektu", "idea": "Pomysł", "script": "Scenariusz", "shots": "Ujęcia", "storyboard": "Storyboard" },
+  "save": {
+    "saved": "Zapisano", "saving": "Zapisywanie", "retrying": "Jeszcze nie zapisano, ponowna próba",
+    "failed": "Nie zapisano", "conflict": "Zmienione przez kogoś innego"
+  },
+  "people": { "label": "Osoby w tym projekcie", "here": "@{{user}} jest tu teraz {{part}}" },
+  "project": {
+    "titleLabel": "Tytuł", "stage": "Etap", "kind": "Rodzaj", "color": "Etykieta", "share": "Udostępnij",
+    "comments": "Komentarze", "more": "Więcej", "versions": "Wersje", "teleprompter": "Prompter",
+    "record": "Nagraj z tym scenariuszem", "upload": "Wrzuć ten film", "goLive": "Nadawaj na żywo",
+    "delete": "Usuń projekt",
+    "deleteConfirm": "Usunąć „{{title}}” razem ze scenariuszem, ujęciami, storyboardem i komentarzami? Tego nie da się cofnąć.",
+    "deleted": "Projekt usunięty",
+    "leave": "Opuść projekt",
+    "leaveConfirm": "Opuścić ten projekt? Wrócisz tylko wtedy, gdy właściciel znowu Cię doda.",
+    "notFound": "Tego projektu tu nie ma",
+    "notFoundSub": "Został usunięty albo nie został Ci udostępniony.",
+    "canView": "Możesz czytać ten projekt @{{owner}}, ale nie możesz go zmieniać.",
+    "canComment": "Możesz komentować ten projekt @{{owner}}, ale nie możesz go zmieniać."
+  },
+  "conflict": {
+    "title": "Ktoś zmienił {{part}}, gdy pisałeś",
+    "titleBy": "@{{user}} zmienił(a) {{part}}, gdy pisałeś",
+    "body": "Twój tekst nadal tu jest. Wczytaj ich wersję, aby zobaczyć zmianę, albo zachowaj swoją, aby zapisać ją na wierzchu.",
+    "theirs": "Wczytaj ich wersję",
+    "mine": "Zachowaj moją"
+  },
+  "actions": {
+    "add": "Dodaj", "delete": "Usuń", "up": "W górę", "down": "W dół",
+    "earlier": "Wcześniej", "later": "Później", "drag": "Przeciągnij, aby przesunąć"
+  },
+  "idea": {
+    "hook": "Haczyk",
+    "hookHint": "Pierwsze sekundy: dlaczego ludzie mają oglądać dalej?",
+    "hookPlaceholder": "Co sprawia, że ktoś przestaje przewijać?",
+    "titles": "Pomysły na tytuł",
+    "titlesHint": "Napisz kilka. Wybrany zostanie tytułem przy wrzucaniu.",
+    "titleIdea": "Pomysł na tytuł",
+    "pickTitle": "Użyj tego tytułu",
+    "addTitle": "Kolejny pomysł na tytuł",
+    "notes": "Notatki",
+    "notesPlaceholder": "Research, fakty, kogo zapytać, co inni już o tym zrobili",
+    "score": "Jak dobry jest ten pomysł?",
+    "scoreN": "{{n}} z 5",
+    "scoreHint": "Oceniaj pomysły, aby widzieć najlepsze na początku.",
+    "tags": "Tagi",
+    "tagsPlaceholder": "Wpisz tag i naciśnij Enter",
+    "tagsHint": "Stają się tagami filmu przy wrzucaniu.",
+    "addTag": "Dodaj tag",
+    "removeTag": "Usuń #{{tag}}",
+    "tagInvalid": "Tagi to litery, cyfry i myślniki, najwyżej 32 znaki.",
+    "links": "Materiały",
+    "linksHint": "Filmy, artykuły i obrazy do obejrzenia. Filmy z 3Speak otwierają się tutaj.",
+    "linkUrl": "Wklej link",
+    "linkNote": "Do czego służy",
+    "linkInvalid": "To nie jest link do strony.",
+    "videoBy": "Film 3Speak od @{{author}}"
+  },
+  "script": {
+    "format": "Układ", "single": "Prosty", "av": "Dwie kolumny", "picture": "Obraz", "words": "Tekst",
+    "wpm": "Tempo mówienia w słowach na minutę", "wpmUnit": "słów/min",
+    "stats": "Słowa: {{words}}, około {{time}}", "wordsN": "Słowa: {{n}}",
+    "startsAt": "Zaczyna się o, w Twoim tempie mówienia", "kind": "Rodzaj bloku",
+    "blockTitle": "Tytuł (opcjonalnie)", "chapterTitle": "Tytuł rozdziału", "blockN": "{{kind}} {{n}}",
+    "insertBelow": "Dodaj blok poniżej", "deleteConfirm": "Usunąć ten blok i jego tekst?",
+    "emptyTitle": "Jeszcze nie ma scenariusza",
+    "empty": "Zacznij od typowego układu filmu albo pisz blok po bloku.",
+    "template": "Zacznij od szablonu", "addSection": "Dodaj część",
+    "picturePlaceholder": "Co widać: przebitki, ekran, grafiki",
+    "wordsPlaceholder": "Co jest mówione",
+    "chapters": "Rozdziały",
+    "chaptersHint": "Z tytułów Twoich części, w Twoim tempie mówienia. Trafiają do opisu przy wrzucaniu.",
+    "placeholders": {
+      "hook": "Pierwsze zdanie. Niech zostaną.",
+      "intro": "Kim jesteś i co da im ten film",
+      "section": "Co mówisz w tej części",
+      "cta": "Co mają teraz zrobić: obserwować, skomentować, obejrzeć następny",
+      "outro": "Jak się żegnasz",
+      "note": "Notatka dla Ciebie, nieczytana na głos"
+    }
+  },
+  "blockKinds": { "hook": "Haczyk", "intro": "Wstęp", "section": "Część", "cta": "Wezwanie do działania", "outro": "Zakończenie", "note": "Notatka" },
+  "shots": {
+    "done": "Gotowe", "block": "Część scenariusza", "size": "Plan", "angle": "Kąt", "move": "Ruch",
+    "lens": "Obiektyw", "location": "Miejsce", "locationPlaceholder": "Biurko, kuchnia, na zewnątrz",
+    "desc": "Co widać", "descPlaceholder": "Co widać w tym ujęciu",
+    "notes": "Notatki", "notesPlaceholder": "Światło, rekwizyty, dźwięk", "yes": "tak", "any": "-",
+    "noBlock": "Bez przypisanej części", "filter": "Pokaż", "allBlocks": "Wszystkie części",
+    "fromScript": "Utwórz ujęcia ze scenariusza", "add": "Dodaj ujęcie", "csv": "CSV",
+    "progress": "Gotowe: {{done}} z {{n}}", "emptyTitle": "Jeszcze nie ma ujęć",
+    "empty": "Wypisz każde ujęcie, którego potrzebujesz, i odhaczaj je podczas nagrywania.",
+    "sizes": {
+      "ews": "Plan ogólny", "ws": "Plan pełny", "fs": "Plan cały", "ms": "Plan średni", "mcu": "Plan bliski",
+      "cu": "Zbliżenie", "ecu": "Detal", "insert": "Wstawka"
+    },
+    "angles": {
+      "eye": "Na wysokości oczu", "high": "Z góry", "low": "Z dołu", "overhead": "Z lotu ptaka",
+      "dutch": "Przechylone", "pov": "Subiektywne", "ots": "Zza ramienia"
+    },
+    "moves": {
+      "static": "Statyczne", "pan": "Panorama", "tilt": "Odchylenie", "push": "Najazd", "pull": "Odjazd",
+      "track": "Jazda kamery", "handheld": "Z ręki", "gimbal": "Gimbal", "drone": "Dron", "zoom": "Zoom"
+    }
+  },
+  "board": {
+    "fromShots": "Jeden kadr na ujęcie", "stats": "Kadry: {{n}}, {{time}}", "play": "Odtwórz",
+    "playerTitle": "Storyboard", "previous": "Poprzedni kadr", "next": "Następny kadr",
+    "add": "Dodaj kadr", "dropHint": "Upuść lub wklej obraz", "pick": "Obraz",
+    "replace": "Zamień", "removeImage": "Usuń obraz", "duration": "Jak długo widać",
+    "seconds": "s", "caption": "Co się dzieje", "captionPlaceholder": "Co się dzieje w tym kadrze",
+    "dialogue": "Co jest mówione", "dialoguePlaceholder": "Co jest mówione (opcjonalnie)",
+    "shot": "Ujęcie", "noShot": "Bez ujęcia", "shotN": "Ujęcie {{n}}",
+    "deleteConfirm": "Usunąć ten kadr?", "notImage": "Ten plik nie jest obrazem.",
+    "tooBig": "Ten obraz jest za duży (najwyżej 20 MB).",
+    "uploadFailed": "Nie udało się wrzucić obrazu. Spróbuj ponownie.",
+    "emptyTitle": "Jeszcze nie ma storyboardu",
+    "empty": "Naszkicuj każdy moment filmu: obraz, co się dzieje i co jest mówione. Potem odtwórz go, aby zobaczyć przebieg."
+  },
+  "prompter": {
+    "title": "Prompter", "start": "Start", "pause": "Pauza", "speed": "Prędkość", "slower": "Wolniej",
+    "faster": "Szybciej", "size": "Rozmiar tekstu", "smaller": "Mniejszy tekst", "bigger": "Większy tekst",
+    "mirror": "Lustro",
+    "keys": "Spacja uruchamia i wstrzymuje, strzałki w górę i w dół zmieniają prędkość, + i - rozmiar, Esc zamyka."
+  },
+  "share": {
+    "title": "Udostępnij ten projekt", "name": "Nazwa Hive", "namePlaceholder": "nazwa hive",
+    "role": "Co mogą robić", "roleOf": "Co może robić @{{user}}", "add": "Dodaj", "you": "Ty",
+    "remove": "Usuń @{{user}}", "empty": "Tylko Ty widzisz ten projekt.",
+    "badName": "Wpisz nazwę konta Hive.", "isOwner": "To jest właściciel.",
+    "noAccount": "Nie ma konta Hive o tej nazwie.",
+    "full": "Projekt można udostępnić najwyżej {{n}} osobom.",
+    "failed": "Nie udało się. Spróbuj ponownie.",
+    "about": {
+      "view": "czyta wszystko.",
+      "comment": "czyta wszystko i zostawia komentarze.",
+      "edit": "zmienia pomysł, scenariusz, ujęcia i storyboard."
+    }
+  },
+  "comments": {
+    "title": "Komentarze", "filter": "Pokaż", "open": "Otwarte", "resolved": "Rozwiązane", "all": "Wszystkie",
+    "add": "Dodaj komentarz", "openN": "Otwarte komentarze: {{n}}", "placeholder": "Napisz komentarz",
+    "send": "Wyślij", "resolve": "Rozwiąż", "reopen": "Otwórz ponownie", "resolvedBy": "Rozwiązane przez @{{user}}",
+    "deleteConfirm": "Usunąć ten komentarz?", "none": "Brak komentarzy",
+    "noneResolved": "Jeszcze nic nie rozwiązano",
+    "noneSub": "Zadaj pytanie lub zaproponuj zmianę. Widzą to wszyscy w projekcie.",
+    "full": "Ten projekt ma za dużo komentarzy. Najpierw usuń kilka rozwiązanych.",
+    "failed": "Nie udało się. Spróbuj ponownie.",
+    "onProject": "Pomysł", "onBlock": "Scenariusz: {{name}}", "onShot": "Ujęcie {{n}}", "onFrame": "Kadr {{n}}",
+    "gone": "Coś, co zostało usunięte"
+  },
+  "versions": {
+    "title": "Wersje", "sub": "Wcześniejsze stany scenariusza", "label": "Nazwa tej wersji",
+    "labelPlaceholder": "Nazwij ją, np. „pierwszy szkic”", "save": "Zapisz tę wersję",
+    "auto": "Zapisana automatycznie", "byWhen": "@{{user}}, {{when}}", "none": "Jeszcze nie ma wersji",
+    "noneSub": "Co 15 minut pisania wersja zapisuje się sama. Nazwij jedną, aby łatwo ją znaleźć.",
+    "restore": "Przywróć tę wersję",
+    "restoreConfirm": "Użyć tekstu tej wersji jako scenariusza? Obecny tekst zostanie w wersjach.",
+    "restored": "Wersja przywrócona", "emptyVersion": "Ta wersja była pusta.",
+    "failed": "Nie udało się wczytać wersji."
+  },
+  "print": { "action": "Drukuj", "script": "Scenariusz", "shots": "Lista ujęć", "storyboard": "Storyboard" },
+  "errors": {
+    "load": "Nie udało się wczytać Twoich projektów.",
+    "session": "Twoja sesja wygasła. Zaloguj się ponownie, aby zobaczyć swoje projekty.",
+    "create": "Nie udało się zapisać pomysłu. Spróbuj ponownie.",
+    "limitProjects": "Masz już {{n}} projektów. Usuń kilka, zanim dodasz kolejne.",
+    "move": "Nie udało się przenieść. Spróbuj ponownie.",
+    "save": "Twoja ostatnia zmiana nie została zapisana.",
+    "limit": "To więcej, niż zmieści projekt.",
+    "forbidden": "Nie możesz już zmieniać tego projektu.",
+    "delete": "Nie udało się usunąć projektu.",
+    "leave": "Nie udało się opuścić projektu. Spróbuj ponownie.",
+    "tooMany": "To było za dużo naraz. Odczekaj minutę i spróbuj ponownie."
+  }
+}

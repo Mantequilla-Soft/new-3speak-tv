@@ -1,0 +1,230 @@
+{
+  "title": "脚本",
+  "sub": "规划你的视频：创意、脚本、镜头清单和故事板，可以独自完成，也可以和别人一起。",
+  "untitled": "无标题",
+  "menu": { "heading": "规划", "label": "脚本", "sub": "创意、脚本、镜头清单和故事板" },
+  "signedOut": {
+    "title": "登录后规划你的视频",
+    "body": "你的创意和脚本保存在你的账户里，只有你分享给的人才能看到。",
+    "action": "登录"
+  },
+  "intro": {
+    "title": "脚本怎么用",
+    "ideaTitle": "留住每个创意",
+    "idea": "输入一个创意并按回车。开场钩子、标题备选、笔记、标签和链接，有了再加。",
+    "scriptTitle": "写脚本",
+    "script": "开场钩子、开头、段落和行动号召，按你的语速估算时长，并从段落生成章节。",
+    "boardTitle": "规划镜头",
+    "board": "拍摄时逐项勾选的镜头清单，以及可以播放的故事板。然后用提词器录制并上传。"
+  },
+  "home": {
+    "capture": "新创意：输入标题并按回车",
+    "captureLabel": "新创意",
+    "add": "添加创意",
+    "created": "创意已保存",
+    "viewLabel": "视图",
+    "board": "看板",
+    "list": "列表",
+    "search": "搜索标题和标签",
+    "showDropped": "已搁置",
+    "tags": "按标签筛选",
+    "stageLabel": "阶段",
+    "dropHere": "把创意拖到这里",
+    "stageEmpty": "这个阶段还没有内容。",
+    "emptyTitle": "还没有创意",
+    "empty": "在上方输入你的第一个创意。它会作为创意出现在看板上，随着它变成视频，你再把它往后移动。",
+    "shared": "与你共享"
+  },
+  "list": { "title": "标题", "stage": "阶段", "length": "时长", "shots": "镜头", "frames": "分镜", "updated": "更新" },
+  "card": {
+    "words": "{{n}} 字",
+    "shots": "{{n}} 个镜头中已完成 {{done}} 个",
+    "frames": "{{n}} 个故事板分镜",
+    "comments": "{{n}} 条未解决评论",
+    "move": "移动或打开",
+    "moveTitle": "移动到",
+    "open": "打开"
+  },
+  "stages": {
+    "idea": "创意", "research": "调研", "script": "脚本", "ready": "准备拍摄",
+    "filming": "拍摄中", "editing": "剪辑中", "published": "已发布", "dropped": "已搁置"
+  },
+  "kinds": { "video": "视频", "short": "短视频", "audio": "音频", "live": "直播" },
+  "colors": { "none": "无标记", "red": "红色标记", "cyan": "青色标记" },
+  "roles": { "owner": "所有者", "view": "可查看", "comment": "可评论", "edit": "可编辑" },
+  "parts": { "script": "脚本", "shots": "镜头清单", "frames": "故事板" },
+  "tabs": { "label": "项目的组成部分", "idea": "创意", "script": "脚本", "shots": "镜头", "storyboard": "故事板" },
+  "save": {
+    "saved": "已保存", "saving": "正在保存", "retrying": "尚未保存，正在重试",
+    "failed": "未保存", "conflict": "被别人修改了"
+  },
+  "people": { "label": "项目成员", "here": "@{{user}} 正在这里 {{part}}" },
+  "project": {
+    "titleLabel": "标题", "stage": "阶段", "kind": "类型", "color": "标记", "share": "分享",
+    "comments": "评论", "more": "更多", "versions": "版本", "teleprompter": "提词器",
+    "record": "用这个脚本录制", "upload": "上传这个视频", "goLive": "开始直播",
+    "delete": "删除项目",
+    "deleteConfirm": "要删除“{{title}}”及其脚本、镜头、故事板和评论吗？此操作无法撤销。",
+    "deleted": "项目已删除",
+    "leave": "退出项目",
+    "leaveConfirm": "要退出这个项目吗？只有所有者再次添加你，你才能回来。",
+    "notFound": "找不到这个项目",
+    "notFoundSub": "它已被删除，或没有分享给你。",
+    "canView": "你可以阅读 @{{owner}} 的这个项目，但不能修改。",
+    "canComment": "你可以评论 @{{owner}} 的这个项目，但不能修改。"
+  },
+  "conflict": {
+    "title": "你输入时，有人修改了{{part}}",
+    "titleBy": "你输入时，@{{user}} 修改了{{part}}",
+    "body": "你的文字还在。加载对方的版本查看修改，或保留你的版本并覆盖保存。",
+    "theirs": "加载对方的版本",
+    "mine": "保留我的版本"
+  },
+  "actions": {
+    "add": "添加", "delete": "删除", "up": "上移", "down": "下移",
+    "earlier": "前移", "later": "后移", "drag": "拖动以移动"
+  },
+  "idea": {
+    "hook": "开场钩子",
+    "hookHint": "最初几秒：观众为什么要继续看下去？",
+    "hookPlaceholder": "什么能让人停止滑动？",
+    "titles": "标题备选",
+    "titlesHint": "多写几个。上传时，你选中的那个会成为标题。",
+    "titleIdea": "标题备选",
+    "pickTitle": "使用这个标题",
+    "addTitle": "再加一个标题",
+    "notes": "笔记",
+    "notesPlaceholder": "调研、事实、可以请教的人、别人已经做过的相关内容",
+    "score": "它有多好？",
+    "scoreN": "{{n}} / 5",
+    "scoreHint": "给创意打分，最好的会排在前面。",
+    "tags": "标签",
+    "tagsPlaceholder": "输入标签并按回车",
+    "tagsHint": "上传时会成为视频的标签。",
+    "addTag": "添加标签",
+    "removeTag": "移除 #{{tag}}",
+    "tagInvalid": "标签由字母、数字和连字符组成，最多 32 个字符。",
+    "links": "参考资料",
+    "linksHint": "要看的视频、文章和图片。3Speak 视频可以直接在这里打开。",
+    "linkUrl": "粘贴链接",
+    "linkNote": "用途",
+    "linkInvalid": "这不是一个网页链接。",
+    "videoBy": "@{{author}} 的 3Speak 视频"
+  },
+  "script": {
+    "format": "布局", "single": "简单", "av": "双栏", "picture": "画面", "words": "台词",
+    "wpm": "语速（每分钟字数）", "wpmUnit": "字/分钟",
+    "stats": "{{words}} 字，约 {{time}}", "wordsN": "{{n}} 字",
+    "startsAt": "开始时间（按你的语速）", "kind": "块的类型",
+    "blockTitle": "标题（可选）", "chapterTitle": "章节标题", "blockN": "{{kind}} {{n}}",
+    "insertBelow": "在下方添加一块", "deleteConfirm": "要删除这一块及其文字吗？",
+    "emptyTitle": "还没有脚本",
+    "empty": "从常见的视频结构开始，或一块一块地写。",
+    "template": "从模板开始", "addSection": "添加段落",
+    "picturePlaceholder": "画面内容：空镜、屏幕、图形",
+    "wordsPlaceholder": "要说的话",
+    "chapters": "章节",
+    "chaptersHint": "根据你的段落标题和语速生成。上传时会写入简介。",
+    "placeholders": {
+      "hook": "第一句话。让观众留下来。",
+      "intro": "你是谁，这个视频能带给他们什么",
+      "section": "这一部分你要说什么",
+      "cta": "他们现在该做什么：关注、评论、看下一个",
+      "outro": "你怎么道别",
+      "note": "给自己的备注，不会念出来"
+    }
+  },
+  "blockKinds": { "hook": "开场钩子", "intro": "开头", "section": "段落", "cta": "行动号召", "outro": "结尾", "note": "备注" },
+  "shots": {
+    "done": "完成", "block": "脚本部分", "size": "景别", "angle": "角度", "move": "运镜",
+    "lens": "镜头焦段", "location": "地点", "locationPlaceholder": "书桌、厨房、户外",
+    "desc": "画面内容", "descPlaceholder": "这个镜头里能看到什么",
+    "notes": "备注", "notesPlaceholder": "灯光、道具、声音", "yes": "是", "any": "-",
+    "noBlock": "未关联部分", "filter": "显示", "allBlocks": "所有部分",
+    "fromScript": "从脚本生成镜头", "add": "添加镜头", "csv": "CSV",
+    "progress": "{{n}} 个中完成 {{done}} 个", "emptyTitle": "还没有镜头",
+    "empty": "列出你需要的每个机位镜头，拍摄时逐个勾选。",
+    "sizes": {
+      "ews": "大远景", "ws": "远景", "fs": "全景", "ms": "中景", "mcu": "中近景",
+      "cu": "近景", "ecu": "特写", "insert": "插入镜头"
+    },
+    "angles": {
+      "eye": "平视", "high": "俯拍", "low": "仰拍", "overhead": "顶拍",
+      "dutch": "倾斜", "pov": "主观视角", "ots": "过肩"
+    },
+    "moves": {
+      "static": "固定", "pan": "横摇", "tilt": "纵摇", "push": "推", "pull": "拉",
+      "track": "跟拍", "handheld": "手持", "gimbal": "稳定器", "drone": "无人机", "zoom": "变焦"
+    }
+  },
+  "board": {
+    "fromShots": "每个镜头一格", "stats": "{{n}} 格，{{time}}", "play": "播放",
+    "playerTitle": "故事板", "previous": "上一格", "next": "下一格",
+    "add": "添加一格", "dropHint": "拖入或粘贴图片", "pick": "图片",
+    "replace": "替换", "removeImage": "移除图片", "duration": "显示时长",
+    "seconds": "秒", "caption": "发生什么", "captionPlaceholder": "这一格里发生了什么",
+    "dialogue": "台词", "dialoguePlaceholder": "台词（可选）",
+    "shot": "镜头", "noShot": "无镜头", "shotN": "镜头 {{n}}",
+    "deleteConfirm": "要删除这一格吗？", "notImage": "这个文件不是图片。",
+    "tooBig": "图片太大（最大 20 MB）。",
+    "uploadFailed": "图片上传失败，请重试。",
+    "emptyTitle": "还没有故事板",
+    "empty": "为视频的每个时刻画个草图：一张图、发生什么、说什么。然后播放看看节奏。"
+  },
+  "prompter": {
+    "title": "提词器", "start": "开始", "pause": "暂停", "speed": "速度", "slower": "慢一点",
+    "faster": "快一点", "size": "字号", "smaller": "字小一点", "bigger": "字大一点",
+    "mirror": "镜像",
+    "keys": "空格开始和暂停，上下键调速度，+ 和 - 调字号，Esc 关闭。"
+  },
+  "share": {
+    "title": "分享这个项目", "name": "Hive 用户名", "namePlaceholder": "hive 用户名",
+    "role": "可以做什么", "roleOf": "@{{user}} 可以做什么", "add": "添加", "you": "你",
+    "remove": "移除 @{{user}}", "empty": "只有你能看到这个项目。",
+    "badName": "请输入 Hive 账户名。", "isOwner": "这是所有者。",
+    "noAccount": "没有这个名字的 Hive 账户。",
+    "full": "一个项目最多可以分享给 {{n}} 人。",
+    "failed": "没有成功，请重试。",
+    "about": {
+      "view": "可以阅读全部内容。",
+      "comment": "可以阅读全部内容并留下评论。",
+      "edit": "可以修改创意、脚本、镜头和故事板。"
+    }
+  },
+  "comments": {
+    "title": "评论", "filter": "显示", "open": "未解决", "resolved": "已解决", "all": "全部",
+    "add": "添加评论", "openN": "{{n}} 条未解决评论", "placeholder": "写评论",
+    "send": "发送", "resolve": "解决", "reopen": "重新打开", "resolvedBy": "由 @{{user}} 解决",
+    "deleteConfirm": "要删除这条评论吗？", "none": "这里没有评论",
+    "noneResolved": "还没有已解决的评论",
+    "noneSub": "提个问题或建议修改。项目里的每个人都能看到。",
+    "full": "这个项目的评论太多了。请先删除一些已解决的评论。",
+    "failed": "没有成功，请重试。",
+    "onProject": "创意", "onBlock": "脚本：{{name}}", "onShot": "镜头 {{n}}", "onFrame": "分镜 {{n}}",
+    "gone": "已删除的内容"
+  },
+  "versions": {
+    "title": "版本", "sub": "脚本之前的状态", "label": "这个版本的名称",
+    "labelPlaceholder": "起个名字，比如“初稿”", "save": "保存这个版本",
+    "auto": "自动保存", "byWhen": "@{{user}}，{{when}}", "none": "还没有版本",
+    "noneSub": "有人写作时，每 15 分钟会自动保存一个版本。给版本起名，方便以后找到。",
+    "restore": "恢复这个版本",
+    "restoreConfirm": "要把这个版本的文字恢复为脚本吗？当前文字会保留在版本中。",
+    "restored": "版本已恢复", "emptyVersion": "这个版本是空的。",
+    "failed": "无法加载版本。"
+  },
+  "print": { "action": "打印", "script": "脚本", "shots": "镜头清单", "storyboard": "故事板" },
+  "errors": {
+    "load": "无法加载你的项目。",
+    "session": "你的会话已过期。请重新登录以查看你的项目。",
+    "create": "无法保存创意，请重试。",
+    "limitProjects": "你已有 {{n}} 个项目。请先删除一些再添加。",
+    "move": "无法移动，请重试。",
+    "save": "你最近的修改没有保存。",
+    "limit": "超出了一个项目能容纳的内容。",
+    "forbidden": "你已不能修改这个项目。",
+    "delete": "无法删除项目。",
+    "leave": "无法退出项目，请重试。",
+    "tooMany": "一次操作太多了。请等一分钟再试。"
+  }
+}

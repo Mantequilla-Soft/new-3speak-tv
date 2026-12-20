@@ -39,6 +39,7 @@ const CATEGORY_STYLE = {
   Publish_to_Hive: ['send', 'cyan'],
   Report: ['flag', 'muted'],
   Settings: ['settings', 'cyan'],
+  Scripts: ['edit_note', 'accent'],
   Shorts: ['smart_display', 'cyan'],
   Sign_in: ['login', 'cyan'],
   Spotlight: ['auto_awesome', 'cyan'],

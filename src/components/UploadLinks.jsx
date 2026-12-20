@@ -116,6 +116,13 @@ export default function UploadLinks({ linkClass, iconClass = "icon", onClick }) 
   ].filter(Boolean);
 
   const sections = [
+    // Plan first (Scripts: ideas, scripts, shot lists, storyboards). Planning
+    // uploads nothing, so neither the upload gate nor maintenance stops it.
+    user && {
+      key: 'plan',
+      heading: t('scripts.menu.heading'),
+      items: [{ key: 'scripts', icon: 'edit_note', label: t('scripts.menu.label'), sub: t('scripts.menu.sub'), to: '/scripts', free: true }],
+    },
     // Edit first, then post: each editor hands its render to the uploader.
     FEATURE_EDITOR && {
       key: 'edit',
@@ -162,7 +169,7 @@ export default function UploadLinks({ linkClass, iconClass = "icon", onClick }) 
     }
     return (
       <Link key={it.key} to={it.to} className={className} title={title} data-entry={it.key}
-        onClick={it.gated ? (e) => gatedGo(e, () => navigate(it.to)) : (e) => go(e, it.to)}>
+        onClick={it.gated ? (e) => gatedGo(e, () => navigate(it.to)) : it.free ? (e) => { pauseAllMedia(); onClick?.(e); } : (e) => go(e, it.to)}>
         {body}
       </Link>
     );

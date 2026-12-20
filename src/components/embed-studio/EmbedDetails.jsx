@@ -39,6 +39,7 @@ import PublishLimitNote from '../PublishLimit/PublishLimitNote';
 import { MEMBER_ASSETS, assetLabel, contractPrice, offersMemberships, toLocalInput, validPublicAt } from '../../lib/memberships';
 import { useMembershipSettings } from '../../hooks/useMemberships';
 import { formatDate } from '../../i18n';
+import { takeUploadHandoff } from '../../lib/scriptsHandoff';
 
 // Every toast from this module is headed "Upload"; the message becomes the
 // line under it. See utils/toast.js.
@@ -157,6 +158,19 @@ function EmbedDetails() {
     timelineSeeded, setTimelineSeeded = NOOP,
     videoDuration,
   } = useEmbedUpload();
+
+  // A video planned in Scripts ("Upload this video"): its title, description
+  // (hook and chapter lines, which the timeline step turns into chapters) and
+  // tags, once, into fields that are still empty (lib/scriptsHandoff.js).
+  useEffect(() => {
+    const h = takeUploadHandoff();
+    if (!h) return;
+    if (h.title && !title) setTitle(h.title);
+    if (h.description && !description) setDescription(h.description);
+    if (h.tags.length) setTagsPreview([...new Set([...(tagsPreview || []), ...h.tags])].slice(0, 10));
+    // Once, when the step opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // 🔐 Pro status decides whether the supporters-only control is offered. The
   // hook returns null while loading, so the toggle stays hidden until we have a

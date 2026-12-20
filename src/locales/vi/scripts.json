@@ -1,0 +1,230 @@
+{
+  "title": "Kịch bản",
+  "sub": "Lên kế hoạch cho video: ý tưởng, kịch bản, danh sách cảnh quay và storyboard, một mình hoặc cùng người khác.",
+  "untitled": "Chưa có tiêu đề",
+  "menu": { "heading": "Lên kế hoạch", "label": "Kịch bản", "sub": "Ý tưởng, kịch bản, danh sách cảnh quay và storyboard" },
+  "signedOut": {
+    "title": "Đăng nhập để lên kế hoạch cho video",
+    "body": "Ý tưởng và kịch bản của bạn được lưu trong tài khoản, và chỉ những người bạn chia sẻ mới xem được.",
+    "action": "Đăng nhập"
+  },
+  "intro": {
+    "title": "Kịch bản hoạt động thế nào",
+    "ideaTitle": "Giữ lại mọi ý tưởng",
+    "idea": "Gõ một ý tưởng rồi nhấn Enter. Thêm câu mở đầu, ý tưởng tiêu đề, ghi chú, thẻ và liên kết khi bạn có.",
+    "scriptTitle": "Viết kịch bản",
+    "script": "Câu mở đầu, phần giới thiệu, các phần và lời kêu gọi hành động, với thời lượng theo tốc độ nói của bạn và chương lấy từ các phần.",
+    "boardTitle": "Lên kế hoạch cảnh quay",
+    "board": "Danh sách cảnh quay để đánh dấu khi quay và storyboard có thể phát. Sau đó quay với máy nhắc chữ và tải lên."
+  },
+  "home": {
+    "capture": "Ý tưởng mới: gõ tiêu đề rồi nhấn Enter",
+    "captureLabel": "Ý tưởng mới",
+    "add": "Thêm ý tưởng",
+    "created": "Đã lưu ý tưởng",
+    "viewLabel": "Chế độ xem",
+    "board": "Bảng",
+    "list": "Danh sách",
+    "search": "Tìm trong tiêu đề và thẻ",
+    "showDropped": "Đã bỏ",
+    "tags": "Lọc theo thẻ",
+    "stageLabel": "Giai đoạn",
+    "dropHere": "Kéo ý tưởng vào đây",
+    "stageEmpty": "Giai đoạn này chưa có gì.",
+    "emptyTitle": "Chưa có ý tưởng",
+    "empty": "Gõ ý tưởng đầu tiên ở trên. Nó bắt đầu trên bảng như một ý tưởng, và bạn chuyển nó đi tiếp khi nó thành video.",
+    "shared": "Được chia sẻ với bạn"
+  },
+  "list": { "title": "Tiêu đề", "stage": "Giai đoạn", "length": "Thời lượng", "shots": "Cảnh quay", "frames": "Khung", "updated": "Cập nhật" },
+  "card": {
+    "words": "{{n}} từ",
+    "shots": "Đã xong {{done}}/{{n}} cảnh quay",
+    "frames": "{{n}} khung storyboard",
+    "comments": "{{n}} bình luận mở",
+    "move": "Chuyển hoặc mở",
+    "moveTitle": "Chuyển đến",
+    "open": "Mở"
+  },
+  "stages": {
+    "idea": "Ý tưởng", "research": "Tìm hiểu", "script": "Kịch bản", "ready": "Sẵn sàng quay",
+    "filming": "Đang quay", "editing": "Đang dựng", "published": "Đã đăng", "dropped": "Đã bỏ"
+  },
+  "kinds": { "video": "Video", "short": "Short", "audio": "Âm thanh", "live": "Phát trực tiếp" },
+  "colors": { "none": "Không nhãn", "red": "Nhãn đỏ", "cyan": "Nhãn lục lam" },
+  "roles": { "owner": "Chủ sở hữu", "view": "Được xem", "comment": "Được bình luận", "edit": "Được chỉnh sửa" },
+  "parts": { "script": "kịch bản", "shots": "danh sách cảnh quay", "frames": "storyboard" },
+  "tabs": { "label": "Các phần của dự án", "idea": "Ý tưởng", "script": "Kịch bản", "shots": "Cảnh quay", "storyboard": "Storyboard" },
+  "save": {
+    "saved": "Đã lưu", "saving": "Đang lưu", "retrying": "Chưa lưu, đang thử lại",
+    "failed": "Chưa lưu", "conflict": "Người khác đã thay đổi"
+  },
+  "people": { "label": "Người trong dự án này", "here": "@{{user}} đang ở đây {{part}}" },
+  "project": {
+    "titleLabel": "Tiêu đề", "stage": "Giai đoạn", "kind": "Loại", "color": "Nhãn", "share": "Chia sẻ",
+    "comments": "Bình luận", "more": "Thêm", "versions": "Phiên bản", "teleprompter": "Máy nhắc chữ",
+    "record": "Quay với kịch bản này", "upload": "Tải video này lên", "goLive": "Phát trực tiếp",
+    "delete": "Xóa dự án",
+    "deleteConfirm": "Xóa \"{{title}}\" cùng kịch bản, cảnh quay, storyboard và bình luận? Không thể hoàn tác.",
+    "deleted": "Đã xóa dự án",
+    "leave": "Rời dự án",
+    "leaveConfirm": "Rời dự án này? Bạn chỉ quay lại được nếu chủ sở hữu thêm bạn lần nữa.",
+    "notFound": "Không có dự án này",
+    "notFoundSub": "Nó đã bị xóa, hoặc chưa được chia sẻ với bạn.",
+    "canView": "Bạn có thể đọc dự án này của @{{owner}} nhưng không thể thay đổi.",
+    "canComment": "Bạn có thể bình luận dự án này của @{{owner}} nhưng không thể thay đổi."
+  },
+  "conflict": {
+    "title": "Có người đã thay đổi {{part}} khi bạn đang gõ",
+    "titleBy": "@{{user}} đã thay đổi {{part}} khi bạn đang gõ",
+    "body": "Văn bản của bạn vẫn còn. Tải bản của họ để xem thay đổi, hoặc giữ bản của bạn để lưu đè lên.",
+    "theirs": "Tải bản của họ",
+    "mine": "Giữ bản của tôi"
+  },
+  "actions": {
+    "add": "Thêm", "delete": "Xóa", "up": "Lên", "down": "Xuống",
+    "earlier": "Đưa lên trước", "later": "Đưa ra sau", "drag": "Kéo để di chuyển"
+  },
+  "idea": {
+    "hook": "Câu mở đầu",
+    "hookHint": "Vài giây đầu: vì sao mọi người nên xem tiếp?",
+    "hookPlaceholder": "Điều gì khiến ai đó ngừng lướt?",
+    "titles": "Ý tưởng tiêu đề",
+    "titlesHint": "Viết vài cái. Cái bạn chọn sẽ thành tiêu đề khi tải lên.",
+    "titleIdea": "Ý tưởng tiêu đề",
+    "pickTitle": "Dùng tiêu đề này",
+    "addTitle": "Thêm một ý tưởng tiêu đề",
+    "notes": "Ghi chú",
+    "notesPlaceholder": "Tìm hiểu, dữ kiện, người cần hỏi, những gì người khác đã làm về chủ đề này",
+    "score": "Nó hay đến đâu?",
+    "scoreN": "{{n}}/5",
+    "scoreHint": "Chấm điểm ý tưởng để thấy những cái hay nhất trước.",
+    "tags": "Thẻ",
+    "tagsPlaceholder": "Gõ một thẻ rồi nhấn Enter",
+    "tagsHint": "Thành thẻ của video khi tải lên.",
+    "addTag": "Thêm thẻ",
+    "removeTag": "Bỏ #{{tag}}",
+    "tagInvalid": "Thẻ gồm chữ cái, chữ số và gạch nối, tối đa 32 ký tự.",
+    "links": "Tham khảo",
+    "linksHint": "Video, bài viết và hình ảnh để xem. Video 3Speak mở ngay tại đây.",
+    "linkUrl": "Dán liên kết",
+    "linkNote": "Dùng để làm gì",
+    "linkInvalid": "Đó không phải liên kết web.",
+    "videoBy": "Video 3Speak của @{{author}}"
+  },
+  "script": {
+    "format": "Bố cục", "single": "Đơn giản", "av": "Hai cột", "picture": "Hình ảnh", "words": "Lời",
+    "wpm": "Tốc độ nói tính bằng từ mỗi phút", "wpmUnit": "từ/phút",
+    "stats": "{{words}} từ, khoảng {{time}}", "wordsN": "{{n}} từ",
+    "startsAt": "Bắt đầu lúc, theo tốc độ nói của bạn", "kind": "Loại khối",
+    "blockTitle": "Tiêu đề (không bắt buộc)", "chapterTitle": "Tiêu đề chương", "blockN": "{{kind}} {{n}}",
+    "insertBelow": "Thêm khối bên dưới", "deleteConfirm": "Xóa khối này và nội dung của nó?",
+    "emptyTitle": "Chưa có kịch bản",
+    "empty": "Bắt đầu từ cấu trúc quen thuộc của một video, hoặc viết từng khối.",
+    "template": "Bắt đầu từ mẫu", "addSection": "Thêm phần",
+    "picturePlaceholder": "Những gì thấy: cảnh phụ, màn hình, đồ họa",
+    "wordsPlaceholder": "Những gì được nói",
+    "chapters": "Chương",
+    "chaptersHint": "Lấy từ tiêu đề các phần, theo tốc độ nói của bạn. Chúng được đưa vào mô tả khi tải lên.",
+    "placeholders": {
+      "hook": "Câu đầu tiên. Giữ chân họ.",
+      "intro": "Bạn là ai và video này mang lại gì cho họ",
+      "section": "Bạn nói gì trong phần này",
+      "cta": "Họ nên làm gì bây giờ: theo dõi, bình luận, xem video tiếp theo",
+      "outro": "Bạn chào tạm biệt thế nào",
+      "note": "Ghi chú cho bạn, không đọc to"
+    }
+  },
+  "blockKinds": { "hook": "Câu mở đầu", "intro": "Giới thiệu", "section": "Phần", "cta": "Kêu gọi hành động", "outro": "Kết thúc", "note": "Ghi chú" },
+  "shots": {
+    "done": "Xong", "block": "Phần kịch bản", "size": "Cỡ cảnh", "angle": "Góc máy", "move": "Chuyển động",
+    "lens": "Ống kính", "location": "Địa điểm", "locationPlaceholder": "Bàn làm việc, bếp, ngoài trời",
+    "desc": "Những gì thấy", "descPlaceholder": "Những gì thấy trong cảnh quay này",
+    "notes": "Ghi chú", "notesPlaceholder": "Ánh sáng, đạo cụ, âm thanh", "yes": "có", "any": "-",
+    "noBlock": "Không gắn với phần nào", "filter": "Hiển thị", "allBlocks": "Tất cả các phần",
+    "fromScript": "Tạo cảnh quay từ kịch bản", "add": "Thêm cảnh quay", "csv": "CSV",
+    "progress": "Xong {{done}}/{{n}}", "emptyTitle": "Chưa có cảnh quay",
+    "empty": "Liệt kê mọi cảnh quay bạn cần, rồi đánh dấu khi quay.",
+    "sizes": {
+      "ews": "Toàn cảnh rất rộng", "ws": "Toàn cảnh", "fs": "Toàn thân", "ms": "Trung cảnh", "mcu": "Cận trung",
+      "cu": "Cận cảnh", "ecu": "Đặc tả", "insert": "Cảnh chèn"
+    },
+    "angles": {
+      "eye": "Ngang tầm mắt", "high": "Góc cao", "low": "Góc thấp", "overhead": "Từ trên xuống",
+      "dutch": "Nghiêng", "pov": "Góc nhìn chủ quan", "ots": "Qua vai"
+    },
+    "moves": {
+      "static": "Cố định", "pan": "Lia ngang", "tilt": "Lia dọc", "push": "Tiến vào", "pull": "Lùi ra",
+      "track": "Bám theo", "handheld": "Cầm tay", "gimbal": "Gimbal", "drone": "Flycam", "zoom": "Zoom"
+    }
+  },
+  "board": {
+    "fromShots": "Mỗi cảnh quay một khung", "stats": "{{n}} khung, {{time}}", "play": "Phát",
+    "playerTitle": "Storyboard", "previous": "Khung trước", "next": "Khung sau",
+    "add": "Thêm khung", "dropHint": "Thả hoặc dán một hình", "pick": "Hình",
+    "replace": "Thay", "removeImage": "Bỏ hình", "duration": "Hiển thị bao lâu",
+    "seconds": "giây", "caption": "Điều gì xảy ra", "captionPlaceholder": "Điều gì xảy ra trong khung này",
+    "dialogue": "Lời thoại", "dialoguePlaceholder": "Lời thoại (không bắt buộc)",
+    "shot": "Cảnh quay", "noShot": "Không có cảnh quay", "shotN": "Cảnh quay {{n}}",
+    "deleteConfirm": "Xóa khung này?", "notImage": "Tệp đó không phải hình ảnh.",
+    "tooBig": "Hình quá lớn (tối đa 20 MB).",
+    "uploadFailed": "Không tải hình lên được. Hãy thử lại.",
+    "emptyTitle": "Chưa có storyboard",
+    "empty": "Phác họa từng khoảnh khắc của video: một hình, điều gì xảy ra và lời thoại. Rồi phát để xem nhịp."
+  },
+  "prompter": {
+    "title": "Máy nhắc chữ", "start": "Bắt đầu", "pause": "Tạm dừng", "speed": "Tốc độ", "slower": "Chậm hơn",
+    "faster": "Nhanh hơn", "size": "Cỡ chữ", "smaller": "Chữ nhỏ hơn", "bigger": "Chữ lớn hơn",
+    "mirror": "Lật gương",
+    "keys": "Phím cách để bắt đầu và tạm dừng, lên và xuống đổi tốc độ, + và - đổi cỡ chữ, Esc để đóng."
+  },
+  "share": {
+    "title": "Chia sẻ dự án này", "name": "Tên Hive", "namePlaceholder": "tên hive",
+    "role": "Họ được làm gì", "roleOf": "@{{user}} được làm gì", "add": "Thêm", "you": "bạn",
+    "remove": "Bỏ @{{user}}", "empty": "Chỉ bạn thấy dự án này.",
+    "badName": "Hãy gõ tên tài khoản Hive.", "isOwner": "Đó là chủ sở hữu.",
+    "noAccount": "Không có tài khoản Hive nào tên như vậy.",
+    "full": "Một dự án chỉ chia sẻ được với tối đa {{n}} người.",
+    "failed": "Không được. Hãy thử lại.",
+    "about": {
+      "view": "đọc mọi thứ.",
+      "comment": "đọc mọi thứ và để lại bình luận.",
+      "edit": "thay đổi ý tưởng, kịch bản, cảnh quay và storyboard."
+    }
+  },
+  "comments": {
+    "title": "Bình luận", "filter": "Hiển thị", "open": "Đang mở", "resolved": "Đã xử lý", "all": "Tất cả",
+    "add": "Thêm bình luận", "openN": "{{n}} bình luận mở", "placeholder": "Viết bình luận",
+    "send": "Gửi", "resolve": "Đánh dấu đã xử lý", "reopen": "Mở lại", "resolvedBy": "@{{user}} đã xử lý",
+    "deleteConfirm": "Xóa bình luận này?", "none": "Chưa có bình luận nào",
+    "noneResolved": "Chưa có gì được xử lý",
+    "noneSub": "Đặt câu hỏi hoặc gợi ý thay đổi. Mọi người trong dự án đều thấy.",
+    "full": "Dự án này có quá nhiều bình luận. Hãy xóa bớt vài bình luận đã xử lý trước.",
+    "failed": "Không được. Hãy thử lại.",
+    "onProject": "Ý tưởng", "onBlock": "Kịch bản: {{name}}", "onShot": "Cảnh quay {{n}}", "onFrame": "Khung {{n}}",
+    "gone": "Một mục đã bị xóa"
+  },
+  "versions": {
+    "title": "Phiên bản", "sub": "Các trạng thái trước của kịch bản", "label": "Tên của phiên bản này",
+    "labelPlaceholder": "Đặt tên, ví dụ \"bản nháp đầu\"", "save": "Lưu phiên bản này",
+    "auto": "Tự động lưu", "byWhen": "@{{user}}, {{when}}", "none": "Chưa có phiên bản",
+    "noneSub": "Khi có người đang viết, cứ 15 phút một phiên bản tự được lưu. Đặt tên cho một phiên bản để tìm lại sau.",
+    "restore": "Khôi phục phiên bản này",
+    "restoreConfirm": "Dùng lại nội dung của phiên bản này làm kịch bản? Nội dung hiện tại vẫn nằm trong các phiên bản.",
+    "restored": "Đã khôi phục phiên bản", "emptyVersion": "Phiên bản này trống.",
+    "failed": "Không tải được các phiên bản."
+  },
+  "print": { "action": "In", "script": "Kịch bản", "shots": "Danh sách cảnh quay", "storyboard": "Storyboard" },
+  "errors": {
+    "load": "Không tải được các dự án của bạn.",
+    "session": "Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại để xem dự án.",
+    "create": "Không lưu được ý tưởng. Hãy thử lại.",
+    "limitProjects": "Bạn có {{n}} dự án. Hãy xóa bớt vài dự án trước khi thêm.",
+    "move": "Không chuyển được. Hãy thử lại.",
+    "save": "Thay đổi gần nhất của bạn chưa được lưu.",
+    "limit": "Nhiều hơn mức một dự án chứa được.",
+    "forbidden": "Bạn không còn có thể thay đổi dự án này.",
+    "delete": "Không xóa được dự án.",
+    "leave": "Không rời dự án được. Hãy thử lại.",
+    "tooMany": "Quá nhiều cùng lúc. Hãy đợi một phút rồi thử lại."
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "title": "Scripts",
+  "sub": "Plan je video's: ideeën, scripts, shotlijsten en storyboards, alleen of samen met anderen.",
+  "untitled": "Zonder titel",
+  "menu": { "heading": "Plannen", "label": "Scripts", "sub": "Ideeën, scripts, shotlijsten en storyboards" },
+  "signedOut": {
+    "title": "Log in om je video's te plannen",
+    "body": "Je ideeën en scripts blijven bij je account, en alleen de mensen met wie je ze deelt kunnen ze zien.",
+    "action": "Inloggen"
+  },
+  "intro": {
+    "title": "Zo werken Scripts",
+    "ideaTitle": "Bewaar elk idee",
+    "idea": "Typ een idee en druk op Enter. Voeg een hook, titelideeën, notities, tags en links toe als je ze hebt.",
+    "scriptTitle": "Schrijf het script",
+    "script": "Hook, intro, delen en oproep tot actie, met de lengte in jouw spreektempo en hoofdstukken uit je delen.",
+    "boardTitle": "Plan de shots",
+    "board": "Een shotlijst om af te vinken tijdens het filmen en een storyboard dat je kunt afspelen. Neem dan op met de teleprompter en upload."
+  },
+  "home": {
+    "capture": "Nieuw idee: typ een titel en druk op Enter",
+    "captureLabel": "Nieuw idee",
+    "add": "Idee toevoegen",
+    "created": "Idee opgeslagen",
+    "viewLabel": "Weergave",
+    "board": "Bord",
+    "list": "Lijst",
+    "search": "Zoek in titels en tags",
+    "showDropped": "Afgevallen",
+    "tags": "Filter op tag",
+    "stageLabel": "Fase",
+    "dropHere": "Sleep ideeën hierheen",
+    "stageEmpty": "Nog niets in deze fase.",
+    "emptyTitle": "Nog geen ideeën",
+    "empty": "Typ hierboven je eerste idee. Het begint op het bord als idee, en je schuift het door terwijl het een video wordt.",
+    "shared": "Met jou gedeeld"
+  },
+  "list": { "title": "Titel", "stage": "Fase", "length": "Lengte", "shots": "Shots", "frames": "Frames", "updated": "Gewijzigd" },
+  "card": {
+    "words": "{{n}} woorden",
+    "shots": "{{done}} van {{n}} shots klaar",
+    "frames": "{{n}} storyboardframes",
+    "comments": "{{n}} open opmerkingen",
+    "move": "Verplaatsen of openen",
+    "moveTitle": "Verplaatsen naar",
+    "open": "Openen"
+  },
+  "stages": {
+    "idea": "Idee", "research": "Onderzoek", "script": "Script", "ready": "Klaar om te filmen",
+    "filming": "Filmen", "editing": "Montage", "published": "Gepubliceerd", "dropped": "Afgevallen"
+  },
+  "kinds": { "video": "Video", "short": "Short", "audio": "Audio", "live": "Livestream" },
+  "colors": { "none": "Geen label", "red": "Rood label", "cyan": "Cyaan label" },
+  "roles": { "owner": "Eigenaar", "view": "Mag bekijken", "comment": "Mag reageren", "edit": "Mag bewerken" },
+  "parts": { "script": "het script", "shots": "de shotlijst", "frames": "het storyboard" },
+  "tabs": { "label": "Delen van het project", "idea": "Idee", "script": "Script", "shots": "Shots", "storyboard": "Storyboard" },
+  "save": {
+    "saved": "Opgeslagen", "saving": "Opslaan", "retrying": "Nog niet opgeslagen, opnieuw proberen",
+    "failed": "Niet opgeslagen", "conflict": "Door iemand anders gewijzigd"
+  },
+  "people": { "label": "Mensen in dit project", "here": "@{{user}} is hier nu {{part}}" },
+  "project": {
+    "titleLabel": "Titel", "stage": "Fase", "kind": "Soort", "color": "Label", "share": "Delen",
+    "comments": "Opmerkingen", "more": "Meer", "versions": "Versies", "teleprompter": "Teleprompter",
+    "record": "Opnemen met dit script", "upload": "Deze video uploaden", "goLive": "Live gaan",
+    "delete": "Project verwijderen",
+    "deleteConfirm": "\"{{title}}\" verwijderen met script, shots, storyboard en opmerkingen? Dit kan niet ongedaan worden.",
+    "deleted": "Project verwijderd",
+    "leave": "Project verlaten",
+    "leaveConfirm": "Dit project verlaten? Je kunt alleen terug als de eigenaar je opnieuw toevoegt.",
+    "notFound": "Dit project is hier niet",
+    "notFoundSub": "Het is verwijderd, of het is niet met jou gedeeld.",
+    "canView": "Je kunt dit project van @{{owner}} lezen, maar niet wijzigen.",
+    "canComment": "Je kunt op dit project van @{{owner}} reageren, maar het niet wijzigen."
+  },
+  "conflict": {
+    "title": "Iemand heeft {{part}} gewijzigd terwijl jij typte",
+    "titleBy": "@{{user}} heeft {{part}} gewijzigd terwijl jij typte",
+    "body": "Je tekst staat er nog. Laad hun versie om de wijziging te zien, of houd de jouwe om eroverheen op te slaan.",
+    "theirs": "Hun versie laden",
+    "mine": "Mijn versie houden"
+  },
+  "actions": {
+    "add": "Toevoegen", "delete": "Verwijderen", "up": "Omhoog", "down": "Omlaag",
+    "earlier": "Naar voren", "later": "Naar achteren", "drag": "Sleep om te verplaatsen"
+  },
+  "idea": {
+    "hook": "Hook",
+    "hookHint": "De eerste seconden: waarom blijven mensen kijken?",
+    "hookPlaceholder": "Waardoor stopt iemand met scrollen?",
+    "titles": "Titelideeën",
+    "titlesHint": "Schrijf er een paar. De gekozen wordt de titel bij het uploaden.",
+    "titleIdea": "Titelidee",
+    "pickTitle": "Deze titel gebruiken",
+    "addTitle": "Nog een titelidee",
+    "notes": "Notities",
+    "notesPlaceholder": "Onderzoek, feiten, wie je kunt vragen, wat anderen er al over maakten",
+    "score": "Hoe goed is het?",
+    "scoreN": "{{n}} van 5",
+    "scoreHint": "Geef je ideeën een score om de beste eerst te zien.",
+    "tags": "Tags",
+    "tagsPlaceholder": "Typ een tag en druk op Enter",
+    "tagsHint": "Worden de tags van de video bij het uploaden.",
+    "addTag": "Tag toevoegen",
+    "removeTag": "#{{tag}} verwijderen",
+    "tagInvalid": "Tags bestaan uit letters, cijfers en streepjes, hoogstens 32 tekens.",
+    "links": "Referenties",
+    "linksHint": "Video's, artikelen en afbeeldingen om te bekijken. 3Speak-video's openen hier.",
+    "linkUrl": "Plak een link",
+    "linkNote": "Waar hij voor is",
+    "linkInvalid": "Dat is geen weblink.",
+    "videoBy": "3Speak-video van @{{author}}"
+  },
+  "script": {
+    "format": "Opmaak", "single": "Eenvoudig", "av": "Twee kolommen", "picture": "Beeld", "words": "Tekst",
+    "wpm": "Spreektempo in woorden per minuut", "wpmUnit": "woorden/min",
+    "stats": "{{words}} woorden, ongeveer {{time}}", "wordsN": "{{n}} woorden",
+    "startsAt": "Begint op, in jouw spreektempo", "kind": "Soort blok",
+    "blockTitle": "Titel (optioneel)", "chapterTitle": "Hoofdstuktitel", "blockN": "{{kind}} {{n}}",
+    "insertBelow": "Blok eronder toevoegen", "deleteConfirm": "Dit blok en de tekst ervan verwijderen?",
+    "emptyTitle": "Nog geen script",
+    "empty": "Begin met de gebruikelijke opbouw van een video, of schrijf het blok voor blok.",
+    "template": "Beginnen met een sjabloon", "addSection": "Deel toevoegen",
+    "picturePlaceholder": "Wat je ziet: B-roll, scherm, graphics",
+    "wordsPlaceholder": "Wat er gezegd wordt",
+    "chapters": "Hoofdstukken",
+    "chaptersHint": "Uit je deeltitels, in jouw spreektempo. Ze komen bij het uploaden in de beschrijving.",
+    "placeholders": {
+      "hook": "De eerste zin. Laat ze blijven.",
+      "intro": "Wie je bent en wat deze video ze geeft",
+      "section": "Wat je in dit deel zegt",
+      "cta": "Wat ze nu moeten doen: volgen, reageren, de volgende kijken",
+      "outro": "Hoe je afscheid neemt",
+      "note": "Een notitie voor jezelf, wordt niet voorgelezen"
+    }
+  },
+  "blockKinds": { "hook": "Hook", "intro": "Intro", "section": "Deel", "cta": "Oproep tot actie", "outro": "Outro", "note": "Notitie" },
+  "shots": {
+    "done": "Klaar", "block": "Scriptdeel", "size": "Kader", "angle": "Hoek", "move": "Beweging",
+    "lens": "Lens", "location": "Plek", "locationPlaceholder": "Bureau, keuken, buiten",
+    "desc": "Wat je ziet", "descPlaceholder": "Wat je in deze shot ziet",
+    "notes": "Notities", "notesPlaceholder": "Licht, rekwisieten, geluid", "yes": "ja", "any": "-",
+    "noBlock": "Niet aan een deel gekoppeld", "filter": "Tonen", "allBlocks": "Alle delen",
+    "fromScript": "Shots maken uit het script", "add": "Shot toevoegen", "csv": "CSV",
+    "progress": "{{done}} van {{n}} klaar", "emptyTitle": "Nog geen shots",
+    "empty": "Zet elke camerashot die je nodig hebt op een rij en vink ze af tijdens het filmen.",
+    "sizes": {
+      "ews": "Extreem totaal", "ws": "Totaal", "fs": "Volledig", "ms": "Medium", "mcu": "Medium close-up",
+      "cu": "Close-up", "ecu": "Extreme close-up", "insert": "Insert"
+    },
+    "angles": {
+      "eye": "Ooghoogte", "high": "Vogelperspectief", "low": "Kikvorsperspectief", "overhead": "Van boven",
+      "dutch": "Gekanteld", "pov": "Point of view", "ots": "Over de schouder"
+    },
+    "moves": {
+      "static": "Statisch", "pan": "Pan", "tilt": "Tilt", "push": "Inrijden", "pull": "Uitrijden",
+      "track": "Rijden", "handheld": "Uit de hand", "gimbal": "Gimbal", "drone": "Drone", "zoom": "Zoom"
+    }
+  },
+  "board": {
+    "fromShots": "Eén frame per shot", "stats": "{{n}} frames, {{time}}", "play": "Afspelen",
+    "playerTitle": "Storyboard", "previous": "Vorige frame", "next": "Volgende frame",
+    "add": "Frame toevoegen", "dropHint": "Sleep of plak een afbeelding", "pick": "Afbeelding",
+    "replace": "Vervangen", "removeImage": "Afbeelding verwijderen", "duration": "Hoe lang het te zien is",
+    "seconds": "s", "caption": "Wat er gebeurt", "captionPlaceholder": "Wat er in deze frame gebeurt",
+    "dialogue": "Wat er gezegd wordt", "dialoguePlaceholder": "Wat er gezegd wordt (optioneel)",
+    "shot": "Shot", "noShot": "Geen shot", "shotN": "Shot {{n}}",
+    "deleteConfirm": "Deze frame verwijderen?", "notImage": "Dat bestand is geen afbeelding.",
+    "tooBig": "Die afbeelding is te groot (hoogstens 20 MB).",
+    "uploadFailed": "De afbeelding kon niet worden geüpload. Probeer het opnieuw.",
+    "emptyTitle": "Nog geen storyboard",
+    "empty": "Schets elk moment van de video: een beeld, wat er gebeurt en wat er gezegd wordt. Speel het daarna af om de flow te zien."
+  },
+  "prompter": {
+    "title": "Teleprompter", "start": "Start", "pause": "Pauze", "speed": "Snelheid", "slower": "Langzamer",
+    "faster": "Sneller", "size": "Tekstgrootte", "smaller": "Kleinere tekst", "bigger": "Grotere tekst",
+    "mirror": "Spiegelen",
+    "keys": "Spatie start en pauzeert, omhoog en omlaag veranderen de snelheid, + en - de grootte, Esc sluit."
+  },
+  "share": {
+    "title": "Dit project delen", "name": "Hive-naam", "namePlaceholder": "hive-naam",
+    "role": "Wat ze mogen", "roleOf": "Wat @{{user}} mag", "add": "Toevoegen", "you": "jij",
+    "remove": "@{{user}} verwijderen", "empty": "Alleen jij ziet dit project.",
+    "badName": "Typ een Hive-accountnaam.", "isOwner": "Dat is de eigenaar.",
+    "noAccount": "Er is geen Hive-account met die naam.",
+    "full": "Een project kan met hoogstens {{n}} mensen gedeeld worden.",
+    "failed": "Dat lukte niet. Probeer het opnieuw.",
+    "about": {
+      "view": "leest alles.",
+      "comment": "leest alles en plaatst opmerkingen.",
+      "edit": "wijzigt het idee, het script, de shots en het storyboard."
+    }
+  },
+  "comments": {
+    "title": "Opmerkingen", "filter": "Tonen", "open": "Open", "resolved": "Afgehandeld", "all": "Alle",
+    "add": "Opmerking toevoegen", "openN": "{{n}} open opmerkingen", "placeholder": "Schrijf een opmerking",
+    "send": "Versturen", "resolve": "Afhandelen", "reopen": "Heropenen", "resolvedBy": "Afgehandeld door @{{user}}",
+    "deleteConfirm": "Deze opmerking verwijderen?", "none": "Hier zijn geen opmerkingen",
+    "noneResolved": "Nog niets afgehandeld",
+    "noneSub": "Stel een vraag of stel een wijziging voor. Iedereen in het project ziet het.",
+    "full": "Dit project heeft te veel opmerkingen. Verwijder eerst een paar afgehandelde.",
+    "failed": "Dat lukte niet. Probeer het opnieuw.",
+    "onProject": "Het idee", "onBlock": "Script: {{name}}", "onShot": "Shot {{n}}", "onFrame": "Frame {{n}}",
+    "gone": "Iets dat verwijderd is"
+  },
+  "versions": {
+    "title": "Versies", "sub": "Eerdere stand van het script", "label": "Naam van deze versie",
+    "labelPlaceholder": "Geef het een naam, zoals \"eerste versie\"", "save": "Deze versie opslaan",
+    "auto": "Automatisch opgeslagen", "byWhen": "@{{user}}, {{when}}", "none": "Nog geen versies",
+    "noneSub": "Elke 15 minuten wordt er tijdens het schrijven vanzelf een versie opgeslagen. Geef er een een naam om hem terug te vinden.",
+    "restore": "Deze versie terugzetten",
+    "restoreConfirm": "De tekst van deze versie weer als script nemen? De huidige tekst blijft bij de versies.",
+    "restored": "Versie teruggezet", "emptyVersion": "Deze versie was leeg.",
+    "failed": "De versies konden niet worden geladen."
+  },
+  "print": { "action": "Afdrukken", "script": "Script", "shots": "Shotlijst", "storyboard": "Storyboard" },
+  "errors": {
+    "load": "Je projecten konden niet worden geladen.",
+    "session": "Je sessie is verlopen. Log opnieuw in om je projecten te zien.",
+    "create": "Het idee kon niet worden opgeslagen. Probeer het opnieuw.",
+    "limitProjects": "Je hebt {{n}} projecten. Verwijder er een paar voordat je nieuwe toevoegt.",
+    "move": "Het kon niet worden verplaatst. Probeer het opnieuw.",
+    "save": "Je laatste wijziging is niet opgeslagen.",
+    "limit": "Dat is meer dan een project kan bevatten.",
+    "forbidden": "Je kunt dit project niet meer wijzigen.",
+    "delete": "Het project kon niet worden verwijderd.",
+    "leave": "Je kon het project niet verlaten. Probeer het opnieuw.",
+    "tooMany": "Dat was veel tegelijk. Wacht een minuut en probeer het opnieuw."
+  }
+}

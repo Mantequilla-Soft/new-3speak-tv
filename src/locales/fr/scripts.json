@@ -1,0 +1,230 @@
+{
+  "title": "Scripts",
+  "sub": "Préparez vos vidéos : idées, scripts, listes de plans et storyboards, seul ou à plusieurs.",
+  "untitled": "Sans titre",
+  "menu": { "heading": "Préparer", "label": "Scripts", "sub": "Idées, scripts, listes de plans et storyboards" },
+  "signedOut": {
+    "title": "Connectez-vous pour préparer vos vidéos",
+    "body": "Vos idées et vos scripts restent liés à votre compte, et seules les personnes avec qui vous les partagez peuvent les voir.",
+    "action": "Se connecter"
+  },
+  "intro": {
+    "title": "Comment fonctionnent les Scripts",
+    "ideaTitle": "Gardez chaque idée",
+    "idea": "Tapez une idée et appuyez sur Entrée. Ajoutez une accroche, des idées de titres, des notes, des tags et des liens quand vous les avez.",
+    "scriptTitle": "Écrivez le script",
+    "script": "Accroche, intro, parties et appel à l'action, avec la durée à votre rythme de parole et des chapitres tirés de vos parties.",
+    "boardTitle": "Préparez les plans",
+    "board": "Une liste de plans à cocher pendant le tournage et un storyboard à lire. Puis enregistrez avec le prompteur et mettez en ligne."
+  },
+  "home": {
+    "capture": "Nouvelle idée : tapez un titre et appuyez sur Entrée",
+    "captureLabel": "Nouvelle idée",
+    "add": "Ajouter l'idée",
+    "created": "Idée enregistrée",
+    "viewLabel": "Affichage",
+    "board": "Tableau",
+    "list": "Liste",
+    "search": "Chercher dans les titres et les tags",
+    "showDropped": "Abandonnées",
+    "tags": "Filtrer par tag",
+    "stageLabel": "Étape",
+    "dropHere": "Glissez des idées ici",
+    "stageEmpty": "Rien à cette étape pour l'instant.",
+    "emptyTitle": "Aucune idée pour l'instant",
+    "empty": "Tapez votre première idée ci-dessus. Elle commence sur le tableau comme idée, et vous la faites avancer à mesure qu'elle devient une vidéo.",
+    "shared": "Partagés avec vous"
+  },
+  "list": { "title": "Titre", "stage": "Étape", "length": "Durée", "shots": "Plans", "frames": "Cases", "updated": "Modifié" },
+  "card": {
+    "words": "{{n}} mots",
+    "shots": "{{done}} plans faits sur {{n}}",
+    "frames": "{{n}} cases de storyboard",
+    "comments": "{{n}} commentaires ouverts",
+    "move": "Déplacer ou ouvrir",
+    "moveTitle": "Déplacer vers",
+    "open": "Ouvrir"
+  },
+  "stages": {
+    "idea": "Idée", "research": "Recherche", "script": "Script", "ready": "Prêt à tourner",
+    "filming": "Tournage", "editing": "Montage", "published": "Publiée", "dropped": "Abandonnée"
+  },
+  "kinds": { "video": "Vidéo", "short": "Short", "audio": "Audio", "live": "Direct" },
+  "colors": { "none": "Sans étiquette", "red": "Étiquette rouge", "cyan": "Étiquette cyan" },
+  "roles": { "owner": "Propriétaire", "view": "Peut voir", "comment": "Peut commenter", "edit": "Peut modifier" },
+  "parts": { "script": "le script", "shots": "la liste de plans", "frames": "le storyboard" },
+  "tabs": { "label": "Parties du projet", "idea": "Idée", "script": "Script", "shots": "Plans", "storyboard": "Storyboard" },
+  "save": {
+    "saved": "Enregistré", "saving": "Enregistrement", "retrying": "Pas encore enregistré, nouvel essai",
+    "failed": "Non enregistré", "conflict": "Modifié par quelqu'un d'autre"
+  },
+  "people": { "label": "Personnes sur ce projet", "here": "@{{user}} est là en ce moment {{part}}" },
+  "project": {
+    "titleLabel": "Titre", "stage": "Étape", "kind": "Type", "color": "Étiquette", "share": "Partager",
+    "comments": "Commentaires", "more": "Plus", "versions": "Versions", "teleprompter": "Prompteur",
+    "record": "Enregistrer avec ce script", "upload": "Mettre cette vidéo en ligne", "goLive": "Passer en direct",
+    "delete": "Supprimer le projet",
+    "deleteConfirm": "Supprimer « {{title}} » avec son script, ses plans, son storyboard et ses commentaires ? C'est définitif.",
+    "deleted": "Projet supprimé",
+    "leave": "Quitter le projet",
+    "leaveConfirm": "Quitter ce projet ? Vous ne pourrez revenir que si le propriétaire vous ajoute à nouveau.",
+    "notFound": "Ce projet n'est pas ici",
+    "notFoundSub": "Il a été supprimé, ou il n'a pas été partagé avec vous.",
+    "canView": "Vous pouvez lire ce projet de @{{owner}}, mais pas le modifier.",
+    "canComment": "Vous pouvez commenter ce projet de @{{owner}}, mais pas le modifier."
+  },
+  "conflict": {
+    "title": "Quelqu'un a modifié {{part}} pendant que vous écriviez",
+    "titleBy": "@{{user}} a modifié {{part}} pendant que vous écriviez",
+    "body": "Votre texte est toujours là. Chargez leur version pour voir la modification, ou gardez la vôtre pour l'enregistrer par-dessus.",
+    "theirs": "Charger la leur",
+    "mine": "Garder la mienne"
+  },
+  "actions": {
+    "add": "Ajouter", "delete": "Supprimer", "up": "Monter", "down": "Descendre",
+    "earlier": "Plus tôt", "later": "Plus tard", "drag": "Glisser pour déplacer"
+  },
+  "idea": {
+    "hook": "Accroche",
+    "hookHint": "Les premières secondes : pourquoi continuer à regarder ?",
+    "hookPlaceholder": "Qu'est-ce qui fait arrêter de défiler ?",
+    "titles": "Idées de titres",
+    "titlesHint": "Écrivez-en plusieurs. Celle que vous choisissez devient le titre lors de la mise en ligne.",
+    "titleIdea": "Idée de titre",
+    "pickTitle": "Utiliser ce titre",
+    "addTitle": "Une autre idée de titre",
+    "notes": "Notes",
+    "notesPlaceholder": "Recherches, faits, personnes à interroger, ce que d'autres ont déjà fait sur le sujet",
+    "score": "Elle vaut combien ?",
+    "scoreN": "{{n}} sur 5",
+    "scoreHint": "Notez vos idées pour voir les meilleures en premier.",
+    "tags": "Tags",
+    "tagsPlaceholder": "Tapez un tag et appuyez sur Entrée",
+    "tagsHint": "Utilisés comme tags de la vidéo lors de la mise en ligne.",
+    "addTag": "Ajouter un tag",
+    "removeTag": "Retirer #{{tag}}",
+    "tagInvalid": "Un tag contient des lettres, des chiffres et des tirets, 32 caractères au plus.",
+    "links": "Références",
+    "linksHint": "Vidéos, articles et images à regarder. Les vidéos 3Speak s'ouvrent ici même.",
+    "linkUrl": "Collez un lien",
+    "linkNote": "À quoi il sert",
+    "linkInvalid": "Ce n'est pas un lien web.",
+    "videoBy": "Vidéo 3Speak de @{{author}}"
+  },
+  "script": {
+    "format": "Mise en page", "single": "Simple", "av": "Deux colonnes", "picture": "Image", "words": "Texte",
+    "wpm": "Rythme de parole en mots par minute", "wpmUnit": "mots/min",
+    "stats": "{{words}} mots, environ {{time}}", "wordsN": "{{n}} mots",
+    "startsAt": "Commence à, à votre rythme de parole", "kind": "Type de bloc",
+    "blockTitle": "Titre (facultatif)", "chapterTitle": "Titre du chapitre", "blockN": "{{kind}} {{n}}",
+    "insertBelow": "Ajouter un bloc en dessous", "deleteConfirm": "Supprimer ce bloc et son texte ?",
+    "emptyTitle": "Pas encore de script",
+    "empty": "Partez de la structure habituelle d'une vidéo, ou écrivez-la bloc par bloc.",
+    "template": "Partir d'un modèle", "addSection": "Ajouter une partie",
+    "picturePlaceholder": "Ce qu'on voit : plans de coupe, écran, graphismes",
+    "wordsPlaceholder": "Ce qui est dit",
+    "chapters": "Chapitres",
+    "chaptersHint": "Tirés des titres de vos parties, à votre rythme de parole. Ils vont dans la description lors de la mise en ligne.",
+    "placeholders": {
+      "hook": "La première phrase. Donnez envie de rester.",
+      "intro": "Qui vous êtes et ce que cette vidéo leur apporte",
+      "section": "Ce que vous dites dans cette partie",
+      "cta": "Ce qu'ils doivent faire maintenant : s'abonner, commenter, voir la suivante",
+      "outro": "Comment vous dites au revoir",
+      "note": "Une note pour vous, pas lue à voix haute"
+    }
+  },
+  "blockKinds": { "hook": "Accroche", "intro": "Intro", "section": "Partie", "cta": "Appel à l'action", "outro": "Conclusion", "note": "Note" },
+  "shots": {
+    "done": "Fait", "block": "Partie du script", "size": "Valeur", "angle": "Angle", "move": "Mouvement",
+    "lens": "Objectif", "location": "Lieu", "locationPlaceholder": "Bureau, cuisine, dehors",
+    "desc": "Ce qu'on voit", "descPlaceholder": "Ce qu'on voit dans ce plan",
+    "notes": "Notes", "notesPlaceholder": "Lumière, accessoires, son", "yes": "oui", "any": "-",
+    "noBlock": "Lié à aucune partie", "filter": "Afficher", "allBlocks": "Toutes les parties",
+    "fromScript": "Créer les plans depuis le script", "add": "Ajouter un plan", "csv": "CSV",
+    "progress": "{{done}} sur {{n}} faits", "emptyTitle": "Pas encore de plans",
+    "empty": "Listez chaque plan dont vous avez besoin, puis cochez-les pendant le tournage.",
+    "sizes": {
+      "ews": "Plan très large", "ws": "Plan large", "fs": "Plan d'ensemble", "ms": "Plan moyen", "mcu": "Plan rapproché",
+      "cu": "Gros plan", "ecu": "Très gros plan", "insert": "Insert"
+    },
+    "angles": {
+      "eye": "À hauteur d'yeux", "high": "Plongée", "low": "Contre-plongée", "overhead": "Vue du dessus",
+      "dutch": "Penché", "pov": "Caméra subjective", "ots": "Par-dessus l'épaule"
+    },
+    "moves": {
+      "static": "Fixe", "pan": "Panoramique", "tilt": "Bascule", "push": "Travelling avant", "pull": "Travelling arrière",
+      "track": "Travelling", "handheld": "Caméra à l'épaule", "gimbal": "Stabilisateur", "drone": "Drone", "zoom": "Zoom"
+    }
+  },
+  "board": {
+    "fromShots": "Une case par plan", "stats": "{{n}} cases, {{time}}", "play": "Lire",
+    "playerTitle": "Storyboard", "previous": "Case précédente", "next": "Case suivante",
+    "add": "Ajouter une case", "dropHint": "Déposez ou collez une image", "pick": "Image",
+    "replace": "Remplacer", "removeImage": "Retirer l'image", "duration": "Durée d'affichage",
+    "seconds": "s", "caption": "Ce qui se passe", "captionPlaceholder": "Ce qui se passe dans cette case",
+    "dialogue": "Ce qui est dit", "dialoguePlaceholder": "Ce qui est dit (facultatif)",
+    "shot": "Plan", "noShot": "Aucun plan", "shotN": "Plan {{n}}",
+    "deleteConfirm": "Supprimer cette case ?", "notImage": "Ce fichier n'est pas une image.",
+    "tooBig": "Cette image est trop lourde (20 Mo au plus).",
+    "uploadFailed": "L'image n'a pas pu être envoyée. Réessayez.",
+    "emptyTitle": "Pas encore de storyboard",
+    "empty": "Esquissez chaque moment de la vidéo : une image, ce qui se passe et ce qui est dit. Puis lisez-le pour voir l'enchaînement."
+  },
+  "prompter": {
+    "title": "Prompteur", "start": "Démarrer", "pause": "Pause", "speed": "Vitesse", "slower": "Plus lent",
+    "faster": "Plus vite", "size": "Taille du texte", "smaller": "Texte plus petit", "bigger": "Texte plus grand",
+    "mirror": "Miroir",
+    "keys": "Espace démarre et met en pause, haut et bas changent la vitesse, + et - la taille, Échap ferme."
+  },
+  "share": {
+    "title": "Partager ce projet", "name": "Nom Hive", "namePlaceholder": "nom hive",
+    "role": "Ce qu'ils peuvent faire", "roleOf": "Ce que @{{user}} peut faire", "add": "Ajouter", "you": "vous",
+    "remove": "Retirer @{{user}}", "empty": "Vous seul voyez ce projet.",
+    "badName": "Tapez un nom de compte Hive.", "isOwner": "C'est le propriétaire.",
+    "noAccount": "Aucun compte Hive ne porte ce nom.",
+    "full": "Un projet peut être partagé avec {{n}} personnes au plus.",
+    "failed": "Ça n'a pas marché. Réessayez.",
+    "about": {
+      "view": "lit tout.",
+      "comment": "lit tout et laisse des commentaires.",
+      "edit": "modifie l'idée, le script, les plans et le storyboard."
+    }
+  },
+  "comments": {
+    "title": "Commentaires", "filter": "Afficher", "open": "Ouverts", "resolved": "Résolus", "all": "Tous",
+    "add": "Ajouter un commentaire", "openN": "{{n}} commentaires ouverts", "placeholder": "Écrire un commentaire",
+    "send": "Envoyer", "resolve": "Résoudre", "reopen": "Rouvrir", "resolvedBy": "Résolu par @{{user}}",
+    "deleteConfirm": "Supprimer ce commentaire ?", "none": "Aucun commentaire ici",
+    "noneResolved": "Rien de résolu pour l'instant",
+    "noneSub": "Posez une question ou proposez une modification. Tout le monde sur le projet la voit.",
+    "full": "Ce projet a trop de commentaires. Supprimez d'abord quelques commentaires résolus.",
+    "failed": "Ça n'a pas marché. Réessayez.",
+    "onProject": "L'idée", "onBlock": "Script : {{name}}", "onShot": "Plan {{n}}", "onFrame": "Case {{n}}",
+    "gone": "Un élément supprimé"
+  },
+  "versions": {
+    "title": "Versions", "sub": "États précédents du script", "label": "Nom de cette version",
+    "labelPlaceholder": "Donnez-lui un nom, comme « premier jet »", "save": "Enregistrer cette version",
+    "auto": "Enregistrée automatiquement", "byWhen": "@{{user}}, {{when}}", "none": "Pas encore de versions",
+    "noneSub": "Une version est enregistrée d'elle-même toutes les 15 minutes pendant l'écriture. Nommez-en une pour la retrouver.",
+    "restore": "Restaurer cette version",
+    "restoreConfirm": "Reprendre le texte de cette version comme script ? Le texte actuel reste dans les versions.",
+    "restored": "Version restaurée", "emptyVersion": "Cette version était vide.",
+    "failed": "Les versions n'ont pas pu être chargées."
+  },
+  "print": { "action": "Imprimer", "script": "Script", "shots": "Liste de plans", "storyboard": "Storyboard" },
+  "errors": {
+    "load": "Vos projets n'ont pas pu être chargés.",
+    "session": "Votre session a expiré. Reconnectez-vous pour voir vos projets.",
+    "create": "L'idée n'a pas pu être enregistrée. Réessayez.",
+    "limitProjects": "Vous avez {{n}} projets. Supprimez-en quelques-uns avant d'en ajouter.",
+    "move": "Impossible de la déplacer. Réessayez.",
+    "save": "Votre dernière modification n'a pas été enregistrée.",
+    "limit": "C'est plus que ce qu'un projet peut contenir.",
+    "forbidden": "Vous ne pouvez plus modifier ce projet.",
+    "delete": "Le projet n'a pas pu être supprimé.",
+    "leave": "Impossible de quitter le projet. Réessayez.",
+    "tooMany": "C'était beaucoup d'un coup. Attendez une minute et réessayez."
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "title": "Senaryolar",
+  "sub": "Videolarını planla: fikirler, senaryolar, çekim listeleri ve storyboard'lar, tek başına ya da başkalarıyla.",
+  "untitled": "Başlıksız",
+  "menu": { "heading": "Planla", "label": "Senaryolar", "sub": "Fikirler, senaryolar, çekim listeleri ve storyboard'lar" },
+  "signedOut": {
+    "title": "Videolarını planlamak için giriş yap",
+    "body": "Fikirlerin ve senaryoların hesabında durur, onları yalnızca paylaştığın kişiler görebilir.",
+    "action": "Giriş yap"
+  },
+  "intro": {
+    "title": "Senaryolar nasıl çalışır",
+    "ideaTitle": "Her fikri sakla",
+    "idea": "Bir fikir yaz ve Enter'a bas. Kanca, başlık fikirleri, notlar, etiketler ve bağlantıları elinde olunca ekle.",
+    "scriptTitle": "Senaryoyu yaz",
+    "script": "Kanca, giriş, bölümler ve harekete geçirici çağrı; konuşma hızına göre süre ve bölümlerinden çıkan başlıklar.",
+    "boardTitle": "Çekimleri planla",
+    "board": "Çekerken işaretleyeceğin bir çekim listesi ve oynatabileceğin bir storyboard. Sonra prompter ile kaydet ve yükle."
+  },
+  "home": {
+    "capture": "Yeni fikir: bir başlık yaz ve Enter'a bas",
+    "captureLabel": "Yeni fikir",
+    "add": "Fikir ekle",
+    "created": "Fikir kaydedildi",
+    "viewLabel": "Görünüm",
+    "board": "Pano",
+    "list": "Liste",
+    "search": "Başlıklarda ve etiketlerde ara",
+    "showDropped": "Bırakılanlar",
+    "tags": "Etikete göre süz",
+    "stageLabel": "Aşama",
+    "dropHere": "Fikirleri buraya sürükle",
+    "stageEmpty": "Bu aşamada henüz bir şey yok.",
+    "emptyTitle": "Henüz fikir yok",
+    "empty": "İlk fikrini yukarıya yaz. Panoda fikir olarak başlar, videoya dönüştükçe onu ilerletirsin.",
+    "shared": "Seninle paylaşılanlar"
+  },
+  "list": { "title": "Başlık", "stage": "Aşama", "length": "Süre", "shots": "Çekimler", "frames": "Kareler", "updated": "Güncellendi" },
+  "card": {
+    "words": "{{n}} kelime",
+    "shots": "{{n}} çekimden {{done}} tanesi tamam",
+    "frames": "{{n}} storyboard karesi",
+    "comments": "{{n}} açık yorum",
+    "move": "Taşı ya da aç",
+    "moveTitle": "Şuraya taşı",
+    "open": "Aç"
+  },
+  "stages": {
+    "idea": "Fikir", "research": "Araştırma", "script": "Senaryo", "ready": "Çekime hazır",
+    "filming": "Çekim", "editing": "Kurgu", "published": "Yayında", "dropped": "Bırakıldı"
+  },
+  "kinds": { "video": "Video", "short": "Short", "audio": "Ses", "live": "Canlı yayın" },
+  "colors": { "none": "Etiket yok", "red": "Kırmızı etiket", "cyan": "Camgöbeği etiket" },
+  "roles": { "owner": "Sahibi", "view": "Görüntüleyebilir", "comment": "Yorum yapabilir", "edit": "Düzenleyebilir" },
+  "parts": { "script": "senaryoyu", "shots": "çekim listesini", "frames": "storyboard'u" },
+  "tabs": { "label": "Projenin bölümleri", "idea": "Fikir", "script": "Senaryo", "shots": "Çekimler", "storyboard": "Storyboard" },
+  "save": {
+    "saved": "Kaydedildi", "saving": "Kaydediliyor", "retrying": "Henüz kaydedilmedi, yeniden deneniyor",
+    "failed": "Kaydedilmedi", "conflict": "Başkası değiştirdi"
+  },
+  "people": { "label": "Bu projedeki kişiler", "here": "@{{user}} şu anda burada {{part}}" },
+  "project": {
+    "titleLabel": "Başlık", "stage": "Aşama", "kind": "Tür", "color": "Etiket", "share": "Paylaş",
+    "comments": "Yorumlar", "more": "Daha fazla", "versions": "Sürümler", "teleprompter": "Prompter",
+    "record": "Bu senaryoyla kaydet", "upload": "Bu videoyu yükle", "goLive": "Canlı yayına geç",
+    "delete": "Projeyi sil",
+    "deleteConfirm": "\"{{title}}\" senaryosu, çekimleri, storyboard'u ve yorumlarıyla silinsin mi? Bu geri alınamaz.",
+    "deleted": "Proje silindi",
+    "leave": "Projeden ayrıl",
+    "leaveConfirm": "Bu projeden ayrılınsın mı? Ancak sahibi seni yeniden eklerse geri dönebilirsin.",
+    "notFound": "Bu proje burada değil",
+    "notFoundSub": "Silinmiş ya da seninle paylaşılmamış.",
+    "canView": "@{{owner}} kullanıcısının bu projesini okuyabilirsin ama değiştiremezsin.",
+    "canComment": "@{{owner}} kullanıcısının bu projesine yorum yapabilirsin ama değiştiremezsin."
+  },
+  "conflict": {
+    "title": "Sen yazarken biri {{part}} değiştirdi",
+    "titleBy": "Sen yazarken @{{user}} {{part}} değiştirdi",
+    "body": "Metnin hâlâ burada. Değişikliği görmek için onlarınkini yükle ya da üzerine kaydetmek için seninkini koru.",
+    "theirs": "Onlarınkini yükle",
+    "mine": "Benimkini koru"
+  },
+  "actions": {
+    "add": "Ekle", "delete": "Sil", "up": "Yukarı taşı", "down": "Aşağı taşı",
+    "earlier": "Öne al", "later": "Sona al", "drag": "Taşımak için sürükle"
+  },
+  "idea": {
+    "hook": "Kanca",
+    "hookHint": "İlk saniyeler: insanlar neden izlemeye devam etsin?",
+    "hookPlaceholder": "Birinin kaydırmayı bırakmasını ne sağlar?",
+    "titles": "Başlık fikirleri",
+    "titlesHint": "Birkaç tane yaz. Seçtiğin, yüklerken başlık olur.",
+    "titleIdea": "Başlık fikri",
+    "pickTitle": "Bu başlığı kullan",
+    "addTitle": "Başka bir başlık fikri",
+    "notes": "Notlar",
+    "notesPlaceholder": "Araştırma, bilgiler, kime sorulacak, başkalarının bu konuda yaptıkları",
+    "score": "Ne kadar iyi?",
+    "scoreN": "5 üzerinden {{n}}",
+    "scoreHint": "En iyilerini önce görmek için fikirlerini puanla.",
+    "tags": "Etiketler",
+    "tagsPlaceholder": "Bir etiket yaz ve Enter'a bas",
+    "tagsHint": "Yüklerken videonun etiketleri olur.",
+    "addTag": "Etiket ekle",
+    "removeTag": "#{{tag}} kaldır",
+    "tagInvalid": "Etiketler harf, rakam ve tirelerden oluşur, en fazla 32 karakter.",
+    "links": "Kaynaklar",
+    "linksHint": "Bakılacak videolar, yazılar ve görseller. 3Speak videoları burada açılır.",
+    "linkUrl": "Bir bağlantı yapıştır",
+    "linkNote": "Ne için",
+    "linkInvalid": "Bu bir web bağlantısı değil.",
+    "videoBy": "@{{author}} kullanıcısının 3Speak videosu"
+  },
+  "script": {
+    "format": "Düzen", "single": "Basit", "av": "İki sütun", "picture": "Görüntü", "words": "Metin",
+    "wpm": "Dakikada kelime olarak konuşma hızı", "wpmUnit": "kelime/dk",
+    "stats": "{{words}} kelime, yaklaşık {{time}}", "wordsN": "{{n}} kelime",
+    "startsAt": "Başlangıç, konuşma hızına göre", "kind": "Blok türü",
+    "blockTitle": "Başlık (isteğe bağlı)", "chapterTitle": "Bölüm başlığı", "blockN": "{{kind}} {{n}}",
+    "insertBelow": "Altına blok ekle", "deleteConfirm": "Bu blok ve metni silinsin mi?",
+    "emptyTitle": "Henüz senaryo yok",
+    "empty": "Bir videonun alışılmış yapısıyla başla ya da blok blok yaz.",
+    "template": "Şablonla başla", "addSection": "Bölüm ekle",
+    "picturePlaceholder": "Ne görülüyor: ara görüntü, ekran, grafikler",
+    "wordsPlaceholder": "Ne söyleniyor",
+    "chapters": "Bölümler",
+    "chaptersHint": "Bölüm başlıklarından, konuşma hızına göre. Yüklerken açıklamaya eklenir.",
+    "placeholders": {
+      "hook": "İlk cümle. Kalmalarını sağla.",
+      "intro": "Kim olduğun ve bu videonun onlara ne vereceği",
+      "section": "Bu kısımda ne söylüyorsun",
+      "cta": "Şimdi ne yapmalılar: takip etmek, yorum yapmak, sıradakini izlemek",
+      "outro": "Nasıl veda ediyorsun",
+      "note": "Kendine bir not, sesli okunmaz"
+    }
+  },
+  "blockKinds": { "hook": "Kanca", "intro": "Giriş", "section": "Bölüm", "cta": "Harekete geçirici çağrı", "outro": "Kapanış", "note": "Not" },
+  "shots": {
+    "done": "Tamam", "block": "Senaryo bölümü", "size": "Çekim ölçeği", "angle": "Açı", "move": "Hareket",
+    "lens": "Objektif", "location": "Yer", "locationPlaceholder": "Masa, mutfak, dışarısı",
+    "desc": "Ne görülüyor", "descPlaceholder": "Bu çekimde ne görülüyor",
+    "notes": "Notlar", "notesPlaceholder": "Işık, aksesuar, ses", "yes": "evet", "any": "-",
+    "noBlock": "Bir bölüme bağlı değil", "filter": "Göster", "allBlocks": "Tüm bölümler",
+    "fromScript": "Senaryodan çekim oluştur", "add": "Çekim ekle", "csv": "CSV",
+    "progress": "{{n}} çekimden {{done}} tamam", "emptyTitle": "Henüz çekim yok",
+    "empty": "İhtiyacın olan her kamera çekimini listele, çekerken işaretle.",
+    "sizes": {
+      "ews": "Çok geniş", "ws": "Geniş", "fs": "Boy çekim", "ms": "Orta", "mcu": "Bel çekim",
+      "cu": "Yakın", "ecu": "Çok yakın", "insert": "Detay"
+    },
+    "angles": {
+      "eye": "Göz hizası", "high": "Üstten", "low": "Alttan", "overhead": "Tepeden",
+      "dutch": "Eğik", "pov": "Bakış açısı", "ots": "Omuz üstü"
+    },
+    "moves": {
+      "static": "Sabit", "pan": "Pan", "tilt": "Tilt", "push": "İçeri kayma", "pull": "Dışarı kayma",
+      "track": "Takip", "handheld": "Elde", "gimbal": "Gimbal", "drone": "Drone", "zoom": "Zum"
+    }
+  },
+  "board": {
+    "fromShots": "Her çekim için bir kare", "stats": "{{n}} kare, {{time}}", "play": "Oynat",
+    "playerTitle": "Storyboard", "previous": "Önceki kare", "next": "Sonraki kare",
+    "add": "Kare ekle", "dropHint": "Bir görsel bırak ya da yapıştır", "pick": "Görsel",
+    "replace": "Değiştir", "removeImage": "Görseli kaldır", "duration": "Ne kadar görünür",
+    "seconds": "sn", "caption": "Ne oluyor", "captionPlaceholder": "Bu karede ne oluyor",
+    "dialogue": "Ne söyleniyor", "dialoguePlaceholder": "Ne söyleniyor (isteğe bağlı)",
+    "shot": "Çekim", "noShot": "Çekim yok", "shotN": "Çekim {{n}}",
+    "deleteConfirm": "Bu kare silinsin mi?", "notImage": "Bu dosya bir görsel değil.",
+    "tooBig": "Görsel çok büyük (en fazla 20 MB).",
+    "uploadFailed": "Görsel yüklenemedi. Tekrar dene.",
+    "emptyTitle": "Henüz storyboard yok",
+    "empty": "Videonun her anını taslak olarak çiz: bir görsel, ne olduğu ve ne söylendiği. Sonra akışı görmek için oynat."
+  },
+  "prompter": {
+    "title": "Prompter", "start": "Başlat", "pause": "Duraklat", "speed": "Hız", "slower": "Daha yavaş",
+    "faster": "Daha hızlı", "size": "Yazı boyutu", "smaller": "Daha küçük yazı", "bigger": "Daha büyük yazı",
+    "mirror": "Ayna",
+    "keys": "Boşluk başlatır ve duraklatır, yukarı ve aşağı hızı değiştirir, + ve - boyutu, Esc kapatır."
+  },
+  "share": {
+    "title": "Bu projeyi paylaş", "name": "Hive adı", "namePlaceholder": "hive adı",
+    "role": "Neler yapabilirler", "roleOf": "@{{user}} neler yapabilir", "add": "Ekle", "you": "sen",
+    "remove": "@{{user}} kaldır", "empty": "Bu projeyi yalnızca sen görüyorsun.",
+    "badName": "Bir Hive hesap adı yaz.", "isOwner": "Bu, sahibi.",
+    "noAccount": "Bu adla bir Hive hesabı yok.",
+    "full": "Bir proje en fazla {{n}} kişiyle paylaşılabilir.",
+    "failed": "Olmadı. Tekrar dene.",
+    "about": {
+      "view": "her şeyi okur.",
+      "comment": "her şeyi okur ve yorum bırakır.",
+      "edit": "fikri, senaryoyu, çekimleri ve storyboard'u değiştirir."
+    }
+  },
+  "comments": {
+    "title": "Yorumlar", "filter": "Göster", "open": "Açık", "resolved": "Çözüldü", "all": "Tümü",
+    "add": "Yorum ekle", "openN": "{{n}} açık yorum", "placeholder": "Bir yorum yaz",
+    "send": "Gönder", "resolve": "Çöz", "reopen": "Yeniden aç", "resolvedBy": "@{{user}} çözdü",
+    "deleteConfirm": "Bu yorum silinsin mi?", "none": "Burada yorum yok",
+    "noneResolved": "Henüz çözülen bir şey yok",
+    "noneSub": "Bir soru sor ya da bir değişiklik öner. Projedeki herkes görür.",
+    "full": "Bu projede çok fazla yorum var. Önce çözülmüş birkaç tanesini sil.",
+    "failed": "Olmadı. Tekrar dene.",
+    "onProject": "Fikir", "onBlock": "Senaryo: {{name}}", "onShot": "Çekim {{n}}", "onFrame": "Kare {{n}}",
+    "gone": "Silinmiş bir şey"
+  },
+  "versions": {
+    "title": "Sürümler", "sub": "Senaryonun önceki halleri", "label": "Bu sürümün adı",
+    "labelPlaceholder": "Bir ad ver, örneğin \"ilk taslak\"", "save": "Bu sürümü kaydet",
+    "auto": "Otomatik kaydedildi", "byWhen": "@{{user}}, {{when}}", "none": "Henüz sürüm yok",
+    "noneSub": "Biri yazarken her 15 dakikada bir sürüm kendiliğinden kaydedilir. Sonra bulmak için birine ad ver.",
+    "restore": "Bu sürümü geri yükle",
+    "restoreConfirm": "Bu sürümün metni yeniden senaryo olsun mu? Şu anki metin sürümlerde kalır.",
+    "restored": "Sürüm geri yüklendi", "emptyVersion": "Bu sürüm boştu.",
+    "failed": "Sürümler yüklenemedi."
+  },
+  "print": { "action": "Yazdır", "script": "Senaryo", "shots": "Çekim listesi", "storyboard": "Storyboard" },
+  "errors": {
+    "load": "Projelerin yüklenemedi.",
+    "session": "Oturumun sona erdi. Projelerini görmek için yeniden giriş yap.",
+    "create": "Fikir kaydedilemedi. Tekrar dene.",
+    "limitProjects": "{{n}} projen var. Yenilerini eklemeden önce birkaçını sil.",
+    "move": "Taşınamadı. Tekrar dene.",
+    "save": "Son değişikliğin kaydedilmedi.",
+    "limit": "Bu, bir projenin alabileceğinden fazla.",
+    "forbidden": "Artık bu projeyi değiştiremezsin.",
+    "delete": "Proje silinemedi.",
+    "leave": "Projeden ayrılamadın. Tekrar dene.",
+    "tooMany": "Bir anda çok fazla oldu. Bir dakika bekle ve tekrar dene."
+  }
+}

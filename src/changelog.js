@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.312',
+    category: 'upload',
+    date: '2026-12-20',
+    summary: 'New Scripts page: plan videos from idea to script, shot list and storyboard, alone or with others, then record or upload from it.',
+  },
+  {
     version: '2.0.311',
     category: 'account',
     date: '2026-12-20',

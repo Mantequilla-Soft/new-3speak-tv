@@ -89,6 +89,8 @@ const BadgePage = lazyRoute(() => import("./components/Badges/BadgePage"), "./co
 const Discover = lazyRoute(() => import("./page/Discover"), "./page/Discover");
 const TopicBrowse = lazyRoute(() => import("./page/TopicBrowse"), "./page/TopicBrowse");
 const ShareEarn = lazyRoute(() => import("./page/ShareEarn"), "./page/ShareEarn");
+const ScriptsHome = lazyRoute(() => import("./page/Scripts/ScriptsHome"), "./page/Scripts/ScriptsHome");
+const ScriptProject = lazyRoute(() => import("./page/Scripts/ScriptProject"), "./page/Scripts/ScriptProject");
 const Witnesses = lazyRoute(() => import("./page/Witnesses"), "./page/Witnesses");
 const DraftStudio = lazyRoute(() => import("./components/studio/DraftStudio"), "./components/studio/DraftStudio");
 const EgressStream = lazyRoute(() => import("./page/EgressStream"), "./page/EgressStream");
@@ -930,6 +932,9 @@ function App() {
               {/* Share & earn: videos with a pool to share, your links and earnings. */}
               {/* Earn: Share & earn, the referral link and invite links (page/ShareEarn.jsx). */}
               <Route path="/share-earn" element={<ShareEarn openLoginModal={openLoginModal} />} />
+              {/* Scripts: ideas, scripts, shot lists and storyboards (page/Scripts). */}
+              <Route path="/scripts" element={<ScriptsHome openLoginModal={openLoginModal} />} />
+              <Route path="/scripts/:id" element={<ScriptProject openLoginModal={openLoginModal} />} />
               <Route path="/witnesses" element={<Witnesses openLoginModal={openLoginModal} />} />
               <Route path="/audio" element={<Audio />} />
               <Route path="/audio/:author/:permlink" element={<AudioPost />} />
