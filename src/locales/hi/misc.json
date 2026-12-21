@@ -217,6 +217,8 @@
     "goLiveNow": "लाइव जाएं!",
     "playlist": "प्लेलिस्ट",
     "headings": {
+      "upload": "अपलोड",
+      "uploadStreaming": "अपलोड / स्ट्रीमिंग",
       "video": "वीडियो",
       "audio": "ऑडियो",
       "live": "लाइव",

@@ -18,6 +18,18 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.328',
+    category: 'account',
+    date: '2026-12-21',
+    summary: 'The account menu keeps a place for your points balance while it loads, so the helper score no longer jumps across.',
+  },
+  {
+    version: '2.0.327',
+    category: 'general',
+    date: '2026-12-21',
+    summary: 'The Create menu groups its tiles under Upload / Streaming, Plan / Edit and Others, and remembers the tab you used last.',
+  },
+  {
     version: '2.0.326',
     category: 'upload',
     date: '2026-12-21',

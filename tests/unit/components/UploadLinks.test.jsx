@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // The Create menu (components/UploadLinks.jsx): four primary tiles (Upload,
-// Audio, Go live, Import), then small rows under "Edit" (the editors) and
-// "Others" (group chat, challenge, snap, playlist). The Audio editor only
+// Audio, Go live, Import), then tabs of the same tiles: "Plan" (Scripts),
+// "Edit" (the editors) and "Others" (challenge, snap, playlist). The Audio editor only
 // exists with the editor feature on, goes through the same upload gate as
 // every upload entry and then asks App.jsx to open the editor in audio mode
 // (open-audio-editor, no file).
@@ -58,11 +58,13 @@ beforeEach(() => {
 afterEach(() => {
   window.removeEventListener('open-audio-editor', onOpen)
   vi.unstubAllGlobals()
+  localStorage.clear()
 })
 
 const entry = () => document.querySelector('[data-entry="audioEditor"]')
 const keys = (sel = '.share-link') => [...document.querySelectorAll(sel)].map((a) => a.dataset.entry)
-const tiles = () => keys('.share-link.share-menu-tile')
+// The four on top; the tabs' entries are tiles too, one level further in.
+const tiles = () => keys('.share-menu-layout > .share-menu-grid > .share-link')
 const rows = (section) => keys(`[data-section="${section}"] .share-link`)
 const byKey = (key) => document.querySelector(`[data-entry="${key}"]`)
 async function renderAudio(props = {}) {
@@ -75,6 +77,9 @@ describe('UploadLinks: four primary tiles, then small rows', () => {
     expect(tiles()).toEqual(['upload', 'musicAudio'])
     expect(rows('edit')).toEqual(['shortsEditor', 'videoEditor', 'audioEditor'])
     expect(document.querySelector('[data-section="others"]')).toBeNull()
+    // One section only: a heading, no tabs.
+    expect(screen.queryByRole('tablist')).toBeNull()
+    expect(screen.getByText('Edit')).toHaveClass('share-menu-heading')
   })
 
   it('one Upload entry for a video, Short or Story, into the uploader', async () => {
@@ -107,23 +112,23 @@ describe('UploadLinks: four primary tiles, then small rows', () => {
     expect(byKey('import')).toBeNull()
   })
 
-  it('this week\'s Shorts challenge sits under Others, with its theme in its tooltip, and links to /challenge', () => {
+  it('this week\'s Shorts challenge sits under Others, its theme under its name, and links to /challenge', () => {
     m.challenge = { week: '2026-W48', tag: 'challenge2026w48', theme: 'workspace', texts: { en: { title: 'Your workspace', prompt: 'Show where you create.' } } }
     useAppStore.setState({ user: 'badadib' })
     renderWithProviders(<UploadLinks linkClass="share-link" />)
     expect(rows('others')).toEqual(['challenge', 'communitySnap', 'playlist'])
     expect(byKey('challenge')).toHaveTextContent('Weekly challenge')
-    expect(byKey('challenge')).toHaveAttribute('title', 'Weekly challenge: Your workspace')
+    expect(byKey('challenge').querySelector('.share-menu-sub')).toHaveTextContent('Your workspace')
     expect(byKey('challenge')).toHaveAttribute('href', '/challenge')
   })
 })
 
 describe('UploadLinks: Audio editor entry', () => {
-  it('sits last under Edit, with what it does in its tooltip', async () => {
+  it('sits last under Edit, with what it does under its name', async () => {
     await renderAudio()
     expect(rows('edit').at(-1)).toBe('audioEditor')
     expect(entry()).toHaveTextContent('Audio Editor')
-    expect(entry().getAttribute('title')).toMatch(/Cut, clean up and level/)
+    expect(entry().querySelector('.share-menu-sub').textContent).toMatch(/Cut, clean up and level/)
   })
 
   it('keeps the Audio tile for the audio upload without the editor feature', async () => {
@@ -197,7 +202,7 @@ describe('UploadLinks: Audio editor entry', () => {
       const { user } = renderWithProviders(<UploadLinks linkClass="share-link" />)
       const order = rows('edit')
       expect(order.indexOf('videoEditor')).toBe(order.indexOf('shortsEditor') + 1)
-      expect(byKey('videoEditor').getAttribute('title')).toMatch(/Edit a landscape video up to 10 minutes/)
+      expect(byKey('videoEditor').querySelector('.share-menu-sub').textContent).toMatch(/Edit a landscape video up to 10 minutes/)
       await user.click(byKey('videoEditor'))
       await waitFor(() => expect(opened).toHaveLength(1))
     } finally {
@@ -250,5 +255,86 @@ describe('UploadLinks: the landscape Video Editor is Pro only', () => {
     useAppStore.setState({ user: 'badadib' })
     await renderAudio()
     expect(entry().querySelector('.pro-lock-badge')).toBeNull()
+  })
+})
+
+describe('UploadLinks: "Plan / Edit" and "Others" are tabs', () => {
+  const panel = (key) => document.querySelector(`[data-section="${key}"]`)
+
+  it('signed in: two tabs of tiles under the four on top, Scripts first under Plan / Edit, Others hidden but still holding its height', () => {
+    useAppStore.setState({ user: 'badadib' })
+    renderWithProviders(<UploadLinks linkClass="share-link" />)
+    const tabs = screen.getAllByRole('tab')
+    expect(tabs.map((b) => b.textContent)).toEqual(['Plan / Edit', 'Others'])
+    expect(tabs[0]).toHaveAttribute('aria-selected', 'true')
+    expect(panel('edit')).not.toHaveClass('is-off')
+    expect(panel('edit')).not.toHaveAttribute('inert')
+    expect(panel('others')).toHaveClass('is-off')
+    expect(panel('others')).toHaveAttribute('inert')
+    // Plan, then edit: Scripts before the Shorts Editor.
+    expect(rows('edit')).toEqual(['scripts', 'shortsEditor', 'videoEditor', 'audioEditor'])
+    // Every tab's tiles stay in the page (the panels share one grid cell).
+    expect(rows('others')).toEqual(['communitySnap', 'playlist'])
+    // Tiles like the four on top: icon well, name and what it does.
+    const snap = byKey('communitySnap')
+    expect(snap).toHaveClass('share-menu-tile')
+    expect(snap.querySelector('.share-menu-icon.is-muted')).not.toBeNull()
+    expect(snap.querySelector('.share-menu-sub').textContent).not.toBe('')
+    expect(byKey('audioEditor').querySelector('.share-menu-icon.is-cyan')).not.toBeNull()
+  })
+
+  it('a tab click switches the tiles, keeps the flyout open and is remembered for next time', async () => {
+    useAppStore.setState({ user: 'badadib' })
+    const onStep = vi.fn()
+    const closeFlyout = vi.fn()
+    const { user, unmount } = renderWithProviders(<div onClick={closeFlyout}><UploadLinks linkClass="share-link" onStep={onStep} /></div>)
+    await user.click(screen.getByRole('tab', { name: 'Others' }))
+    expect(screen.getByRole('tab', { name: 'Others' })).toHaveAttribute('aria-selected', 'true')
+    expect(panel('others')).not.toHaveClass('is-off')
+    expect(panel('edit')).toHaveClass('is-off')
+    expect(onStep).toHaveBeenCalled()
+    expect(closeFlyout).not.toHaveBeenCalled()
+    unmount()
+    renderWithProviders(<UploadLinks linkClass="share-link" />)
+    expect(screen.getByRole('tab', { name: 'Others' })).toHaveAttribute('aria-selected', 'true')
+  })
+
+  it('a remembered tab that is gone (the old Plan tab) falls back to the first', () => {
+    localStorage.setItem('create-menu-tab', 'plan')
+    useAppStore.setState({ user: 'badadib' })
+    renderWithProviders(<UploadLinks linkClass="share-link" />)
+    expect(screen.getByRole('tab', { name: 'Plan / Edit' })).toHaveAttribute('aria-selected', 'true')
+  })
+
+  it('the tab is named for what it holds: Plan without the editor feature', () => {
+    m.editor = false
+    useAppStore.setState({ user: 'badadib' })
+    renderWithProviders(<UploadLinks linkClass="share-link" />)
+    expect(screen.getAllByRole('tab').map((b) => b.textContent)).toEqual(['Plan', 'Others'])
+    expect(rows('edit')).toEqual(['scripts'])
+  })
+})
+
+describe('UploadLinks: the heading over the four tiles (desktop flyout)', () => {
+  const heading = () => document.querySelector('.share-menu-top-heading')
+
+  it('reads "Upload / Streaming" with Go live among the tiles, above them', () => {
+    m.streams = true
+    useAppStore.setState({ user: 'badadib' })
+    renderWithProviders(<UploadLinks linkClass="share-link" heading />)
+    expect(heading()).toHaveTextContent(/^Upload \/ Streaming$/)
+    expect(heading().nextElementSibling).toHaveClass('share-menu-grid')
+    expect(tiles()).toContain('goLiveNow')
+  })
+
+  it('reads "Upload" without Go live', () => {
+    renderWithProviders(<UploadLinks linkClass="share-link" heading />)
+    expect(heading()).toHaveTextContent(/^Upload$/)
+  })
+
+  it('is not there unless asked for (the narrow-screen sheet has its "Create" title)', () => {
+    m.streams = true
+    renderWithProviders(<UploadLinks linkClass="share-link" />)
+    expect(heading()).toBeNull()
   })
 })

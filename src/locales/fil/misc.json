@@ -217,6 +217,8 @@
     "goLiveNow": "Mag-live na!",
     "playlist": "Playlist",
     "headings": {
+      "upload": "Mag-upload",
+      "uploadStreaming": "Mag-upload / Mag-stream",
       "video": "Video",
       "audio": "Audio",
       "live": "Live",

@@ -24,7 +24,7 @@ vi.mock('../../../src/utils/advertiserAccount', () => ({
   hasAdvertiserProduct: async () => m.hasProduct,
 }))
 vi.mock('../../../src/components/nav/NavSearch', () => ({ default: () => <div className="navsearch-wrap"><input aria-label="Search" /></div> }))
-vi.mock('../../../src/components/UploadLinks', () => ({ default: () => <a href="/embed-studio">Upload a video</a> }))
+vi.mock('../../../src/components/UploadLinks', () => ({ default: ({ heading }) => <a href="/embed-studio" data-heading={heading ? 'yes' : 'no'}>Upload a video</a> }))
 vi.mock('../../../src/components/Incubation/NavProgress', () => ({ default: () => null }))
 vi.mock('../../../src/hooks/useMyPlaylists', () => ({ useMyPlaylists: () => ({ data: [{ id: 'wl1', name: 'Watch Later' }] }) }))
 vi.mock('../../../src/components/Incubation/IncubationBell', () => ({ default: () => <span>Incubation bell</span> }))
@@ -242,6 +242,8 @@ describe('the top bar for a member', () => {
     const share = screen.getByTitle('Create')
     await user.click(share)
     expect(screen.getByRole('link', { name: 'Upload a video' })).toBeInTheDocument()
+    // The desktop flyout names the tiles on top; the sheet has its "Create" title instead.
+    expect(screen.getByRole('link', { name: 'Upload a video' })).toHaveAttribute('data-heading', 'yes')
     await user.click(share)
     expect(document.querySelector('.nav-upload-flyout')).toHaveClass('nav-upload-flyout--leaving')
   })
@@ -268,6 +270,7 @@ describe('the top bar for a member', () => {
     await user.click(screen.getByTitle('Create'))
     const sheet = screen.getByRole('dialog', { name: 'Create' })
     expect(within(sheet).getByRole('link', { name: 'Upload a video' })).toBeInTheDocument()
+    expect(within(sheet).getByRole('link', { name: 'Upload a video' })).toHaveAttribute('data-heading', 'no')
     await user.click(within(sheet).getByRole('button', { name: 'Close' }))
     expect(screen.queryByRole('dialog', { name: 'Create' })).not.toBeInTheDocument()
   })

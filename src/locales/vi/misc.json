@@ -217,6 +217,8 @@
     "goLiveNow": "Phát trực tiếp!",
     "playlist": "Danh sách phát",
     "headings": {
+      "upload": "Tải lên",
+      "uploadStreaming": "Tải lên / Phát trực tiếp",
       "video": "Video",
       "audio": "Âm thanh",
       "live": "Trực tiếp",

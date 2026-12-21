@@ -217,6 +217,8 @@
     "goLiveNow": "Nadawaj na żywo!",
     "playlist": "Playlista",
     "headings": {
+      "upload": "Przesyłanie",
+      "uploadStreaming": "Przesyłanie / Transmisje",
       "video": "Film",
       "audio": "Audio",
       "live": "Na żywo",

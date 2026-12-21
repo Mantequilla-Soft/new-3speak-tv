@@ -23,7 +23,7 @@ import { usePwaInstall } from '../../utils/pwaInstall';
 import { toastIn } from '../../utils/toast';
 import { isTranslatorName } from '../../lib/translatorApi';
 import hiveMark from '../../assets/image/hive-mark.png';
-import { usePointsInfo } from '../Wallet/channelPoints';
+import { usePointsInfoStatus } from '../Wallet/channelPoints';
 import { useHelperScore } from '../../lib/helperScore';
 import MeterInfo, { InfoButton } from './MeterInfo';
 import { formatNumber } from '../../i18n';
@@ -70,8 +70,13 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onh
   const location = useLocation();
   const navigate = useNavigate()
   const { user } = useAppStore();
-  // The 3Speak Points balance beside the meters, read while the menu shows.
-  const pointsInfo = usePointsInfo(isVisible ? user : null);
+  // The 3Speak Points balance beside the meters, read from the first time the
+  // menu opens and kept after, so the next open shows it at once. While the
+  // first read runs its place is held, so the helper score never moves over.
+  const [pointsSeenFor, setPointsSeenFor] = useState(null);
+  if (isVisible && user && pointsSeenFor !== user) setPointsSeenFor(user);
+  const { info: pointsInfo, loading: pointsLoading } = usePointsInfoStatus(user && (isVisible || pointsSeenFor === user) ? user : null);
+  const pointsShown = !!pointsInfo || pointsLoading;
   // The helper score (owner 2026-12-19): how much higher this account's own videos
   // rank because it helps other creators (comments count when written on 3Speak).
   const helper = useHelperScore(isVisible ? user : null);
@@ -375,7 +380,7 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onh
           {!isIncubating && (
             // Two rows of two (owner 2026-12-19): voting power and resource credits,
             // then points and the helper score.
-            <div className={`pn-meters${pointsInfo ? ' has-points' : ''}${helper ? ' has-helper' : ''}`}>
+            <div className={`pn-meters${pointsShown ? ' has-points' : ''}${helper ? ' has-helper' : ''}`}>
               <div className="pn-meter" title={t('nav.profile.vpTooltip')}>
                 <div className="pn-meter-head">
                   <span className="pn-meter-label">{t('nav.profile.votingPower')}</span>
@@ -392,15 +397,17 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onh
                 </div>
                 <div className="pn-meter-track"><div className="pn-meter-fill" style={{ width: `${Math.min(100, Number(rc) || 0)}%` }} /></div>
               </div>
-              {pointsInfo && (
-                <div className="pn-meter is-points">
+              {pointsShown && (
+                <div className="pn-meter is-points" aria-busy={pointsInfo ? undefined : true}>
                   {/* One row like the bars' heads, the balance short (1.8K) linking to the wallet. */}
                   <div className="pn-meter-head">
                     <span className="pn-meter-label">{t('nav.profile.points')}</span>
                     <InfoButton label={t('nav.profile.info.open', { name: t('nav.profile.points') })} onClick={() => openInfo('points')} />
-                    <Link to="/wallet" className="pn-points-link" title={`${t('nav.profile.pointsTooltip')} (${formatNumber(pointsInfo.balance)})`} onClick={onclose}>
-                      <strong className="num">{formatNumber(pointsInfo.balance, { compact: true })}</strong>
-                    </Link>
+                    {pointsInfo ? (
+                      <Link to="/wallet" className="pn-points-link" title={`${t('nav.profile.pointsTooltip')} (${formatNumber(pointsInfo.balance)})`} onClick={onclose}>
+                        <strong className="num">{formatNumber(pointsInfo.balance, { compact: true })}</strong>
+                      </Link>
+                    ) : <span className="pn-points-skel" aria-hidden="true" />}
                   </div>
                 </div>
               )}

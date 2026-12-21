@@ -217,6 +217,8 @@
     "goLiveNow": "Passer en live !",
     "playlist": "Playlist",
     "headings": {
+      "upload": "Publier",
+      "uploadStreaming": "Publier / Directs",
       "video": "Vidéo",
       "audio": "Audio",
       "live": "Live",

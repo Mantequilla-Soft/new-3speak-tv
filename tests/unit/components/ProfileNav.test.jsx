@@ -6,6 +6,7 @@
 // it closes (Escape, the backdrop, moving to another page).
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act, screen, waitFor, within } from '@testing-library/react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { renderWithProviders, stubMatchMedia } from './_render.jsx'
 import i18n from '../../../src/i18n'
@@ -34,7 +35,12 @@ vi.mock('../../../src/components/LeaderboardBadges/LeaderboardBadges', () => ({ 
 vi.mock('../../../src/utils/pwaInstall', () => ({ usePwaInstall: () => m.pwa }))
 vi.mock('../../../src/context/ChatContext', () => ({ useChat: () => ({ ready: false, warmup: false }) }))
 vi.mock('../../../src/lib/shareBountyApi', () => ({ useShareEarnOpen: () => m.shareEarn !== false }))
-vi.mock('../../../src/components/Wallet/channelPoints', () => ({ usePointsInfo: (u) => (u && m.points != null ? { balance: m.points } : null) }))
+vi.mock('../../../src/components/Wallet/channelPoints', () => ({
+  usePointsInfoStatus: (u) => {
+    m.pointsAskedFor.push(u)
+    return { info: u && m.points != null ? { balance: m.points } : null, loading: !!u && m.points == null && m.pointsLoading }
+  },
+}))
 vi.mock('../../../src/lib/helperScore', () => ({ useHelperScore: (u) => (u && m.helper ? m.helper : null) }))
 vi.mock('../../../src/hooks/useServerUnread', () => ({ useServerUnread: () => ({ unreadCount: 0 }) }))
 vi.mock('../../../src/components/SettingsModal/SettingsModal', () => ({ default: ({ isOpen }) => (isOpen ? <div role="dialog" aria-label="Settings" /> : null) }))
@@ -58,7 +64,7 @@ function mount(props = {}) {
 beforeEach(() => {
   Object.assign(m, {
     votePower: vi.fn(async () => ({ vp: 8750, rcPercent: 64.321 })),
-    ads: false, automations: false, narration: false, backlog: 0, invites: [], translator: false, points: null, helper: null, premium: null,
+    ads: false, automations: false, narration: false, backlog: 0, invites: [], translator: false, points: null, pointsLoading: false, pointsAskedFor: [], helper: null, premium: null,
     pwa: { canInstallPrompt: false, isIOS: false, showInstall: false, promptInstall: vi.fn() },
   })
   useAppStore.setState({ user: 'badadib', incubationHandle: null, LogOut: vi.fn() })
@@ -95,6 +101,40 @@ describe('the account menu', () => {
     const { menu } = mount()
     expect(within(menu()).queryByRole('button', { name: 'About Points' })).toBeNull()
     expect(menu().querySelector('.pn-meters')).not.toHaveClass('has-points')
+  })
+
+  it('while the balance loads its place is held, so the helper score never starts in the points column', () => {
+    m.pointsLoading = true
+    m.helper = { percent: 29, maxPercent: 33, days: 30, helped: 12, comments: 7, remixes: 1, boosts: 3, tags: 2 }
+    const { menu } = mount()
+    const meters = menu().querySelector('.pn-meters')
+    expect(meters).toHaveClass('has-points')
+    const cells = [...meters.querySelectorAll('.pn-meter')]
+    expect(cells.map((c) => c.className)).toEqual(['pn-meter', 'pn-meter is-rc', 'pn-meter is-points', 'pn-meter is-helper'])
+    expect(cells[2]).toHaveAttribute('aria-busy', 'true')
+    expect(cells[2]).toHaveTextContent('Points')
+    expect(cells[2].querySelector('.pn-points-skel')).not.toBeNull()
+    expect(within(cells[2]).queryByRole('link')).toBeNull()
+  })
+
+  it('a points server without a balance for the account: no Points place once the read is done', () => {
+    m.pointsLoading = false
+    const { menu } = mount()
+    expect(menu().querySelector('.pn-meter.is-points')).toBeNull()
+  })
+
+  it('keeps reading points after the menu closes, so the next open shows the balance at once', async () => {
+    m.points = 4209
+    function OpenClose() {
+      const [open, setOpen] = useState(true)
+      return <><ProfileNav isVisible={open} onclose={vi.fn()} /><button type="button" onClick={() => setOpen((o) => !o)}>Open or close</button></>
+    }
+    const { user } = renderWithProviders(<OpenClose />, { route: '/feed' })
+    await user.click(screen.getByRole('button', { name: 'Open or close' }))
+    expect(m.pointsAskedFor.at(-1)).toBe('badadib')
+    // Another account, its menu not opened yet: nothing read for it.
+    act(() => useAppStore.setState({ user: 'someoneelse' }))
+    expect(m.pointsAskedFor.at(-1)).toBeNull()
   })
 
   it('shows the helper score beside the points, two rows of two', () => {

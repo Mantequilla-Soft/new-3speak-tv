@@ -217,6 +217,8 @@
     "goLiveNow": "Vai in diretta!",
     "playlist": "Playlist",
     "headings": {
+      "upload": "Carica",
+      "uploadStreaming": "Carica / Dirette",
       "video": "Video",
       "audio": "Audio",
       "live": "Live",

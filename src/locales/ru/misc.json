@@ -217,6 +217,8 @@
     "goLiveNow": "Выйти в эфир!",
     "playlist": "Плейлист",
     "headings": {
+      "upload": "Загрузка",
+      "uploadStreaming": "Загрузка / Трансляции",
       "video": "Видео",
       "audio": "Аудио",
       "live": "Эфир",
