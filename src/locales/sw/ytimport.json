@@ -30,6 +30,7 @@
     "signIn": "Ingia ili uleta video zako.",
     "generic": "Kuleta kumeshindwa.",
     "blocked": "YouTube haikuruhusu seva yetu kupakua video hii kwa sasa.",
+    "ageRestricted": "Video hii ina kizuizi cha umri kwenye YouTube, kwa hivyo haiwezi kuletwa kiotomatiki. Ipakue kutoka YouTube Studio kisha upakie faili.",
     "notVideo": "Faili hiyo si video.",
     "tooLongForShort": "Video hii ni ndefu kuliko dakika {{minutes}}, ni ndefu mno kwa Short. Iulete kama video ya kawaida badala yake.",
     "proxyPaused": "Kuleta video kutoka YouTube kumesitishwa kwa muda. Tafadhali jaribu tena baadaye.",
@@ -48,7 +49,9 @@
     "live": "Hakuna matangazo ya moja kwa moja yaliyopita kwenye kituo hiki."
   },
   "limits": "Uletaji unaruhusiwa kwa video zisizozidi dakika {{minutes}}, kwa ubora usiozidi {{height}}p.",
+  "publicOnly": "Tunaweza kuleta tu video za umma zisizo na kizuizi cha umri.",
   "tooLong": "Zaidi ya dak {{minutes}}",
+  "ageRestricted": "Kizuizi cha umri",
   "onSite": "Tayari iko kwenye 3Speak",
   "inBatch": "Inasubiri kwenye kundi la kuleta",
   "viewPost": "Tazama chapisho",

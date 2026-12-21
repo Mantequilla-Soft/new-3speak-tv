@@ -30,6 +30,7 @@
     "signIn": "Mag-sign in para i-import ang iyong mga video.",
     "generic": "Nabigo ang pag-import.",
     "blocked": "Hindi pinayagan ng YouTube ang aming server na i-download ang video na ito ngayon.",
+    "ageRestricted": "May age restriction ang video na ito sa YouTube, kaya hindi ito ma-import nang awtomatiko. I-download ito mula sa YouTube Studio at i-upload ang file.",
     "notVideo": "Hindi video ang file na iyon.",
     "tooLongForShort": "Mas mahaba sa {{minutes}} minuto ang video na ito, masyadong mahaba para sa isang Short. I-import na lang ito bilang regular na video.",
     "proxyPaused": "Pansamantalang naka-pause ang pag-import mula sa YouTube. Subukan ulit mamaya.",
@@ -48,7 +49,9 @@
     "live": "Walang nakaraang livestream sa channel na ito."
   },
   "limits": "Limitado ang mga import sa mga video na hanggang {{minutes}} minuto ang haba at hanggang {{height}}p.",
+  "publicOnly": "Mga pampublikong video lang na walang age restriction ang kaya naming i-import.",
   "tooLong": "Lampas {{minutes}} min",
+  "ageRestricted": "May age restriction",
   "onSite": "Nasa 3Speak na",
   "inBatch": "Naghihintay sa batch",
   "viewPost": "Tingnan ang post",

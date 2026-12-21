@@ -30,6 +30,7 @@
     "signIn": "Videolarınızı içe aktarmak için giriş yapın.",
     "generic": "İçe aktarma başarısız oldu.",
     "blocked": "YouTube şu anda sunucumuzun bu videoyu indirmesine izin vermedi.",
+    "ageRestricted": "Bu video YouTube'da yaş kısıtlamalı olduğu için otomatik olarak içe aktarılamıyor. Bunun yerine YouTube Studio'dan indirip dosyayı yükleyin.",
     "notVideo": "Bu dosya bir video değil.",
     "tooLongForShort": "Bu video {{minutes}} dakikadan uzun, bir Short için çok uzun. Bunun yerine normal video olarak içe aktarın.",
     "proxyPaused": "YouTube içe aktarmaları bir süreliğine duraklatıldı. Lütfen daha sonra tekrar dene.",
@@ -48,7 +49,9 @@
     "live": "Bu kanalda geçmiş canlı yayın yok."
   },
   "limits": "İçe aktarma, en fazla {{minutes}} dakikalık ve en fazla {{height}}p çözünürlüğündeki videolarla sınırlıdır.",
+  "publicOnly": "Yalnızca yaş kısıtlaması olmayan herkese açık videoları içe aktarabiliyoruz.",
   "tooLong": "{{minutes}} dk üzeri",
+  "ageRestricted": "Yaş kısıtlamalı",
   "onSite": "Zaten 3Speak'te",
   "inBatch": "Toplu içe aktarmada bekliyor",
   "viewPost": "Gönderiyi gör",

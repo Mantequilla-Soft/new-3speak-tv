@@ -18,6 +18,18 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.326',
+    category: 'upload',
+    date: '2026-12-21',
+    summary: 'When a YouTube import fails, the page shows the YouTube Studio download steps again instead of placeholder text.',
+  },
+  {
+    version: '2.0.325',
+    category: 'upload',
+    date: '2026-12-21',
+    summary: 'Video import says up front that only public, non-age-restricted videos can be imported, and marks age-restricted YouTube videos.',
+  },
+  {
     version: '2.0.324',
     category: 'upload',
     date: '2026-12-21',

@@ -64,6 +64,9 @@ describe('limitText', () => {
     expect(limitText({ errorCode: 'daily_publish_limit' }, t)).toBe('publishLimits.batchRefused')
     expect(limitText({ errorCode: 'download_failed' }, t)).toBeNull()
   })
+  it('words a video YouTube keeps behind its age check', () => {
+    expect(limitText({ errorCode: 'age_restricted', error: 'server text' }, t)).toBe('ytimport.errors.ageRestricted')
+  })
 })
 
 const form = (videos) => renderWithProviders(

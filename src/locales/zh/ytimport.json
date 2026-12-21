@@ -30,6 +30,7 @@
     "signIn": "请登录以导入你的视频。",
     "generic": "导入失败。",
     "blocked": "YouTube 目前不允许我们的服务器下载此视频。",
+    "ageRestricted": "此视频在 YouTube 上设有年龄限制，因此无法自动导入。请从 YouTube Studio 下载，然后上传文件。",
     "notVideo": "该文件不是视频。",
     "tooLongForShort": "此视频时长超过 {{minutes}} 分钟，对 Short 来说太长了。请将其作为普通视频导入。",
     "proxyPaused": "YouTube 导入暂时暂停，请稍后再试。",
@@ -48,7 +49,9 @@
     "live": "此频道没有过往直播。"
   },
   "limits": "导入仅限时长不超过 {{minutes}} 分钟、分辨率不超过 {{height}}p 的视频。",
+  "publicOnly": "我们只能导入未设年龄限制的公开视频。",
   "tooLong": "超过 {{minutes}} 分钟",
+  "ageRestricted": "年龄限制",
   "onSite": "已在 3Speak 上",
   "inBatch": "正在批量导入中等待",
   "viewPost": "查看帖子",

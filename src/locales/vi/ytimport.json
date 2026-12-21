@@ -30,6 +30,7 @@
     "signIn": "Đăng nhập để nhập video của bạn.",
     "generic": "Nhập thất bại.",
     "blocked": "YouTube hiện không cho máy chủ của chúng tôi tải video này.",
+    "ageRestricted": "Video này bị giới hạn độ tuổi trên YouTube nên không thể nhập tự động. Hãy tải video xuống từ YouTube Studio rồi tải tệp lên.",
     "notVideo": "Tệp đó không phải là video.",
     "tooLongForShort": "Video này dài hơn {{minutes}} phút, quá dài cho một Short. Hãy nhập nó dưới dạng video thường.",
     "proxyPaused": "Tính năng nhập từ YouTube đang tạm dừng. Vui lòng thử lại sau.",
@@ -48,7 +49,9 @@
     "live": "Kênh này không có buổi phát trực tiếp nào đã kết thúc."
   },
   "limits": "Chỉ có thể nhập video dài tối đa {{minutes}} phút, với độ phân giải tối đa {{height}}p.",
+  "publicOnly": "Chúng tôi chỉ có thể nhập các video công khai không bị giới hạn độ tuổi.",
   "tooLong": "Quá {{minutes}} phút",
+  "ageRestricted": "Giới hạn độ tuổi",
   "onSite": "Đã có trên 3Speak",
   "inBatch": "Đang chờ trong lô nhập",
   "viewPost": "Xem bài đăng",

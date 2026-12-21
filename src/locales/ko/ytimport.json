@@ -30,6 +30,7 @@
     "signIn": "동영상을 가져오려면 로그인하세요.",
     "generic": "가져오기에 실패했습니다.",
     "blocked": "지금은 YouTube가 우리 서버의 이 동영상 다운로드를 허용하지 않았습니다.",
+    "ageRestricted": "이 동영상은 YouTube에서 연령 제한이 설정되어 있어 자동으로 가져올 수 없습니다. 대신 YouTube 스튜디오에서 다운로드한 뒤 파일을 업로드하세요.",
     "notVideo": "해당 파일은 동영상이 아닙니다.",
     "tooLongForShort": "이 동영상은 길이가 {{minutes}}분을 넘어 Shorts에는 너무 깁니다. 대신 일반 동영상으로 가져오세요.",
     "proxyPaused": "YouTube 가져오기가 잠시 중지되었어요. 나중에 다시 시도해 주세요.",
@@ -48,7 +49,9 @@
     "live": "이 채널에 지난 실시간 스트림이 없습니다."
   },
   "limits": "가져오기는 최대 {{minutes}}분 길이, 최대 {{height}}p 동영상으로 제한됩니다.",
+  "publicOnly": "연령 제한이 없는 공개 동영상만 가져올 수 있습니다.",
   "tooLong": "{{minutes}}분 초과",
+  "ageRestricted": "연령 제한",
   "onSite": "이미 3Speak에 있음",
   "inBatch": "일괄 가져오기 대기 중",
   "viewPost": "게시물 보기",
