@@ -970,6 +970,8 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
   // other sections: community posts from the last 3 days, playlist changes from
   // the last 24h. Other feeds keep the server default.
   const isDiscover = activeSection?.key === 'discover';
+  // The tab whose "Watched videos" filter shows in the tab row (FeedSeenFilter).
+  const seenFeed = user && (isDiscover || (activeSection?.key === 'home' && followFeedOn)) ? activeSection.key : null;
   const snapsMaxAgeHours = isDiscover ? 72 : undefined;
   const playlistsMaxAgeHours = isDiscover ? 24 : undefined;
 
@@ -1189,15 +1191,12 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
   const renderPanel = (s) => {
     if (!s) return null;
     const followTab = s.key === 'home' && followFeedOn;
-    // Over the grid: the follow feed's sort, and the "Watched videos" filter on
-    // For you and Following. Drawn in the loading and empty states too, so picking
-    // something (which loads the feed again) never pulls it out from under you, and
-    // a feed that is empty because everything in it was watched can be opened up.
-    const seenFeed = user && (s.key === 'discover' || followTab) ? s.key : null;
-    const toolbar = (followTab || seenFeed) ? (
+    // Over the grid: the follow feed's sort. Drawn in the loading and empty states
+    // too, so picking an order (which loads the feed again) never pulls it out from
+    // under you.
+    const toolbar = followTab ? (
       <div className="home-feed-sort">
-        {followTab && <FollowFeedSort />}
-        {seenFeed && <FeedSeenFilter feed={seenFeed} />}
+        <FollowFeedSort />
       </div>
     ) : null;
     // Wait for the shorts too, not just the videos. Otherwise the grid paints first
@@ -1336,6 +1335,11 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
               ))}
             </div>
             <div className="home-tabs-tools">
+              {/* The "Watched videos" filter of the tab on show (For you,
+                  Following), signed in only: the checker needs currentuser to
+                  know what was watched. Up here it stays put while the feed
+                  reloads or comes back empty. */}
+              {seenFeed && <FeedSeenFilter feed={seenFeed} />}
               {/* Channel Surfing lives here rather than in the top menu. A link, not a
                   tab: it leaves the page. */}
               <Link to="/surf" className="home-tab-tool home-tab-surf" title={t('feeds.home.surfTitle')}>
