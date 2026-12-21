@@ -18,15 +18,16 @@ export const tourSeen = () => seen(TOUR_SEEN_KEY);
 export const markTourSeen = () => mark(TOUR_SEEN_KEY);
 
 // What each step points at (ScriptProject marks them with data-tour). The tab
-// steps open their tab and ring the tab and its panel.
-const TAB_RING = ['.scripts-tabs [aria-selected="true"]', '[data-tour="panel"]'];
+// steps open their tab and ring that tab (by its value: the selection itself
+// lands a moment later, through the address) and the panel.
+const tabRing = (tab) => [`.scripts-tabs [data-value="${tab}"]`, '[data-tour="panel"]'];
 export const TOUR_STEPS = [
   { key: 'intro', ring: ['[data-tour="intro"]'] },
-  { key: 'idea', tab: 'idea', ring: TAB_RING },
-  { key: 'script', tab: 'script', ring: TAB_RING },
-  { key: 'shots', tab: 'shots', ring: TAB_RING },
-  { key: 'storyboard', tab: 'storyboard', ring: TAB_RING },
-  { key: 'mood', tab: 'mood', ring: TAB_RING },
+  { key: 'idea', tab: 'idea', ring: tabRing('idea') },
+  { key: 'script', tab: 'script', ring: tabRing('script') },
+  { key: 'shots', tab: 'shots', ring: tabRing('shots') },
+  { key: 'storyboard', tab: 'storyboard', ring: tabRing('storyboard') },
+  { key: 'mood', tab: 'mood', ring: tabRing('mood') },
   { key: 'share', ring: ['[data-tour="share"]'] },
   { key: 'film', ring: ['[data-tour="film"]'] },
 ];

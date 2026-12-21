@@ -59,7 +59,7 @@ export function Segmented({ options, value, onChange, size = 32, block = true, s
         const opt = typeof o === "string" ? { value: o, label: o } : o;
         const on = opt.value === value;
         return (
-          <button type="button" key={opt.value} role="tab" aria-selected={on} disabled={opt.disabled}
+          <button type="button" key={opt.value} role="tab" aria-selected={on} data-value={opt.value} disabled={opt.disabled}
             className={cx("v2-seg__opt", `h${size}`, on && "is-on")} onClick={() => onChange?.(opt.value)}>
             {renderIcon(opt.icon, 16)}{opt.label}{opt.count != null && <span className="v2-seg__n">{opt.count}</span>}
           </button>

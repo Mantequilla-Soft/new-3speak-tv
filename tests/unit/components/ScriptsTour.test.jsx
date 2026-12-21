@@ -57,7 +57,7 @@ function Page({ tab }) {
       <header data-tour="intro">head<span data-tour="share">people</span><div data-tour="film">actions</div></header>
       <div className="scripts-tabs" role="tablist">
         {['idea', 'script', 'shots', 'storyboard', 'mood'].map((k) => (
-          <button key={k} type="button" role="tab" aria-selected={tab === k}>{k}</button>
+          <button key={k} type="button" role="tab" aria-selected={tab === k} data-value={k}>{k}</button>
         ))}
       </div>
       <div data-tour="panel">panel</div>
@@ -65,13 +65,16 @@ function Page({ tab }) {
   )
 }
 
-function Harness({ hasMood = true, onClose = () => {} }) {
+// `slow`: the page selects the new tab only later, like the real page does
+// through the address (search params).
+function Harness({ hasMood = true, onClose = () => {}, slow = false }) {
   const [tab, setTab] = useState('idea')
   window.__tabs = window.__tabs || []
+  const select = (t) => { window.__tabs.push(t); if (slow) setTimeout(() => setTab(t), 200); else setTab(t) }
   return (
     <>
       <Page tab={tab} />
-      <ScriptsTour hasMood={hasMood} onTab={(t) => { window.__tabs.push(t); setTab(t) }} onClose={onClose} />
+      <ScriptsTour hasMood={hasMood} onTab={select} onClose={onClose} />
     </>
   )
 }
@@ -107,6 +110,19 @@ describe('ScriptsTour', () => {
     expect(screen.getByRole('dialog', { name: 'Idea: why people should watch' })).toBeInTheDocument()
     await waitFor(() => expect(ringed()).toEqual(['tab:idea', 'panel']))
     expect(onClose).not.toHaveBeenCalled()
+  })
+
+  it('rings the step\'s own tab even when the page selects it only later', async () => {
+    const { user } = renderWithProviders(<Harness slow />)
+    await user.click(screen.getByRole('button', { name: 'Next' }))
+    await waitFor(() => expect(ringed()).toEqual(['tab:idea', 'panel']))
+    await user.click(screen.getByRole('button', { name: 'Next' }))
+    await waitFor(() => expect(ringed()).toEqual(['tab:script', 'panel']))
+    // Still on Script once the page has caught up, and only there.
+    await waitFor(() => expect(screen.getByRole('tab', { name: 'script' })).toHaveAttribute('aria-selected', 'true'))
+    expect(ringed()).toEqual(['tab:script', 'panel'])
+    await user.click(screen.getByRole('button', { name: 'Next' }))
+    await waitFor(() => expect(ringed()).toEqual(['tab:shots', 'panel']))
   })
 
   it('ends with Film and upload, and Done closes it, takes the ring off and remembers it', async () => {
