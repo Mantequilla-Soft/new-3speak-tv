@@ -1251,3 +1251,25 @@ describe('audioQuotaCheck', () => {
     expect(audioQuotaCheck([tracks[2]], q).tooLong).toEqual([tracks[2]])
   })
 })
+
+describe('AudioUploadModal: the upload server under the track', () => {
+  beforeEach(() => useAppStore.setState({ user: 'badadib' }))
+
+  it('names the audio server while the track uploads, and drops the line after', async () => {
+    let finish
+    uploadAudioTo3Speak.mockImplementationOnce(async ({ onEndpoint }) => {
+      onEndpoint('audio.3speak.tv')
+      await new Promise((r) => { finish = r })
+      return { permlink: 'aud-1', playUrl: 'https://audio.3speak.tv/play?a=aud-1' }
+    })
+    const { user } = openModal({ initialTrack: { blob: new File(['ID3'], 'Episode.mp3', { type: 'audio/mpeg' }), filename: 'Episode.mp3', type: null, source: 'editor' } })
+    await waitFor(() => row('Episode.mp3'))
+    await toPostStep(user, null)
+    await user.type(screen.getByPlaceholderText('Title (required)'), 'Garden talk')
+    await next(user)
+    await user.click(screen.getByRole('button', { name: 'Publish' }))
+    expect(await screen.findByText('Upload server: audio.3speak.tv')).toHaveAttribute('data-testid', 'upload-server-note')
+    await act(async () => { finish() })
+    await waitFor(() => expect(screen.queryByText('Upload server: audio.3speak.tv')).toBeNull())
+  })
+})

@@ -9,14 +9,89 @@
     "action": "Đăng nhập",
     "confirm": "Xác nhận đây là tôi"
   },
-  "intro": {
-    "title": "Kịch bản hoạt động thế nào",
-    "ideaTitle": "Giữ lại mọi ý tưởng",
-    "idea": "Gõ một ý tưởng rồi nhấn Enter. Thêm câu mở đầu, ý tưởng tiêu đề, ghi chú, thẻ và liên kết khi bạn có.",
-    "scriptTitle": "Viết kịch bản",
-    "script": "Câu mở đầu, phần giới thiệu, các phần và lời kêu gọi hành động, với thời lượng theo tốc độ nói của bạn và chương lấy từ các phần.",
-    "boardTitle": "Lên kế hoạch cảnh quay",
-    "board": "Danh sách cảnh quay để đánh dấu khi quay và storyboard có thể phát. Sau đó quay với máy nhắc chữ và tải lên."
+  "guide": {
+    "title": "Lên kế hoạch cho video trước khi quay",
+    "lead": "Video hay là video được lên kế hoạch. Khi bạn biết sẽ nói gì, quay gì và hình ảnh trông ra sao, việc quay sẽ nhanh hơn, ít phải quay lại hơn và người xem ở lại lâu hơn. Kịch bản giữ toàn bộ kế hoạch của mỗi video ở một nơi.",
+    "how": "Cách hoạt động",
+    "steps": {
+      "idea": {
+        "title": "1. Ghi lại ý tưởng",
+        "body": "Gõ vào ô và nhấn Enter. Mỗi ý tưởng trở thành một thẻ trên bảng của bạn."
+      },
+      "board": {
+        "title": "2. Đưa nó tiến lên",
+        "body": "Các cột là các bước từ ý tưởng đến khi đăng. Kéo thẻ sang cột tiếp theo khi video của bạn tiến triển."
+      },
+      "script": {
+        "title": "3. Viết kịch bản",
+        "body": "Viết những gì bạn sẽ nói, từng phần một. Bạn sẽ thấy mất bao lâu để nói hết."
+      },
+      "shots": {
+        "title": "4. Lên kế hoạch cảnh quay",
+        "body": "Liệt kê mọi cảnh quay, rồi đánh dấu khi quay xong, để sau này không thiếu gì."
+      },
+      "look": {
+        "title": "5. Phác thảo hình ảnh",
+        "body": "Một storyboard có hình cho mỗi khoảnh khắc, và một mood board với ảnh và màu sắc. Phát storyboard để xem video trước khi quay."
+      },
+      "film": {
+        "title": "6. Quay và tải lên",
+        "body": "Đọc kịch bản trên máy nhắc chữ khi ghi hình, rồi tải lên. Tiêu đề, thẻ và chương được điền sẵn cho bạn."
+      }
+    },
+    "together": {
+      "title": "Cùng làm việc",
+      "body": "Chia sẻ dự án với bất kỳ ai trên Hive bằng tên của họ. Bạn chọn họ chỉ được đọc, được bình luận, hay được sửa luôn. Bình luận có thể đặt ở bất kỳ phần nào, và bạn thấy ai đang làm việc trên đó ngay lúc này."
+    },
+    "good": {
+      "title": "Nên biết",
+      "private": "Riêng tư: chỉ bạn và những người bạn chia sẻ dự án mới xem được.",
+      "saves": "Mọi thứ tự lưu, và các phiên bản trước của kịch bản được giữ lại để bạn có thể quay lại.",
+      "small": "Bắt đầu nhỏ: một ý tưởng có câu mở đầu mạnh đã là một kế hoạch. Phần còn lại điền khi bạn cần."
+    },
+    "gotIt": "Đã hiểu",
+    "open": "Cách hoạt động",
+    "tour": "Xem hướng dẫn"
+  },
+  "tour": {
+    "stepOf": "Bước {{n}}/{{total}}",
+    "skip": "Bỏ qua",
+    "back": "Quay lại",
+    "next": "Tiếp",
+    "done": "Xong",
+    "open": "Hướng dẫn tôi",
+    "intro": {
+      "title": "Đây là kế hoạch cho một video",
+      "body": "Mọi thứ của video này ở đây, và tự lưu khi bạn gõ. Đổi Giai đoạn khi bạn tiến triển: thẻ sẽ di chuyển trên bảng của bạn."
+    },
+    "idea": {
+      "title": "Ý tưởng: vì sao mọi người nên xem",
+      "body": "Bắt đầu với câu mở đầu, những giây đầu giữ chân người xem. Thêm ý tưởng tiêu đề, ghi chú, thẻ và liên kết. Tiêu đề và thẻ bạn chọn sẽ được dùng khi tải lên."
+    },
+    "script": {
+      "title": "Kịch bản: những gì bạn nói",
+      "body": "Viết từng phần: câu mở đầu, giới thiệu, các đoạn và lời kêu gọi hành động. Bạn thấy mất bao lâu để nói, và tiêu đề các đoạn trở thành chương."
+    },
+    "shots": {
+      "title": "Cảnh quay: những gì bạn quay",
+      "body": "Liệt kê từng cảnh quay: gần đến đâu, từ đâu và thấy gì. Đánh dấu khi quay, để lúc dựng không thiếu gì."
+    },
+    "storyboard": {
+      "title": "Storyboard: xem trước khi quay",
+      "body": "Thêm hình cho mỗi khoảnh khắc, kèm điều xảy ra và lời nói. Nhấn Phát để xem như bản dựng thô."
+    },
+    "mood": {
+      "title": "Mood board: hình ảnh ra sao",
+      "body": "Thu thập ảnh miễn phí, ảnh của riêng bạn, màu sắc và ghi chú về ánh sáng và cảm giác của video. Sao chép nguồn vào phần mô tả."
+    },
+    "share": {
+      "title": "Cùng làm với nhau",
+      "body": "Chia sẻ dự án với bất kỳ ai trên Hive và chọn họ được đọc, bình luận hay sửa. Bình luận có thể đặt ở bất kỳ phần nào, và bạn thấy ai đang ở đây ngay lúc này. Các phiên bản cũ của kịch bản nằm trong Thêm."
+    },
+    "film": {
+      "title": "Quay và tải lên",
+      "body": "Khi kế hoạch đã sẵn sàng, đọc kịch bản trên máy nhắc chữ hoặc ghi hình cùng nó, rồi tải lên. Mở lại hướng dẫn này bằng nút ?."
+    }
   },
   "home": {
     "capture": "Ý tưởng mới: gõ tiêu đề rồi nhấn Enter",
@@ -40,7 +115,7 @@
   "card": {
     "words": "{{n}} từ",
     "shots": "Đã xong {{done}}/{{n}} cảnh quay",
-    "frames": "{{n}} khung storyboard",
+    "frames": "{{n}} khung storyboard", "mood": "{{n}} mục trên mood board",
     "comments": "{{n}} bình luận mở",
     "move": "Chuyển hoặc mở",
     "moveTitle": "Chuyển đến",
@@ -53,11 +128,18 @@
   "kinds": { "video": "Video", "short": "Short", "audio": "Âm thanh", "live": "Phát trực tiếp" },
   "colors": { "none": "Không nhãn", "red": "Nhãn đỏ", "cyan": "Nhãn lục lam" },
   "roles": { "owner": "Chủ sở hữu", "view": "Được xem", "comment": "Được bình luận", "edit": "Được chỉnh sửa" },
-  "parts": { "script": "kịch bản", "shots": "danh sách cảnh quay", "frames": "storyboard" },
-  "tabs": { "label": "Các phần của dự án", "idea": "Ý tưởng", "script": "Kịch bản", "shots": "Cảnh quay", "storyboard": "Storyboard" },
+  "parts": { "script": "kịch bản", "shots": "danh sách cảnh quay", "frames": "storyboard", "mood": "mood board" },
+  "tabs": { "label": "Các phần của dự án", "idea": "Ý tưởng", "script": "Kịch bản", "shots": "Cảnh quay", "storyboard": "Storyboard", "mood": "Mood board" },
   "save": {
     "saved": "Đã lưu", "saving": "Đang lưu", "retrying": "Chưa lưu, đang thử lại",
     "failed": "Chưa lưu", "conflict": "Người khác đã thay đổi"
+  },
+  "tabHints": {
+    "idea": "Video nói về gì và vì sao mọi người nên xem.",
+    "script": "Những gì bạn nói, từng phần, và mất bao lâu.",
+    "shots": "Mọi cảnh quay bạn cần. Đánh dấu khi quay.",
+    "storyboard": "Một hình cho mỗi khoảnh khắc. Nhấn Phát để xem video trước khi quay.",
+    "mood": "Phong cách của video: ảnh, màu sắc và ghi chú."
   },
   "people": { "label": "Người trong dự án này", "here": "@{{user}} đang ở đây {{part}}" },
   "project": {
@@ -172,6 +254,89 @@
     "emptyTitle": "Chưa có storyboard",
     "empty": "Phác họa từng khoảnh khắc của video: một hình, điều gì xảy ra và lời thoại. Rồi phát để xem nhịp."
   },
+  "sketch": {
+    "draw": "Vẽ",
+    "title": "Vẽ khung này",
+    "sub": "Chỉ cần phác thảo nhanh: ai ở đâu và máy quay di chuyển thế nào.",
+    "hint": "Vẽ ở đây bằng chuột, ngón tay hoặc bút.",
+    "tool": "Công cụ",
+    "tools": {
+      "pen": "Bút",
+      "eraser": "Tẩy",
+      "line": "Đường thẳng",
+      "arrow": "Mũi tên",
+      "rect": "Khung"
+    },
+    "size": "Độ dày",
+    "sizes": {
+      "thin": "Mảnh",
+      "medium": "Vừa",
+      "thick": "Dày"
+    },
+    "color": "Màu",
+    "colors": {
+      "black": "Đen",
+      "white": "Trắng",
+      "grey": "Xám",
+      "red": "Đỏ",
+      "cyan": "Xanh lơ",
+      "yellow": "Vàng"
+    },
+    "undo": "Hoàn tác",
+    "redo": "Làm lại",
+    "clear": "Xóa hết",
+    "clearConfirm": "Xóa toàn bộ hình vẽ?",
+    "onPicture": "Trên hình",
+    "save": "Lưu hình vẽ",
+    "cancel": "Hủy",
+    "discardConfirm": "Đóng mà không lưu hình vẽ?"
+  },
+  "mood": {
+    "find": "Tìm ảnh",
+    "upload": "Tải lên",
+    "addColor": "Màu",
+    "addNote": "Ghi chú",
+    "copyCredits": "Sao chép nguồn",
+    "creditsCopied": "Đã sao chép nguồn. Hãy dán vào phần mô tả video.",
+    "copyFailed": "Không sao chép được ở đây.",
+    "noCredits": "Nguồn sẽ hiện khi bảng có ảnh từ Commons.",
+    "creditLine": "\"{{title}}\" của {{credit}}, {{license}}: {{page}}",
+    "creditLineNoBy": "\"{{title}}\", {{license}}: {{page}}",
+    "stats": "{{n}} mục trên bảng",
+    "palette": "Màu sắc",
+    "copyHex": "Sao chép {{hex}}",
+    "hexCopied": "Đã sao chép {{hex}}",
+    "emptyTitle": "Chưa có mood board",
+    "empty": "Gom lại phong cách cho video của bạn: ảnh, màu sắc và ghi chú. Tìm ảnh miễn phí trên Wikimedia Commons, hoặc tải ảnh của bạn lên.",
+    "dropHint": "Thả hoặc dán ảnh vào đây để thêm.",
+    "notePlaceholder": "Ghi chú: ánh sáng, cảm xúc, tham khảo",
+    "captionPlaceholder": "Vì sao chọn ảnh này (không bắt buộc)",
+    "note": "Ghi chú",
+    "caption": "Ghi chú cho ảnh này",
+    "deleteConfirm": "Xóa mục này cùng ghi chú của nó?",
+    "full": "Bảng đã đầy ({{n}} mục). Hãy bỏ bớt để thêm mới.",
+    "open": "Mở {{title}}",
+    "image": "Ảnh",
+    "pickColor": "Đổi màu",
+    "uploading": "Đang tải lên",
+    "yourUpload": "Ảnh bạn tải lên",
+    "source": "Trang nguồn",
+    "license": "Giấy phép",
+    "searchTitle": "Tìm ảnh",
+    "searchSub": "Ảnh miễn phí bạn có thể dùng khi ghi nguồn",
+    "searchPlaceholder": "Ví dụ \"rainy street at night\"",
+    "search": "Tìm",
+    "add": "Thêm vào bảng",
+    "added": "Đã có trên bảng",
+    "more": "Tải thêm",
+    "none": "Không tìm thấy gì. Thử từ khác (tiếng Anh cho nhiều kết quả nhất).",
+    "busy": "Wikimedia Commons đang bận. Hãy thử lại sau giây lát.",
+    "failed": "Tìm kiếm không thành công. Hãy thử lại.",
+    "start": "Nhập thứ bạn đang tìm rồi bấm Tìm.",
+    "from": "Ảnh lấy từ Wikimedia Commons và vẫn nằm ở đó. Hãy kiểm tra từng giấy phép và ghi nguồn tác giả: nút Sao chép nguồn trên bảng sẽ cho bạn sẵn các dòng.",
+    "previous": "Ảnh trước",
+    "next": "Ảnh tiếp theo"
+  },
   "prompter": {
     "title": "Máy nhắc chữ", "start": "Bắt đầu", "pause": "Tạm dừng", "speed": "Tốc độ", "slower": "Chậm hơn",
     "faster": "Nhanh hơn", "size": "Cỡ chữ", "smaller": "Chữ nhỏ hơn", "bigger": "Chữ lớn hơn",
@@ -180,6 +345,7 @@
   },
   "share": {
     "title": "Chia sẻ dự án này", "name": "Tên Hive", "namePlaceholder": "tên hive",
+    "intro": "Chỉ những người trong danh sách này mới xem được dự án. Thêm người bằng tên Hive của họ và chọn họ được làm gì.",
     "role": "Họ được làm gì", "roleOf": "@{{user}} được làm gì", "add": "Thêm", "you": "bạn",
     "remove": "Bỏ @{{user}}", "empty": "Chỉ bạn thấy dự án này.",
     "badName": "Hãy gõ tên tài khoản Hive.", "isOwner": "Đó là chủ sở hữu.",
@@ -201,7 +367,7 @@
     "noneSub": "Đặt câu hỏi hoặc gợi ý thay đổi. Mọi người trong dự án đều thấy.",
     "full": "Dự án này có quá nhiều bình luận. Hãy xóa bớt vài bình luận đã xử lý trước.",
     "failed": "Không được. Hãy thử lại.",
-    "onProject": "Ý tưởng", "onBlock": "Kịch bản: {{name}}", "onShot": "Cảnh quay {{n}}", "onFrame": "Khung {{n}}",
+    "onProject": "Ý tưởng", "onBlock": "Kịch bản: {{name}}", "onShot": "Cảnh quay {{n}}", "onFrame": "Khung {{n}}", "onMood": "Mục mood board {{n}}",
     "gone": "Một mục đã bị xóa"
   },
   "versions": {
@@ -227,5 +393,81 @@
     "delete": "Không xóa được dự án.",
     "leave": "Không rời dự án được. Hãy thử lại.",
     "tooMany": "Quá nhiều cùng lúc. Hãy đợi một phút rồi thử lại."
+  },
+  "example": {
+    "banner": {
+      "title": "Đây là một kế hoạch mẫu",
+      "body": "Hãy xem qua, phát storyboard, thử máy nhắc chữ. Kế hoạch của riêng bạn bắt đầu ở trang Kịch bản.",
+      "start": "Bắt đầu kế hoạch của tôi"
+    },
+    "plan": {
+      "title": "Vì sao mèo của tôi gạt hết mọi thứ khỏi bàn",
+      "hook": "Năm nay mèo của tôi đã gạt 47 món đồ khỏi chiếc bàn này. Hôm nay tôi sẽ tìm hiểu vì sao.",
+      "title2": "Tôi quay mèo của mình suốt một tuần (sau 47 cái cốc)",
+      "title3": "Mèo của tôi đang chán, đói hay chỉ nghịch ngợm?",
+      "note": "Quay trong một tuần. Ngày một: thử nghiệm cái cốc. Hỏi bác sĩ thú y vào thứ Tư.\nGiữ dưới 6 phút. Phần hai có thể là bàn phím.",
+      "link1": "Video mèo gần nhất của tôi, cùng chiếc bàn",
+      "link2": "Tìm hiểu về cách mèo chơi"
+    },
+    "blocks": {
+      "hookVisual": "Cận cảnh: con mèo nhìn chằm chằm vào máy quay, rồi đẩy một cái cốc rơi khỏi bàn.",
+      "introTitle": "Giới thiệu",
+      "introVisual": "Tôi ngồi ở bàn, con mèo trên kệ phía sau.",
+      "introText": "Xin chào, tôi là badadib. Ngôi sao hôm nay là Mishu, bà chủ của ngôi nhà này. Tôi đã quay cô ấy suốt một tuần để trả lời một câu hỏi: cô ấy chán, đói hay chỉ nghịch ngợm?",
+      "cupsTitle": "Ngày một: thử nghiệm cái cốc",
+      "cupsVisual": "Toàn cảnh chiếc bàn: ba cái cốc xếp hàng, đồng hồ hẹn giờ trên màn hình.",
+      "cupsText": "Ba cái cốc, một máy quay, một con mèo. Tôi rời phòng mười phút. Cái cốc đầu tiên trụ được bốn mươi giây.",
+      "noteText": "Kiểm tra âm thanh máy quay ở hành lang trước ngày hai.",
+      "vetTitle": "Bác sĩ thú y nói gì",
+      "vetVisual": "Cuộc gọi có phụ đề. Đồ chơi trên thảm.",
+      "vetText": "Bác sĩ thú y của chúng tôi bật cười, rồi nói một điều hữu ích: mèo đẩy đồ vật để xem chuyện gì xảy ra, và để xem chúng ta làm gì.",
+      "fixTitle": "Cách đã hiệu quả",
+      "fixVisual": "Khay ăn đố mẹo quay chậm. Con mèo giải được.",
+      "fixText": "Mười lăm phút chơi trước giờ làm và khay ăn đố mẹo vào bữa trưa. Đến thứ Sáu chỉ còn một cái cốc trên sàn, và đó là cốc của tôi.",
+      "ctaVisual": "Tôi giơ khay ăn đố mẹo trước máy quay.",
+      "ctaText": "Mèo của bạn cũng vậy à? Hãy kể trong phần bình luận món nó hay làm rơi nhất, và theo dõi để xem phần hai: bàn phím.",
+      "outroVisual": "Con mèo đi qua bàn phím. Cắt sang màn hình đen.",
+      "outroText": "Cảm ơn đã xem. Mishu chào tạm biệt. Chắc vậy."
+    },
+    "shots": {
+      "s1": "Mishu nhìn chằm chằm vào ống kính",
+      "s2": "Bàn chân đẩy cốc qua mép bàn",
+      "s3": "Tôi đang nói, con mèo trên kệ phía sau",
+      "s4": "Ba cái cốc xếp hàng, đồng hồ trên màn hình",
+      "s5": "Mishu ngoái lại nhìn tôi qua cửa",
+      "s6": "Điện thoại bật loa, ghi chú của tôi",
+      "s7": "Đồ chơi khắp tấm thảm",
+      "s8": "Mũi và chân trong khay ăn đố mẹo",
+      "s9": "Giơ khay ăn trước máy quay",
+      "s10": "Con mèo đi qua bàn phím",
+      "light": "Ánh sáng cửa sổ từ bên trái",
+      "slow": "Quay 120 fps để làm chậm",
+      "focus": "Khóa lấy nét, dán băng keo đánh dấu chỗ để cốc",
+      "desk": "Bàn làm việc",
+      "hallway": "Hành lang",
+      "kitchen": "Nhà bếp",
+      "living": "Phòng khách"
+    },
+    "frames": {
+      "f1": "Mishu nhìn chằm chằm vào ống kính. Giữ một nhịp.",
+      "f2": "Bàn chân, cái cốc, mép bàn. Quay chậm.",
+      "f3": "Tôi ngồi ở bàn, con mèo trên kệ phía sau.",
+      "f4": "Ba cái cốc, đồng hồ trên màn hình.",
+      "f5": "Cận cảnh khay ăn đố mẹo.",
+      "f6": "Dạo bước trên bàn phím, cắt sang màn hình đen.",
+      "hi": "Xin chào, tôi là badadib.",
+      "bye": "Mishu chào tạm biệt. Chắc vậy."
+    },
+    "mood": {
+      "neon": "Ánh phản chiếu neon, nhưng ấm hơn",
+      "lamp": "Màu cam của đèn bàn",
+      "look": "Ánh sáng yếu, một ngọn đèn ấm trong khung hình. Đẩy máy chậm, không cầm tay.",
+      "desk": "Chiếc bàn của chúng tôi, để so kích thước"
+    },
+    "comments": {
+      "c1": "Rất thích câu mở đầu này. Thử nói con số trước nhé?",
+      "c2": "Ống kính macro có thể quá gần với khay ăn. Thử 50mm trước.",
+      "c3": "Mình đăng cái này vào thứ Sáu được không?"
+    }
   }
 }

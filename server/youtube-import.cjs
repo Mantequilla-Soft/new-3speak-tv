@@ -61,6 +61,10 @@ const LIMIT_MESSAGE = `This video is longer than the ${Math.round(MAX_DURATION_S
 const RSS_MAX_DURATION_S = Number(process.env.RSS_IMPORT_MAX_DURATION_S) || 4 * 3600
 const RSS_LIMIT_MESSAGE = `This episode is longer than the ${Math.round(RSS_MAX_DURATION_S / 3600)}-hour import limit`
 const limitMessageFor = (platform) => (platform === 'rss' ? RSS_LIMIT_MESSAGE : LIMIT_MESSAGE)
+// YouTube gives an age-restricted video only to a signed-in, age-verified account,
+// so the importer cannot fetch one (yt-dlp's embedded-player fallback fails too).
+// The Data API marks them (contentRating.ytRating), so they are refused up front.
+const AGE_MESSAGE = 'This video is age-restricted on YouTube, so it cannot be imported automatically. Download it from YouTube Studio and upload the file instead.'
 const MAX_CONCURRENT = Number(process.env.YT_IMPORT_MAX_CONCURRENT) || 2
 const MAX_JOBS_PER_DAY = Number(process.env.YT_IMPORT_MAX_PER_DAY) || 20
 const FILE_TTL_MS = 3 * 3600 * 1000
@@ -723,6 +727,7 @@ function shapeVideo(v) {
     privacy: v.status?.privacyStatus,
     live: sn.liveBroadcastContent && sn.liveBroadcastContent !== 'none' ? sn.liveBroadcastContent : null,
     madeForKids: v.status?.madeForKids === true,
+    ageRestricted: v.contentDetails?.contentRating?.ytRating === 'ytAgeRestricted',
     tooLong: isoDuration(v.contentDetails?.duration) > MAX_DURATION_S,
     vertical: false,
   }
@@ -735,6 +740,8 @@ async function videoDetails(ids) {
 }
 
 function errorCodeFromLog(log) {
+  // The same from every exit IP: not retried (RETRYABLE).
+  if (/Sign in to confirm your age/i.test(log)) return 'age_restricted'
   if (/Sign in to confirm you.re not a bot|LOGIN_REQUIRED/i.test(log)) return 'bot_check'
   if (/Private video|members-only|This live event/i.test(log)) return 'unavailable'
   // The Data API already confirmed the video exists before the job started, so a bare
@@ -1051,7 +1058,7 @@ function runAttempt(job) {
     job.status = 'failed'
     job.errorCode = errorCode
     // yt-dlp skips a filtered video with exit 0 and no ERROR line.
-    job.error = errorCode === 'too_long' ? LIMIT_MESSAGE : lastErr
+    job.error = errorCode === 'too_long' ? LIMIT_MESSAGE : errorCode === 'age_restricted' ? AGE_MESSAGE : lastErr
     console.warn(`[yt-import] @${job.user} ${job.videoId} failed after ${job.attempt} attempt(s) (${errorCode}): ${lastErr}`)
     alertJobFailed(job, errorCode, job.error)
   })
@@ -1666,6 +1673,7 @@ function mountYoutubeImport(app, { resolveUser, limiter, uploadImage, hasPosting
           return res.status(403).json({ error: 'You can only import videos from your own verified channel' })
         }
         if (video.privacy !== 'public') return res.status(400).json({ error: 'Only public videos can be imported' })
+        if (video.ageRestricted) return res.status(400).json({ error: AGE_MESSAGE, errorCode: 'age_restricted' })
         if (video.duration > MAX_DURATION_S) {
           return res.status(400).json({ error: LIMIT_MESSAGE, errorCode: 'too_long' })
         }
@@ -1767,6 +1775,7 @@ function mountYoutubeImport(app, { resolveUser, limiter, uploadImage, hasPosting
     if (!v) throw bad(404, 'Video not found')
     if (!channels.includes(v.channelId)) throw bad(403, 'You can only import videos from your own verified channel', 'not_owner')
     if (v.privacy !== 'public') throw bad(400, 'Only public videos can be imported')
+    if (v.ageRestricted) throw bad(400, AGE_MESSAGE, 'age_restricted')
     if (v.duration > MAX_DURATION_S) throw bad(400, LIMIT_MESSAGE, 'too_long')
     return {
       sourceId: v.id, platform: 'youtube', title: v.title, description: v.description, tags: v.tags || [],
@@ -1866,4 +1875,4 @@ function mountYoutubeImport(app, { resolveUser, limiter, uploadImage, hasPosting
   }
 }
 
-module.exports = { mountYoutubeImport, _test: { notesText, rssEntry, rssSourceOf, audioExt, verifiedLinks, resolved, SOURCE_RE } }
+module.exports = { mountYoutubeImport, _test: { notesText, rssEntry, rssSourceOf, audioExt, verifiedLinks, resolved, SOURCE_RE, shapeVideo, errorCodeFromLog, RETRYABLE, AGE_MESSAGE } }

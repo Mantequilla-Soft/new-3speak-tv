@@ -230,6 +230,16 @@
   text-decoration: none;
   strong { color: var(--cyan); }
 }
+// The balance's place while its first read runs (a dither skeleton).
+.pn-meter-head > .pn-points-skel {
+  @include v2.thumb-placeholder;
+  flex: none;
+  align-self: center;
+  width: 30px;
+  height: 10px;
+  margin-left: auto;
+  border-radius: 5px;
+}
 .pn-meter-head {
   display: flex;
   align-items: baseline;

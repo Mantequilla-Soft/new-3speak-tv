@@ -4,6 +4,7 @@ import { APP_VERSION } from '../../version';
 import './EmbedUploadProgressBar.scss';
 import { useTranslation } from 'react-i18next';
 import { Button, Icon, Progress } from '../v2/ui';
+import UploadServerNote from '../UploadServerNote/UploadServerNote';
 
 // Compact elapsed time: 45s, 4m12s, 1h05m. Short enough to sit on the fault line
 // without wrapping on a phone.
@@ -73,11 +74,6 @@ export default function EmbedUploadProgressBar({ compact = false }) {
       : videoUploadStatus === 'error'
         ? (statusText || t('upload.progress.backgroundFailed'))
         : compact ? t('upload.progress.uploading') : t('upload.progress.uploadingPct', { pct });
-
-  // Show just the hostname of the chosen upload server.
-  const endpointHost = selectedEndpoint
-    ? selectedEndpoint.replace(/^https?:\/\//, '').replace(/\/+$/, '')
-    : '';
 
   // A percentage alone cannot tell "slow" from "wedged" — the exact confusion an
   // upload stuck at 0% causes. This line says which method is in play, which step
@@ -191,14 +187,14 @@ export default function EmbedUploadProgressBar({ compact = false }) {
           {cells.map((c, i) => <span key={i} className={c} />)}
         </div>
       )}
-      {(detailLine || shapeLine || faultLine || endpointHost || unstable) && (
+      {(detailLine || shapeLine || faultLine || selectedEndpoint || unstable) && (
         <div className="embed-upload-progress-lines">
           {detailLine && <span className="embed-upload-progress-detail">{detailLine}</span>}
           {shapeLine && <span className="embed-upload-progress-detail">{shapeLine}</span>}
           {faultLine && <span className="embed-upload-progress-detail">{faultLine}</span>}
-          {endpointHost && (
-            <span className="embed-upload-progress-endpoint">{t('upload.progress.uploadServer', { host: endpointHost })}</span>
-          )}
+          {/* The server that has the file now: after the pick, and after a
+              switch to the reliable method mid-way (owner 2026-12-20). */}
+          <UploadServerNote url={selectedEndpoint} />
           {unstable && <span className="embed-upload-progress-detail is-accent">{statusText}</span>}
         </div>
       )}

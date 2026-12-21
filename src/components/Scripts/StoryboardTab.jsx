@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Button, EmptyState, Icon, IconButton } from '../v2/ui';
 import AutoText from './AutoText';
 import CommentBadge from './CommentBadge';
+import FrameSketch from './FrameSketch';
 import useFocusTarget from './useFocusTarget';
 import { blockLabel } from './labels';
 import { resizeImage, imageFromTransfer } from './imageResize';
@@ -18,7 +19,7 @@ export async function uploadFramePicture(file) {
   return uploadStaticImage(small);
 }
 
-function FrameImage({ frame, canEdit, busy, onFile, onRemove, short }) {
+function FrameImage({ frame, canEdit, busy, onFile, onRemove, onDraw, short }) {
   const { t } = useTranslation();
   const input = useRef(null);
   const [over, setOver] = useState(false);
@@ -42,6 +43,7 @@ function FrameImage({ frame, canEdit, busy, onFile, onRemove, short }) {
           <Button variant="media" size={32} icon={frame.image ? 'image' : 'upload'} onClick={pick}>
             {frame.image ? t('scripts.board.replace') : t('scripts.board.pick')}
           </Button>
+          <Button variant="media" size={32} icon="brush" onClick={onDraw}>{t('scripts.sketch.draw')}</Button>
           {frame.image && <IconButton icon="close" label={t('scripts.board.removeImage')} size={32} variant="media" onClick={onRemove} />}
         </span>
       )}
@@ -52,8 +54,8 @@ function FrameImage({ frame, canEdit, busy, onFile, onRemove, short }) {
 }
 
 /**
- * The Storyboard tab: frames in order, each a picture (uploaded, dropped or
- * pasted), what happens, what is said and how long it shows. Play shows them
+ * The Storyboard tab: frames in order, each a picture (uploaded, dropped,
+ * pasted or drawn in FrameSketch), what happens, what is said and how long it shows. Play shows them
  * full screen at their times; a frame can point at a shot.
  */
 export default function StoryboardTab({ project, canEdit, canComment, editPart, openByTarget, onComment, focus, stats, onPlay, onPrint }) {
@@ -63,6 +65,8 @@ export default function StoryboardTab({ project, canEdit, canComment, editPart, 
   const blocks = project.script?.blocks || [];
   const short = project.kind === 'short';
   const [busy, setBusy] = useState({});
+  const [sketchFor, setSketchFor] = useState(null);
+  const sketchFrame = canEdit && sketchFor ? items.find((f) => f.id === sketchFor) : null;
   useFocusTarget(focus, 'frame');
 
   const edit = (fn) => editPart('frames', (f) => fn(f.items || []));
@@ -92,6 +96,21 @@ export default function StoryboardTab({ project, canEdit, canComment, editPart, 
       editFrame(id, { image: url });
     } catch {
       toast.error(t('scripts.board.uploadFailed'));
+    } finally {
+      setBusy((b) => { const n = { ...b }; delete n[id]; return n; });
+    }
+  };
+
+  // A drawing from FrameSketch: the same upload as a picked picture. True once it is on the frame.
+  const saveDrawing = async (id, file) => {
+    setBusy((b) => ({ ...b, [id]: true }));
+    try {
+      const url = await uploadFramePicture(file);
+      editFrame(id, { image: url });
+      return true;
+    } catch {
+      toast.error(t('scripts.board.uploadFailed'));
+      return false;
     } finally {
       setBusy((b) => { const n = { ...b }; delete n[id]; return n; });
     }
@@ -149,7 +168,7 @@ export default function StoryboardTab({ project, canEdit, canComment, editPart, 
                 </span>
               </div>
               <FrameImage frame={f} canEdit={canEdit} busy={!!busy[f.id]} short={short}
-                onFile={(file) => upload(f.id, file)} onRemove={() => editFrame(f.id, { image: '' })} />
+                onFile={(file) => upload(f.id, file)} onRemove={() => editFrame(f.id, { image: '' })} onDraw={() => setSketchFor(f.id)} />
               <AutoText value={f.caption} minRows={2} maxLength={LIMITS.caption} readOnly={!canEdit}
                 placeholder={t('scripts.board.captionPlaceholder')} aria-label={t('scripts.board.caption')}
                 onChange={(e) => editFrame(f.id, { caption: e.target.value })} />
@@ -181,6 +200,10 @@ export default function StoryboardTab({ project, canEdit, canComment, editPart, 
             </li>
           )}
         </ol>
+      )}
+      {sketchFrame && (
+        <FrameSketch key={sketchFrame.id} image={sketchFrame.image} short={short}
+          onSave={(file) => saveDrawing(sketchFrame.id, file)} onClose={() => setSketchFor(null)} />
       )}
     </div>
   );

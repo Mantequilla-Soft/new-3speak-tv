@@ -1,0 +1,13 @@
+@use "../../styles/v2" as v2;
+
+// One quiet line under a progress bar: mono like the upload diagnostics, muted,
+// and allowed to break anywhere so a long host never widens a 390 px phone.
+.upload-server-note {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  @include v2.mono(11, 500);
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}

@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Banner, Button, Chip, EmptyState, Icon, IconButton, Segmented, StatusPill } from '../../components/v2/ui';
 import DialogShell from '../../components/modal/DialogShell';
@@ -9,6 +9,9 @@ import useLayoutMediaQuery from '../../hooks/useLayoutMediaQuery';
 import { createScript, listScripts, patchScript, scriptsAccount } from '../../lib/scriptsApi';
 import { KIND_ICONS, LIMITS, STAGES, formatClock, speakSeconds } from '../../lib/scriptsModel';
 import { colorClass, kindName, roleName, stageName } from '../../components/Scripts/labels';
+import ScriptsGuide from '../../components/Scripts/ScriptsGuide';
+import { guideSeen, markGuideSeen } from '../../lib/scriptsTour';
+import { EXAMPLE_ID } from '../../lib/scriptsExample';
 import { formatNumber, formatTimeAgo } from '../../i18n';
 import { toastIn } from '../../utils/toast';
 import './Scripts.scss';
@@ -26,7 +29,7 @@ function summaryOf(p) {
   return {
     id: p.id, owner: p.owner, role: p.role || 'owner', title: p.title, stage: p.stage, kind: p.kind,
     color: p.color || '', score: p.idea?.score || 0, tags: p.idea?.tags || [], updatedAt: p.updatedAt,
-    createdAt: p.createdAt, words: 0, blocks: 0, shots: 0, shotsDone: 0, frames: 0, cover: '',
+    createdAt: p.createdAt, words: 0, blocks: 0, shots: 0, shotsDone: 0, frames: 0, mood: 0, cover: '',
     openComments: 0, collaborators: [],
   };
 }
@@ -74,6 +77,7 @@ function ProjectCard({ s, me, onMove, draggable }) {
           {s.words > 0 && <span className="num" title={t('scripts.card.words', { n: s.words })}><Icon name="article" size={14} />{formatClock(seconds)}</span>}
           {s.shots > 0 && <span className="num" title={t('scripts.card.shots', { done: s.shotsDone, n: s.shots })}><Icon name="photo_camera" size={14} />{s.shotsDone}/{s.shots}</span>}
           {s.frames > 0 && <span className="num" title={t('scripts.card.frames', { n: s.frames })}><Icon name="view_carousel" size={14} />{s.frames}</span>}
+          {s.mood > 0 && <span className="num" title={t('scripts.card.mood', { n: s.mood })}><Icon name="palette" size={14} />{s.mood}</span>}
           {s.openComments > 0 && <span className="num is-cyan" title={t('scripts.card.comments', { n: s.openComments })}><Icon name="forum" size={14} />{s.openComments}</span>}
         </span>
         {(s.collaborators || []).length > 0 && (
@@ -124,28 +128,19 @@ function BoardSkeleton() {
   );
 }
 
+// "Take the tour" shows the example plan (lib/scriptsExample), signed out too.
+const TOUR_PATH = `/scripts/${EXAMPLE_ID}?tour=1`;
+
 function SignedOut({ openLoginModal }) {
   const { t } = useTranslation();
-  const steps = [
-    { icon: 'lightbulb', title: t('scripts.intro.ideaTitle'), body: t('scripts.intro.idea') },
-    { icon: 'article', title: t('scripts.intro.scriptTitle'), body: t('scripts.intro.script') },
-    { icon: 'view_carousel', title: t('scripts.intro.boardTitle'), body: t('scripts.intro.board') },
-  ];
+  const navigate = useNavigate();
   return (
     <>
       <Banner tone="info" icon="login" title={t('scripts.signedOut.title')} className="scripts-home__signin"
         action={<Button variant="primary" size={36} onClick={() => openLoginModal?.('login')}>{t('scripts.signedOut.action')}</Button>}>
         {t('scripts.signedOut.body')}
       </Banner>
-      <section className="scripts-intro" aria-label={t('scripts.intro.title')}>
-        {steps.map((s) => (
-          <div key={s.icon} className="scripts-intro__step">
-            <Icon name={s.icon} size={24} className="scripts-intro__icon" />
-            <b>{s.title}</b>
-            <p>{s.body}</p>
-          </div>
-        ))}
-      </section>
+      <ScriptsGuide onTour={() => navigate(TOUR_PATH)} />
     </>
   );
 }
@@ -153,12 +148,17 @@ function SignedOut({ openLoginModal }) {
 /**
  * /scripts: every project of the signed-in account and the ones shared with
  * it. Type an idea and press Enter to keep it; drag a card to another stage
- * (a phone picks the stage from a sheet). Board or List, remembered.
+ * (a phone picks the stage from a sheet). Board or List, remembered. The
+ * guide (ScriptsGuide) explains it all: open on the first visit, then from
+ * "How it works"; its "Take the tour" opens the example plan. Coming from the
+ * example's "Start my own", the idea box has the focus.
  */
 export default function ScriptsHome({ openLoginModal }) {
   const { t } = useTranslation();
   const me = useAppStore((s) => scriptsAccount(s.user, s.incubationHandle));
   const navigate = useNavigate();
+  const location = useLocation();
+  const captureRef = useRef(null);
   const phone = useLayoutMediaQuery(PHONE);
   const [data, setData] = useState({ for: null, mine: [], shared: [], error: null, loaded: false });
   const [view, setViewState] = useState(readView);
@@ -170,6 +170,7 @@ export default function ScriptsHome({ openLoginModal }) {
   const [creating, setCreating] = useState(false);
   const [moving, setMoving] = useState(null);
   const [overCol, setOverCol] = useState('');
+  const [guideOpen, setGuideOpen] = useState(() => !guideSeen());
 
   const setView = (v) => {
     setViewState(v);
@@ -246,22 +247,43 @@ export default function ScriptsHome({ openLoginModal }) {
   const byStage = (st) => visibleMine.filter((s) => s.stage === st);
   const loading = !!me && (!data.loaded || data.for !== me);
   const sessionLost = data.error?.code === 'session';
+  const toggleGuide = () => {
+    if (guideOpen) markGuideSeen();
+    setGuideOpen(!guideOpen);
+  };
+  const closeGuide = () => { markGuideSeen(); setGuideOpen(false); };
+  const takeTour = () => { markGuideSeen(); navigate(TOUR_PATH); };
+  // "Start my own" on the example plan: straight to the idea box.
+  const focusIdea = !!me && !!location.state?.focusIdea;
+  useEffect(() => { if (focusIdea) captureRef.current?.focus(); }, [focusIdea]);
 
   return (
     <div className="scripts-home">
       <header className="scripts-head">
         <span className="scripts-head__bar" aria-hidden="true" />
-        <div>
+        <div className="scripts-head__text">
           <h1>{t('scripts.title')}</h1>
           <p>{t('scripts.sub')}</p>
         </div>
+        {me && (
+          <Button variant="secondary" size={36} icon="help" className="scripts-head__help" aria-expanded={guideOpen}
+            aria-controls={guideOpen ? 'scripts-guide' : undefined} onClick={toggleGuide}>
+            {t('scripts.guide.open')}
+          </Button>
+        )}
       </header>
 
       {!me ? <SignedOut openLoginModal={openLoginModal} /> : (
         <>
+          {guideOpen && (
+            <div id="scripts-guide">
+              <ScriptsGuide onDone={closeGuide} onTour={takeTour} />
+            </div>
+          )}
           <form className="scripts-capture" onSubmit={create}>
             <Icon name="lightbulb" size={20} className="scripts-capture__icon" />
             <input
+              ref={captureRef}
               className="scripts-capture__input"
               value={draft}
               maxLength={LIMITS.title}

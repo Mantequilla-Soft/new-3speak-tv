@@ -217,6 +217,8 @@
     "goLiveNow": "Passer en live !",
     "playlist": "Playlist",
     "headings": {
+      "upload": "Publier",
+      "uploadStreaming": "Publier / Directs",
       "video": "Vidéo",
       "audio": "Audio",
       "live": "Live",
@@ -291,6 +293,12 @@
     "sortBy": "Trier par",
     "sortRecommended": "Recommandés",
     "sortNewest": "Plus récents d'abord"
+  },
+  "feedSeen": {
+    "label": "Vidéos vues",
+    "hide": "Masquer les vidéos vues",
+    "show": "Afficher les vidéos vues",
+    "hint": "Pour ce fil uniquement. Le réglage par défaut se trouve dans les Paramètres."
   },
   "groups": {
     "title": "Groupes",

@@ -217,6 +217,8 @@
     "goLiveNow": "ライブ配信する！",
     "playlist": "再生リスト",
     "headings": {
+      "upload": "アップロード",
+      "uploadStreaming": "アップロード / 配信",
       "video": "動画",
       "audio": "音声",
       "live": "ライブ",
@@ -291,6 +293,12 @@
     "sortBy": "並べ替え",
     "sortRecommended": "おすすめ",
     "sortNewest": "新しい順"
+  },
+  "feedSeen": {
+    "label": "視聴済みの動画",
+    "hide": "視聴済みを隠す",
+    "show": "視聴済みも表示",
+    "hint": "このフィードだけに適用されます。既定値は設定で変更できます。"
   },
   "groups": {
     "title": "グループ",

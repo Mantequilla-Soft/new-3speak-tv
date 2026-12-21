@@ -217,6 +217,8 @@
     "goLiveNow": "¡Transmite en vivo!",
     "playlist": "Lista de reproducción",
     "headings": {
+      "upload": "Subir",
+      "uploadStreaming": "Subir / Directos",
       "video": "Video",
       "audio": "Audio",
       "live": "En vivo",
@@ -291,6 +293,12 @@
     "sortBy": "Ordenar por",
     "sortRecommended": "Recomendados",
     "sortNewest": "Más recientes primero"
+  },
+  "feedSeen": {
+    "label": "Videos vistos",
+    "hide": "Ocultar vistos",
+    "show": "Mostrar vistos",
+    "hint": "Solo para este feed. El valor predeterminado está en Ajustes."
   },
   "groups": {
     "title": "Grupos",

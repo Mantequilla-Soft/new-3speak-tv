@@ -60,6 +60,21 @@ describe('uploadAudioTo3Speak', () => {
     expect(out.playUrl).toBe('https://audio.example/play?a=u/abc12345')
   })
 
+  it('names the audio server (its host only) just before the upload starts', async () => {
+    const seen = []
+    const onEndpoint = vi.fn((host) => seen.push([host, fetchMock.mock.calls.length]))
+    await uploadAudioTo3Speak({ blob: new Blob(['a'], { type: 'audio/mpeg' }), filename: 'a.mp3', username: 'u', title: 'T', onEndpoint })
+    expect(seen).toEqual([['audio.example', 0]])
+    expect(fetchMock.mock.calls[0][0]).toBe('https://audio.example/api/audio/upload')
+  })
+
+  it('keeps uploading when the server display callback throws', async () => {
+    const onEndpoint = () => { throw new Error('render failed') }
+    await expect(uploadAudioTo3Speak({ blob: new Blob(['a'], { type: 'audio/mpeg' }), filename: 'a.mp3', username: 'u', title: 'T', onEndpoint }))
+      .resolves.toMatchObject({ playUrl: expect.any(String) })
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
   it('sends the track type as category, so songs land on the Music tab', async () => {
     const blob = new Blob([new Uint8Array([1, 2, 3])], { type: 'audio/mpeg' })
     await uploadAudioTo3Speak({ blob, username: 'u', title: 'T', category: 'song' })

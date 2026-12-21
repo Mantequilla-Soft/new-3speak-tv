@@ -2,6 +2,7 @@
   "controls": {
     "rewind10": "10 s terug",
     "forward10": "10 s vooruit",
+    "skipSeconds": "{{n}} seconden",
     "reactToMoment": "Reageer op dit moment",
     "mute": "Dempen",
     "unmute": "Dempen opheffen",

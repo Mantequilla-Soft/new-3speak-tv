@@ -18,6 +18,72 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.328',
+    category: 'account',
+    date: '2026-12-21',
+    summary: 'The account menu keeps a place for your points balance while it loads, so the helper score no longer jumps across.',
+  },
+  {
+    version: '2.0.327',
+    category: 'general',
+    date: '2026-12-21',
+    summary: 'The Create menu groups its tiles under Upload / Streaming, Plan / Edit and Others, and remembers the tab you used last.',
+  },
+  {
+    version: '2.0.326',
+    category: 'upload',
+    date: '2026-12-21',
+    summary: 'When a YouTube import fails, the page shows the YouTube Studio download steps again instead of placeholder text.',
+  },
+  {
+    version: '2.0.325',
+    category: 'upload',
+    date: '2026-12-21',
+    summary: 'Video import says up front that only public, non-age-restricted videos can be imported, and marks age-restricted YouTube videos.',
+  },
+  {
+    version: '2.0.324',
+    category: 'upload',
+    date: '2026-12-21',
+    summary: "Storyboard frames can now be drawn: sketch with a pen, arrows and boxes on blank paper or over the frame's picture.",
+  },
+  {
+    version: '2.0.322',
+    category: 'upload',
+    date: '2026-12-21',
+    summary: 'Scripts now explains itself: a guide on the Scripts page, a tour and an example plan show how to plan, share and film a video.',
+  },
+  {
+    version: '2.0.321',
+    category: 'live',
+    date: '2026-12-21',
+    summary: 'Stream recordings with no Hive post can now be unlisted: in Studio (/draft), press Edit and choose Unlisted.',
+  },
+  {
+    version: '2.0.320',
+    category: 'home',
+    date: '2026-12-21',
+    summary: "For you and Following on Home now have a Watched videos filter: show or hide videos you've already seen in just that feed.",
+  },
+  {
+    version: '2.0.319',
+    category: 'upload',
+    date: '2026-12-21',
+    summary: 'Every upload progress bar now names the server your file is going to, in small under the bar, so a slow upload is easier to report.',
+  },
+  {
+    version: '2.0.318',
+    category: 'watch',
+    date: '2026-12-20',
+    summary: 'Double tap the left or right side of a video to skip 10 seconds back or forward; keep tapping to skip further.',
+  },
+  {
+    version: '2.0.317',
+    category: 'upload',
+    date: '2026-12-20',
+    summary: 'Scripts has a Mood board tab: search free Wikimedia Commons photos, add your own, colours and notes, and copy the credits.',
+  },
+  {
     version: '2.0.316',
     category: 'sharing',
     date: '2026-12-20',

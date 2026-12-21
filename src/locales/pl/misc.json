@@ -217,6 +217,8 @@
     "goLiveNow": "Nadawaj na żywo!",
     "playlist": "Playlista",
     "headings": {
+      "upload": "Przesyłanie",
+      "uploadStreaming": "Przesyłanie / Transmisje",
       "video": "Film",
       "audio": "Audio",
       "live": "Na żywo",
@@ -291,6 +293,12 @@
     "sortBy": "Sortuj według",
     "sortRecommended": "Polecane",
     "sortNewest": "Najnowsze najpierw"
+  },
+  "feedSeen": {
+    "label": "Obejrzane filmy",
+    "hide": "Ukryj obejrzane",
+    "show": "Pokaż obejrzane",
+    "hint": "Tylko dla tego widoku. Ustawienie domyślne znajdziesz w Ustawieniach."
   },
   "groups": {
     "title": "Grupy",

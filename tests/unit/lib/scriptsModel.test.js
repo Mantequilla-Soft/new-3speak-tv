@@ -5,8 +5,8 @@
 // (src/lib/scriptsHandoff.js).
 import { describe, it, expect, beforeEach } from 'vitest'
 import {
-  can, chaptersOf, cleanTag, formatClock, imageAllowed, moveItem, partBody, projectStats, shotsCsv, speakSeconds,
-  spokenText, uploadDescription, uploadTitle, watchLinkOf,
+  MOOD_IMAGE_HOSTS, PARTS, can, chaptersOf, cleanTag, formatClock, imageAllowed, moodCredits, moodDims, moodPalette, moveItem, newMood, partBody,
+  projectStats, shotsCsv, speakSeconds, spokenText, uploadDescription, uploadTitle, watchLinkOf,
 } from '../../../src/lib/scriptsModel.js'
 
 const words = (n) => Array.from({ length: n }, () => 'word').join(' ')
@@ -149,5 +149,65 @@ describe('the handoff to the upload flow', () => {
     expect(h.scriptFromState(h.recordState('Hello bees'))).toBe('Hello bees')
     expect(h.scriptFromState(null)).toBe('')
     expect(h.scriptFromState({ scriptsTeleprompter: 42 })).toBe('')
+  })
+})
+
+describe('the mood board', () => {
+  const img = (page, extra = {}) => newMood('image', { image: 'https://upload.wikimedia.org/a.jpg', source: { provider: 'commons', title: 'Rain', credit: 'Ann', license: 'CC BY 4.0', page }, ...extra })
+
+  it('is a part saved like the storyboard, with Commons as an extra picture host', () => {
+    expect(PARTS).toEqual(['script', 'shots', 'frames', 'mood'])
+    expect(partBody({ mood: { rev: 4, items: [{ id: 'm1' }] } }, 'mood')).toEqual({ rev: 4, items: [{ id: 'm1' }] })
+    expect(partBody({}, 'mood')).toEqual({ rev: 0, items: [] })
+    expect(MOOD_IMAGE_HOSTS).toEqual(expect.arrayContaining(['images.3speak.tv', 'upload.wikimedia.org']))
+    expect(MOOD_IMAGE_HOSTS).not.toContain('images-assets.nasa.gov')
+  })
+
+  it('newMood fills every field and keeps the source whole', () => {
+    const m = newMood('color', { color: '#112233', source: { title: 'x' } })
+    expect(m).toMatchObject({ kind: 'color', color: '#112233', image: '', thumb: '', w: 0, h: 0, palette: [], note: '' })
+    expect(m.source).toEqual({ provider: 'upload', title: 'x', credit: '', license: '', licenseUrl: '', page: '' })
+    expect(m.id).toMatch(/^[a-z0-9]{1,24}$/)
+    expect(newMood().kind).toBe('note')
+  })
+
+  it('credits: one line per found picture, uploads and repeats left out', () => {
+    const items = [
+      img('https://commons.wikimedia.org/wiki/File:A.jpg'),
+      img('https://commons.wikimedia.org/wiki/File:A.jpg'),
+      newMood('image', { image: 'https://images.3speak.tv/u.jpg', source: { provider: 'upload', title: 'mine' } }),
+      newMood('note', { note: 'warm light' }),
+      img('https://commons.wikimedia.org/wiki/File:Moon.jpg', { source: { provider: 'commons', title: 'Moon', credit: '', license: 'Public domain', page: 'https://commons.wikimedia.org/wiki/File:Moon.jpg' } }),
+    ]
+    const lines = moodCredits(items, (c) => `${c.title}|${c.credit}|${c.license}|${c.page}`)
+    expect(lines).toEqual([
+      'Rain|Ann|CC BY 4.0|https://commons.wikimedia.org/wiki/File:A.jpg',
+      'Moon||Public domain|https://commons.wikimedia.org/wiki/File:Moon.jpg',
+    ])
+  })
+
+  it('the board colours: picked ones, then the pictures\' accents, then their tones; no near-black or near twins; at most 12', () => {
+    const items = [
+      img('p1', { palette: ['#AA0000', '#00aa00', '#0000aa', '#ffffff'] }),
+      newMood('color', { color: '#00AA00' }),
+      newMood('color', { color: 'red' }),
+      newMood('color', { color: '#050505' }), // picked: stays even so
+      img('p2', { palette: ['#111111', '#606060', '#0000ab', '#f0a000'] }),
+    ]
+    expect(moodPalette(items)).toEqual(['#00aa00', '#050505', '#0000aa', '#ffffff', '#f0a000', '#aa0000', '#606060'])
+    const many = Array.from({ length: 20 }, (_, i) => newMood('color', { color: `#0000${String(i).padStart(2, '0')}` }))
+    expect(moodPalette(many)).toHaveLength(12)
+  })
+
+  it('sizes: whole numbers, 20000 px a side at most, the same shape', () => {
+    expect(moodDims(30000, 15000)).toEqual([20000, 10000])
+    expect(moodDims(640.4, 480)).toEqual([640, 480])
+    expect(moodDims(0, 10)).toEqual([0, 0])
+    expect(moodDims('x', 10)).toEqual([0, 0])
+  })
+
+  it('the project counts its mood board', () => {
+    expect(projectStats({ mood: { items: [{}, {}, {}] } }).moods).toBe(3)
+    expect(projectStats({}).moods).toBe(0)
   })
 })

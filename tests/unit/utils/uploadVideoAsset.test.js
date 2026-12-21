@@ -181,6 +181,7 @@ describe('uploadVideoAsset', () => {
     ['the picked base', { base: 'https://embed-okinoko.example/', uploadUrl: 'https://x/uploads' }, 'embed-okinoko.example'],
     ['the upload URL when there is no base', { base: '', uploadUrl: 'https://embed3.3speak.tv/uploads' }, 'embed3.3speak.tv'],
     ['a bare host name as it is', { base: 'embed4.local/uploads', uploadUrl: '' }, 'embed4.local'],
+    ['an upload URL with a token, never its path or query', { base: '', uploadUrl: 'https://embed2.3speak.tv/uploads?token=s3cr3t' }, 'embed2.3speak.tv'],
   ])('names the chosen host from %s', async (_label, endpoint, host) => {
     pickEmbedEndpoint.mockResolvedValueOnce(endpoint)
     const onEndpoint = vi.fn()

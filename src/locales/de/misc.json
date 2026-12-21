@@ -217,6 +217,8 @@
     "goLiveNow": "Live gehen!",
     "playlist": "Playlist",
     "headings": {
+      "upload": "Hochladen",
+      "uploadStreaming": "Hochladen / Streamen",
       "video": "Video",
       "audio": "Audio",
       "live": "Live",
@@ -291,6 +293,12 @@
     "sortBy": "Sortieren nach",
     "sortRecommended": "Empfohlen",
     "sortNewest": "Neueste zuerst"
+  },
+  "feedSeen": {
+    "label": "Angesehene Videos",
+    "hide": "Angesehene ausblenden",
+    "show": "Angesehene anzeigen",
+    "hint": "Nur für diesen Feed. Die Voreinstellung steht in den Einstellungen."
   },
   "groups": {
     "title": "Gruppen",

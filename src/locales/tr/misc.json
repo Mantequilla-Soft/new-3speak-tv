@@ -217,6 +217,8 @@
     "goLiveNow": "Canlı yayına geç!",
     "playlist": "Oynatma listesi",
     "headings": {
+      "upload": "Yükleme",
+      "uploadStreaming": "Yükleme / Yayınlar",
       "video": "Video",
       "audio": "Ses",
       "live": "Canlı",
@@ -291,6 +293,12 @@
     "sortBy": "Sırala",
     "sortRecommended": "Önerilen",
     "sortNewest": "Önce en yeni"
+  },
+  "feedSeen": {
+    "label": "İzlenen videolar",
+    "hide": "İzlenenleri gizle",
+    "show": "İzlenenleri göster",
+    "hint": "Yalnızca bu akış için. Varsayılan ayar Ayarlar'da."
   },
   "groups": {
     "title": "Gruplar",

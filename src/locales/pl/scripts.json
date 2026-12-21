@@ -9,14 +9,89 @@
     "action": "Zaloguj się",
     "confirm": "Potwierdź, że to ja"
   },
-  "intro": {
-    "title": "Jak działają Scenariusze",
-    "ideaTitle": "Zachowaj każdy pomysł",
-    "idea": "Wpisz pomysł i naciśnij Enter. Dodaj haczyk, pomysły na tytuł, notatki, tagi i linki, gdy je masz.",
-    "scriptTitle": "Napisz scenariusz",
-    "script": "Haczyk, wstęp, części i wezwanie do działania, z długością w Twoim tempie mówienia i rozdziałami z Twoich części.",
-    "boardTitle": "Zaplanuj ujęcia",
-    "board": "Lista ujęć do odhaczania podczas nagrywania i storyboard, który możesz odtworzyć. Potem nagraj z promptera i wrzuć."
+  "guide": {
+    "title": "Zaplanuj film, zanim go nagrasz",
+    "lead": "Dobre filmy są planowane. Gdy wiesz, co powiesz, co nagrasz i jak to ma wyglądać, nagrywasz szybciej, potrzebujesz mniej dubli, a widzowie oglądają dłużej. Scenariusze trzymają cały plan każdego filmu w jednym miejscu.",
+    "how": "Jak to działa",
+    "steps": {
+      "idea": {
+        "title": "1. Zapisz pomysł",
+        "body": "Wpisz go w pole i naciśnij Enter. Każdy pomysł staje się kartą na twojej tablicy."
+      },
+      "board": {
+        "title": "2. Przesuwaj go dalej",
+        "body": "Kolumny to kroki od pomysłu do publikacji. Przeciągnij kartę do następnej kolumny, gdy film nabiera kształtu."
+      },
+      "script": {
+        "title": "3. Napisz scenariusz",
+        "body": "Napisz, co powiesz, część po części. Widzisz, ile czasu zajmie powiedzenie tego."
+      },
+      "shots": {
+        "title": "4. Zaplanuj ujęcia",
+        "body": "Wypisz każde ujęcie z kamery, a potem odhaczaj je podczas nagrywania, żeby później niczego nie brakowało."
+      },
+      "look": {
+        "title": "5. Naszkicuj wygląd",
+        "body": "Storyboard z obrazkiem dla każdej chwili i moodboard ze zdjęciami i kolorami. Odtwórz storyboard, żeby zobaczyć film przed nagraniem."
+      },
+      "film": {
+        "title": "6. Nagraj i prześlij",
+        "body": "Czytaj scenariusz z promptera podczas nagrywania, a potem prześlij film. Tytuł, tagi i rozdziały uzupełnią się same."
+      }
+    },
+    "together": {
+      "title": "Pracujcie razem",
+      "body": "Udostępnij projekt każdemu na Hive po jego nazwie. Ty decydujesz, czy ktoś może go tylko czytać, komentować, czy też zmieniać. Komentarze można dodać do każdej części i widzisz, kto teraz nad nim pracuje."
+    },
+    "good": {
+      "title": "Dobrze wiedzieć",
+      "private": "Prywatnie: projekt widzisz tylko ty i osoby, którym go udostępnisz.",
+      "saves": "Wszystko zapisuje się samo, a wcześniejsze wersje scenariusza zostają, więc możesz do nich wrócić.",
+      "small": "Zacznij od małego: pomysł z mocnym pierwszym zdaniem to już plan. Resztę uzupełnisz, gdy będzie potrzebna."
+    },
+    "gotIt": "Rozumiem",
+    "open": "Jak to działa",
+    "tour": "Zobacz przewodnik"
+  },
+  "tour": {
+    "stepOf": "Krok {{n}} z {{total}}",
+    "skip": "Pomiń",
+    "back": "Wstecz",
+    "next": "Dalej",
+    "done": "Gotowe",
+    "open": "Oprowadź mnie",
+    "intro": {
+      "title": "To plan jednego filmu",
+      "body": "Wszystko do tego filmu jest tutaj i zapisuje się samo, gdy piszesz. Zmieniaj Etap w miarę postępów: karta przesuwa się wtedy na twojej tablicy."
+    },
+    "idea": {
+      "title": "Pomysł: dlaczego warto obejrzeć",
+      "body": "Zacznij od haczyka, czyli pierwszych sekund, które zatrzymują widzów. Dodaj pomysły na tytuł, notatki, tagi i linki. Wybrany tytuł i tagi zostaną użyte przy przesyłaniu."
+    },
+    "script": {
+      "title": "Scenariusz: co mówisz",
+      "body": "Pisz część po części: haczyk, wstęp, sekcje i wezwanie do działania. Widzisz, ile to potrwa, a tytuły sekcji stają się rozdziałami."
+    },
+    "shots": {
+      "title": "Ujęcia: co nagrywasz",
+      "body": "Wypisz każde ujęcie: jak blisko, skąd i co widać. Odhaczaj je podczas nagrywania, żeby przy montażu niczego nie brakowało."
+    },
+    "storyboard": {
+      "title": "Storyboard: zobacz, zanim nagrasz",
+      "body": "Dodaj obrazek dla każdej chwili, z tym, co się dzieje i co jest mówione. Naciśnij Odtwórz, żeby obejrzeć to jak wstępny montaż."
+    },
+    "mood": {
+      "title": "Moodboard: jak ma to wyglądać",
+      "body": "Zbierz wolne zdjęcia, własne obrazy, kolory i notatki o świetle i nastroju filmu. Skopiuj źródła do opisu."
+    },
+    "share": {
+      "title": "Pracujcie nad nim razem",
+      "body": "Udostępnij projekt każdemu na Hive i wybierz, czy może go czytać, komentować, czy zmieniać. Komentarze można dodać do każdej części i widzisz, kto jest tu teraz. Starsze wersje scenariusza są w menu Więcej."
+    },
+    "film": {
+      "title": "Nagraj i prześlij",
+      "body": "Gdy plan jest gotowy, czytaj scenariusz z promptera albo nagrywaj z nim, a potem prześlij. Ten przewodnik otworzysz znowu przyciskiem ?."
+    }
   },
   "home": {
     "capture": "Nowy pomysł: wpisz tytuł i naciśnij Enter",
@@ -40,7 +115,7 @@
   "card": {
     "words": "Słowa: {{n}}",
     "shots": "Gotowe ujęcia: {{done}} z {{n}}",
-    "frames": "Kadry storyboardu: {{n}}",
+    "frames": "Kadry storyboardu: {{n}}", "mood": "Na moodboardzie: {{n}}",
     "comments": "Otwarte komentarze: {{n}}",
     "move": "Przenieś lub otwórz",
     "moveTitle": "Przenieś do",
@@ -53,11 +128,18 @@
   "kinds": { "video": "Film", "short": "Short", "audio": "Audio", "live": "Transmisja na żywo" },
   "colors": { "none": "Bez etykiety", "red": "Czerwona etykieta", "cyan": "Błękitna etykieta" },
   "roles": { "owner": "Właściciel", "view": "Może oglądać", "comment": "Może komentować", "edit": "Może edytować" },
-  "parts": { "script": "scenariusz", "shots": "listę ujęć", "frames": "storyboard" },
-  "tabs": { "label": "Części projektu", "idea": "Pomysł", "script": "Scenariusz", "shots": "Ujęcia", "storyboard": "Storyboard" },
+  "parts": { "script": "scenariusz", "shots": "listę ujęć", "frames": "storyboard", "mood": "moodboard" },
+  "tabs": { "label": "Części projektu", "idea": "Pomysł", "script": "Scenariusz", "shots": "Ujęcia", "storyboard": "Storyboard", "mood": "Moodboard" },
   "save": {
     "saved": "Zapisano", "saving": "Zapisywanie", "retrying": "Jeszcze nie zapisano, ponowna próba",
     "failed": "Nie zapisano", "conflict": "Zmienione przez kogoś innego"
+  },
+  "tabHints": {
+    "idea": "O czym jest film i dlaczego warto go obejrzeć.",
+    "script": "Co mówisz, część po części, i ile to trwa.",
+    "shots": "Każde ujęcie, którego potrzebujesz. Odhaczaj je podczas nagrywania.",
+    "storyboard": "Obrazek dla każdej chwili. Naciśnij Odtwórz, żeby zobaczyć film przed nagraniem.",
+    "mood": "Wygląd filmu: zdjęcia, kolory i notatki."
   },
   "people": { "label": "Osoby w tym projekcie", "here": "@{{user}} jest tu teraz {{part}}" },
   "project": {
@@ -172,6 +254,89 @@
     "emptyTitle": "Jeszcze nie ma storyboardu",
     "empty": "Naszkicuj każdy moment filmu: obraz, co się dzieje i co jest mówione. Potem odtwórz go, aby zobaczyć przebieg."
   },
+  "sketch": {
+    "draw": "Rysuj",
+    "title": "Narysuj ten kadr",
+    "sub": "Wystarczy szybki szkic: kto gdzie stoi i jak porusza się kamera.",
+    "hint": "Rysuj tutaj myszą, palcem albo rysikiem.",
+    "tool": "Narzędzie",
+    "tools": {
+      "pen": "Pióro",
+      "eraser": "Gumka",
+      "line": "Linia",
+      "arrow": "Strzałka",
+      "rect": "Prostokąt"
+    },
+    "size": "Grubość",
+    "sizes": {
+      "thin": "Cienka",
+      "medium": "Średnia",
+      "thick": "Gruba"
+    },
+    "color": "Kolor",
+    "colors": {
+      "black": "Czarny",
+      "white": "Biały",
+      "grey": "Szary",
+      "red": "Czerwony",
+      "cyan": "Cyjan",
+      "yellow": "Żółty"
+    },
+    "undo": "Cofnij",
+    "redo": "Ponów",
+    "clear": "Wyczyść",
+    "clearConfirm": "Wyczyścić cały rysunek?",
+    "onPicture": "Na obrazie",
+    "save": "Zapisz rysunek",
+    "cancel": "Anuluj",
+    "discardConfirm": "Zamknąć bez zapisywania rysunku?"
+  },
+  "mood": {
+    "find": "Znajdź obrazy",
+    "upload": "Prześlij",
+    "addColor": "Kolor",
+    "addNote": "Notatka",
+    "copyCredits": "Kopiuj źródła",
+    "creditsCopied": "Źródła skopiowane. Wklej je do opisu filmu.",
+    "copyFailed": "Kopiowanie tu nie zadziałało.",
+    "noCredits": "Źródła pojawią się, gdy na tablicy będą obrazy z Commons.",
+    "creditLine": "„{{title}}”, autor: {{credit}}, {{license}}: {{page}}",
+    "creditLineNoBy": "„{{title}}”, {{license}}: {{page}}",
+    "stats": "Na tablicy: {{n}}",
+    "palette": "Kolory",
+    "copyHex": "Kopiuj {{hex}}",
+    "hexCopied": "Skopiowano {{hex}}",
+    "emptyTitle": "Nie ma jeszcze moodboardu",
+    "empty": "Zbierz klimat swojego filmu: zdjęcia, kolory i notatki. Szukaj wolnych obrazów w Wikimedia Commons albo prześlij własne.",
+    "dropHint": "Upuść lub wklej tu obraz, aby go dodać.",
+    "notePlaceholder": "Notatka: światło, nastrój, odniesienie",
+    "captionPlaceholder": "Dlaczego ten (opcjonalnie)",
+    "note": "Notatka",
+    "caption": "Notatka do tego obrazu",
+    "deleteConfirm": "Usunąć ten element razem z notatką?",
+    "full": "Tablica jest pełna (elementów: {{n}}). Usuń kilka, aby dodać więcej.",
+    "open": "Otwórz {{title}}",
+    "image": "Obraz",
+    "pickColor": "Zmień kolor",
+    "uploading": "Przesyłanie",
+    "yourUpload": "Twój obraz",
+    "source": "Strona źródłowa",
+    "license": "Licencja",
+    "searchTitle": "Znajdź obrazy",
+    "searchSub": "Wolne obrazy, których możesz użyć, podając autora",
+    "searchPlaceholder": "Na przykład „rainy street at night”",
+    "search": "Szukaj",
+    "add": "Dodaj do tablicy",
+    "added": "Na tablicy",
+    "more": "Wczytaj więcej",
+    "none": "Nic nie znaleziono. Spróbuj innych słów (po angielsku znajdziesz najwięcej).",
+    "busy": "Wikimedia Commons jest teraz przeciążone. Spróbuj za chwilę.",
+    "failed": "Wyszukiwanie nie zadziałało. Spróbuj ponownie.",
+    "start": "Wpisz, czego szukasz, i naciśnij Szukaj.",
+    "from": "Obrazy pochodzą z Wikimedia Commons i tam zostają. Sprawdź każdą licencję i podaj autorów: Kopiuj źródła na tablicy daje gotowe wiersze.",
+    "previous": "Poprzedni obraz",
+    "next": "Następny obraz"
+  },
   "prompter": {
     "title": "Prompter", "start": "Start", "pause": "Pauza", "speed": "Prędkość", "slower": "Wolniej",
     "faster": "Szybciej", "size": "Rozmiar tekstu", "smaller": "Mniejszy tekst", "bigger": "Większy tekst",
@@ -180,6 +345,7 @@
   },
   "share": {
     "title": "Udostępnij ten projekt", "name": "Nazwa Hive", "namePlaceholder": "nazwa hive",
+    "intro": "Projekt widzą tylko osoby z tej listy. Dodaj kogoś po nazwie na Hive i wybierz, co może robić.",
     "role": "Co mogą robić", "roleOf": "Co może robić @{{user}}", "add": "Dodaj", "you": "Ty",
     "remove": "Usuń @{{user}}", "empty": "Tylko Ty widzisz ten projekt.",
     "badName": "Wpisz nazwę konta Hive.", "isOwner": "To jest właściciel.",
@@ -201,7 +367,7 @@
     "noneSub": "Zadaj pytanie lub zaproponuj zmianę. Widzą to wszyscy w projekcie.",
     "full": "Ten projekt ma za dużo komentarzy. Najpierw usuń kilka rozwiązanych.",
     "failed": "Nie udało się. Spróbuj ponownie.",
-    "onProject": "Pomysł", "onBlock": "Scenariusz: {{name}}", "onShot": "Ujęcie {{n}}", "onFrame": "Kadr {{n}}",
+    "onProject": "Pomysł", "onBlock": "Scenariusz: {{name}}", "onShot": "Ujęcie {{n}}", "onFrame": "Kadr {{n}}", "onMood": "Element moodboardu {{n}}",
     "gone": "Coś, co zostało usunięte"
   },
   "versions": {
@@ -227,5 +393,81 @@
     "delete": "Nie udało się usunąć projektu.",
     "leave": "Nie udało się opuścić projektu. Spróbuj ponownie.",
     "tooMany": "To było za dużo naraz. Odczekaj minutę i spróbuj ponownie."
+  },
+  "example": {
+    "banner": {
+      "title": "To przykładowy plan",
+      "body": "Rozejrzyj się, odtwórz storyboard, wypróbuj prompter. Własne plany zaczynasz na stronie Scenariusze.",
+      "start": "Zacznij własny"
+    },
+    "plan": {
+      "title": "Dlaczego mój kot zrzuca wszystko z biurka",
+      "hook": "Mój kot zrzucił w tym roku z tego biurka 47 rzeczy. Dziś sprawdzam dlaczego.",
+      "title2": "Tydzień z kamerą i moim kotem (47 kubków później)",
+      "title3": "Czy mój kot się nudzi, jest głodny, czy po prostu psoci?",
+      "note": "Nagrywać przez tydzień. Dzień pierwszy: test kubków. W środę zapytać weterynarkę.\nZmieścić się w 6 minutach. Druga część może być o klawiaturze.",
+      "link1": "Mój ostatni film z kotem, to samo biurko",
+      "link2": "Tło: jak bawią się koty"
+    },
+    "blocks": {
+      "hookVisual": "Zbliżenie: kot wpatruje się w kamerę, a potem zrzuca kubek z biurka.",
+      "introTitle": "Wstęp",
+      "introVisual": "Ja przy biurku, kot na półce za mną.",
+      "introText": "Cześć, tu badadib. Dziś gwiazdą jest Mishu, który rządzi tym domem. Przez tydzień był przed kamerą, żeby odpowiedzieć na jedno pytanie: nudzi się, jest głodny, czy po prostu psoci?",
+      "cupsTitle": "Dzień pierwszy: test kubków",
+      "cupsVisual": "Plan ogólny biurka: trzy kubki w rzędzie, minutnik na ekranie.",
+      "cupsText": "Trzy kubki, jedna kamera, jeden kot. Dziesięć minut poza pokojem. Pierwszy kubek przetrwał czterdzieści sekund.",
+      "noteText": "Przed dniem drugim sprawdzić dźwięk kamery w korytarzu.",
+      "vetTitle": "Co powiedziała weterynarka",
+      "vetVisual": "Rozmowa telefoniczna z napisami. Zabawki na dywanie.",
+      "vetText": "Nasza weterynarka się zaśmiała, a potem powiedziała coś przydatnego: koty zrzucają rzeczy, żeby zobaczyć, co się stanie i co my zrobimy.",
+      "fixTitle": "Rozwiązanie, które zadziałało",
+      "fixVisual": "Zabawka na karmę w zwolnionym tempie. Kot ją rozgryza.",
+      "fixText": "Piętnaście minut zabawy przed pracą i zabawka na karmę w porze obiadu. W piątek na podłodze leżał tylko jeden kubek, i to mój.",
+      "ctaVisual": "Ja z zabawką na karmę przed kamerą.",
+      "ctaText": "Twój kot też tak robi? Napisz w komentarzu, co zrzuca najczęściej, i obserwuj, żeby nie przegapić części drugiej: klawiatury.",
+      "outroVisual": "Kot idzie po klawiaturze. Cięcie do czerni.",
+      "outroText": "Dzięki za oglądanie. Mishu mówi pa. Chyba."
+    },
+    "shots": {
+      "s1": "Mishu wpatruje się w obiektyw",
+      "s2": "Łapa spycha kubek za krawędź",
+      "s3": "Ja mówię, kot na półce za mną",
+      "s4": "Trzy kubki w rzędzie, minutnik na ekranie",
+      "s5": "Mishu ogląda się na mnie przez drzwi",
+      "s6": "Telefon na głośniku, moje notatki",
+      "s7": "Zabawki na całym dywanie",
+      "s8": "Nos i łapa w zabawce na karmę",
+      "s9": "Zabawka na karmę przed kamerą",
+      "s10": "Kot idzie po klawiaturze",
+      "light": "Światło z okna z lewej",
+      "slow": "Nagrywać w 120 kl./s do zwolnionego tempa",
+      "focus": "Zablokować ostrość, znaczniki z taśmy dla kubków",
+      "desk": "Biurko",
+      "hallway": "Korytarz",
+      "kitchen": "Kuchnia",
+      "living": "Salon"
+    },
+    "frames": {
+      "f1": "Mishu wpatruje się w obiektyw. Chwila pauzy.",
+      "f2": "Łapa, kubek, krawędź. Zwolnione tempo.",
+      "f3": "Ja przy biurku, kot na półce za mną.",
+      "f4": "Trzy kubki, minutnik na ekranie.",
+      "f5": "Zbliżenie na zabawkę na karmę.",
+      "f6": "Spacer po klawiaturze, cięcie do czerni.",
+      "hi": "Cześć, tu badadib.",
+      "bye": "Mishu mówi pa. Chyba."
+    },
+    "mood": {
+      "neon": "Neonowe odbicia, ale cieplejsze",
+      "lamp": "Pomarańcz lampki na biurku",
+      "look": "Mało światła, jedna ciepła lampa w kadrze. Powolne najazdy, bez kamery z ręki.",
+      "desk": "Nasze biurko, dla skali"
+    },
+    "comments": {
+      "c1": "Świetny hook. Może najpierw powiedz liczbę?",
+      "c2": "Obiektyw makro może być za blisko dla zabawki. Spróbuj najpierw 50 mm.",
+      "c3": "Możemy to wrzucić w piątek?"
+    }
   }
 }

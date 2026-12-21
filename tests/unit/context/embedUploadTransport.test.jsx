@@ -268,9 +268,13 @@ describe('when the network eats PATCH', () => {
     const { result } = await startWith()
     await advance(14000)
     expect(h.xhr.requests).toHaveLength(0)
+    // The line under the bar names the picked server while TUS is on it...
+    expect(result.current.selectedEndpoint).toBe(h.POOL_BASE)
     await advance(1500)
     expect(h.tus.uploads[0].abort).toHaveBeenCalled()
     expect(h.fns.toastMessage).toHaveBeenCalledWith('upload.progress.patchBlockedSwitching')
+    // ...and the reliable server as soon as the upload moves there.
+    expect(result.current.selectedEndpoint).toBe(h.RELIABLE_BASE)
     await advance(100)
     expect(result.current).toMatchObject({ videoUploadStatus: 'done', embedUrl: h.EMBED_URL, selectedEndpoint: h.RELIABLE_BASE })
   })
@@ -527,7 +531,7 @@ describe('cancelling', () => {
     await waitFor(() => expect(h.tus.uploads).toHaveLength(1))
     act(() => result.current.cancelEarlyUpload())
     expect(h.tus.uploads[0].abort).toHaveBeenCalledWith(true)
-    expect(result.current).toMatchObject({ videoUploadStatus: 'idle', uploadProgress: 0, statusText: '', uploadDetail: null })
+    expect(result.current).toMatchObject({ videoUploadStatus: 'idle', uploadProgress: 0, statusText: '', uploadDetail: null, selectedEndpoint: '' })
     expect(h.fns.toastMessage).toHaveBeenCalledWith('upload.progress.cancelled')
 
     act(() => result.current.startEarlyUpload())

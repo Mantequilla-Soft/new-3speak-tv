@@ -14,6 +14,7 @@ import { useAppStore } from '../../lib/store';
 import PromoteModal from '../Promote/PromoteModal';
 import ModalHeader from '../ModalHeader/ModalHeader';
 import { Button, ChoiceCard, Progress, SettingRow, Toggle } from '../v2/ui';
+import UploadServerNote from '../UploadServerNote/UploadServerNote';
 import { Icon } from '../v2/Icon';
 import { cx } from '../v2/helpers';
 import TimelineEditor, { withTimelineKeys, chapterIssues } from '../timeline/TimelineEditor';
@@ -22,6 +23,7 @@ import { fetchPlaySource } from '../../lib/videoData';
 import { fetchCreatorAdPrefs, syncVideoAdChoice } from '../../lib/advertiseData';
 import { adsEnabledFor } from '../../utils/config';
 import { withVideoOwnerProof } from '../../utils/videoOwnerProof';
+import { isMissingOnHive } from '../../utils/hiveUtils';
 import { splitShortHeading, withShortHeading, SHORT_TITLE_MAX } from '../../utils/shortTitle';
 import './EditVideoModal.scss';
 import Composer from '../common/Composer/Composer';
@@ -192,6 +194,10 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
 
   // Listing / NSFW / promotion (checker-backed, same as the full Edit page)
   const [listed, setListed] = useState(true);
+  // A 3Speak video with no Hive post behind it (e.g. a stream recording whose
+  // announcement never went through): nothing on chain to edit, but the owner
+  // can still unlist it, since listing lives on the checker only.
+  const [listingOnly, setListingOnly] = useState(false);
   const [isNsfw, setIsNsfw] = useState(false);
   const [reusable, setReusable] = useState(true);
   const [promotedUntil, setPromotedUntil] = useState(null);
@@ -264,13 +270,39 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
     setLoading(true);
     setLoadError(null);
 
+    // No Hive post: open the Visibility choice alone when 3Speak has the video.
+    const openListingOnly = async () => {
+      try {
+        const { data: doc } = await axios.get(`${CHECKER_URL}/videodetails/${author}/${permlink}`);
+        if (cancelled) return;
+        if (doc && (doc.owner || doc.permlink)) {
+          const isListed = doc.listed_on_3speak !== false;
+          setListed(isListed);
+          initialListedRef.current = isListed;
+          setListingOnly(true);
+          setTab('settings');
+        } else {
+          setLoadError(t('watch.edit.errors.notFound'));
+        }
+      } catch {
+        if (!cancelled) setLoadError(t('watch.edit.errors.notFound'));
+      }
+      if (!cancelled) setLoading(false);
+    };
+
     (async () => {
       try {
-        const post = await hiveClient.call('condenser_api', 'get_content', [author, permlink]);
+        let post;
+        try {
+          post = await hiveClient.call('condenser_api', 'get_content', [author, permlink]);
+        } catch (err) {
+          // hivemind answers a missing post with an error, not an empty one.
+          if (!isMissingOnHive(err)) throw err;
+          post = null;
+        }
         if (cancelled) return;
         if (!post || !post.author) {
-          setLoadError(t('watch.edit.errors.notFound'));
-          setLoading(false);
+          await openListingOnly();
           return;
         }
 
@@ -405,6 +437,7 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
     setLoadError(null);
     setSaving(false);
     setListed(true);
+    setListingOnly(false);
     setIsNsfw(false);
     setReusable(true);
     setPromotedUntil(null);
@@ -556,6 +589,10 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
   // Save from any tab. With something to fix, it goes to that tab instead.
   const trySave = (e) => {
     e?.preventDefault?.();
+    if (listingOnly) {
+      saveListingOnly();
+      return;
+    }
     if (!original || saving || videoUploading) return;
     if (errorTab) {
       selectTab(errorTab);
@@ -687,6 +724,31 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
     setVideoUploadPct(0);
     setUploadHost('');
     setVideoUploading(false);
+  };
+
+  // No Hive post: the listing is the only thing to save.
+  const saveListingOnly = async () => {
+    if (saving) return;
+    if (!listingChanged) {
+      toast.info(t('watch.edit.noChanges'));
+      return;
+    }
+    setSaving(true);
+    try {
+      await axios.put(`${CHECKER_URL}/video/listing`,
+        await withVideoOwnerProof({ owner: author, permlink, listed }, 'listing', author, permlink, { establish: true }),
+        { headers: { Authorization: `Bearer ${CHECKER_API_KEY}` } });
+      initialListedRef.current = listed;
+      toast.success(listed ? t('watch.edit.relisted') : t('watch.edit.unlisted'));
+      // Nothing on chain changed, so callers get no content to show.
+      onSaved?.(null);
+      onClose();
+    } catch (e) {
+      console.warn('Listing update failed:', e?.message);
+      toast.error(t('watch.edit.errors.listingFailed'));
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handleSave = async (e) => {
@@ -900,7 +962,9 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
 
   if (!isOpen) return null;
 
-  const tabs = [
+  const tabs = listingOnly ? [
+    { id: 'settings', icon: 'tune', label: t('watch.edit.tabs.settings'), dirty: listingChanged, error: false },
+  ] : [
     { id: 'details', icon: 'description', label: t('watch.edit.tabs.details'), dirty: detailsDirty, error: detailsError },
     { id: 'media', icon: 'image', label: t('watch.edit.tabs.media'), dirty: mediaDirty, error: false },
     ...(!isShort ? [{ id: 'timeline', icon: 'view_timeline', label: t('watch.edit.timeline'), dirty: timelineDirty, error: timelineIssues.length > 0 }] : []),
@@ -922,6 +986,7 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
   };
 
   const ready = !loading && !loadError && !!original;
+  const listingReady = !loading && !loadError && listingOnly;
   const isPromoted = promotedUntil && new Date(promotedUntil).getTime() > Date.now();
 
   return createPortal(
@@ -951,7 +1016,7 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
               tabIndex={tab === id ? 0 : -1}
               className={cx('v2-seg__opt', 'h36', 'evm-tab', tab === id && 'is-on is-active', error && 'has-error')}
               onClick={() => selectTab(id)}
-              disabled={!ready}
+              disabled={!ready && !listingReady}
             >
               <Icon name={icon} size={16} />
               <span className="evm-tab__label">{label}</span>
@@ -1163,11 +1228,12 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
                             <div className="evm-video-staged__status">
                               <span>
                                 {uploadHost
-                                  ? <Trans i18nKey="watch.edit.uploadingTo" values={{ host: uploadHost, pct: videoUploadPct }} components={{ b: <b /> }} />
+                                  ? t('upload.progress.uploadingPct', { pct: videoUploadPct })
                                   : t('watch.edit.choosingServer')}
                               </span>
                             </div>
                             <Progress value={videoUploadPct} label={t('watch.edit.videoFile')} />
+                            <UploadServerNote url={uploadHost} />
                           </div>
                         )}
 
@@ -1233,8 +1299,14 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
             </div>
           )}
 
-          {ready && tab === 'settings' && (
+          {(ready || listingReady) && tab === 'settings' && (
             <div className="evm-panel" role="tabpanel" id="evm-panel-settings" aria-labelledby="evm-tab-settings">
+              {listingReady && (
+                <p className="evm-note is-sentence" role="note">
+                  <Icon name="info" size={16} />
+                  <span>{t('watch.edit.noHivePost')}</span>
+                </p>
+              )}
               <section className="evm-group">
                 <h4 className="evm-group__title v2-eyebrow">{t('watch.edit.sections.visibility')}</h4>
                 <div className="evm-listing" role="radiogroup" aria-label={t('watch.edit.sections.visibility')}>
@@ -1260,6 +1332,7 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
               </section>
 
               {/* 33b: one group, "Content, ads and promotion"; the ad rows join it. */}
+              {ready && (
               <section className="evm-group">
                 <h4 className="evm-group__title v2-eyebrow">{t('watch.edit.sections.contentAds')}</h4>
                 <div className="evm-toggle-row">
@@ -1309,6 +1382,7 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
                   />
                 </div>
               </section>
+              )}
 
             </div>
           )}
@@ -1317,7 +1391,7 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
         {/* One Save for every tab, as before: only what changed is written. */}
         <footer className="v2-dialog__foot evm-footer">
           {/* 33b: Promote and Save side by side, 56 tall, labels flush left; the X closes. */}
-          {!isShort && (
+          {!isShort && !listingOnly && (
             <Button
               variant="secondary"
               size={56}
@@ -1337,7 +1411,7 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
             trailing="check"
             loading={saving}
             className={cx('edit-video-btn-primary is-next', errorTab && 'is-blocked')}
-            disabled={!ready || !isDirty || saving || videoUploading}
+            disabled={!(ready || listingReady) || !isDirty || saving || videoUploading}
             aria-disabled={errorTab ? 'true' : undefined}
           >
             {saving ? t('common.actions.saving') : t('watch.edit.saveChanges')}

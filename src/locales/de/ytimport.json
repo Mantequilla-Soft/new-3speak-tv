@@ -30,6 +30,7 @@
     "signIn": "Melde dich an, um deine Videos zu importieren.",
     "generic": "Der Import ist fehlgeschlagen.",
     "blocked": "YouTube hat unserem Server den Download dieses Videos gerade nicht erlaubt.",
+    "ageRestricted": "Dieses Video ist auf YouTube altersbeschränkt und kann deshalb nicht automatisch importiert werden. Lade es stattdessen in YouTube Studio herunter und lade die Datei hoch.",
     "notVideo": "Diese Datei ist kein Video.",
     "tooLongForShort": "Dieses Video ist länger als {{minutes}} Minuten und damit zu lang für einen Short. Importiere es stattdessen als normales Video.",
     "proxyPaused": "YouTube-Importe sind gerade pausiert. Bitte versuch es später noch einmal.",
@@ -48,7 +49,9 @@
     "live": "Keine vergangenen Livestreams in diesem Kanal."
   },
   "limits": "Der Import ist auf Videos mit bis zu {{minutes}} Minuten Länge und bis zu {{height}}p begrenzt.",
+  "publicOnly": "Wir können nur öffentliche Videos ohne Altersbeschränkung importieren.",
   "tooLong": "Über {{minutes}} Min.",
+  "ageRestricted": "Altersbeschränkt",
   "onSite": "Bereits auf 3Speak",
   "inBatch": "Wartet in einem Batch-Import",
   "viewPost": "Beitrag ansehen",

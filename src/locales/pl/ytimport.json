@@ -30,6 +30,7 @@
     "signIn": "Zaloguj się, aby importować swoje filmy.",
     "generic": "Import się nie powiódł.",
     "blocked": "YouTube nie pozwolił naszemu serwerowi pobrać tego filmu w tej chwili.",
+    "ageRestricted": "Ten film ma na YouTube ograniczenie wiekowe, więc nie da się go zaimportować automatycznie. Pobierz go z YouTube Studio i prześlij plik.",
     "notVideo": "Ten plik nie jest filmem.",
     "tooLongForShort": "Ten film jest dłuższy niż {{minutes}} minut, za długi na format Shorts. Zaimportuj go zamiast tego jako zwykły film.",
     "proxyPaused": "Import z YouTube jest chwilowo wstrzymany. Spróbuj ponownie później.",
@@ -48,7 +49,9 @@
     "live": "Brak zakończonych transmisji na żywo na tym kanale."
   },
   "limits": "Import jest ograniczony do filmów o długości do {{minutes}} minut, w rozdzielczości do {{height}}p.",
+  "publicOnly": "Możemy importować tylko publiczne filmy bez ograniczenia wiekowego.",
   "tooLong": "Ponad {{minutes}} min",
+  "ageRestricted": "Ograniczenie wiekowe",
   "onSite": "Już na 3Speak",
   "inBatch": "Czeka w imporcie zbiorczym",
   "viewPost": "Zobacz wpis",

@@ -2,6 +2,7 @@
   "controls": {
     "rewind10": "10 सेकंड पीछे",
     "forward10": "10 सेकंड आगे",
+    "skipSeconds": "{{n}} सेकंड",
     "reactToMoment": "इस पल पर रिएक्ट करें",
     "mute": "म्यूट करें",
     "unmute": "अनम्यूट करें",

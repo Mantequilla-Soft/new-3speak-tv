@@ -1,9 +1,11 @@
 import * as tus from 'tus-js-client';
+import { createElement, Fragment } from 'react';
 import { toastIn } from './toast';
 import { t } from '../i18n';
 import { EMBED_API_KEY, CHECKER_URL, CHECKER_API_KEY } from './config';
 import { pickEmbedEndpoint } from './embedEndpoints';
 import { withVideoOwnerProof, uploadProofMetadata } from './videoOwnerProof';
+import UploadServerNote from '../components/UploadServerNote/UploadServerNote';
 
 // Every toast from this module is headed "Live"; the message becomes the
 // line under it. See utils/toast.js.
@@ -52,6 +54,14 @@ export async function publishStreamVod({
 
   try {
     const { base, uploadUrl } = await pickEmbedEndpoint();
+    // The percentage, with the server that took the file in small under it
+    // (components/UploadServerNote: host only).
+    const uploadingLine = (pct) => createElement(
+      Fragment, null,
+      t('misc.streamVod.uploading', { pct }),
+      createElement(UploadServerNote, { url: base || uploadUrl }),
+    );
+    toast.loading(uploadingLine(0), { id: toastId });
 
     const proofMeta = await uploadProofMetadata(owner, { establish: true });
     await new Promise((resolve, reject) => {
@@ -74,7 +84,7 @@ export async function publishStreamVod({
         },
         onProgress: (sent, total) => {
           const pct = total ? Math.round((sent / total) * 100) : 0;
-          toast.loading(t('misc.streamVod.uploading', { pct }), { id: toastId });
+          toast.loading(uploadingLine(pct), { id: toastId });
         },
         onError: reject,
         onSuccess: resolve,

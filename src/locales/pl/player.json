@@ -2,6 +2,7 @@
   "controls": {
     "rewind10": "Cofnij o 10 s",
     "forward10": "Do przodu o 10 s",
+    "skipSeconds": "{{n}} sekund",
     "reactToMoment": "Zareaguj na ten moment",
     "mute": "Wycisz",
     "unmute": "Wyłącz wyciszenie",

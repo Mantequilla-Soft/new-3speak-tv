@@ -187,7 +187,8 @@ export async function publishAudiogramShorts({ audiograms, user, isPremium, epis
     try {
       step('upload');
       const file = await d.fetchFile(a.url);
-      const asset = await d.upload(file, { owner: user, duration: a.duration, short: true });
+      // The server the upload picked, as 'upload' again with { server } (its host)
+      const asset = await d.upload(file, { owner: user, duration: a.duration, short: true, onEndpoint: (server) => step('upload', { server }) });
       // the thumbnail made in the upload, else a frame 1.5 s in
       let thumbnailUrl = /^https:\/\//.test(a.thumbnailUrl || '') ? a.thumbnailUrl : null;
       if (!thumbnailUrl) {

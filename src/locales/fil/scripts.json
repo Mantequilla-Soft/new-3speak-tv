@@ -9,14 +9,89 @@
     "action": "Mag-log in",
     "confirm": "Kumpirmahing ako ito"
   },
-  "intro": {
-    "title": "Paano gumagana ang Mga Script",
-    "ideaTitle": "Itago ang bawat ideya",
-    "idea": "Mag-type ng ideya at pindutin ang Enter. Magdagdag ng hook, mga ideya sa pamagat, tala, tag at link kapag mayroon ka na.",
-    "scriptTitle": "Isulat ang script",
-    "script": "Hook, intro, mga bahagi at call to action, na may haba ayon sa bilis mong magsalita at mga kabanata mula sa mga bahagi mo.",
-    "boardTitle": "Planuhin ang mga shot",
-    "board": "Listahan ng shot na lalagyan ng tsek habang nagre-record at storyboard na puwedeng i-play. Tapos mag-record gamit ang teleprompter at mag-upload."
+  "guide": {
+    "title": "Planuhin ang video mo bago mo ito i-shoot",
+    "lead": "Pinaplano ang magagandang video. Kapag alam mo kung ano ang sasabihin, ano ang kukunan at ano ang magiging itsura nito, mas mabilis ang shooting, mas kaunti ang retake at mas matagal manood ang mga tao. Nasa Mga Script ang buong plano ng bawat video, sa iisang lugar.",
+    "how": "Paano ito gumagana",
+    "steps": {
+      "idea": {
+        "title": "1. Isulat ang ideya",
+        "body": "I-type ito sa kahon at pindutin ang Enter. Bawat ideya ay nagiging card sa board mo."
+      },
+      "board": {
+        "title": "2. Isulong ito",
+        "body": "Ang mga column ay ang mga hakbang mula ideya hanggang mailathala. I-drag ang card sa susunod na column habang umuusad ang video mo."
+      },
+      "script": {
+        "title": "3. Isulat ang script",
+        "body": "Isulat nang bahagi-bahagi ang sasabihin mo. Makikita mo kung gaano katagal itong sabihin."
+      },
+      "shots": {
+        "title": "4. Planuhin ang mga shot",
+        "body": "Ilista ang bawat camera shot, at i-tsek ang mga ito habang nagshu-shoot ka, para walang kulang mamaya."
+      },
+      "look": {
+        "title": "5. I-sketch ang itsura",
+        "body": "Isang storyboard na may larawan sa bawat sandali, at isang mood board na may mga larawan at kulay. I-play ang storyboard para makita ang video mo bago mo ito i-shoot."
+      },
+      "film": {
+        "title": "6. Mag-shoot at mag-upload",
+        "body": "Basahin ang script mo sa teleprompter habang nagre-record, saka mag-upload. Napupunan na para sa iyo ang title, tags at mga kabanata."
+      }
+    },
+    "together": {
+      "title": "Magtulungan",
+      "body": "Ibahagi ang proyekto sa kahit sino sa Hive gamit ang pangalan nila. Ikaw ang pipili kung babasahin lang nila ito, magkokomento sila, o babaguhin din nila. Puwedeng maglagay ng komento sa kahit anong bahagi, at makikita mo kung sino ang gumagawa rito ngayon."
+    },
+    "good": {
+      "title": "Mabuting malaman",
+      "private": "Pribado: ikaw lang at ang mga taong binahaginan mo ng proyekto ang makakakita nito.",
+      "saves": "Kusang nase-save ang lahat, at itinatago ang mga naunang bersyon ng script para makabalik ka.",
+      "small": "Magsimula nang maliit: ang ideya na may malakas na unang pangungusap ay plano na. Punan ang iba kapag kailangan mo na."
+    },
+    "gotIt": "Sige",
+    "open": "Paano ito gumagana",
+    "tour": "Mag-tour"
+  },
+  "tour": {
+    "stepOf": "Hakbang {{n}} sa {{total}}",
+    "skip": "Laktawan",
+    "back": "Bumalik",
+    "next": "Susunod",
+    "done": "Tapos na",
+    "open": "Ipakita sa akin",
+    "intro": {
+      "title": "Ito ang plano para sa isang video",
+      "body": "Nandito ang lahat para sa video na ito, at kusa itong nase-save habang nagta-type ka. Palitan ang Yugto habang umuusad ka: inililipat nito ang card sa board mo."
+    },
+    "idea": {
+      "title": "Ideya: bakit ito dapat panoorin",
+      "body": "Magsimula sa hook, ang unang mga segundo na nagpapanatili sa mga tao. Magdagdag ng mga ideya ng title, tala, tags at link. Ang title at tags na pipiliin mo ang gagamitin kapag nag-upload ka."
+    },
+    "script": {
+      "title": "Script: ang sasabihin mo",
+      "body": "Isulat ito nang bahagi-bahagi: hook, intro, mga seksyon at call to action. Makikita mo kung gaano katagal itong sabihin, at nagiging mga kabanata ang mga title ng seksyon mo."
+    },
+    "shots": {
+      "title": "Mga shot: ang kukunan mo",
+      "body": "Ilista ang bawat camera shot: gaano kalapit, mula saan at ano ang makikita. I-tsek ang mga ito habang nagshu-shoot, para walang kulang sa pag-edit."
+    },
+    "storyboard": {
+      "title": "Storyboard: tingnan bago mag-shoot",
+      "body": "Magdagdag ng larawan sa bawat sandali, kasama ang nangyayari at ang sinasabi. Pindutin ang I-play para panoorin ito na parang rough cut."
+    },
+    "mood": {
+      "title": "Mood board: ang magiging itsura",
+      "body": "Mag-ipon ng libreng larawan, sarili mong mga larawan, kulay at tala para sa ilaw at pakiramdam ng video mo. Kopyahin ang credits papunta sa description mo."
+    },
+    "share": {
+      "title": "Magtulungan dito",
+      "body": "Ibahagi ang proyekto sa kahit sino sa Hive at piliin kung puwede nilang basahin, komentuhan o baguhin ito. Puwedeng maglagay ng komento sa kahit anong bahagi, at makikita mo kung sino ang nandito ngayon. Nasa Iba pa ang mga lumang bersyon ng script."
+    },
+    "film": {
+      "title": "Mag-shoot at mag-upload",
+      "body": "Kapag handa na ang plano, basahin ang script sa teleprompter o mag-record gamit ito, saka mag-upload. Buksan ulit ang tour na ito gamit ang ? na button."
+    }
   },
   "home": {
     "capture": "Bagong ideya: mag-type ng pamagat at pindutin ang Enter",
@@ -40,7 +115,7 @@
   "card": {
     "words": "{{n}} salita",
     "shots": "{{done}} sa {{n}} shot ang tapos",
-    "frames": "{{n}} frame ng storyboard",
+    "frames": "{{n}} frame ng storyboard", "mood": "{{n}} sa mood board",
     "comments": "{{n}} bukas na komento",
     "move": "Ilipat o buksan",
     "moveTitle": "Ilipat sa",
@@ -53,11 +128,18 @@
   "kinds": { "video": "Video", "short": "Short", "audio": "Audio", "live": "Live stream" },
   "colors": { "none": "Walang label", "red": "Pulang label", "cyan": "Cyan na label" },
   "roles": { "owner": "May-ari", "view": "Puwedeng tumingin", "comment": "Puwedeng magkomento", "edit": "Puwedeng mag-edit" },
-  "parts": { "script": "ang script", "shots": "ang listahan ng shot", "frames": "ang storyboard" },
-  "tabs": { "label": "Mga bahagi ng proyekto", "idea": "Ideya", "script": "Script", "shots": "Mga shot", "storyboard": "Storyboard" },
+  "parts": { "script": "ang script", "shots": "ang listahan ng shot", "frames": "ang storyboard", "mood": "ang mood board" },
+  "tabs": { "label": "Mga bahagi ng proyekto", "idea": "Ideya", "script": "Script", "shots": "Mga shot", "storyboard": "Storyboard", "mood": "Mood board" },
   "save": {
     "saved": "Na-save", "saving": "Sine-save", "retrying": "Hindi pa na-save, sinusubukan ulit",
     "failed": "Hindi na-save", "conflict": "Binago ng iba"
+  },
+  "tabHints": {
+    "idea": "Tungkol saan ang video at bakit ito dapat panoorin.",
+    "script": "Ang sasabihin mo, bahagi-bahagi, at gaano ito katagal.",
+    "shots": "Bawat camera shot na kailangan mo. I-tsek habang nagshu-shoot.",
+    "storyboard": "Isang larawan sa bawat sandali. Pindutin ang I-play para makita ang video bago mag-shoot.",
+    "mood": "Ang itsura ng video mo: mga larawan, kulay at tala."
   },
   "people": { "label": "Mga tao sa proyektong ito", "here": "Nandito ngayon si @{{user}} {{part}}" },
   "project": {
@@ -172,6 +254,89 @@
     "emptyTitle": "Wala pang storyboard",
     "empty": "I-sketch ang bawat sandali ng video: larawan, ang nangyayari at ang sinasabi. Tapos i-play para makita ang daloy."
   },
+  "sketch": {
+    "draw": "Gumuhit",
+    "title": "Iguhit ang frame na ito",
+    "sub": "Sapat na ang mabilis na sketch: sino ang nasaan, at paano gumagalaw ang camera.",
+    "hint": "Gumuhit dito gamit ang mouse, daliri o pen.",
+    "tool": "Tool",
+    "tools": {
+      "pen": "Pen",
+      "eraser": "Pambura",
+      "line": "Linya",
+      "arrow": "Arrow",
+      "rect": "Kahon"
+    },
+    "size": "Laki",
+    "sizes": {
+      "thin": "Manipis",
+      "medium": "Katamtaman",
+      "thick": "Makapal"
+    },
+    "color": "Kulay",
+    "colors": {
+      "black": "Itim",
+      "white": "Puti",
+      "grey": "Abo",
+      "red": "Pula",
+      "cyan": "Cyan",
+      "yellow": "Dilaw"
+    },
+    "undo": "I-undo",
+    "redo": "I-redo",
+    "clear": "Burahin lahat",
+    "clearConfirm": "Burahin ang buong drawing?",
+    "onPicture": "Sa larawan",
+    "save": "I-save ang drawing",
+    "cancel": "Kanselahin",
+    "discardConfirm": "Isara nang hindi sine-save ang drawing mo?"
+  },
+  "mood": {
+    "find": "Maghanap ng larawan",
+    "upload": "Mag-upload",
+    "addColor": "Kulay",
+    "addNote": "Tala",
+    "copyCredits": "Kopyahin ang credits",
+    "creditsCopied": "Nakopya ang credits. I-paste ito sa description ng video mo.",
+    "copyFailed": "Hindi gumana ang pagkopya rito.",
+    "noCredits": "Lalabas ang credits kapag may mga larawan na mula sa Commons ang board.",
+    "creditLine": "\"{{title}}\" ni {{credit}}, {{license}}: {{page}}",
+    "creditLineNoBy": "\"{{title}}\", {{license}}: {{page}}",
+    "stats": "{{n}} sa board",
+    "palette": "Mga kulay",
+    "copyHex": "Kopyahin ang {{hex}}",
+    "hexCopied": "Nakopya ang {{hex}}",
+    "emptyTitle": "Wala pang mood board",
+    "empty": "Ipunin ang itsura ng video mo: larawan, kulay at tala. Maghanap ng libreng larawan sa Wikimedia Commons, o mag-upload ng sarili mo.",
+    "dropHint": "I-drop o i-paste dito ang isang larawan para idagdag ito.",
+    "notePlaceholder": "Isang tala: ang ilaw, ang pakiramdam, isang reference",
+    "captionPlaceholder": "Bakit ito (opsyonal)",
+    "note": "Tala",
+    "caption": "Tala sa larawang ito",
+    "deleteConfirm": "Burahin ang item na ito at ang tala nito?",
+    "full": "Puno na ang board ({{n}} item). Mag-alis ng ilan para makapagdagdag pa.",
+    "open": "Buksan ang {{title}}",
+    "image": "Larawan",
+    "pickColor": "Palitan ang kulay",
+    "uploading": "Ina-upload",
+    "yourUpload": "Upload mo",
+    "source": "Pinagmulang page",
+    "license": "Lisensya",
+    "searchTitle": "Maghanap ng larawan",
+    "searchSub": "Mga libreng larawan na puwede mong gamitin basta may credit",
+    "searchPlaceholder": "Halimbawa \"rainy street at night\"",
+    "search": "Hanapin",
+    "add": "Idagdag sa board",
+    "added": "Nasa board na",
+    "more": "Mag-load pa",
+    "none": "Walang nahanap. Subukan ang ibang salita (pinakamarami ang lumalabas sa English).",
+    "busy": "Abala ang Wikimedia Commons. Subukan ulit maya-maya.",
+    "failed": "Hindi gumana ang paghahanap. Subukan ulit.",
+    "start": "I-type ang hinahanap mo at pindutin ang Hanapin.",
+    "from": "Galing sa Wikimedia Commons ang mga larawan at doon sila nananatili. Suriin ang bawat lisensya at bigyan ng credit ang mga gumawa: ang Kopyahin ang credits sa board ang magbibigay ng mga linya.",
+    "previous": "Naunang larawan",
+    "next": "Susunod na larawan"
+  },
   "prompter": {
     "title": "Teleprompter", "start": "Simulan", "pause": "I-pause", "speed": "Bilis", "slower": "Mas mabagal",
     "faster": "Mas mabilis", "size": "Laki ng teksto", "smaller": "Mas maliit na teksto", "bigger": "Mas malaking teksto",
@@ -180,6 +345,7 @@
   },
   "share": {
     "title": "Ibahagi ang proyektong ito", "name": "Pangalan sa Hive", "namePlaceholder": "pangalan sa hive",
+    "intro": "Ang mga tao lang sa listahang ito ang makakakita ng proyekto. Magdagdag ng tao gamit ang pangalan nila sa Hive at piliin kung ano ang puwede nilang gawin.",
     "role": "Ang puwede nilang gawin", "roleOf": "Ang puwedeng gawin ni @{{user}}", "add": "Idagdag", "you": "ikaw",
     "remove": "Alisin si @{{user}}", "empty": "Ikaw lang ang nakakakita ng proyektong ito.",
     "badName": "Mag-type ng pangalan ng Hive account.", "isOwner": "Iyan ang may-ari.",
@@ -201,7 +367,7 @@
     "noneSub": "Magtanong o magmungkahi ng pagbabago. Makikita ito ng lahat sa proyekto.",
     "full": "Masyadong marami ang komento sa proyektong ito. Burahin muna ang ilang naresolba na.",
     "failed": "Hindi ito gumana. Subukan ulit.",
-    "onProject": "Ang ideya", "onBlock": "Script: {{name}}", "onShot": "Shot {{n}}", "onFrame": "Frame {{n}}",
+    "onProject": "Ang ideya", "onBlock": "Script: {{name}}", "onShot": "Shot {{n}}", "onFrame": "Frame {{n}}", "onMood": "Item sa mood board {{n}}",
     "gone": "Isang bagay na nabura"
   },
   "versions": {
@@ -227,5 +393,81 @@
     "delete": "Hindi mabura ang proyekto.",
     "leave": "Hindi ka nakaalis sa proyekto. Subukan ulit.",
     "tooMany": "Masyadong marami nang sabay-sabay. Maghintay ng isang minuto at subukan ulit."
+  },
+  "example": {
+    "banner": {
+      "title": "Isa itong halimbawang plano",
+      "body": "Tumingin-tingin, i-play ang storyboard, subukan ang teleprompter. Sa page na Mga Script nagsisimula ang sarili mong mga plano.",
+      "start": "Gumawa ng sarili ko"
+    },
+    "plan": {
+      "title": "Bakit hinuhulog ng pusa ko ang lahat mula sa mesa",
+      "hook": "Nakapaghulog na ang pusa ko ng 47 bagay mula sa mesang ito ngayong taon. Ngayon, aalamin ko kung bakit.",
+      "title2": "Kinunan ko ang pusa ko nang isang linggo (47 tasa ang lumipas)",
+      "title3": "Naiinip ba, gutom, o pasaway lang ang pusa ko?",
+      "note": "Mag-film nang isang linggo. Unang araw: ang cup test. Tanungin ang vet sa Miyerkules.\nPanatilihing wala pang 6 na minuto. Puwedeng tungkol sa keyboard ang part two.",
+      "link1": "Huling cat video ko, parehong mesa",
+      "link2": "Background tungkol sa kung paano maglaro ang mga pusa"
+    },
+    "blocks": {
+      "hookVisual": "Close-up: nakatitig ang pusa sa camera, tapos itinutulak ang tasa palabas ng mesa.",
+      "introTitle": "Intro",
+      "introVisual": "Ako sa mesa, ang pusa sa estante sa likod ko.",
+      "introText": "Hi, ako si badadib. Ang bida ngayon ay si Mishu, ang boss ng bahay na ito. Kinunan ko siya nang isang linggo para sagutin ang isang tanong: naiinip ba siya, gutom, o pasaway lang?",
+      "cupsTitle": "Unang araw: ang cup test",
+      "cupsVisual": "Wide shot ng mesa: tatlong tasa na magkakahanay, may timer sa screen.",
+      "cupsText": "Tatlong tasa, isang camera, isang pusa. Lumabas ako ng kwarto nang sampung minuto. Apatnapung segundo lang tumagal ang unang tasa.",
+      "noteText": "I-check ang tunog ng camera sa pasilyo bago ang ikalawang araw.",
+      "vetTitle": "Ang sabi ng vet",
+      "vetVisual": "Tawag sa telepono na may captions. Mga laruan sa alpombra.",
+      "vetText": "Tumawa ang vet namin, tapos may sinabing kapaki-pakinabang: itinutulak ng mga pusa ang mga bagay para makita kung ano ang mangyayari, at kung ano ang gagawin natin.",
+      "fixTitle": "Ang solusyong gumana",
+      "fixVisual": "Puzzle feeder sa slow motion. Nalutas ito ng pusa.",
+      "fixText": "Labinlimang minutong laro bago magtrabaho at puzzle feeder sa tanghalian. Pagdating ng Biyernes, isang tasa na lang ang nasa sahig, at akin pa iyon.",
+      "ctaVisual": "Ako, hawak ang puzzle feeder sa harap ng camera.",
+      "ctaText": "Ginagawa rin ba ito ng pusa mo? Sabihin sa comments kung ano ang madalas niyang ihulog, at i-follow ako para sa part two: ang keyboard.",
+      "outroVisual": "Naglalakad ang pusa sa keyboard. Cut to black.",
+      "outroText": "Salamat sa panonood. Nagba-bye si Mishu. Siguro."
+    },
+    "shots": {
+      "s1": "Nakatitig si Mishu sa lens",
+      "s2": "Itinutulak ng paa ang tasa palabas ng gilid",
+      "s3": "Ako na nagsasalita, ang pusa sa estante sa likod",
+      "s4": "Tatlong tasa na magkakahanay, timer sa screen",
+      "s5": "Lumingon si Mishu sa akin mula sa pinto",
+      "s6": "Telepono na naka-speaker, mga notes ko",
+      "s7": "Mga laruan sa buong alpombra",
+      "s8": "Ilong at paa sa puzzle feeder",
+      "s9": "Hawak ang feeder sa harap ng camera",
+      "s10": "Naglalakad ang pusa sa keyboard",
+      "light": "Liwanag ng bintana mula sa kaliwa",
+      "slow": "Mag-film sa 120 fps para sa slow motion",
+      "focus": "I-lock ang focus, tape marks para sa mga tasa",
+      "desk": "Mesa",
+      "hallway": "Pasilyo",
+      "kitchen": "Kusina",
+      "living": "Sala"
+    },
+    "frames": {
+      "f1": "Nakatitig si Mishu sa lens. Hintayin sandali.",
+      "f2": "Ang paa, ang tasa, ang gilid. Slow motion.",
+      "f3": "Ako sa mesa, ang pusa sa estante sa likod ko.",
+      "f4": "Tatlong tasa, timer sa screen.",
+      "f5": "Close-up ng puzzle feeder.",
+      "f6": "Lakad sa keyboard, cut to black.",
+      "hi": "Hi, ako si badadib.",
+      "bye": "Nagba-bye si Mishu. Siguro."
+    },
+    "mood": {
+      "neon": "Ang mga repleksyon ng neon, pero mas mainit",
+      "lamp": "Kahel ng desk lamp",
+      "look": "Madilim, isang mainit na lampara sa frame. Mabagal na push, walang handheld.",
+      "desk": "Ang mesa namin, para sa sukat"
+    },
+    "comments": {
+      "c1": "Gustong-gusto ko ang hook na ito. Siguro unahin ang numero?",
+      "c2": "Baka masyadong malapit ang macro lens para sa feeder. Subukan muna ang 50mm.",
+      "c3": "Puwede ba nating i-post ito sa Biyernes?"
+    }
   }
 }

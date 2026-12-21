@@ -48,6 +48,8 @@ const refusal = (code, extra = {}) => Object.assign(new Error(code), { code, ...
 
 beforeEach(() => {
   useAppStore.setState({ user: 'badadib', authenticated: true })
+  localStorage.clear()
+  localStorage.setItem('3speak_scripts_tour_seen', '1') // the tour has its own tests below
   for (const k of Object.keys(api)) delete api[k]
   api.getScript = vi.fn(async () => project())
   api.pingScript = vi.fn(async () => ({ metaRev: 3, script: 2, shots: 0, frames: 0, comments: 0, openComments: 0, here: [] }))
@@ -78,6 +80,23 @@ describe('one project: loading and tabs', () => {
     expect(screen.getByText('No shots yet')).toBeInTheDocument()
     await user.click(screen.getByRole('tab', { name: /Storyboard/ }))
     expect(screen.getByText('No storyboard yet')).toBeInTheDocument()
+  })
+
+  it('the Mood board tab comes after Storyboard when the checker has the part; ?tab=mood without it shows the idea', async () => {
+    api.getScript = vi.fn(async () => project({ mood: { items: [], rev: 0 } }))
+    const first = mount('/scripts/p1?tab=mood')
+    expect(await screen.findByText('No mood board yet')).toBeInTheDocument()
+    const names = screen.getAllByRole('tab').map((x) => x.textContent)
+    expect(names.findIndex((n) => /Mood board/.test(n))).toBe(names.findIndex((n) => /Storyboard/.test(n)) + 1)
+    await waitFor(() => expect(api.pingScript).toHaveBeenCalledWith('badadib', 'p1', 'mood'))
+    first.unmount()
+
+    api.getScript = vi.fn(async () => project())
+    mount('/scripts/p1?tab=mood')
+    expect(await screen.findByRole('textbox', { name: 'Title' })).toBeInTheDocument()
+    expect(screen.queryByRole('tab', { name: /Mood board/ })).toBe(null)
+    expect(screen.getByRole('tab', { name: /Idea/ })).toHaveAttribute('aria-selected', 'true')
+    await waitFor(() => expect(api.pingScript).toHaveBeenLastCalledWith('badadib', 'p1', 'idea'))
   })
 
   it('a session it cannot prove asks to confirm, then the project opens', async () => {
@@ -194,5 +213,49 @@ describe('one project: actions', () => {
     const handoff = JSON.parse(sessionStorage.getItem('3speak_scripts_upload'))
     expect(handoff).toMatchObject({ title: 'Why bees dance', tags: ['bees'], projectId: 'p1' })
     expect(handoff.description.startsWith('Bees vote with their feet.')).toBe(true)
+  })
+})
+
+describe('one project: the tour', () => {
+  const tour = () => screen.queryByRole('dialog', { name: 'This is the plan for one video' })
+
+  it('opens by itself the first time a project is opened, and only then', async () => {
+    localStorage.removeItem('3speak_scripts_tour_seen')
+    const { unmount } = mount()
+    expect(await screen.findByRole('dialog', { name: 'This is the plan for one video' })).toHaveTextContent('Step 1 of 7') // no mood board part
+    expect(localStorage.getItem('3speak_scripts_tour_seen')).toBe('1')
+    unmount()
+    mount()
+    expect(await screen.findByRole('textbox', { name: 'Title' })).toBeInTheDocument()
+    expect(tour()).not.toBeInTheDocument()
+  })
+
+  it('?tour=1 opens it (the guide sent us here) and leaves the address clean', async () => {
+    mount('/scripts/p1?tour=1')
+    expect(await screen.findByRole('dialog', { name: 'This is the plan for one video' })).toBeInTheDocument()
+    await waitFor(() => expect(where()).toBe('/scripts/p1'))
+  })
+
+  it('the ? button opens it any time; its steps open the tabs', async () => {
+    api.getScript = vi.fn(async () => project({ mood: { items: [], rev: 0 } }))
+    const { user } = mount()
+    expect(await screen.findByRole('textbox', { name: 'Title' })).toBeInTheDocument()
+    expect(tour()).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Show me around' }))
+    expect(tour()).toHaveTextContent('Step 1 of 8')
+    await user.click(screen.getByRole('button', { name: 'Next' }))
+    await user.click(screen.getByRole('button', { name: 'Next' }))
+    expect(screen.getByRole('dialog', { name: 'Script: what you say' })).toBeInTheDocument()
+    await waitFor(() => expect(where()).toBe('/scripts/p1?tab=script'))
+    expect(screen.getByRole('tab', { name: /Script/ })).toHaveAttribute('aria-selected', 'true')
+    await user.click(screen.getByRole('button', { name: 'Skip' }))
+    expect(screen.queryByRole('dialog', { name: 'Script: what you say' })).not.toBeInTheDocument()
+  })
+
+  it('under the tabs one line says what the open tab is for', async () => {
+    const { user } = mount()
+    expect(await screen.findByText('What the video is about and why people should watch it.')).toBeInTheDocument()
+    await user.click(screen.getByRole('tab', { name: /Shots/ }))
+    expect(screen.getByText('Every camera shot you need. Tick them off while you film.')).toBeInTheDocument()
   })
 })

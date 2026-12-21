@@ -543,7 +543,7 @@ export default function YoutubeImportPage() {
   // a tile already on 3Speak opens its post. Instagram's reels tab has no
   // caption or date: those are looked up when the tile is ticked.
   const pickTile = (v) => {
-    if (blockedMinutes(v) || ['starting', 'server', 'transfer', 'handoff'].includes(phase)) return;
+    if (blockedMinutes(v) || v.ageRestricted || ['starting', 'server', 'transfer', 'handoff'].includes(phase)) return;
     if (importedMap[v.id]) { navigate(`/@${user}/${importedMap[v.id]}`); return; }
     if (inBatch[v.id]) return;
     if (!picked.some((x) => x.id === v.id) && v.platform === 'instagram' && !v.publishedAt && !enrichedRef.current.has(v.id)) {
@@ -580,11 +580,13 @@ export default function YoutubeImportPage() {
       {card && <h3 className="yt-import__fallback-title">{t('ytimport.fallback.title')}</h3>}
       <p className="yt-import__error" role={card ? undefined : 'alert'}>
         {failure?.code === 'bot_check' ? t('ytimport.errors.blocked')
+          : failure?.code === 'age_restricted' ? t('ytimport.errors.ageRestricted')
           : failure?.code === 'proxy_paused' ? t('ytimport.errors.proxyPaused')
             : failure?.message}
       </p>
       <p className="yt-import__muted">{t(v.platform === 'rss' ? 'ytimport.rss.fallbackIntro' : 'ytimport.fallback.intro')}</p>
-      {v.platform !== 'youtube' ? (
+      {/* YouTube videos come from the channel list without a platform field. */}
+      {(v.platform || 'youtube') !== 'youtube' ? (
         <ol className="yt-import__steps">
           <li><span className="num">1</span><span>{t(`ytimport.${v.platform}.fallbackStep1`)}</span></li>
           <li><span className="num">2</span><span>{t(`ytimport.${v.platform}.fallbackStep2`)}</span></li>
@@ -665,6 +667,8 @@ export default function YoutubeImportPage() {
 
   const renderCard = (v) => {
     const blocked = blockedMinutes(v);
+    // 18+ on YouTube: only a signed-in adult account can fetch it (server/youtube-import.cjs).
+    const ageBlocked = !!v.ageRestricted;
     const auto = comesAuto(v);
     const onSite = !!importedMap[v.id];
     // Waiting in a batch: not tickable (the server refuses it twice too).
@@ -674,6 +678,7 @@ export default function YoutubeImportPage() {
     const shown = isPicked ? { ...v, ...picked.find((x) => x.id === v.id) } : v;
     // 33c: a tile that cannot be ticked says why in a chip under its title.
     const tag = onSite ? t('ytimport.onSite')
+      : ageBlocked ? t('ytimport.ageRestricted')
       : blocked ? t('ytimport.tooLong', { minutes: blocked })
         : waiting ? t('ytimport.inBatch')
           : null;
@@ -682,15 +687,16 @@ export default function YoutubeImportPage() {
       <div
         key={v.id}
         id={`yt-import-card-${v.id}`}
-        className={`yt-import__card${blocked ? ' yt-import__card--too-long' : ''}${isPicked ? ' yt-import__card--picked' : ''}${tag ? ' yt-import__card--tagged' : ''}`}
+        className={`yt-import__card${blocked || (ageBlocked && !onSite) ? ' yt-import__card--too-long' : ''}${isPicked ? ' yt-import__card--picked' : ''}${tag ? ' yt-import__card--tagged' : ''}`}
       >
         <button
           type="button"
           className="yt-import__pick"
           onClick={() => pickTile(v)}
-          disabled={!!blocked || waiting || auto || busy || (full && !onSite)}
+          disabled={!!blocked || (ageBlocked && !onSite) || waiting || auto || busy || (full && !onSite)}
           aria-pressed={tag || auto ? undefined : isPicked}
-          title={blocked ? t('ytimport.tooLong', { minutes: blocked })
+          title={ageBlocked && !onSite ? t('ytimport.errors.ageRestricted')
+            : blocked ? t('ytimport.tooLong', { minutes: blocked })
             : auto ? t('ytimport.auto.comesAuto')
               : waiting ? t('ytimport.inBatch')
                 : onSite ? t('ytimport.viewPost')
@@ -937,6 +943,7 @@ export default function YoutubeImportPage() {
             <Icon name="info" size={20} />
             <span>
               {t('ytimport.limits', { minutes: limitMinutes, height: status.limits.maxHeight })}
+              {platform === 'youtube' && <>{' '}{t('ytimport.publicOnly')}</>}
               {!status.premium && status.limits.premiumHeight > status.limits.maxHeight && (
                 <>{' '}{t('ytimport.premiumHint', { height: status.limits.premiumHeight })}</>
               )}

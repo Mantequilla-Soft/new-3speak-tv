@@ -175,10 +175,10 @@
   "edit": {
     "title": "Modifier la vidéo",
     "loading": "Chargement de la publication…",
+    "noHivePost": "Cette vidéo n'a pas de publication sur Hive : seule sa visibilité peut être modifiée ici.",
     "videoFile": "Fichier vidéo",
     "replaceVideo": "Remplacer la vidéo",
     "replaceHint": "Remplace le fichier vidéo de cette publication. Tout le reste est conservé : la publication garde ses votes, ses gains, ses commentaires, sa date de mise en ligne et sa place sur votre profil. Ne touchez à rien pour garder la vidéo actuelle.",
-    "uploadingTo": "Mise en ligne sur <b>{{host}}</b>… {{pct}} %",
     "choosingServer": "Choix d'un serveur de mise en ligne…",
     "uploadedTo": "Mise en ligne sur <b>{{host}}</b> terminée. Appuyez sur Enregistrer pour l'appliquer.",
     "uploaded": "Mise en ligne terminée. Appuyez sur Enregistrer pour l'appliquer.",

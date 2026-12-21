@@ -2,6 +2,7 @@
   "controls": {
     "rewind10": "Mundur 10 dtk",
     "forward10": "Maju 10 dtk",
+    "skipSeconds": "{{n}} detik",
     "reactToMoment": "Beri reaksi pada momen ini",
     "mute": "Bisukan",
     "unmute": "Bunyikan",

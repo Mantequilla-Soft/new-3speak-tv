@@ -175,10 +175,10 @@
   "edit": {
     "title": "Editar video",
     "loading": "Cargando la publicación actual…",
+    "noHivePost": "Este vídeo no tiene publicación en Hive, así que aquí solo se puede cambiar su visibilidad.",
     "videoFile": "Archivo de video",
     "replaceVideo": "Reemplazar video",
     "replaceHint": "Cambia el archivo de video de esta publicación. Todo lo demás se mantiene igual: la publicación conserva sus votos, pago, comentarios, fecha de subida y su lugar en tu perfil. No toques esto si quieres conservar el video actual.",
-    "uploadingTo": "Subiendo a <b>{{host}}</b>… {{pct}}%",
     "choosingServer": "Eligiendo un servidor de subida…",
     "uploadedTo": "Subido a <b>{{host}}</b>. Presiona Guardar para reemplazarlo.",
     "uploaded": "Subido. Presiona Guardar para reemplazarlo.",

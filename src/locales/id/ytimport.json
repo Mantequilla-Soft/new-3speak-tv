@@ -30,6 +30,7 @@
     "signIn": "Masuk untuk mengimpor video Anda.",
     "generic": "Impor gagal.",
     "blocked": "YouTube tidak mengizinkan server kami mengunduh video ini saat ini.",
+    "ageRestricted": "Video ini dibatasi usia di YouTube, jadi tidak bisa diimpor otomatis. Unduh dari YouTube Studio, lalu unggah filenya.",
     "notVideo": "File itu bukan video.",
     "tooLongForShort": "Video ini berdurasi lebih dari {{minutes}} menit, terlalu panjang untuk sebuah Short. Impor sebagai video biasa saja.",
     "proxyPaused": "Impor dari YouTube sedang dijeda untuk sementara. Coba lagi nanti.",
@@ -48,7 +49,9 @@
     "live": "Tidak ada siaran langsung sebelumnya di channel ini."
   },
   "limits": "Impor dibatasi untuk video hingga {{minutes}} menit, dengan resolusi hingga {{height}}p.",
+  "publicOnly": "Kami hanya bisa mengimpor video publik yang tidak dibatasi usia.",
   "tooLong": "Lebih dari {{minutes}} mnt",
+  "ageRestricted": "Dibatasi usia",
   "onSite": "Sudah ada di 3Speak",
   "inBatch": "Menunggu dalam impor massal",
   "viewPost": "Lihat postingan",

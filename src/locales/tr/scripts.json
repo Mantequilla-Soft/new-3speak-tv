@@ -9,14 +9,89 @@
     "action": "Giriş yap",
     "confirm": "Ben olduğumu doğrula"
   },
-  "intro": {
-    "title": "Senaryolar nasıl çalışır",
-    "ideaTitle": "Her fikri sakla",
-    "idea": "Bir fikir yaz ve Enter'a bas. Kanca, başlık fikirleri, notlar, etiketler ve bağlantıları elinde olunca ekle.",
-    "scriptTitle": "Senaryoyu yaz",
-    "script": "Kanca, giriş, bölümler ve harekete geçirici çağrı; konuşma hızına göre süre ve bölümlerinden çıkan başlıklar.",
-    "boardTitle": "Çekimleri planla",
-    "board": "Çekerken işaretleyeceğin bir çekim listesi ve oynatabileceğin bir storyboard. Sonra prompter ile kaydet ve yükle."
+  "guide": {
+    "title": "Videonu çekmeden önce planla",
+    "lead": "İyi videolar planlanır. Ne söyleyeceğini, neyi çekeceğini ve nasıl görüneceğini bildiğinde çekim daha hızlı olur, daha az tekrar çekersin ve izleyiciler daha uzun kalır. Senaryolar her videonun tüm planını tek bir yerde tutar.",
+    "how": "Nasıl çalışır",
+    "steps": {
+      "idea": {
+        "title": "1. Fikri yaz",
+        "body": "Kutuya yaz ve Enter'a bas. Her fikir panonda bir kart olur."
+      },
+      "board": {
+        "title": "2. İlerlet",
+        "body": "Sütunlar fikirden yayına kadar olan adımlardır. Videon geliştikçe kartı bir sonraki sütuna sürükle."
+      },
+      "script": {
+        "title": "3. Senaryoyu yaz",
+        "body": "Söyleyeceklerini kısım kısım yaz. Söylemenin ne kadar süreceğini görürsün."
+      },
+      "shots": {
+        "title": "4. Çekimleri planla",
+        "body": "Her kamera çekimini listele, sonra çekerken işaretle, böylece sonra hiçbir şey eksik kalmaz."
+      },
+      "look": {
+        "title": "5. Görünümü çiz",
+        "body": "Her an için bir resim olan bir storyboard ve fotoğraflarla renklerden oluşan bir mood board. Videonu çekmeden önce görmek için storyboard'u oynat."
+      },
+      "film": {
+        "title": "6. Çek ve yükle",
+        "body": "Kayıt yaparken senaryonu prompter'dan oku, sonra yükle. Başlığın, etiketlerin ve bölümlerin senin için doldurulur."
+      }
+    },
+    "together": {
+      "title": "Birlikte çalışın",
+      "body": "Bir projeyi Hive'daki herkesle adıyla paylaş. Sadece okuyabilir mi, yorum bırakabilir mi, yoksa değiştirebilir de mi, sen seçersin. Yorumlar her kısma eklenebilir ve şu anda kimin üzerinde çalıştığını görürsün."
+    },
+    "good": {
+      "title": "Bilmekte fayda var",
+      "private": "Gizli: bir projeyi yalnızca sen ve paylaştığın kişiler görebilir.",
+      "saves": "Her şey kendiliğinden kaydedilir ve senaryonun önceki sürümleri saklanır, böylece geri dönebilirsin.",
+      "small": "Küçük başla: güçlü bir ilk cümlesi olan bir fikir zaten bir plandır. Gerisini ihtiyacın olduğunda doldur."
+    },
+    "gotIt": "Anladım",
+    "open": "Nasıl çalışır",
+    "tour": "Turu başlat"
+  },
+  "tour": {
+    "stepOf": "Adım {{n}} / {{total}}",
+    "skip": "Geç",
+    "back": "Geri",
+    "next": "İleri",
+    "done": "Bitti",
+    "open": "Bana göster",
+    "intro": {
+      "title": "Bu, tek bir videonun planı",
+      "body": "Bu videoyla ilgili her şey burada ve sen yazarken kendiliğinden kaydedilir. İlerledikçe Aşama'yı değiştir: kart panonda ilerler."
+    },
+    "idea": {
+      "title": "Fikir: insanlar neden izlemeli",
+      "body": "İnsanları tutan ilk saniyeler olan kancayla başla. Başlık fikirleri, notlar, etiketler ve bağlantılar ekle. Seçtiğin başlık ve etiketler yüklerken kullanılır."
+    },
+    "script": {
+      "title": "Senaryo: ne söylediğin",
+      "body": "Kısım kısım yaz: kanca, giriş, kısımlar ve bir harekete geçirici çağrı. Söylemenin ne kadar süreceğini görürsün ve kısım başlıkların bölümlere dönüşür."
+    },
+    "shots": {
+      "title": "Çekimler: ne çektiğin",
+      "body": "Her kamera çekimini listele: ne kadar yakın, nereden ve ne görüyoruz. Çekerken işaretle, böylece kurgu sırasında hiçbir şey eksik kalmaz."
+    },
+    "storyboard": {
+      "title": "Storyboard: çekmeden önce gör",
+      "body": "Her an için bir resim ekle, ne olduğu ve ne söylendiğiyle birlikte. Kaba bir kurgu gibi izlemek için Oynat'a bas."
+    },
+    "mood": {
+      "title": "Mood board: nasıl görünmeli",
+      "body": "Videonun ışığı ve havası için serbest fotoğraflar, kendi görsellerin, renkler ve notlar topla. Kaynakları açıklamana kopyala."
+    },
+    "share": {
+      "title": "Birlikte üzerinde çalışın",
+      "body": "Projeyi Hive'daki herkesle paylaş ve okuyabilir mi, yorum yapabilir mi, değiştirebilir mi seç. Yorumlar her kısma eklenebilir ve şu anda kimin burada olduğunu görürsün. Senaryonun eski sürümleri Daha fazla altında."
+    },
+    "film": {
+      "title": "Çek ve yükle",
+      "body": "Plan hazır olunca senaryoyu prompter'dan oku ya da onunla kayıt yap, sonra yükle. Bu turu ? düğmesiyle yeniden aç."
+    }
   },
   "home": {
     "capture": "Yeni fikir: bir başlık yaz ve Enter'a bas",
@@ -40,7 +115,7 @@
   "card": {
     "words": "{{n}} kelime",
     "shots": "{{n}} çekimden {{done}} tanesi tamam",
-    "frames": "{{n}} storyboard karesi",
+    "frames": "{{n}} storyboard karesi", "mood": "Mood board'da {{n}} öğe",
     "comments": "{{n}} açık yorum",
     "move": "Taşı ya da aç",
     "moveTitle": "Şuraya taşı",
@@ -53,11 +128,18 @@
   "kinds": { "video": "Video", "short": "Short", "audio": "Ses", "live": "Canlı yayın" },
   "colors": { "none": "Etiket yok", "red": "Kırmızı etiket", "cyan": "Camgöbeği etiket" },
   "roles": { "owner": "Sahibi", "view": "Görüntüleyebilir", "comment": "Yorum yapabilir", "edit": "Düzenleyebilir" },
-  "parts": { "script": "senaryoyu", "shots": "çekim listesini", "frames": "storyboard'u" },
-  "tabs": { "label": "Projenin bölümleri", "idea": "Fikir", "script": "Senaryo", "shots": "Çekimler", "storyboard": "Storyboard" },
+  "parts": { "script": "senaryoyu", "shots": "çekim listesini", "frames": "storyboard'u", "mood": "mood board" },
+  "tabs": { "label": "Projenin bölümleri", "idea": "Fikir", "script": "Senaryo", "shots": "Çekimler", "storyboard": "Storyboard", "mood": "Mood board" },
   "save": {
     "saved": "Kaydedildi", "saving": "Kaydediliyor", "retrying": "Henüz kaydedilmedi, yeniden deneniyor",
     "failed": "Kaydedilmedi", "conflict": "Başkası değiştirdi"
+  },
+  "tabHints": {
+    "idea": "Videonun ne hakkında olduğu ve insanların neden izlemesi gerektiği.",
+    "script": "Ne söylediğin, kısım kısım, ve ne kadar sürdüğü.",
+    "shots": "İhtiyacın olan her kamera çekimi. Çekerken işaretle.",
+    "storyboard": "Her an için bir resim. Videoyu çekmeden önce görmek için Oynat'a bas.",
+    "mood": "Videonun görünümü: fotoğraflar, renkler ve notlar."
   },
   "people": { "label": "Bu projedeki kişiler", "here": "@{{user}} şu anda burada {{part}}" },
   "project": {
@@ -172,6 +254,89 @@
     "emptyTitle": "Henüz storyboard yok",
     "empty": "Videonun her anını taslak olarak çiz: bir görsel, ne olduğu ve ne söylendiği. Sonra akışı görmek için oynat."
   },
+  "sketch": {
+    "draw": "Çiz",
+    "title": "Bu kareyi çiz",
+    "sub": "Hızlı bir taslak yeter: kim nerede ve kamera nasıl hareket ediyor.",
+    "hint": "Buraya fare, parmak ya da kalemle çiz.",
+    "tool": "Araç",
+    "tools": {
+      "pen": "Kalem",
+      "eraser": "Silgi",
+      "line": "Çizgi",
+      "arrow": "Ok",
+      "rect": "Kutu"
+    },
+    "size": "Kalınlık",
+    "sizes": {
+      "thin": "İnce",
+      "medium": "Orta",
+      "thick": "Kalın"
+    },
+    "color": "Renk",
+    "colors": {
+      "black": "Siyah",
+      "white": "Beyaz",
+      "grey": "Gri",
+      "red": "Kırmızı",
+      "cyan": "Camgöbeği",
+      "yellow": "Sarı"
+    },
+    "undo": "Geri al",
+    "redo": "Yinele",
+    "clear": "Temizle",
+    "clearConfirm": "Çizimin tamamı silinsin mi?",
+    "onPicture": "Görselin üstünde",
+    "save": "Çizimi kaydet",
+    "cancel": "Vazgeç",
+    "discardConfirm": "Çizimini kaydetmeden kapatılsın mı?"
+  },
+  "mood": {
+    "find": "Görsel bul",
+    "upload": "Yükle",
+    "addColor": "Renk",
+    "addNote": "Not",
+    "copyCredits": "Kaynakları kopyala",
+    "creditsCopied": "Kaynaklar kopyalandı. Video açıklamana yapıştır.",
+    "copyFailed": "Burada kopyalama çalışmadı.",
+    "noCredits": "Panoda Commons görselleri olunca kaynaklar burada çıkar.",
+    "creditLine": "\"{{title}}\", {{credit}}, {{license}}: {{page}}",
+    "creditLineNoBy": "\"{{title}}\", {{license}}: {{page}}",
+    "stats": "Panoda {{n}} öğe",
+    "palette": "Renkler",
+    "copyHex": "{{hex}} kopyala",
+    "hexCopied": "{{hex}} kopyalandı",
+    "emptyTitle": "Henüz mood board yok",
+    "empty": "Videonun havasını topla: fotoğraflar, renkler ve notlar. Wikimedia Commons'ta serbest görseller ara ya da kendi görsellerini yükle.",
+    "dropHint": "Eklemek için bir görseli buraya bırak ya da yapıştır.",
+    "notePlaceholder": "Bir not: ışık, his, bir referans",
+    "captionPlaceholder": "Neden bu (isteğe bağlı)",
+    "note": "Not",
+    "caption": "Bu görsel için not",
+    "deleteConfirm": "Bu öğe notuyla birlikte silinsin mi?",
+    "full": "Pano dolu ({{n}} öğe). Daha fazla eklemek için birkaçını kaldır.",
+    "open": "{{title}} aç",
+    "image": "Görsel",
+    "pickColor": "Rengi değiştir",
+    "uploading": "Yükleniyor",
+    "yourUpload": "Senin yüklemen",
+    "source": "Kaynak sayfa",
+    "license": "Lisans",
+    "searchTitle": "Görsel bul",
+    "searchSub": "Kaynak göstererek kullanabileceğin serbest görseller",
+    "searchPlaceholder": "Örneğin \"rainy street at night\"",
+    "search": "Ara",
+    "add": "Panoya ekle",
+    "added": "Panoda",
+    "more": "Daha fazla yükle",
+    "none": "Hiçbir şey bulunamadı. Başka kelimeler dene (İngilizce en çok sonucu verir).",
+    "busy": "Wikimedia Commons şu an yoğun. Birazdan tekrar dene.",
+    "failed": "Arama çalışmadı. Tekrar dene.",
+    "start": "Ne aradığını yaz ve Ara'ya dokun.",
+    "from": "Görseller Wikimedia Commons'tan gelir ve orada kalır. Her lisansı kontrol et ve yaratıcıları belirt: Panodaki Kaynakları kopyala satırları hazır verir.",
+    "previous": "Önceki görsel",
+    "next": "Sonraki görsel"
+  },
   "prompter": {
     "title": "Prompter", "start": "Başlat", "pause": "Duraklat", "speed": "Hız", "slower": "Daha yavaş",
     "faster": "Daha hızlı", "size": "Yazı boyutu", "smaller": "Daha küçük yazı", "bigger": "Daha büyük yazı",
@@ -180,6 +345,7 @@
   },
   "share": {
     "title": "Bu projeyi paylaş", "name": "Hive adı", "namePlaceholder": "hive adı",
+    "intro": "Projeyi yalnızca bu listedeki kişiler görebilir. Birini Hive adıyla ekle ve neler yapabileceğini seç.",
     "role": "Neler yapabilirler", "roleOf": "@{{user}} neler yapabilir", "add": "Ekle", "you": "sen",
     "remove": "@{{user}} kaldır", "empty": "Bu projeyi yalnızca sen görüyorsun.",
     "badName": "Bir Hive hesap adı yaz.", "isOwner": "Bu, sahibi.",
@@ -201,7 +367,7 @@
     "noneSub": "Bir soru sor ya da bir değişiklik öner. Projedeki herkes görür.",
     "full": "Bu projede çok fazla yorum var. Önce çözülmüş birkaç tanesini sil.",
     "failed": "Olmadı. Tekrar dene.",
-    "onProject": "Fikir", "onBlock": "Senaryo: {{name}}", "onShot": "Çekim {{n}}", "onFrame": "Kare {{n}}",
+    "onProject": "Fikir", "onBlock": "Senaryo: {{name}}", "onShot": "Çekim {{n}}", "onFrame": "Kare {{n}}", "onMood": "Mood board öğesi {{n}}",
     "gone": "Silinmiş bir şey"
   },
   "versions": {
@@ -227,5 +393,81 @@
     "delete": "Proje silinemedi.",
     "leave": "Projeden ayrılamadın. Tekrar dene.",
     "tooMany": "Bir anda çok fazla oldu. Bir dakika bekle ve tekrar dene."
+  },
+  "example": {
+    "banner": {
+      "title": "Bu bir örnek plan",
+      "body": "Etrafa göz at, storyboard'u oynat, prompter'ı dene. Kendi planlarını Senaryolar sayfasında başlatırsın.",
+      "start": "Kendi planımı başlat"
+    },
+    "plan": {
+      "title": "Kedim neden masadaki her şeyi düşürüyor",
+      "hook": "Kedim bu yıl bu masadan 47 şey düşürdü. Bugün nedenini öğreniyorum.",
+      "title2": "Kedimi bir hafta boyunca çektim (47 bardak sonra)",
+      "title3": "Kedim sıkılıyor mu, aç mı, yoksa sadece yaramaz mı?",
+      "note": "Bir hafta boyunca çek. Birinci gün: bardak testi. Çarşamba veterinere sor.\n6 dakikanın altında tut. İkinci bölüm klavye olabilir.",
+      "link1": "Son kedi videom, aynı masa",
+      "link2": "Kedilerin nasıl oynadığına dair arka plan"
+    },
+    "blocks": {
+      "hookVisual": "Yakın plan: kedi kameraya bakıyor, sonra bir bardağı masadan itiyor.",
+      "introTitle": "Giriş",
+      "introVisual": "Ben masada, kedi arkamdaki rafta.",
+      "introText": "Merhaba, ben badadib. Bugünün yıldızı bu evin patronu Mishu. Tek bir soruyu cevaplamak için onu bir hafta boyunca çektim: sıkılıyor mu, aç mı, yoksa sadece yaramaz mı?",
+      "cupsTitle": "Birinci gün: bardak testi",
+      "cupsVisual": "Masanın geniş planı: yan yana üç bardak, ekranda bir zamanlayıcı.",
+      "cupsText": "Üç bardak, bir kamera, bir kedi. On dakikalığına odadan çıktım. İlk bardak kırk saniye dayandı.",
+      "noteText": "İkinci günden önce koridor kamerasının sesini kontrol et.",
+      "vetTitle": "Veteriner ne dedi",
+      "vetVisual": "Altyazılı telefon görüşmesi. Halının üstünde oyuncaklar.",
+      "vetText": "Veterinerimiz güldü, sonra işe yarar bir şey söyledi: kediler ne olacağını ve bizim ne yapacağımızı görmek için eşyaları iter.",
+      "fixTitle": "İşe yarayan çözüm",
+      "fixVisual": "Ağır çekimde bulmaca mama kabı. Kedi çözüyor.",
+      "fixText": "İşten önce on beş dakika oyun, öğlen de bulmaca mama kabı. Cumaya kadar yerde tek bir bardak kaldı, o da benimdi.",
+      "ctaVisual": "Bulmaca mama kabını kameraya tutuyorum.",
+      "ctaText": "Senin kedin de bunu yapıyor mu? En çok neyi düşürdüğünü yorumlarda yaz ve ikinci bölüm için takip et: klavye.",
+      "outroVisual": "Kedi klavyenin üstünden yürüyor. Siyaha kesme.",
+      "outroText": "İzlediğin için teşekkürler. Mishu hoşça kal diyor. Muhtemelen."
+    },
+    "shots": {
+      "s1": "Mishu objektife bakıyor",
+      "s2": "Pati bardağı kenardan itiyor",
+      "s3": "Ben konuşuyorum, kedi arkadaki rafta",
+      "s4": "Yan yana üç bardak, ekranda zamanlayıcı",
+      "s5": "Mishu kapıdan bana dönüp bakıyor",
+      "s6": "Hoparlörde telefon, notlarım",
+      "s7": "Halının her yerinde oyuncaklar",
+      "s8": "Bulmaca mama kabında burun ve pati",
+      "s9": "Mama kabını kameraya tutmak",
+      "s10": "Kedi klavyenin üstünden yürüyor",
+      "light": "Soldan pencere ışığı",
+      "slow": "Ağır çekim için 120 fps çek",
+      "focus": "Odağı kilitle, bardaklar için bant işaretleri",
+      "desk": "Masa",
+      "hallway": "Koridor",
+      "kitchen": "Mutfak",
+      "living": "Oturma odası"
+    },
+    "frames": {
+      "f1": "Mishu objektife bakıyor. Bir an bekle.",
+      "f2": "Pati, bardak, kenar. Ağır çekim.",
+      "f3": "Ben masada, kedi arkamdaki rafta.",
+      "f4": "Üç bardak, ekranda zamanlayıcı.",
+      "f5": "Bulmaca mama kabına yakın plan.",
+      "f6": "Klavyede yürüyüş, siyaha kesme.",
+      "hi": "Merhaba, ben badadib.",
+      "bye": "Mishu hoşça kal diyor. Muhtemelen."
+    },
+    "mood": {
+      "neon": "Neon yansımalar, ama daha sıcak",
+      "lamp": "Masa lambası turuncusu",
+      "look": "Az ışık, kadrajda tek bir sıcak lamba. Yavaş yaklaşmalar, elde çekim yok.",
+      "desk": "Masamız, ölçek için"
+    },
+    "comments": {
+      "c1": "Bu kancaya bayıldım. Sayıyı önce söylesen mi?",
+      "c2": "Makro lens mama kabı için fazla yakın olabilir. Önce 50mm dene.",
+      "c3": "Bunu bir cuma paylaşabilir miyiz?"
+    }
   }
 }

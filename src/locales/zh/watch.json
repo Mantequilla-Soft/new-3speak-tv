@@ -171,10 +171,10 @@
   "edit": {
     "title": "编辑视频",
     "loading": "正在加载当前帖子…",
+    "noHivePost": "此视频没有 Hive 帖子，因此这里只能更改其可见性。",
     "videoFile": "视频文件",
     "replaceVideo": "替换视频",
     "replaceHint": "替换此帖子的视频文件。其他一切保持不变：帖子保留其点赞、收益、评论、上传日期以及在你主页中的位置。不做改动即保留当前视频。",
-    "uploadingTo": "正在上传到 <b>{{host}}</b>… {{pct}}%",
     "choosingServer": "正在选择上传服务器…",
     "uploadedTo": "已上传到 <b>{{host}}</b>。点击保存即可替换。",
     "uploaded": "已上传。点击保存即可替换。",

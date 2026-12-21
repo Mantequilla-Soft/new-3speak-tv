@@ -217,6 +217,8 @@
     "goLiveNow": "Siaran langsung!",
     "playlist": "Playlist",
     "headings": {
+      "upload": "Unggah",
+      "uploadStreaming": "Unggah / Siaran",
       "video": "Video",
       "audio": "Audio",
       "live": "Live",
@@ -291,6 +293,12 @@
     "sortBy": "Urutkan",
     "sortRecommended": "Rekomendasi",
     "sortNewest": "Terbaru dulu"
+  },
+  "feedSeen": {
+    "label": "Video yang sudah ditonton",
+    "hide": "Sembunyikan yang ditonton",
+    "show": "Tampilkan yang ditonton",
+    "hint": "Hanya untuk feed ini. Bawaannya ada di Pengaturan."
   },
   "groups": {
     "title": "Grup",

@@ -91,6 +91,8 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
 
   // Upload state
   const [uploadProgress, setUploadProgress] = useState(0);
+  // The server taking the file, shown small under the progress bar.
+  const [uploadServer, setUploadServer] = useState('');
   const [uploading, setUploading] = useState(false);
   const [statusText, setStatusText] = useState('');
 
@@ -426,9 +428,11 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
       let embedUrl = '';
 
       const proofMeta = await uploadProofMetadata(user, { establish: true });
+      const uploadEndpoint = EMBED_UPLOAD_URL;
+      setUploadServer(uploadEndpoint);
       await new Promise((resolve, reject) => {
         const upload = new tus.Upload(file, {
-          endpoint: EMBED_UPLOAD_URL,
+          endpoint: uploadEndpoint,
           chunkSize: 5 * 1024 * 1024, // 5 MB
           retryDelays: [0, 2000, 5000, 10000],
           headers: {
@@ -608,6 +612,7 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
         setDescription('');
         setSource(null);
         setUploadProgress(0);
+        setUploadServer('');
         if (videoPreviewUrl) URL.revokeObjectURL(videoPreviewUrl);
         if (recordedUrl) URL.revokeObjectURL(recordedUrl);
         setVideoPreviewUrl(null);
@@ -750,6 +755,7 @@ function ReactVideoTab({ author, permlink, currentTime, onPosted, onRecordStart,
         onAuthorize={handleAuthorize}
         uploading={uploading}
         uploadProgress={uploadProgress}
+        uploadServer={uploadServer}
         statusText={statusText}
         canPost={canSubmit}
         onPost={handleSubmit}

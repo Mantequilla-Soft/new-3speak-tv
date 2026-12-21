@@ -2,6 +2,7 @@
   "controls": {
     "rewind10": "ย้อนกลับ 10 วิ",
     "forward10": "ข้ามไป 10 วิ",
+    "skipSeconds": "{{n}} วินาที",
     "reactToMoment": "รีแอ็กช่วงนี้",
     "mute": "ปิดเสียง",
     "unmute": "เปิดเสียง",

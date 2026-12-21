@@ -29,6 +29,7 @@ import SkeletonLoader from "./SkeletonLoader";
 import TipModal from "../../components/tip-reward/TipModal";
 import BoostWall from "../boosts/BoostWall";
 import { useBoostWall } from "../../lib/boosts";
+import { createDoubleTapSeek, STREAK_MS } from '../../lib/doubleTapSeek';
 import { toastIn } from '../../utils/toast';
 import { TailChase } from 'ldrs/react';
 import 'ldrs/react/TailChase.css';
@@ -280,6 +281,19 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
     flashTimerRef.current = setTimeout(() => setActionFlash(null), 1000);
   };
   useEffect(() => () => clearTimeout(flashTimerRef.current), []);
+
+  // Double tap on the left or right of the picture skips 10 s (touch only, like
+  // phone video apps and the embed player). `dtap` is the side's ripple with the
+  // seconds skipped so far; it fades once the run of taps ends.
+  const dtapRef = useRef(null);
+  if (!dtapRef.current) dtapRef.current = createDoubleTapSeek();
+  const [dtap, setDtap] = useState(null);
+  const dtapTimerRef = useRef(null);
+  // Where the run of taps started (content seconds). Each tap jumps to start ± total
+  // rather than "10 s from now": between quick taps the player has not reported the
+  // last jump yet, so "now" would still be the old time.
+  const dtapStartRef = useRef(0);
+  useEffect(() => () => clearTimeout(dtapTimerRef.current), []);
 
   const titleMeta = useTitleMeta(author, permlink);
   // The video index's analysis (lib/videoIndex.js): summary card, a readable
@@ -2171,11 +2185,30 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
                     onTouchEnd={(e) => {
                       lastTouchRef.current = Date.now();
                       e.preventDefault();
-                      if (!endPress()) return;
+                      if (!endPress()) { dtapRef.current.reset(); return; }
                       if (adPlaying) {
+                        dtapRef.current.reset();
                         flashAction(videoControls.isPlaying ? 'pause' : 'play');
                         videoControls.onTogglePlay();
-                      } else videoControls.onToggleControls();
+                        return;
+                      }
+                      const box = e.currentTarget.getBoundingClientRect();
+                      const tap = dtapRef.current.tap(e.changedTouches[0]?.clientX ?? 0, box.left, box.width);
+                      if (tap.kind !== 'seek') { videoControls.onToggleControls(); return; }
+                      // The double tap's first tap showed or hid the controls: put them back.
+                      if (tap.first) {
+                        videoControls.onToggleControls();
+                        dtapStartRef.current = videoControls.currentTime || 0;
+                      }
+                      // Forward is refused while an ad break holds the playhead: no ripple then.
+                      if (tap.side === 'forward' && adLocked) { dtapRef.current.reset(); return; }
+                      const start = dtapStartRef.current;
+                      const end = videoControls.duration > 0 ? videoControls.duration : Infinity;
+                      // onSeek takes content seconds and keeps the ad lock, like the bar.
+                      videoControls.onSeek?.(tap.side === 'back' ? Math.max(0, start - tap.total) : Math.min(end, start + tap.total));
+                      clearTimeout(dtapTimerRef.current);
+                      setDtap((d) => ({ side: tap.side, total: tap.total, n: (d?.n || 0) + 1 }));
+                      dtapTimerRef.current = setTimeout(() => setDtap(null), STREAK_MS);
                     }}
                     onTouchCancel={cancelPress}
                     onContextMenu={(e) => { if (pressFiredRef.current) e.preventDefault(); }}
@@ -2184,6 +2217,12 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
                     <div className={`video-speed-badge${speedBadge.holding ? '' : ' video-speed-badge--leaving'}`} aria-live="polite">
                       <span className="video-speed-badge__rate">{speedBadge.rate === FRAME_STEP ? '1 fps' : `${speedBadge.rate}x`}</span>
                       {speedBadge.holding && <Icon name="fast_forward" size={16} fill className="video-speed-badge__icon" />}
+                    </div>
+                  )}
+                  {dtap && (
+                    <div key={dtap.n} className={`video-dtap video-dtap--${dtap.side}`} aria-hidden="true">
+                      <Icon name={dtap.side === 'back' ? 'keyboard_double_arrow_left' : 'keyboard_double_arrow_right'} size={28} />
+                      <span className="video-dtap__label">{t('player.controls.skipSeconds', { n: dtap.total })}</span>
                     </div>
                   )}
                   {actionFlash && (

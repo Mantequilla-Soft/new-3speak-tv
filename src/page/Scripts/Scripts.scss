@@ -38,21 +38,70 @@
   h1 { margin: 0; @include v2.text(heading-lg); @include v2.mobile { @include v2.text(heading); } }
   p { margin: 2px 0 0; @include v2.text(body-sm); color: var(--muted); }
   &__bar { flex: none; width: 4px; height: 28px; margin-top: 2px; border-radius: var(--r-bar); background: var(--accent); }
+  &__text { flex: 1; min-width: 0; }
+  &__help { flex: none; align-self: flex-start; }
+  // A phone puts "How it works" under the title, in line with the text.
+  @include v2.mobile { flex-wrap: wrap; &__help { margin-left: 16px; } }
 }
 
 .scripts-home__signin { margin-bottom: 16px; }
-.scripts-intro {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+// The guide (ScriptsGuide): why to plan, six steps, working together, good to
+// know. One card; the steps and boxes are wells in it, icon on the left.
+.scripts-guide {
+  display: flex;
+  flex-direction: column;
   gap: 12px;
-  @include v2.mobile { grid-template-columns: minmax(0, 1fr); }
-  &__step {
-    display: flex; flex-direction: column; gap: 4px; padding: 16px;
-    @include v2.card(24);
-    b { @include v2.text(title-sm); }
-    p { margin: 0; @include v2.text(body-sm); color: var(--muted); }
+  padding: 20px;
+  margin-bottom: 16px;
+  @include v2.card(24);
+  @include v2.mobile { padding: 16px; }
+  &__title { margin: 0; @include v2.text(heading); @include v2.mobile { font-size: 20px; } }
+  &__lead { margin: 0; max-width: 78ch; @include v2.text(body); line-height: 1.5; color: var(--muted); }
+  &__label { margin: 4px 0 0; color: var(--muted); }
+  &__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    @include v2.below-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @include v2.mobile { grid-template-columns: minmax(0, 1fr); }
   }
-  &__icon { color: var(--accent); }
+  &__more {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    @include v2.mobile { grid-template-columns: minmax(0, 1fr); }
+  }
+  &__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    column-gap: 10px;
+    row-gap: 2px;
+    padding: 14px;
+    @include v2.well;
+    border-radius: var(--r-xl);
+    b { grid-column: 2; @include v2.text(title-sm); }
+    p { grid-column: 2; margin: 0; @include v2.text(body-sm); line-height: 1.45; color: var(--muted); }
+  }
+  &__icon { grid-row: 1 / span 2; margin-top: 1px; color: var(--accent); &.is-cyan { color: var(--cyan); } }
+  &__good {
+    grid-template-columns: minmax(0, 1fr);
+    b { grid-column: 1; }
+    ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    li { display: flex; align-items: flex-start; gap: 8px; @include v2.text(body-sm); line-height: 1.45; color: var(--muted);
+      .material-symbols-rounded, svg { flex: none; margin-top: 1px; color: var(--text); } }
+  }
+  &__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    @include v2.mobile { .v2-btn { flex: 1 1 auto; } }
+  }
 }
 
 // ---- quick capture and tools ---------------------------------------------
@@ -394,10 +443,81 @@
 .scripts-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 240px; }
 
 .scripts-conflict, .scripts-readonly { margin-bottom: 12px; }
+// The example plan's banner: on a phone its Start my own goes under the words, full width.
+.scripts-example {
+  align-items: center;
+  font-size: 13px;
+  @include v2.mobile { flex-wrap: wrap; > .v2-btn { flex: 1 0 100%; justify-content: center; } }
+}
 .scripts-conflict__actions { display: inline-flex; gap: 8px; flex-wrap: wrap; }
 
-.scripts-tabs { margin-bottom: 12px; }
+.scripts-tabs { margin-bottom: 6px; }
+// What the open tab is for, in one line.
+.scripts-tabhint { margin: 0 0 12px; padding: 0 4px; @include v2.text(meta); color: var(--muted); }
 .scripts-panel { min-height: 420px; }
+
+// People, Share and Comments as one group (the tour points at it).
+.scripts-project__team {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  border-radius: 24px;
+  @include v2.mobile { display: flex; flex: 1 1 auto; }
+}
+
+// ---- the tour (ScriptsTour) --------------------------------------------------
+// What the open step talks about: a cyan ring, kept clear of the top bar when
+// scrolled to.
+[data-tour-on] {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+  scroll-margin-top: calc(var(--topbar-h) + 16px);
+}
+.scripts-tabs [data-tour-on] { outline-offset: -2px; }
+.scripts-panel[data-tour-on] { outline-offset: 6px; border-radius: var(--r-xl); }
+.scripts-project__actions[data-tour-on] { border-radius: var(--r-xl); }
+
+// The card: the page colour with a 1px cyan border (like the profile editor's
+// tour), docked at the bottom right; across the bottom on a phone. `is-top`
+// when what it points at sits low on the screen.
+.scripts-tour {
+  position: fixed;
+  right: 24px;
+  bottom: calc(var(--bottom-bar-clearance) + 16px);
+  z-index: 70;
+  width: min(360px, calc(100vw - 32px));
+  padding: 14px;
+  border-radius: var(--r-xl);
+  background: var(--bg);
+  border: 1px solid var(--cyan);
+  box-shadow: var(--shadow-float);
+  outline: none;
+  animation: scripts-tour-in var(--t-slow) var(--ease);
+  &.is-top { top: calc(var(--topbar-h) + 12px); bottom: auto; }
+  @include v2.mobile { left: 16px; right: 16px; width: auto; }
+
+  &__head { display: flex; align-items: center; gap: 8px; }
+  &__count { flex: 1; @include v2.mono(11, 700); color: var(--cyan); }
+  &__skip {
+    padding: 0;
+    border: 0;
+    background: none;
+    @include v2.text(label);
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+    &:hover { color: var(--text); }
+  }
+  h3 { margin: 6px 0 0; @include v2.text(title-sm); color: var(--text); }
+  p { margin: 4px 0 0; @include v2.text(body-sm); line-height: 1.45; color: var(--muted); }
+  &__foot { display: flex; justify-content: flex-end; gap: 6px; margin-top: 12px; }
+  &__btn.v2-btn { padding: 0 14px; }
+  &__btn.is-primary.v2-btn { font-weight: 900; }
+}
+@keyframes scripts-tour-in { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .scripts-tour { animation: none; } }
 
 // ---- shared bits --------------------------------------------------------
 .scripts-toolbar {
@@ -724,7 +844,7 @@
   }
   &__empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px; text-align: center; color: var(--muted); @include v2.text(meta); .material-symbols-rounded { color: var(--accent); } }
   &__busy { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--media-scrim); color: var(--on-media); }
-  &__imgtools { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; gap: 6px; justify-content: flex-end; opacity: 0; transition: opacity var(--t-fast) var(--ease);
+  &__imgtools { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; opacity: 0; transition: opacity var(--t-fast) var(--ease);
     @media (hover: none) { opacity: 1; } }
   &__img:not(:has(img)) &__imgtools { opacity: 1; justify-content: center; position: absolute; bottom: 12px; }
   &.is-add {
@@ -734,6 +854,311 @@
     button { flex: 1; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 0; background: transparent; color: var(--muted); cursor: pointer; border-radius: var(--r-lg); @include v2.text(label);
       &:hover { color: var(--text); background: var(--bg-hover); } }
   }
+}
+
+// ---- sketch pad (FrameSketch) ------------------------------------------
+// The sheet keeps one height, so the paper fills what the bar and the foot
+// leave, in the frame's shape (sized in JS). A bottom sheet on a phone.
+.scripts-sketch.v2-dialog__panel {
+  height: min(820px, calc(100vh - 48px));
+  height: min(820px, calc(100dvh - 48px));
+  @include v2.mobile { height: 88vh; height: min(88dvh, 88svh); }
+}
+.scripts-sketch__body { gap: 10px; }
+.scripts-sketch__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; flex: none; }
+.scripts-sketch__group { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: var(--r-md); background: var(--bg); }
+.scripts-sketch__btn {
+  width: 36px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: var(--r-sm); background: transparent; color: var(--muted); cursor: pointer;
+  &:hover:not(:disabled) { color: var(--text); background: var(--bg-hover); }
+  &.is-on, &.is-on:hover { color: var(--bg); background: var(--text); }
+  &:disabled { opacity: .35; cursor: default; }
+  &:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+}
+.scripts-sketch__dot { width: var(--d); height: var(--d); border-radius: 50%; background: currentColor; }
+.scripts-sketch__swatch {
+  width: 26px; height: 26px; margin: 5px 3px; padding: 0; flex: none;
+  border: 1px solid var(--border); border-radius: 50%; background: var(--c); cursor: pointer;
+  &.is-on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
+  &:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+}
+.scripts-sketch__toggle {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px;
+  border: 1px solid var(--border); border-radius: var(--r-md); background: transparent; color: var(--muted);
+  @include v2.text(label); cursor: pointer;
+  &.is-on { color: var(--text); border-color: var(--text); }
+  &:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+}
+.scripts-sketch__area {
+  flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center;
+  // On a phone the paper sits right under the tools, where the thumb already is.
+  @include v2.mobile { align-items: flex-start; }
+}
+.scripts-sketch__stage {
+  position: relative; flex: none; max-width: 100%; max-height: 100%;
+  border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; background: #fff;
+}
+.scripts-sketch__paper, .scripts-sketch__ink { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scripts-sketch__ink {
+  touch-action: none; cursor: crosshair;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  &.is-eraser { cursor: cell; }
+}
+.scripts-sketch__hint {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 86%;
+  padding: 6px 12px; border-radius: var(--r-md); pointer-events: none; text-align: center;
+  background: rgba(255, 255, 255, .9); color: #444; @include v2.text(meta);
+}
+
+// ---- mood board -------------------------------------------------------
+.scripts-mood-tab {
+  border-radius: var(--r-2xl);
+  outline: 2px dashed transparent;
+  outline-offset: 4px;
+  transition: outline-color var(--t-fast) var(--ease);
+  &.is-over { outline-color: var(--accent); }
+  &__hint { margin-top: 12px; @include v2.mobile { display: none; } }
+}
+.scripts-mood-palette {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  .v2-eyebrow { margin-right: 4px; }
+  &__chip {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    &:hover, &:focus-visible { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); outline: none; }
+    &.is-labelled {
+      width: auto;
+      min-width: 88px;
+      height: 40px;
+      display: inline-flex;
+      align-items: flex-end;
+      padding: 4px 6px;
+      span { @include v2.mono(11, 700); padding: 1px 4px; border-radius: 4px; background: var(--surface); color: var(--text); }
+    }
+  }
+  &.is-box { margin: 12px 0 0; }
+}
+.scripts-mood {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 4 220px;
+  column-gap: 12px;
+  @include v2.mobile { columns: 2; column-gap: 8px; }
+  &__item {
+    break-inside: avoid;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+    padding: 6px;
+    @include v2.card(16);
+    @include v2.mobile { margin-bottom: 8px; padding: 4px; }
+    &.is-note { background: var(--surface-2); }
+    &.is-busy {
+      min-height: 140px;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      @include v2.text(meta);
+      border-style: dashed;
+      background: transparent;
+    }
+    &.is-focus { box-shadow: 0 0 0 2px var(--accent); }
+    .scripts-text {
+      min-height: 0;
+      padding: 6px 8px;
+      @include v2.text(body-sm);
+      &.is-card { min-height: 72px; background: transparent; @include v2.text(body); }
+      &.is-caption:read-only { color: var(--muted); }
+      // An empty caption stays out of the way until it is used.
+      &.is-caption:placeholder-shown:not(:focus) { background: transparent; }
+    }
+  }
+  &__img {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--bg);
+    cursor: zoom-in;
+    img { display: block; width: 100%; height: auto; min-height: 60px; object-fit: cover; }
+    &:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  }
+  &__dots {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    display: flex;
+    gap: 3px;
+    span { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--surface); }
+  }
+  &__swatch {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 120px;
+    padding: 8px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--border);
+    &.is-dark { color: #111; }
+    &.is-light { color: #fff; }
+  }
+  &__hex {
+    padding: 2px 6px;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    @include v2.mono(13, 700);
+    &:hover, &:focus-visible { background: color-mix(in srgb, currentColor 14%, transparent); outline: none; }
+  }
+  &__pick {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    &:hover, &:focus-within { background: color-mix(in srgb, currentColor 14%, transparent); }
+    input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  }
+  &__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 28px; }
+  &__credit {
+    flex: 1;
+    min-width: 0;
+    padding-left: 4px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    @include v2.text(meta-sm);
+    color: var(--muted);
+    // Too narrow beside the tools on a phone: its own line.
+    @include v2.mobile { flex: 1 1 100%; padding-top: 2px; }
+    &:empty { display: none; }
+  }
+  &__tools {
+    display: inline-flex;
+    align-items: center;
+    margin-left: auto;
+    @include v2.mobile { gap: 0; }
+  }
+}
+
+.scripts-mood-search {
+  // .scripts-search's phone rule (own line, order 3) is for the home bar: here the field stays first.
+  &__form { display: flex; gap: 8px; margin-bottom: 12px; .scripts-search { max-width: none; order: 0; flex: 1 1 auto; min-width: 0; } }
+  &__msg {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 12px;
+    @include v2.text(body-sm);
+    color: var(--muted);
+    &.is-error { color: var(--accent); font-weight: 700; }
+  }
+  &__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+    @include v2.mobile { grid-template-columns: repeat(2, 1fr); }
+  }
+  &__skel { aspect-ratio: 4 / 3; border-radius: var(--r-md); background: var(--skeleton-bg); }
+  &__hit {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--bg);
+    cursor: pointer;
+    img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--t-fast) var(--ease); }
+    &:hover img { transform: scale(1.03); }
+    &:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    &:disabled { cursor: not-allowed; opacity: .5; }
+    &.is-on { box-shadow: inset 0 0 0 3px var(--accent); cursor: default; }
+    &:hover .scripts-mood-search__credit, &:focus-visible .scripts-mood-search__credit { opacity: 1; }
+  }
+  &__mark {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--media-scrim);
+    color: var(--on-media);
+  }
+  &__hit.is-on &__mark { background: var(--accent); color: var(--on-accent); }
+  &__credit {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 4px 6px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: left;
+    background: var(--media-scrim);
+    color: var(--on-media);
+    @include v2.text(meta-sm);
+    opacity: 0;
+    transition: opacity var(--t-fast) var(--ease);
+    @media (hover: none) { opacity: 1; }
+  }
+  &__more { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 12px; }
+  &__from {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 16px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--divider);
+    @include v2.text(meta);
+    color: var(--muted);
+    .material-symbols-rounded { flex: none; margin-top: 1px; }
+  }
+}
+
+.scripts-mood-box {
+  &__nav { display: inline-flex; align-items: center; gap: 2px; @include v2.text(meta); color: var(--muted); }
+  &__img {
+    display: flex;
+    justify-content: center;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--media-black);
+    img { display: block; max-width: 100%; max-height: min(64vh, 720px); object-fit: contain; }
+  }
+  &__note { margin: 12px 0 0; white-space: pre-wrap; @include v2.text(body); }
+  &__links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 }
 
 // ---- teleprompter + player (full screen, on the media black) -----------------

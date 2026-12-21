@@ -13,14 +13,89 @@
     "action": "Log in",
     "confirm": "Confirm it is you"
   },
-  "intro": {
-    "title": "How Scripts works",
-    "ideaTitle": "Keep every idea",
-    "idea": "Type an idea and press Enter. Add a hook, title ideas, notes, tags and links when you have them.",
-    "scriptTitle": "Write the script",
-    "script": "Hook, intro, sections and call to action, with the length at your speaking pace and chapters from your sections.",
-    "boardTitle": "Plan the shots",
-    "board": "A shot list to tick off while filming and a storyboard you can play. Then record with the teleprompter and upload."
+  "guide": {
+    "title": "Plan your video before you film it",
+    "lead": "Good videos are planned. When you know what to say, what to film and how it should look, filming is quicker, you need fewer retakes and viewers stay longer. Scripts keeps the whole plan for each video in one place.",
+    "how": "How it works",
+    "steps": {
+      "idea": {
+        "title": "1. Write down the idea",
+        "body": "Type it in the box and press Enter. Every idea becomes a card on your board."
+      },
+      "board": {
+        "title": "2. Move it along",
+        "body": "The columns are the steps from idea to published. Drag a card to the next column as your video grows."
+      },
+      "script": {
+        "title": "3. Write the script",
+        "body": "Write what you will say, part by part. You see how long it takes to say it."
+      },
+      "shots": {
+        "title": "4. Plan the shots",
+        "body": "List every camera shot, then tick them off while you film, so nothing is missing later."
+      },
+      "look": {
+        "title": "5. Sketch how it looks",
+        "body": "A storyboard with a picture for each moment, and a mood board with photos and colors. Play the storyboard to see your video before you film it."
+      },
+      "film": {
+        "title": "6. Film and upload",
+        "body": "Read your script from the teleprompter while you record, then upload. Your title, tags and chapters are filled in for you."
+      }
+    },
+    "together": {
+      "title": "Work together",
+      "body": "Share a project with anyone on Hive by their name. You choose if they can only read it, leave comments, or change it too. Comments can go on any part, and you see who is working on it right now."
+    },
+    "good": {
+      "title": "Good to know",
+      "private": "Private: only you and the people you share a project with can see it.",
+      "saves": "Everything saves by itself, and earlier versions of the script are kept so you can go back.",
+      "small": "Start small: an idea with a strong first sentence is already a plan. Fill in the rest when you need it."
+    },
+    "gotIt": "Got it",
+    "open": "How it works",
+    "tour": "Take the tour"
+  },
+  "tour": {
+    "stepOf": "Step {{n}} of {{total}}",
+    "skip": "Skip",
+    "back": "Back",
+    "next": "Next",
+    "done": "Done",
+    "open": "Show me around",
+    "intro": {
+      "title": "This is the plan for one video",
+      "body": "Everything for this video is here, and it saves by itself as you type. Set the Stage as you go: it moves the card along your board."
+    },
+    "idea": {
+      "title": "Idea: why people should watch",
+      "body": "Start with the hook, the first seconds that make people stay. Add title ideas, notes, tags and links. The title and tags you pick are used when you upload."
+    },
+    "script": {
+      "title": "Script: what you say",
+      "body": "Write it part by part: hook, intro, sections and a call to action. You see how long it takes to say, and your section titles become chapters."
+    },
+    "shots": {
+      "title": "Shots: what you film",
+      "body": "List each camera shot: how close, from where and what we see. Tick them off while you film, so nothing is missing when you edit."
+    },
+    "storyboard": {
+      "title": "Storyboard: see it before you film",
+      "body": "Add a picture for each moment, with what happens and what is said. Press Play to watch it like a rough cut."
+    },
+    "mood": {
+      "title": "Mood board: how it should look",
+      "body": "Collect free photos, your own pictures, colors and notes for the light and feeling of your video. Copy the credits into your description."
+    },
+    "share": {
+      "title": "Work on it together",
+      "body": "Share the project with anyone on Hive and choose if they can read it, comment or change it. Comments can go on any part, and you see who is here right now. Older versions of the script are under More."
+    },
+    "film": {
+      "title": "Film and upload",
+      "body": "When the plan is ready, read the script from the teleprompter or record with it, then upload. Open this tour again with the ? button."
+    }
   },
   "home": {
     "capture": "New idea: type a title and press Enter",
@@ -51,7 +126,7 @@
   "card": {
     "words": "{{n}} words",
     "shots": "{{done}} of {{n}} shots done",
-    "frames": "{{n}} storyboard frames",
+    "frames": "{{n}} storyboard frames", "mood": "{{n}} on the mood board",
     "comments": "{{n}} open comments",
     "move": "Move or open",
     "moveTitle": "Move to",
@@ -87,14 +162,21 @@
   "parts": {
     "script": "the script",
     "shots": "the shot list",
-    "frames": "the storyboard"
+    "frames": "the storyboard", "mood": "the mood board"
   },
   "tabs": {
     "label": "Parts of the project",
     "idea": "Idea",
     "script": "Script",
     "shots": "Shots",
-    "storyboard": "Storyboard"
+    "storyboard": "Storyboard", "mood": "Mood board"
+  },
+  "tabHints": {
+    "idea": "What the video is about and why people should watch it.",
+    "script": "What you say, part by part, and how long it takes.",
+    "shots": "Every camera shot you need. Tick them off while you film.",
+    "storyboard": "A picture for each moment. Press Play to see the video before you film it.",
+    "mood": "The look of your video: photos, colors and notes."
   },
   "save": {
     "saved": "Saved",
@@ -299,6 +381,89 @@
     "emptyTitle": "No storyboard yet",
     "empty": "Sketch each moment of the video: a picture, what happens and what is said. Then play it to see the flow."
   },
+  "sketch": {
+    "draw": "Draw",
+    "title": "Draw this frame",
+    "sub": "A quick sketch is enough: who is where, and how the camera moves.",
+    "hint": "Draw here with your mouse, finger or pen.",
+    "tool": "Tool",
+    "tools": {
+      "pen": "Pen",
+      "eraser": "Eraser",
+      "line": "Line",
+      "arrow": "Arrow",
+      "rect": "Box"
+    },
+    "size": "Size",
+    "sizes": {
+      "thin": "Thin",
+      "medium": "Medium",
+      "thick": "Thick"
+    },
+    "color": "Color",
+    "colors": {
+      "black": "Black",
+      "white": "White",
+      "grey": "Grey",
+      "red": "Red",
+      "cyan": "Cyan",
+      "yellow": "Yellow"
+    },
+    "undo": "Undo",
+    "redo": "Redo",
+    "clear": "Clear",
+    "clearConfirm": "Clear the whole drawing?",
+    "onPicture": "On the picture",
+    "save": "Save drawing",
+    "cancel": "Cancel",
+    "discardConfirm": "Close without saving your drawing?"
+  },
+  "mood": {
+    "find": "Find images",
+    "upload": "Upload",
+    "addColor": "Color",
+    "addNote": "Note",
+    "copyCredits": "Copy credits",
+    "creditsCopied": "Credits copied. Paste them into your video description.",
+    "copyFailed": "Copying did not work here.",
+    "noCredits": "Credits appear once the board has pictures from Commons.",
+    "creditLine": "\"{{title}}\" by {{credit}}, {{license}}: {{page}}",
+    "creditLineNoBy": "\"{{title}}\", {{license}}: {{page}}",
+    "stats": "{{n}} on the board",
+    "palette": "Colors",
+    "copyHex": "Copy {{hex}}",
+    "hexCopied": "{{hex}} copied",
+    "emptyTitle": "No mood board yet",
+    "empty": "Collect the look of your video: photos, colors and notes. Search free pictures on Wikimedia Commons, or upload your own.",
+    "dropHint": "Drop or paste a picture anywhere here to add it.",
+    "notePlaceholder": "A note: the light, the feeling, a reference",
+    "captionPlaceholder": "Why this one (optional)",
+    "note": "Note",
+    "caption": "Note on this picture",
+    "deleteConfirm": "Delete this item and its note?",
+    "full": "The board is full ({{n}} items). Remove some to add more.",
+    "open": "Open {{title}}",
+    "image": "Picture",
+    "pickColor": "Change the color",
+    "uploading": "Uploading",
+    "yourUpload": "Your upload",
+    "source": "Source page",
+    "license": "License",
+    "searchTitle": "Find images",
+    "searchSub": "Free pictures you may use when you credit them",
+    "searchPlaceholder": "Like \"rainy street at night\"",
+    "search": "Search",
+    "add": "Add to the board",
+    "added": "On the board",
+    "more": "Load more",
+    "none": "Nothing found. Try other words (English finds the most).",
+    "busy": "Wikimedia Commons is busy. Try again in a moment.",
+    "failed": "The search did not work. Try again.",
+    "start": "Type what you are looking for and press Search.",
+    "from": "Pictures come from Wikimedia Commons and stay there. Check each license and credit the creators: Copy credits on the board gives you the lines.",
+    "previous": "Previous picture",
+    "next": "Next picture"
+  },
   "prompter": {
     "title": "Teleprompter",
     "start": "Start",
@@ -314,6 +479,7 @@
   },
   "share": {
     "title": "Share this project",
+    "intro": "Only the people on this list can see the project. Add someone by their Hive name and choose what they can do.",
     "name": "Hive name",
     "namePlaceholder": "hive name",
     "role": "What they can do",
@@ -355,7 +521,7 @@
     "onProject": "The idea",
     "onBlock": "Script: {{name}}",
     "onShot": "Shot {{n}}",
-    "onFrame": "Frame {{n}}",
+    "onFrame": "Frame {{n}}", "onMood": "Mood board item {{n}}",
     "gone": "Something that was deleted"
   },
   "versions": {
@@ -392,5 +558,81 @@
     "delete": "The project could not be deleted.",
     "leave": "You could not leave the project. Try again.",
     "tooMany": "That was a lot at once. Wait a minute and try again."
+  },
+  "example": {
+    "banner": {
+      "title": "This is an example plan",
+      "body": "Look around, play the storyboard, try the teleprompter. Your own plans start on the Scripts page.",
+      "start": "Start my own"
+    },
+    "plan": {
+      "title": "Why my cat knocks everything off the desk",
+      "hook": "My cat has knocked 47 things off this desk this year. Today I find out why.",
+      "title2": "I filmed my cat for a week (47 cups later)",
+      "title3": "Is my cat bored, hungry or just a menace?",
+      "note": "Film over one week. Day one: the cup test. Ask the vet on Wednesday.\nKeep it under 6 minutes. Part two could be the keyboard.",
+      "link1": "My last cat video, same desk",
+      "link2": "Background on how cats play"
+    },
+    "blocks": {
+      "hookVisual": "Close-up: the cat stares at the camera, then pushes a cup off the desk.",
+      "introTitle": "Intro",
+      "introVisual": "Me at the desk, the cat on the shelf behind me.",
+      "introText": "Hi, I am badadib. Today the star is Mishu, who runs this house. I filmed her for a week to answer one question: is she bored, hungry or just a menace?",
+      "cupsTitle": "Day one: the cup test",
+      "cupsVisual": "Wide shot of the desk: three cups in a row, a timer on screen.",
+      "cupsText": "Three cups, one camera, one cat. I left the room for ten minutes. The first cup lasted forty seconds.",
+      "noteText": "Check the sound on the hallway camera before day two.",
+      "vetTitle": "What the vet said",
+      "vetVisual": "Phone call with captions. Toys on the rug.",
+      "vetText": "Our vet laughed, then said something useful: cats push things to see what happens, and to see what we do.",
+      "fixTitle": "The fix that worked",
+      "fixVisual": "Puzzle feeder in slow motion. The cat solves it.",
+      "fixText": "Fifteen minutes of play before work and a puzzle feeder at lunch. By Friday only one cup was on the floor, and that one was mine.",
+      "ctaVisual": "Me holding the puzzle feeder up to the camera.",
+      "ctaText": "Does your cat do this too? Tell me in the comments what they knock over most, and follow for part two: the keyboard.",
+      "outroVisual": "The cat walks across the keyboard. Cut to black.",
+      "outroText": "Thanks for watching. Mishu says bye. Probably."
+    },
+    "shots": {
+      "s1": "Mishu stares into the lens",
+      "s2": "The paw pushes the cup over the edge",
+      "s3": "Me talking, the cat on the shelf behind",
+      "s4": "Three cups in a row, timer on screen",
+      "s5": "Mishu looks back at me through the door",
+      "s6": "Phone on speaker, my notes",
+      "s7": "Toys all over the rug",
+      "s8": "Nose and paw in the puzzle feeder",
+      "s9": "Holding the feeder up to the camera",
+      "s10": "The cat walks across the keyboard",
+      "light": "Window light from the left",
+      "slow": "Film at 120 fps for slow motion",
+      "focus": "Lock the focus, tape marks for the cups",
+      "desk": "Desk",
+      "hallway": "Hallway",
+      "kitchen": "Kitchen",
+      "living": "Living room"
+    },
+    "frames": {
+      "f1": "Mishu stares into the lens. Hold for a beat.",
+      "f2": "The paw, the cup, the edge. Slow motion.",
+      "f3": "Me at the desk, the cat on the shelf behind me.",
+      "f4": "Three cups, timer on screen.",
+      "f5": "Close-up of the puzzle feeder.",
+      "f6": "Keyboard walk, cut to black.",
+      "hi": "Hi, I am badadib.",
+      "bye": "Mishu says bye. Probably."
+    },
+    "mood": {
+      "neon": "The neon reflections, but warmer",
+      "lamp": "Desk lamp orange",
+      "look": "Low light, one warm lamp in the frame. Slow pushes, no handheld.",
+      "desk": "Our desk, for scale"
+    },
+    "comments": {
+      "c1": "Love this hook. Maybe say the number first?",
+      "c2": "A macro lens may be too close for the feeder. Try 50mm first.",
+      "c3": "Can we post this on a Friday?"
+    }
   }
 }

@@ -1,0 +1,60 @@
+@use "../../styles/v2" as v2;
+
+// The "Watched videos" filter in the Home tab row, dressed like its neighbours
+// Zapping and Customize (.home-tab-tool): 40 tall, radius 12, surface, 13px
+// muted, an 18px icon. The select fills the whole box, so a click anywhere on it
+// opens the choice; the icon sits on top and lets clicks through.
+.feed-seen {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+
+  > .material-symbols-rounded {
+    position: absolute;
+    left: 12px;
+    color: var(--muted);
+    pointer-events: none;
+    transition: color var(--t-fast) var(--ease);
+  }
+
+  select {
+    width: auto;
+    height: 40px;
+    padding-left: 36px;
+    border-radius: var(--r-md);
+    background-color: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+
+    option { color: var(--text); background: var(--surface); }
+  }
+
+  &:hover {
+    > .material-symbols-rounded { color: var(--text); }
+    select { color: var(--text); background-color: var(--surface-2); }
+  }
+
+  // For screen readers; the title says what it is for everyone else.
+  .feed-seen-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  // Phones: icon only, like Customize beside the full-width tab track. The select
+  // still covers the 40px square and opens the phone's own picker.
+  @include v2.mobile {
+    > .material-symbols-rounded { left: 11px; }
+    select {
+      width: 40px;
+      padding: 0;
+      color: transparent;
+      background-image: none;
+    }
+  }
+}

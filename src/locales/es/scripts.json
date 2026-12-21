@@ -9,14 +9,89 @@
     "action": "Iniciar sesión",
     "confirm": "Confirmar que soy yo"
   },
-  "intro": {
-    "title": "Cómo funcionan los Guiones",
-    "ideaTitle": "Guarda cada idea",
-    "idea": "Escribe una idea y pulsa Enter. Añade un gancho, ideas de título, notas, etiquetas y enlaces cuando los tengas.",
-    "scriptTitle": "Escribe el guion",
-    "script": "Gancho, intro, secciones y llamada a la acción, con la duración a tu ritmo al hablar y capítulos sacados de tus secciones.",
-    "boardTitle": "Planifica las tomas",
-    "board": "Una lista de tomas para marcar mientras grabas y un storyboard que puedes reproducir. Luego graba con el teleprompter y súbelo."
+  "guide": {
+    "title": "Planea tu video antes de grabarlo",
+    "lead": "Los buenos videos se planean. Cuando sabes qué decir, qué grabar y cómo debe verse, grabas más rápido, repites menos tomas y la gente mira por más tiempo. Guiones guarda todo el plan de cada video en un solo lugar.",
+    "how": "Cómo funciona",
+    "steps": {
+      "idea": {
+        "title": "1. Anota la idea",
+        "body": "Escríbela en la caja y pulsa Enter. Cada idea se convierte en una tarjeta en tu tablero."
+      },
+      "board": {
+        "title": "2. Hazla avanzar",
+        "body": "Las columnas son los pasos desde la idea hasta la publicación. Arrastra una tarjeta a la siguiente columna a medida que tu video crece."
+      },
+      "script": {
+        "title": "3. Escribe el guion",
+        "body": "Escribe lo que vas a decir, parte por parte. Verás cuánto tiempo lleva decirlo."
+      },
+      "shots": {
+        "title": "4. Planea las tomas",
+        "body": "Haz una lista de cada toma de cámara y márcalas mientras grabas, para que luego no falte nada."
+      },
+      "look": {
+        "title": "5. Esboza cómo se verá",
+        "body": "Un storyboard con una imagen para cada momento y un moodboard con fotos y colores. Reproduce el storyboard para ver tu video antes de grabarlo."
+      },
+      "film": {
+        "title": "6. Graba y sube",
+        "body": "Lee tu guion en el teleprompter mientras grabas y luego súbelo. El título, las etiquetas y los capítulos se completan solos."
+      }
+    },
+    "together": {
+      "title": "Trabajen juntos",
+      "body": "Comparte un proyecto con cualquier persona en Hive usando su nombre. Tú eliges si solo puede leerlo, dejar comentarios o también cambiarlo. Los comentarios pueden ir en cualquier parte y ves quién está trabajando en él ahora mismo."
+    },
+    "good": {
+      "title": "Bueno saberlo",
+      "private": "Privado: solo tú y las personas con quienes compartes un proyecto pueden verlo.",
+      "saves": "Todo se guarda solo, y las versiones anteriores del guion se conservan para que puedas volver atrás.",
+      "small": "Empieza poco a poco: una idea con una primera frase fuerte ya es un plan. Completa el resto cuando lo necesites."
+    },
+    "gotIt": "Entendido",
+    "open": "Cómo funciona",
+    "tour": "Hacer el recorrido"
+  },
+  "tour": {
+    "stepOf": "Paso {{n}} de {{total}}",
+    "skip": "Saltar",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "done": "Listo",
+    "open": "Muéstrame cómo funciona",
+    "intro": {
+      "title": "Este es el plan de un video",
+      "body": "Todo lo de este video está aquí y se guarda solo mientras escribes. Cambia la Etapa a medida que avanzas: así la tarjeta se mueve en tu tablero."
+    },
+    "idea": {
+      "title": "Idea: por qué la gente debería verlo",
+      "body": "Empieza por el gancho, los primeros segundos que hacen que la gente se quede. Añade ideas de título, notas, etiquetas y enlaces. El título y las etiquetas que elijas se usan al subir el video."
+    },
+    "script": {
+      "title": "Guion: lo que dices",
+      "body": "Escríbelo parte por parte: gancho, intro, secciones y una llamada a la acción. Ves cuánto tiempo lleva decirlo, y los títulos de tus secciones se convierten en capítulos."
+    },
+    "shots": {
+      "title": "Tomas: lo que grabas",
+      "body": "Anota cada toma de cámara: qué tan cerca, desde dónde y qué se ve. Márcalas mientras grabas, para que no falte nada al editar."
+    },
+    "storyboard": {
+      "title": "Storyboard: míralo antes de grabar",
+      "body": "Añade una imagen para cada momento, con lo que pasa y lo que se dice. Pulsa Reproducir para verlo como un primer montaje."
+    },
+    "mood": {
+      "title": "Moodboard: cómo debe verse",
+      "body": "Reúne fotos libres, tus propias imágenes, colores y notas para la luz y el ambiente de tu video. Copia los créditos en tu descripción."
+    },
+    "share": {
+      "title": "Trabajen juntos en él",
+      "body": "Comparte el proyecto con cualquier persona en Hive y elige si puede leerlo, comentar o cambiarlo. Los comentarios pueden ir en cualquier parte, y ves quién está aquí ahora mismo. Las versiones anteriores del guion están en Más."
+    },
+    "film": {
+      "title": "Graba y sube",
+      "body": "Cuando el plan esté listo, lee el guion en el teleprompter o graba con él, y luego súbelo. Abre este recorrido otra vez con el botón ?."
+    }
   },
   "home": {
     "capture": "Nueva idea: escribe un título y pulsa Enter",
@@ -40,7 +115,7 @@
   "card": {
     "words": "{{n}} palabras",
     "shots": "{{done}} de {{n}} tomas hechas",
-    "frames": "{{n}} viñetas del storyboard",
+    "frames": "{{n}} viñetas del storyboard", "mood": "{{n}} en el moodboard",
     "comments": "{{n}} comentarios abiertos",
     "move": "Mover o abrir",
     "moveTitle": "Mover a",
@@ -53,11 +128,18 @@
   "kinds": { "video": "Video", "short": "Short", "audio": "Audio", "live": "Directo" },
   "colors": { "none": "Sin etiqueta", "red": "Etiqueta roja", "cyan": "Etiqueta cian" },
   "roles": { "owner": "Propietario", "view": "Puede ver", "comment": "Puede comentar", "edit": "Puede editar" },
-  "parts": { "script": "el guion", "shots": "la lista de tomas", "frames": "el storyboard" },
-  "tabs": { "label": "Partes del proyecto", "idea": "Idea", "script": "Guion", "shots": "Tomas", "storyboard": "Storyboard" },
+  "parts": { "script": "el guion", "shots": "la lista de tomas", "frames": "el storyboard", "mood": "el moodboard" },
+  "tabs": { "label": "Partes del proyecto", "idea": "Idea", "script": "Guion", "shots": "Tomas", "storyboard": "Storyboard", "mood": "Moodboard" },
   "save": {
     "saved": "Guardado", "saving": "Guardando", "retrying": "Aún no se guardó, reintentando",
     "failed": "No guardado", "conflict": "Cambiado por otra persona"
+  },
+  "tabHints": {
+    "idea": "De qué trata el video y por qué la gente debería verlo.",
+    "script": "Lo que dices, parte por parte, y cuánto tiempo lleva.",
+    "shots": "Cada toma de cámara que necesitas. Márcalas mientras grabas.",
+    "storyboard": "Una imagen para cada momento. Pulsa Reproducir para ver el video antes de grabarlo.",
+    "mood": "El estilo de tu video: fotos, colores y notas."
   },
   "people": { "label": "Personas en este proyecto", "here": "@{{user}} está aquí ahora {{part}}" },
   "project": {
@@ -172,6 +254,89 @@
     "emptyTitle": "Aún no hay storyboard",
     "empty": "Dibuja cada momento del video: una imagen, qué pasa y qué se dice. Luego reprodúcelo para ver el ritmo."
   },
+  "sketch": {
+    "draw": "Dibujar",
+    "title": "Dibuja esta viñeta",
+    "sub": "Basta con un boceto rápido: quién está dónde y cómo se mueve la cámara.",
+    "hint": "Dibuja aquí con el ratón, el dedo o el lápiz.",
+    "tool": "Herramienta",
+    "tools": {
+      "pen": "Lápiz",
+      "eraser": "Borrador",
+      "line": "Línea",
+      "arrow": "Flecha",
+      "rect": "Recuadro"
+    },
+    "size": "Tamaño",
+    "sizes": {
+      "thin": "Fino",
+      "medium": "Medio",
+      "thick": "Grueso"
+    },
+    "color": "Color",
+    "colors": {
+      "black": "Negro",
+      "white": "Blanco",
+      "grey": "Gris",
+      "red": "Rojo",
+      "cyan": "Cian",
+      "yellow": "Amarillo"
+    },
+    "undo": "Deshacer",
+    "redo": "Rehacer",
+    "clear": "Borrar todo",
+    "clearConfirm": "¿Borrar todo el dibujo?",
+    "onPicture": "Sobre la imagen",
+    "save": "Guardar dibujo",
+    "cancel": "Cancelar",
+    "discardConfirm": "¿Cerrar sin guardar tu dibujo?"
+  },
+  "mood": {
+    "find": "Buscar imágenes",
+    "upload": "Subir",
+    "addColor": "Color",
+    "addNote": "Nota",
+    "copyCredits": "Copiar créditos",
+    "creditsCopied": "Créditos copiados. Pégalos en la descripción de tu video.",
+    "copyFailed": "No se pudo copiar aquí.",
+    "noCredits": "Los créditos aparecen cuando el tablero tiene imágenes de Commons.",
+    "creditLine": "«{{title}}» de {{credit}}, {{license}}: {{page}}",
+    "creditLineNoBy": "«{{title}}», {{license}}: {{page}}",
+    "stats": "{{n}} en el tablero",
+    "palette": "Colores",
+    "copyHex": "Copiar {{hex}}",
+    "hexCopied": "{{hex}} copiado",
+    "emptyTitle": "Aún no hay moodboard",
+    "empty": "Reúne el estilo de tu video: fotos, colores y notas. Busca imágenes libres en Wikimedia Commons o sube las tuyas.",
+    "dropHint": "Suelta o pega una imagen aquí para añadirla.",
+    "notePlaceholder": "Una nota: la luz, el ambiente, una referencia",
+    "captionPlaceholder": "Por qué esta (opcional)",
+    "note": "Nota",
+    "caption": "Nota sobre esta imagen",
+    "deleteConfirm": "¿Eliminar este elemento y su nota?",
+    "full": "El tablero está lleno ({{n}} elementos). Quita algunos para añadir más.",
+    "open": "Abrir {{title}}",
+    "image": "Imagen",
+    "pickColor": "Cambiar el color",
+    "uploading": "Subiendo",
+    "yourUpload": "Tu imagen",
+    "source": "Página de origen",
+    "license": "Licencia",
+    "searchTitle": "Buscar imágenes",
+    "searchSub": "Imágenes libres que puedes usar si das crédito",
+    "searchPlaceholder": "Por ejemplo «rainy street at night»",
+    "search": "Buscar",
+    "add": "Añadir al tablero",
+    "added": "En el tablero",
+    "more": "Cargar más",
+    "none": "No se encontró nada. Prueba otras palabras (en inglés se encuentra más).",
+    "busy": "Wikimedia Commons está ocupado. Inténtalo de nuevo en un momento.",
+    "failed": "La búsqueda no funcionó. Inténtalo de nuevo.",
+    "start": "Escribe lo que buscas y pulsa Buscar.",
+    "from": "Las imágenes vienen de Wikimedia Commons y se quedan allí. Revisa cada licencia y da crédito a los autores: Copiar créditos en el tablero te da las líneas.",
+    "previous": "Imagen anterior",
+    "next": "Imagen siguiente"
+  },
   "prompter": {
     "title": "Teleprompter", "start": "Empezar", "pause": "Pausa", "speed": "Velocidad", "slower": "Más lento",
     "faster": "Más rápido", "size": "Tamaño del texto", "smaller": "Texto más pequeño", "bigger": "Texto más grande",
@@ -180,6 +345,7 @@
   },
   "share": {
     "title": "Compartir este proyecto", "name": "Nombre de Hive", "namePlaceholder": "nombre de hive",
+    "intro": "Solo las personas de esta lista pueden ver el proyecto. Añade a alguien por su nombre de Hive y elige qué puede hacer.",
     "role": "Qué pueden hacer", "roleOf": "Qué puede hacer @{{user}}", "add": "Añadir", "you": "tú",
     "remove": "Quitar a @{{user}}", "empty": "Solo tú ves este proyecto.",
     "badName": "Escribe un nombre de cuenta de Hive.", "isOwner": "Ese es el propietario.",
@@ -201,7 +367,7 @@
     "noneSub": "Haz una pregunta o sugiere un cambio. Todos en el proyecto lo ven.",
     "full": "Este proyecto tiene demasiados comentarios. Elimina primero algunos resueltos.",
     "failed": "No funcionó. Inténtalo de nuevo.",
-    "onProject": "La idea", "onBlock": "Guion: {{name}}", "onShot": "Toma {{n}}", "onFrame": "Viñeta {{n}}",
+    "onProject": "La idea", "onBlock": "Guion: {{name}}", "onShot": "Toma {{n}}", "onFrame": "Viñeta {{n}}", "onMood": "Elemento del moodboard {{n}}",
     "gone": "Algo que se eliminó"
   },
   "versions": {
@@ -227,5 +393,81 @@
     "delete": "No se pudo eliminar el proyecto.",
     "leave": "No pudiste salir del proyecto. Inténtalo de nuevo.",
     "tooMany": "Fue mucho de golpe. Espera un minuto e inténtalo de nuevo."
+  },
+  "example": {
+    "banner": {
+      "title": "Este es un plan de ejemplo",
+      "body": "Echa un vistazo, reproduce el storyboard y prueba el teleprompter. Tus propios planes empiezan en la página Guiones.",
+      "start": "Empezar el mío"
+    },
+    "plan": {
+      "title": "Por qué mi gata tira todo del escritorio",
+      "hook": "Mi gata ha tirado 47 cosas de este escritorio este año. Hoy averiguo por qué.",
+      "title2": "Grabé a mi gata durante una semana (47 tazas después)",
+      "title3": "¿Mi gata está aburrida, tiene hambre o es una traviesa?",
+      "note": "Grabar durante una semana. Día uno: la prueba de las tazas. Preguntar a la veterinaria el miércoles.\nQue dure menos de 6 minutos. La segunda parte podría ser el teclado.",
+      "link1": "Mi último video de gatos, mismo escritorio",
+      "link2": "Contexto sobre cómo juegan los gatos"
+    },
+    "blocks": {
+      "hookVisual": "Primer plano: la gata mira a la cámara y luego empuja una taza fuera del escritorio.",
+      "introTitle": "Intro",
+      "introVisual": "Yo en el escritorio, la gata en la estantería detrás de mí.",
+      "introText": "Hola, soy badadib. Hoy la estrella es Mishu, que manda en esta casa. La grabé durante una semana para responder una pregunta: ¿está aburrida, tiene hambre o es una traviesa?",
+      "cupsTitle": "Día uno: la prueba de las tazas",
+      "cupsVisual": "Plano general del escritorio: tres tazas en fila y un temporizador en pantalla.",
+      "cupsText": "Tres tazas, una cámara, una gata. Salí de la habitación diez minutos. La primera taza duró cuarenta segundos.",
+      "noteText": "Revisar el sonido de la cámara del pasillo antes del día dos.",
+      "vetTitle": "Lo que dijo la veterinaria",
+      "vetVisual": "Llamada con subtítulos. Juguetes sobre la alfombra.",
+      "vetText": "Nuestra veterinaria se rió y luego dijo algo útil: los gatos empujan cosas para ver qué pasa y para ver qué hacemos nosotros.",
+      "fixTitle": "Lo que funcionó",
+      "fixVisual": "Comedero de juego a cámara lenta. La gata lo resuelve.",
+      "fixText": "Quince minutos de juego antes del trabajo y un comedero de juego al mediodía. El viernes solo había una taza en el suelo, y esa era mía.",
+      "ctaVisual": "Yo sosteniendo el comedero de juego frente a la cámara.",
+      "ctaText": "¿Tu gato también hace esto? Cuéntame en los comentarios qué es lo que más tira y sígueme para la segunda parte: el teclado.",
+      "outroVisual": "La gata camina sobre el teclado. Corte a negro.",
+      "outroText": "Gracias por ver. Mishu dice adiós. Probablemente."
+    },
+    "shots": {
+      "s1": "Mishu mira fijamente al objetivo",
+      "s2": "La pata empuja la taza por el borde",
+      "s3": "Yo hablando, la gata en la estantería detrás",
+      "s4": "Tres tazas en fila, temporizador en pantalla",
+      "s5": "Mishu me mira desde la puerta",
+      "s6": "Teléfono en altavoz, mis notas",
+      "s7": "Juguetes por toda la alfombra",
+      "s8": "Nariz y pata en el comedero de juego",
+      "s9": "Sostener el comedero frente a la cámara",
+      "s10": "La gata camina sobre el teclado",
+      "light": "Luz de la ventana desde la izquierda",
+      "slow": "Grabar a 120 fps para la cámara lenta",
+      "focus": "Fijar el enfoque, marcas de cinta para las tazas",
+      "desk": "Escritorio",
+      "hallway": "Pasillo",
+      "kitchen": "Cocina",
+      "living": "Sala de estar"
+    },
+    "frames": {
+      "f1": "Mishu mira fijamente al objetivo. Mantener un momento.",
+      "f2": "La pata, la taza, el borde. Cámara lenta.",
+      "f3": "Yo en el escritorio, la gata en la estantería detrás de mí.",
+      "f4": "Tres tazas, temporizador en pantalla.",
+      "f5": "Primer plano del comedero de juego.",
+      "f6": "Paseo por el teclado, corte a negro.",
+      "hi": "Hola, soy badadib.",
+      "bye": "Mishu dice adiós. Probablemente."
+    },
+    "mood": {
+      "neon": "Los reflejos de neón, pero más cálidos",
+      "lamp": "Naranja de la lámpara del escritorio",
+      "look": "Poca luz, una lámpara cálida en el plano. Movimientos lentos, nada a mano.",
+      "desk": "Nuestro escritorio, para comparar tamaños"
+    },
+    "comments": {
+      "c1": "Me encanta este gancho. ¿Y si dices el número primero?",
+      "c2": "Un objetivo macro quizá quede demasiado cerca del comedero. Prueba primero con 50 mm.",
+      "c3": "¿Podemos publicarlo un viernes?"
+    }
   }
 }

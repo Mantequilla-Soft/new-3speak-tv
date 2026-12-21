@@ -3,6 +3,7 @@ import "./EmbedPreview.scss";
 import { Navigate, useNavigate } from "react-router-dom";
 import { StepProgress } from "../legacy-studio/StepProgress";
 import EmbedUploadProgressBar from "./EmbedUploadProgressBar";
+import UploadServerNote from "../UploadServerNote/UploadServerNote";
 import StepActions from "./StepActions";
 import { useEmbedUpload } from "../../context/EmbedUploadContext";
 import { enforceLockedBeneficiaries } from "../../utils/beneficiaries";
@@ -59,6 +60,7 @@ function EmbedPreview() {
     uploadProgress,
     statusText,
     statusMessages,
+    selectedEndpoint,
     publishToEmbed,
     saveAsDraft,
     user,
@@ -699,6 +701,7 @@ function EmbedPreview() {
                 <span className="num">{uploadProgress}%</span>
               </div>
               <Progress value={uploadProgress} tone="cyan" label={statusText || t('upload.publishing.starting')} />
+              <UploadServerNote url={selectedEndpoint} />
             </div>
 
             {/* 31b: the broadcast steps as bg rows: done a cyan check, the one

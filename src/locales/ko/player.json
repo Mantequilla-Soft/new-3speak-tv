@@ -2,6 +2,7 @@
   "controls": {
     "rewind10": "10초 뒤로",
     "forward10": "10초 앞으로",
+    "skipSeconds": "{{n}}초",
     "reactToMoment": "이 장면에 리액션",
     "mute": "음소거",
     "unmute": "음소거 해제",

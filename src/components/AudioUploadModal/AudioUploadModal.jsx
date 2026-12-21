@@ -60,6 +60,7 @@ import Composer from '../common/Composer/Composer';
 import useUploadQuota from '../../hooks/useUploadQuota';
 import BuyWithPoints from '../Shop/BuyWithPoints';
 import UploadQuotaNote from '../UploadQuota/UploadQuotaNote';
+import UploadServerNote from '../UploadServerNote/UploadServerNote';
 import { AUDIO_LIMIT_CODE, AUDIO_TOO_LONG_CODE, isUsedUp, refreshUploadQuota, uploadLimitMessage, usedUpInfo } from '../../lib/uploadQuota';
 import { derivedSource, registerDerivedLater, splitRef } from '../../lib/derived';
 import { withVideoOwnerProof } from '../../utils/videoOwnerProof';
@@ -1221,6 +1222,7 @@ function AudioUploadModal({ isOpen, onClose, initialTrack }) {
     const postTitle = (mainTitle || track.title || '').trim() || 'Audio';
     const { permlink: audioPermlink, playUrl } = await uploadAudioTo3Speak({
       blob: track.blob, filename: track.filename, durationSec: track.durationSec, username: owner, title: postTitle, category: track.type,
+      onEndpoint: (server) => setTrackStatus(track.id, { server }),
     });
     setTrackStatus(track.id, { state: 'posting', stage: 'post', playUrl });
     // A warm-up post takes the audio's own id as its permlink, as a warm-up video
@@ -1440,6 +1442,7 @@ function AudioUploadModal({ isOpen, onClose, initialTrack }) {
     setTrackStatus(track.id, { state: 'uploading', stage: 'upload', message: undefined });
     const { permlink: audioPermlink, playUrl } = await uploadAudioTo3Speak({
       blob: track.blob, filename: track.filename, durationSec: track.durationSec, username: user, title: track.title, category: track.type,
+      onEndpoint: (server) => setTrackStatus(track.id, { server }),
     });
     setTrackStatus(track.id, { state: 'posting', stage: 'post', playUrl });
     const hivePermlink = generatePermlink(track.title) || audioPermlink;
@@ -1663,9 +1666,9 @@ function AudioUploadModal({ isOpen, onClose, initialTrack }) {
       episode,
       tags: Array.from(new Set(userTags)),
       broadcast: broadcastAudioOps,
-      onProgress: ({ index, step, ok, error }) => {
+      onProgress: ({ index, step, ok, error, server }) => {
         const a = list[index];
-        if (step === 'upload') set(a, { state: 'uploading', stage: 'upload' });
+        if (step === 'upload') set(a, { state: 'uploading', stage: 'upload', server });
         else if (step === 'post') set(a, { state: 'posting', stage: 'post' });
         else if (step === 'done') set(a, ok ? { state: 'success' } : { state: 'error', message: error });
       },
@@ -3531,6 +3534,7 @@ function ReviewStep({
               </small>
               {status && <PublishBadge status={status} />}
             </div>
+            {status?.state === 'uploading' && <UploadServerNote url={status.server} />}
 
             {status?.state === 'error' && (
               <div className="audio-upload-review-error">
@@ -3565,6 +3569,7 @@ function ReviewStep({
                         <strong>{t('audio.upload.shorts.rowTitle', { title: (a.title || '').trim() || tr.title })}</strong>
                         <small>{t('audio.upload.shorts.withAudio')}</small>
                         {st?.state === 'error' && <small className="audio-upload-review-error-msg">{st.message || t('audio.upload.unknownError')}</small>}
+                        {st?.state === 'uploading' && <UploadServerNote url={st.server} />}
                       </span>
                       {st && <PublishBadge status={st} />}
                       {st?.state === 'error' && onRetryShort && (

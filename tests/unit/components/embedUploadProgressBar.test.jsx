@@ -40,3 +40,40 @@ describe('EmbedUploadProgressBar: the chunk strip', () => {
     expect(cells(render(<EmbedUploadProgressBar compact />).container)).toEqual([])
   })
 })
+
+describe('EmbedUploadProgressBar: the server line under the bar', () => {
+  const note = (c) => c.querySelector('[data-testid="upload-server-note"]')
+
+  it('names the server the upload went to, by its host only', () => {
+    uploading({ method: 'resumable' })
+    upload.value.selectedEndpoint = 'https://embed2.3speak.tv/uploads?token=s3cr3t'
+    const { container } = render(<EmbedUploadProgressBar />)
+    expect(note(container)).toHaveTextContent('Upload server: embed2.3speak.tv')
+    expect(note(container).textContent).not.toMatch(/token|s3cr3t|uploads/)
+    // under the bar, not above it
+    const bar = container.querySelector('.v2-progress')
+    expect(bar.compareDocumentPosition(note(container)) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  it('shows the new server after a switch to the reliable method mid-way', () => {
+    uploading({ method: 'resumable' })
+    const { container, rerender } = render(<EmbedUploadProgressBar />)
+    expect(note(container)).toHaveTextContent('embed2.3speak.tv')
+    upload.value = { ...upload.value, selectedEndpoint: 'https://embed.3speak.tv', uploadDetail: { method: 'reliable' } }
+    rerender(<EmbedUploadProgressBar />)
+    expect(note(container)).toHaveTextContent('Upload server: embed.3speak.tv')
+  })
+
+  it('is there in the compact card too, and when the upload is done', () => {
+    uploading({})
+    expect(note(render(<EmbedUploadProgressBar compact />).container)).toHaveTextContent('embed2.3speak.tv')
+    upload.value = { ...upload.value, videoUploadStatus: 'done' }
+    expect(note(render(<EmbedUploadProgressBar />).container)).toHaveTextContent('embed2.3speak.tv')
+  })
+
+  it('has no line before a server is picked', () => {
+    uploading({})
+    upload.value.selectedEndpoint = ''
+    expect(note(render(<EmbedUploadProgressBar />).container)).toBeNull()
+  })
+})

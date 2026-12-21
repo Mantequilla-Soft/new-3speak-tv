@@ -30,6 +30,7 @@
     "signIn": "Log in om je video's te importeren.",
     "generic": "De import is mislukt.",
     "blocked": "YouTube liet onze server deze video nu niet downloaden.",
+    "ageRestricted": "Deze video heeft een leeftijdsbeperking op YouTube en kan daarom niet automatisch worden geïmporteerd. Download hem in YouTube Studio en upload het bestand.",
     "notVideo": "Dat bestand is geen video.",
     "tooLongForShort": "Deze video is langer dan {{minutes}} minuten, te lang voor een Short. Importeer hem in plaats daarvan als gewone video.",
     "proxyPaused": "YouTube-imports zijn even gepauzeerd. Probeer het later opnieuw.",
@@ -48,7 +49,9 @@
     "live": "Geen eerdere livestreams op dit kanaal."
   },
   "limits": "Imports zijn beperkt tot video's van maximaal {{minutes}} minuten, in maximaal {{height}}p.",
+  "publicOnly": "We kunnen alleen openbare video's zonder leeftijdsbeperking importeren.",
   "tooLong": "Meer dan {{minutes}} min",
+  "ageRestricted": "Leeftijdsbeperking",
   "onSite": "Al op 3Speak",
   "inBatch": "Wacht in een batch",
   "viewPost": "Bekijk bericht",

@@ -1,4 +1,5 @@
 import { useAppStore } from '../lib/store';
+import { hideSeenIn } from '../lib/feedSeen';
 
 /**
  * Drop a video the viewer just watched out of the already-loaded feeds, in place.
@@ -33,6 +34,14 @@ const FEED_KEYS = new Set([
   'trending',
   'promoted-grouped',
 ]);
+
+// Home's For you and Following have their own "Watched videos" filter, which wins
+// over the Settings switch for that feed (lib/feedSeen). Cache key -> section key.
+// 'home-grouped' is the signed-out Trending tab, which has no filter.
+const SEEN_FILTER_OF_KEY = {
+  'discover-grouped': 'discover',
+  'follow-feed': 'home',
+};
 
 // ⚠️ NOT 'newcontent-grouped'. The New feed hardcodes `&hidewatched=0` because it
 // has to stay purely chronological and complete — the server never hides a watched
@@ -77,12 +86,14 @@ export function dropWatchedFromFeeds(queryClient, { author, permlink } = {}) {
   queryClient.invalidateQueries({ queryKey: ['new-from-following'], refetchType: 'none' });
 
   // The preference is the viewer's. With hide-watched off, a video staying in the
-  // feed after you watch it is the CORRECT behaviour, not a stale cache.
-  const { hideWatched, watchHistoryEnabled } = useAppStore.getState();
-  if (!hideWatched || watchHistoryEnabled === false) return;
+  // feed after you watch it is the CORRECT behaviour, not a stale cache. Decided
+  // per feed: For you and Following may override the Settings switch.
+  const st = useAppStore.getState();
+  if (st.watchHistoryEnabled === false) return;
+  const hidesIn = (key) => (SEEN_FILTER_OF_KEY[key] ? hideSeenIn(st, SEEN_FILTER_OF_KEY[key]) : !!st.hideWatched);
 
   queryClient.setQueriesData(
-    { predicate: (q) => FEED_KEYS.has(q.queryKey?.[0]) },
+    { predicate: (q) => FEED_KEYS.has(q.queryKey?.[0]) && hidesIn(q.queryKey[0]) },
     (data) => {
       if (!data) return data;
 

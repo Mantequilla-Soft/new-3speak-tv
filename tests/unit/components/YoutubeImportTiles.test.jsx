@@ -22,6 +22,7 @@ vi.mock('../../../src/lib/youtubeImport', async (importOriginal) => ({
     feedId: '0123456789abcdef01234567', page: 0, hasMore: false, total: 3,
     videos: ['A', 'B', 'C'].map((c, i) => ({ id: `rss:${c.repeat(16)}`, token: `t${i}`, platform: 'rss', title: `Episode ${i + 1}`, channelTitle: 'Test feed', duration: 60, thumbnail: '', type: 'podcast' })),
   })),
+  listChannelVideos: vi.fn(async () => ({ videos: [], nextPageToken: null, total: 0 })),
   startImportJob: vi.fn(async () => ({ id: 'job1', status: 'queued', progress: 0 })),
   getImportJob: vi.fn(async () => ({ id: 'job1', status: 'downloading', progress: 40 })),
 }))
@@ -40,7 +41,7 @@ vi.mock('../../../src/hooks/usePublishQuota', () => ({
 }))
 
 const { useAppStore } = await import('../../../src/lib/store')
-const { startImportJob, getAutoImports } = await import('../../../src/lib/youtubeImport')
+const { startImportJob, getAutoImports, getImportStatus, listChannelVideos } = await import('../../../src/lib/youtubeImport')
 const { default: YoutubeImportPage } = await import('../../../src/page/YoutubeImportPage.jsx')
 
 beforeEach(() => {
@@ -165,5 +166,64 @@ describe('import page: the daily publish limit is a warning, never a block', () 
     open()
     await screen.findByText('Episode 1')
     expect(document.querySelector('.publish-limit-note')).toBeNull()
+  })
+})
+
+describe('import tiles: YouTube age-restricted videos', () => {
+  const CHANNEL = 'UCaaaaaaaaaaaaaaaaaaaaaa'
+  const yt = (id, title, ageRestricted) => ({ id, title, channelId: CHANNEL, duration: 120, thumbnail: '', type: 'videos', privacy: 'public', ageRestricted })
+  const AGE_TEXT = "This video is age-restricted on YouTube, so it can't be imported automatically. Download it from YouTube Studio and upload the file instead."
+  let restore
+  beforeEach(() => {
+    const status = getImportStatus.getMockImplementation()
+    const list = listChannelVideos.getMockImplementation()
+    restore = () => { getImportStatus.mockImplementation(status); listChannelVideos.mockImplementation(list) }
+    getImportStatus.mockImplementation(async () => ({
+      user: 'alice', channels: [CHANNEL], links: { youtube: [CHANNEL] }, sources: ['youtube'],
+      limits: { maxDurationS: 1800, maxHeight: 480, baseHeight: 480, premiumHeight: 1080 }, imported: {}, inBatch: {},
+    }))
+    listChannelVideos.mockImplementation(async () => ({
+      videos: [yt('AgeRestrict', 'Grown-up talk', true), yt('PlainVideo1', 'Plain talk', false)], nextPageToken: null, total: 2,
+    }))
+  })
+  afterEach(() => restore())
+  const openYoutube = () => renderWithProviders(<YoutubeImportPage />, { route: '/import', path: '/import' })
+
+  it('the page says up front that only public videos without an age restriction can be imported', async () => {
+    openYoutube()
+    await screen.findByText('Plain talk')
+    expect(document.querySelector('.yt-import__limits')).toHaveTextContent('We can only import public videos that are not age-restricted.')
+  })
+
+  it('an age-restricted video says so on its tile and cannot be ticked; the others can', async () => {
+    const { user } = openYoutube()
+    await screen.findByText('Grown-up talk')
+    expect(tile('Grown-up talk')).toBeDisabled()
+    expect(tile('Grown-up talk')).toHaveTextContent('Age-restricted')
+    expect(tile('Grown-up talk')).toHaveAttribute('title', AGE_TEXT)
+    expect(tile('Grown-up talk').closest('.yt-import__card')).toHaveClass('yt-import__card--too-long')
+    await user.click(tile('Plain talk'))
+    expect(tile('Plain talk')).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it("one the server refuses for its age check gets the creator's-language reason, not the server's text", async () => {
+    startImportJob.mockRejectedValueOnce(Object.assign(new Error('server words'), { code: 'age_restricted' }))
+    const { user } = openYoutube()
+    await screen.findByText('Plain talk')
+    await user.click(tile('Plain talk'))
+    await user.click(within(screen.getByRole('region', { name: '1 selected' })).getByRole('button', { name: 'Edit and publish' }))
+    expect((await screen.findAllByText(AGE_TEXT)).length).toBeGreaterThan(0)
+    expect(screen.queryByText('server words')).toBeNull()
+    // The YouTube Studio steps, also for a video from the channel list (it carries no platform field).
+    const steps = document.querySelector('.yt-import__steps')
+    expect(steps).not.toHaveTextContent('undefined')
+    expect(within(steps).getByRole('link', { name: 'YouTube Studio' })).toHaveAttribute('href', 'https://studio.youtube.com/video/PlainVideo1/edit')
+  })
+
+  it('the podcast tab does not carry the YouTube line', async () => {
+    restore()
+    open()
+    await screen.findByText('Episode 1')
+    expect(document.querySelector('.yt-import__limits')).not.toHaveTextContent('age-restricted')
   })
 })

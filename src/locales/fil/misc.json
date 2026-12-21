@@ -217,6 +217,8 @@
     "goLiveNow": "Mag-live na!",
     "playlist": "Playlist",
     "headings": {
+      "upload": "Mag-upload",
+      "uploadStreaming": "Mag-upload / Mag-stream",
       "video": "Video",
       "audio": "Audio",
       "live": "Live",
@@ -291,6 +293,12 @@
     "sortBy": "Ayusin ayon sa",
     "sortRecommended": "Inirerekomenda",
     "sortNewest": "Pinakabago muna"
+  },
+  "feedSeen": {
+    "label": "Mga napanood na video",
+    "hide": "Itago ang napanood",
+    "show": "Ipakita ang napanood",
+    "hint": "Para sa feed na ito lang. Nasa Settings ang default."
   },
   "groups": {
     "title": "Groups",

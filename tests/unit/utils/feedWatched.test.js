@@ -61,6 +61,32 @@ describe('dropWatchedFromFeeds', () => {
     expect(qc.getQueryData(['trending', 'week'])).toHaveLength(2)
   })
 
+  it('For you and Following follow their own Watched videos filter over Settings', async () => {
+    store.state = { hideWatched: true, watchHistoryEnabled: true, feedSeen: { home: 'show' } }
+    const { dropWatchedFromFeeds } = await load()
+    const qc = seed()
+    qc.setQueryData(['follow-feed', 'me'], { pages: [[v('alice', 'one')]], pageParams: [1] })
+    qc.setQueryData(['discover-grouped'], { pages: [[v('alice', 'one')]], pageParams: [1] })
+    dropWatchedFromFeeds(qc, { author: 'alice', permlink: 'one' })
+    // Following shows watched videos: the one just watched stays.
+    expect(qc.getQueryData(['follow-feed', 'me']).pages).toEqual([[v('alice', 'one')]])
+    // For you has no override and Settings hides them.
+    expect(qc.getQueryData(['discover-grouped']).pages).toEqual([[]])
+    expect(qc.getQueryData(['trending', 'week'])).toEqual([v('dave', 'four')])
+  })
+
+  it('a feed set to Hide watched drops it even with Settings off', async () => {
+    store.state = { hideWatched: false, watchHistoryEnabled: true, feedSeen: { discover: 'hide' } }
+    const { dropWatchedFromFeeds } = await load()
+    const qc = seed()
+    qc.setQueryData(['discover-grouped'], [v('alice', 'one'), v('bob', 'two')])
+    qc.setQueryData(['follow-feed', 'me'], [v('alice', 'one')])
+    dropWatchedFromFeeds(qc, { author: 'alice', permlink: 'one' })
+    expect(qc.getQueryData(['discover-grouped'])).toEqual([v('bob', 'two')])
+    expect(qc.getQueryData(['follow-feed', 'me'])).toEqual([v('alice', 'one')])
+    expect(qc.getQueryData(['trending', 'week'])).toHaveLength(2)
+  })
+
   it('matches an embed by its uploader as well as its Hive author', async () => {
     const { dropWatchedFromFeeds } = await load()
     const qc = new QueryClient()

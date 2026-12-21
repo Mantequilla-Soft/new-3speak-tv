@@ -217,6 +217,8 @@
     "goLiveNow": "Ga live!",
     "playlist": "Afspeellijst",
     "headings": {
+      "upload": "Uploaden",
+      "uploadStreaming": "Uploaden / Streamen",
       "video": "Video",
       "audio": "Audio",
       "live": "Live",
@@ -291,6 +293,12 @@
     "sortBy": "Sorteren op",
     "sortRecommended": "Aanbevolen",
     "sortNewest": "Nieuwste eerst"
+  },
+  "feedSeen": {
+    "label": "Bekeken video's",
+    "hide": "Bekeken verbergen",
+    "show": "Bekeken tonen",
+    "hint": "Alleen voor deze feed. De standaard staat in Instellingen."
   },
   "groups": {
     "title": "Groepen",

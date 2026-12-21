@@ -110,6 +110,7 @@ describe('the share sheet', () => {
 
   it('the owner adds someone by Hive name with a role', async () => {
     const { user, sheet } = mount('badadib')
+    expect(within(sheet).getByText('Only the people on this list can see the project. Add someone by their Hive name and choose what they can do.')).toBeInTheDocument()
     await user.type(within(sheet).getByRole('textbox', { name: 'Hive name' }), '@Dave')
     await user.selectOptions(within(sheet).getByRole('combobox', { name: 'What they can do' }), 'comment')
     await user.click(within(sheet).getByRole('button', { name: 'Add' }))
@@ -146,6 +147,7 @@ describe('the share sheet', () => {
   it('a collaborator sees the roles but cannot change them, and can leave', async () => {
     const { user, sheet } = mount('alice')
     expect(within(sheet).queryByRole('textbox', { name: 'Hive name' })).not.toBeInTheDocument()
+    expect(within(sheet).queryByText(/Only the people on this list/)).not.toBeInTheDocument()
     expect(within(sheet).queryByRole('combobox')).not.toBeInTheDocument()
     expect(within(sheet).queryByRole('button', { name: /Remove/ })).not.toBeInTheDocument()
     expect(within(within(sheet).getByText('@carol').closest('li')).getByText('Can view')).toBeInTheDocument()

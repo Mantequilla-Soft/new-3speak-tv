@@ -10,13 +10,14 @@ import { createImportBatch, cancelImportBatch, fmtDuration } from "../lib/youtub
 import { PickTile, ToggleTile } from "./ImportTiles";
 
 // ⏳ A batch item the free plan's daily limits refused (server/import-batch.cjs
-// records the embed / audio API's or the checker's code), in the creator's
-// language; null otherwise.
+// records the embed / audio API's or the checker's code), or one YouTube keeps
+// behind its age check, in the creator's language; null otherwise.
 export function limitText(it, t) {
   if (it?.errorCode === 'daily_publish_limit') return t('publishLimits.batchRefused');
   if (it?.errorCode === 'daily_upload_limit') return `${t(`uploadLimits.reached.${it.isShort ? 'short' : 'video'}`)} ${t('uploadLimits.later')}`;
   if (it?.errorCode === 'daily_audio_limit') return `${t('uploadLimits.reached.audio')} ${t('uploadLimits.later')}`;
   if (it?.errorCode === 'audio_too_long') return t('uploadLimits.tooLongPlain', { minutes: 15 });
+  if (it?.errorCode === 'age_restricted') return t('ytimport.errors.ageRestricted');
   return null;
 }
 
@@ -195,7 +196,7 @@ export function BatchForm({ user, videos, spacingMin, granted, onGranted, onClos
       onStarted(batch);
     } catch (e) {
       if (e.code === 'no_grant') onGranted(false);
-      setError(e.message);
+      setError(e.code === 'age_restricted' ? t('ytimport.errors.ageRestricted') : e.message);
     } finally {
       setBusy(false);
     }

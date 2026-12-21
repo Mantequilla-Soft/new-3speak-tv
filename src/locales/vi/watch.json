@@ -171,10 +171,10 @@
   "edit": {
     "title": "Chỉnh sửa video",
     "loading": "Đang tải bài đăng hiện tại…",
+    "noHivePost": "Video này không có bài đăng trên Hive, nên ở đây chỉ có thể đổi chế độ hiển thị.",
     "videoFile": "Tệp video",
     "replaceVideo": "Thay video",
     "replaceHint": "Thay tệp video của bài đăng này. Mọi thứ khác giữ nguyên: bài đăng vẫn giữ lượt thích, phần thưởng, bình luận, ngày tải lên và vị trí trên hồ sơ của bạn. Bỏ qua mục này để giữ video hiện tại.",
-    "uploadingTo": "Đang tải lên <b>{{host}}</b>… {{pct}}%",
     "choosingServer": "Đang chọn máy chủ tải lên…",
     "uploadedTo": "Đã tải lên <b>{{host}}</b>. Nhấn Lưu để thay vào.",
     "uploaded": "Đã tải lên. Nhấn Lưu để thay vào.",
