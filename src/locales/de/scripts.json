@@ -254,6 +254,43 @@
     "emptyTitle": "Noch kein Storyboard",
     "empty": "Skizziere jeden Moment des Videos: ein Bild, was passiert und was gesagt wird. Spiel es dann ab, um den Ablauf zu sehen."
   },
+  "sketch": {
+    "draw": "Zeichnen",
+    "title": "Diesen Frame zeichnen",
+    "sub": "Eine schnelle Skizze reicht: wer wo ist und wie sich die Kamera bewegt.",
+    "hint": "Zeichne hier mit Maus, Finger oder Stift.",
+    "tool": "Werkzeug",
+    "tools": {
+      "pen": "Stift",
+      "eraser": "Radierer",
+      "line": "Linie",
+      "arrow": "Pfeil",
+      "rect": "Rechteck"
+    },
+    "size": "Größe",
+    "sizes": {
+      "thin": "Dünn",
+      "medium": "Mittel",
+      "thick": "Dick"
+    },
+    "color": "Farbe",
+    "colors": {
+      "black": "Schwarz",
+      "white": "Weiß",
+      "grey": "Grau",
+      "red": "Rot",
+      "cyan": "Cyan",
+      "yellow": "Gelb"
+    },
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "clear": "Leeren",
+    "clearConfirm": "Die ganze Zeichnung löschen?",
+    "onPicture": "Auf dem Bild",
+    "save": "Zeichnung speichern",
+    "cancel": "Abbrechen",
+    "discardConfirm": "Schließen, ohne deine Zeichnung zu speichern?"
+  },
   "mood": {
     "find": "Bilder finden",
     "upload": "Hochladen",

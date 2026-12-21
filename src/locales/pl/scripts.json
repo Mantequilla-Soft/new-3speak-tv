@@ -254,6 +254,43 @@
     "emptyTitle": "Jeszcze nie ma storyboardu",
     "empty": "Naszkicuj każdy moment filmu: obraz, co się dzieje i co jest mówione. Potem odtwórz go, aby zobaczyć przebieg."
   },
+  "sketch": {
+    "draw": "Rysuj",
+    "title": "Narysuj ten kadr",
+    "sub": "Wystarczy szybki szkic: kto gdzie stoi i jak porusza się kamera.",
+    "hint": "Rysuj tutaj myszą, palcem albo rysikiem.",
+    "tool": "Narzędzie",
+    "tools": {
+      "pen": "Pióro",
+      "eraser": "Gumka",
+      "line": "Linia",
+      "arrow": "Strzałka",
+      "rect": "Prostokąt"
+    },
+    "size": "Grubość",
+    "sizes": {
+      "thin": "Cienka",
+      "medium": "Średnia",
+      "thick": "Gruba"
+    },
+    "color": "Kolor",
+    "colors": {
+      "black": "Czarny",
+      "white": "Biały",
+      "grey": "Szary",
+      "red": "Czerwony",
+      "cyan": "Cyjan",
+      "yellow": "Żółty"
+    },
+    "undo": "Cofnij",
+    "redo": "Ponów",
+    "clear": "Wyczyść",
+    "clearConfirm": "Wyczyścić cały rysunek?",
+    "onPicture": "Na obrazie",
+    "save": "Zapisz rysunek",
+    "cancel": "Anuluj",
+    "discardConfirm": "Zamknąć bez zapisywania rysunku?"
+  },
   "mood": {
     "find": "Znajdź obrazy",
     "upload": "Prześlij",

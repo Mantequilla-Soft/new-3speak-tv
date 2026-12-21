@@ -254,6 +254,43 @@
     "emptyTitle": "还没有故事板",
     "empty": "为视频的每个时刻画个草图：一张图、发生什么、说什么。然后播放看看节奏。"
   },
+  "sketch": {
+    "draw": "画",
+    "title": "画这一格",
+    "sub": "画个草图就够了：谁在哪里，镜头怎么移动。",
+    "hint": "用鼠标、手指或手写笔在这里画。",
+    "tool": "工具",
+    "tools": {
+      "pen": "画笔",
+      "eraser": "橡皮擦",
+      "line": "直线",
+      "arrow": "箭头",
+      "rect": "方框"
+    },
+    "size": "粗细",
+    "sizes": {
+      "thin": "细",
+      "medium": "中",
+      "thick": "粗"
+    },
+    "color": "颜色",
+    "colors": {
+      "black": "黑色",
+      "white": "白色",
+      "grey": "灰色",
+      "red": "红色",
+      "cyan": "青色",
+      "yellow": "黄色"
+    },
+    "undo": "撤销",
+    "redo": "重做",
+    "clear": "全部清除",
+    "clearConfirm": "要清除整幅画吗？",
+    "onPicture": "画在图片上",
+    "save": "保存画作",
+    "cancel": "取消",
+    "discardConfirm": "不保存画作就关闭吗？"
+  },
   "mood": {
     "find": "找图片",
     "upload": "上传",

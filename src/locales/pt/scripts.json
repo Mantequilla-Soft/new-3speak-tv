@@ -254,6 +254,43 @@
     "emptyTitle": "Ainda não há storyboard",
     "empty": "Esboce cada momento do vídeo: uma imagem, o que acontece e o que é dito. Depois reproduza para ver o ritmo."
   },
+  "sketch": {
+    "draw": "Desenhar",
+    "title": "Desenhe este quadro",
+    "sub": "Um esboço rápido basta: quem está onde e como a câmera se move.",
+    "hint": "Desenhe aqui com o mouse, o dedo ou a caneta.",
+    "tool": "Ferramenta",
+    "tools": {
+      "pen": "Caneta",
+      "eraser": "Borracha",
+      "line": "Linha",
+      "arrow": "Seta",
+      "rect": "Retângulo"
+    },
+    "size": "Espessura",
+    "sizes": {
+      "thin": "Fina",
+      "medium": "Média",
+      "thick": "Grossa"
+    },
+    "color": "Cor",
+    "colors": {
+      "black": "Preto",
+      "white": "Branco",
+      "grey": "Cinza",
+      "red": "Vermelho",
+      "cyan": "Ciano",
+      "yellow": "Amarelo"
+    },
+    "undo": "Desfazer",
+    "redo": "Refazer",
+    "clear": "Limpar tudo",
+    "clearConfirm": "Limpar o desenho inteiro?",
+    "onPicture": "Sobre a imagem",
+    "save": "Salvar desenho",
+    "cancel": "Cancelar",
+    "discardConfirm": "Fechar sem salvar seu desenho?"
+  },
   "mood": {
     "find": "Encontrar imagens",
     "upload": "Enviar",

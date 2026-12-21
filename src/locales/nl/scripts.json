@@ -254,6 +254,43 @@
     "emptyTitle": "Nog geen storyboard",
     "empty": "Schets elk moment van de video: een beeld, wat er gebeurt en wat er gezegd wordt. Speel het daarna af om de flow te zien."
   },
+  "sketch": {
+    "draw": "Tekenen",
+    "title": "Deze frame tekenen",
+    "sub": "Een snelle schets is genoeg: wie staat waar, en hoe beweegt de camera.",
+    "hint": "Teken hier met je muis, vinger of pen.",
+    "tool": "Gereedschap",
+    "tools": {
+      "pen": "Pen",
+      "eraser": "Gum",
+      "line": "Lijn",
+      "arrow": "Pijl",
+      "rect": "Kader"
+    },
+    "size": "Dikte",
+    "sizes": {
+      "thin": "Dun",
+      "medium": "Middel",
+      "thick": "Dik"
+    },
+    "color": "Kleur",
+    "colors": {
+      "black": "Zwart",
+      "white": "Wit",
+      "grey": "Grijs",
+      "red": "Rood",
+      "cyan": "Cyaan",
+      "yellow": "Geel"
+    },
+    "undo": "Ongedaan maken",
+    "redo": "Opnieuw",
+    "clear": "Alles wissen",
+    "clearConfirm": "De hele tekening wissen?",
+    "onPicture": "Op de afbeelding",
+    "save": "Tekening opslaan",
+    "cancel": "Annuleren",
+    "discardConfirm": "Sluiten zonder je tekening op te slaan?"
+  },
   "mood": {
     "find": "Afbeeldingen zoeken",
     "upload": "Uploaden",

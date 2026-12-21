@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.324',
+    category: 'upload',
+    date: '2026-12-21',
+    summary: "Storyboard frames can now be drawn: sketch with a pen, arrows and boxes on blank paper or over the frame's picture.",
+  },
+  {
     version: '2.0.322',
     category: 'upload',
     date: '2026-12-21',

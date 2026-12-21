@@ -254,6 +254,43 @@
     "emptyTitle": "Aún no hay storyboard",
     "empty": "Dibuja cada momento del video: una imagen, qué pasa y qué se dice. Luego reprodúcelo para ver el ritmo."
   },
+  "sketch": {
+    "draw": "Dibujar",
+    "title": "Dibuja esta viñeta",
+    "sub": "Basta con un boceto rápido: quién está dónde y cómo se mueve la cámara.",
+    "hint": "Dibuja aquí con el ratón, el dedo o el lápiz.",
+    "tool": "Herramienta",
+    "tools": {
+      "pen": "Lápiz",
+      "eraser": "Borrador",
+      "line": "Línea",
+      "arrow": "Flecha",
+      "rect": "Recuadro"
+    },
+    "size": "Tamaño",
+    "sizes": {
+      "thin": "Fino",
+      "medium": "Medio",
+      "thick": "Grueso"
+    },
+    "color": "Color",
+    "colors": {
+      "black": "Negro",
+      "white": "Blanco",
+      "grey": "Gris",
+      "red": "Rojo",
+      "cyan": "Cian",
+      "yellow": "Amarillo"
+    },
+    "undo": "Deshacer",
+    "redo": "Rehacer",
+    "clear": "Borrar todo",
+    "clearConfirm": "¿Borrar todo el dibujo?",
+    "onPicture": "Sobre la imagen",
+    "save": "Guardar dibujo",
+    "cancel": "Cancelar",
+    "discardConfirm": "¿Cerrar sin guardar tu dibujo?"
+  },
   "mood": {
     "find": "Buscar imágenes",
     "upload": "Subir",

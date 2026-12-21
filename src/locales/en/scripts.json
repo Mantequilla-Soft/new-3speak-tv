@@ -381,6 +381,43 @@
     "emptyTitle": "No storyboard yet",
     "empty": "Sketch each moment of the video: a picture, what happens and what is said. Then play it to see the flow."
   },
+  "sketch": {
+    "draw": "Draw",
+    "title": "Draw this frame",
+    "sub": "A quick sketch is enough: who is where, and how the camera moves.",
+    "hint": "Draw here with your mouse, finger or pen.",
+    "tool": "Tool",
+    "tools": {
+      "pen": "Pen",
+      "eraser": "Eraser",
+      "line": "Line",
+      "arrow": "Arrow",
+      "rect": "Box"
+    },
+    "size": "Size",
+    "sizes": {
+      "thin": "Thin",
+      "medium": "Medium",
+      "thick": "Thick"
+    },
+    "color": "Color",
+    "colors": {
+      "black": "Black",
+      "white": "White",
+      "grey": "Grey",
+      "red": "Red",
+      "cyan": "Cyan",
+      "yellow": "Yellow"
+    },
+    "undo": "Undo",
+    "redo": "Redo",
+    "clear": "Clear",
+    "clearConfirm": "Clear the whole drawing?",
+    "onPicture": "On the picture",
+    "save": "Save drawing",
+    "cancel": "Cancel",
+    "discardConfirm": "Close without saving your drawing?"
+  },
   "mood": {
     "find": "Find images",
     "upload": "Upload",

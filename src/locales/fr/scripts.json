@@ -254,6 +254,43 @@
     "emptyTitle": "Pas encore de storyboard",
     "empty": "Esquissez chaque moment de la vidéo : une image, ce qui se passe et ce qui est dit. Puis lisez-le pour voir l'enchaînement."
   },
+  "sketch": {
+    "draw": "Dessiner",
+    "title": "Dessiner cette case",
+    "sub": "Un croquis rapide suffit : qui est où, et comment bouge la caméra.",
+    "hint": "Dessinez ici avec la souris, le doigt ou le stylet.",
+    "tool": "Outil",
+    "tools": {
+      "pen": "Crayon",
+      "eraser": "Gomme",
+      "line": "Ligne",
+      "arrow": "Flèche",
+      "rect": "Cadre"
+    },
+    "size": "Taille",
+    "sizes": {
+      "thin": "Fin",
+      "medium": "Moyen",
+      "thick": "Épais"
+    },
+    "color": "Couleur",
+    "colors": {
+      "black": "Noir",
+      "white": "Blanc",
+      "grey": "Gris",
+      "red": "Rouge",
+      "cyan": "Cyan",
+      "yellow": "Jaune"
+    },
+    "undo": "Défaire",
+    "redo": "Refaire",
+    "clear": "Tout effacer",
+    "clearConfirm": "Effacer tout le dessin ?",
+    "onPicture": "Sur l’image",
+    "save": "Enregistrer le dessin",
+    "cancel": "Annuler",
+    "discardConfirm": "Fermer sans enregistrer votre dessin ?"
+  },
   "mood": {
     "find": "Trouver des images",
     "upload": "Importer",

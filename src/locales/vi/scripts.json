@@ -254,6 +254,43 @@
     "emptyTitle": "Chưa có storyboard",
     "empty": "Phác họa từng khoảnh khắc của video: một hình, điều gì xảy ra và lời thoại. Rồi phát để xem nhịp."
   },
+  "sketch": {
+    "draw": "Vẽ",
+    "title": "Vẽ khung này",
+    "sub": "Chỉ cần phác thảo nhanh: ai ở đâu và máy quay di chuyển thế nào.",
+    "hint": "Vẽ ở đây bằng chuột, ngón tay hoặc bút.",
+    "tool": "Công cụ",
+    "tools": {
+      "pen": "Bút",
+      "eraser": "Tẩy",
+      "line": "Đường thẳng",
+      "arrow": "Mũi tên",
+      "rect": "Khung"
+    },
+    "size": "Độ dày",
+    "sizes": {
+      "thin": "Mảnh",
+      "medium": "Vừa",
+      "thick": "Dày"
+    },
+    "color": "Màu",
+    "colors": {
+      "black": "Đen",
+      "white": "Trắng",
+      "grey": "Xám",
+      "red": "Đỏ",
+      "cyan": "Xanh lơ",
+      "yellow": "Vàng"
+    },
+    "undo": "Hoàn tác",
+    "redo": "Làm lại",
+    "clear": "Xóa hết",
+    "clearConfirm": "Xóa toàn bộ hình vẽ?",
+    "onPicture": "Trên hình",
+    "save": "Lưu hình vẽ",
+    "cancel": "Hủy",
+    "discardConfirm": "Đóng mà không lưu hình vẽ?"
+  },
   "mood": {
     "find": "Tìm ảnh",
     "upload": "Tải lên",

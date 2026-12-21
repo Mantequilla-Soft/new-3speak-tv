@@ -119,6 +119,8 @@ describe('the example plan', () => {
   it('plays the storyboard and opens the teleprompter', async () => {
     const { user } = mount('/scripts/example?tab=storyboard')
     await user.click(await screen.findByRole('button', { name: 'Play' }))
+    // Read-only: no Picture, Replace or Draw on its frames.
+    expect(screen.queryByRole('button', { name: 'Draw' })).not.toBeInTheDocument()
     expect(await screen.findByRole('dialog', { name: 'Storyboard' })).toBeInTheDocument()
     await user.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Storyboard' })).not.toBeInTheDocument())

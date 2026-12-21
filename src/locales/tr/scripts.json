@@ -254,6 +254,43 @@
     "emptyTitle": "Henüz storyboard yok",
     "empty": "Videonun her anını taslak olarak çiz: bir görsel, ne olduğu ve ne söylendiği. Sonra akışı görmek için oynat."
   },
+  "sketch": {
+    "draw": "Çiz",
+    "title": "Bu kareyi çiz",
+    "sub": "Hızlı bir taslak yeter: kim nerede ve kamera nasıl hareket ediyor.",
+    "hint": "Buraya fare, parmak ya da kalemle çiz.",
+    "tool": "Araç",
+    "tools": {
+      "pen": "Kalem",
+      "eraser": "Silgi",
+      "line": "Çizgi",
+      "arrow": "Ok",
+      "rect": "Kutu"
+    },
+    "size": "Kalınlık",
+    "sizes": {
+      "thin": "İnce",
+      "medium": "Orta",
+      "thick": "Kalın"
+    },
+    "color": "Renk",
+    "colors": {
+      "black": "Siyah",
+      "white": "Beyaz",
+      "grey": "Gri",
+      "red": "Kırmızı",
+      "cyan": "Camgöbeği",
+      "yellow": "Sarı"
+    },
+    "undo": "Geri al",
+    "redo": "Yinele",
+    "clear": "Temizle",
+    "clearConfirm": "Çizimin tamamı silinsin mi?",
+    "onPicture": "Görselin üstünde",
+    "save": "Çizimi kaydet",
+    "cancel": "Vazgeç",
+    "discardConfirm": "Çizimini kaydetmeden kapatılsın mı?"
+  },
   "mood": {
     "find": "Görsel bul",
     "upload": "Yükle",

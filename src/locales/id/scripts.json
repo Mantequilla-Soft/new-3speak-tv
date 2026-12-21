@@ -254,6 +254,43 @@
     "emptyTitle": "Belum ada storyboard",
     "empty": "Buat sketsa setiap momen video: gambar, yang terjadi, dan yang diucapkan. Lalu putar untuk melihat alurnya."
   },
+  "sketch": {
+    "draw": "Gambar",
+    "title": "Gambar bingkai ini",
+    "sub": "Sketsa cepat sudah cukup: siapa di mana, dan bagaimana kamera bergerak.",
+    "hint": "Gambar di sini dengan mouse, jari, atau pena.",
+    "tool": "Alat",
+    "tools": {
+      "pen": "Pena",
+      "eraser": "Penghapus",
+      "line": "Garis",
+      "arrow": "Panah",
+      "rect": "Kotak"
+    },
+    "size": "Ukuran",
+    "sizes": {
+      "thin": "Tipis",
+      "medium": "Sedang",
+      "thick": "Tebal"
+    },
+    "color": "Warna",
+    "colors": {
+      "black": "Hitam",
+      "white": "Putih",
+      "grey": "Abu-abu",
+      "red": "Merah",
+      "cyan": "Sian",
+      "yellow": "Kuning"
+    },
+    "undo": "Urungkan",
+    "redo": "Ulangi",
+    "clear": "Hapus semua",
+    "clearConfirm": "Hapus seluruh gambar?",
+    "onPicture": "Di atas gambar",
+    "save": "Simpan gambar",
+    "cancel": "Batal",
+    "discardConfirm": "Tutup tanpa menyimpan gambarmu?"
+  },
   "mood": {
     "find": "Cari gambar",
     "upload": "Unggah",

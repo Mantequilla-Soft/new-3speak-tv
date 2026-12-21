@@ -844,7 +844,7 @@
   }
   &__empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px; text-align: center; color: var(--muted); @include v2.text(meta); .material-symbols-rounded { color: var(--accent); } }
   &__busy { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--media-scrim); color: var(--on-media); }
-  &__imgtools { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; gap: 6px; justify-content: flex-end; opacity: 0; transition: opacity var(--t-fast) var(--ease);
+  &__imgtools { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; opacity: 0; transition: opacity var(--t-fast) var(--ease);
     @media (hover: none) { opacity: 1; } }
   &__img:not(:has(img)) &__imgtools { opacity: 1; justify-content: center; position: absolute; bottom: 12px; }
   &.is-add {
@@ -854,6 +854,60 @@
     button { flex: 1; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 0; background: transparent; color: var(--muted); cursor: pointer; border-radius: var(--r-lg); @include v2.text(label);
       &:hover { color: var(--text); background: var(--bg-hover); } }
   }
+}
+
+// ---- sketch pad (FrameSketch) ------------------------------------------
+// The sheet keeps one height, so the paper fills what the bar and the foot
+// leave, in the frame's shape (sized in JS). A bottom sheet on a phone.
+.scripts-sketch.v2-dialog__panel {
+  height: min(820px, calc(100vh - 48px));
+  height: min(820px, calc(100dvh - 48px));
+  @include v2.mobile { height: 88vh; height: min(88dvh, 88svh); }
+}
+.scripts-sketch__body { gap: 10px; }
+.scripts-sketch__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; flex: none; }
+.scripts-sketch__group { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: var(--r-md); background: var(--bg); }
+.scripts-sketch__btn {
+  width: 36px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: var(--r-sm); background: transparent; color: var(--muted); cursor: pointer;
+  &:hover:not(:disabled) { color: var(--text); background: var(--bg-hover); }
+  &.is-on, &.is-on:hover { color: var(--bg); background: var(--text); }
+  &:disabled { opacity: .35; cursor: default; }
+  &:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+}
+.scripts-sketch__dot { width: var(--d); height: var(--d); border-radius: 50%; background: currentColor; }
+.scripts-sketch__swatch {
+  width: 26px; height: 26px; margin: 5px 3px; padding: 0; flex: none;
+  border: 1px solid var(--border); border-radius: 50%; background: var(--c); cursor: pointer;
+  &.is-on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
+  &:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+}
+.scripts-sketch__toggle {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px;
+  border: 1px solid var(--border); border-radius: var(--r-md); background: transparent; color: var(--muted);
+  @include v2.text(label); cursor: pointer;
+  &.is-on { color: var(--text); border-color: var(--text); }
+  &:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+}
+.scripts-sketch__area {
+  flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center;
+  // On a phone the paper sits right under the tools, where the thumb already is.
+  @include v2.mobile { align-items: flex-start; }
+}
+.scripts-sketch__stage {
+  position: relative; flex: none; max-width: 100%; max-height: 100%;
+  border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; background: #fff;
+}
+.scripts-sketch__paper, .scripts-sketch__ink { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scripts-sketch__ink {
+  touch-action: none; cursor: crosshair;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  &.is-eraser { cursor: cell; }
+}
+.scripts-sketch__hint {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 86%;
+  padding: 6px 12px; border-radius: var(--r-md); pointer-events: none; text-align: center;
+  background: rgba(255, 255, 255, .9); color: #444; @include v2.text(meta);
 }
 
 // ---- mood board -------------------------------------------------------

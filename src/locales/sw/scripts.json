@@ -254,6 +254,43 @@
     "emptyTitle": "Bado hakuna ubao wa hadithi",
     "empty": "Chora kila wakati wa video: picha, kinachotokea na kinachosemwa. Kisha icheze uone mtiririko."
   },
+  "sketch": {
+    "draw": "Chora",
+    "title": "Chora fremu hii",
+    "sub": "Mchoro wa haraka unatosha: nani yuko wapi, na kamera inasogea vipi.",
+    "hint": "Chora hapa kwa kipanya, kidole au kalamu.",
+    "tool": "Zana",
+    "tools": {
+      "pen": "Kalamu",
+      "eraser": "Kifutio",
+      "line": "Mstari",
+      "arrow": "Mshale",
+      "rect": "Kisanduku"
+    },
+    "size": "Unene",
+    "sizes": {
+      "thin": "Mwembamba",
+      "medium": "Wastani",
+      "thick": "Mnene"
+    },
+    "color": "Rangi",
+    "colors": {
+      "black": "Nyeusi",
+      "white": "Nyeupe",
+      "grey": "Kijivu",
+      "red": "Nyekundu",
+      "cyan": "Samawati",
+      "yellow": "Njano"
+    },
+    "undo": "Tendua",
+    "redo": "Rudia",
+    "clear": "Futa yote",
+    "clearConfirm": "Futa mchoro wote?",
+    "onPicture": "Juu ya picha",
+    "save": "Hifadhi mchoro",
+    "cancel": "Ghairi",
+    "discardConfirm": "Funga bila kuhifadhi mchoro wako?"
+  },
   "mood": {
     "find": "Tafuta picha",
     "upload": "Pakia",

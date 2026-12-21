@@ -254,6 +254,43 @@
     "emptyTitle": "Wala pang storyboard",
     "empty": "I-sketch ang bawat sandali ng video: larawan, ang nangyayari at ang sinasabi. Tapos i-play para makita ang daloy."
   },
+  "sketch": {
+    "draw": "Gumuhit",
+    "title": "Iguhit ang frame na ito",
+    "sub": "Sapat na ang mabilis na sketch: sino ang nasaan, at paano gumagalaw ang camera.",
+    "hint": "Gumuhit dito gamit ang mouse, daliri o pen.",
+    "tool": "Tool",
+    "tools": {
+      "pen": "Pen",
+      "eraser": "Pambura",
+      "line": "Linya",
+      "arrow": "Arrow",
+      "rect": "Kahon"
+    },
+    "size": "Laki",
+    "sizes": {
+      "thin": "Manipis",
+      "medium": "Katamtaman",
+      "thick": "Makapal"
+    },
+    "color": "Kulay",
+    "colors": {
+      "black": "Itim",
+      "white": "Puti",
+      "grey": "Abo",
+      "red": "Pula",
+      "cyan": "Cyan",
+      "yellow": "Dilaw"
+    },
+    "undo": "I-undo",
+    "redo": "I-redo",
+    "clear": "Burahin lahat",
+    "clearConfirm": "Burahin ang buong drawing?",
+    "onPicture": "Sa larawan",
+    "save": "I-save ang drawing",
+    "cancel": "Kanselahin",
+    "discardConfirm": "Isara nang hindi sine-save ang drawing mo?"
+  },
   "mood": {
     "find": "Maghanap ng larawan",
     "upload": "Mag-upload",
