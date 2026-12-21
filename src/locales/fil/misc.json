@@ -292,6 +292,12 @@
     "sortRecommended": "Inirerekomenda",
     "sortNewest": "Pinakabago muna"
   },
+  "feedSeen": {
+    "label": "Mga napanood na video",
+    "hide": "Itago ang napanood",
+    "show": "Ipakita ang napanood",
+    "hint": "Para sa feed na ito lang. Nasa Settings ang default."
+  },
   "groups": {
     "title": "Groups",
     "badges": "Mga Badge",

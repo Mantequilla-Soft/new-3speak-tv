@@ -292,6 +292,12 @@
     "sortRecommended": "Đề xuất",
     "sortNewest": "Mới nhất trước"
   },
+  "feedSeen": {
+    "label": "Video đã xem",
+    "hide": "Ẩn video đã xem",
+    "show": "Hiện video đã xem",
+    "hint": "Chỉ áp dụng cho bảng tin này. Mặc định nằm trong Cài đặt."
+  },
   "groups": {
     "title": "Nhóm",
     "badges": "Huy hiệu",

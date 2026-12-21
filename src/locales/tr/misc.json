@@ -292,6 +292,12 @@
     "sortRecommended": "Önerilen",
     "sortNewest": "Önce en yeni"
   },
+  "feedSeen": {
+    "label": "İzlenen videolar",
+    "hide": "İzlenenleri gizle",
+    "show": "İzlenenleri göster",
+    "hint": "Yalnızca bu akış için. Varsayılan ayar Ayarlar'da."
+  },
   "groups": {
     "title": "Gruplar",
     "badges": "Rozetler",

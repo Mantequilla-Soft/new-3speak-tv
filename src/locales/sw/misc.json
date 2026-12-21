@@ -292,6 +292,12 @@
     "sortRecommended": "Yanayopendekezwa",
     "sortNewest": "Mapya kwanza"
   },
+  "feedSeen": {
+    "label": "Video ulizotazama",
+    "hide": "Ficha ulizotazama",
+    "show": "Onyesha ulizotazama",
+    "hint": "Kwa mlisho huu tu. Chaguo-msingi kiko kwenye Mipangilio."
+  },
   "groups": {
     "title": "Vikundi",
     "badges": "Beji",

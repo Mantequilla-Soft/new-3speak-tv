@@ -292,6 +292,12 @@
     "sortRecommended": "추천순",
     "sortNewest": "최신순"
   },
+  "feedSeen": {
+    "label": "시청한 동영상",
+    "hide": "시청한 동영상 숨기기",
+    "show": "시청한 동영상 표시",
+    "hint": "이 피드에만 적용됩니다. 기본값은 설정에 있습니다."
+  },
   "groups": {
     "title": "그룹",
     "badges": "배지",

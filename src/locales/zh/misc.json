@@ -292,6 +292,12 @@
     "sortRecommended": "推荐",
     "sortNewest": "最新优先"
   },
+  "feedSeen": {
+    "label": "已看过的视频",
+    "hide": "隐藏已看过的",
+    "show": "显示已看过的",
+    "hint": "仅对此信息流生效。默认值在“设置”中。"
+  },
   "groups": {
     "title": "圈子",
     "badges": "徽章",

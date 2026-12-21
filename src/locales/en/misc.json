@@ -292,6 +292,12 @@
     "sortRecommended": "Recommended",
     "sortNewest": "Newest first"
   },
+  "feedSeen": {
+    "label": "Watched videos",
+    "hide": "Hide watched",
+    "show": "Show watched",
+    "hint": "Only for this feed. The default is in Settings."
+  },
   "groups": {
     "title": "Groups",
     "badges": "Badges",

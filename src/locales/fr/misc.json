@@ -292,6 +292,12 @@
     "sortRecommended": "Recommandés",
     "sortNewest": "Plus récents d'abord"
   },
+  "feedSeen": {
+    "label": "Vidéos vues",
+    "hide": "Masquer les vidéos vues",
+    "show": "Afficher les vidéos vues",
+    "hint": "Pour ce fil uniquement. Le réglage par défaut se trouve dans les Paramètres."
+  },
   "groups": {
     "title": "Groupes",
     "badges": "Badges",

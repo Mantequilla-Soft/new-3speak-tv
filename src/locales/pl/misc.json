@@ -292,6 +292,12 @@
     "sortRecommended": "Polecane",
     "sortNewest": "Najnowsze najpierw"
   },
+  "feedSeen": {
+    "label": "Obejrzane filmy",
+    "hide": "Ukryj obejrzane",
+    "show": "Pokaż obejrzane",
+    "hint": "Tylko dla tego widoku. Ustawienie domyślne znajdziesz w Ustawieniach."
+  },
   "groups": {
     "title": "Grupy",
     "badges": "Odznaki",

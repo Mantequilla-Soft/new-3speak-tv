@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.320',
+    category: 'home',
+    date: '2026-12-21',
+    summary: "For you and Following on Home now have a Watched videos filter: show or hide videos you've already seen in just that feed.",
+  },
+  {
     version: '2.0.319',
     category: 'upload',
     date: '2026-12-21',

@@ -292,6 +292,12 @@
     "sortRecommended": "おすすめ",
     "sortNewest": "新しい順"
   },
+  "feedSeen": {
+    "label": "視聴済みの動画",
+    "hide": "視聴済みを隠す",
+    "show": "視聴済みも表示",
+    "hint": "このフィードだけに適用されます。既定値は設定で変更できます。"
+  },
   "groups": {
     "title": "グループ",
     "badges": "バッジ",

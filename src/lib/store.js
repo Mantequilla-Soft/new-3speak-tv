@@ -9,6 +9,7 @@ import { createThemeSlice } from './slices/createThemeSlice';
 import { createMiniPlayerSlice } from './slices/createMiniPlayerSlice';
 import { createAudioPlayerSlice } from './slices/createAudioPlayerSlice';
 import { markStartPromptAnswered } from './lastPage';
+import { nextFeedSeen } from './feedSeen';
 
 // Someone opening 3Speak for the very first time in this browser: nothing any
 // earlier visit leaves behind (the saved settings, the app-version marker, the
@@ -94,7 +95,18 @@ export const useAppStore = create(
       },
       // Hide videos the user has already watched from discovery feeds (default ON).
       hideWatched: true,
-      setHideWatched: (val) => a[0]({ hideWatched: typeof val === 'function' ? val(a[1]().hideWatched) : val }),
+      // Changing the switch also drops the per-feed overrides below: Settings is
+      // the default for every feed again until a feed's own filter is used.
+      setHideWatched: (val) => {
+        const prev = a[1]().hideWatched;
+        const next = typeof val === 'function' ? val(prev) : val;
+        a[0](next === prev ? { hideWatched: next } : { hideWatched: next, feedSeen: {} });
+      },
+      // The "Watched videos" filter on Home's For you ('discover') and Following
+      // ('home') tabs: 'show' or 'hide' for that feed only, overriding hideWatched
+      // (lib/feedSeen). Absent = follow Settings. Default empty, so no migration.
+      feedSeen: {},
+      setFeedSeen: (feed, value) => a[0]({ feedSeen: nextFeedSeen(a[1](), feed, value) }),
       // The Follow Feed's order (page/FollowFeed): 'recommended' is the checker's
       // ranking (recency, comments, interests, retention), 'newest' is strictly by
       // date (?chrono=1). Hide-watched applies to both.
@@ -172,6 +184,7 @@ export const useAppStore = create(
         resumeLastPage: state.resumeLastPage,
         inlineShorts: state.inlineShorts,
         hideWatched: state.hideWatched,
+        feedSeen: state.feedSeen,
         followFeedSort: state.followFeedSort,
         hideAi: state.hideAi,
         hideWarmup: state.hideWarmup,

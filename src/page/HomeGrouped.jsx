@@ -7,6 +7,8 @@ import axios from "axios";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { resolveHomeTab, followFeedQuery } from "../lib/homeTabs";
 import FollowFeedSort from "../components/FollowFeedSort/FollowFeedSort";
+import FeedSeenFilter from "../components/FeedSeenFilter/FeedSeenFilter";
+import { hideSeenIn } from "../lib/feedSeen";
 import "./HomeGrouped.scss";
 import { SkeletonCard } from "../components/Cards/GridSkeleton";
 import Card3 from "../components/Cards/Card3";
@@ -55,14 +57,16 @@ import { spreadIn } from "../lib/spreadIn";
 // Extra feed params for the logged-in user: interests (checker weights the feed
 // toward them), currentuser (needed for BOTH the always-on dismissals and
 // hide-watched) and the hide-watched preference itself. Empty when logged out.
-const feedParams = () => {
+// `feed`: a Home section with its own "Watched videos" filter (lib/feedSeen),
+// whose choice then wins over the Settings switch.
+const feedParams = (feed = null) => {
   const st = useAppStore.getState();
   let p = '';
   const list = st.interests;
   if (Array.isArray(list) && list.length) p += `&interests=${encodeURIComponent(list.join(','))}`;
   if (st.user) {
     p += `&currentuser=${encodeURIComponent(st.user)}`;
-    p += `&hidewatched=${st.hideWatched ? '1' : '0'}`;
+    p += `&hidewatched=${(feed ? hideSeenIn(st, feed) : st.hideWatched) ? '1' : '0'}`;
   }
   // Pin the shuffle to THIS page load. Without a seed the checker falls back to a
   // 5-minute time bucket, which reshuffled the feed under the user every 5 minutes
@@ -91,7 +95,7 @@ const fetchHome = async (page = 1) => {
 // "Newest first" (the follow feed's sort, kept in the app store) asks for date order.
 const fetchFollowFeed = async (username, page = 1) => {
   const st = useAppStore.getState();
-  const res = await axios.get(appendNsfw(`${FOLLOW_FEED_URL}/${encodeURIComponent(username)}?page=${page}&limit=${PAGE_MAIN}${feedParams()}${followFeedQuery(st.followFeedSort)}`, st.showNsfw));
+  const res = await axios.get(appendNsfw(`${FOLLOW_FEED_URL}/${encodeURIComponent(username)}?page=${page}&limit=${PAGE_MAIN}${feedParams('home')}${followFeedQuery(st.followFeedSort)}`, st.showNsfw));
   return res.data?.videos || [];
 };
 
@@ -99,7 +103,7 @@ const fetchFollowFeed = async (username, page = 1) => {
 // The checker seeds its shuffle in 5-minute buckets, so paging within that window
 // stays consistent without us pinning a seed.
 const fetchDiscover = async (page = 1) => {
-  const res = await axios.get(appendNsfw(`${DISCOVER_FEED_URL}?page=${page}&limit=${PAGE_POOL}${feedParams()}`, useAppStore.getState().showNsfw));
+  const res = await axios.get(appendNsfw(`${DISCOVER_FEED_URL}?page=${page}&limit=${PAGE_POOL}${feedParams('discover')}`, useAppStore.getState().showNsfw));
   return res.data?.videos || [];
 };
 
@@ -667,8 +671,14 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
   // Hive name, and the checker answers for the handle too.
   const followFeedSort = useAppStore((st) => st.followFeedSort);
   const followFeedOn = authenticated && !!gateViewer;
+  // For you and Following each have a "Watched videos" filter that overrides the
+  // Settings switch for that feed only (lib/feedSeen, components/FeedSeenFilter).
+  // Signed in only: the checker needs currentuser to know what was watched.
+  const feedSeen = useAppStore((st) => st.feedSeen);
+  const hideSeenDiscover = hideSeenIn({ hideWatched, feedSeen }, 'discover');
+  const hideSeenFollow = hideSeenIn({ hideWatched, feedSeen }, 'home');
   const homeQ = useInfiniteQuery({
-    queryKey: followFeedOn ? ["follow-feed", gateViewer, showNsfw, hideWatched, followFeedSort] : ["home-grouped", showNsfw, hideWatched, user],
+    queryKey: followFeedOn ? ["follow-feed", gateViewer, showNsfw, hideSeenFollow, followFeedSort] : ["home-grouped", showNsfw, hideWatched, user],
     queryFn: followFeedOn ? ({ pageParam }) => fetchFollowFeed(gateViewer, pageParam) : ({ pageParam }) => fetchHome(pageParam),
     getNextPageParam: nextPage(),
     ...INF,
@@ -676,7 +686,7 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
   const homeData = useMemo(() => deduplicateVideos(homeQ.data?.pages.flat() || []), [homeQ.data]);
 
   const discoverQ = useInfiniteQuery({
-    queryKey: ["discover-grouped", showNsfw, hideWatched, user],
+    queryKey: ["discover-grouped", showNsfw, hideSeenDiscover, user],
     queryFn: ({ pageParam }) => fetchDiscover(pageParam),
     getNextPageParam: nextPage(),
     ...INF,
@@ -1178,6 +1188,18 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
 
   const renderPanel = (s) => {
     if (!s) return null;
+    const followTab = s.key === 'home' && followFeedOn;
+    // Over the grid: the follow feed's sort, and the "Watched videos" filter on
+    // For you and Following. Drawn in the loading and empty states too, so picking
+    // something (which loads the feed again) never pulls it out from under you, and
+    // a feed that is empty because everything in it was watched can be opened up.
+    const seenFeed = user && (s.key === 'discover' || followTab) ? s.key : null;
+    const toolbar = (followTab || seenFeed) ? (
+      <div className="home-feed-sort">
+        {followTab && <FollowFeedSort />}
+        {seenFeed && <FeedSeenFilter feed={seenFeed} />}
+      </div>
+    ) : null;
     // Wait for the shorts too, not just the videos. Otherwise the grid paints first
     // and the rails drop in a beat later, shoving everything down. The shorts feed
     // is actually the FASTER of the two (~0.23s vs 0.3-0.8s), so this costs nothing
@@ -1188,24 +1210,32 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
     if (waitingForShorts || (s.isLoading && (!s.videos || s.videos.length === 0))) {
       // Skeleton cards in the real card grid (same columns as what follows)
       return (
-        <div className="card-container">
-          {Array.from({ length: 12 }).map((_, i) => <SkeletonCard key={i} />)}
-        </div>
+        <>
+          {toolbar}
+          <div className="card-container">
+            {Array.from({ length: 12 }).map((_, i) => <SkeletonCard key={i} />)}
+          </div>
+        </>
       );
     }
-    const followTab = s.key === 'home' && followFeedOn;
     if (!s.videos || s.videos.length === 0) {
       // The follow feed with nobody followed yet (19j): say what it is for and
       // offer creators to follow right here.
       if (followTab) {
         return (
           <>
+            {toolbar}
             <EmptyState className="home-tab-empty" icon="video_library" title={t('misc.followFeed.emptyTitle')}>{t('misc.followFeed.emptyBody')}</EmptyState>
             <Suspense fallback={null}><PopularCreators /></Suspense>
           </>
         );
       }
-      return <EmptyState className="home-tab-empty" icon="video_library" title={t('feeds.home.empty')} />;
+      return (
+        <>
+          {toolbar}
+          <EmptyState className="home-tab-empty" icon="video_library" title={t('feeds.home.empty')} />
+        </>
+      );
     }
     const q = queryByKey[s.key];
     // Only interest-having users get the "follow these" rail (it's interest-matched).
@@ -1214,18 +1244,14 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
     const creatorsMode = hasInterests && (s.key === 'discover' || s.key === 'interests');
     return (
       <>
-        {followTab && (
-          <div className="home-feed-sort">
-            <FollowFeedSort />
-          </div>
-        )}
+        {toolbar}
         <Card3 windowed
           videos={s.videos}
           surface={s.key === 'home' ? (authenticated ? 'following' : 'trending') : s.key}
           loading={false}
           getContentForVideo={getContentForVideo}
           isWatched={isWatched}
-          hideWatched={hideWatched}
+          hideWatched={s.key === 'discover' ? hideSeenDiscover : followTab ? hideSeenFollow : hideWatched}
           watchedVersion={watchedVersion}
           getViewCount={getViewCount}
           priority={s.priority}

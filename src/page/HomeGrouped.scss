@@ -220,9 +220,12 @@
 // The active section's content: a vertical grid (Card3 self-grids).
 .home-tab-panel { min-width: 0; }
 
-// The follow feed's "Sort by", flush left over its grid.
+// The follow feed's "Sort by" and the "Watched videos" filter (For you,
+// Following), flush left over the grid.
 .home-feed-sort {
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 12px;
 }
 
