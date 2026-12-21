@@ -38,21 +38,70 @@
   h1 { margin: 0; @include v2.text(heading-lg); @include v2.mobile { @include v2.text(heading); } }
   p { margin: 2px 0 0; @include v2.text(body-sm); color: var(--muted); }
   &__bar { flex: none; width: 4px; height: 28px; margin-top: 2px; border-radius: var(--r-bar); background: var(--accent); }
+  &__text { flex: 1; min-width: 0; }
+  &__help { flex: none; align-self: flex-start; }
+  // A phone puts "How it works" under the title, in line with the text.
+  @include v2.mobile { flex-wrap: wrap; &__help { margin-left: 16px; } }
 }
 
 .scripts-home__signin { margin-bottom: 16px; }
-.scripts-intro {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+// The guide (ScriptsGuide): why to plan, six steps, working together, good to
+// know. One card; the steps and boxes are wells in it, icon on the left.
+.scripts-guide {
+  display: flex;
+  flex-direction: column;
   gap: 12px;
-  @include v2.mobile { grid-template-columns: minmax(0, 1fr); }
-  &__step {
-    display: flex; flex-direction: column; gap: 4px; padding: 16px;
-    @include v2.card(24);
-    b { @include v2.text(title-sm); }
-    p { margin: 0; @include v2.text(body-sm); color: var(--muted); }
+  padding: 20px;
+  margin-bottom: 16px;
+  @include v2.card(24);
+  @include v2.mobile { padding: 16px; }
+  &__title { margin: 0; @include v2.text(heading); @include v2.mobile { font-size: 20px; } }
+  &__lead { margin: 0; max-width: 78ch; @include v2.text(body); line-height: 1.5; color: var(--muted); }
+  &__label { margin: 4px 0 0; color: var(--muted); }
+  &__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    @include v2.below-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @include v2.mobile { grid-template-columns: minmax(0, 1fr); }
   }
-  &__icon { color: var(--accent); }
+  &__more {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    @include v2.mobile { grid-template-columns: minmax(0, 1fr); }
+  }
+  &__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    column-gap: 10px;
+    row-gap: 2px;
+    padding: 14px;
+    @include v2.well;
+    border-radius: var(--r-xl);
+    b { grid-column: 2; @include v2.text(title-sm); }
+    p { grid-column: 2; margin: 0; @include v2.text(body-sm); line-height: 1.45; color: var(--muted); }
+  }
+  &__icon { grid-row: 1 / span 2; margin-top: 1px; color: var(--accent); &.is-cyan { color: var(--cyan); } }
+  &__good {
+    grid-template-columns: minmax(0, 1fr);
+    b { grid-column: 1; }
+    ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    li { display: flex; align-items: flex-start; gap: 8px; @include v2.text(body-sm); line-height: 1.45; color: var(--muted);
+      .material-symbols-rounded, svg { flex: none; margin-top: 1px; color: var(--text); } }
+  }
+  &__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    @include v2.mobile { .v2-btn { flex: 1 1 auto; } }
+  }
 }
 
 // ---- quick capture and tools ---------------------------------------------
@@ -394,10 +443,81 @@
 .scripts-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 240px; }
 
 .scripts-conflict, .scripts-readonly { margin-bottom: 12px; }
+// The example plan's banner: on a phone its Start my own goes under the words, full width.
+.scripts-example {
+  align-items: center;
+  font-size: 13px;
+  @include v2.mobile { flex-wrap: wrap; > .v2-btn { flex: 1 0 100%; justify-content: center; } }
+}
 .scripts-conflict__actions { display: inline-flex; gap: 8px; flex-wrap: wrap; }
 
-.scripts-tabs { margin-bottom: 12px; }
+.scripts-tabs { margin-bottom: 6px; }
+// What the open tab is for, in one line.
+.scripts-tabhint { margin: 0 0 12px; padding: 0 4px; @include v2.text(meta); color: var(--muted); }
 .scripts-panel { min-height: 420px; }
+
+// People, Share and Comments as one group (the tour points at it).
+.scripts-project__team {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  border-radius: 24px;
+  @include v2.mobile { display: flex; flex: 1 1 auto; }
+}
+
+// ---- the tour (ScriptsTour) --------------------------------------------------
+// What the open step talks about: a cyan ring, kept clear of the top bar when
+// scrolled to.
+[data-tour-on] {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+  scroll-margin-top: calc(var(--topbar-h) + 16px);
+}
+.scripts-tabs [data-tour-on] { outline-offset: -2px; }
+.scripts-panel[data-tour-on] { outline-offset: 6px; border-radius: var(--r-xl); }
+.scripts-project__actions[data-tour-on] { border-radius: var(--r-xl); }
+
+// The card: the page colour with a 1px cyan border (like the profile editor's
+// tour), docked at the bottom right; across the bottom on a phone. `is-top`
+// when what it points at sits low on the screen.
+.scripts-tour {
+  position: fixed;
+  right: 24px;
+  bottom: calc(var(--bottom-bar-clearance) + 16px);
+  z-index: 70;
+  width: min(360px, calc(100vw - 32px));
+  padding: 14px;
+  border-radius: var(--r-xl);
+  background: var(--bg);
+  border: 1px solid var(--cyan);
+  box-shadow: var(--shadow-float);
+  outline: none;
+  animation: scripts-tour-in var(--t-slow) var(--ease);
+  &.is-top { top: calc(var(--topbar-h) + 12px); bottom: auto; }
+  @include v2.mobile { left: 16px; right: 16px; width: auto; }
+
+  &__head { display: flex; align-items: center; gap: 8px; }
+  &__count { flex: 1; @include v2.mono(11, 700); color: var(--cyan); }
+  &__skip {
+    padding: 0;
+    border: 0;
+    background: none;
+    @include v2.text(label);
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+    &:hover { color: var(--text); }
+  }
+  h3 { margin: 6px 0 0; @include v2.text(title-sm); color: var(--text); }
+  p { margin: 4px 0 0; @include v2.text(body-sm); line-height: 1.45; color: var(--muted); }
+  &__foot { display: flex; justify-content: flex-end; gap: 6px; margin-top: 12px; }
+  &__btn.v2-btn { padding: 0 14px; }
+  &__btn.is-primary.v2-btn { font-weight: 900; }
+}
+@keyframes scripts-tour-in { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .scripts-tour { animation: none; } }
 
 // ---- shared bits --------------------------------------------------------
 .scripts-toolbar {

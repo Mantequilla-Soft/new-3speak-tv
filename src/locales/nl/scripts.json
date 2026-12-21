@@ -9,14 +9,89 @@
     "action": "Inloggen",
     "confirm": "Bevestigen dat ik het ben"
   },
-  "intro": {
-    "title": "Zo werken Scripts",
-    "ideaTitle": "Bewaar elk idee",
-    "idea": "Typ een idee en druk op Enter. Voeg een hook, titelideeën, notities, tags en links toe als je ze hebt.",
-    "scriptTitle": "Schrijf het script",
-    "script": "Hook, intro, delen en oproep tot actie, met de lengte in jouw spreektempo en hoofdstukken uit je delen.",
-    "boardTitle": "Plan de shots",
-    "board": "Een shotlijst om af te vinken tijdens het filmen en een storyboard dat je kunt afspelen. Neem dan op met de teleprompter en upload."
+  "guide": {
+    "title": "Plan je video voordat je gaat filmen",
+    "lead": "Goede video's worden gepland. Als je weet wat je zegt, wat je filmt en hoe het eruit moet zien, film je sneller, hoef je minder vaak opnieuw op te nemen en kijken mensen langer. Scripts houdt het hele plan van elke video op één plek.",
+    "how": "Zo werkt het",
+    "steps": {
+      "idea": {
+        "title": "1. Schrijf het idee op",
+        "body": "Typ het in het vak en druk op Enter. Elk idee wordt een kaart op je bord."
+      },
+      "board": {
+        "title": "2. Schuif het door",
+        "body": "De kolommen zijn de stappen van idee tot gepubliceerd. Sleep een kaart naar de volgende kolom als je video groeit."
+      },
+      "script": {
+        "title": "3. Schrijf het script",
+        "body": "Schrijf deel voor deel wat je gaat zeggen. Je ziet hoe lang het duurt om het te zeggen."
+      },
+      "shots": {
+        "title": "4. Plan de shots",
+        "body": "Zet elke camerashot op een lijst en vink ze af tijdens het filmen, zodat er later niets ontbreekt."
+      },
+      "look": {
+        "title": "5. Schets hoe het eruitziet",
+        "body": "Een storyboard met een plaatje voor elk moment, en een moodboard met foto's en kleuren. Speel het storyboard af om je video te zien voordat je filmt."
+      },
+      "film": {
+        "title": "6. Filmen en uploaden",
+        "body": "Lees je script van de teleprompter terwijl je opneemt en upload daarna. Je titel, tags en hoofdstukken worden voor je ingevuld."
+      }
+    },
+    "together": {
+      "title": "Samenwerken",
+      "body": "Deel een project met iedereen op Hive via hun naam. Jij kiest of ze het alleen kunnen lezen, opmerkingen kunnen plaatsen of het ook kunnen wijzigen. Opmerkingen kunnen bij elk deel, en je ziet wie er nu aan werkt."
+    },
+    "good": {
+      "title": "Goed om te weten",
+      "private": "Privé: alleen jij en de mensen met wie je een project deelt, kunnen het zien.",
+      "saves": "Alles wordt vanzelf bewaard, en eerdere versies van het script blijven bewaard zodat je terug kunt.",
+      "small": "Begin klein: een idee met een sterke eerste zin is al een plan. Vul de rest in als je het nodig hebt."
+    },
+    "gotIt": "Begrepen",
+    "open": "Zo werkt het",
+    "tour": "Volg de rondleiding"
+  },
+  "tour": {
+    "stepOf": "Stap {{n}} van {{total}}",
+    "skip": "Overslaan",
+    "back": "Terug",
+    "next": "Volgende",
+    "done": "Klaar",
+    "open": "Laat me rondkijken",
+    "intro": {
+      "title": "Dit is het plan voor één video",
+      "body": "Alles voor deze video staat hier, en het wordt vanzelf bewaard terwijl je typt. Pas de Fase aan terwijl je verder komt: die schuift de kaart op je bord door."
+    },
+    "idea": {
+      "title": "Idee: waarom mensen zouden kijken",
+      "body": "Begin met de hook, de eerste seconden die mensen laten blijven. Voeg titelideeën, notities, tags en links toe. De titel en tags die je kiest, worden gebruikt bij het uploaden."
+    },
+    "script": {
+      "title": "Script: wat je zegt",
+      "body": "Schrijf het deel voor deel: hook, intro, onderdelen en een oproep tot actie. Je ziet hoe lang het duurt, en de titels van je onderdelen worden hoofdstukken."
+    },
+    "shots": {
+      "title": "Shots: wat je filmt",
+      "body": "Zet elke camerashot op een rij: hoe dichtbij, van waaruit en wat we zien. Vink ze af tijdens het filmen, zodat er bij het monteren niets ontbreekt."
+    },
+    "storyboard": {
+      "title": "Storyboard: zie het voordat je filmt",
+      "body": "Voeg een plaatje toe voor elk moment, met wat er gebeurt en wat er gezegd wordt. Druk op Afspelen om het als een ruwe montage te bekijken."
+    },
+    "mood": {
+      "title": "Moodboard: hoe het eruit moet zien",
+      "body": "Verzamel vrije foto's, eigen afbeeldingen, kleuren en notities voor het licht en de sfeer van je video. Kopieer de bronnen naar je beschrijving."
+    },
+    "share": {
+      "title": "Samen eraan werken",
+      "body": "Deel het project met iedereen op Hive en kies of ze het kunnen lezen, erop reageren of het wijzigen. Opmerkingen kunnen bij elk deel, en je ziet wie er nu is. Oudere versies van het script staan onder Meer."
+    },
+    "film": {
+      "title": "Filmen en uploaden",
+      "body": "Als het plan klaar is, lees je het script van de teleprompter of neem je ermee op, en dan upload je. Open deze rondleiding opnieuw met de ?-knop."
+    }
   },
   "home": {
     "capture": "Nieuw idee: typ een titel en druk op Enter",
@@ -58,6 +133,13 @@
   "save": {
     "saved": "Opgeslagen", "saving": "Opslaan", "retrying": "Nog niet opgeslagen, opnieuw proberen",
     "failed": "Niet opgeslagen", "conflict": "Door iemand anders gewijzigd"
+  },
+  "tabHints": {
+    "idea": "Waar de video over gaat en waarom mensen zouden kijken.",
+    "script": "Wat je zegt, deel voor deel, en hoe lang het duurt.",
+    "shots": "Elke camerashot die je nodig hebt. Vink ze af tijdens het filmen.",
+    "storyboard": "Een plaatje voor elk moment. Druk op Afspelen om de video te zien voordat je filmt.",
+    "mood": "De look van je video: foto's, kleuren en notities."
   },
   "people": { "label": "Mensen in dit project", "here": "@{{user}} is hier nu {{part}}" },
   "project": {
@@ -188,7 +270,7 @@
     "copyHex": "{{hex}} kopiëren",
     "hexCopied": "{{hex}} gekopieerd",
     "emptyTitle": "Nog geen moodboard",
-    "empty": "Verzamel de look van je video: filmstills, foto's, kleuren en notities. Zoek vrije afbeeldingen op Wikimedia Commons, of upload je eigen.",
+    "empty": "Verzamel de look van je video: foto's, kleuren en notities. Zoek vrije afbeeldingen op Wikimedia Commons, of upload je eigen.",
     "dropHint": "Sleep of plak hier een afbeelding om die toe te voegen.",
     "notePlaceholder": "Een notitie: het licht, de sfeer, een referentie",
     "captionPlaceholder": "Waarom deze (optioneel)",
@@ -226,6 +308,7 @@
   },
   "share": {
     "title": "Dit project delen", "name": "Hive-naam", "namePlaceholder": "hive-naam",
+    "intro": "Alleen de mensen op deze lijst kunnen het project zien. Voeg iemand toe met hun Hive-naam en kies wat ze mogen doen.",
     "role": "Wat ze mogen", "roleOf": "Wat @{{user}} mag", "add": "Toevoegen", "you": "jij",
     "remove": "@{{user}} verwijderen", "empty": "Alleen jij ziet dit project.",
     "badName": "Typ een Hive-accountnaam.", "isOwner": "Dat is de eigenaar.",
@@ -273,5 +356,81 @@
     "delete": "Het project kon niet worden verwijderd.",
     "leave": "Je kon het project niet verlaten. Probeer het opnieuw.",
     "tooMany": "Dat was veel tegelijk. Wacht een minuut en probeer het opnieuw."
+  },
+  "example": {
+    "banner": {
+      "title": "Dit is een voorbeeldplan",
+      "body": "Kijk rond, speel het storyboard af, probeer de teleprompter. Je eigen plannen begin je op de pagina Scripts.",
+      "start": "Zelf beginnen"
+    },
+    "plan": {
+      "title": "Waarom mijn kat alles van het bureau gooit",
+      "hook": "Mijn kat heeft dit jaar 47 dingen van dit bureau gegooid. Vandaag zoek ik uit waarom.",
+      "title2": "Ik filmde mijn kat een week lang (47 kopjes later)",
+      "title3": "Verveelt mijn kat zich, heeft ze honger of is ze gewoon een deugniet?",
+      "note": "Een week lang filmen. Dag één: de kopjestest. Woensdag de dierenarts vragen.\nOnder de 6 minuten blijven. Deel twee kan over het toetsenbord gaan.",
+      "link1": "Mijn vorige kattenvideo, zelfde bureau",
+      "link2": "Achtergrond over hoe katten spelen"
+    },
+    "blocks": {
+      "hookVisual": "Close-up: de kat staart in de camera en duwt dan een kopje van het bureau.",
+      "introTitle": "Intro",
+      "introVisual": "Ik aan het bureau, de kat op de plank achter me.",
+      "introText": "Hoi, ik ben badadib. De ster van vandaag is Miso, de baas in dit huis. Ik heb haar een week gefilmd om één vraag te beantwoorden: verveelt ze zich, heeft ze honger of is ze gewoon een deugniet?",
+      "cupsTitle": "Dag één: de kopjestest",
+      "cupsVisual": "Totaalshot van het bureau: drie kopjes op een rij, een timer in beeld.",
+      "cupsText": "Drie kopjes, één camera, één kat. Ik ging tien minuten de kamer uit. Het eerste kopje hield het veertig seconden vol.",
+      "noteText": "Voor dag twee het geluid van de gangcamera controleren.",
+      "vetTitle": "Wat de dierenarts zei",
+      "vetVisual": "Telefoongesprek met ondertitels. Speelgoed op het kleed.",
+      "vetText": "Onze dierenarts lachte en zei toen iets nuttigs: katten duwen dingen om te zien wat er gebeurt, en om te zien wat wij doen.",
+      "fixTitle": "De oplossing die werkte",
+      "fixVisual": "Puzzelvoerbak in slow motion. De kat lost hem op.",
+      "fixText": "Een kwartier spelen voor het werk en een puzzelvoerbak bij de lunch. Op vrijdag lag er nog maar één kopje op de grond, en dat was van mij.",
+      "ctaVisual": "Ik houd de puzzelvoerbak voor de camera.",
+      "ctaText": "Doet jouw kat dit ook? Vertel in de reacties wat ze het vaakst omgooit, en volg me voor deel twee: het toetsenbord.",
+      "outroVisual": "De kat loopt over het toetsenbord. Naar zwart.",
+      "outroText": "Bedankt voor het kijken. Miso zegt doei. Waarschijnlijk."
+    },
+    "shots": {
+      "s1": "Miso staart in de lens",
+      "s2": "De poot duwt het kopje over de rand",
+      "s3": "Ik praat, de kat op de plank erachter",
+      "s4": "Drie kopjes op een rij, timer in beeld",
+      "s5": "Miso kijkt door de deur naar me om",
+      "s6": "Telefoon op de speaker, mijn aantekeningen",
+      "s7": "Speelgoed over het hele kleed",
+      "s8": "Neus en poot in de puzzelvoerbak",
+      "s9": "De voerbak voor de camera houden",
+      "s10": "De kat loopt over het toetsenbord",
+      "light": "Raamlicht van links",
+      "slow": "Filmen op 120 fps voor slow motion",
+      "focus": "Focus vastzetten, tapemarkeringen voor de kopjes",
+      "desk": "Bureau",
+      "hallway": "Gang",
+      "kitchen": "Keuken",
+      "living": "Woonkamer"
+    },
+    "frames": {
+      "f1": "Miso staart in de lens. Even vasthouden.",
+      "f2": "De poot, het kopje, de rand. Slow motion.",
+      "f3": "Ik aan het bureau, de kat op de plank achter me.",
+      "f4": "Drie kopjes, timer in beeld.",
+      "f5": "Close-up van de puzzelvoerbak.",
+      "f6": "Wandeling over het toetsenbord, naar zwart.",
+      "hi": "Hoi, ik ben badadib.",
+      "bye": "Miso zegt doei. Waarschijnlijk."
+    },
+    "mood": {
+      "neon": "De neonreflecties, maar warmer",
+      "lamp": "Oranje van de bureaulamp",
+      "look": "Weinig licht, één warme lamp in beeld. Langzame bewegingen, niets uit de hand.",
+      "desk": "Ons bureau, voor de schaal"
+    },
+    "comments": {
+      "c1": "Geweldige hook. Misschien eerst het getal noemen?",
+      "c2": "Een macrolens zit misschien te dichtbij voor de voerbak. Probeer eerst 50mm.",
+      "c3": "Kunnen we dit op een vrijdag posten?"
+    }
   }
 }

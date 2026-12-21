@@ -9,14 +9,89 @@
     "action": "Anmelden",
     "confirm": "Bestätigen, dass ich es bin"
   },
-  "intro": {
-    "title": "So funktionieren Skripte",
-    "ideaTitle": "Jede Idee behalten",
-    "idea": "Tippe eine Idee ein und drücke Enter. Hook, Titelideen, Notizen, Tags und Links fügst du hinzu, wenn du sie hast.",
-    "scriptTitle": "Das Skript schreiben",
-    "script": "Hook, Intro, Abschnitte und Aufruf zum Handeln, mit der Länge in deinem Sprechtempo und Kapiteln aus deinen Abschnitten.",
-    "boardTitle": "Die Aufnahmen planen",
-    "board": "Eine Shotliste zum Abhaken beim Drehen und ein Storyboard, das du abspielen kannst. Dann mit dem Teleprompter aufnehmen und hochladen."
+  "guide": {
+    "title": "Plane dein Video, bevor du es drehst",
+    "lead": "Gute Videos sind geplant. Wenn du weißt, was du sagst, was du filmst und wie es aussehen soll, drehst du schneller, brauchst weniger Wiederholungen und die Leute schauen länger zu. In Skripte liegt der ganze Plan für jedes Video an einem Ort.",
+    "how": "So funktioniert es",
+    "steps": {
+      "idea": {
+        "title": "1. Schreib die Idee auf",
+        "body": "Tippe sie ins Feld und drück Enter. Jede Idee wird eine Karte auf deinem Board."
+      },
+      "board": {
+        "title": "2. Schieb sie weiter",
+        "body": "Die Spalten sind die Schritte von der Idee bis zur Veröffentlichung. Zieh eine Karte in die nächste Spalte, wenn dein Video wächst."
+      },
+      "script": {
+        "title": "3. Schreib das Skript",
+        "body": "Schreib Teil für Teil, was du sagen wirst. Du siehst, wie lange es dauert, das zu sagen."
+      },
+      "shots": {
+        "title": "4. Plane die Shots",
+        "body": "Liste jeden Kamera-Shot auf und hak ihn beim Drehen ab, damit später nichts fehlt."
+      },
+      "look": {
+        "title": "5. Skizziere den Look",
+        "body": "Ein Storyboard mit einem Bild für jeden Moment und ein Moodboard mit Fotos und Farben. Spiel das Storyboard ab und sieh dein Video, bevor du es drehst."
+      },
+      "film": {
+        "title": "6. Drehen und hochladen",
+        "body": "Lies dein Skript beim Aufnehmen vom Teleprompter ab und lade das Video dann hoch. Titel, Tags und Kapitel sind schon für dich ausgefüllt."
+      }
+    },
+    "together": {
+      "title": "Gemeinsam arbeiten",
+      "body": "Teile ein Projekt mit jedem auf Hive über seinen Namen. Du entscheidest, ob jemand es nur lesen, kommentieren oder auch ändern darf. Kommentare gehen an jeden Teil, und du siehst, wer gerade daran arbeitet."
+    },
+    "good": {
+      "title": "Gut zu wissen",
+      "private": "Privat: Nur du und die Leute, mit denen du ein Projekt teilst, können es sehen.",
+      "saves": "Alles speichert sich von selbst, und frühere Versionen des Skripts bleiben erhalten, damit du zurückgehen kannst.",
+      "small": "Fang klein an: Eine Idee mit einem starken ersten Satz ist schon ein Plan. Den Rest füllst du aus, wenn du ihn brauchst."
+    },
+    "gotIt": "Verstanden",
+    "open": "So funktioniert's",
+    "tour": "Tour starten"
+  },
+  "tour": {
+    "stepOf": "Schritt {{n}} von {{total}}",
+    "skip": "Überspringen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "done": "Fertig",
+    "open": "Zeig mir alles",
+    "intro": {
+      "title": "Das ist der Plan für ein Video",
+      "body": "Alles für dieses Video ist hier, und es speichert sich beim Tippen von selbst. Stell die Phase nach und nach um: Sie schiebt die Karte auf deinem Board weiter."
+    },
+    "idea": {
+      "title": "Idee: warum man zuschauen sollte",
+      "body": "Fang mit dem Hook an, den ersten Sekunden, die die Leute dranbleiben lassen. Füg Titelideen, Notizen, Tags und Links hinzu. Titel und Tags, die du wählst, werden beim Hochladen verwendet."
+    },
+    "script": {
+      "title": "Skript: was du sagst",
+      "body": "Schreib es Teil für Teil: Hook, Intro, Abschnitte und ein Aufruf zum Handeln. Du siehst, wie lange es dauert, und deine Abschnittstitel werden zu Kapiteln."
+    },
+    "shots": {
+      "title": "Shots: was du filmst",
+      "body": "Liste jeden Kamera-Shot auf: wie nah, von wo und was man sieht. Hak sie beim Drehen ab, damit beim Schneiden nichts fehlt."
+    },
+    "storyboard": {
+      "title": "Storyboard: sieh es vor dem Dreh",
+      "body": "Füg für jeden Moment ein Bild hinzu, mit dem, was passiert und was gesagt wird. Drück auf Abspielen und sieh es dir wie einen Rohschnitt an."
+    },
+    "mood": {
+      "title": "Moodboard: wie es aussehen soll",
+      "body": "Sammle freie Fotos, eigene Bilder, Farben und Notizen für das Licht und die Stimmung deines Videos. Kopier die Quellen in deine Beschreibung."
+    },
+    "share": {
+      "title": "Gemeinsam daran arbeiten",
+      "body": "Teile das Projekt mit jedem auf Hive und wähle, ob die Person es lesen, kommentieren oder ändern darf. Kommentare gehen an jeden Teil, und du siehst, wer gerade hier ist. Ältere Versionen des Skripts findest du unter Mehr."
+    },
+    "film": {
+      "title": "Drehen und hochladen",
+      "body": "Wenn der Plan steht, lies das Skript vom Teleprompter ab oder nimm damit auf, und lade dann hoch. Mit dem ?-Knopf öffnest du diese Tour wieder."
+    }
   },
   "home": {
     "capture": "Neue Idee: Titel eintippen und Enter drücken",
@@ -58,6 +133,13 @@
   "save": {
     "saved": "Gespeichert", "saving": "Wird gespeichert", "retrying": "Noch nicht gespeichert, neuer Versuch",
     "failed": "Nicht gespeichert", "conflict": "Von jemand anderem geändert"
+  },
+  "tabHints": {
+    "idea": "Worum es im Video geht und warum man es sehen sollte.",
+    "script": "Was du sagst, Teil für Teil, und wie lange es dauert.",
+    "shots": "Jeder Kamera-Shot, den du brauchst. Hak sie beim Drehen ab.",
+    "storyboard": "Ein Bild für jeden Moment. Drück auf Abspielen und sieh das Video vor dem Dreh.",
+    "mood": "Der Look deines Videos: Fotos, Farben und Notizen."
   },
   "people": { "label": "Leute in diesem Projekt", "here": "@{{user}} ist gerade hier {{part}}" },
   "project": {
@@ -188,7 +270,7 @@
     "copyHex": "{{hex}} kopieren",
     "hexCopied": "{{hex}} kopiert",
     "emptyTitle": "Noch kein Moodboard",
-    "empty": "Sammle den Look deines Videos: Filmstills, Fotos, Farben und Notizen. Suche freie Bilder auf Wikimedia Commons oder lade eigene hoch.",
+    "empty": "Sammle den Look deines Videos: Fotos, Farben und Notizen. Suche freie Bilder auf Wikimedia Commons oder lade eigene hoch.",
     "dropHint": "Leg ein Bild hier ab oder füge es ein, um es hinzuzufügen.",
     "notePlaceholder": "Eine Notiz: das Licht, die Stimmung, eine Referenz",
     "captionPlaceholder": "Warum dieses Bild (optional)",
@@ -226,6 +308,7 @@
   },
   "share": {
     "title": "Dieses Projekt teilen", "name": "Hive-Name", "namePlaceholder": "hive-name",
+    "intro": "Nur die Leute auf dieser Liste können das Projekt sehen. Füg jemanden über seinen Hive-Namen hinzu und wähle, was die Person tun darf.",
     "role": "Was sie dürfen", "roleOf": "Was @{{user}} darf", "add": "Hinzufügen", "you": "du",
     "remove": "@{{user}} entfernen", "empty": "Nur du siehst dieses Projekt.",
     "badName": "Gib einen Hive-Kontonamen ein.", "isOwner": "Das ist der Besitzer.",
@@ -273,5 +356,81 @@
     "delete": "Das Projekt konnte nicht gelöscht werden.",
     "leave": "Du konntest das Projekt nicht verlassen. Versuch es noch einmal.",
     "tooMany": "Das war viel auf einmal. Warte eine Minute und versuch es noch einmal."
+  },
+  "example": {
+    "banner": {
+      "title": "Das ist ein Beispielplan",
+      "body": "Schau dich um, spiel das Storyboard ab, probier den Teleprompter aus. Deine eigenen Pläne startest du auf der Seite Skripte.",
+      "start": "Eigenen Plan starten"
+    },
+    "plan": {
+      "title": "Warum meine Katze alles vom Schreibtisch wirft",
+      "hook": "Meine Katze hat dieses Jahr 47 Dinge von diesem Schreibtisch geworfen. Heute finde ich heraus, warum.",
+      "title2": "Ich habe meine Katze eine Woche lang gefilmt (47 Tassen später)",
+      "title3": "Ist meine Katze gelangweilt, hungrig oder einfach frech?",
+      "note": "Eine Woche lang filmen. Tag eins: der Tassentest. Am Mittwoch die Tierärztin fragen.\nUnter 6 Minuten bleiben. Teil zwei könnte die Tastatur sein.",
+      "link1": "Mein letztes Katzenvideo, gleicher Schreibtisch",
+      "link2": "Hintergrund dazu, wie Katzen spielen"
+    },
+    "blocks": {
+      "hookVisual": "Nahaufnahme: Die Katze starrt in die Kamera und schiebt dann eine Tasse vom Tisch.",
+      "introTitle": "Intro",
+      "introVisual": "Ich am Schreibtisch, die Katze hinter mir im Regal.",
+      "introText": "Hi, ich bin badadib. Heute ist Miso der Star, die hier im Haus das Sagen hat. Ich habe sie eine Woche lang gefilmt, um eine Frage zu klären: Ist sie gelangweilt, hungrig oder einfach frech?",
+      "cupsTitle": "Tag eins: der Tassentest",
+      "cupsVisual": "Totale vom Schreibtisch: drei Tassen in einer Reihe, ein Timer im Bild.",
+      "cupsText": "Drei Tassen, eine Kamera, eine Katze. Ich war zehn Minuten aus dem Zimmer. Die erste Tasse hielt vierzig Sekunden.",
+      "noteText": "Vor Tag zwei den Ton der Flurkamera prüfen.",
+      "vetTitle": "Was die Tierärztin sagte",
+      "vetVisual": "Telefonat mit Untertiteln. Spielzeug auf dem Teppich.",
+      "vetText": "Unsere Tierärztin lachte und sagte dann etwas Nützliches: Katzen schubsen Dinge, um zu sehen, was passiert, und um zu sehen, was wir tun.",
+      "fixTitle": "Was wirklich geholfen hat",
+      "fixVisual": "Futterspielzeug in Zeitlupe. Die Katze knackt es.",
+      "fixText": "Fünfzehn Minuten Spielen vor der Arbeit und mittags ein Futterspielzeug. Am Freitag lag nur noch eine Tasse auf dem Boden, und die war meine.",
+      "ctaVisual": "Ich halte das Futterspielzeug in die Kamera.",
+      "ctaText": "Macht deine Katze das auch? Schreib mir in die Kommentare, was sie am liebsten runterwirft, und folge mir für Teil zwei: die Tastatur.",
+      "outroVisual": "Die Katze läuft über die Tastatur. Schnitt auf Schwarz.",
+      "outroText": "Danke fürs Zuschauen. Miso sagt tschüss. Vermutlich."
+    },
+    "shots": {
+      "s1": "Miso starrt ins Objektiv",
+      "s2": "Die Pfote schiebt die Tasse über die Kante",
+      "s3": "Ich rede, die Katze im Regal hinter mir",
+      "s4": "Drei Tassen in einer Reihe, Timer im Bild",
+      "s5": "Miso schaut durch die Tür zu mir zurück",
+      "s6": "Telefon auf Lautsprecher, meine Notizen",
+      "s7": "Spielzeug überall auf dem Teppich",
+      "s8": "Nase und Pfote im Futterspielzeug",
+      "s9": "Das Futterspielzeug in die Kamera halten",
+      "s10": "Die Katze läuft über die Tastatur",
+      "light": "Fensterlicht von links",
+      "slow": "Mit 120 fps filmen, für Zeitlupe",
+      "focus": "Fokus festsetzen, Klebeband-Markierungen für die Tassen",
+      "desk": "Schreibtisch",
+      "hallway": "Flur",
+      "kitchen": "Küche",
+      "living": "Wohnzimmer"
+    },
+    "frames": {
+      "f1": "Miso starrt ins Objektiv. Kurz halten.",
+      "f2": "Die Pfote, die Tasse, die Kante. Zeitlupe.",
+      "f3": "Ich am Schreibtisch, die Katze hinter mir im Regal.",
+      "f4": "Drei Tassen, Timer im Bild.",
+      "f5": "Nahaufnahme vom Futterspielzeug.",
+      "f6": "Spaziergang über die Tastatur, Schnitt auf Schwarz.",
+      "hi": "Hi, ich bin badadib.",
+      "bye": "Miso sagt tschüss. Vermutlich."
+    },
+    "mood": {
+      "neon": "Die Neon-Spiegelungen, aber wärmer",
+      "lamp": "Orange wie die Schreibtischlampe",
+      "look": "Wenig Licht, eine warme Lampe im Bild. Langsame Fahrten, nichts aus der Hand.",
+      "desk": "Unser Schreibtisch, zum Größenvergleich"
+    },
+    "comments": {
+      "c1": "Super Hook. Vielleicht zuerst die Zahl sagen?",
+      "c2": "Ein Makroobjektiv ist für das Futterspielzeug vielleicht zu nah. Probier erst 50 mm.",
+      "c3": "Können wir das an einem Freitag posten?"
+    }
   }
 }

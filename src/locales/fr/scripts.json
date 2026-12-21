@@ -9,14 +9,89 @@
     "action": "Se connecter",
     "confirm": "Confirmer que c'est moi"
   },
-  "intro": {
-    "title": "Comment fonctionnent les Scripts",
-    "ideaTitle": "Gardez chaque idée",
-    "idea": "Tapez une idée et appuyez sur Entrée. Ajoutez une accroche, des idées de titres, des notes, des tags et des liens quand vous les avez.",
-    "scriptTitle": "Écrivez le script",
-    "script": "Accroche, intro, parties et appel à l'action, avec la durée à votre rythme de parole et des chapitres tirés de vos parties.",
-    "boardTitle": "Préparez les plans",
-    "board": "Une liste de plans à cocher pendant le tournage et un storyboard à lire. Puis enregistrez avec le prompteur et mettez en ligne."
+  "guide": {
+    "title": "Planifiez votre vidéo avant de la tourner",
+    "lead": "Les bonnes vidéos se préparent. Quand vous savez quoi dire, quoi filmer et à quoi cela doit ressembler, le tournage va plus vite, il faut moins de prises et les spectateurs restent plus longtemps. Scripts réunit tout le plan de chaque vidéo au même endroit.",
+    "how": "Comment ça marche",
+    "steps": {
+      "idea": {
+        "title": "1. Notez l'idée",
+        "body": "Tapez-la dans le champ et appuyez sur Entrée. Chaque idée devient une carte sur votre tableau."
+      },
+      "board": {
+        "title": "2. Faites-la avancer",
+        "body": "Les colonnes sont les étapes, de l'idée à la publication. Glissez une carte vers la colonne suivante à mesure que votre vidéo prend forme."
+      },
+      "script": {
+        "title": "3. Écrivez le script",
+        "body": "Écrivez ce que vous allez dire, partie par partie. Vous voyez combien de temps il faut pour le dire."
+      },
+      "shots": {
+        "title": "4. Prévoyez les plans",
+        "body": "Listez chaque plan de caméra, puis cochez-les pendant le tournage, pour que rien ne manque ensuite."
+      },
+      "look": {
+        "title": "5. Esquissez le rendu",
+        "body": "Un storyboard avec une image pour chaque moment, et un moodboard avec des photos et des couleurs. Lisez le storyboard pour voir votre vidéo avant de la tourner."
+      },
+      "film": {
+        "title": "6. Tournez et mettez en ligne",
+        "body": "Lisez votre script sur le prompteur pendant l'enregistrement, puis mettez la vidéo en ligne. Le titre, les tags et les chapitres sont remplis pour vous."
+      }
+    },
+    "together": {
+      "title": "Travaillez à plusieurs",
+      "body": "Partagez un projet avec n'importe qui sur Hive grâce à son nom. Vous choisissez si la personne peut seulement le lire, laisser des commentaires, ou aussi le modifier. Les commentaires peuvent porter sur n'importe quelle partie, et vous voyez qui travaille dessus en ce moment."
+    },
+    "good": {
+      "title": "Bon à savoir",
+      "private": "Privé : seuls vous et les personnes avec qui vous partagez un projet pouvez le voir.",
+      "saves": "Tout s'enregistre tout seul, et les versions précédentes du script sont gardées pour que vous puissiez revenir en arrière.",
+      "small": "Commencez petit : une idée avec une première phrase forte est déjà un plan. Complétez le reste quand vous en avez besoin."
+    },
+    "gotIt": "Compris",
+    "open": "Comment ça marche",
+    "tour": "Faire la visite"
+  },
+  "tour": {
+    "stepOf": "Étape {{n}} sur {{total}}",
+    "skip": "Passer",
+    "back": "Retour",
+    "next": "Suivant",
+    "done": "Terminé",
+    "open": "Faites-moi visiter",
+    "intro": {
+      "title": "Voici le plan d'une vidéo",
+      "body": "Tout pour cette vidéo est ici, et tout s'enregistre pendant que vous tapez. Changez l'Étape au fil du travail : la carte avance sur votre tableau."
+    },
+    "idea": {
+      "title": "Idée : pourquoi regarder",
+      "body": "Commencez par l'accroche, les premières secondes qui font rester les gens. Ajoutez des idées de titre, des notes, des tags et des liens. Le titre et les tags choisis servent lors de la mise en ligne."
+    },
+    "script": {
+      "title": "Script : ce que vous dites",
+      "body": "Écrivez-le partie par partie : accroche, intro, sections et un appel à l'action. Vous voyez combien de temps il faut pour le dire, et les titres de vos sections deviennent des chapitres."
+    },
+    "shots": {
+      "title": "Plans : ce que vous filmez",
+      "body": "Listez chaque plan de caméra : à quelle distance, de quel endroit et ce qu'on voit. Cochez-les pendant le tournage, pour que rien ne manque au montage."
+    },
+    "storyboard": {
+      "title": "Storyboard : voyez la vidéo avant de tourner",
+      "body": "Ajoutez une image pour chaque moment, avec ce qui se passe et ce qui est dit. Appuyez sur Lire pour la regarder comme un premier montage."
+    },
+    "mood": {
+      "title": "Moodboard : le rendu voulu",
+      "body": "Rassemblez des photos libres, vos propres images, des couleurs et des notes pour la lumière et l'ambiance de votre vidéo. Copiez les crédits dans votre description."
+    },
+    "share": {
+      "title": "Travaillez-y à plusieurs",
+      "body": "Partagez le projet avec n'importe qui sur Hive et choisissez si la personne peut le lire, commenter ou le modifier. Les commentaires peuvent porter sur n'importe quelle partie, et vous voyez qui est là en ce moment. Les anciennes versions du script sont dans Plus."
+    },
+    "film": {
+      "title": "Tournez et mettez en ligne",
+      "body": "Quand le plan est prêt, lisez le script sur le prompteur ou enregistrez avec, puis mettez en ligne. Rouvrez cette visite avec le bouton ?."
+    }
   },
   "home": {
     "capture": "Nouvelle idée : tapez un titre et appuyez sur Entrée",
@@ -58,6 +133,13 @@
   "save": {
     "saved": "Enregistré", "saving": "Enregistrement", "retrying": "Pas encore enregistré, nouvel essai",
     "failed": "Non enregistré", "conflict": "Modifié par quelqu'un d'autre"
+  },
+  "tabHints": {
+    "idea": "Le sujet de la vidéo et pourquoi la regarder.",
+    "script": "Ce que vous dites, partie par partie, et combien de temps ça prend.",
+    "shots": "Chaque plan de caméra dont vous avez besoin. Cochez-les pendant le tournage.",
+    "storyboard": "Une image pour chaque moment. Appuyez sur Lire pour voir la vidéo avant de la tourner.",
+    "mood": "Le rendu de votre vidéo : photos, couleurs et notes."
   },
   "people": { "label": "Personnes sur ce projet", "here": "@{{user}} est là en ce moment {{part}}" },
   "project": {
@@ -188,7 +270,7 @@
     "copyHex": "Copier {{hex}}",
     "hexCopied": "{{hex}} copié",
     "emptyTitle": "Pas encore de moodboard",
-    "empty": "Rassemblez l'ambiance de votre vidéo : images de films, photos, couleurs et notes. Cherchez des images libres sur Wikimedia Commons, ou importez les vôtres.",
+    "empty": "Rassemblez l'ambiance de votre vidéo : photos, couleurs et notes. Cherchez des images libres sur Wikimedia Commons, ou importez les vôtres.",
     "dropHint": "Déposez ou collez une image ici pour l'ajouter.",
     "notePlaceholder": "Une note : la lumière, l'ambiance, une référence",
     "captionPlaceholder": "Pourquoi celle-ci (facultatif)",
@@ -226,6 +308,7 @@
   },
   "share": {
     "title": "Partager ce projet", "name": "Nom Hive", "namePlaceholder": "nom hive",
+    "intro": "Seules les personnes de cette liste peuvent voir le projet. Ajoutez quelqu'un avec son nom Hive et choisissez ce qu'il peut faire.",
     "role": "Ce qu'ils peuvent faire", "roleOf": "Ce que @{{user}} peut faire", "add": "Ajouter", "you": "vous",
     "remove": "Retirer @{{user}}", "empty": "Vous seul voyez ce projet.",
     "badName": "Tapez un nom de compte Hive.", "isOwner": "C'est le propriétaire.",
@@ -273,5 +356,81 @@
     "delete": "Le projet n'a pas pu être supprimé.",
     "leave": "Impossible de quitter le projet. Réessayez.",
     "tooMany": "C'était beaucoup d'un coup. Attendez une minute et réessayez."
+  },
+  "example": {
+    "banner": {
+      "title": "Ceci est un projet d'exemple",
+      "body": "Faites le tour, lisez le storyboard, essayez le prompteur. Vos propres projets commencent sur la page Scripts.",
+      "start": "Créer le mien"
+    },
+    "plan": {
+      "title": "Pourquoi mon chat fait tout tomber du bureau",
+      "hook": "Mon chat a fait tomber 47 objets de ce bureau cette année. Aujourd'hui, je découvre pourquoi.",
+      "title2": "J'ai filmé mon chat pendant une semaine (47 tasses plus tard)",
+      "title3": "Mon chat s'ennuie, a faim ou fait juste des bêtises ?",
+      "note": "Filmer sur une semaine. Jour un : le test des tasses. Demander à la vétérinaire mercredi.\nRester sous 6 minutes. La deuxième partie pourrait porter sur le clavier.",
+      "link1": "Ma dernière vidéo de chat, même bureau",
+      "link2": "Comment jouent les chats"
+    },
+    "blocks": {
+      "hookVisual": "Gros plan : le chat fixe la caméra, puis pousse une tasse du bureau.",
+      "introTitle": "Intro",
+      "introVisual": "Moi au bureau, le chat sur l'étagère derrière moi.",
+      "introText": "Salut, je suis badadib. Aujourd'hui, la star, c'est Miso, le vrai chef de la maison. Je l'ai filmé pendant une semaine pour répondre à une question : est-ce qu'il s'ennuie, a faim ou fait juste des bêtises ?",
+      "cupsTitle": "Jour un : le test des tasses",
+      "cupsVisual": "Plan large du bureau : trois tasses alignées, un minuteur à l'écran.",
+      "cupsText": "Trois tasses, une caméra, un chat. J'ai quitté la pièce dix minutes. La première tasse a tenu quarante secondes.",
+      "noteText": "Vérifier le son de la caméra du couloir avant le jour deux.",
+      "vetTitle": "Ce qu'a dit la vétérinaire",
+      "vetVisual": "Appel téléphonique sous-titré. Des jouets sur le tapis.",
+      "vetText": "Notre vétérinaire a ri, puis a dit une chose utile : les chats poussent les objets pour voir ce qui se passe, et pour voir ce que nous faisons.",
+      "fixTitle": "La solution qui a marché",
+      "fixVisual": "Jouet distributeur de croquettes au ralenti. Le chat le résout.",
+      "fixText": "Quinze minutes de jeu avant le travail et un jouet distributeur à midi. Vendredi, il n'y avait plus qu'une tasse par terre, et c'était la mienne.",
+      "ctaVisual": "Je montre le jouet distributeur à la caméra.",
+      "ctaText": "Votre chat fait ça aussi ? Dites-moi en commentaire ce qu'il fait tomber le plus, et abonnez-vous pour la deuxième partie : le clavier.",
+      "outroVisual": "Le chat marche sur le clavier. Coupe au noir.",
+      "outroText": "Merci d'avoir regardé. Miso vous dit au revoir. Probablement."
+    },
+    "shots": {
+      "s1": "Miso fixe l'objectif",
+      "s2": "La patte pousse la tasse par-dessus le bord",
+      "s3": "Je parle, le chat sur l'étagère derrière",
+      "s4": "Trois tasses alignées, minuteur à l'écran",
+      "s5": "Miso me regarde depuis la porte",
+      "s6": "Téléphone sur haut-parleur, mes notes",
+      "s7": "Des jouets partout sur le tapis",
+      "s8": "Nez et patte dans le jouet distributeur",
+      "s9": "Montrer le distributeur à la caméra",
+      "s10": "Le chat marche sur le clavier",
+      "light": "Lumière de la fenêtre à gauche",
+      "slow": "Filmer à 120 i/s pour le ralenti",
+      "focus": "Bloquer la mise au point, repères en scotch pour les tasses",
+      "desk": "Bureau",
+      "hallway": "Couloir",
+      "kitchen": "Cuisine",
+      "living": "Salon"
+    },
+    "frames": {
+      "f1": "Miso fixe l'objectif. Tenir un instant.",
+      "f2": "La patte, la tasse, le bord. Ralenti.",
+      "f3": "Moi au bureau, le chat sur l'étagère derrière moi.",
+      "f4": "Trois tasses, minuteur à l'écran.",
+      "f5": "Gros plan sur le jouet distributeur.",
+      "f6": "Promenade sur le clavier, coupe au noir.",
+      "hi": "Salut, je suis badadib.",
+      "bye": "Miso vous dit au revoir. Probablement."
+    },
+    "mood": {
+      "neon": "Les reflets néon, mais plus chauds",
+      "lamp": "Orange de la lampe de bureau",
+      "look": "Peu de lumière, une lampe chaude dans le cadre. Mouvements lents, pas de caméra à l'épaule.",
+      "desk": "Notre bureau, pour l'échelle"
+    },
+    "comments": {
+      "c1": "J'adore cette accroche. Et si tu disais le chiffre en premier ?",
+      "c2": "Un objectif macro sera peut-être trop près du distributeur. Essaie d'abord le 50 mm.",
+      "c3": "On peut publier ça un vendredi ?"
+    }
   }
 }

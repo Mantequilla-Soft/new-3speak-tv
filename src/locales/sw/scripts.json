@@ -9,14 +9,89 @@
     "action": "Ingia",
     "confirm": "Thibitisha kuwa ni mimi"
   },
-  "intro": {
-    "title": "Jinsi Miswada inavyofanya kazi",
-    "ideaTitle": "Hifadhi kila wazo",
-    "idea": "Andika wazo kisha bonyeza Enter. Ongeza kivutio, mawazo ya kichwa, maelezo, lebo na viungo ukiwa navyo.",
-    "scriptTitle": "Andika mswada",
-    "script": "Kivutio, utangulizi, sehemu na mwito wa kuchukua hatua, pamoja na urefu kwa kasi yako ya kuongea na sura kutoka kwa sehemu zako.",
-    "boardTitle": "Panga picha",
-    "board": "Orodha ya picha ya kuweka alama unaporekodi na ubao wa hadithi unaoweza kucheza. Kisha rekodi ukitumia teleprompter na upakie."
+  "guide": {
+    "title": "Panga video yako kabla ya kuirekodi",
+    "lead": "Video nzuri hupangwa. Ukijua utasema nini, utarekodi nini na itaonekanaje, kurekodi kunakuwa haraka, unarudia mara chache na watazamaji hukaa muda mrefu zaidi. Miswada huweka mpango wote wa kila video mahali pamoja.",
+    "how": "Jinsi inavyofanya kazi",
+    "steps": {
+      "idea": {
+        "title": "1. Andika wazo",
+        "body": "Liandike kwenye kisanduku na ubonyeze Enter. Kila wazo linakuwa kadi kwenye ubao wako."
+      },
+      "board": {
+        "title": "2. Lisogeze mbele",
+        "body": "Safu ni hatua kutoka wazo hadi kuchapishwa. Buruta kadi hadi safu inayofuata kadri video yako inavyokua."
+      },
+      "script": {
+        "title": "3. Andika mswada",
+        "body": "Andika utakachosema, sehemu kwa sehemu. Utaona itachukua muda gani kukisema."
+      },
+      "shots": {
+        "title": "4. Panga picha za kamera",
+        "body": "Orodhesha kila picha ya kamera, kisha ziweke alama unaporekodi, ili baadaye kisikosekane kitu."
+      },
+      "look": {
+        "title": "5. Chora itakavyoonekana",
+        "body": "Ubao wa hadithi wenye picha kwa kila tukio, na ubao wa hisia wenye picha na rangi. Cheza ubao wa hadithi uone video yako kabla ya kuirekodi."
+      },
+      "film": {
+        "title": "6. Rekodi na upakie",
+        "body": "Soma mswada wako kwenye teleprompter unaporekodi, kisha upakie. Kichwa, lebo na sura zako hujazwa kwa ajili yako."
+      }
+    },
+    "together": {
+      "title": "Fanyeni kazi pamoja",
+      "body": "Shiriki mradi na mtu yeyote kwenye Hive kwa jina lake. Wewe ndiye unachagua kama anaweza kuusoma tu, kuacha maoni, au kuubadilisha pia. Maoni yanaweza kuwekwa kwenye sehemu yoyote, na unaona nani anaufanyia kazi sasa hivi."
+    },
+    "good": {
+      "title": "Vizuri kujua",
+      "private": "Faragha: ni wewe tu na watu uliowashirikisha mradi wanaoweza kuuona.",
+      "saves": "Kila kitu huhifadhiwa chenyewe, na matoleo ya awali ya mswada huhifadhiwa ili uweze kurudi nyuma.",
+      "small": "Anza kidogo: wazo lenye sentensi ya kwanza yenye nguvu tayari ni mpango. Jaza mengine unapoyahitaji."
+    },
+    "gotIt": "Nimeelewa",
+    "open": "Jinsi inavyofanya kazi",
+    "tour": "Pitia ziara"
+  },
+  "tour": {
+    "stepOf": "Hatua {{n}} kati ya {{total}}",
+    "skip": "Ruka",
+    "back": "Rudi",
+    "next": "Endelea",
+    "done": "Imekamilika",
+    "open": "Nionyeshe",
+    "intro": {
+      "title": "Huu ni mpango wa video moja",
+      "body": "Kila kitu cha video hii kipo hapa, na huhifadhiwa chenyewe unapoandika. Badilisha Hatua kadri unavyoendelea: inasogeza kadi kwenye ubao wako."
+    },
+    "idea": {
+      "title": "Wazo: kwa nini watu waitazame",
+      "body": "Anza na kivutio, yaani sekunde za kwanza zinazowafanya watu wabaki. Ongeza mawazo ya kichwa, madokezo, lebo na viungo. Kichwa na lebo unazochagua hutumika unapopakia."
+    },
+    "script": {
+      "title": "Mswada: unachosema",
+      "body": "Uandike sehemu kwa sehemu: kivutio, utangulizi, sehemu na mwito wa kuchukua hatua. Unaona itachukua muda gani kusema, na vichwa vya sehemu zako vinakuwa sura."
+    },
+    "shots": {
+      "title": "Picha: unachorekodi",
+      "body": "Orodhesha kila picha ya kamera: karibu kiasi gani, kutoka wapi na tunaona nini. Ziweke alama unaporekodi, ili kisikosekane kitu unapohariri."
+    },
+    "storyboard": {
+      "title": "Ubao wa hadithi: ione kabla ya kurekodi",
+      "body": "Ongeza picha kwa kila tukio, pamoja na kinachotokea na kinachosemwa. Bonyeza Cheza uitazame kama uhariri wa awali."
+    },
+    "mood": {
+      "title": "Ubao wa hisia: itakavyoonekana",
+      "body": "Kusanya picha huru, picha zako mwenyewe, rangi na madokezo kwa mwanga na hisia ya video yako. Nakili vyanzo kwenye maelezo yako."
+    },
+    "share": {
+      "title": "Ifanyieni kazi pamoja",
+      "body": "Shiriki mradi na mtu yeyote kwenye Hive na uchague kama anaweza kuusoma, kutoa maoni au kuubadilisha. Maoni yanaweza kuwekwa kwenye sehemu yoyote, na unaona nani yupo hapa sasa hivi. Matoleo ya zamani ya mswada yako chini ya Zaidi."
+    },
+    "film": {
+      "title": "Rekodi na upakie",
+      "body": "Mpango ukiwa tayari, soma mswada kwenye teleprompter au rekodi ukiutumia, kisha upakie. Fungua ziara hii tena kwa kitufe cha ?."
+    }
   },
   "home": {
     "capture": "Wazo jipya: andika kichwa kisha bonyeza Enter",
@@ -58,6 +133,13 @@
   "save": {
     "saved": "Imehifadhiwa", "saving": "Inahifadhi", "retrying": "Bado haijahifadhiwa, inajaribu tena",
     "failed": "Haijahifadhiwa", "conflict": "Imebadilishwa na mtu mwingine"
+  },
+  "tabHints": {
+    "idea": "Video inahusu nini na kwa nini watu waitazame.",
+    "script": "Unachosema, sehemu kwa sehemu, na itachukua muda gani.",
+    "shots": "Kila picha ya kamera unayohitaji. Ziweke alama unaporekodi.",
+    "storyboard": "Picha kwa kila tukio. Bonyeza Cheza uone video kabla ya kuirekodi.",
+    "mood": "Mwonekano wa video yako: picha, rangi na madokezo."
   },
   "people": { "label": "Watu kwenye mradi huu", "here": "@{{user}} yupo hapa sasa {{part}}" },
   "project": {
@@ -188,7 +270,7 @@
     "copyHex": "Nakili {{hex}}",
     "hexCopied": "{{hex}} imenakiliwa",
     "emptyTitle": "Bado hakuna ubao wa hisia",
-    "empty": "Kusanya mwonekano wa video yako: picha za filamu, picha, rangi na madokezo. Tafuta picha huru kwenye Wikimedia Commons, au pakia zako mwenyewe.",
+    "empty": "Kusanya mwonekano wa video yako: picha, rangi na madokezo. Tafuta picha huru kwenye Wikimedia Commons, au pakia zako mwenyewe.",
     "dropHint": "Dondosha au bandika picha hapa ili kuiongeza.",
     "notePlaceholder": "Dokezo: mwanga, hisia, mfano",
     "captionPlaceholder": "Kwa nini hii (si lazima)",
@@ -226,6 +308,7 @@
   },
   "share": {
     "title": "Shiriki mradi huu", "name": "Jina la Hive", "namePlaceholder": "jina la hive",
+    "intro": "Ni watu walio kwenye orodha hii tu wanaoweza kuona mradi. Ongeza mtu kwa jina lake la Hive na uchague anachoweza kufanya.",
     "role": "Wanachoweza kufanya", "roleOf": "@{{user}} anachoweza kufanya", "add": "Ongeza", "you": "wewe",
     "remove": "Ondoa @{{user}}", "empty": "Ni wewe tu unayeona mradi huu.",
     "badName": "Andika jina la akaunti ya Hive.", "isOwner": "Huyo ndiye mmiliki.",
@@ -273,5 +356,81 @@
     "delete": "Mradi haukuweza kufutwa.",
     "leave": "Hukuweza kuondoka kwenye mradi. Jaribu tena.",
     "tooMany": "Ni mengi mno kwa wakati mmoja. Subiri dakika moja kisha ujaribu tena."
+  },
+  "example": {
+    "banner": {
+      "title": "Huu ni mpango wa mfano",
+      "body": "Angalia kila kitu, cheza ubao wa hadithi, jaribu teleprompter. Mipango yako mwenyewe inaanzia kwenye ukurasa wa Miswada.",
+      "start": "Anzisha wangu"
+    },
+    "plan": {
+      "title": "Kwa nini paka wangu huangusha kila kitu mezani",
+      "hook": "Paka wangu ameangusha vitu 47 kutoka kwenye meza hii mwaka huu. Leo ninagundua sababu.",
+      "title2": "Nilimrekodi paka wangu kwa wiki moja (vikombe 47 baadaye)",
+      "title3": "Je, paka wangu amechoka, ana njaa au ni mtundu tu?",
+      "note": "Rekodi kwa wiki moja. Siku ya kwanza: jaribio la vikombe. Muulize daktari wa wanyama Jumatano.\nIwe chini ya dakika 6. Sehemu ya pili inaweza kuwa kuhusu kibodi.",
+      "link1": "Video yangu ya mwisho ya paka, meza ile ile",
+      "link2": "Maelezo kuhusu jinsi paka wanavyocheza"
+    },
+    "blocks": {
+      "hookVisual": "Picha ya karibu: paka anakodolea kamera macho, kisha anasukuma kikombe kutoka mezani.",
+      "introTitle": "Utangulizi",
+      "introVisual": "Mimi mezani, paka kwenye rafu nyuma yangu.",
+      "introText": "Habari, mimi ni badadib. Leo nyota ni Miso, anayeongoza nyumba hii. Nilimrekodi kwa wiki moja ili kujibu swali moja: amechoka, ana njaa au ni mtundu tu?",
+      "cupsTitle": "Siku ya kwanza: jaribio la vikombe",
+      "cupsVisual": "Picha pana ya meza: vikombe vitatu mstarini, saa ya muda kwenye skrini.",
+      "cupsText": "Vikombe vitatu, kamera moja, paka mmoja. Nilitoka chumbani kwa dakika kumi. Kikombe cha kwanza kilidumu sekunde arobaini.",
+      "noteText": "Kagua sauti ya kamera ya korido kabla ya siku ya pili.",
+      "vetTitle": "Daktari wa wanyama alisema nini",
+      "vetVisual": "Simu yenye manukuu. Vinyago kwenye zulia.",
+      "vetText": "Daktari wetu wa wanyama alicheka, kisha akasema jambo la maana: paka husukuma vitu ili kuona kitakachotokea, na kuona tutakachofanya.",
+      "fixTitle": "Suluhisho lililofanya kazi",
+      "fixVisual": "Kilishio cha fumbo kwa mwendo wa polepole. Paka analitatua.",
+      "fixText": "Dakika kumi na tano za kucheza kabla ya kazi na kilishio cha fumbo wakati wa chakula cha mchana. Kufikia Ijumaa kikombe kimoja tu kilikuwa sakafuni, na kilikuwa changu.",
+      "ctaVisual": "Mimi nikiwa nimeshika kilishio cha fumbo mbele ya kamera.",
+      "ctaText": "Je, paka wako naye hufanya hivi? Niambie kwenye maoni anachoangusha zaidi, na unifuate kwa sehemu ya pili: kibodi.",
+      "outroVisual": "Paka anatembea juu ya kibodi. Kata hadi giza.",
+      "outroText": "Asante kwa kutazama. Miso anasema kwaheri. Labda."
+    },
+    "shots": {
+      "s1": "Miso anakodolea lenzi macho",
+      "s2": "Mguu unasukuma kikombe ukingoni",
+      "s3": "Mimi nikiongea, paka kwenye rafu nyuma",
+      "s4": "Vikombe vitatu mstarini, saa ya muda kwenye skrini",
+      "s5": "Miso ananitazama nyuma kupitia mlango",
+      "s6": "Simu kwenye spika, maandishi yangu",
+      "s7": "Vinyago kila mahali kwenye zulia",
+      "s8": "Pua na mguu kwenye kilishio cha fumbo",
+      "s9": "Kushika kilishio mbele ya kamera",
+      "s10": "Paka anatembea juu ya kibodi",
+      "light": "Mwanga wa dirisha kutoka kushoto",
+      "slow": "Rekodi kwa fps 120 kwa mwendo wa polepole",
+      "focus": "Funga fokasi, alama za tepu kwa vikombe",
+      "desk": "Meza",
+      "hallway": "Korido",
+      "kitchen": "Jikoni",
+      "living": "Sebule"
+    },
+    "frames": {
+      "f1": "Miso anakodolea lenzi macho. Subiri kidogo.",
+      "f2": "Mguu, kikombe, ukingo. Mwendo wa polepole.",
+      "f3": "Mimi mezani, paka kwenye rafu nyuma yangu.",
+      "f4": "Vikombe vitatu, saa ya muda kwenye skrini.",
+      "f5": "Picha ya karibu ya kilishio cha fumbo.",
+      "f6": "Matembezi juu ya kibodi, kata hadi giza.",
+      "hi": "Habari, mimi ni badadib.",
+      "bye": "Miso anasema kwaheri. Labda."
+    },
+    "mood": {
+      "neon": "Miakisi ya neon, lakini yenye joto zaidi",
+      "lamp": "Rangi ya chungwa ya taa ya meza",
+      "look": "Mwanga hafifu, taa moja yenye joto kwenye fremu. Misogeo ya polepole, bila kushika kamera mkononi.",
+      "desk": "Meza yetu, kuonyesha ukubwa"
+    },
+    "comments": {
+      "c1": "Napenda ndoano hii. Labda useme namba kwanza?",
+      "c2": "Lenzi ya makro inaweza kuwa karibu sana kwa kilishio. Jaribu 50mm kwanza.",
+      "c3": "Tunaweza kuchapisha hii Ijumaa?"
+    }
   }
 }

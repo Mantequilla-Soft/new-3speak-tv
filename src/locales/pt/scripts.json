@@ -9,14 +9,89 @@
     "action": "Entrar",
     "confirm": "Confirmar que sou eu"
   },
-  "intro": {
-    "title": "Como os Roteiros funcionam",
-    "ideaTitle": "Guarde cada ideia",
-    "idea": "Digite uma ideia e aperte Enter. Adicione um gancho, ideias de título, notas, tags e links quando tiver.",
-    "scriptTitle": "Escreva o roteiro",
-    "script": "Gancho, introdução, seções e chamada para ação, com a duração no seu ritmo de fala e capítulos tirados das seções.",
-    "boardTitle": "Planeje os takes",
-    "board": "Uma lista de takes para marcar enquanto grava e um storyboard que dá para reproduzir. Depois grave com o teleprompter e publique."
+  "guide": {
+    "title": "Planeje seu vídeo antes de gravar",
+    "lead": "Bons vídeos são planejados. Quando você sabe o que dizer, o que gravar e como deve ficar, a gravação é mais rápida, você repete menos takes e as pessoas assistem por mais tempo. Roteiros guarda todo o plano de cada vídeo em um só lugar.",
+    "how": "Como funciona",
+    "steps": {
+      "idea": {
+        "title": "1. Anote a ideia",
+        "body": "Digite na caixa e aperte Enter. Cada ideia vira um cartão no seu quadro."
+      },
+      "board": {
+        "title": "2. Faça avançar",
+        "body": "As colunas são as etapas da ideia até a publicação. Arraste o cartão para a próxima coluna conforme o vídeo cresce."
+      },
+      "script": {
+        "title": "3. Escreva o roteiro",
+        "body": "Escreva o que você vai dizer, parte por parte. Você vê quanto tempo leva para falar."
+      },
+      "shots": {
+        "title": "4. Planeje os takes",
+        "body": "Liste cada take de câmera e marque-os enquanto grava, para não faltar nada depois."
+      },
+      "look": {
+        "title": "5. Esboce o visual",
+        "body": "Um storyboard com uma imagem para cada momento e um moodboard com fotos e cores. Reproduza o storyboard para ver seu vídeo antes de gravar."
+      },
+      "film": {
+        "title": "6. Grave e envie",
+        "body": "Leia o roteiro no teleprompter enquanto grava e depois envie. O título, as tags e os capítulos já vêm preenchidos para você."
+      }
+    },
+    "together": {
+      "title": "Trabalhem juntos",
+      "body": "Compartilhe um projeto com qualquer pessoa no Hive pelo nome dela. Você escolhe se ela pode só ler, deixar comentários ou também alterar. Os comentários podem ficar em qualquer parte, e você vê quem está trabalhando nele agora."
+    },
+    "good": {
+      "title": "Bom saber",
+      "private": "Privado: só você e as pessoas com quem você compartilha um projeto podem vê-lo.",
+      "saves": "Tudo é salvo sozinho, e as versões anteriores do roteiro ficam guardadas para você poder voltar.",
+      "small": "Comece pequeno: uma ideia com uma primeira frase forte já é um plano. Preencha o resto quando precisar."
+    },
+    "gotIt": "Entendi",
+    "open": "Como funciona",
+    "tour": "Fazer o tour"
+  },
+  "tour": {
+    "stepOf": "Passo {{n}} de {{total}}",
+    "skip": "Pular",
+    "back": "Voltar",
+    "next": "Próximo",
+    "done": "Pronto",
+    "open": "Me mostre como funciona",
+    "intro": {
+      "title": "Este é o plano de um vídeo",
+      "body": "Tudo deste vídeo está aqui, e é salvo sozinho enquanto você digita. Mude a Etapa conforme avança: ela move o cartão no seu quadro."
+    },
+    "idea": {
+      "title": "Ideia: por que as pessoas devem assistir",
+      "body": "Comece pelo gancho, os primeiros segundos que fazem as pessoas ficarem. Adicione ideias de título, notas, tags e links. O título e as tags que você escolher são usados no envio."
+    },
+    "script": {
+      "title": "Roteiro: o que você diz",
+      "body": "Escreva parte por parte: gancho, intro, seções e uma chamada para ação. Você vê quanto tempo leva para falar, e os títulos das seções viram capítulos."
+    },
+    "shots": {
+      "title": "Takes: o que você grava",
+      "body": "Liste cada take de câmera: quão perto, de onde e o que se vê. Marque-os enquanto grava, para não faltar nada na edição."
+    },
+    "storyboard": {
+      "title": "Storyboard: veja antes de gravar",
+      "body": "Adicione uma imagem para cada momento, com o que acontece e o que é dito. Aperte Reproduzir para assistir como um primeiro corte."
+    },
+    "mood": {
+      "title": "Moodboard: como deve ficar",
+      "body": "Reúna fotos livres, suas próprias imagens, cores e notas para a luz e o clima do seu vídeo. Copie os créditos para a sua descrição."
+    },
+    "share": {
+      "title": "Trabalhem juntos nele",
+      "body": "Compartilhe o projeto com qualquer pessoa no Hive e escolha se ela pode ler, comentar ou alterar. Os comentários podem ficar em qualquer parte, e você vê quem está aqui agora. As versões antigas do roteiro ficam em Mais."
+    },
+    "film": {
+      "title": "Grave e envie",
+      "body": "Quando o plano estiver pronto, leia o roteiro no teleprompter ou grave com ele, e depois envie. Abra este tour de novo com o botão ?."
+    }
   },
   "home": {
     "capture": "Nova ideia: digite um título e aperte Enter",
@@ -58,6 +133,13 @@
   "save": {
     "saved": "Salvo", "saving": "Salvando", "retrying": "Ainda não salvo, tentando de novo",
     "failed": "Não salvo", "conflict": "Alterado por outra pessoa"
+  },
+  "tabHints": {
+    "idea": "Sobre o que é o vídeo e por que as pessoas devem assistir.",
+    "script": "O que você diz, parte por parte, e quanto tempo leva.",
+    "shots": "Cada take de câmera que você precisa. Marque-os enquanto grava.",
+    "storyboard": "Uma imagem para cada momento. Aperte Reproduzir para ver o vídeo antes de gravar.",
+    "mood": "O visual do seu vídeo: fotos, cores e notas."
   },
   "people": { "label": "Pessoas neste projeto", "here": "@{{user}} está aqui agora {{part}}" },
   "project": {
@@ -188,7 +270,7 @@
     "copyHex": "Copiar {{hex}}",
     "hexCopied": "{{hex}} copiado",
     "emptyTitle": "Ainda não há moodboard",
-    "empty": "Reúna o visual do seu vídeo: cenas de filmes, fotos, cores e notas. Busque imagens livres no Wikimedia Commons ou envie as suas.",
+    "empty": "Reúna o visual do seu vídeo: fotos, cores e notas. Busque imagens livres no Wikimedia Commons ou envie as suas.",
     "dropHint": "Solte ou cole uma imagem aqui para adicioná-la.",
     "notePlaceholder": "Uma nota: a luz, o clima, uma referência",
     "captionPlaceholder": "Por que esta (opcional)",
@@ -226,6 +308,7 @@
   },
   "share": {
     "title": "Compartilhar este projeto", "name": "Nome no Hive", "namePlaceholder": "nome no hive",
+    "intro": "Só as pessoas desta lista podem ver o projeto. Adicione alguém pelo nome no Hive e escolha o que a pessoa pode fazer.",
     "role": "O que podem fazer", "roleOf": "O que @{{user}} pode fazer", "add": "Adicionar", "you": "você",
     "remove": "Remover @{{user}}", "empty": "Só você vê este projeto.",
     "badName": "Digite o nome de uma conta Hive.", "isOwner": "Esse é o dono.",
@@ -273,5 +356,81 @@
     "delete": "Não foi possível excluir o projeto.",
     "leave": "Não foi possível sair do projeto. Tente de novo.",
     "tooMany": "Foi muita coisa de uma vez. Espere um minuto e tente de novo."
+  },
+  "example": {
+    "banner": {
+      "title": "Este é um plano de exemplo",
+      "body": "Dê uma olhada, reproduza o storyboard, experimente o teleprompter. Seus próprios planos começam na página Roteiros.",
+      "start": "Começar o meu"
+    },
+    "plan": {
+      "title": "Por que minha gata derruba tudo da mesa",
+      "hook": "Minha gata derrubou 47 coisas desta mesa este ano. Hoje eu descubro por quê.",
+      "title2": "Filmei minha gata por uma semana (47 xícaras depois)",
+      "title3": "Minha gata está entediada, com fome ou só é arteira?",
+      "note": "Filmar ao longo de uma semana. Dia um: o teste das xícaras. Perguntar à veterinária na quarta.\nFicar abaixo de 6 minutos. A parte dois pode ser o teclado.",
+      "link1": "Meu último vídeo de gato, mesma mesa",
+      "link2": "Contexto sobre como os gatos brincam"
+    },
+    "blocks": {
+      "hookVisual": "Close: a gata encara a câmera e depois empurra uma xícara para fora da mesa.",
+      "introTitle": "Introdução",
+      "introVisual": "Eu na mesa, a gata na prateleira atrás de mim.",
+      "introText": "Oi, eu sou badadib. Hoje a estrela é a Miso, que manda nesta casa. Filmei a Miso por uma semana para responder a uma pergunta: ela está entediada, com fome ou só é arteira?",
+      "cupsTitle": "Dia um: o teste das xícaras",
+      "cupsVisual": "Plano aberto da mesa: três xícaras em fila, um cronômetro na tela.",
+      "cupsText": "Três xícaras, uma câmera, uma gata. Saí do quarto por dez minutos. A primeira xícara durou quarenta segundos.",
+      "noteText": "Verificar o som da câmera do corredor antes do dia dois.",
+      "vetTitle": "O que a veterinária disse",
+      "vetVisual": "Ligação com legendas. Brinquedos no tapete.",
+      "vetText": "Nossa veterinária riu e depois disse algo útil: gatos empurram coisas para ver o que acontece e para ver o que nós fazemos.",
+      "fixTitle": "A solução que funcionou",
+      "fixVisual": "Comedouro interativo em câmera lenta. A gata resolve.",
+      "fixText": "Quinze minutos de brincadeira antes do trabalho e um comedouro interativo no almoço. Na sexta, só uma xícara estava no chão, e era a minha.",
+      "ctaVisual": "Eu segurando o comedouro interativo para a câmera.",
+      "ctaText": "Seu gato também faz isso? Conte nos comentários o que ele mais derruba e me siga para a parte dois: o teclado.",
+      "outroVisual": "A gata anda sobre o teclado. Corta para o preto.",
+      "outroText": "Valeu por assistir. A Miso manda tchau. Provavelmente."
+    },
+    "shots": {
+      "s1": "Miso encara a lente",
+      "s2": "A pata empurra a xícara pela borda",
+      "s3": "Eu falando, a gata na prateleira atrás",
+      "s4": "Três xícaras em fila, cronômetro na tela",
+      "s5": "Miso olha para mim da porta",
+      "s6": "Telefone no viva-voz, minhas anotações",
+      "s7": "Brinquedos espalhados pelo tapete",
+      "s8": "Nariz e pata no comedouro interativo",
+      "s9": "Segurar o comedouro para a câmera",
+      "s10": "A gata anda sobre o teclado",
+      "light": "Luz da janela pela esquerda",
+      "slow": "Filmar a 120 fps para a câmera lenta",
+      "focus": "Travar o foco, marcas de fita para as xícaras",
+      "desk": "Mesa",
+      "hallway": "Corredor",
+      "kitchen": "Cozinha",
+      "living": "Sala de estar"
+    },
+    "frames": {
+      "f1": "Miso encara a lente. Segurar um instante.",
+      "f2": "A pata, a xícara, a borda. Câmera lenta.",
+      "f3": "Eu na mesa, a gata na prateleira atrás de mim.",
+      "f4": "Três xícaras, cronômetro na tela.",
+      "f5": "Close no comedouro interativo.",
+      "f6": "Passeio pelo teclado, corta para o preto.",
+      "hi": "Oi, eu sou badadib.",
+      "bye": "A Miso manda tchau. Provavelmente."
+    },
+    "mood": {
+      "neon": "Os reflexos de neon, mas mais quentes",
+      "lamp": "Laranja da luminária da mesa",
+      "look": "Pouca luz, uma lâmpada quente no quadro. Movimentos lentos, nada na mão.",
+      "desk": "Nossa mesa, para dar escala"
+    },
+    "comments": {
+      "c1": "Amei esse gancho. Que tal dizer o número primeiro?",
+      "c2": "Uma lente macro talvez fique perto demais do comedouro. Tente 50 mm primeiro.",
+      "c3": "Podemos postar isso numa sexta?"
+    }
   }
 }

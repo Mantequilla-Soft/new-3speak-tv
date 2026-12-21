@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // Scripts, the list (src/page/Scripts/ScriptsHome.jsx, /scripts): a signed-out
-// visitor gets the three steps and a log in; a signed-in account types an idea
+// visitor gets the guide and a log in; a signed-in account sees the guide on
+// the first visit (Got it, How it works, Take the tour: the example plan), types an idea
 // and presses Enter to keep it, drags a card to another stage (or picks the
 // stage from the sheet on a phone), filters by words, tag and Dropped, and
 // switches to the list. The checker is answered here (lib/scriptsApi mocked).
@@ -57,16 +58,66 @@ beforeEach(() => {
 const mount = () => renderWithProviders(<ScriptsHome openLoginModal={openLoginModal} />, { route: '/scripts' })
 
 describe('Scripts list: signed out', () => {
-  it('explains the tool in three steps and offers a log in', async () => {
+  it('explains the tool with the guide and offers a log in', async () => {
     useAppStore.setState({ user: null, authenticated: false })
     const { user } = mount()
     expect(screen.getByRole('heading', { name: 'Scripts', level: 1 })).toBeInTheDocument()
-    expect(screen.getByText('Keep every idea')).toBeInTheDocument()
-    expect(screen.getByText('Write the script')).toBeInTheDocument()
-    expect(screen.getByText('Plan the shots')).toBeInTheDocument()
+    const guide = screen.getByRole('region', { name: 'Plan your video before you film it' })
+    expect(within(guide).getByText('1. Write down the idea')).toBeInTheDocument()
+    expect(within(guide).getByText('6. Film and upload')).toBeInTheDocument()
+    expect(within(guide).getByText('Work together')).toBeInTheDocument()
+    // Always there when signed out: nothing to close, no How it works, but the tour of the example plan.
+    expect(within(guide).queryByRole('button', { name: 'Got it' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'How it works' })).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Log in' }))
     expect(openLoginModal).toHaveBeenCalledWith('login')
     expect(api.listScripts).not.toHaveBeenCalled()
+    await user.click(within(guide).getByRole('button', { name: 'Take the tour' }))
+    expect(screen.getByTestId('location').textContent).toBe('/scripts/example?tour=1')
+  })
+})
+
+describe('Scripts list: the guide', () => {
+  const guide = () => screen.queryByRole('region', { name: 'Plan your video before you film it' })
+
+  it('opens on the first visit; Got it closes it for good, How it works brings it back', async () => {
+    const { user, unmount } = mount()
+    expect(await screen.findByText('Why bees dance')).toBeInTheDocument()
+    expect(guide()).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'How it works' })).toHaveAttribute('aria-expanded', 'true')
+    await user.click(screen.getByRole('button', { name: 'Got it' }))
+    expect(guide()).not.toBeInTheDocument()
+    expect(localStorage.getItem('3speak_scripts_guide_seen')).toBe('1')
+    unmount()
+
+    const again = mount()
+    expect(await screen.findByText('Why bees dance')).toBeInTheDocument()
+    expect(guide()).not.toBeInTheDocument()
+    const how = screen.getByRole('button', { name: 'How it works' })
+    expect(how).toHaveAttribute('aria-expanded', 'false')
+    await again.user.click(how)
+    expect(guide()).toBeInTheDocument()
+    await again.user.click(how)
+    expect(guide()).not.toBeInTheDocument()
+  })
+
+  it('Take the tour opens the example plan with the tour, and counts as having seen the guide', async () => {
+    const { user } = mount()
+    await user.click(await screen.findByRole('button', { name: 'Take the tour' }))
+    expect(screen.getByTestId('location').textContent).toBe('/scripts/example?tour=1')
+    expect(localStorage.getItem('3speak_scripts_guide_seen')).toBe('1')
+  })
+
+  it('Take the tour is there without a project too, and in the guide opened again with How it works', async () => {
+    api.listScripts = vi.fn(async () => ({ mine: [], shared: [] }))
+    const { user } = mount()
+    expect(await screen.findByText('No ideas yet')).toBeInTheDocument()
+    expect(within(guide()).getByRole('button', { name: 'Take the tour' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Got it' }))
+    expect(guide()).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'How it works' }))
+    await user.click(within(guide()).getByRole('button', { name: 'Take the tour' }))
+    expect(screen.getByTestId('location').textContent).toBe('/scripts/example?tour=1')
   })
 })
 

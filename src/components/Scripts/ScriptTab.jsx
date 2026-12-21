@@ -98,7 +98,7 @@ export default function ScriptTab({ project, canEdit, canComment, editPart, open
           {t('scripts.script.stats', { words: formatNumber(stats.words), time: formatClock(stats.seconds) })}
         </span>
         <span className="scripts-toolbar__spacer" />
-        <Button variant="ghost" size={36} icon="history" onClick={onVersions}>{t('scripts.project.versions')}</Button>
+        {onVersions && <Button variant="ghost" size={36} icon="history" onClick={onVersions}>{t('scripts.project.versions')}</Button>}
         <Button variant="secondary" size={36} icon="subtitles" className="scripts-toolbar__prompter" onClick={onPrompter} disabled={!stats.words}>{t('scripts.project.teleprompter')}</Button>
       </div>
 

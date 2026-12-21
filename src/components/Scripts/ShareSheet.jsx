@@ -9,7 +9,8 @@ import { roleName } from './labels';
 
 /**
  * Who may open this project, and what they may do there: view, comment, or
- * edit. Only the owner adds people or changes roles; anyone else can leave.
+ * edit. Only the owner adds people or changes roles (with one line on what
+ * sharing means); anyone else can leave.
  */
 export default function ShareSheet({ project, me, onClose, onChange, onLeft }) {
   const { t } = useTranslation();
@@ -70,6 +71,7 @@ export default function ShareSheet({ project, me, onClose, onChange, onLeft }) {
 
   return (
     <DialogShell open onClose={onClose} title={t('scripts.share.title')} sub={project.title} width={480} className="scripts-share">
+      {isOwner && <p className="scripts-hint scripts-share__intro">{t('scripts.share.intro')}</p>}
       {isOwner && (
         <form className="scripts-share__add" onSubmit={add}>
           <label className="scripts-share__name">

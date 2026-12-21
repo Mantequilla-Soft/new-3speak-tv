@@ -9,14 +9,89 @@
     "action": "Masuk",
     "confirm": "Konfirmasi bahwa ini aku"
   },
-  "intro": {
-    "title": "Cara kerja Naskah",
-    "ideaTitle": "Simpan setiap ide",
-    "idea": "Ketik ide lalu tekan Enter. Tambahkan hook, ide judul, catatan, tag, dan tautan saat kamu punya.",
-    "scriptTitle": "Tulis naskahnya",
-    "script": "Hook, intro, bagian, dan ajakan bertindak, dengan durasi sesuai kecepatan bicaramu dan bab dari bagian-bagianmu.",
-    "boardTitle": "Rencanakan shot",
-    "board": "Daftar shot untuk dicentang saat syuting dan storyboard yang bisa diputar. Lalu rekam dengan teleprompter dan unggah."
+  "guide": {
+    "title": "Rencanakan videomu sebelum merekamnya",
+    "lead": "Video yang bagus itu direncanakan. Kalau kamu tahu apa yang mau dikatakan, apa yang direkam, dan seperti apa tampilannya, syuting jadi lebih cepat, lebih sedikit pengambilan ulang, dan penonton bertahan lebih lama. Naskah menyimpan seluruh rencana tiap video di satu tempat.",
+    "how": "Cara kerjanya",
+    "steps": {
+      "idea": {
+        "title": "1. Tulis idenya",
+        "body": "Ketik di kotak lalu tekan Enter. Setiap ide menjadi kartu di papanmu."
+      },
+      "board": {
+        "title": "2. Majukan terus",
+        "body": "Kolom-kolomnya adalah langkah dari ide sampai terbit. Seret kartu ke kolom berikutnya seiring videomu berkembang."
+      },
+      "script": {
+        "title": "3. Tulis naskahnya",
+        "body": "Tulis apa yang akan kamu katakan, bagian demi bagian. Kamu bisa lihat berapa lama waktu untuk mengucapkannya."
+      },
+      "shots": {
+        "title": "4. Rencanakan shot",
+        "body": "Catat setiap shot kamera, lalu centang saat merekam, supaya nanti tidak ada yang terlewat."
+      },
+      "look": {
+        "title": "5. Buat sketsa tampilannya",
+        "body": "Storyboard dengan gambar untuk setiap momen, dan mood board berisi foto dan warna. Putar storyboard untuk melihat videomu sebelum direkam."
+      },
+      "film": {
+        "title": "6. Rekam dan unggah",
+        "body": "Baca naskahmu dari teleprompter saat merekam, lalu unggah. Judul, tag, dan bab sudah terisi untukmu."
+      }
+    },
+    "together": {
+      "title": "Bekerja bersama",
+      "body": "Bagikan proyek ke siapa saja di Hive lewat namanya. Kamu yang memilih apakah mereka hanya bisa membaca, memberi komentar, atau juga mengubahnya. Komentar bisa diberikan di bagian mana saja, dan kamu bisa lihat siapa yang sedang mengerjakannya sekarang."
+    },
+    "good": {
+      "title": "Perlu diketahui",
+      "private": "Pribadi: hanya kamu dan orang yang kamu ajak berbagi proyek yang bisa melihatnya.",
+      "saves": "Semuanya tersimpan sendiri, dan versi naskah sebelumnya disimpan supaya kamu bisa kembali.",
+      "small": "Mulai dari yang kecil: ide dengan kalimat pertama yang kuat sudah merupakan rencana. Isi sisanya saat kamu membutuhkannya."
+    },
+    "gotIt": "Mengerti",
+    "open": "Cara kerjanya",
+    "tour": "Ikuti tur"
+  },
+  "tour": {
+    "stepOf": "Langkah {{n}} dari {{total}}",
+    "skip": "Lewati",
+    "back": "Kembali",
+    "next": "Lanjut",
+    "done": "Selesai",
+    "open": "Tunjukkan caranya",
+    "intro": {
+      "title": "Ini rencana untuk satu video",
+      "body": "Semua untuk video ini ada di sini, dan tersimpan sendiri saat kamu mengetik. Ubah Tahap seiring kemajuanmu: kartunya ikut maju di papanmu."
+    },
+    "idea": {
+      "title": "Ide: kenapa orang harus menonton",
+      "body": "Mulai dengan hook, detik-detik pertama yang membuat orang bertahan. Tambahkan ide judul, catatan, tag, dan tautan. Judul dan tag yang kamu pilih dipakai saat mengunggah."
+    },
+    "script": {
+      "title": "Naskah: apa yang kamu katakan",
+      "body": "Tulis bagian demi bagian: hook, intro, bagian isi, dan ajakan bertindak. Kamu bisa lihat berapa lama mengucapkannya, dan judul bagianmu menjadi bab."
+    },
+    "shots": {
+      "title": "Shot: apa yang kamu rekam",
+      "body": "Catat setiap shot kamera: seberapa dekat, dari mana, dan apa yang terlihat. Centang saat merekam, supaya tidak ada yang kurang saat mengedit."
+    },
+    "storyboard": {
+      "title": "Storyboard: lihat sebelum merekam",
+      "body": "Tambahkan gambar untuk setiap momen, dengan apa yang terjadi dan apa yang diucapkan. Tekan Putar untuk menontonnya seperti potongan kasar."
+    },
+    "mood": {
+      "title": "Mood board: seperti apa tampilannya",
+      "body": "Kumpulkan foto bebas, gambarmu sendiri, warna, dan catatan untuk cahaya dan nuansa videomu. Salin kredit ke deskripsimu."
+    },
+    "share": {
+      "title": "Kerjakan bersama",
+      "body": "Bagikan proyek ke siapa saja di Hive dan pilih apakah mereka bisa membaca, berkomentar, atau mengubahnya. Komentar bisa di bagian mana saja, dan kamu bisa lihat siapa yang ada di sini sekarang. Versi naskah yang lebih lama ada di Lainnya."
+    },
+    "film": {
+      "title": "Rekam dan unggah",
+      "body": "Saat rencana siap, baca naskah dari teleprompter atau rekam dengannya, lalu unggah. Buka tur ini lagi dengan tombol ?."
+    }
   },
   "home": {
     "capture": "Ide baru: ketik judul lalu tekan Enter",
@@ -58,6 +133,13 @@
   "save": {
     "saved": "Tersimpan", "saving": "Menyimpan", "retrying": "Belum tersimpan, mencoba lagi",
     "failed": "Tidak tersimpan", "conflict": "Diubah orang lain"
+  },
+  "tabHints": {
+    "idea": "Tentang apa videonya dan kenapa orang harus menontonnya.",
+    "script": "Apa yang kamu katakan, bagian demi bagian, dan berapa lama.",
+    "shots": "Setiap shot kamera yang kamu butuhkan. Centang saat merekam.",
+    "storyboard": "Gambar untuk setiap momen. Tekan Putar untuk melihat videonya sebelum direkam.",
+    "mood": "Tampilan videomu: foto, warna, dan catatan."
   },
   "people": { "label": "Orang di proyek ini", "here": "@{{user}} sedang di sini {{part}}" },
   "project": {
@@ -188,7 +270,7 @@
     "copyHex": "Salin {{hex}}",
     "hexCopied": "{{hex}} disalin",
     "emptyTitle": "Belum ada mood board",
-    "empty": "Kumpulkan nuansa videomu: cuplikan film, foto, warna, dan catatan. Cari gambar bebas di Wikimedia Commons, atau unggah gambarmu sendiri.",
+    "empty": "Kumpulkan nuansa videomu: foto, warna, dan catatan. Cari gambar bebas di Wikimedia Commons, atau unggah gambarmu sendiri.",
     "dropHint": "Lepas atau tempel gambar di sini untuk menambahkannya.",
     "notePlaceholder": "Catatan: cahaya, suasana, referensi",
     "captionPlaceholder": "Kenapa yang ini (opsional)",
@@ -226,6 +308,7 @@
   },
   "share": {
     "title": "Bagikan proyek ini", "name": "Nama Hive", "namePlaceholder": "nama hive",
+    "intro": "Hanya orang di daftar ini yang bisa melihat proyeknya. Tambahkan seseorang lewat nama Hive-nya dan pilih apa yang boleh mereka lakukan.",
     "role": "Apa yang bisa mereka lakukan", "roleOf": "Apa yang bisa dilakukan @{{user}}", "add": "Tambah", "you": "kamu",
     "remove": "Hapus @{{user}}", "empty": "Hanya kamu yang melihat proyek ini.",
     "badName": "Ketik nama akun Hive.", "isOwner": "Itu pemiliknya.",
@@ -273,5 +356,81 @@
     "delete": "Proyek tidak bisa dihapus.",
     "leave": "Kamu tidak bisa keluar dari proyek. Coba lagi.",
     "tooMany": "Terlalu banyak sekaligus. Tunggu semenit lalu coba lagi."
+  },
+  "example": {
+    "banner": {
+      "title": "Ini contoh rencana",
+      "body": "Lihat-lihat, putar storyboard, coba teleprompter. Rencanamu sendiri dimulai di halaman Naskah.",
+      "start": "Mulai milikku"
+    },
+    "plan": {
+      "title": "Kenapa kucingku menjatuhkan semua barang dari meja",
+      "hook": "Kucingku sudah menjatuhkan 47 barang dari meja ini tahun ini. Hari ini aku cari tahu kenapa.",
+      "title2": "Aku merekam kucingku selama seminggu (47 cangkir kemudian)",
+      "title3": "Apakah kucingku bosan, lapar, atau memang nakal?",
+      "note": "Rekam selama seminggu. Hari pertama: tes cangkir. Tanya dokter hewan hari Rabu.\nBuat di bawah 6 menit. Bagian kedua bisa soal keyboard.",
+      "link1": "Video kucing terakhirku, meja yang sama",
+      "link2": "Latar belakang tentang cara kucing bermain"
+    },
+    "blocks": {
+      "hookVisual": "Close-up: kucing menatap kamera, lalu mendorong cangkir dari meja.",
+      "introTitle": "Intro",
+      "introVisual": "Aku di meja, kucing di rak di belakangku.",
+      "introText": "Hai, aku badadib. Bintang hari ini adalah Miso, yang berkuasa di rumah ini. Aku merekamnya selama seminggu untuk menjawab satu pertanyaan: apakah dia bosan, lapar, atau memang nakal?",
+      "cupsTitle": "Hari pertama: tes cangkir",
+      "cupsVisual": "Wide shot meja: tiga cangkir berjajar, timer di layar.",
+      "cupsText": "Tiga cangkir, satu kamera, satu kucing. Aku keluar kamar selama sepuluh menit. Cangkir pertama bertahan empat puluh detik.",
+      "noteText": "Cek suara kamera di lorong sebelum hari kedua.",
+      "vetTitle": "Kata dokter hewan",
+      "vetVisual": "Telepon dengan teks. Mainan di karpet.",
+      "vetText": "Dokter hewan kami tertawa, lalu mengatakan hal yang berguna: kucing mendorong barang untuk melihat apa yang terjadi, dan untuk melihat apa yang kita lakukan.",
+      "fixTitle": "Cara yang berhasil",
+      "fixVisual": "Puzzle feeder dalam gerak lambat. Kucing berhasil memecahkannya.",
+      "fixText": "Lima belas menit bermain sebelum kerja dan puzzle feeder saat makan siang. Hari Jumat hanya satu cangkir di lantai, dan itu punyaku.",
+      "ctaVisual": "Aku memegang puzzle feeder ke arah kamera.",
+      "ctaText": "Kucingmu juga begini? Ceritakan di komentar barang apa yang paling sering dia jatuhkan, dan ikuti aku untuk bagian kedua: keyboard.",
+      "outroVisual": "Kucing berjalan di atas keyboard. Potong ke hitam.",
+      "outroText": "Terima kasih sudah menonton. Miso bilang dadah. Mungkin."
+    },
+    "shots": {
+      "s1": "Miso menatap lensa",
+      "s2": "Kaki kucing mendorong cangkir melewati tepi",
+      "s3": "Aku bicara, kucing di rak di belakang",
+      "s4": "Tiga cangkir berjajar, timer di layar",
+      "s5": "Miso menoleh ke arahku dari pintu",
+      "s6": "Telepon di speaker, catatanku",
+      "s7": "Mainan di seluruh karpet",
+      "s8": "Hidung dan kaki di puzzle feeder",
+      "s9": "Memegang feeder ke arah kamera",
+      "s10": "Kucing berjalan di atas keyboard",
+      "light": "Cahaya jendela dari kiri",
+      "slow": "Rekam di 120 fps untuk gerak lambat",
+      "focus": "Kunci fokus, tanda selotip untuk cangkir",
+      "desk": "Meja",
+      "hallway": "Lorong",
+      "kitchen": "Dapur",
+      "living": "Ruang tamu"
+    },
+    "frames": {
+      "f1": "Miso menatap lensa. Tahan sebentar.",
+      "f2": "Kaki, cangkir, tepi meja. Gerak lambat.",
+      "f3": "Aku di meja, kucing di rak di belakangku.",
+      "f4": "Tiga cangkir, timer di layar.",
+      "f5": "Close-up puzzle feeder.",
+      "f6": "Jalan-jalan di keyboard, potong ke hitam.",
+      "hi": "Hai, aku badadib.",
+      "bye": "Miso bilang dadah. Mungkin."
+    },
+    "mood": {
+      "neon": "Pantulan neonnya, tapi lebih hangat",
+      "lamp": "Oranye lampu meja",
+      "look": "Cahaya redup, satu lampu hangat di frame. Gerakan pelan, tanpa handheld.",
+      "desk": "Meja kami, sebagai skala"
+    },
+    "comments": {
+      "c1": "Suka banget hook ini. Mungkin sebut angkanya dulu?",
+      "c2": "Lensa makro mungkin terlalu dekat untuk feeder. Coba 50mm dulu.",
+      "c3": "Bisa kita unggah ini hari Jumat?"
+    }
   }
 }
