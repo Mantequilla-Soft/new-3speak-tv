@@ -15,6 +15,7 @@ vi.mock('tus-js-client', () => ({
   Upload: class {
     constructor(file, opts) { this.file = file; this.opts = opts; h.uploads.push(this) }
     start() {
+      if (h.outcome === 'hang') return
       if (h.outcome === 'success') this.opts.onSuccess()
       else this.opts.onError(new Error('tus failed'))
     }
@@ -73,6 +74,26 @@ describe('publishStreamVod', () => {
       filename: 'room-1.webm', filetype: 'video/webm', frontend_app: '3speak-tv',
       owner: 'alice', short: 'false', duration: '62', permlink: 'room-1',
     })
+  })
+
+  it('shows the server the upload went to under the percentage, and keeps it there', async () => {
+    const { default: UploadServerNote } = await import('../../../src/components/UploadServerNote/UploadServerNote.jsx')
+    h.outcome = 'hang'
+    const done = publishStreamVod({ blob, roomName: 'room-1', owner: 'alice' })
+    await vi.waitFor(() => expect(h.uploads).toHaveLength(1))
+    h.uploads[0].opts.onProgress(50, 100)
+    const lines = h.toast.loading.mock.calls.filter(([msg]) => typeof msg === 'object')
+    expect(lines.length).toBe(2)
+    for (const [msg, opts] of lines) {
+      const [text, note] = msg.props.children
+      expect(note.type).toBe(UploadServerNote)
+      expect(note.props.url).toBe('https://embed.example/')
+      expect(opts).toEqual({ id: 'tid' })
+      expect(text).toMatch(/^misc\.streamVod\.uploading/)
+    }
+    expect(lines[1][0].props.children[0]).toBe('misc.streamVod.uploading {"pct":50}')
+    h.uploads[0].opts.onSuccess()
+    await done
   })
 
   it('links the Hive post, flags it as a recording and sets the thumbnail', async () => {

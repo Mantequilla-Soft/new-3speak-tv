@@ -111,7 +111,7 @@ describe('publishAudiogramShorts', () => {
     const steps = []
     const res = await publishAudiogramShorts({ audiograms: sanitizeAudiograms([good(), good()]), user: 'alice', isPremium: false, episode, tags: ['podcast'], broadcast, onProgress: (p) => steps.push(p), deps: d })
     expect(res.map(r => r.ok)).toEqual([true, true])
-    expect(d.upload).toHaveBeenCalledWith(expect.anything(), { owner: 'alice', duration: 30, short: true })
+    expect(d.upload).toHaveBeenCalledWith(expect.anything(), { owner: 'alice', duration: 30, short: true, onEndpoint: expect.any(Function) })
     const [comment, options] = broadcast.mock.calls[0][0]
     expect(comment[1]).toMatchObject({ parent_author: 'peak.snaps', parent_permlink: 'snap-container-1', author: 'alice', title: '' })
     expect(JSON.parse(comment[1].json_metadata)['3speak'].audiogram).toEqual({ author: 'alice', permlink: 'my-episode' })
@@ -125,6 +125,17 @@ describe('publishAudiogramShorts', () => {
     expect(d.register.mock.calls).toEqual([['alice', res[0].permlink], ['alice', res[1].permlink]])
     expect(steps.map(s => `${s.index}:${s.step}`)).toEqual(['0:upload', '0:post', '0:done', '1:upload', '1:post', '1:done'])
     expect(steps[2]).toMatchObject({ ok: true, permlink: res[0].permlink })
+  })
+
+  it('reports the server each upload picked, for the line under its status', async () => {
+    const d = deps()
+    d.upload.mockImplementation(async (_file, opts) => {
+      opts.onEndpoint('embed2.3speak.tv')
+      return { embedUrl: 'https://play.3speak.tv/embed?v=alice/abc', owner: 'alice', permlink: 'abc', base: 'https://embed2.3speak.tv' }
+    })
+    const steps = []
+    await publishAudiogramShorts({ audiograms: sanitizeAudiograms([good()]), user: 'alice', isPremium: false, episode, broadcast: vi.fn(async () => ({ success: true })), onProgress: (p) => steps.push(p), deps: d })
+    expect(steps.map(s => `${s.step}${s.server ? `@${s.server}` : ''}`)).toEqual(['upload', 'upload@embed2.3speak.tv', 'post', 'done'])
   })
 
   it('end to end: the editor\'s start and length land in the Short\'s 3speak.audiogram (the feed\'s soundbite)', async () => {

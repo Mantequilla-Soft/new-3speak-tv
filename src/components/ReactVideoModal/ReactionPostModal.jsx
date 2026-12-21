@@ -12,6 +12,7 @@ import { Button, Dialog, Toggle } from '../v2/ui';
 import { Icon } from '../v2/Icon';
 import Composer from '../common/Composer/Composer';
 import { REWARD_CHOICES } from './reactionOptions';
+import UploadServerNote from '../UploadServerNote/UploadServerNote';
 import './ReactionPostModal.scss';
 
 const REWARD_LABELS = {
@@ -34,7 +35,7 @@ export default function ReactionPostModal({
   nsfw, onNsfw,
   isShort, onIsShort, shortsNote,
   needsAuth, authorizing, onAuthorize,
-  uploading, uploadProgress, statusText,
+  uploading, uploadProgress, uploadServer, statusText,
   canPost, onPost,
 }) {
   const { t } = useTranslation();
@@ -136,6 +137,7 @@ export default function ReactionPostModal({
               <span className="is-cyan" style={{ width: `${uploadProgress}%` }} />
             </div>
             <span className="rpm__progress-text">{statusText} {uploadProgress > 0 && uploadProgress < 100 ? `${uploadProgress}%` : ''}</span>
+            <UploadServerNote url={uploadServer} />
           </div>
         )}
 

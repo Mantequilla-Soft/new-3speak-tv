@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.319',
+    category: 'upload',
+    date: '2026-12-21',
+    summary: 'Every upload progress bar now names the server your file is going to, in small under the bar, so a slow upload is easier to report.',
+  },
+  {
     version: '2.0.318',
     category: 'watch',
     date: '2026-12-20',

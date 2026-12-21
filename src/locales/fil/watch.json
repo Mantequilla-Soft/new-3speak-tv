@@ -176,7 +176,6 @@
     "videoFile": "Video file",
     "replaceVideo": "Palitan ang video",
     "replaceHint": "Papalitan ang video file ng post na ito. Mananatili ang lahat ng iba pa: ang likes, payout, comments, petsa ng upload ng post at ang puwesto nito sa profile mo. Hayaan lang ito kung gusto mong panatilihin ang kasalukuyang video.",
-    "uploadingTo": "Ina-upload sa <b>{{host}}</b>… {{pct}}%",
     "choosingServer": "Pumipili ng upload server…",
     "uploadedTo": "Na-upload sa <b>{{host}}</b>. Pindutin ang Save para ipalit ito.",
     "uploaded": "Na-upload na. Pindutin ang Save para ipalit ito.",

@@ -180,7 +180,6 @@
     "videoFile": "Plik wideo",
     "replaceVideo": "Zastąp film",
     "replaceHint": "Podmienia plik wideo w tym poście. Wszystko inne zostaje bez zmian: post zachowuje polubienia, wypłatę, komentarze, datę przesłania i miejsce na twoim profilu. Nie ruszaj tego, aby zachować obecny film.",
-    "uploadingTo": "Przesyłanie do <b>{{host}}</b>… {{pct}}%",
     "choosingServer": "Wybieranie serwera przesyłania…",
     "uploadedTo": "Przesłano do <b>{{host}}</b>. Naciśnij Zapisz, aby go podmienić.",
     "uploaded": "Przesłano. Naciśnij Zapisz, aby go podmienić.",

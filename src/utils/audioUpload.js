@@ -1,5 +1,6 @@
 import { resolveSnapsContainer } from './snapsContainer';
 import { THREESPEAK_AUDIO_API_URL, THREESPEAK_API_KEY } from './config';
+import { uploadServerHost } from './uploadServerHost';
 import { parseUploadLimit, uploadLimitError, refreshUploadQuota } from '../lib/uploadQuota';
 
 /**
@@ -74,10 +75,12 @@ async function inMemoryCopy(blob) {
  * failures the modal explains in the user's language, and with the free plan's
  * limits (lib/uploadQuota.js) as `err.code` 'daily_audio_limit' (429) or
  * 'audio_too_long' (413), the server's numbers under `err.limit`.
+ * `onEndpoint(host)` hears the audio server's host (no path) just before the
+ * upload starts, for the line under the upload's status (UploadServerNote).
  */
 const AUDIO_CATEGORIES = new Set(['voice_message', 'song', 'podcast', 'audiobook', 'interview']);
 
-export async function uploadAudioTo3Speak({ blob, filename, durationSec, username, title, category }) {
+export async function uploadAudioTo3Speak({ blob, filename, durationSec, username, title, category, onEndpoint }) {
   if (!THREESPEAK_API_KEY) {
     throw new Error('VITE_3SPEAK_API_KEY is not set');
   }
@@ -95,6 +98,7 @@ export async function uploadAudioTo3Speak({ blob, filename, durationSec, usernam
   fd.append('title', title || `Audio by ${username}`);
   if (AUDIO_CATEGORIES.has(category)) fd.append('category', category);
 
+  try { onEndpoint?.(uploadServerHost(THREESPEAK_AUDIO_API_URL)); } catch { /* display only */ }
   const resp = await fetch(`${THREESPEAK_AUDIO_API_URL}/api/audio/upload`, {
     method: 'POST',
     headers: {

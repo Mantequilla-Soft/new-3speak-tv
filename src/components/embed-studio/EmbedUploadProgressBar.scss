@@ -104,8 +104,7 @@
   min-width: 0;
 }
 
-.embed-upload-progress-detail,
-.embed-upload-progress-endpoint {
+.embed-upload-progress-detail {
   @include v2.mono(11, 500);
   color: var(--muted);
   line-height: 1.5;

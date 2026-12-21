@@ -178,7 +178,6 @@
     "videoFile": "File video",
     "replaceVideo": "Sostituisci video",
     "replaceHint": "Sostituisce il file video di questo post. Tutto il resto rimane com'è: il post mantiene i like, i guadagni, i commenti, la data di caricamento e la sua posizione nel tuo profilo. Lascia stare per mantenere il video attuale.",
-    "uploadingTo": "Caricamento su <b>{{host}}</b>… {{pct}}%",
     "choosingServer": "Scelta di un server di caricamento…",
     "uploadedTo": "Caricato su <b>{{host}}</b>. Premi Salva per sostituirlo.",
     "uploaded": "Caricato. Premi Salva per sostituirlo.",

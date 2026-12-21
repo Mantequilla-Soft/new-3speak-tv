@@ -176,7 +176,6 @@
     "videoFile": "Videodatei",
     "replaceVideo": "Video ersetzen",
     "replaceHint": "Tauscht die Videodatei in diesem Post aus. Alles andere bleibt, wie es ist: Der Post behält seine Likes, Auszahlung, Kommentare, sein Upload-Datum und seinen Platz in deinem Profil. Lass das hier unverändert, um das aktuelle Video zu behalten.",
-    "uploadingTo": "Wird auf <b>{{host}}</b> hochgeladen… {{pct}}%",
     "choosingServer": "Upload-Server wird ausgewählt…",
     "uploadedTo": "Auf <b>{{host}}</b> hochgeladen. Klicke auf Speichern, um es auszutauschen.",
     "uploaded": "Hochgeladen. Klicke auf Speichern, um es auszutauschen.",

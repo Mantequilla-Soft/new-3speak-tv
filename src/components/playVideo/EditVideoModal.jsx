@@ -14,6 +14,7 @@ import { useAppStore } from '../../lib/store';
 import PromoteModal from '../Promote/PromoteModal';
 import ModalHeader from '../ModalHeader/ModalHeader';
 import { Button, ChoiceCard, Progress, SettingRow, Toggle } from '../v2/ui';
+import UploadServerNote from '../UploadServerNote/UploadServerNote';
 import { Icon } from '../v2/Icon';
 import { cx } from '../v2/helpers';
 import TimelineEditor, { withTimelineKeys, chapterIssues } from '../timeline/TimelineEditor';
@@ -1163,11 +1164,12 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
                             <div className="evm-video-staged__status">
                               <span>
                                 {uploadHost
-                                  ? <Trans i18nKey="watch.edit.uploadingTo" values={{ host: uploadHost, pct: videoUploadPct }} components={{ b: <b /> }} />
+                                  ? t('upload.progress.uploadingPct', { pct: videoUploadPct })
                                   : t('watch.edit.choosingServer')}
                               </span>
                             </div>
                             <Progress value={videoUploadPct} label={t('watch.edit.videoFile')} />
+                            <UploadServerNote url={uploadHost} />
                           </div>
                         )}
 

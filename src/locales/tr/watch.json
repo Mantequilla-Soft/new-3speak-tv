@@ -176,7 +176,6 @@
     "videoFile": "Video dosyası",
     "replaceVideo": "Videoyu değiştir",
     "replaceHint": "Bu gönderideki video dosyasını değiştirir. Diğer her şey olduğu gibi kalır: gönderi beğenilerini, ödemesini, yorumlarını, yükleme tarihini ve profilindeki yerini korur. Mevcut videoyu korumak için buna dokunma.",
-    "uploadingTo": "<b>{{host}}</b> sunucusuna yükleniyor… %{{pct}}",
     "choosingServer": "Yükleme sunucusu seçiliyor…",
     "uploadedTo": "<b>{{host}}</b> sunucusuna yüklendi. Değiştirmek için Kaydet'e bas.",
     "uploaded": "Yüklendi. Değiştirmek için Kaydet'e bas.",
