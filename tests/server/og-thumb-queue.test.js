@@ -57,15 +57,24 @@ describe('the build queue', () => {
 
 describe('GET /og-video/thumb.jpg', () => {
   it('a burst of new images: one converts, one waits, the rest get 503 with Retry-After', async () => {
-    const build = () => later(30, null)
+    // The conversion only ends when the test says so, so a slow machine cannot
+    // let the first one finish before the third request reaches the queue.
+    let release
+    const gate = new Promise((r) => { release = r })
+    let builds = 0
+    const build = () => { builds += 1; return gate.then(() => null) }
     const reqs = [1, 2, 3].map((i) => {
       const res = fakeRes()
       return og.serveThumb({ method: 'GET' }, res, urlFor(`https://images.3speak.tv/burst-${i}.webp`), { build }).then(() => res)
     })
-    const [a, b, c] = await Promise.all(reqs)
-    expect(c.status).toBe(503)
-    expect(c.headers['Retry-After']).toBe('30')
-    expect([a.status, b.status]).toEqual([404, 404])
+    const refused = await Promise.race(reqs)
+    expect(refused.status).toBe(503)
+    expect(refused.headers['Retry-After']).toBe('30')
+    expect(builds).toBe(1)
+    release()
+    const all = await Promise.all(reqs)
+    expect(all.map((r) => r.status).sort()).toEqual([404, 404, 503])
+    expect(builds).toBe(2)
   })
 
   it('one build for the same image asked twice at once; a failed one is not tried again for ten minutes', async () => {
