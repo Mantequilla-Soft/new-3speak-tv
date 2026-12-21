@@ -376,7 +376,7 @@
       "hookVisual": "Picha ya karibu: paka anakodolea kamera macho, kisha anasukuma kikombe kutoka mezani.",
       "introTitle": "Utangulizi",
       "introVisual": "Mimi mezani, paka kwenye rafu nyuma yangu.",
-      "introText": "Habari, mimi ni badadib. Leo nyota ni Miso, anayeongoza nyumba hii. Nilimrekodi kwa wiki moja ili kujibu swali moja: amechoka, ana njaa au ni mtundu tu?",
+      "introText": "Habari, mimi ni badadib. Leo nyota ni Mishu, anayeongoza nyumba hii. Nilimrekodi kwa wiki moja ili kujibu swali moja: amechoka, ana njaa au ni mtundu tu?",
       "cupsTitle": "Siku ya kwanza: jaribio la vikombe",
       "cupsVisual": "Picha pana ya meza: vikombe vitatu mstarini, saa ya muda kwenye skrini.",
       "cupsText": "Vikombe vitatu, kamera moja, paka mmoja. Nilitoka chumbani kwa dakika kumi. Kikombe cha kwanza kilidumu sekunde arobaini.",
@@ -390,14 +390,14 @@
       "ctaVisual": "Mimi nikiwa nimeshika kilishio cha fumbo mbele ya kamera.",
       "ctaText": "Je, paka wako naye hufanya hivi? Niambie kwenye maoni anachoangusha zaidi, na unifuate kwa sehemu ya pili: kibodi.",
       "outroVisual": "Paka anatembea juu ya kibodi. Kata hadi giza.",
-      "outroText": "Asante kwa kutazama. Miso anasema kwaheri. Labda."
+      "outroText": "Asante kwa kutazama. Mishu anasema kwaheri. Labda."
     },
     "shots": {
-      "s1": "Miso anakodolea lenzi macho",
+      "s1": "Mishu anakodolea lenzi macho",
       "s2": "Mguu unasukuma kikombe ukingoni",
       "s3": "Mimi nikiongea, paka kwenye rafu nyuma",
       "s4": "Vikombe vitatu mstarini, saa ya muda kwenye skrini",
-      "s5": "Miso ananitazama nyuma kupitia mlango",
+      "s5": "Mishu ananitazama nyuma kupitia mlango",
       "s6": "Simu kwenye spika, maandishi yangu",
       "s7": "Vinyago kila mahali kwenye zulia",
       "s8": "Pua na mguu kwenye kilishio cha fumbo",
@@ -412,14 +412,14 @@
       "living": "Sebule"
     },
     "frames": {
-      "f1": "Miso anakodolea lenzi macho. Subiri kidogo.",
+      "f1": "Mishu anakodolea lenzi macho. Subiri kidogo.",
       "f2": "Mguu, kikombe, ukingo. Mwendo wa polepole.",
       "f3": "Mimi mezani, paka kwenye rafu nyuma yangu.",
       "f4": "Vikombe vitatu, saa ya muda kwenye skrini.",
       "f5": "Picha ya karibu ya kilishio cha fumbo.",
       "f6": "Matembezi juu ya kibodi, kata hadi giza.",
       "hi": "Habari, mimi ni badadib.",
-      "bye": "Miso anasema kwaheri. Labda."
+      "bye": "Mishu anasema kwaheri. Labda."
     },
     "mood": {
       "neon": "Miakisi ya neon, lakini yenye joto zaidi",

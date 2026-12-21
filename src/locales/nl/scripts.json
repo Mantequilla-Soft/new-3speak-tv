@@ -376,7 +376,7 @@
       "hookVisual": "Close-up: de kat staart in de camera en duwt dan een kopje van het bureau.",
       "introTitle": "Intro",
       "introVisual": "Ik aan het bureau, de kat op de plank achter me.",
-      "introText": "Hoi, ik ben badadib. De ster van vandaag is Miso, de baas in dit huis. Ik heb haar een week gefilmd om één vraag te beantwoorden: verveelt ze zich, heeft ze honger of is ze gewoon een deugniet?",
+      "introText": "Hoi, ik ben badadib. De ster van vandaag is Mishu, de baas in dit huis. Ik heb haar een week gefilmd om één vraag te beantwoorden: verveelt ze zich, heeft ze honger of is ze gewoon een deugniet?",
       "cupsTitle": "Dag één: de kopjestest",
       "cupsVisual": "Totaalshot van het bureau: drie kopjes op een rij, een timer in beeld.",
       "cupsText": "Drie kopjes, één camera, één kat. Ik ging tien minuten de kamer uit. Het eerste kopje hield het veertig seconden vol.",
@@ -390,14 +390,14 @@
       "ctaVisual": "Ik houd de puzzelvoerbak voor de camera.",
       "ctaText": "Doet jouw kat dit ook? Vertel in de reacties wat ze het vaakst omgooit, en volg me voor deel twee: het toetsenbord.",
       "outroVisual": "De kat loopt over het toetsenbord. Naar zwart.",
-      "outroText": "Bedankt voor het kijken. Miso zegt doei. Waarschijnlijk."
+      "outroText": "Bedankt voor het kijken. Mishu zegt doei. Waarschijnlijk."
     },
     "shots": {
-      "s1": "Miso staart in de lens",
+      "s1": "Mishu staart in de lens",
       "s2": "De poot duwt het kopje over de rand",
       "s3": "Ik praat, de kat op de plank erachter",
       "s4": "Drie kopjes op een rij, timer in beeld",
-      "s5": "Miso kijkt door de deur naar me om",
+      "s5": "Mishu kijkt door de deur naar me om",
       "s6": "Telefoon op de speaker, mijn aantekeningen",
       "s7": "Speelgoed over het hele kleed",
       "s8": "Neus en poot in de puzzelvoerbak",
@@ -412,14 +412,14 @@
       "living": "Woonkamer"
     },
     "frames": {
-      "f1": "Miso staart in de lens. Even vasthouden.",
+      "f1": "Mishu staart in de lens. Even vasthouden.",
       "f2": "De poot, het kopje, de rand. Slow motion.",
       "f3": "Ik aan het bureau, de kat op de plank achter me.",
       "f4": "Drie kopjes, timer in beeld.",
       "f5": "Close-up van de puzzelvoerbak.",
       "f6": "Wandeling over het toetsenbord, naar zwart.",
       "hi": "Hoi, ik ben badadib.",
-      "bye": "Miso zegt doei. Waarschijnlijk."
+      "bye": "Mishu zegt doei. Waarschijnlijk."
     },
     "mood": {
       "neon": "De neonreflecties, maar warmer",

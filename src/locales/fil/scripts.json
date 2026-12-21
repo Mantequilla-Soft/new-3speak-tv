@@ -376,7 +376,7 @@
       "hookVisual": "Close-up: nakatitig ang pusa sa camera, tapos itinutulak ang tasa palabas ng mesa.",
       "introTitle": "Intro",
       "introVisual": "Ako sa mesa, ang pusa sa estante sa likod ko.",
-      "introText": "Hi, ako si badadib. Ang bida ngayon ay si Miso, ang boss ng bahay na ito. Kinunan ko siya nang isang linggo para sagutin ang isang tanong: naiinip ba siya, gutom, o pasaway lang?",
+      "introText": "Hi, ako si badadib. Ang bida ngayon ay si Mishu, ang boss ng bahay na ito. Kinunan ko siya nang isang linggo para sagutin ang isang tanong: naiinip ba siya, gutom, o pasaway lang?",
       "cupsTitle": "Unang araw: ang cup test",
       "cupsVisual": "Wide shot ng mesa: tatlong tasa na magkakahanay, may timer sa screen.",
       "cupsText": "Tatlong tasa, isang camera, isang pusa. Lumabas ako ng kwarto nang sampung minuto. Apatnapung segundo lang tumagal ang unang tasa.",
@@ -390,14 +390,14 @@
       "ctaVisual": "Ako, hawak ang puzzle feeder sa harap ng camera.",
       "ctaText": "Ginagawa rin ba ito ng pusa mo? Sabihin sa comments kung ano ang madalas niyang ihulog, at i-follow ako para sa part two: ang keyboard.",
       "outroVisual": "Naglalakad ang pusa sa keyboard. Cut to black.",
-      "outroText": "Salamat sa panonood. Nagba-bye si Miso. Siguro."
+      "outroText": "Salamat sa panonood. Nagba-bye si Mishu. Siguro."
     },
     "shots": {
-      "s1": "Nakatitig si Miso sa lens",
+      "s1": "Nakatitig si Mishu sa lens",
       "s2": "Itinutulak ng paa ang tasa palabas ng gilid",
       "s3": "Ako na nagsasalita, ang pusa sa estante sa likod",
       "s4": "Tatlong tasa na magkakahanay, timer sa screen",
-      "s5": "Lumingon si Miso sa akin mula sa pinto",
+      "s5": "Lumingon si Mishu sa akin mula sa pinto",
       "s6": "Telepono na naka-speaker, mga notes ko",
       "s7": "Mga laruan sa buong alpombra",
       "s8": "Ilong at paa sa puzzle feeder",
@@ -412,14 +412,14 @@
       "living": "Sala"
     },
     "frames": {
-      "f1": "Nakatitig si Miso sa lens. Hintayin sandali.",
+      "f1": "Nakatitig si Mishu sa lens. Hintayin sandali.",
       "f2": "Ang paa, ang tasa, ang gilid. Slow motion.",
       "f3": "Ako sa mesa, ang pusa sa estante sa likod ko.",
       "f4": "Tatlong tasa, timer sa screen.",
       "f5": "Close-up ng puzzle feeder.",
       "f6": "Lakad sa keyboard, cut to black.",
       "hi": "Hi, ako si badadib.",
-      "bye": "Nagba-bye si Miso. Siguro."
+      "bye": "Nagba-bye si Mishu. Siguro."
     },
     "mood": {
       "neon": "Ang mga repleksyon ng neon, pero mas mainit",

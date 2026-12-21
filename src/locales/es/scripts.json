@@ -376,7 +376,7 @@
       "hookVisual": "Primer plano: la gata mira a la cámara y luego empuja una taza fuera del escritorio.",
       "introTitle": "Intro",
       "introVisual": "Yo en el escritorio, la gata en la estantería detrás de mí.",
-      "introText": "Hola, soy badadib. Hoy la estrella es Miso, que manda en esta casa. La grabé durante una semana para responder una pregunta: ¿está aburrida, tiene hambre o es una traviesa?",
+      "introText": "Hola, soy badadib. Hoy la estrella es Mishu, que manda en esta casa. La grabé durante una semana para responder una pregunta: ¿está aburrida, tiene hambre o es una traviesa?",
       "cupsTitle": "Día uno: la prueba de las tazas",
       "cupsVisual": "Plano general del escritorio: tres tazas en fila y un temporizador en pantalla.",
       "cupsText": "Tres tazas, una cámara, una gata. Salí de la habitación diez minutos. La primera taza duró cuarenta segundos.",
@@ -390,14 +390,14 @@
       "ctaVisual": "Yo sosteniendo el comedero de juego frente a la cámara.",
       "ctaText": "¿Tu gato también hace esto? Cuéntame en los comentarios qué es lo que más tira y sígueme para la segunda parte: el teclado.",
       "outroVisual": "La gata camina sobre el teclado. Corte a negro.",
-      "outroText": "Gracias por ver. Miso dice adiós. Probablemente."
+      "outroText": "Gracias por ver. Mishu dice adiós. Probablemente."
     },
     "shots": {
-      "s1": "Miso mira fijamente al objetivo",
+      "s1": "Mishu mira fijamente al objetivo",
       "s2": "La pata empuja la taza por el borde",
       "s3": "Yo hablando, la gata en la estantería detrás",
       "s4": "Tres tazas en fila, temporizador en pantalla",
-      "s5": "Miso me mira desde la puerta",
+      "s5": "Mishu me mira desde la puerta",
       "s6": "Teléfono en altavoz, mis notas",
       "s7": "Juguetes por toda la alfombra",
       "s8": "Nariz y pata en el comedero de juego",
@@ -412,14 +412,14 @@
       "living": "Sala de estar"
     },
     "frames": {
-      "f1": "Miso mira fijamente al objetivo. Mantener un momento.",
+      "f1": "Mishu mira fijamente al objetivo. Mantener un momento.",
       "f2": "La pata, la taza, el borde. Cámara lenta.",
       "f3": "Yo en el escritorio, la gata en la estantería detrás de mí.",
       "f4": "Tres tazas, temporizador en pantalla.",
       "f5": "Primer plano del comedero de juego.",
       "f6": "Paseo por el teclado, corte a negro.",
       "hi": "Hola, soy badadib.",
-      "bye": "Miso dice adiós. Probablemente."
+      "bye": "Mishu dice adiós. Probablemente."
     },
     "mood": {
       "neon": "Los reflejos de neón, pero más cálidos",

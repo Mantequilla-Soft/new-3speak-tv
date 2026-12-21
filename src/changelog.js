@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.322',
+    category: 'upload',
+    date: '2026-12-21',
+    summary: 'Scripts now explains itself: a guide on the Scripts page, a tour and an example plan show how to plan, share and film a video.',
+  },
+  {
     version: '2.0.321',
     category: 'live',
     date: '2026-12-21',

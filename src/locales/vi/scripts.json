@@ -376,7 +376,7 @@
       "hookVisual": "Cận cảnh: con mèo nhìn chằm chằm vào máy quay, rồi đẩy một cái cốc rơi khỏi bàn.",
       "introTitle": "Giới thiệu",
       "introVisual": "Tôi ngồi ở bàn, con mèo trên kệ phía sau.",
-      "introText": "Xin chào, tôi là badadib. Ngôi sao hôm nay là Miso, bà chủ của ngôi nhà này. Tôi đã quay cô ấy suốt một tuần để trả lời một câu hỏi: cô ấy chán, đói hay chỉ nghịch ngợm?",
+      "introText": "Xin chào, tôi là badadib. Ngôi sao hôm nay là Mishu, bà chủ của ngôi nhà này. Tôi đã quay cô ấy suốt một tuần để trả lời một câu hỏi: cô ấy chán, đói hay chỉ nghịch ngợm?",
       "cupsTitle": "Ngày một: thử nghiệm cái cốc",
       "cupsVisual": "Toàn cảnh chiếc bàn: ba cái cốc xếp hàng, đồng hồ hẹn giờ trên màn hình.",
       "cupsText": "Ba cái cốc, một máy quay, một con mèo. Tôi rời phòng mười phút. Cái cốc đầu tiên trụ được bốn mươi giây.",
@@ -390,14 +390,14 @@
       "ctaVisual": "Tôi giơ khay ăn đố mẹo trước máy quay.",
       "ctaText": "Mèo của bạn cũng vậy à? Hãy kể trong phần bình luận món nó hay làm rơi nhất, và theo dõi để xem phần hai: bàn phím.",
       "outroVisual": "Con mèo đi qua bàn phím. Cắt sang màn hình đen.",
-      "outroText": "Cảm ơn đã xem. Miso chào tạm biệt. Chắc vậy."
+      "outroText": "Cảm ơn đã xem. Mishu chào tạm biệt. Chắc vậy."
     },
     "shots": {
-      "s1": "Miso nhìn chằm chằm vào ống kính",
+      "s1": "Mishu nhìn chằm chằm vào ống kính",
       "s2": "Bàn chân đẩy cốc qua mép bàn",
       "s3": "Tôi đang nói, con mèo trên kệ phía sau",
       "s4": "Ba cái cốc xếp hàng, đồng hồ trên màn hình",
-      "s5": "Miso ngoái lại nhìn tôi qua cửa",
+      "s5": "Mishu ngoái lại nhìn tôi qua cửa",
       "s6": "Điện thoại bật loa, ghi chú của tôi",
       "s7": "Đồ chơi khắp tấm thảm",
       "s8": "Mũi và chân trong khay ăn đố mẹo",
@@ -412,14 +412,14 @@
       "living": "Phòng khách"
     },
     "frames": {
-      "f1": "Miso nhìn chằm chằm vào ống kính. Giữ một nhịp.",
+      "f1": "Mishu nhìn chằm chằm vào ống kính. Giữ một nhịp.",
       "f2": "Bàn chân, cái cốc, mép bàn. Quay chậm.",
       "f3": "Tôi ngồi ở bàn, con mèo trên kệ phía sau.",
       "f4": "Ba cái cốc, đồng hồ trên màn hình.",
       "f5": "Cận cảnh khay ăn đố mẹo.",
       "f6": "Dạo bước trên bàn phím, cắt sang màn hình đen.",
       "hi": "Xin chào, tôi là badadib.",
-      "bye": "Miso chào tạm biệt. Chắc vậy."
+      "bye": "Mishu chào tạm biệt. Chắc vậy."
     },
     "mood": {
       "neon": "Ánh phản chiếu neon, nhưng ấm hơn",

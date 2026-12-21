@@ -376,7 +376,7 @@
       "hookVisual": "Primo piano: la gatta fissa la telecamera, poi spinge una tazza giù dalla scrivania.",
       "introTitle": "Intro",
       "introVisual": "Io alla scrivania, la gatta sulla mensola dietro di me.",
-      "introText": "Ciao, sono badadib. Oggi la star è Miso, che comanda in questa casa. L'ho filmata per una settimana per rispondere a una domanda: è annoiata, affamata o solo dispettosa?",
+      "introText": "Ciao, sono badadib. Oggi la star è Mishu, che comanda in questa casa. L'ho filmata per una settimana per rispondere a una domanda: è annoiata, affamata o solo dispettosa?",
       "cupsTitle": "Primo giorno: il test delle tazze",
       "cupsVisual": "Campo largo della scrivania: tre tazze in fila, un timer sullo schermo.",
       "cupsText": "Tre tazze, una telecamera, una gatta. Ho lasciato la stanza per dieci minuti. La prima tazza è durata quaranta secondi.",
@@ -390,14 +390,14 @@
       "ctaVisual": "Io che mostro il gioco distributore alla telecamera.",
       "ctaText": "Anche il tuo gatto lo fa? Scrivimi nei commenti cosa butta giù più spesso, e seguimi per la seconda parte: la tastiera.",
       "outroVisual": "La gatta cammina sulla tastiera. Stacco sul nero.",
-      "outroText": "Grazie per la visione. Miso vi saluta. Probabilmente."
+      "outroText": "Grazie per la visione. Mishu vi saluta. Probabilmente."
     },
     "shots": {
-      "s1": "Miso fissa l'obiettivo",
+      "s1": "Mishu fissa l'obiettivo",
       "s2": "La zampa spinge la tazza oltre il bordo",
       "s3": "Io che parlo, la gatta sulla mensola dietro",
       "s4": "Tre tazze in fila, timer sullo schermo",
-      "s5": "Miso mi guarda dalla porta",
+      "s5": "Mishu mi guarda dalla porta",
       "s6": "Telefono in vivavoce, i miei appunti",
       "s7": "Giocattoli sparsi sul tappeto",
       "s8": "Naso e zampa nel gioco distributore",
@@ -412,14 +412,14 @@
       "living": "Soggiorno"
     },
     "frames": {
-      "f1": "Miso fissa l'obiettivo. Tenere un attimo.",
+      "f1": "Mishu fissa l'obiettivo. Tenere un attimo.",
       "f2": "La zampa, la tazza, il bordo. Rallentatore.",
       "f3": "Io alla scrivania, la gatta sulla mensola dietro di me.",
       "f4": "Tre tazze, timer sullo schermo.",
       "f5": "Primo piano del gioco distributore.",
       "f6": "Passeggiata sulla tastiera, stacco sul nero.",
       "hi": "Ciao, sono badadib.",
-      "bye": "Miso vi saluta. Probabilmente."
+      "bye": "Mishu vi saluta. Probabilmente."
     },
     "mood": {
       "neon": "I riflessi al neon, ma più caldi",

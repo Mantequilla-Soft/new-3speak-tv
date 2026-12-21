@@ -376,7 +376,7 @@
       "hookVisual": "Nahaufnahme: Die Katze starrt in die Kamera und schiebt dann eine Tasse vom Tisch.",
       "introTitle": "Intro",
       "introVisual": "Ich am Schreibtisch, die Katze hinter mir im Regal.",
-      "introText": "Hi, ich bin badadib. Heute ist Miso der Star, die hier im Haus das Sagen hat. Ich habe sie eine Woche lang gefilmt, um eine Frage zu klären: Ist sie gelangweilt, hungrig oder einfach frech?",
+      "introText": "Hi, ich bin badadib. Heute ist Mishu der Star, die hier im Haus das Sagen hat. Ich habe sie eine Woche lang gefilmt, um eine Frage zu klären: Ist sie gelangweilt, hungrig oder einfach frech?",
       "cupsTitle": "Tag eins: der Tassentest",
       "cupsVisual": "Totale vom Schreibtisch: drei Tassen in einer Reihe, ein Timer im Bild.",
       "cupsText": "Drei Tassen, eine Kamera, eine Katze. Ich war zehn Minuten aus dem Zimmer. Die erste Tasse hielt vierzig Sekunden.",
@@ -390,14 +390,14 @@
       "ctaVisual": "Ich halte das Futterspielzeug in die Kamera.",
       "ctaText": "Macht deine Katze das auch? Schreib mir in die Kommentare, was sie am liebsten runterwirft, und folge mir für Teil zwei: die Tastatur.",
       "outroVisual": "Die Katze läuft über die Tastatur. Schnitt auf Schwarz.",
-      "outroText": "Danke fürs Zuschauen. Miso sagt tschüss. Vermutlich."
+      "outroText": "Danke fürs Zuschauen. Mishu sagt tschüss. Vermutlich."
     },
     "shots": {
-      "s1": "Miso starrt ins Objektiv",
+      "s1": "Mishu starrt ins Objektiv",
       "s2": "Die Pfote schiebt die Tasse über die Kante",
       "s3": "Ich rede, die Katze im Regal hinter mir",
       "s4": "Drei Tassen in einer Reihe, Timer im Bild",
-      "s5": "Miso schaut durch die Tür zu mir zurück",
+      "s5": "Mishu schaut durch die Tür zu mir zurück",
       "s6": "Telefon auf Lautsprecher, meine Notizen",
       "s7": "Spielzeug überall auf dem Teppich",
       "s8": "Nase und Pfote im Futterspielzeug",
@@ -412,14 +412,14 @@
       "living": "Wohnzimmer"
     },
     "frames": {
-      "f1": "Miso starrt ins Objektiv. Kurz halten.",
+      "f1": "Mishu starrt ins Objektiv. Kurz halten.",
       "f2": "Die Pfote, die Tasse, die Kante. Zeitlupe.",
       "f3": "Ich am Schreibtisch, die Katze hinter mir im Regal.",
       "f4": "Drei Tassen, Timer im Bild.",
       "f5": "Nahaufnahme vom Futterspielzeug.",
       "f6": "Spaziergang über die Tastatur, Schnitt auf Schwarz.",
       "hi": "Hi, ich bin badadib.",
-      "bye": "Miso sagt tschüss. Vermutlich."
+      "bye": "Mishu sagt tschüss. Vermutlich."
     },
     "mood": {
       "neon": "Die Neon-Spiegelungen, aber wärmer",

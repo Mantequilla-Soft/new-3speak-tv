@@ -541,7 +541,7 @@
       "hookVisual": "Close-up: the cat stares at the camera, then pushes a cup off the desk.",
       "introTitle": "Intro",
       "introVisual": "Me at the desk, the cat on the shelf behind me.",
-      "introText": "Hi, I am badadib. Today the star is Miso, who runs this house. I filmed her for a week to answer one question: is she bored, hungry or just a menace?",
+      "introText": "Hi, I am badadib. Today the star is Mishu, who runs this house. I filmed her for a week to answer one question: is she bored, hungry or just a menace?",
       "cupsTitle": "Day one: the cup test",
       "cupsVisual": "Wide shot of the desk: three cups in a row, a timer on screen.",
       "cupsText": "Three cups, one camera, one cat. I left the room for ten minutes. The first cup lasted forty seconds.",
@@ -555,14 +555,14 @@
       "ctaVisual": "Me holding the puzzle feeder up to the camera.",
       "ctaText": "Does your cat do this too? Tell me in the comments what they knock over most, and follow for part two: the keyboard.",
       "outroVisual": "The cat walks across the keyboard. Cut to black.",
-      "outroText": "Thanks for watching. Miso says bye. Probably."
+      "outroText": "Thanks for watching. Mishu says bye. Probably."
     },
     "shots": {
-      "s1": "Miso stares into the lens",
+      "s1": "Mishu stares into the lens",
       "s2": "The paw pushes the cup over the edge",
       "s3": "Me talking, the cat on the shelf behind",
       "s4": "Three cups in a row, timer on screen",
-      "s5": "Miso looks back at me through the door",
+      "s5": "Mishu looks back at me through the door",
       "s6": "Phone on speaker, my notes",
       "s7": "Toys all over the rug",
       "s8": "Nose and paw in the puzzle feeder",
@@ -577,14 +577,14 @@
       "living": "Living room"
     },
     "frames": {
-      "f1": "Miso stares into the lens. Hold for a beat.",
+      "f1": "Mishu stares into the lens. Hold for a beat.",
       "f2": "The paw, the cup, the edge. Slow motion.",
       "f3": "Me at the desk, the cat on the shelf behind me.",
       "f4": "Three cups, timer on screen.",
       "f5": "Close-up of the puzzle feeder.",
       "f6": "Keyboard walk, cut to black.",
       "hi": "Hi, I am badadib.",
-      "bye": "Miso says bye. Probably."
+      "bye": "Mishu says bye. Probably."
     },
     "mood": {
       "neon": "The neon reflections, but warmer",

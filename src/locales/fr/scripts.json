@@ -376,7 +376,7 @@
       "hookVisual": "Gros plan : le chat fixe la caméra, puis pousse une tasse du bureau.",
       "introTitle": "Intro",
       "introVisual": "Moi au bureau, le chat sur l'étagère derrière moi.",
-      "introText": "Salut, je suis badadib. Aujourd'hui, la star, c'est Miso, le vrai chef de la maison. Je l'ai filmé pendant une semaine pour répondre à une question : est-ce qu'il s'ennuie, a faim ou fait juste des bêtises ?",
+      "introText": "Salut, je suis badadib. Aujourd'hui, la star, c'est Mishu, le vrai chef de la maison. Je l'ai filmé pendant une semaine pour répondre à une question : est-ce qu'il s'ennuie, a faim ou fait juste des bêtises ?",
       "cupsTitle": "Jour un : le test des tasses",
       "cupsVisual": "Plan large du bureau : trois tasses alignées, un minuteur à l'écran.",
       "cupsText": "Trois tasses, une caméra, un chat. J'ai quitté la pièce dix minutes. La première tasse a tenu quarante secondes.",
@@ -390,14 +390,14 @@
       "ctaVisual": "Je montre le jouet distributeur à la caméra.",
       "ctaText": "Votre chat fait ça aussi ? Dites-moi en commentaire ce qu'il fait tomber le plus, et abonnez-vous pour la deuxième partie : le clavier.",
       "outroVisual": "Le chat marche sur le clavier. Coupe au noir.",
-      "outroText": "Merci d'avoir regardé. Miso vous dit au revoir. Probablement."
+      "outroText": "Merci d'avoir regardé. Mishu vous dit au revoir. Probablement."
     },
     "shots": {
-      "s1": "Miso fixe l'objectif",
+      "s1": "Mishu fixe l'objectif",
       "s2": "La patte pousse la tasse par-dessus le bord",
       "s3": "Je parle, le chat sur l'étagère derrière",
       "s4": "Trois tasses alignées, minuteur à l'écran",
-      "s5": "Miso me regarde depuis la porte",
+      "s5": "Mishu me regarde depuis la porte",
       "s6": "Téléphone sur haut-parleur, mes notes",
       "s7": "Des jouets partout sur le tapis",
       "s8": "Nez et patte dans le jouet distributeur",
@@ -412,14 +412,14 @@
       "living": "Salon"
     },
     "frames": {
-      "f1": "Miso fixe l'objectif. Tenir un instant.",
+      "f1": "Mishu fixe l'objectif. Tenir un instant.",
       "f2": "La patte, la tasse, le bord. Ralenti.",
       "f3": "Moi au bureau, le chat sur l'étagère derrière moi.",
       "f4": "Trois tasses, minuteur à l'écran.",
       "f5": "Gros plan sur le jouet distributeur.",
       "f6": "Promenade sur le clavier, coupe au noir.",
       "hi": "Salut, je suis badadib.",
-      "bye": "Miso vous dit au revoir. Probablement."
+      "bye": "Mishu vous dit au revoir. Probablement."
     },
     "mood": {
       "neon": "Les reflets néon, mais plus chauds",

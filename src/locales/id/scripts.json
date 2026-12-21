@@ -376,7 +376,7 @@
       "hookVisual": "Close-up: kucing menatap kamera, lalu mendorong cangkir dari meja.",
       "introTitle": "Intro",
       "introVisual": "Aku di meja, kucing di rak di belakangku.",
-      "introText": "Hai, aku badadib. Bintang hari ini adalah Miso, yang berkuasa di rumah ini. Aku merekamnya selama seminggu untuk menjawab satu pertanyaan: apakah dia bosan, lapar, atau memang nakal?",
+      "introText": "Hai, aku badadib. Bintang hari ini adalah Mishu, yang berkuasa di rumah ini. Aku merekamnya selama seminggu untuk menjawab satu pertanyaan: apakah dia bosan, lapar, atau memang nakal?",
       "cupsTitle": "Hari pertama: tes cangkir",
       "cupsVisual": "Wide shot meja: tiga cangkir berjajar, timer di layar.",
       "cupsText": "Tiga cangkir, satu kamera, satu kucing. Aku keluar kamar selama sepuluh menit. Cangkir pertama bertahan empat puluh detik.",
@@ -390,14 +390,14 @@
       "ctaVisual": "Aku memegang puzzle feeder ke arah kamera.",
       "ctaText": "Kucingmu juga begini? Ceritakan di komentar barang apa yang paling sering dia jatuhkan, dan ikuti aku untuk bagian kedua: keyboard.",
       "outroVisual": "Kucing berjalan di atas keyboard. Potong ke hitam.",
-      "outroText": "Terima kasih sudah menonton. Miso bilang dadah. Mungkin."
+      "outroText": "Terima kasih sudah menonton. Mishu bilang dadah. Mungkin."
     },
     "shots": {
-      "s1": "Miso menatap lensa",
+      "s1": "Mishu menatap lensa",
       "s2": "Kaki kucing mendorong cangkir melewati tepi",
       "s3": "Aku bicara, kucing di rak di belakang",
       "s4": "Tiga cangkir berjajar, timer di layar",
-      "s5": "Miso menoleh ke arahku dari pintu",
+      "s5": "Mishu menoleh ke arahku dari pintu",
       "s6": "Telepon di speaker, catatanku",
       "s7": "Mainan di seluruh karpet",
       "s8": "Hidung dan kaki di puzzle feeder",
@@ -412,14 +412,14 @@
       "living": "Ruang tamu"
     },
     "frames": {
-      "f1": "Miso menatap lensa. Tahan sebentar.",
+      "f1": "Mishu menatap lensa. Tahan sebentar.",
       "f2": "Kaki, cangkir, tepi meja. Gerak lambat.",
       "f3": "Aku di meja, kucing di rak di belakangku.",
       "f4": "Tiga cangkir, timer di layar.",
       "f5": "Close-up puzzle feeder.",
       "f6": "Jalan-jalan di keyboard, potong ke hitam.",
       "hi": "Hai, aku badadib.",
-      "bye": "Miso bilang dadah. Mungkin."
+      "bye": "Mishu bilang dadah. Mungkin."
     },
     "mood": {
       "neon": "Pantulan neonnya, tapi lebih hangat",

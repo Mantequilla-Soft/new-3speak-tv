@@ -376,7 +376,7 @@
       "hookVisual": "Yakın plan: kedi kameraya bakıyor, sonra bir bardağı masadan itiyor.",
       "introTitle": "Giriş",
       "introVisual": "Ben masada, kedi arkamdaki rafta.",
-      "introText": "Merhaba, ben badadib. Bugünün yıldızı bu evin patronu Miso. Tek bir soruyu cevaplamak için onu bir hafta boyunca çektim: sıkılıyor mu, aç mı, yoksa sadece yaramaz mı?",
+      "introText": "Merhaba, ben badadib. Bugünün yıldızı bu evin patronu Mishu. Tek bir soruyu cevaplamak için onu bir hafta boyunca çektim: sıkılıyor mu, aç mı, yoksa sadece yaramaz mı?",
       "cupsTitle": "Birinci gün: bardak testi",
       "cupsVisual": "Masanın geniş planı: yan yana üç bardak, ekranda bir zamanlayıcı.",
       "cupsText": "Üç bardak, bir kamera, bir kedi. On dakikalığına odadan çıktım. İlk bardak kırk saniye dayandı.",
@@ -390,14 +390,14 @@
       "ctaVisual": "Bulmaca mama kabını kameraya tutuyorum.",
       "ctaText": "Senin kedin de bunu yapıyor mu? En çok neyi düşürdüğünü yorumlarda yaz ve ikinci bölüm için takip et: klavye.",
       "outroVisual": "Kedi klavyenin üstünden yürüyor. Siyaha kesme.",
-      "outroText": "İzlediğin için teşekkürler. Miso hoşça kal diyor. Muhtemelen."
+      "outroText": "İzlediğin için teşekkürler. Mishu hoşça kal diyor. Muhtemelen."
     },
     "shots": {
-      "s1": "Miso objektife bakıyor",
+      "s1": "Mishu objektife bakıyor",
       "s2": "Pati bardağı kenardan itiyor",
       "s3": "Ben konuşuyorum, kedi arkadaki rafta",
       "s4": "Yan yana üç bardak, ekranda zamanlayıcı",
-      "s5": "Miso kapıdan bana dönüp bakıyor",
+      "s5": "Mishu kapıdan bana dönüp bakıyor",
       "s6": "Hoparlörde telefon, notlarım",
       "s7": "Halının her yerinde oyuncaklar",
       "s8": "Bulmaca mama kabında burun ve pati",
@@ -412,14 +412,14 @@
       "living": "Oturma odası"
     },
     "frames": {
-      "f1": "Miso objektife bakıyor. Bir an bekle.",
+      "f1": "Mishu objektife bakıyor. Bir an bekle.",
       "f2": "Pati, bardak, kenar. Ağır çekim.",
       "f3": "Ben masada, kedi arkamdaki rafta.",
       "f4": "Üç bardak, ekranda zamanlayıcı.",
       "f5": "Bulmaca mama kabına yakın plan.",
       "f6": "Klavyede yürüyüş, siyaha kesme.",
       "hi": "Merhaba, ben badadib.",
-      "bye": "Miso hoşça kal diyor. Muhtemelen."
+      "bye": "Mishu hoşça kal diyor. Muhtemelen."
     },
     "mood": {
       "neon": "Neon yansımalar, ama daha sıcak",

@@ -376,7 +376,7 @@
       "hookVisual": "Close: a gata encara a câmera e depois empurra uma xícara para fora da mesa.",
       "introTitle": "Introdução",
       "introVisual": "Eu na mesa, a gata na prateleira atrás de mim.",
-      "introText": "Oi, eu sou badadib. Hoje a estrela é a Miso, que manda nesta casa. Filmei a Miso por uma semana para responder a uma pergunta: ela está entediada, com fome ou só é arteira?",
+      "introText": "Oi, eu sou badadib. Hoje a estrela é a Mishu, que manda nesta casa. Filmei a Mishu por uma semana para responder a uma pergunta: ela está entediada, com fome ou só é arteira?",
       "cupsTitle": "Dia um: o teste das xícaras",
       "cupsVisual": "Plano aberto da mesa: três xícaras em fila, um cronômetro na tela.",
       "cupsText": "Três xícaras, uma câmera, uma gata. Saí do quarto por dez minutos. A primeira xícara durou quarenta segundos.",
@@ -390,14 +390,14 @@
       "ctaVisual": "Eu segurando o comedouro interativo para a câmera.",
       "ctaText": "Seu gato também faz isso? Conte nos comentários o que ele mais derruba e me siga para a parte dois: o teclado.",
       "outroVisual": "A gata anda sobre o teclado. Corta para o preto.",
-      "outroText": "Valeu por assistir. A Miso manda tchau. Provavelmente."
+      "outroText": "Valeu por assistir. A Mishu manda tchau. Provavelmente."
     },
     "shots": {
-      "s1": "Miso encara a lente",
+      "s1": "Mishu encara a lente",
       "s2": "A pata empurra a xícara pela borda",
       "s3": "Eu falando, a gata na prateleira atrás",
       "s4": "Três xícaras em fila, cronômetro na tela",
-      "s5": "Miso olha para mim da porta",
+      "s5": "Mishu olha para mim da porta",
       "s6": "Telefone no viva-voz, minhas anotações",
       "s7": "Brinquedos espalhados pelo tapete",
       "s8": "Nariz e pata no comedouro interativo",
@@ -412,14 +412,14 @@
       "living": "Sala de estar"
     },
     "frames": {
-      "f1": "Miso encara a lente. Segurar um instante.",
+      "f1": "Mishu encara a lente. Segurar um instante.",
       "f2": "A pata, a xícara, a borda. Câmera lenta.",
       "f3": "Eu na mesa, a gata na prateleira atrás de mim.",
       "f4": "Três xícaras, cronômetro na tela.",
       "f5": "Close no comedouro interativo.",
       "f6": "Passeio pelo teclado, corta para o preto.",
       "hi": "Oi, eu sou badadib.",
-      "bye": "A Miso manda tchau. Provavelmente."
+      "bye": "A Mishu manda tchau. Provavelmente."
     },
     "mood": {
       "neon": "Os reflexos de neon, mas mais quentes",

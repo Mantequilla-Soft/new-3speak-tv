@@ -376,7 +376,7 @@
       "hookVisual": "Zbliżenie: kot wpatruje się w kamerę, a potem zrzuca kubek z biurka.",
       "introTitle": "Wstęp",
       "introVisual": "Ja przy biurku, kot na półce za mną.",
-      "introText": "Cześć, tu badadib. Dziś gwiazdą jest Miso, który rządzi tym domem. Przez tydzień był przed kamerą, żeby odpowiedzieć na jedno pytanie: nudzi się, jest głodny, czy po prostu psoci?",
+      "introText": "Cześć, tu badadib. Dziś gwiazdą jest Mishu, który rządzi tym domem. Przez tydzień był przed kamerą, żeby odpowiedzieć na jedno pytanie: nudzi się, jest głodny, czy po prostu psoci?",
       "cupsTitle": "Dzień pierwszy: test kubków",
       "cupsVisual": "Plan ogólny biurka: trzy kubki w rzędzie, minutnik na ekranie.",
       "cupsText": "Trzy kubki, jedna kamera, jeden kot. Dziesięć minut poza pokojem. Pierwszy kubek przetrwał czterdzieści sekund.",
@@ -390,14 +390,14 @@
       "ctaVisual": "Ja z zabawką na karmę przed kamerą.",
       "ctaText": "Twój kot też tak robi? Napisz w komentarzu, co zrzuca najczęściej, i obserwuj, żeby nie przegapić części drugiej: klawiatury.",
       "outroVisual": "Kot idzie po klawiaturze. Cięcie do czerni.",
-      "outroText": "Dzięki za oglądanie. Miso mówi pa. Chyba."
+      "outroText": "Dzięki za oglądanie. Mishu mówi pa. Chyba."
     },
     "shots": {
-      "s1": "Miso wpatruje się w obiektyw",
+      "s1": "Mishu wpatruje się w obiektyw",
       "s2": "Łapa spycha kubek za krawędź",
       "s3": "Ja mówię, kot na półce za mną",
       "s4": "Trzy kubki w rzędzie, minutnik na ekranie",
-      "s5": "Miso ogląda się na mnie przez drzwi",
+      "s5": "Mishu ogląda się na mnie przez drzwi",
       "s6": "Telefon na głośniku, moje notatki",
       "s7": "Zabawki na całym dywanie",
       "s8": "Nos i łapa w zabawce na karmę",
@@ -412,14 +412,14 @@
       "living": "Salon"
     },
     "frames": {
-      "f1": "Miso wpatruje się w obiektyw. Chwila pauzy.",
+      "f1": "Mishu wpatruje się w obiektyw. Chwila pauzy.",
       "f2": "Łapa, kubek, krawędź. Zwolnione tempo.",
       "f3": "Ja przy biurku, kot na półce za mną.",
       "f4": "Trzy kubki, minutnik na ekranie.",
       "f5": "Zbliżenie na zabawkę na karmę.",
       "f6": "Spacer po klawiaturze, cięcie do czerni.",
       "hi": "Cześć, tu badadib.",
-      "bye": "Miso mówi pa. Chyba."
+      "bye": "Mishu mówi pa. Chyba."
     },
     "mood": {
       "neon": "Neonowe odbicia, ale cieplejsze",
