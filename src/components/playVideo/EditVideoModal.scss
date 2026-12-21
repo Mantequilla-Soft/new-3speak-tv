@@ -201,6 +201,14 @@
   .material-symbols-rounded { color: var(--cyan); }
 }
 
+// One sentence beside its icon (a video with no Hive post): kept on one row.
+.evm-note.is-sentence {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+
+  .material-symbols-rounded { flex: none; margin-top: 1px; }
+}
+
 .evm-linkbtn {
   border: 0;
   padding: 0;

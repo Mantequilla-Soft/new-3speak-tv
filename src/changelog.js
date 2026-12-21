@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.321',
+    category: 'live',
+    date: '2026-12-21',
+    summary: 'Stream recordings with no Hive post can now be unlisted: in Studio (/draft), press Edit and choose Unlisted.',
+  },
+  {
     version: '2.0.320',
     category: 'home',
     date: '2026-12-21',

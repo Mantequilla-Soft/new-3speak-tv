@@ -173,6 +173,7 @@
   "edit": {
     "title": "Video bewerken",
     "loading": "Huidige post laden…",
+    "noHivePost": "Deze video heeft geen Hive-post, dus hier kun je alleen de zichtbaarheid wijzigen.",
     "videoFile": "Videobestand",
     "replaceVideo": "Video vervangen",
     "replaceHint": "Vervangt het videobestand van deze post. Al het andere blijft zoals het is: de post houdt zijn likes, uitbetaling, reacties, uploaddatum en zijn plek op je profiel. Laat dit met rust om de huidige video te houden.",

@@ -175,6 +175,7 @@
   "edit": {
     "title": "Modifica video",
     "loading": "Caricamento del post attuale…",
+    "noHivePost": "Questo video non ha un post su Hive, quindi qui si può cambiare solo la sua visibilità.",
     "videoFile": "File video",
     "replaceVideo": "Sostituisci video",
     "replaceHint": "Sostituisce il file video di questo post. Tutto il resto rimane com'è: il post mantiene i like, i guadagni, i commenti, la data di caricamento e la sua posizione nel tuo profilo. Lascia stare per mantenere il video attuale.",

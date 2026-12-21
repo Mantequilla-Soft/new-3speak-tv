@@ -173,6 +173,7 @@
   "edit": {
     "title": "Edit video",
     "loading": "Loading current post…",
+    "noHivePost": "This video has no Hive post, so only its visibility can be changed here.",
     "videoFile": "Video file",
     "replaceVideo": "Replace video",
     "replaceHint": "Swaps the video file on this post. Everything else stays as it is: the post keeps its likes, payout, comments, upload date and its place in your profile. Leave this alone to keep the current video.",

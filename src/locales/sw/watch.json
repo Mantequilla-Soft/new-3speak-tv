@@ -173,6 +173,7 @@
   "edit": {
     "title": "Hariri video",
     "loading": "Inapakia chapisho la sasa…",
+    "noHivePost": "Video hii haina chapisho kwenye Hive, kwa hivyo hapa unaweza kubadilisha mwonekano wake tu.",
     "videoFile": "Faili ya video",
     "replaceVideo": "Badilisha video",
     "replaceHint": "Inabadilisha faili ya video kwenye chapisho hili. Kila kitu kingine kinabaki kama kilivyo: chapisho linabaki na kura zake, malipo, maoni, tarehe ya upakiaji na nafasi yake kwenye wasifu wako. Usiguse hapa ili kubaki na video ya sasa.",

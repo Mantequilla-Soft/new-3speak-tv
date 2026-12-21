@@ -173,6 +173,7 @@
   "edit": {
     "title": "Video bearbeiten",
     "loading": "Aktueller Post wird geladen…",
+    "noHivePost": "Zu diesem Video gibt es keinen Hive-Post, daher lässt sich hier nur die Sichtbarkeit ändern.",
     "videoFile": "Videodatei",
     "replaceVideo": "Video ersetzen",
     "replaceHint": "Tauscht die Videodatei in diesem Post aus. Alles andere bleibt, wie es ist: Der Post behält seine Likes, Auszahlung, Kommentare, sein Upload-Datum und seinen Platz in deinem Profil. Lass das hier unverändert, um das aktuelle Video zu behalten.",

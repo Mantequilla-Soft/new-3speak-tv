@@ -177,6 +177,7 @@
   "edit": {
     "title": "Edytuj film",
     "loading": "Wczytywanie obecnego posta…",
+    "noHivePost": "Ten film nie ma posta na Hive, więc tutaj można zmienić tylko jego widoczność.",
     "videoFile": "Plik wideo",
     "replaceVideo": "Zastąp film",
     "replaceHint": "Podmienia plik wideo w tym poście. Wszystko inne zostaje bez zmian: post zachowuje polubienia, wypłatę, komentarze, datę przesłania i miejsce na twoim profilu. Nie ruszaj tego, aby zachować obecny film.",

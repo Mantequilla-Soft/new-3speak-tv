@@ -173,6 +173,7 @@
   "edit": {
     "title": "Videoyu düzenle",
     "loading": "Mevcut gönderi yükleniyor…",
+    "noHivePost": "Bu videonun Hive'da gönderisi yok, bu yüzden burada yalnızca görünürlüğü değiştirilebilir.",
     "videoFile": "Video dosyası",
     "replaceVideo": "Videoyu değiştir",
     "replaceHint": "Bu gönderideki video dosyasını değiştirir. Diğer her şey olduğu gibi kalır: gönderi beğenilerini, ödemesini, yorumlarını, yükleme tarihini ve profilindeki yerini korur. Mevcut videoyu korumak için buna dokunma.",

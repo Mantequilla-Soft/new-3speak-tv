@@ -175,6 +175,7 @@
   "edit": {
     "title": "Modifier la vidéo",
     "loading": "Chargement de la publication…",
+    "noHivePost": "Cette vidéo n'a pas de publication sur Hive : seule sa visibilité peut être modifiée ici.",
     "videoFile": "Fichier vidéo",
     "replaceVideo": "Remplacer la vidéo",
     "replaceHint": "Remplace le fichier vidéo de cette publication. Tout le reste est conservé : la publication garde ses votes, ses gains, ses commentaires, sa date de mise en ligne et sa place sur votre profil. Ne touchez à rien pour garder la vidéo actuelle.",
