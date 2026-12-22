@@ -8,7 +8,7 @@ vi.mock('axios', () => ({ default: h.axios }))
 vi.mock('../../../src/utils/hiveNode', () => ({ getHiveUrl: () => 'https://hive.example' }))
 vi.mock('../../../src/utils/config', () => ({ CHECKER_URL: 'https://checker.example' }))
 
-import { postSummary, fetchVideosForPlaylist } from '../../../src/utils/playlistVideos.js'
+import { postSummary, fetchVideosForPlaylist, playlistItemTitle } from '../../../src/utils/playlistVideos.js'
 
 describe('postSummary', () => {
   it.each([
@@ -28,10 +28,36 @@ describe('postSummary', () => {
   })
 })
 
+describe('playlistItemTitle', () => {
+  // Shorts and snaps are Hive replies: their own title is empty, and the
+  // creator's title is the `## Title` first line the edit dialog writes.
+  const snap = '## FIT - U Jee\n\n#nowplaying #music   \nhttps://play.3speak.tv/embed?v=seckorama/pvbd4hqb'
+
+  it.each([
+    ['a video keeps its own Hive title', { title: 'Video', body: '## Not this' }, 'Video'],
+    ['a snap uses its ## heading', { title: '', body: snap }, 'FIT - U Jee'],
+    ['a short without a heading gets its caption, tags kept, the player link gone',
+      { title: '', body: '#nowplaying #music\nhttps://play.3speak.tv/embed?v=a/b' }, '#nowplaying #music'],
+    ['a creator\'s own ### line is caption, not our heading', { title: '', body: '### Big news\nmore' }, 'Big news more'],
+    ['links keep their text, images go', { title: ' ', body: 'See ![x](https://img/x.png) [the band](https://x.example)' }, 'See the band'],
+    ['nothing at all', { title: '', body: '' }, ''],
+    ['no post', undefined, ''],
+  ])('%s', (_name, post, out) => {
+    expect(playlistItemTitle(post)).toBe(out)
+  })
+
+  it('caps a long caption like a short title', () => {
+    const out = playlistItemTitle({ title: '', body: 'word '.repeat(60) })
+    expect(out.length).toBeLessThanOrEqual(100)
+    expect(out.endsWith('…')).toBe(true)
+  })
+})
+
 describe('fetchVideosForPlaylist', () => {
   const posts = {
     'alice/v1': { author: 'alice', permlink: 'v1', title: 'Video', created: '2026-01-01', body: 'Hi', json_metadata: JSON.stringify({ image: ['https://img/1.png'], video: { info: { duration: 61 } } }) },
     'bob/ep1': { author: 'bob', permlink: 'ep1', title: 'Pod', created: '2026-01-02', body: 'Notes here\nhttps://audio.3speak.tv/play?a=aud1', json_metadata: { image: [] }, parent_author: '', parent_permlink: 'hive-1' },
+    'cara/snap1': { author: 'cara', permlink: 'snap1', title: '', created: '2026-01-03', body: '## Live at the fest\n\n#music\nhttps://play.3speak.tv/embed?v=cara/x', json_metadata: JSON.stringify({ image: ['https://img/3.png'] }), parent_author: 'peak.snaps', parent_permlink: 'snap-container-1' },
   }
 
   beforeEach(() => {
@@ -74,6 +100,12 @@ describe('fetchVideosForPlaylist', () => {
     const a = await fetchVideosForPlaylist([{ author: 'bob', permlink: 'ep1', position: 0 }])
     const b = await fetchVideosForPlaylist([{ author: 'bob', permlink: 'ep1', position: 0 }])
     for (const [ep] of [a, b]) expect(ep).toMatchObject({ isAudio: false, audioPermlink: 'aud1', audioDoc: null, summary: '' })
+  })
+
+  it('names a snap in the playlist by its ## heading', async () => {
+    const [v] = await fetchVideosForPlaylist([{ author: 'cara', permlink: 'snap1', position: 1 }])
+    expect(v.title).toBe('Live at the fest')
+    expect(v.images.thumbnail).toBe('https://img/3.png')
   })
 
   it('drops items that were deleted or failed to load, and survives broken metadata', async () => {

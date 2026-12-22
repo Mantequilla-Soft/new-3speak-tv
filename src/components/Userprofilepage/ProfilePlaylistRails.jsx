@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 import { getHiveUrl } from '../../utils/hiveNode';
+import { playlistItemTitle } from '../../utils/playlistVideos';
 import Card3 from '../Cards/Card3';
 import { isShowablePlaylist } from '../../lib/profileLayout';
 import { useTranslation } from 'react-i18next';
@@ -61,7 +62,7 @@ async function fetchPlaylistVideos(items, cap = ITEM_CAP) {
       return {
         author: post.author,
         permlink: post.permlink,
-        title: post.title,
+        title: playlistItemTitle(post),
         created_at: post.created,
         images: { thumbnail: meta.image?.[0] || null },
         duration: meta.video?.info?.duration || 0,

@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.329',
+    category: 'playlists',
+    date: '2026-12-22',
+    summary: 'Shorts and snaps in playlists now show their titles, on the playlist page and in the playlist rows on profiles.',
+  },
+  {
     version: '2.0.328',
     category: 'account',
     date: '2026-12-21',
