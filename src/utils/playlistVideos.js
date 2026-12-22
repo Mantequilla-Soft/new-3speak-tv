@@ -1,6 +1,37 @@
 import axios from 'axios';
 import { getHiveUrl } from './hiveNode';
 import { CHECKER_URL } from './config';
+import { shortHeading, SHORT_TITLE_MAX } from './shortTitle';
+
+// A reply's caption as one line of title: links keep their text, bare URLs
+// (the player embed a snap carries) and images go, a `#tag` stays a tag.
+function captionTitle(body) {
+  const text = String(body || '')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/<img[^>]*>/gi, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/https?:\/\/\S+/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/^\s*(?:#{1,6}\s+|>\s*)/gm, '')
+    .replace(/\*\*|__|`/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return text.length > SHORT_TITLE_MAX ? `${text.slice(0, SHORT_TITLE_MAX - 1).trimEnd()}…` : text;
+}
+
+/**
+ * A playlist item's title. A video post carries its own Hive title. A short or a
+ * snap is a Hive REPLY, whose title is empty: the uploader and the edit dialog
+ * write the creator's title as a `## Title` first line instead
+ * (utils/shortTitle.js), so read that, and a reply without one gets its caption,
+ * the same as on the watch page and in the feeds. Reading only `post.title` left
+ * every short in a playlist without a name.
+ */
+export function playlistItemTitle(post) {
+  const own = String(post?.title || '').trim();
+  if (own) return own;
+  return shortHeading(post?.body) || captionTitle(post?.body);
+}
 
 /**
  * A post body as one line of plain show notes for an episode tile: no images,
@@ -86,7 +117,7 @@ export async function fetchVideosForPlaylist(items) {
       return {
         author: post.author,
         permlink: post.permlink,
-        title: post.title,
+        title: playlistItemTitle(post),
         summary: audioDoc ? postSummary(post.body) : '',
         created_at: post.created,
         images: { thumbnail },
