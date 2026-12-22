@@ -404,7 +404,9 @@ function Wallet() {
                   helping other creators). Both are the signed-in account's own. */}
               {own && (
                 <div className="wallet-v2__quests-row">
-                  {pointsInfo && <div className="wallet-v2__quests"><PointsQuests user={user} /></div>}
+                  {/* Held (a skeleton) while the points are still being read, so the
+                      helper score does not take the whole row for a moment. */}
+                  {(pointsInfo || pointsLoading) && <div className="wallet-v2__quests"><PointsQuests user={user} pending={!pointsInfo} /></div>}
                   <HelperScoreCard user={user} />
                 </div>
               )}

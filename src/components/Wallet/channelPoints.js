@@ -284,8 +284,10 @@ async function fetchPointsJson(path, signal) {
  */
 const asIs = (b) => b;
 
-// `select` must be stable (a module-level function).
-function usePointsJson(path, select = asIs, attempt = 0) {
+// `select` must be stable (a module-level function). `loading` is true until the
+// first read of `path` has finished, whatever it found, so a card can hold its
+// place meanwhile and still go away when there turns out to be nothing.
+function usePointsJsonStatus(path, select = asIs, attempt = 0) {
   const [state, setState] = useState({ path: null, data: null });
   useEffect(() => {
     if (!path) return undefined;
@@ -296,7 +298,12 @@ function usePointsJson(path, select = asIs, attempt = 0) {
     });
     return () => { gone = true; };
   }, [path, select, attempt]);
-  return path && state.path === path ? state.data : null;
+  const read = !!path && state.path === path;
+  return { data: read ? state.data : null, loading: !!path && !read };
+}
+
+function usePointsJson(path, select = asIs, attempt = 0) {
+  return usePointsJsonStatus(path, select, attempt).data;
 }
 
 /**
@@ -354,12 +361,13 @@ export function readPointsQuests(body) {
 }
 
 /**
- * `user`'s weekly quests (checker GET /points/quests?user=):
- * { week, quests: [{ id, kind, target, progress, done, points, titleKey }] },
- * or null while loading, for nobody and without the route.
+ * `user`'s weekly quests (checker GET /points/quests?user=): `{ data, loading }`,
+ * `data` = { week, quests: [{ id, kind, target, progress, done, points, titleKey }] },
+ * or null while loading, for nobody and without the route. `loading` is true
+ * until the first answer (or failure) is in.
  */
-export function usePointsQuests(user) {
-  return usePointsJson(user ? `/points/quests?user=${encodeURIComponent(user)}` : null, readPointsQuests);
+export function usePointsQuestsStatus(user) {
+  return usePointsJsonStatus(user ? `/points/quests?user=${encodeURIComponent(user)}` : null, readPointsQuests);
 }
 
 /** `{ per24h, maxDays }` from a /points/promote/quote body when promoting with points is on, else null. */

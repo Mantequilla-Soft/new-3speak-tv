@@ -2,7 +2,8 @@
 // The weekly quests in the wallet (components/Wallet/PointsQuests.jsx): the
 // signed-in account's quests from GET /points/quests?user=, a progress bar
 // each, a done state with the points, an unknown title key read as a generic
-// "Weekly quest", and nothing at all when the route is missing or fails.
+// "Weekly quest", a same-size skeleton while they load (or while the wallet still
+// reads the points), and nothing at all when the route is missing or fails.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import { renderWithProviders } from './_render.jsx'
@@ -32,9 +33,10 @@ afterEach(() => vi.unstubAllGlobals())
 describe('weekly quests', () => {
   it('shows each quest with its progress, done state and points', async () => {
     renderWithProviders(<PointsQuests user="badadib" />)
-    expect(await screen.findByText('Weekly quests')).toBeInTheDocument()
+    // The skeleton carries the heading too, so wait for a quest first.
+    expect(await screen.findByText('Watch 3 videos to the end')).toBeInTheDocument()
+    expect(screen.getByText('Weekly quests')).toBeInTheDocument()
     expect(calls[0]).toBe('https://live.test/points/quests?user=badadib')
-    expect(screen.getByText('Watch 3 videos to the end')).toBeInTheDocument()
     expect(screen.getByText('2 of 3')).toBeInTheDocument()
     const bars = screen.getAllByRole('progressbar')
     expect(bars.map((b) => b.getAttribute('aria-valuenow'))).toEqual(['67', '100', '0'])
@@ -69,7 +71,31 @@ describe('weekly quests', () => {
   })
 
   it('asks nothing without a user', () => {
-    renderWithProviders(<PointsQuests user={null} />)
+    const { container } = renderWithProviders(<PointsQuests user={null} />)
     expect(calls).toHaveLength(0)
+    expect(container.querySelector('.points-quests')).toBeNull()
+  })
+
+  it('holds its place with a skeleton until the quests are in', async () => {
+    let answer
+    response = () => new Promise((r) => { answer = r })
+    const { container } = renderWithProviders(<PointsQuests user="badadib" />)
+    const skel = container.querySelector('.points-quests.is-loading')
+    expect(skel).not.toBeNull()
+    expect(skel).toHaveAttribute('aria-busy', 'true')
+    expect(skel).toHaveTextContent('Weekly quests')
+    expect(skel.querySelectorAll('.points-quests__row')).toHaveLength(3)
+    await waitFor(() => expect(answer).toBeTypeOf('function'))
+    answer({ ok: true, json: async () => body })
+    expect(await screen.findByText('2 of 3')).toBeInTheDocument()
+    expect(container.querySelector('.points-quests.is-loading')).toBeNull()
+  })
+
+  it('stays a skeleton while the wallet still reads the points (pending)', async () => {
+    const { container } = renderWithProviders(<PointsQuests user="badadib" pending />)
+    await waitFor(() => expect(calls).toHaveLength(1))
+    await new Promise((r) => setTimeout(r, 0))
+    expect(container.querySelector('.points-quests.is-loading')).not.toBeNull()
+    expect(screen.queryByText('2 of 3')).toBeNull()
   })
 })

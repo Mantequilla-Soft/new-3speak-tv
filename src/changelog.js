@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.330',
+    category: 'account',
+    date: '2026-12-22',
+    summary: 'The Wallet page keeps room for the weekly quests and the helper score while they load, so the helper score no longer fills the whole row for a moment.',
+  },
+  {
     version: '2.0.329',
     category: 'playlists',
     date: '2026-12-22',

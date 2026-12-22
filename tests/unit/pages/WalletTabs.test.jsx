@@ -20,7 +20,7 @@ const client = {
   call: vi.fn(async () => ({ latest: '0.3' })),
 }
 
-const m = vi.hoisted(() => ({ filter: null }))
+const m = vi.hoisted(() => ({ filter: null, points: { info: { balance: 590 }, loading: false } }))
 vi.mock('../../../src/utils/hiveNode', () => ({ getHiveClient: () => client }))
 vi.mock('../../../src/utils/rcCheck', () => ({ getRcStatus: vi.fn(async () => null), estimatePostRcCost: vi.fn(async () => 0) }))
 vi.mock('../../../src/hive-api/aioha', async () => (await import('../components/_render.jsx')).aiohaModule({ KeyTypes: { Active: 'active', Posting: 'posting' } }))
@@ -35,11 +35,11 @@ vi.mock('../../../src/components/Wallet/WalletOpModal', () => ({ default: () => 
 vi.mock('../../../src/components/Wallet/channelPoints', async (orig) => ({
   ...(await orig()),
   usePointsInfo: () => ({ balance: 590 }),
-  usePointsInfoStatus: () => ({ info: { balance: 590 }, loading: false }),
+  usePointsInfoStatus: () => m.points,
   usePointsAwardsConfig: () => null,
 }))
 vi.mock('../../../src/components/Wallet/PointsTile', () => ({ default: (p) => <button type="button" data-testid="points-tile" onClick={p.onShowHistory}>Points history</button> }))
-vi.mock('../../../src/components/Wallet/PointsQuests', () => ({ default: () => <div data-testid="quests" /> }))
+vi.mock('../../../src/components/Wallet/PointsQuests', () => ({ default: (p) => <div data-testid="quests" data-pending={String(!!p.pending)} /> }))
 vi.mock('../../../src/components/Wallet/PointsDouble', () => ({ default: () => null }))
 vi.mock('../../../src/components/Wallet/ProPlansPanel', () => ({ default: () => <div data-testid="pro-panel" /> }))
 vi.mock('../../../src/components/Wallet/ShareEarningsTile', () => ({ default: () => <a href="/share-earn" data-testid="earn">Earn</a> }))
@@ -59,6 +59,7 @@ describe('Wallet page: General and Activity tabs', () => {
     stubMatchMedia(false)
     // jsdom does not scroll.
     Element.prototype.scrollIntoView = vi.fn()
+    m.points = { info: { balance: 590 }, loading: false }
     await i18n.changeLanguage('en')
   })
 
@@ -99,6 +100,21 @@ describe('Wallet page: General and Activity tabs', () => {
     // Still mounted, so the earnings chart gets its numbers.
     expect(panel('Activity')).toContainElement(screen.getByTestId('activity-list'))
     expect(panel('Activity')).toHaveTextContent('Earnings, 30 days')
+  })
+
+  it('keeps the quests in their half of the row while the points are still read', async () => {
+    m.points = { info: null, loading: true }
+    renderWithProviders(<Wallet />, { route: '/wallet/alice', path: '/wallet/:user' })
+    const quests = await screen.findByTestId('quests')
+    expect(quests).toHaveAttribute('data-pending', 'true')
+    expect(quests.closest('.wallet-v2__quests-row')).toContainElement(screen.getByTestId('helper'))
+  })
+
+  it('no quests at all when this server has no points', async () => {
+    m.points = { info: null, loading: false }
+    renderWithProviders(<Wallet />, { route: '/wallet/alice', path: '/wallet/:user' })
+    expect(await screen.findByTestId('helper')).toBeInTheDocument()
+    expect(screen.queryByTestId('quests')).toBeNull()
   })
 
   it("someone else's wallet has no helper score", async () => {
