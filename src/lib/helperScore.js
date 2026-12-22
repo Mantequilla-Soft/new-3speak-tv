@@ -42,8 +42,12 @@ export async function fetchHelperScore(username) {
   }
 }
 
-/** React: the helper score of `username` (null while loading or when unknown). */
-export function useHelperScore(username) {
+/**
+ * React: `{ helper, loading }` for `username`. `helper` is null while loading or
+ * when unknown; `loading` is true until the first answer (or failure) is in, so
+ * the wallet card can hold its place meanwhile.
+ */
+export function useHelperScoreStatus(username) {
   // Kept with the name it belongs to, so another account never shows a stale score.
   const [state, setState] = useState({ user: null, data: null });
   useEffect(() => {
@@ -52,7 +56,13 @@ export function useHelperScore(username) {
     fetchHelperScore(username).then((data) => { if (!gone) setState({ user: username, data }); });
     return () => { gone = true; };
   }, [username]);
-  return username && state.user === username ? state.data : null;
+  const read = !!username && state.user === username;
+  return { helper: read ? state.data : null, loading: !!username && !read };
+}
+
+/** React: the helper score of `username` (null while loading or when unknown). */
+export function useHelperScore(username) {
+  return useHelperScoreStatus(username).helper;
 }
 
 /** Test hook: forget cached scores. */

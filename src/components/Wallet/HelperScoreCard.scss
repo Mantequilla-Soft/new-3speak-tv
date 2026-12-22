@@ -64,6 +64,17 @@
     > span { @include v2.text(meta); color: var(--muted); min-width: 0; }
   }
 
+  // Loading: inline-block lines inside the lift, the numbers and the foot, so
+  // each keeps the height of its text and the card does not jump when the score
+  // arrives.
+  &__skel {
+    display: inline-block;
+    vertical-align: middle;
+    &.is-lift { width: 120px; height: 20px; border-radius: var(--r-sm); }
+    &.is-num { width: 32px; }
+    &.is-foot { width: 200px; max-width: 100%; }
+  }
+
   &__find {
     display: inline-flex;
     align-items: center;

@@ -56,6 +56,9 @@
   &__check { color: var(--cyan); flex-shrink: 0; }
   &__pts { font-weight: 700; color: var(--cyan); flex-shrink: 0; }
   &__count { font-size: 12px; color: var(--muted); }
+  // Loading: inline-block lines inside the title and count spans, so each line
+  // keeps the height of its text and the card does not jump when quests arrive.
+  &__skel { display: inline-block; vertical-align: middle; width: 60%; &.is-count { width: 48px; } }
 }
 
 // Double points: the wallet banner and the one-line hint (PointsDouble.jsx).
