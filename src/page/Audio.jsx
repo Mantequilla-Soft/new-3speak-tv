@@ -95,7 +95,11 @@ const DATE_PRESETS = [
   { labelKey: 'audio.page.dates.thisYear', days: 365 },
 ];
 
-const DEFAULT_DATE_PRESET = 30;
+// This week by default (owner 2026-12-22; it was This month). A saved date is
+// kept only when it was chosen under the current default (`dateDefault` in the
+// saved filters): the page saves its filters on the first visit, so without
+// that every returning visitor would keep the old default.
+const DEFAULT_DATE_PRESET = 7;
 
 // The page's own views: Mine | Discover | New uploads (3Speak audio, newest
 // first). Trends belongs to the outside podcasts only: it is a Discover | Trends
@@ -157,7 +161,8 @@ function loadFilters() {
     const f = JSON.parse(s);
     const stops = DURATION_STOPS.length;
     const validIdx = (v, d) => Number.isInteger(v) && v >= 0 && v < stops ? v : d;
-    const validDate = DATE_PRESETS.some(p => p.days === f.datePreset) ? f.datePreset : DEFAULT_DATE_PRESET;
+    const validDate = f.dateDefault === DEFAULT_DATE_PRESET && DATE_PRESETS.some(p => p.days === f.datePreset)
+      ? f.datePreset : DEFAULT_DATE_PRESET;
     const tags = Array.isArray(f.activeTags)
       ? f.activeTags.filter(t => typeof t === 'string' && t)
       : (typeof f.activeTag === 'string' && f.activeTag ? [f.activeTag] : []);
@@ -374,7 +379,7 @@ function Audio() {
   useEffect(() => {
     try {
       localStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify({
-        activeTags, datePreset, minDurIdx, maxDurIdx, type: typeFilter, genre: genreFilter,
+        activeTags, datePreset, dateDefault: DEFAULT_DATE_PRESET, minDurIdx, maxDurIdx, type: typeFilter, genre: genreFilter,
       }));
     } catch { /* storage off */ }
   }, [activeTags, datePreset, minDurIdx, maxDurIdx, typeFilter, genreFilter]);

@@ -192,6 +192,39 @@ describe('audio page tabs', () => {
     act(() => root.unmount())
   })
 
+  // The date row: This week by default (owner 2026-12-22, was This month). A date
+  // saved under an older default (the page saves its filters on the first visit)
+  // gives way to it once; one picked under the current default is kept.
+  const dateOn = (host) => host.querySelector('.audio-date-presets [role="tab"][aria-selected="true"]')?.textContent
+  const saved = () => JSON.parse(localStorage.getItem('audio-filters-v3'))
+
+  it('opens on This week and asks for the last 7 days', async () => {
+    const { host, root } = open('/audio?view=discover')
+    expect(dateOn(host)).toBe('This week')
+    await act(async () => { await new Promise((r) => setTimeout(r, 20)) })
+    // Discover's rows and creators: every request that carries a date asks for 7 days.
+    const dated = gets.filter((u) => /[?&]from=/.test(u))
+    expect(dated.some((u) => u.includes('/audio/grouped?'))).toBe(true)
+    expect(dated.every((u) => /[?&]from=7(&|$)/.test(u))).toBe(true)
+    expect(saved()).toMatchObject({ datePreset: 7, dateDefault: 7 })
+    act(() => root.unmount())
+  })
+
+  it('moves a date saved under the old default to This week, and keeps the other filters', () => {
+    localStorage.setItem('audio-filters-v3', JSON.stringify({ activeTags: ['food'], datePreset: 30, minDurIdx: 2, maxDurIdx: 12, type: '', genre: '' }))
+    const { host, root } = open('/audio?view=discover')
+    expect(dateOn(host)).toBe('This week')
+    expect(saved()).toMatchObject({ activeTags: ['food'], datePreset: 7, dateDefault: 7, minDurIdx: 2, maxDurIdx: 12 })
+    act(() => root.unmount())
+  })
+
+  it('keeps a date picked under the current default', () => {
+    localStorage.setItem('audio-filters-v3', JSON.stringify({ activeTags: [], datePreset: 1, dateDefault: 7, minDurIdx: 0, maxDurIdx: 16, type: '', genre: '' }))
+    const { host, root } = open('/audio?view=discover')
+    expect(dateOn(host)).toBe('Today')
+    act(() => root.unmount())
+  })
+
   it('puts Discover | Trends for the outside podcasts under the External chip', () => {
     const { host, root } = open('/audio?type=external&view=trends')
     const tabs = [...host.querySelectorAll('.audio-external-views [role="tab"]')]
