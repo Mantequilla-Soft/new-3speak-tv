@@ -84,7 +84,7 @@ export function getCheckerOrigin() {
 // other instances answered spends with 503 "not sent" (2026-12), so a viewer routed
 // to them could not send or spend points at all. Reads go along: the balance shown
 // right after a spend then comes from the same instance that made it.
-const PRIMARY_ONLY_PATH = /^\/(?:points|scripts)(\/|$)/;
+const PRIMARY_ONLY_PATH = /^\/(?:points|scripts|video\/rotation)(\/|$)/;
 export function staysOnPrimary(url) {
   try { return PRIMARY_ONLY_PATH.test(new URL(String(url)).pathname); } catch { return false; }
 }

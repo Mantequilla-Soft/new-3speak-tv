@@ -1,0 +1,26 @@
+// A <video> whose picture is turned (lib/pictureTurn.js sets data-turn and the
+// sizes). Every player styles its own <video>, some inline and some with
+// !important, so this selector is made heavier than all of them on purpose.
+:root video[data-turn][data-turn][data-turn] {
+  rotate: 180deg;
+}
+
+// A quarter turn swaps the sides: laid out as wide as its box is high, centred,
+// then turned into place. `object-fit` keeps working as the player set it.
+:root video[data-turn="90"][data-turn][data-turn][data-turn],
+:root video[data-turn="270"][data-turn][data-turn][data-turn] {
+  position: absolute !important;
+  inset: auto !important;
+  left: var(--turn-x) !important;
+  top: var(--turn-y) !important;
+  width: var(--turn-w) !important;
+  height: var(--turn-h) !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  aspect-ratio: auto !important;
+  transform: none !important;
+  rotate: 90deg;
+}
+
+:root video[data-turn="270"][data-turn][data-turn][data-turn] { rotate: 270deg; }

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createLowResPreviewPlayer } from '../lib/lowResPreviewPlayer';
+import usePictureTurn from './usePictureTurn';
 
 /**
  * Scrub-preview thumbnails with ZERO extra storage — the same low-res technique
@@ -38,6 +39,8 @@ export default function useSeekPreview({ videoId, trackRef, duration, getPlaybac
   // rung-based suppression that did is gone (see the createLowResPreviewPlayer note
   // below) — but the flag stays so a future cheap-preview policy can reuse it.
   const [frameless, setFrameless] = useState(false);
+  const [author, permlink] = String(videoId || '').split('/');
+  usePictureTurn({ elRef: videoRef, attached: !!videoId, author, permlink });
 
   // Apply the pending seek only when the element is idle; the 'seeked' handler
   // re-fires this so we always chase the LATEST requested time without a backlog.

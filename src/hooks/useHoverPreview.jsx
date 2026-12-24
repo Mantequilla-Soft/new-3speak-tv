@@ -7,6 +7,7 @@ import useSubtitles, { prefetchSubtitles } from "./useSubtitles";
 import { heroReady } from "../lib/heroPriority";
 import SubtitleOverlay from "../components/SubtitleOverlay/SubtitleOverlay";
 import { useDataSaver } from "../lib/dataSaver";
+import usePictureTurn from "./usePictureTurn";
 
 // The player SDK + hls.js (~1 MB of JavaScript) load on demand: the cards draw
 // with their pictures first, and the sources are only looked up after the
@@ -276,6 +277,7 @@ export default function useHoverPreview({ renderControls } = {}) {
   // viewer's saved CC language, else their device language, else English.
   // Nothing is saved as a choice.
   const { cues, subtitleStyle } = useSubtitles(shown?.author, shown?.permlink, { autoSelect: true });
+  usePictureTurn({ elRef: videoElRef, attached: !!shown, author: shown?.author, permlink: shown?.permlink });
 
   // In the container's CONTENT coordinates, which is where the absolutely
   // positioned overlay lives. When the container is itself a scroller (the

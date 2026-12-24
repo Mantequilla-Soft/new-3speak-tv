@@ -23,6 +23,8 @@ import { fetchPlaySource } from '../../lib/videoData';
 import { fetchCreatorAdPrefs, syncVideoAdChoice } from '../../lib/advertiseData';
 import { adsEnabledFor } from '../../utils/config';
 import { withVideoOwnerProof } from '../../utils/videoOwnerProof';
+import { saveVideoRotation } from '../../utils/saveVideoRotation';
+import RotateVideo from './RotateVideo';
 import { isMissingOnHive } from '../../utils/hiveUtils';
 import { splitShortHeading, withShortHeading, SHORT_TITLE_MAX } from '../../utils/shortTitle';
 import './EditVideoModal.scss';
@@ -199,6 +201,10 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
   // can still unlist it, since listing lives on the checker only.
   const [listingOnly, setListingOnly] = useState(false);
   const [isNsfw, setIsNsfw] = useState(false);
+  // Degrees clockwise the players turn the picture (lib/videoRotation.js). On the
+  // checker only, like the listing: nothing about it goes on chain.
+  const [rotation, setRotation] = useState(0);
+  const initialRotationRef = useRef(0);
   const [reusable, setReusable] = useState(true);
   const [promotedUntil, setPromotedUntil] = useState(null);
   // The checker doc's `short` flag: the watch page opens this modal without
@@ -381,6 +387,9 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
             setIsNsfw(nsfw);
             setPromotedUntil(doc.promotedUntil || null);
             setDocShort(doc.short === true);
+            const turned = Number(doc.rotation) || 0;
+            setRotation(turned);
+            initialRotationRef.current = turned;
             initialListedRef.current = isListed;
             initialNsfwRef.current = nsfw;
             // Shorts store their thumbnail on the checker (not the video
@@ -450,6 +459,8 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
     setAccountAds({ ads: false, rolls: false });
     initialListedRef.current = true;
     initialNsfwRef.current = false;
+    setRotation(0);
+    initialRotationRef.current = 0;
     initialReusableRef.current = true;
     initialTrailerRef.current = false;
     setTlChapters([]);
@@ -516,7 +527,7 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
   // Block Save while a replacement is still uploading: saving then would
   // broadcast the post still pointing at the OLD asset and silently discard the
   // upload in progress.
-  const canSave = titleValid && tagsValid && bodyValid && !!original && !saving && !videoUploading
+  const canSave = !!original && !saving && !videoUploading
     && !timelineIssues.length;
 
   // Final on-chain tags = preserved taxonomy + the user's tags + the canonical
@@ -567,16 +578,21 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
   // swapped on the existing embed entry, so the post's json_metadata and body
   // keep pointing at the same URL and no Hive broadcast is needed for it.
   const videoDirty = !!newAsset;
+  // A new file starts upright, whatever the old one was turned to.
+  const rotationChanged = !newVideoFile && rotation !== initialRotationRef.current;
   // Checker-only changes (listing) don't need a broadcast but should enable Save.
-  const isDirty = contentDirty || listingChanged || videoDirty || trailerChanged || timelineDirty;
+  const isDirty = contentDirty || listingChanged || videoDirty || trailerChanged || timelineDirty || rotationChanged;
 
   // Tab indicators: a dot for unsaved changes, a badge for something to fix.
   const detailsDirty = titleDirty || bodyDirty || userTagsDirty;
-  const mediaDirty = thumbDirty || !!newVideoFile;
+  const mediaDirty = thumbDirty || !!newVideoFile || rotationChanged;
   const settingsDirty = listingChanged || nsfwChanged || reusableDirty || trailerChanged || adsDirty;
   const detailsError = !!original && (!titleValid || !tagsValid || !bodyValid);
   // The first tab Save would trip over, in tab order.
-  const errorTab = detailsError ? 'details' : (timelineIssues.length ? 'timeline' : null);
+  // Only for a save that writes the post: the turn, the listing or a new file change
+  // nothing in it, so an old post with too few tags must not hold them up.
+  const writesPost = contentDirty || timelineDirty;
+  const errorTab = (writesPost && detailsError) ? 'details' : (timelineIssues.length ? 'timeline' : null);
 
   const selectTab = (id) => {
     if (id === 'timeline') {
@@ -753,7 +769,7 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
 
   const handleSave = async (e) => {
     e?.preventDefault?.();
-    if (!canSave) return;
+    if (!canSave || errorTab) return;
     if (!isDirty) {
       toast.info(t('watch.edit.noChanges'));
       return;
@@ -913,6 +929,18 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
         } catch (e) {
           console.warn('Listing update failed:', e?.message);
           toast.error(t('watch.edit.errors.listingFailed'));
+        }
+      }
+
+      // The turn of the picture. Players elsewhere keep an answer for a few minutes.
+      if (rotationChanged) {
+        try {
+          await saveVideoRotation(author, permlink, rotation, { asset: videoEntryPermlink(meta, post.body, author) });
+          initialRotationRef.current = rotation;
+          toast.success(t('watch.edit.rotated'));
+        } catch (e) {
+          console.warn('Rotation update failed:', e?.message);
+          toast.error(t('watch.edit.errors.rotateFailed'));
         }
       }
 
@@ -1267,6 +1295,18 @@ export default function EditVideoModal({ isOpen, onClose, author, permlink, onSa
                   </div>
                 </div>
               </section>
+
+              {/* Turn the picture: the players do it, the file stays as it is. */}
+              {!newVideoFile && (
+                <section className="evm-sec">
+                  <SecHead
+                    tone="accent"
+                    title={t('watch.edit.rotate')}
+                    aside={rotation ? <span className="num">{rotation}°</span> : null}
+                  />
+                  <RotateVideo author={author} permlink={permlink} value={rotation} onChange={setRotation} disabled={saving} />
+                </section>
+              )}
             </div>
           )}
 

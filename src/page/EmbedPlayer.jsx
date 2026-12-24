@@ -3,6 +3,8 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import { usePlayer } from '@mantequilla-soft/3speak-player/react';
 import { getPlayerUrl } from '../utils/playerUrl';
 import { withGatewayFallback } from '../lib/hlsGatewayFallback.js';
+import usePictureTurn from '../hooks/usePictureTurn';
+import TurnedControls from '../components/VideoControls/TurnedControls';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '../components/v2/Icon';
 import './EmbedPlayer.scss';
@@ -30,7 +32,12 @@ export default function EmbedPlayer() {
   const {
     ref: sdkVideoRef,
     player,
+    state: playerState,
     load: loadVideo,
+    togglePlay,
+    seek,
+    setMuted,
+    setVolume,
   } = usePlayer({
     apiBase: getPlayerUrl(),
     muted: false,
@@ -59,6 +66,7 @@ export default function EmbedPlayer() {
     elRef.current = el;
     setAttached(!!el);
   }, [sdkVideoRef]);
+  const turned = usePictureTurn({ elRef, attached, author: valid ? a : null, permlink: p });
 
   useEffect(() => {
     const el = elRef.current;
@@ -83,8 +91,11 @@ export default function EmbedPlayer() {
 
   return (
     <div className={`emb-player${isShort ? ' short' : ''}`}>
-      <video ref={videoRef} playsInline controls loop={isShort} />
-      {!started && (
+      <video ref={videoRef} playsInline controls={!turned} loop={isShort} />
+      {turned !== 0 && (
+        <TurnedControls playerState={playerState} togglePlay={togglePlay} seek={seek} setMuted={setMuted} setVolume={setVolume} />
+      )}
+      {!started && !turned && (
         <button
           type="button"
           className="emb-player__play"

@@ -1,4 +1,4 @@
-import { useEffect, useCallback, useState } from 'react';
+import { useEffect, useCallback, useRef, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
@@ -10,6 +10,7 @@ import { getPlayerUrl } from '../../utils/playerUrl';
 import { withGatewayFallback } from '../../lib/hlsGatewayFallback.js';
 import './MiniPlayer.scss';
 import { miniPlayerHiddenOn } from './miniPlayerRoutes';
+import usePictureTurn from '../../hooks/usePictureTurn';
 
 const MiniPlayer = () => {
   const { t } = useTranslation();
@@ -25,7 +26,7 @@ const MiniPlayer = () => {
   const shouldHide = miniPlayerHiddenOn(location.pathname) || audioOpen;
 
   const {
-    ref: videoRef,
+    ref: sdkVideoRef,
     state: playerState,
     player,
     load: loadVideo,
@@ -39,6 +40,15 @@ const MiniPlayer = () => {
     resume: hasConsent('functional'),
     hlsConfig: withGatewayFallback(),
   });
+
+  const videoElRef = useRef(null);
+  const [attached, setAttached] = useState(false);
+  const videoRef = useCallback((el) => {
+    try { sdkVideoRef(el); } catch { /* player already destroyed */ }
+    videoElRef.current = el;
+    setAttached(!!el);
+  }, [sdkVideoRef]);
+  usePictureTurn({ elRef: videoElRef, attached, author: miniPlayer?.author, permlink: miniPlayer?.permlink });
 
   // Load video when mini player data changes
   useEffect(() => {

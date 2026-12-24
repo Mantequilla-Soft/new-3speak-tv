@@ -31,6 +31,7 @@ import useTranslation from '../hooks/useTranslation';
 import { useTranslation as useI18n } from 'react-i18next';
 import TranslateButton from '../components/TranslateButton/TranslateButton';
 import useSubtitles from '../hooks/useSubtitles';
+import usePictureTurn from '../hooks/usePictureTurn';
 import SubtitleOverlay from '../components/SubtitleOverlay/SubtitleOverlay';
 import { SUPPORTED_LANGUAGES } from '../utils/translate';
 import Composer from '../components/common/Composer/Composer';
@@ -2169,6 +2170,14 @@ const VideoShort = () => {
   }, [showComments, currentIndex, videos, fetchComments]);
 
   const currentVideo = videos[currentIndex];
+  // The way its creator turned it. Not while an ad between two shorts plays in the same player.
+  usePictureTurn({
+    elRef: videoElRef,
+    attached: !!currentVideo,
+    author: currentVideo?.author,
+    permlink: currentVideo?.permlink,
+    off: !!shortsAd,
+  });
   // Which loaded Shorts carry a poll: one polls API request per feed batch.
   const pollItems = useMemo(() => videos.map((v) => ({ author: v.author, permlink: v.hivePermlink || v.permlink })), [videos]);
   const shortPolls = useShortPolls(pollItems);
