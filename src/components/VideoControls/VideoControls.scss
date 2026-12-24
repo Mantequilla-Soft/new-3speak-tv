@@ -941,3 +941,12 @@ $menu-bg: color-mix(in srgb, var(--media-black) 90%, transparent);
   opacity: .45;
   transition: opacity var(--t-base) var(--ease);
 }
+
+/* TurnedControls.jsx: these controls over a small player that otherwise uses the
+   browser's own. No z-index, so whatever the player draws after it stays on top. */
+.vc-turned,
+.vc-turned__tap {
+  position: absolute;
+  inset: 0;
+}
+.vc-turned__tap { cursor: pointer; }

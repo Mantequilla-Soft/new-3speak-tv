@@ -323,6 +323,19 @@
   input { display: none; }
 }
 
+// "Rotate video": the video itself, whole, so a turned one shows its new shape.
+.evm-rotate {
+  background: var(--media-black);
+
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
 .evm-video-staged {
   display: flex;
   flex-direction: column;

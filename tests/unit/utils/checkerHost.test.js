@@ -90,6 +90,8 @@ describe('rewriteCheckerUrl', () => {
     // Scripts too: it runs where it was deployed, and its writes are private.
     for (const u of [`${EU}/scripts`, `${EU}/scripts/abc/script`, `${EU}/scripts/abc/ping`]) expect(mod.rewriteCheckerUrl(u)).toBe(u)
     expect(mod.rewriteCheckerUrl(`${EU}/scriptsx`)).toBe(`${US}/scriptsx`)
+    expect(mod.rewriteCheckerUrl(`${EU}/video/rotation`)).toBe(`${EU}/video/rotation`)
+    expect(mod.rewriteCheckerUrl(`${EU}/video/listing`)).toBe(`${US}/video/listing`)
     expect(mod.rewriteCheckerUrl(`${EU}/users/badadib/points`)).toBe(`${US}/users/badadib/points`)
     expect(mod.rewriteCheckerUrl(`${EU}/feeds/new?points=1`)).toBe(`${US}/feeds/new?points=1`)
   })

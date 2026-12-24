@@ -1,6 +1,6 @@
 // The owner's proof for a change to one of their own videos, on a service that
 // takes the public app key: the checker (3speakchecks routes/videos.js: thumbnail,
-// nsfw, listing, reinstate, openpod) and the upload service (embedvideos: the Hive
+// nsfw, listing, rotation, reinstate, openpod) and the upload service (embedvideos: the Hive
 // post link, the thumbnail, a media replacement).
 //
 // The app key ships in the page, so it says nothing about WHO is asking. This
@@ -15,7 +15,7 @@
 const { PrivateKey, cryptoUtils } = require('@hiveio/dhive')
 
 // 'upload': an upload in the owner's name (permlink 'new', the video has none yet).
-const ACTIONS = new Set(['thumbnail', 'nsfw', 'listing', 'reinstate', 'openpod', 'hive', 'replaces', 'upload'])
+const ACTIONS = new Set(['thumbnail', 'nsfw', 'listing', 'rotation', 'reinstate', 'openpod', 'hive', 'replaces', 'upload'])
 const OWNER_RE = /^[a-z][a-z0-9.-]{2,15}$/
 // Wider than the app's own permlinks ([a-z0-9-]) so an older video still works;
 // never `|`, whitespace or anything else that could blur a field.

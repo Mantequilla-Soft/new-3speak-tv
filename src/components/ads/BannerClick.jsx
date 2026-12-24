@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Icon } from '../v2/Icon';
 import { useTranslation } from 'react-i18next';
+import { pictureSize } from '../../lib/pictureTurn';
 import './BannerClick.scss';
 
 /**
@@ -44,7 +45,7 @@ export default function BannerClick({
     if (!visible || !el || !placement) return undefined;
 
     const measure = () => {
-      const { videoWidth: vw, videoHeight: vh } = el;
+      const { width: vw, height: vh } = pictureSize(el);
       const box = el.getBoundingClientRect();
       if (!vw || !vh || !box.width || !box.height) { setRect(null); return; }
 
@@ -90,10 +91,12 @@ export default function BannerClick({
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     el.addEventListener('loadedmetadata', measure);
+    el.addEventListener('resize', measure);
     window.addEventListener('orientationchange', measure);
     return () => {
       ro.disconnect();
       el.removeEventListener('loadedmetadata', measure);
+      el.removeEventListener('resize', measure);
       window.removeEventListener('orientationchange', measure);
     };
   }, [videoRef, placement, visible, mediaAspect, fit]);

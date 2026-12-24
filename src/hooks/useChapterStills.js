@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createLowResPreviewPlayer } from '../lib/lowResPreviewPlayer';
+import { drawPicture } from '../lib/pictureTurn';
+import { useVideoRotation } from '../lib/videoRotation';
 
 // How long the stills may take before the stream is let go (a slow gateway).
 const GIVE_UP_MS = 45000;
@@ -29,6 +31,7 @@ export default function useChapterStills(videoId, chapters) {
   const [drawn, setDrawn] = useState(() => new Set());
   const starts = (chapters || []).map((c) => Math.max(0, Number(c.start) || 0));
   const key = starts.join(',');
+  const rotation = useVideoRotation(...String(videoId || '').split('/'));
 
   useEffect(() => {
     setDrawn(new Set());
@@ -52,10 +55,8 @@ export default function useChapterStills(videoId, chapters) {
     const draw = (i) => {
       const c = canvases.current[i];
       if (!c || !el.videoWidth) return;
-      c.width = 320;
-      c.height = Math.round((320 * el.videoHeight) / el.videoWidth) || 180;
       try {
-        c.getContext('2d').drawImage(el, 0, 0, c.width, c.height);
+        drawPicture(c, el, 320, rotation);
         setDrawn((d) => new Set(d).add(i));
       } catch { /* not decodable here: the card keeps its placeholder */ }
     };
@@ -104,7 +105,7 @@ export default function useChapterStills(videoId, chapters) {
     io.observe(root);
 
     return () => { io.disconnect(); stop(); };
-  }, [videoId, key]);
+  }, [videoId, key, rotation]);
 
   return {
     rootRef,
