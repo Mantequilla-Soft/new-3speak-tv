@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.332',
+    category: 'watch',
+    date: '2026-12-24',
+    summary: 'You can now rotate a video that lies on its side: open Edit, go to Media and turn it left or right. No new upload needed.',
+  },
+  {
     version: '2.0.331',
     category: 'audio',
     date: '2026-12-22',
