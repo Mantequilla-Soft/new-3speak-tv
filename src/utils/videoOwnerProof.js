@@ -1,5 +1,5 @@
 // The owner's proof for a change to one of their own videos on the checker
-// (thumbnail, nsfw, listing, reinstate, openpod) or the upload service (Hive post
+// (thumbnail, nsfw, listing, rotation, reinstate, openpod) or the upload service (Hive post
 // link, thumbnail, media replacement). Both take the public app key, which says
 // nothing about who is asking; this proof does.
 //

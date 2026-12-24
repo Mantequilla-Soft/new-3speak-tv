@@ -40,6 +40,8 @@ import { batchGetReputations, LOW_REP_THRESHOLD } from '../utils/reputation';
 import { batchCheckFlags, isCreatorHidden } from '../utils/hiddenCreators';
 import { usePlayer } from '@mantequilla-soft/3speak-player/react';
 import { useAdPlayback } from '../hooks/useAdPlayback';
+import usePictureTurn from '../hooks/usePictureTurn';
+import { pictureSize } from '../lib/pictureTurn';
 
 import { useGatedPlayback } from '../hooks/useGatedPlayback';
 import GuestListEditor from '../components/gated/GuestListEditor';
@@ -712,6 +714,14 @@ function Watch({ v2 = false, routeV = null }) {
   const {
     adBreakRef, chrome: adChrome, beginVideo, loadWithSpot, tickerVisible, tickerHeld,
   } = useAdPlayback({ player, playerState, videoElRef, videoAttached });
+  // The way the creator turned it, except while a sponsor spot is in the picture.
+  const turned = usePictureTurn({
+    elRef: videoElRef,
+    attached: videoAttached,
+    author,
+    permlink,
+    inSpot: () => !!adBreakRef.current?.resolved && adBreakRef.current.isInside(videoElRef.current?.currentTime || 0),
+  });
 
   /* Speed changes from the controls. Only a pick from the speed menu (`chosen`) is
      saved: press-and-hold calls this too, and puts the old speed back on release. */
@@ -947,7 +957,10 @@ function Watch({ v2 = false, routeV = null }) {
 
     let canPlayCleanup = null;
 
-    const unsubReady = player.on('ready', ({ isVertical }) => {
+    const unsubReady = player.on('ready', ({ isVertical: fileIsVertical }) => {
+      // As it stands on screen: a turned portrait file is a landscape picture.
+      const shape = pictureSize(player.element);
+      const isVertical = shape.width ? shape.height > shape.width : fileIsVertical;
       videoIsVerticalRef.current = isVertical;
       setVideoVertical(!!isVertical);
       wrapperRef.current?.classList.toggle('vertical-video', isVertical);
@@ -1105,8 +1118,7 @@ function Watch({ v2 = false, routeV = null }) {
     const el = videoElRef.current;
     if (!videoAttached || !el) return undefined;
     const onResize = () => {
-      const w = el.videoWidth;
-      const h = el.videoHeight;
+      const { width: w, height: h } = pictureSize(el);
       if (!w || !h) return;
       const ab = adBreakRef.current;
       if (ab?.resolved && ab.isInside(el.currentTime)) return;
@@ -1429,8 +1441,9 @@ function Watch({ v2 = false, routeV = null }) {
 
   // PiP handler — SDK operates directly on the native <video> element
   const handleTogglePip = useCallback(() => {
+    if (turned) return; // the browser's little window shows the file as it is, on its side
     togglePip();
-  }, [togglePip]);
+  }, [togglePip, turned]);
 
   // Video post details — sourced from Hive (via lib/videoData), not the retired
   // union GraphQL API. The player loads its own HLS source by author/permlink,

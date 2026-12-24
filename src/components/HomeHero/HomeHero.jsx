@@ -16,6 +16,8 @@ import { formatNumber } from "../../i18n";
 import { holdForHero, releaseHero } from "../../lib/heroPriority";
 import { getPlayerUrl } from "../../utils/playerUrl";
 import { useDataSaver } from "../../lib/dataSaver";
+import { createPictureTurn } from "../../lib/pictureTurn";
+import { fetchVideoRotation } from "../../lib/videoRotation";
 import PremiumBadge from "../PremiumBadge/PremiumBadge";
 import "./HomeHero.scss";
 
@@ -248,6 +250,7 @@ export default function HomeHero({ videos = [], pending = false }) {
   const elB = useRef(null);
   const players = useRef([null, null]);
   const slotSrc = useRef([null, null]);
+  const slotTurn = useRef([null, null]); // the way each clip's creator turned it (lib/pictureTurn.js)
   const [top, setTop] = useState(null);          // slot on top, null before the first clip
   const [target, setTarget] = useState(null);    // slot holding this slide's clip
   const [leaving, setLeaving] = useState(null);  // slot fading out over the new one
@@ -298,6 +301,8 @@ export default function HomeHero({ videos = [], pending = false }) {
       hlsConfig: withGatewayFallback({ maxBufferLength: 12, backBufferLength: 10, capLevelToPlayerSize: true, abrEwmaDefaultEstimate: 300000, startLevel: -1 }),
     });
     player.attach(el);
+    slotTurn.current[i]?.destroy();
+    slotTurn.current[i] = createPictureTurn(el);
     // Ready = a frame is really on screen, not just "playing": the first
     // presented frame where the browser reports it, else time moving on, and
     // a short safety net either way.
@@ -323,6 +328,9 @@ export default function HomeHero({ videos = [], pending = false }) {
     if (!player) return;
     slotSrc.current[i] = src;
     setSlotOn(i, false);
+    fetchVideoRotation(...src.split("/")).then((degrees) => {
+      if (slotSrc.current[i] === src) slotTurn.current[i]?.set(degrees);
+    });
     resolveSource(src)
       .then((source) => (slotSrc.current[i] === src && !player.destroyed ? player.load(source) : null))
       .then((loaded) => { if (loaded && autoplay && !player.destroyed && slotSrc.current[i] === src) player.play().catch(() => {}); })

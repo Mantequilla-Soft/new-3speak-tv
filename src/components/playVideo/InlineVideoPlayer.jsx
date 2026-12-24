@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import VideoControls from '../VideoControls/VideoControls';
 import { useAdPlayback } from '../../hooks/useAdPlayback';
 import useWatchDuration from '../../hooks/useWatchDuration';
+import usePictureTurn from '../../hooks/usePictureTurn';
 import { usePremiumStatus } from '../../hooks/usePremiumStatus';
 import { recordView } from '../../lib/recordView';
 import { useAppStore } from '../../lib/store';
@@ -119,6 +120,13 @@ export default function InlineVideoPlayer({ author, permlink, poster = null, onO
 
   const { adBreakRef, chrome, beginVideo, loadWithSpot } = useAdPlayback({
     player, playerState, videoElRef, videoAttached,
+  });
+  usePictureTurn({
+    elRef: videoElRef,
+    attached: videoAttached,
+    author,
+    permlink,
+    inSpot: () => !!adBreakRef.current?.resolved && adBreakRef.current.isInside(videoElRef.current?.currentTime || 0),
   });
 
   // Load once the element is attached: a spot if the checker has one, else plain.

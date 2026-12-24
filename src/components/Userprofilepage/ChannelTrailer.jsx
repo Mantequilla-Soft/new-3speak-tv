@@ -5,6 +5,8 @@ import axios from 'axios';
 import { usePlayer } from '@mantequilla-soft/3speak-player/react';
 import { ThreeSpeakApi } from '@mantequilla-soft/3speak-player';
 import { resolveVideoMeta } from '../../lib/videoMetaCache';
+import usePictureTurn from '../../hooks/usePictureTurn';
+import TurnedControls from '../VideoControls/TurnedControls';
 import { CHECKER_URL } from '../../utils/config';
 import { getPlayerUrl } from '../../utils/playerUrl';
 import { withGatewayFallback } from '../../lib/hlsGatewayFallback.js';
@@ -81,13 +83,17 @@ export default function ChannelTrailer({
   });
   const latestSnap = showSnap ? snapData?.snaps?.[0] || null : null;
 
-  const { ref: sdkVideoRef, state: playerState, player, load: loadVideo } = usePlayer({
+  const {
+    ref: sdkVideoRef, state: playerState, player, load: loadVideo,
+    togglePlay, seek, setMuted: sdkSetMuted, setVolume,
+  } = usePlayer({
     apiBase: getPlayerUrl(),
     muted: true,
     poster: true,
     hlsConfig: withGatewayFallback(),
   });
 
+  const videoElRef = useRef(null);
   const videoRef = useCallback((el) => {
     // React calls a ref callback with null while unmounting, and by then the
     // player may already have torn itself down — detaching from a destroyed one
@@ -99,8 +105,10 @@ export default function ChannelTrailer({
     } catch {
       /* player already destroyed — nothing left to detach from */
     }
+    videoElRef.current = el;
     setAttached(!!el);
   }, [sdkVideoRef]);
+  const turned = usePictureTurn({ elRef: videoElRef, attached, author: valid ? author : null, permlink });
 
   useEffect(() => {
     if (!valid || !player || !attached) return;
@@ -203,7 +211,16 @@ export default function ChannelTrailer({
       {/* 20b: the player and its text in one surface card. */}
       <div className="ct-card">
         <div className="channel-trailer">
-          <video ref={videoRef} playsInline controls muted autoPlay />
+          <video ref={videoRef} playsInline controls={!turned} muted autoPlay />
+          {turned !== 0 && (
+            <TurnedControls
+              playerState={playerState}
+              togglePlay={togglePlay}
+              seek={seek}
+              setVolume={setVolume}
+              setMuted={(m) => { sdkSetMuted(m); setMuted(m); }}
+            />
+          )}
           {muted && (
             <button type="button" className="channel-trailer-unmute" onClick={toggleMute}>
               <Icon name="volume_off" size={16} /> {t('profile.trailer.tapForSound')}
