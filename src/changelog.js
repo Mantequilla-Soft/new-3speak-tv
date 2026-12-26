@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.333',
+    category: 'watch',
+    date: '2026-12-26',
+    summary: 'Creators can now turn their own video into a Short: open More on its watch page and pick Post as Short.',
+  },
+  {
     version: '2.0.332',
     category: 'watch',
     date: '2026-12-24',

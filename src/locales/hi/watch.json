@@ -87,7 +87,9 @@
     "createClip": "क्लिप बनाएँ",
     "barStart": "अपनी क्लिप की शुरुआत पर जाएँ",
     "barEnd": "शुरुआत {{start}} · अब अंत पर जाएँ",
-    "barDone": "क्लिप: {{start}} – {{end}}"
+    "barDone": "क्लिप: {{start}} – {{end}}",
+    "postAsShort": "Short के रूप में पोस्ट करें",
+    "postAsShortTitle": "इस वीडियो का एक पल चुनें और उसे ऐसे Short के रूप में पोस्ट करें जो यहाँ वापस लिंक करे"
   },
   "share": {
     "defaultTitle": "3Speak वीडियो",

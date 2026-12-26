@@ -87,7 +87,9 @@
     "createClip": "클립 만들기",
     "barStart": "클립 시작 지점으로 이동하세요",
     "barEnd": "시작 {{start}} · 이제 끝 지점으로 이동하세요",
-    "barDone": "클립: {{start}} – {{end}}"
+    "barDone": "클립: {{start}} – {{end}}",
+    "postAsShort": "쇼츠로 게시",
+    "postAsShortTitle": "이 영상의 한 장면을 골라 이 영상으로 연결되는 쇼츠로 게시하세요"
   },
   "share": {
     "defaultTitle": "3Speak 동영상",

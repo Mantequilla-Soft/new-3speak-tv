@@ -5,7 +5,8 @@
 // file, which the upload state forgets once the Short starts clean.
 //
 // The editor gets the whole video on its track and the creator picks the moment;
-// it renders once the timeline fits a Short.
+// it renders once the timeline fits a Short. The watch page's "Post as Short"
+// (More, the creator's own video) does the same from the published video.
 
 // Which uploads get the button (owner 2026-11-22): 5 to 30 minutes and at most
 // 1 GB. Shorter ones are nearly Shorts already; longer or bigger ones are a long
@@ -13,13 +14,20 @@
 export const TEASER_MIN_SECONDS = 5 * 60;
 export const TEASER_MAX_SECONDS = 30 * 60;
 export const TEASER_MAX_BYTES = 1024 * 1024 * 1024;
+// The watch page's "Post as Short" starts lower (owner 2026-12-26): 2 minutes.
+export const POST_AS_SHORT_MIN_SECONDS = 2 * 60;
+
+/** Whether a video of `seconds` is at least `min`, and not too long, for a teaser Short: unknown = no. */
+export function teaserLengthOk(seconds, min = TEASER_MIN_SECONDS) {
+  const d = Number(seconds);
+  return Number.isFinite(d) && d >= min && d <= TEASER_MAX_SECONDS;
+}
 
 /** Whether a video ({ file, duration } in seconds) can get "Make a Short": unknown length = no. */
 export function teaserEligible({ file, duration } = {}) {
-  const d = Number(duration);
   return file instanceof Blob
     && file.size > 0 && file.size <= TEASER_MAX_BYTES
-    && Number.isFinite(d) && d >= TEASER_MIN_SECONDS && d <= TEASER_MAX_SECONDS;
+    && teaserLengthOk(duration);
 }
 
 let source = null; // { file, author, permlink }

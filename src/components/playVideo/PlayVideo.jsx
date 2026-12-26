@@ -65,7 +65,9 @@ import useReblog from '../../hooks/useReblog';
 import PromoteModal from '../Promote/PromoteModal';
 import { recordReshare, getResharesForVideo } from '../../utils/reshares';
 import EditorModal from '../modal/EditorModal';
-import { checkRemix, remixBlockedMessage } from '../../utils/remixChain';
+import { checkRemix, remixBlockedMessage, remixChainAuthors } from '../../utils/remixChain';
+import { teaserLengthOk, POST_AS_SHORT_MIN_SECONDS } from '../../lib/teaserSourceFile';
+import { blockIfUploadsPausedNow } from '../../lib/uploadsPaused';
 import { usePremiumStatus } from '../../hooks/usePremiumStatus';
 import SubtitleOverlay from '../SubtitleOverlay/SubtitleOverlay';
 import TimelineToasters from './TimelineToasters';
@@ -707,6 +709,17 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
   const [editorClipEnd, setEditorClipEnd] = useState(null);
   const [editorRemixChain, setEditorRemixChain] = useState(null);
   const [editorVideoType, setEditorVideoType] = useState('video');
+  // "Post as Short": the video the Short teases ({ author, permlink }), else null
+  const [editorTeaser, setEditorTeaser] = useState(null);
+  // While the editor is open the player behind it neither plays nor keeps
+  // downloading the video (Watch's onStopLoading): the editor downloads the same
+  // video and needs the line. Loading goes on again when it closes.
+  useEffect(() => {
+    if (!showEditorModal) return undefined;
+    controlsRef.current?.onPause?.();
+    controlsRef.current?.onStopLoading?.();
+    return () => { controlsRef.current?.onResumeLoading?.(); };
+  }, [showEditorModal]);
   const [remixDropdownOpen, setRemixDropdownOpen] = useState(false);
   const remixDropdownRef = useRef(null);
 
@@ -1396,6 +1409,42 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
   };
   useShortRangeParam({ ready: canSuggestShorts && FEATURE_EDITOR && !!videoUrlSelected, open: makeShortFrom });
 
+  // "Post as Short" (More, the creator's own video): what a finished upload's
+  // "Make a Short from this video" does (TeaserShortCard), from the published
+  // video. The whole video goes on the Shorts editor's track, the creator picks
+  // the moment, and the Short links back here (EditorModal `teaser`). Videos of
+  // 2 to 30 minutes (owner 2026-12-26; the upload card: 5 to 30, lib/teaserSourceFile.js). A video that
+  // is itself a remix keeps paying its earlier creators: its Short goes out as a
+  // remix of it instead, as "Make a Short" under the stats does.
+  const postAsShortLength = spkvideo?.duration || videoControls?.duration;
+  const canPostAsShort = canSuggestShorts && FEATURE_EDITOR && loggedInOnChain && !postIsOffChain
+    && !!videoUrlSelected && !spkvideo?.placeholder && teaserLengthOk(postAsShortLength, POST_AS_SHORT_MIN_SECONDS);
+  const [postAsShortBusy, setPostAsShortBusy] = useState(false);
+  const handlePostAsShort = async () => {
+    if (postAsShortBusy) return;
+    setPostAsShortBusy(true);
+    try {
+      if (await blockIfUploadsPausedNow()) return;
+      const { chain, blocked } = await checkRemix({ author, permlink }, { user, isPremium });
+      if (blocked) { toast.info(remixBlockedMessage(blocked, t)); return; }
+      const builtOnOthers = remixChainAuthors(chain, user).length > 0;
+      videoControls?.onPause?.();
+      clipPreview.stop();
+      setEditorVideoUrl(videoUrlSelected);
+      setEditorVideoName(`${author} - ${videoDetails?.title || permlink}`);
+      setEditorVideoType('video');
+      // From its start, so the editor never asks how to remix it (that is for
+      // somebody else's video); no end: the whole video
+      setEditorClipStart(builtOnOthers ? 0 : null);
+      setEditorClipEnd(null);
+      setEditorRemixChain(builtOnOthers ? chain : null);
+      setEditorTeaser(builtOnOthers ? null : { author: String(author).toLowerCase(), permlink });
+      setShowEditorModal(true);
+    } finally {
+      setPostAsShortBusy(false);
+    }
+  };
+
   // The creator chip on the player shows with the controls (and while paused),
   // never over a spot, the preload cover or a media state.
   const creatorShown = !adPlaying && !mediaLoading && !mediaUnavailable && !mediaBlocked
@@ -1647,6 +1696,14 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
       active: videoStatsOpen,
       tone: 'cyan',
       onClick: () => setVideoStatsOpen((o) => !o),
+    },
+    canPostAsShort && {
+      id: 'postAsShort',
+      icon: 'movie_edit',
+      label: t('watch.clip.postAsShort'),
+      title: t('watch.clip.postAsShortTitle'),
+      disabled: postAsShortBusy,
+      onClick: handlePostAsShort,
     },
     // A Story (or Short) teasing this video or premiere, pointing back at it (lib/derived.js teaser).
     isOwner && loggedInOnChain && !isLive && !postIsOffChain && storiesEnabledFor(user) && {
@@ -2689,15 +2746,17 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
 
       <EditorModal
         isOpen={showEditorModal}
-        onClose={() => setShowEditorModal(false)}
+        onClose={() => { setShowEditorModal(false); setEditorTeaser(null); }}
         videoUrl={editorVideoUrl}
         videoName={editorVideoName}
         videoType={editorVideoType}
         clipStart={editorClipStart}
         clipEnd={editorClipEnd}
-        originalAuthor={author}
-        originalPermlink={permlink}
-        remixChain={editorRemixChain}
+        // "Post as Short": the creator's own video, teased, not remixed
+        originalAuthor={editorTeaser ? null : author}
+        originalPermlink={editorTeaser ? null : permlink}
+        remixChain={editorTeaser ? null : editorRemixChain}
+        teaser={editorTeaser}
       />
 
       <ReportModal

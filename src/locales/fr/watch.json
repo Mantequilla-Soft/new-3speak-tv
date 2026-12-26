@@ -87,7 +87,9 @@
     "createClip": "Créer le clip",
     "barStart": "Placez-vous au début de votre clip",
     "barEnd": "Début {{start}} · avancez maintenant jusqu'à la fin",
-    "barDone": "Clip : {{start}} – {{end}}"
+    "barDone": "Clip : {{start}} – {{end}}",
+    "postAsShort": "Publier en Short",
+    "postAsShortTitle": "Choisissez un moment de cette vidéo et publiez-le en Short qui renvoie ici"
   },
   "share": {
     "defaultTitle": "Vidéo 3Speak",

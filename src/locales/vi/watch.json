@@ -87,7 +87,9 @@
     "createClip": "Tạo clip",
     "barStart": "Tua đến điểm bắt đầu clip của bạn",
     "barEnd": "Đầu {{start}} · giờ hãy tua đến điểm cuối",
-    "barDone": "Clip: {{start}} – {{end}}"
+    "barDone": "Clip: {{start}} – {{end}}",
+    "postAsShort": "Đăng thành Short",
+    "postAsShortTitle": "Chọn một khoảnh khắc trong video này và đăng thành Short có liên kết về đây"
   },
   "share": {
     "defaultTitle": "Video 3Speak",
