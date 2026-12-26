@@ -3,7 +3,7 @@
 // kept for this tab, and the editor event carries the whole file plus the video
 // it teases (the creator picks the moment in the editor).
 import { describe, it, expect, beforeEach } from 'vitest'
-import { rememberTeaserSource, teaserSourceFor, openTeaserEditor, teaserEligible, _resetTeaserSource, TEASER_MAX_BYTES } from '../../../src/lib/teaserSourceFile'
+import { rememberTeaserSource, teaserSourceFor, openTeaserEditor, teaserEligible, teaserLengthOk, _resetTeaserSource, TEASER_MAX_BYTES, POST_AS_SHORT_MIN_SECONDS } from '../../../src/lib/teaserSourceFile'
 
 const file = () => new File(['v'], 'talk.mp4', { type: 'video/mp4' })
 // A File that says it is `size` bytes, without allocating them
@@ -51,5 +51,25 @@ describe('teaserSourceFile', () => {
     expect(teaserEligible({ file: file(), duration: NaN })).toBe(false)
     expect(teaserEligible({ file: null, duration: 600 })).toBe(false)
     expect(teaserEligible()).toBe(false)
+  })
+
+  it('lengths without a file: 5 to 30 minutes by default', () => {
+    expect(teaserLengthOk(300)).toBe(true)
+    expect(teaserLengthOk(1800)).toBe(true)
+    expect(teaserLengthOk('900')).toBe(true)
+    expect(teaserLengthOk(299)).toBe(false)
+    expect(teaserLengthOk(1801)).toBe(false)
+    expect(teaserLengthOk(0)).toBe(false)
+    expect(teaserLengthOk(undefined)).toBe(false)
+    expect(teaserLengthOk(NaN)).toBe(false)
+  })
+
+  it('the watch page\'s "Post as Short": 2 to 30 minutes (owner 2026-12-26)', () => {
+    expect(POST_AS_SHORT_MIN_SECONDS).toBe(120)
+    expect(teaserLengthOk(120, POST_AS_SHORT_MIN_SECONDS)).toBe(true)
+    expect(teaserLengthOk(1800, POST_AS_SHORT_MIN_SECONDS)).toBe(true)
+    expect(teaserLengthOk(119, POST_AS_SHORT_MIN_SECONDS)).toBe(false)
+    expect(teaserLengthOk(1801, POST_AS_SHORT_MIN_SECONDS)).toBe(false)
+    expect(teaserLengthOk(undefined, POST_AS_SHORT_MIN_SECONDS)).toBe(false)
   })
 })

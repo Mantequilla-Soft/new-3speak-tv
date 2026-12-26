@@ -269,10 +269,11 @@ function EditorModal({ isOpen, onClose, videoUrl, videoName, videoType, clipStar
               mediaType: videoType || 'video'
             };
             if (clipStart != null) msg.clipStart = clipStart;
-            // An own Short to edit: the whole video from its start. A range also
-            // keeps the editor from asking how to remix it (that picker is for
-            // somebody else's video).
-            else if (onVideoResult) msg.clipStart = 0;
+            // An own Short to edit, or the creator's own video to make a Short of
+            // (the watch page's "Post as Short", `teaser`): the whole video from
+            // its start. A range also keeps the editor from asking how to remix
+            // it (that picker is for somebody else's video).
+            else if (onVideoResult || teaser) msg.clipStart = 0;
             if (clipEnd != null) msg.clipEnd = clipEnd;
             if (originalAuthor) msg.parentAuthor = originalAuthor;
             if (originalPermlink) msg.parentPermlink = originalPermlink;

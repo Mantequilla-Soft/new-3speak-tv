@@ -87,7 +87,9 @@
     "createClip": "Gumawa ng clip",
     "barStart": "Pumunta sa simula ng clip mo",
     "barEnd": "Simula {{start}} · pumunta na sa dulo",
-    "barDone": "Clip: {{start}} – {{end}}"
+    "barDone": "Clip: {{start}} – {{end}}",
+    "postAsShort": "I-post bilang Short",
+    "postAsShortTitle": "Pumili ng sandali mula sa video na ito at i-post ito bilang Short na naka-link pabalik dito"
   },
   "share": {
     "defaultTitle": "3Speak Video",

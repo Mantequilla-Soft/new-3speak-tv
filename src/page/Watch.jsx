@@ -2420,6 +2420,11 @@ function Watch({ v2 = false, routeV = null }) {
           onMouseMove: showControlsTemporarily,
           onToggleControls: toggleControlsVisibility,
           onPause: pause,
+          // The editor over the page (PlayVideo): the player stops downloading the
+          // video behind it (it buffers up to a minute ahead, even paused), so the
+          // editor gets the line for its own copy; on again once it closes.
+          onStopLoading: () => player?.hls?.stopLoad?.(),
+          onResumeLoading: () => player?.hls?.startLoad?.(),
           // A wide reaction only under a landscape video at the top of a post.
           reactLandscape: !videoVertical && !videoDetails?.parent_author,
           onReactToMoment: handleReactToMoment,

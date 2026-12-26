@@ -702,6 +702,28 @@ describe('EditorModal: "Make a Short from this video" (teaser)', () => {
     expect(names()).not.toContain('resetUploadState')
   })
 
+  // The watch page's "Post as Short": the published video, by its URL
+  it('a published video goes on the track whole from its start, with no remix', async () => {
+    const url = 'https://ipfs.test/ipfs/QmTalk/manifest.m3u8'
+    await open({ videoUrl: url, videoName: 'badadib - My talk', teaser: TEASER })
+    await ready()
+    const load = posted.find((p) => p.type === 'load-media')
+    expect(load).toMatchObject({ url, mediaType: 'video', clipStart: 0 })
+    expect(load).not.toHaveProperty('clipEnd')
+    expect(load.parentAuthor).toBeUndefined()
+    expect(load.parentPermlink).toBeUndefined()
+  })
+
+  it('a published video\'s Short names the video it teases and credits no remix', async () => {
+    stubMp3({ type: 'video/mp4' })
+    await open({ videoUrl: 'https://ipfs.test/ipfs/QmTalk/manifest.m3u8', teaser: TEASER })
+    await ready()
+    await fromEditor({ type: 'post-to-3speak', outputUrl: `${EDITOR}/rendered/v.mp4` })
+    await waitFor(() => expect(calls('setTeaserOf')).toEqual([[{ author: 'badadib', permlink: 'my-talk' }]]))
+    expect(names()).not.toContain('setOriginalAuthor')
+    expect(calls('setRemixChain')).toEqual([[[]]])
+  })
+
   it('an upload still publishing is not cut off', async () => {
     m.uploading = true
     stubMp3({ type: 'video/mp4' })

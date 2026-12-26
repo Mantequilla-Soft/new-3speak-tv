@@ -87,7 +87,9 @@
     "createClip": "Klip oluştur",
     "barStart": "Klibinin başlangıcına git",
     "barEnd": "Başlangıç {{start}} · şimdi sona git",
-    "barDone": "Klip: {{start}} – {{end}}"
+    "barDone": "Klip: {{start}} – {{end}}",
+    "postAsShort": "Short olarak paylaş",
+    "postAsShortTitle": "Bu videodan bir an seç ve buraya bağlantı veren bir Short olarak paylaş"
   },
   "share": {
     "defaultTitle": "3Speak Videosu",

@@ -87,7 +87,9 @@
     "createClip": "Clip erstellen",
     "barStart": "Spul zum Anfang deines Clips",
     "barEnd": "Start {{start}} · jetzt zum Ende spulen",
-    "barDone": "Clip: {{start}} – {{end}}"
+    "barDone": "Clip: {{start}} – {{end}}",
+    "postAsShort": "Als Short posten",
+    "postAsShortTitle": "Wähle einen Moment aus diesem Video und poste ihn als Short, der hierher verlinkt"
   },
   "share": {
     "defaultTitle": "3Speak-Video",

@@ -87,7 +87,9 @@
     "createClip": "Создать клип",
     "barStart": "Перейдите к началу клипа",
     "barEnd": "Начало {{start}} · теперь перейдите к концу",
-    "barDone": "Клип: {{start}} – {{end}}"
+    "barDone": "Клип: {{start}} – {{end}}",
+    "postAsShort": "Опубликовать как Short",
+    "postAsShortTitle": "Выберите момент из этого видео и опубликуйте его как Short со ссылкой сюда"
   },
   "share": {
     "defaultTitle": "Видео на 3Speak",
