@@ -514,3 +514,22 @@ describe('comment moments on the timeline', () => {
     await waitFor(() => expect(markers()).toEqual(['fan', 'ai-agent-hunter', 'fan2']))
   })
 })
+
+describe('the editor over the page', () => {
+  it('stops the player downloading the video while it is open, and starts it again', async () => {
+    m.player = { ...fakePlayer(), hls: { stopLoad: vi.fn(), startLoad: vi.fn() } }
+    mount()
+    await waitFor(() => expect(m.playProps?.videoControls?.onStopLoading).toBeTypeOf('function'))
+    m.playProps.videoControls.onStopLoading()
+    expect(m.player.hls.stopLoad).toHaveBeenCalledTimes(1)
+    m.playProps.videoControls.onResumeLoading()
+    expect(m.player.hls.startLoad).toHaveBeenCalledTimes(1)
+  })
+
+  it('does nothing without an hls.js player (Safari plays HLS itself)', async () => {
+    m.player = fakePlayer()
+    mount()
+    await waitFor(() => expect(m.playProps?.videoControls?.onStopLoading).toBeTypeOf('function'))
+    expect(() => { m.playProps.videoControls.onStopLoading(); m.playProps.videoControls.onResumeLoading() }).not.toThrow()
+  })
+})

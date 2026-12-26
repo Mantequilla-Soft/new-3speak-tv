@@ -711,6 +711,15 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
   const [editorVideoType, setEditorVideoType] = useState('video');
   // "Post as Short": the video the Short teases ({ author, permlink }), else null
   const [editorTeaser, setEditorTeaser] = useState(null);
+  // While the editor is open the player behind it neither plays nor keeps
+  // downloading the video (Watch's onStopLoading): the editor downloads the same
+  // video and needs the line. Loading goes on again when it closes.
+  useEffect(() => {
+    if (!showEditorModal) return undefined;
+    controlsRef.current?.onPause?.();
+    controlsRef.current?.onStopLoading?.();
+    return () => { controlsRef.current?.onResumeLoading?.(); };
+  }, [showEditorModal]);
   const [remixDropdownOpen, setRemixDropdownOpen] = useState(false);
   const remixDropdownRef = useRef(null);
 
