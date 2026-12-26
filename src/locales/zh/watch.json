@@ -87,7 +87,9 @@
     "createClip": "创建片段",
     "barStart": "拖到片段的起点",
     "barEnd": "起点 {{start}} · 现在拖到终点",
-    "barDone": "片段：{{start}} – {{end}}"
+    "barDone": "片段：{{start}} – {{end}}",
+    "postAsShort": "发布为短视频",
+    "postAsShortTitle": "选取这个视频中的一个片段，发布为链接回这里的短视频"
   },
   "share": {
     "defaultTitle": "3Speak 视频",

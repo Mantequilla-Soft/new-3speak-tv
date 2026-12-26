@@ -87,7 +87,9 @@
     "createClip": "Clip maken",
     "barStart": "Spoel naar het begin van je clip",
     "barEnd": "Start {{start}} · spoel nu naar het einde",
-    "barDone": "Clip: {{start}} – {{end}}"
+    "barDone": "Clip: {{start}} – {{end}}",
+    "postAsShort": "Als Short plaatsen",
+    "postAsShortTitle": "Kies een moment uit deze video en plaats het als Short die hiernaar terugverwijst"
   },
   "share": {
     "defaultTitle": "3Speak-video",

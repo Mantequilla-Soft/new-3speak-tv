@@ -87,7 +87,9 @@
     "createClip": "สร้างคลิป",
     "barStart": "เลื่อนไปที่จุดเริ่มต้นของคลิป",
     "barEnd": "เริ่ม {{start}} · ตอนนี้เลื่อนไปที่จุดสิ้นสุด",
-    "barDone": "คลิป: {{start}} – {{end}}"
+    "barDone": "คลิป: {{start}} – {{end}}",
+    "postAsShort": "โพสต์เป็น Short",
+    "postAsShortTitle": "เลือกช่วงหนึ่งของวิดีโอนี้แล้วโพสต์เป็น Short ที่ลิงก์กลับมาที่นี่"
   },
   "share": {
     "defaultTitle": "วิดีโอ 3Speak",

@@ -87,7 +87,9 @@
     "createClip": "Create clip",
     "barStart": "Seek to the start of your clip",
     "barEnd": "Start {{start}} · now seek to the end",
-    "barDone": "Clip: {{start}} – {{end}}"
+    "barDone": "Clip: {{start}} – {{end}}",
+    "postAsShort": "Post as Short",
+    "postAsShortTitle": "Pick a moment of this video and post it as a Short that links back here"
   },
   "share": {
     "defaultTitle": "3Speak Video",

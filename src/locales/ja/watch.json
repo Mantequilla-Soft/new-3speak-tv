@@ -87,7 +87,9 @@
     "createClip": "クリップを作成",
     "barStart": "クリップの開始位置に移動してください",
     "barEnd": "開始 {{start}} · 次に終了位置へ移動",
-    "barDone": "クリップ: {{start}} – {{end}}"
+    "barDone": "クリップ: {{start}} – {{end}}",
+    "postAsShort": "ショートとして投稿",
+    "postAsShortTitle": "この動画の一場面を選んで、この動画へのリンク付きのショートとして投稿します"
   },
   "share": {
     "defaultTitle": "3Speak の動画",

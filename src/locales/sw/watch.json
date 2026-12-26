@@ -87,7 +87,9 @@
     "createClip": "Tengeneza klipu",
     "barStart": "Nenda kwenye mwanzo wa klipu yako",
     "barEnd": "Mwanzo {{start}} · sasa nenda kwenye mwisho",
-    "barDone": "Klipu: {{start}} – {{end}}"
+    "barDone": "Klipu: {{start}} – {{end}}",
+    "postAsShort": "Chapisha kama Short",
+    "postAsShortTitle": "Chagua kipande cha video hii na ukichapishe kama Short inayounganisha kurudi hapa"
   },
   "share": {
     "defaultTitle": "Video ya 3Speak",
