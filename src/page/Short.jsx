@@ -1822,9 +1822,14 @@ const VideoShort = () => {
           // The Ideas tab: ideas this viewer has not seen yet, interest matches first.
           setLoading(true);
           const st = useAppStore.getState();
+          // A checker without the idea routes, or a failed call, shows the tab's
+          // empty state (with its way back to Discover), not the feed's error.
           const { ideas, more } = await fetchUnseenIdeas(user, {
             interests: st.interests || [],
             sync: !!user && st.watchHistoryEnabled !== false,
+          }).catch((err) => {
+            console.warn('[VideoShort] ideas unavailable:', err);
+            return { ideas: [], more: false };
           });
           ideasPoolRef.current = [];
           const list = await withLinkedIdea(ideas);
