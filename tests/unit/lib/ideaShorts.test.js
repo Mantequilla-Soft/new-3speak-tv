@@ -58,6 +58,25 @@ describe('formatIdeaShort', () => {
   })
 })
 
+describe('captions on ideas', () => {
+  it('finds them under the generator key, while author and permlink stay empty', () => {
+    const v = m.formatIdeaShort(card('idea-pomodoro-aaa111'))
+    expect(v.subtitleRef).toEqual({ author: 'idea-shorts', permlink: 'idea-pomodoro-aaa111' })
+    expect(v.author).toBe('')
+    expect(v.permlink).toBe('')
+  })
+
+  it('come on by default, and remember when the viewer turned them off', () => {
+    expect(m.ideaCaptionsOff()).toBe(false)
+    m.setIdeaCaptionsOff(true)
+    expect(m.ideaCaptionsOff()).toBe(true)
+    expect(localStorage.getItem('3speak-ideas-captions-off')).toBe('1')
+    m.setIdeaCaptionsOff(false)
+    expect(m.ideaCaptionsOff()).toBe(false)
+    expect(localStorage.getItem('3speak-ideas-captions-off')).toBeNull()
+  })
+})
+
 describe('mixIdeas', () => {
   const main = Array.from({ length: 14 }, (_, i) => ({ id: `s${i}` }))
 

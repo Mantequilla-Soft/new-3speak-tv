@@ -69,7 +69,7 @@ import { recordWatch } from '../utils/watchHistory';
 import { dropWatchedFromFeeds, rememberWatchedShort, dropWatchedShorts } from '../utils/feedWatched';
 import { dropAiShorts } from '../utils/aiFlags';
 import IdeaShortOverlay from '../components/IdeaShort/IdeaShortOverlay';
-import { fetchIdea, fetchIdeasToMix, fetchUnseenIdeas, markIdeaSeen, mixIdeas, shareTakeUrl } from '../lib/ideaShorts';
+import { fetchIdea, fetchIdeasToMix, fetchUnseenIdeas, ideaCaptionsOff, markIdeaSeen, mixIdeas, setIdeaCaptionsOff, shareTakeUrl } from '../lib/ideaShorts';
 import { recordReshare, getResharesForVideo, deleteReshare } from '../utils/reshares';
 import axios from 'axios';
 import { Helmet } from 'react-helmet-async';
@@ -2371,14 +2371,30 @@ const VideoShort = () => {
   }, [videos, currentIndex, pinBusy, t]);
 
   /* ---------- SUBTITLES ---------- */
+  // An idea short has no author or permlink (nothing creator-side may find it):
+  // its captions sit under the generator's own key (lib/ideaShorts.js), and they
+  // come on by themselves unless the viewer turned them off on an idea.
+  const isIdeaVideo = !!currentVideo?._idea;
+  const [ideaCcOff, setIdeaCcOff] = useState(ideaCaptionsOff);
   const {
     availableLanguages: subtitleLanguages,
     selectedLang: selectedSubtitleLang,
-    selectLanguage: selectSubtitleLang,
+    selectLanguage: selectViewerSubtitleLang,
     cues: subtitleCues,
     loading: subtitleLoading,
     subtitleStyle,
-  } = useSubtitles(currentVideo?.author, currentVideo?.permlink);
+  } = useSubtitles(
+    isIdeaVideo ? currentVideo.subtitleRef?.author : currentVideo?.author,
+    isIdeaVideo ? currentVideo.subtitleRef?.permlink : currentVideo?.permlink,
+    { autoSelect: isIdeaVideo && !ideaCcOff },
+  );
+  const selectSubtitleLang = useCallback((lang) => {
+    selectViewerSubtitleLang(lang);
+    if (isIdeaVideo) {
+      setIdeaCaptionsOff(!lang);
+      setIdeaCcOff(!lang);
+    }
+  }, [selectViewerSubtitleLang, isIdeaVideo]);
   const [subtitleMenuOpen, setSubtitleMenuOpen] = useState(false);
   const [subtitleMenuPos, setSubtitleMenuPos] = useState(null);
   const subtitleMenuRef = useRef(null);
@@ -4444,6 +4460,9 @@ const VideoShort = () => {
             <IdeaShortOverlay
               video={currentVideo}
               onMoreIdeas={ideasMode ? null : () => switchFeedMode('ideas')}
+              captions={subtitleCues.length > 0
+                ? <ShortsSubtitleOverlay timeRef={currentTimeRef} cues={subtitleCues} style={subtitleStyle} />
+                : null}
             />
           )}
           <div className="bottomOverlay">

@@ -1,10 +1,25 @@
-// At the very foot of an idea short, under its cards: flat, two short lines.
-.ideaShortOverlay {
+// At the very foot of an idea short, under its cards: its captions, if it has
+// any, then the strip. Taps on the captions go through to the video.
+.ideaShortFoot {
   position: absolute;
   left: 10px;
   right: 10px;
   bottom: 14px;
   z-index: 6;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+
+  &__captions .subtitle-overlay {
+    position: relative;
+    bottom: auto;
+    margin-bottom: 6px;
+    padding: 0;
+  }
+}
+
+// The strip: flat, two short lines.
+.ideaShortOverlay {
   display: flex;
   flex-direction: column;
   gap: 3px;

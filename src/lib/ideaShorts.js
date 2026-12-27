@@ -20,6 +20,25 @@ const SEEN_MAX = 500;
 // One idea after every this many shorts in the regular feed.
 export const IDEA_EVERY = 6;
 export const IDEA_ID_RE = /^idea-[a-z0-9-]{3,90}$/;
+// The subtitle generator keeps an idea's captions like any video's, under this
+// author with the idea's id as the permlink (Mongo `subtitles`).
+export const IDEA_SUBTITLE_AUTHOR = 'idea-shorts';
+const CAPTIONS_OFF_KEY = '3speak-ideas-captions-off';
+
+/**
+ * Captions on ideas come on by themselves, unless the viewer turned them off on
+ * one: that choice holds for the next ideas too, on this device.
+ */
+export function ideaCaptionsOff() {
+  try { return localStorage.getItem(CAPTIONS_OFF_KEY) === '1'; } catch { return false; }
+}
+
+export function setIdeaCaptionsOff(off) {
+  try {
+    if (off) localStorage.setItem(CAPTIONS_OFF_KEY, '1');
+    else localStorage.removeItem(CAPTIONS_OFF_KEY);
+  } catch { /* private mode */ }
+}
 
 /**
  * The link to one idea in the shorts player. Always the main site, never preview,
@@ -130,6 +149,8 @@ export function formatIdeaShort(it) {
   return {
     id: `idea:${it.id}`,
     ideaId: it.id,
+    // Where its captions are (useSubtitles), since author and permlink stay empty.
+    subtitleRef: { author: IDEA_SUBTITLE_AUTHOR, permlink: it.id },
     author: '',
     permlink: '',
     hivePermlink: null,

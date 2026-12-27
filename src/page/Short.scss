@@ -2630,9 +2630,22 @@ body { --shorts-bottom-reserve: 0px; --shorts-panel-w: 400px; --shorts-top: var(
     }
   }
 
-  // Phones: on the video, clear of the idea's foot strip (IdeaShortOverlay).
+  // Phones: on the video, clear of the idea's foot strip (IdeaShortOverlay),
+  // and its captions clear of this tile in turn.
   @include phone {
     .videoWrapper .actionSidebar.actionSidebar--idea { bottom: 124px; }
+    .ideaShortFoot__captions { padding-right: 100px; }
+  }
+  // Tall phones (19.5:9, most of them) have room under the cards: there the
+  // captions go above the progress bar (106px up) instead of across it. On a
+  // 16:9 phone the cards reach that far down, so they stay above the strip.
+  @media (max-width: 768px) and (max-aspect-ratio: 9/17) {
+    .ideaShortFoot__captions {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 100px; // + the foot's 14px + 6px margin: 120px up, clear of the bar
+    }
   }
 }
 
