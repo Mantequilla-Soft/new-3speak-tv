@@ -70,7 +70,7 @@ function rememberSeen(id) {
 }
 
 /**
- * The viewer watched this idea. `sync` (signed in, watch history on) also tells
+ * The viewer watched this idea. Its sync option (signed in, watch history on) also tells
  * the checker; that call is best effort and never throws.
  */
 export async function markIdeaSeen(user, id, { sync = false } = {}) {
@@ -102,7 +102,7 @@ export async function fetchIdeasToMix({ interests = [], limit = 8 } = {}) {
 
 /**
  * The Ideas tab: ideas this viewer has not seen. `exclude` = ids the page already
- * holds. With `sync`, the checker also leaves out what the account saw elsewhere.
+ * holds. With the sync option, the checker also leaves out what the account saw elsewhere.
  */
 export async function fetchUnseenIdeas(user, { exclude = [], interests = [], limit = 20, sync = false } = {}) {
   const body = { exclude: [...new Set([...seenIdeaIds(), ...exclude])].slice(-500), interests, limit };
