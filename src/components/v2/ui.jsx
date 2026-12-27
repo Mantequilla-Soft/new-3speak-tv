@@ -9,6 +9,7 @@ import { createPortal } from "react-dom";
 import { Icon } from "./Icon";
 import { cx, renderIcon } from "./helpers";
 import { useEscapeLayer } from "../../hooks/useDialog";
+import { usePortalRoot } from "../../utils/portalDocument";
 
 export { Icon };
 
@@ -243,6 +244,8 @@ export function Dialog({ open, onClose, title, sub, children, footer, width = 44
   }, [open]);
   const overlayRef = useRef(null);
   useVisibleArea(overlayRef, open);
+  // Inside the fullscreen player while it is fullscreen, else the body.
+  const root = usePortalRoot(document, Boolean(open));
   if (!open) return null;
   return createPortal(
     <div className="v2-dialog" ref={overlayRef} role="presentation" style={zIndex != null ? { zIndex } : undefined} onMouseDown={e => dismissible && backdropClose /* false: only X and Esc close it (a decision dialog) */ && e.target === e.currentTarget && onClose?.()}>
@@ -260,7 +263,7 @@ export function Dialog({ open, onClose, title, sub, children, footer, width = 44
         {footer && <div className="v2-dialog__foot">{footer}</div>}
       </div>
     </div>,
-    document.body,
+    root,
   );
 }
 export const Sheet = Dialog;

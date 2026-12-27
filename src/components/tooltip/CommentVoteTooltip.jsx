@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
-import { usePortalDoc } from '../../utils/portalDocument';
+import { usePortalDoc, usePortalRoot } from '../../utils/portalDocument';
 import { useTranslation, Trans } from 'react-i18next';
 import './CommentVoteTooltip.scss';
 import { useAppStore } from '../../lib/store';
@@ -76,6 +76,8 @@ const CommentVoteTooltip = ({
   const { t } = useTranslation();
   const presets = post ? POST_PRESETS : PRESETS;
   const doc = usePortalDoc();
+  // Inside the fullscreen player while it is fullscreen (its action row votes from there).
+  const portalTarget = usePortalRoot(doc, !!showTooltip);
   const { user, authenticated } = useAppStore();
   const [isLoading, setIsLoading] = useState(false);
   const [initializing, setInitializing] = useState(false);
@@ -685,7 +687,7 @@ const CommentVoteTooltip = ({
             )}
           </div>
         </div>,
-        doc.body
+        portalTarget
       )}
     </>
   );

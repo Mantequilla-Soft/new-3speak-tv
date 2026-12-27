@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.334',
+    category: 'watch',
+    date: '2026-12-27',
+    summary: 'In fullscreen, Vote, Comment, Share, Save and More now sit in a small row above the timeline at the bottom right; Vote, Share and Save work without leaving fullscreen.',
+  },
+  {
     version: '2.0.333',
     category: 'watch',
     date: '2026-12-26',
