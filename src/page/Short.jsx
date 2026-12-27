@@ -69,7 +69,7 @@ import { recordWatch } from '../utils/watchHistory';
 import { dropWatchedFromFeeds, rememberWatchedShort, dropWatchedShorts } from '../utils/feedWatched';
 import { dropAiShorts } from '../utils/aiFlags';
 import IdeaShortOverlay from '../components/IdeaShort/IdeaShortOverlay';
-import { fetchIdea, fetchIdeasToMix, fetchUnseenIdeas, markIdeaSeen, mixIdeas, recordTakeUrl } from '../lib/ideaShorts';
+import { fetchIdea, fetchIdeasToMix, fetchUnseenIdeas, markIdeaSeen, mixIdeas, shareTakeUrl } from '../lib/ideaShorts';
 import { recordReshare, getResharesForVideo, deleteReshare } from '../utils/reshares';
 import axios from 'axios';
 import { Helmet } from 'react-helmet-async';
@@ -1622,7 +1622,7 @@ const VideoShort = () => {
       return withLinkedIdea(await withIdeas(interleaveWarmup(formatted, formatIncubationShorts(items), 5)));
     };
 
-    // A shared idea (3speak.tv/shorts?idea=<id>, the link every "Record your take"
+    // A shared idea (3speak.tv/shorts?idea=<id>, the link every "Share your take"
     // post carries) plays first, seen or not. Asked for with the feed, not after it.
     const linkedIdeaId = !feedUser && !isStoriesMode ? new URLSearchParams(window.location.search).get('idea') : null;
     const linkedIdeaPending = linkedIdeaId ? fetchIdea(linkedIdeaId).catch(() => null) : null;
@@ -2784,13 +2784,13 @@ const VideoShort = () => {
     }
   }, [videos, currentIndex, t, user, isPremium]);
 
-  // "Record your take" on an idea short: the uploader as a Short. The post it makes
+  // "Share your take" on an idea short: the uploader as a Short. The post it makes
   // ends with a link back to this idea (ideaOf in context/EmbedUploadContext.jsx).
-  const handleRecordTake = useCallback(() => {
+  const handleShareTake = useCallback(() => {
     const vid = videos[currentIndex];
     if (!vid?._idea) return;
     try { playerRef.current?.pause?.(); } catch { /* not fatal */ }
-    navigate(recordTakeUrl(vid.ideaId));
+    navigate(shareTakeUrl(vid.ideaId));
   }, [videos, currentIndex, navigate]);
 
   // A window from the rail's More sheet (tip, promote, edit) pauses the short first.
@@ -4661,18 +4661,18 @@ const VideoShort = () => {
           </div>
         </div>
 
-        {/* An idea short's own dock: one tile, "Record your take". The regular dock
+        {/* An idea short's own dock: one tile, "Share your take". The regular dock
             below is hidden for it (.short-main.is-idea in Short.scss). */}
         {currentVideo._idea && (
           <div className="actionSidebar actionSidebar--idea" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
               className="actionItem actionItem--take"
-              title={t('shorts.ideas.recordTakeTitle')}
-              onClick={(e) => { e.stopPropagation(); handleRecordTake(); }}
+              title={t('shorts.ideas.shareTakeTitle')}
+              onClick={(e) => { e.stopPropagation(); handleShareTake(); }}
             >
               <Icon name="videocam" size={24} fill />
-              <span className="actionLabel">{t('shorts.ideas.recordTake')}</span>
+              <span className="actionLabel">{t('shorts.ideas.shareTake')}</span>
             </button>
           </div>
         )}

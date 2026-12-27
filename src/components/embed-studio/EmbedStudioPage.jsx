@@ -139,7 +139,7 @@ function EmbedStudioPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.search]);
 
-  // `?from=shorts&idea=<id>`: "Record your take" on an idea short. The Short's
+  // `?from=shorts&idea=<id>`: "Share your take" on an idea short. The Short's
   // post links back to the idea; its title comes from the checker for the line
   // and the note on the details step. Declared AFTER the reset above, which
   // clears it, for the same reason as the community.

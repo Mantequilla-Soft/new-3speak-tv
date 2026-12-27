@@ -164,7 +164,7 @@
     "openSource": "打开维基百科文章 {{title}}",
     "exhausted": "你已看完所有点子，正在显示“发现”。",
     "allSeen": "你暂时已看完所有点子。",
-    "recordTake": "录下你的看法",
-    "recordTakeTitle": "发布一条 Short，说说你对这个点子的看法"
+    "shareTake": "分享你的看法",
+    "shareTakeTitle": "发布一条 Short，说说你对这个点子的看法"
   }
 }

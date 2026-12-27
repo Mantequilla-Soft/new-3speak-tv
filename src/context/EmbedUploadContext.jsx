@@ -224,7 +224,7 @@ export function EmbedUploadProvider({ children }) {
   // A Story or Short teasing one of the creator's videos or premieres
   // (`?teaser=author/permlink`, "Tease as Story" on the watch page): { author, permlink } or null.
   const [teaserOf, setTeaserOf] = useState(null);
-  // A Short answering an idea short ("Record your take", `?idea=<id>`): { id, title }
+  // A Short answering an idea short ("Share your take", `?idea=<id>`): { id, title }
   // or null. The post ends with a link back to the idea (lib/ideaShorts.js).
   const [ideaOf, setIdeaOf] = useState(null);
   // The piece of the source a clip or remix was opened on in the editor

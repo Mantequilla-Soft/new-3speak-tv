@@ -27,7 +27,7 @@ export const CHANGELOG = [
     version: '2.0.335',
     category: 'shorts',
     date: '2026-12-27',
-    summary: 'New in Shorts: quick how-to Ideas, in their own tab and between other shorts. Record your take on any of them.',
+    summary: 'New in Shorts: quick how-to Ideas, in their own tab and between other shorts. Share your take on any of them.',
   },
   {
     version: '2.0.333',

@@ -160,10 +160,10 @@ describe('fetchUnseenIdeas', () => {
   })
 })
 
-describe('record your take', () => {
+describe('share your take', () => {
   it('links to the idea on the main site and opens the uploader as a Short', () => {
     expect(m.ideaLink('idea-five-whys-3d58b0')).toBe('https://3speak.tv/shorts?idea=idea-five-whys-3d58b0')
-    expect(m.recordTakeUrl('idea-five-whys-3d58b0')).toBe('/embed-studio?from=shorts&idea=idea-five-whys-3d58b0')
+    expect(m.shareTakeUrl('idea-five-whys-3d58b0')).toBe('/embed-studio?from=shorts&idea=idea-five-whys-3d58b0')
   })
 
   it('writes the post line with a flattened title, or the bare link', () => {

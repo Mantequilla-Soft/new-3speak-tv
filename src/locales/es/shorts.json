@@ -172,7 +172,7 @@
     "openSource": "Abrir el artículo de Wikipedia {{title}}",
     "exhausted": "Ya has visto todas las ideas. Mostrando Descubrir.",
     "allSeen": "Por ahora ya has visto todas las ideas.",
-    "recordTake": "Graba tu versión",
-    "recordTakeTitle": "Publica un Short con tu propia versión de esta idea"
+    "shareTake": "Comparte tu versión",
+    "shareTakeTitle": "Publica un Short con tu propia versión de esta idea"
   }
 }

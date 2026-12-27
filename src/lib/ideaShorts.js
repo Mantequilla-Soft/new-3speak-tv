@@ -27,8 +27,8 @@ export const IDEA_ID_RE = /^idea-[a-z0-9-]{3,90}$/;
  */
 export const ideaLink = (id) => `https://3speak.tv/shorts?idea=${encodeURIComponent(id)}`;
 
-/** "Record your take": the uploader, as a Short, answering this idea. */
-export const recordTakeUrl = (id) => `/embed-studio?from=shorts&idea=${encodeURIComponent(id)}`;
+/** "Share your take": the uploader, as a Short, answering this idea. */
+export const shareTakeUrl = (id) => `/embed-studio?from=shorts&idea=${encodeURIComponent(id)}`;
 
 /**
  * The line a take's post ends with: which idea it answers, linked. The title is

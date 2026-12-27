@@ -164,7 +164,7 @@
     "openSource": "위키백과 문서 {{title}} 열기",
     "exhausted": "아이디어를 모두 봤어요. 탐색을 보여드려요.",
     "allSeen": "지금은 아이디어를 모두 봤어요.",
-    "recordTake": "내 생각 녹화하기",
-    "recordTakeTitle": "이 아이디어에 대한 내 생각을 Short로 올리기"
+    "shareTake": "내 생각 공유하기",
+    "shareTakeTitle": "이 아이디어에 대한 내 생각을 Short로 올리기"
   }
 }

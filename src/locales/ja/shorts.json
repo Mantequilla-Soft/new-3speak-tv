@@ -164,7 +164,7 @@
     "openSource": "Wikipedia の記事「{{title}}」を開く",
     "exhausted": "アイデアをすべて見ました。発見を表示します。",
     "allSeen": "今のところアイデアはすべて見ました。",
-    "recordTake": "あなたの考えを撮る",
-    "recordTakeTitle": "このアイデアについてのあなたの考えを Short で投稿"
+    "shareTake": "あなたの考えを共有",
+    "shareTakeTitle": "このアイデアについてのあなたの考えを Short で投稿"
   }
 }

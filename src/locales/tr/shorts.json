@@ -168,7 +168,7 @@
     "openSource": "Vikipedi makalesini aç: {{title}}",
     "exhausted": "Tüm fikirleri gördün. Keşfet gösteriliyor.",
     "allSeen": "Şimdilik tüm fikirleri gördün.",
-    "recordTake": "Kendi yorumunu kaydet",
-    "recordTakeTitle": "Bu fikre kendi yorumunla bir Short paylaş"
+    "shareTake": "Kendi yorumunu paylaş",
+    "shareTakeTitle": "Bu fikre kendi yorumunla bir Short paylaş"
   }
 }
