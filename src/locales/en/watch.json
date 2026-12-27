@@ -144,6 +144,7 @@
     "editTitle": "Edit scheduled post (details, date, or cancel)"
   },
   "actions": {
+    "extras": "Extras",
     "voteOffChain": "Vote on this video. It is saved on 3Speak and pays no rewards.",
     "signInToVote": "Sign in to vote",
     "tagVideo": "Tag this video",

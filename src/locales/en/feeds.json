@@ -167,8 +167,12 @@
   "activity": {
     "warmup": "Warm-up",
     "aria": "Activity on 3Speak",
+    "all": "All",
     "community": "Community",
+    "quotes": "Quotes",
     "verbs": {
+      "moment": "saved to {{stash}}",
+      "quote": "quoted @{{user}}",
       "snap": "snap",
       "audio": "new audio",
       "playlist": "playlist",

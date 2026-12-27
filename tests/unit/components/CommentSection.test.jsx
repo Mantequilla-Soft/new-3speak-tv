@@ -4,6 +4,7 @@
 // video's creator, writing a comment (with the moment of the video it refers
 // to), replying, and editing your own comment. Hive is a stand-in client; the
 // broadcast (commentWithAioha) and the pin call are spies.
+import { useState } from 'react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { act, screen, within, waitFor } from '@testing-library/react'
 import { renderWithProviders, toastMessages } from './_render.jsx'
@@ -188,6 +189,20 @@ describe('the comments under a video', () => {
     expect(within(first).getByText('Pinned by creator')).toBeInTheDocument()
   })
 
+  it('does not repeat the time under the words, and shows no player for a saved moment', async () => {
+    const line = '\n<br><sup>replied to [1:15](https://3speak.tv/watch?v=badadib/my-video&t=75) on [3speak.tv](https://3speak.tv)</sup>'
+    m.call = vi.fn(async (_api, _method, [a, p]) => (`${a}/${p}` === 'badadib/my-video' ? [
+      raw('viewer-a', 'c1', { body: `Plain timed${line}`, json_metadata: '{"parentTimestamp":75}' }),
+      raw('viewer-b', 'c2', { body: `Saved part${line}\n\nhttps://play.3speak.tv/watch?v=badadib/my-video--t75`, json_metadata: '{"parentTimestamp":75,"3speak":{"moment":{"start":75,"end":105,"stash":"a"}}}' }),
+    ] : []))
+    mount()
+    for (const words of ['Plain timed', 'Saved part']) {
+      const c = (await screen.findByText(new RegExp(words))).closest('.comment-container')
+      expect(c).not.toHaveTextContent('replied to')
+      expect(within(c).getByRole('button', { name: /1:15/ })).toBeInTheDocument()
+    }
+  })
+
   it('jumps the video to the moment a comment refers to', async () => {
     const { user, onSeek } = mount()
     await loaded()
@@ -271,6 +286,28 @@ describe('writing a comment', () => {
     expect(within(first).getByRole('link', { name: 'listener' })).toBeInTheDocument()
     expect(composer()).toHaveValue('')
     expect(screen.getByRole('heading', { name: '4 comments' })).toBeInTheDocument()
+  })
+
+  it('a moment saved in the player shows at the top at once, with a link to its stash', async () => {
+    const posted = {
+      permlink: 're-my-video-9', body: 'Watch this bit\n<br><sup>replied to [1:15](https://3speak.tv/watch?v=badadib/my-video&t=75) on [3speak.tv](https://3speak.tv)</sup>',
+      metadata: { parentTimestamp: 75, '3speak': { moment: { start: 75, end: 105, stash: 'Creator tips' } } },
+    }
+    let save
+    function Page() {
+      const [saved, setSaved] = useState(null)
+      save = setSaved
+      return <CommentSection author="badadib" permlink="my-video" currentTime={0} duration={600} onSeek={vi.fn()} posted={saved} />
+    }
+    renderWithProviders(<Page />)
+    await loaded()
+    act(() => save(posted))
+    const mine = await waitFor(() => commentOf('Watch this bit'))
+    expect(document.querySelector('.comment-list > .comment-container')).toBe(mine)
+    expect(within(mine).getByRole('link', { name: /Creator tips/ })).toHaveAttribute('href', '/moments/listener/creator-tips')
+    expect(within(mine).getByRole('button', { name: /1:15/ })).toBeInTheDocument()
+    expect(mine).not.toHaveTextContent('replied to')
+    expect(within(commentOf('Body of c2')).queryByRole('link', { name: /Creator tips/ })).toBeNull()
   })
 
   it('ties the comment to the moment it was written at, and links timestamps in it', async () => {

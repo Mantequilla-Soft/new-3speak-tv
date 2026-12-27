@@ -142,6 +142,7 @@
     "editTitle": "予約投稿を編集（詳細、日時、キャンセル）"
   },
   "actions": {
+    "extras": "エクストラ",
     "voteOffChain": "この動画に投票します。投票は 3Speak に保存され、報酬は発生しません。",
     "signInToVote": "投票するにはログイン",
     "tagVideo": "この動画にタグを付ける",

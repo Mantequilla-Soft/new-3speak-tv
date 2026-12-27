@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.336',
+    category: 'watch',
+    date: '2026-12-27',
+    summary: "Save the best part of a video: press Save this part, add one line and collect it in a stash others can follow. New stashes and quote cards show on the home page and on profiles. You'll find it with Clip, React and Share & earn under the new Extras button.",
+  },
+  {
     version: '2.0.335',
     category: 'shorts',
     date: '2026-12-27',

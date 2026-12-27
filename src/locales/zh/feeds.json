@@ -160,8 +160,12 @@
   "activity": {
     "warmup": "热身",
     "aria": "3Speak 上的动态",
+    "all": "全部",
     "community": "社区",
+    "quotes": "引言",
     "verbs": {
+      "moment": "保存到 {{stash}}",
+      "quote": "引用了 @{{user}}",
       "snap": "发了 Snap",
       "audio": "发布了新音频",
       "playlist": "播放列表",

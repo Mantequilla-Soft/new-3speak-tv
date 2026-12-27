@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { TRANSLATE_API_URL } from './config';
 import { getLanguage } from '../i18n';
+import { dropMomentPlayer } from './timestamps';
 
 const STORAGE_KEY = '3speak-translate-lang';
 
@@ -58,7 +59,7 @@ export function setTargetLanguage(code) {
 }
 
 function stripMarkdownAndHtml(text) {
-  let s = text;
+  let s = dropMomentPlayer(text);
   // Remove "replied to [timestamp](link) on [host](url)" footers
   s = s.replace(/\n?<br\s*\/?>\s*<sup>\s*replied to.*?<\/sup>/gi, '');
   s = s.replace(/\n?\*?\*?replied to \[.*?\]\([^)]*\).*$/gim, '');

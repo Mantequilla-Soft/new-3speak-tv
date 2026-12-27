@@ -85,27 +85,29 @@ export function WatchMoreMenu({ tiles = [], rows = [], close }) {
  * actions, and a "More" tile that opens the video action menu (07d): a grid of
  * tiles for the extras, then rows, the destructive one in accent. On a wide
  * screen the menu is a popover under the tile; on a narrow one it is a sheet.
+ * "Extras" next to it is a second menu of the same kind, there when it has
+ * something in it (save a part, clip, react, Share & earn).
  *
- * tiles / moreTiles / moreRows: [{ id, icon, label, onClick(e, close), active,
+ * tiles / extrasTiles / moreTiles / moreRows: [{ id, icon, label, onClick(e, close), active,
  * tone, fill, title, ariaLabel, disabled, lock, danger, muted, wideOnly,
  * narrowOnly, keepOpen, primary, kbd, keys }]. `kbd` is the key chip a menu
  * tile shows ("S"), `keys` its aria-keyshortcuts ("Shift+S"); `muted` greys a
  * row (the feed-tuning rows of 07d). A `primary` tile is tinted at rest. `keepOpen` leaves the menu open after the click (the reblog's
  * first tap only arms it); the handler gets `close` to shut it itself.
  */
-export default function WatchDock({ tiles, moreTiles = [], moreRows = [], wide, className }) {
+export default function WatchDock({ tiles, extrasTiles = [], moreTiles = [], moreRows = [], wide, className }) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(null); // 'extras' | 'more'
   const [place, setPlace] = useState(null);
   const wrapRef = useRef(null);
   const menuRef = useRef(null);
-  const close = () => setOpen(false);
+  const close = () => setOpen(null);
 
   // Popover: a click outside or Esc closes it. The sheet brings its own.
   useEffect(() => {
     if (!open || !wide) return undefined;
-    const onDown = (e) => { if (!wrapRef.current?.contains(e.target)) setOpen(false); };
-    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+    const onDown = (e) => { if (!wrapRef.current?.contains(e.target)) setOpen(null); };
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(null); };
     document.addEventListener('mousedown', onDown);
     document.addEventListener('keydown', onKey);
     return () => {
@@ -133,11 +135,12 @@ export default function WatchDock({ tiles, moreTiles = [], moreRows = [], wide, 
   }, [open, wide]);
 
   const visible = (item) => item && !(wide ? item.narrowOnly : item.wideOnly);
-  const extraTiles = moreTiles.filter(visible);
-  const extraRows = moreRows.filter(visible);
-  const hasMore = extraTiles.length + extraRows.length > 0;
-
-  const menu = <WatchMoreMenu tiles={extraTiles} rows={extraRows} close={close} />;
+  const menus = [
+    { id: 'extras', icon: 'movie', label: t('watch.actions.extras'), tiles: extrasTiles.filter(visible), rows: [] },
+    { id: 'more', icon: 'more_horiz', label: t('spotlight.icons.plus'), tiles: moreTiles.filter(visible), rows: moreRows.filter(visible) },
+  ].filter((m) => m.tiles.length + m.rows.length > 0);
+  const shown = menus.find((m) => m.id === open) || null;
+  const menu = shown && <WatchMoreMenu tiles={shown.tiles} rows={shown.rows} close={close} />;
 
   return (
     <div className={cx('wv2-dock', className)} ref={wrapRef}>
@@ -158,20 +161,21 @@ export default function WatchDock({ tiles, moreTiles = [], moreRows = [], wide, 
             {...actionProps(item, (e) => item.onClick?.(e, close))}
           />
         ))}
-        {hasMore && (
+        {menus.map((m) => (
           <DockTile
-            icon="more_horiz"
-            label={t('spotlight.icons.plus')}
-            active={open}
+            key={m.id}
+            icon={m.icon}
+            label={m.label}
+            active={open === m.id}
             tone="cyan"
             fill={false}
             aria-haspopup="menu"
-            aria-expanded={open}
-            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open === m.id}
+            onClick={() => setOpen((o) => (o === m.id ? null : m.id))}
           />
-        )}
+        ))}
       </div>
-      {open && wide && (
+      {shown && wide && (
         <div
           ref={menuRef}
           className={cx('v2-menu wv2-dock__menu', place?.up && 'wv2-dock__menu--up')}
@@ -182,7 +186,7 @@ export default function WatchDock({ tiles, moreTiles = [], moreRows = [], wide, 
         </div>
       )}
       {!wide && (
-        <Dialog open={open} onClose={close} title={t('spotlight.icons.plus')} closeLabel={t('common.actions.close')} className="wv2-more-sheet">
+        <Dialog open={!!shown} onClose={close} title={shown?.label} closeLabel={t('common.actions.close')} className="wv2-more-sheet">
           {menu}
         </Dialog>
       )}

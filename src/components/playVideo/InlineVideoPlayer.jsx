@@ -28,6 +28,12 @@ import './InlineVideoPlayer.scss';
  * sends to the watch page instead; reactions, subtitles, quality and the rest of
  * the watch page's extras. Mounted only once someone presses play, so a chat full
  * of links does not start a player (or an ad request) per link.
+ *
+ * `range` ({ start, end } in seconds) plays one part: it starts there, pauses at the
+ * end once and calls `onRangeEnd`. Playing on after that is an ordinary play. A part
+ * counts as a view once 5 seconds of it played, so swiping past a card is none, and
+ * comes without a spot (`ads={false}`): a break per 30-second card would be all ads.
+ * `apiRef` gets { replay }.
  */
 
 // Mute/volume preference, shared with the watch page.
@@ -52,7 +58,9 @@ const APPLE_HLS_CAPS = {
 // need this on top.)
 let pauseCurrentInline = null;
 
-export default function InlineVideoPlayer({ author, permlink, poster = null, onOpenWatch = null }) {
+const VIEW_AFTER_SECONDS = 5;
+
+export default function InlineVideoPlayer({ author, permlink, poster = null, onOpenWatch = null, range = null, onRangeEnd = null, ads = true, apiRef = null }) {
   const { t } = useTranslation();
   const user = useAppStore((s) => s.user);
   const premiumStatus = usePremiumStatus(user);
@@ -102,6 +110,8 @@ export default function InlineVideoPlayer({ author, permlink, poster = null, onO
 
   // Callback ref for the SDK, object ref for everything that measures the element
   // (the banner click target, the seek guard). See the same pair in Watch.jsx.
+  const rangeStart = range ? range.start : 0;
+  const rangeEnd = range ? range.end : null;
   const [videoAttached, setVideoAttached] = useState(false);
   const videoElRef = useRef(null);
   const videoRef = useCallback((element) => {
@@ -136,7 +146,7 @@ export default function InlineVideoPlayer({ author, permlink, poster = null, onO
     const viewer = (useAppStore.getState().user || '').toLowerCase() || null;
     beginVideo();
     (async () => {
-      const got = await loadWithSpot({
+      const got = !ads ? 'plain' : await loadWithSpot({
         api: sdkApiRef.current, author, permlink, viewer, loadVideo,
         isActive: () => active,
       });
@@ -146,15 +156,44 @@ export default function InlineVideoPlayer({ author, permlink, poster = null, onO
       loadVideo(`${author}/${permlink}`).catch(() => { if (active) setFailed(true); });
     })();
     return () => { active = false; };
-  }, [player, videoAttached, author, permlink, loadVideo, beginVideo, loadWithSpot]);
+  }, [player, videoAttached, author, permlink, loadVideo, beginVideo, loadWithSpot, ads]);
 
   // Someone pressed play to get here, so start as soon as there is a frame.
   useEffect(() => {
     if (!player) return undefined;
     return player.on('ready', () => {
+      if (rangeStart > 0) seek(adBreakRef.current.playerTimeFor(rangeStart));
       player.play().catch(() => { /* the play button is right there */ });
     });
-  }, [player]);
+  }, [player, rangeStart, seek, adBreakRef]);
+
+  // One part only: pause at its end, once. The player reports the old time for a
+  // beat after the seek, so the end counts only after playback was inside the part.
+  const insideRef = useRef(false);
+  const endedRef = useRef(false);
+  const onRangeEndRef = useRef(onRangeEnd);
+  useEffect(() => { onRangeEndRef.current = onRangeEnd; });
+  const atSec = adBreakRef.current.contentTime(playerState.currentTime);
+  useEffect(() => {
+    if (rangeEnd == null || endedRef.current || !Number.isFinite(atSec)) return;
+    if (!insideRef.current) { insideRef.current = atSec >= rangeStart - 1 && atSec < rangeEnd; return; }
+    if (atSec < rangeEnd) return;
+    endedRef.current = true;
+    pause();
+    onRangeEndRef.current?.();
+  }, [atSec, rangeStart, rangeEnd, pause]);
+  useEffect(() => {
+    if (!apiRef) return undefined;
+    apiRef.current = {
+      replay: () => {
+        insideRef.current = false;
+        endedRef.current = false;
+        seek(adBreakRef.current.playerTimeFor(rangeStart));
+        player?.play().catch(() => {});
+      },
+    };
+    return () => { apiRef.current = null; };
+  }, [apiRef, player, seek, rangeStart, adBreakRef]);
 
   // Watch time in CONTENT seconds, and the view count, exactly as on the watch page.
   useWatchDuration({
@@ -168,9 +207,10 @@ export default function InlineVideoPlayer({ author, permlink, poster = null, onO
   const viewCountedRef = useRef(false);
   useEffect(() => {
     if (playerState?.paused !== false || viewCountedRef.current) return;
+    if (rangeEnd != null && !(insideRef.current && atSec >= rangeStart + Math.min(VIEW_AFTER_SECONDS, rangeEnd - rangeStart - 1))) return;
     viewCountedRef.current = true;
     recordView(sdkApiRef.current, author, permlink);
-  }, [playerState?.paused, author, permlink]);
+  }, [playerState?.paused, author, permlink, atSec, rangeStart, rangeEnd]);
 
   // One player at a time: the watch page, audio and shorts pause for this, and
   // this pauses for them and for any other inline player.

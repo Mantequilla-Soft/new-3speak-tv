@@ -421,6 +421,21 @@
 
   .comment-creator-pill { height: 18px; padding: 0 6px; }
 
+  // The stash a moment is in (lib/moments.js).
+  .comment-stash {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 180px;
+    overflow: hidden;
+    @include v2.text(meta);
+    color: var(--muted);
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    &:hover { color: var(--cyan); }
+  }
+
   .comment-timestamp-badge {
     display: inline-flex;
     align-items: center;

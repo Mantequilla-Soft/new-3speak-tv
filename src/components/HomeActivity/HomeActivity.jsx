@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
@@ -21,6 +21,9 @@ import { goalLabel, goalAmount, goalHint } from "../Incubation/IncubationProgres
 import { Progress } from "../v2/ui";
 import PremiumBadge from "../PremiumBadge/PremiumBadge";
 import { rankGroups, fitCount } from "./rankGroups";
+import { fetchRecent, stashPath } from "../../lib/moments";
+import { fixVideoThumbnail, squareCover, fallbackImg } from "../../utils/fixThumbnails";
+import { mergeActivity } from "./mergeActivity";
 import "./HomeActivity.scss";
 
 // Service accounts whose audio and playlists never show in the feed (the same
@@ -73,12 +76,33 @@ function useCommunityActivity(user) {
     ];
     return out.sort((a, b) => timeOf(b.at) - timeOf(a.at)).slice(0, ROWS);
   }, [snapsQ.data, audio, playlistsQ.data, user]);
-  return { rows, audio, loading: snapsQ.isLoading && audioQ.isLoading && playlistsQ.isLoading };
+  return {
+    rows,
+    audio,
+    loading: snapsQ.isLoading && audioQ.isLoading && playlistsQ.isLoading,
+    settled: !snapsQ.isLoading && !audioQ.isLoading && !playlistsQ.isLoading,
+  };
+}
+
+// New moments (one row per stash, lib/moments.js) and quote cards.
+function useMomentsActivity(user) {
+  const showNsfw = useAppStore((s) => s.showNsfw);
+  const q = useQuery({
+    queryKey: ["moments", "recent", user || null, showNsfw],
+    queryFn: () => fetchRecent(user),
+    staleTime: 5 * 60 * 1000,
+    retry: 1,
+  });
+  return useMemo(() => ({
+    settled: !q.isLoading,
+    moments: (q.data?.stashes || []).map((s) => ({ kind: "moment", key: `m-${s.owner}/${s.key}`, who: s.owner, at: s.moment.created, data: s })),
+    quotes: (q.data?.quotes || []).map((x) => ({ kind: "quote", key: `q-${x.author}/${x.permlink}`, who: x.author, at: x.created, data: x })),
+  }), [q.data, q.isLoading]);
 }
 
 // While nobody is live, the Live tab lists the newest stream recording of each
-// creator (owner 2026-11-20), from the checker's /feeds/stream-vods. Only asked
-// for once the tab is open and empty.
+// creator (owner 2026-11-20), from the checker's /feeds/stream-vods. The All tab
+// has the ones of the last days.
 function useRecentStreamVods(user, enabled) {
   const showNsfw = useAppStore((s) => s.showNsfw);
   return useQuery({
@@ -117,6 +141,28 @@ function useGroupActivity(user, enabled) {
         week: activity[name]?.week || 0,
         latest: activity[name]?.latest?.[0] || null,
       }));
+    },
+  });
+}
+
+// For the All tab: the groups with the newest videos of the last days, by when
+// that video came. A handful, so their titles are a handful of Hive reads.
+const GROUP_NEWS = 6;
+function useGroupNews(enabled) {
+  return useQuery({
+    queryKey: ["home-activity-group-news"],
+    enabled,
+    staleTime: 10 * 60 * 1000,
+    retry: 1,
+    queryFn: async () => {
+      const { data } = await axios.get(`${FEED_URL}/feeds/communities/activity`);
+      const newest = Object.entries(data?.communities || {})
+        .map(([name, a]) => ({ name, week: a?.week || 0, latest: a?.latest?.[0] || null }))
+        .filter((g) => g.latest?.created)
+        .sort((a, b) => timeOf(b.latest.created) - timeOf(a.latest.created))
+        .slice(0, GROUP_NEWS);
+      const titles = await Promise.all(newest.map((g) => getCommunity(g.name).catch(() => null)));
+      return newest.map((g, i) => ({ ...g, title: titles[i]?.title || g.name }));
     },
   });
 }
@@ -249,10 +295,77 @@ function InlineAudio({ item, queue }) {
   );
 }
 
+// A moment's part of the video: its picture with the second it starts at, and the title.
+function MomentPart({ moment }) {
+  const { video } = moment;
+  return (
+    <Link to={stashPath(moment.author, moment.stash, moment.permlink)} className="home-activity__part" tabIndex={-1}>
+      <span className="home-activity__part-pic">
+        <img src={video.thumbnail ? fixVideoThumbnail({ thumbnail_url: video.thumbnail, thumbnail: video.thumbnail }) : fallbackImg} alt="" loading="lazy" onError={(e) => { if (!e.currentTarget.src.endsWith(fallbackImg)) e.currentTarget.src = fallbackImg; }} />
+        <span className="num">{clock(moment.start) || "0:00"}</span>
+      </span>
+      <span className="home-activity__part-title">{video.title}</span>
+    </Link>
+  );
+}
+
+// One row of the All, Community, Moments and Quotes lists, by its kind.
+function ActivityRow({ row: r, queue }) {
+  const { t } = useTranslation();
+  const avatar = `/img/u/${r.kind === "group" ? r.data.name : r.who}/avatar/small`;
+  const person = { avatar, who: r.who, account: r.who, age: ageOf(r.at) };
+  switch (r.kind) {
+    case "audio":
+      return (
+        <Row {...person} to={audioItemPath(r.data)} verb={t("feeds.activity.verbs.audio")} body={r.data.title || r.data.originalFilename}>
+          <InlineAudio item={r.data} queue={queue} />
+        </Row>
+      );
+    case "playlist":
+      return <Row {...person} to={`/playlist/${r.data.id}`} verb={t("feeds.activity.verbs.playlist")} body={r.data.name} />;
+    case "live":
+      return (
+        <Row {...person} to={r.data._openpodRoom ? `/openpods/${r.data.roomName}` : `/watch/${r.data.roomName}`} icon="sensors" verb={t("feeds.activity.verbs.live")} body={r.data.title}>
+          <span className="home-activity__watching">{t("cards.watchingNow", { count: r.data.views || 0 })}</span>
+        </Row>
+      );
+    case "vod":
+      return (
+        <Row {...person} to={`/watch?v=${r.data.author}/${r.data.permlink}`} verb={t("feeds.activity.verbs.streamed")} body={r.data.title}>
+          {clock(r.data.duration) && <span className="home-activity__len home-activity__vod-len num">{clock(r.data.duration)}</span>}
+        </Row>
+      );
+    case "group":
+      return <Row avatar={avatar} who={r.data.title} to={`/community/${r.data.name}`} verb={t("feeds.activity.verbs.group", { count: r.data.week })} age={ageOf(r.at)} body={r.data.latest?.title || ""} />;
+    case "moment":
+      return (
+        <Row {...person} to={stashPath(r.who, r.data.key, r.data.moment.permlink)} verb={t("feeds.activity.verbs.moment", { stash: r.data.name })} body={r.data.moment.note}>
+          <MomentPart moment={r.data.moment} />
+        </Row>
+      );
+    case "quote": {
+      const to = `/post/${r.data.author}/${r.data.permlink}`;
+      return (
+        <Row {...person} to={to} verb={t("feeds.activity.verbs.quote", { user: r.data.source_author })} body={r.data.words}>
+          <Link to={to} className="home-activity__quote"><img src={squareCover(r.data.image, 320)} alt={r.data.line} loading="lazy" /></Link>
+        </Row>
+      );
+    }
+    default:
+      return <Row {...person} to={`/@${r.who}?tab=community`} verb={t("feeds.activity.verbs.snap")} body={bodyToPlaintext(r.data.body || "")} />;
+  }
+}
+
+// The All tab waits this long for its slowest source, so rows do not jump in
+// between the ones being read; what comes later is sorted in.
+const SETTLE_MS = 2500;
+
 /**
- * The activity panel beside the Home feed (20a): Community | Live | Groups in
- * a segmented track over a fixed-height list that scrolls inside, so switching
- * tabs never changes the panel's size. Shown from 1280px up (HomeGrouped).
+ * The activity panel beside the Home feed (20a): All | Community | Live | Groups |
+ * Moments | Quotes in a segmented track over a fixed-height list that scrolls
+ * inside, so switching tabs never changes the panel's size. All (owner 2026-12-27)
+ * is the others merged, newest first, who is live now on top. Moments and Quotes
+ * are there once there are some. Shown from 1280px up (HomeGrouped).
  */
 export default function HomeActivity() {
   const { t } = useTranslation();
@@ -264,14 +377,31 @@ export default function HomeActivity() {
   // Warm-up is the open tab for them until they pick another one; derived, not
   // set later, so it is open from the very first frame the session is known.
   const [picked, setPicked] = useState(null);
-  const tab = picked && (picked !== "warmup" || isWarmup) ? picked : (isWarmup ? "warmup" : "community");
+  const tab = picked && (picked !== "warmup" || isWarmup) ? picked : (isWarmup ? "warmup" : "all");
   const setTab = setPicked;
   const warmup = useWarmupProgress(isWarmup);
   const community = useCommunityActivity(user);
   const live = useLiveStreams();
   // Only asked once the Groups tab is opened: a handful of Hive reads.
   const groups = useGroupActivity(user, tab === "groups");
-  const vods = useRecentStreamVods(user, tab === "live" && !live.length);
+  const vods = useRecentStreamVods(user, tab === "all" || (tab === "live" && !live.length));
+  const recent = useMomentsActivity(user);
+  const groupNews = useGroupNews(tab === "all");
+
+  const liveRows = useMemo(() => live.map((s) => ({ kind: "live", key: `l-${s.roomName}`, who: s.author, at: s.created_at, data: s })), [live]);
+  const vodRows = useMemo(() => (vods.data || []).map((v) => ({ kind: "vod", key: `v-${v.author}/${v.permlink}`, who: v.author, at: v.created, data: v })), [vods.data]);
+  const all = useMemo(() => mergeActivity({
+    live: liveRows,
+    community: community.rows,
+    moments: recent.moments,
+    quotes: recent.quotes,
+    vods: vodRows,
+    groups: (groupNews.data || []).map((g) => ({ kind: "group", key: `g-${g.name}`, who: g.name, at: g.latest.created, data: g })),
+  }), [liveRows, community.rows, recent, vodRows, groupNews.data]);
+  const [waited, setWaited] = useState(false);
+  useEffect(() => { const id = setTimeout(() => setWaited(true), SETTLE_MS); return () => clearTimeout(id); }, []);
+  const [allReady, setAllReady] = useState(false);
+  if (!allReady && (waited || (community.settled && recent.settled && !live.loading && !vods.isLoading && !groupNews.isLoading))) setAllReady(true);
 
   // Groups: up to 16 are fetched, but only the rows that fit whole are shown,
   // no scrolling and no half row at the bottom (owner 2026-11-22). Measured
@@ -299,59 +429,41 @@ export default function HomeActivity() {
     };
   }, [fitGroups, groups.data]);
 
+  // The open tab stays in view when the track is too narrow for all of them.
+  const tabsRef = useRef(null);
+  useEffect(() => { tabsRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView?.({ inline: "nearest", block: "nearest" }); }, [tab]);
+
   const tabs = [
     ...(isWarmup ? [{ key: "warmup", label: t("feeds.activity.warmup") }] : []),
+    { key: "all", label: t("feeds.activity.all") },
     { key: "community", label: t("feeds.activity.community") },
     // Someone is live: a red count beside the label (owner 2026-11-12).
     { key: "live", label: t("nav.tabs.live"), count: live.length },
     { key: "groups", label: t("nav.bottom.groups") },
+    ...(recent.moments.length || tab === "moments" ? [{ key: "moments", label: t("moments.title") }] : []),
+    ...(recent.quotes.length || tab === "quotes" ? [{ key: "quotes", label: t("feeds.activity.quotes") }] : []),
   ];
-  const seeAll = tab === "live" ? "/live" : tab === "groups" ? "/groups" : tab === "warmup" ? "/profile" : null;
+  const seeAll = tab === "live" ? "/live" : tab === "groups" ? "/groups" : tab === "moments" ? "/moments" : tab === "warmup" ? "/profile" : null;
 
+  const rowsOf = (rows) => rows.map((r) => <ActivityRow key={r.key} row={r} queue={community.audio} />);
+  const empty = <p className="home-activity__empty">{t("feeds.activity.emptyCommunity")}</p>;
   let list;
   if (tab === "warmup") {
     list = <WarmupGoals progress={warmup} />;
+  } else if (tab === "all") {
+    list = !allReady ? <RowSkeletons /> : all.length ? rowsOf(all) : empty;
   } else if (tab === "community") {
-    list = community.rows.length ? community.rows.map((r) => {
-      if (r.kind === "audio") {
-        return (
-          <Row key={r.key} to={audioItemPath(r.data)} avatar={`/img/u/${r.who}/avatar/small`}
-            who={r.who} account={r.who} verb={t("feeds.activity.verbs.audio")} age={ageOf(r.at)} body={r.data.title || r.data.originalFilename}>
-            <InlineAudio item={r.data} queue={community.audio} />
-          </Row>
-        );
-      }
-      if (r.kind === "playlist") {
-        return (
-          <Row key={r.key} to={`/playlist/${r.data.id}`} avatar={`/img/u/${r.who}/avatar/small`}
-            who={r.who} account={r.who} verb={t("feeds.activity.verbs.playlist")} age={ageOf(r.at)} body={r.data.name} />
-        );
-      }
-      return (
-        <Row key={r.key} to={`/@${r.who}?tab=community`} avatar={`/img/u/${r.who}/avatar/small`}
-          who={r.who} account={r.who} verb={t("feeds.activity.verbs.snap")} age={ageOf(r.at)} body={bodyToPlaintext(r.data.body || "")} />
-      );
-    }) : community.loading ? <RowSkeletons /> : <p className="home-activity__empty">{t("feeds.activity.emptyCommunity")}</p>;
+    list = community.rows.length ? rowsOf(community.rows) : community.loading ? <RowSkeletons /> : empty;
+  } else if (tab === "moments" || tab === "quotes") {
+    list = recent[tab].length ? rowsOf(recent[tab]) : empty;
   } else if (tab === "live" && live.loading && !live.length) {
     list = <RowSkeletons />;
   } else if (tab === "live") {
-    list = live.length ? live.map((s) => (
-      <Row key={s.roomName} to={s._openpodRoom ? `/openpods/${s.roomName}` : `/watch/${s.roomName}`}
-        avatar={`/img/u/${s.author}/avatar/small`} icon="sensors"
-        who={s.author} account={s.author} verb={t("feeds.activity.verbs.live")} age={ageOf(s.created_at)} body={s.title}>
-        <span className="home-activity__watching">{t("cards.watchingNow", { count: s.views || 0 })}</span>
-      </Row>
-    )) : (
+    list = live.length ? rowsOf(liveRows) : (
       <>
         <p className="home-activity__empty">{t("feeds.activity.emptyLive")}</p>
         {vods.data?.length > 0 && <h3 className="home-activity__subhead">{t("feeds.activity.recentStreams")}</h3>}
-        {(vods.data || []).map((v) => (
-          <Row key={`${v.author}/${v.permlink}`} to={`/watch?v=${v.author}/${v.permlink}`}
-            avatar={`/img/u/${v.author}/avatar/small`}
-            who={v.author} account={v.author} verb={t("feeds.activity.verbs.streamed")} age={ageOf(v.created)} body={v.title}>
-            {clock(v.duration) && <span className="home-activity__len home-activity__vod-len num">{clock(v.duration)}</span>}
-          </Row>
-        ))}
+        {rowsOf(vodRows)}
       </>
     );
   } else {
@@ -363,7 +475,7 @@ export default function HomeActivity() {
 
   return (
     <section className="home-activity" aria-label={t("feeds.activity.aria")}>
-      <div className="home-activity__tabs" role="tablist" aria-label={t("feeds.activity.aria")}>
+      <div ref={tabsRef} className="home-activity__tabs" role="tablist" aria-label={t("feeds.activity.aria")}>
         {tabs.map((x) => (
           <button key={x.key} type="button" role="tab" aria-selected={tab === x.key}
             className={cx("home-activity__tab", tab === x.key && "is-on")} onClick={() => setTab(x.key)}>

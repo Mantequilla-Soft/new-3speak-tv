@@ -174,8 +174,12 @@
   "activity": {
     "warmup": "Aquecimento",
     "aria": "Atividade no 3Speak",
+    "all": "Tudo",
     "community": "Comunidade",
+    "quotes": "Citações",
     "verbs": {
+      "moment": "salvou em {{stash}}",
+      "quote": "citou @{{user}}",
       "snap": "snap",
       "audio": "novo áudio",
       "playlist": "playlist",

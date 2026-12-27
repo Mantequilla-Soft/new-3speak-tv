@@ -41,8 +41,8 @@ export async function fetchClipIdeas(user, permlink, { lang } = {}) {
 export const shortRangeParam = (start, end) => `${Math.max(0, Math.floor(start))}-${Math.max(0, Math.floor(end))}`;
 
 /** The `short=S-E` range from a query string, or null. At most 2 minutes, as the editor holds. */
-export function parseShortRange(search) {
-  const raw = new URLSearchParams(search || '').get('short');
+export function parseShortRange(search, param = 'short') {
+  const raw = new URLSearchParams(search || '').get(param);
   const m = /^(\d{1,6})-(\d{1,6})$/.exec(raw || '');
   if (!m) return null;
   const start = Number(m[1]);

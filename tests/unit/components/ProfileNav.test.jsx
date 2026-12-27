@@ -255,7 +255,7 @@ describe('the account menu', () => {
     const { user, menu } = mount()
     const head = (name) => screen.getByRole('button', { name: new RegExp(`^${name}`) })
     expect(head('Creator tools')).toHaveAttribute('aria-expanded', 'true')
-    expect(head('Community')).toHaveTextContent('Groups, Live, Chat, Rankings, Weekly challenge, Earn')
+    expect(head('Community')).toHaveTextContent('Groups, Live, Chat, Moments, Rankings, Weekly challenge, Earn')
     expect(head('Help and 3Speak')).toHaveTextContent('About 3Speak, FAQ, Discord, X, Telegram')
     await openFolder(user, 'Community')
     expect(head('Community')).toHaveAttribute('aria-expanded', 'true')
@@ -281,7 +281,7 @@ describe('the account menu', () => {
     m.shareEarn = false
     mount()
     const head = screen.getByRole('button', { name: /^Community/ })
-    expect(head).toHaveTextContent('Groups, Live, Chat, Rankings, Weekly challenge')
+    expect(head).toHaveTextContent('Groups, Live, Chat, Moments, Rankings, Weekly challenge')
     expect(head).not.toHaveTextContent(/\bEarn\b/)
     m.shareEarn = true
   })
@@ -311,7 +311,7 @@ describe('the account menu', () => {
     expect(screen.getByRole('menuitem', { name: 'FAQ' })).toHaveAttribute('href', '/faq')
   })
 
-  it('on a desktop Community holds only Rankings: the top bar has Groups, Live and Chat', async () => {
+  it('on a desktop Community holds no Groups, Live or Chat: the top bar has Groups, Live and Chat', async () => {
     stubMatchMedia(false)
     const { user, menu } = mount()
     await openFolder(user, 'Community')
