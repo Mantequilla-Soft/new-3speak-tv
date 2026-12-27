@@ -35,7 +35,9 @@
     "noInterestMatches": "Belum ada Shorts yang sesuai minatmu saat ini.",
     "switchToDiscover": "Beralih ke Jelajahi",
     "empty": "Tidak ada Shorts yang tersedia",
-    "loadError": "Gagal memuat Shorts: {{error}}"
+    "loadError": "Gagal memuat Shorts: {{error}}",
+    "ideas": "Ide",
+    "ideasTitle": "Ide praktis yang belum kamu lihat"
   },
   "glow": {
     "subtle": "Cahaya ambient: lembut",
@@ -153,5 +155,14 @@
   "panel": {
     "discussion": "Diskusi",
     "upNext": "Berikutnya"
+  },
+  "ideas": {
+    "badge": "Ide 3Speak",
+    "moreIdeas": "Ide lainnya",
+    "aiNote": "Ditulis AI dari Wikipedia dan dicek dengan artikelnya.",
+    "source": "Sumber: {{title}} (Wikipedia)",
+    "openSource": "Buka artikel Wikipedia {{title}}",
+    "exhausted": "Kamu sudah melihat semua ide. Menampilkan Jelajahi.",
+    "allSeen": "Untuk saat ini kamu sudah melihat semua ide."
   }
 }

@@ -68,6 +68,8 @@ import { useRewardDisplay } from '../utils/hivePrice';
 import { recordWatch } from '../utils/watchHistory';
 import { dropWatchedFromFeeds, rememberWatchedShort, dropWatchedShorts } from '../utils/feedWatched';
 import { dropAiShorts } from '../utils/aiFlags';
+import IdeaShortOverlay from '../components/IdeaShort/IdeaShortOverlay';
+import { fetchIdeasToMix, fetchUnseenIdeas, markIdeaSeen, mixIdeas } from '../lib/ideaShorts';
 import { recordReshare, getResharesForVideo, deleteReshare } from '../utils/reshares';
 import axios from 'axios';
 import { Helmet } from 'react-helmet-async';
@@ -366,6 +368,8 @@ const VideoShort = () => {
   const [videos, setVideos] = useState([]);
   const videosRef = useRef([]);
   videosRef.current = videos;
+  // Ideas fetched with page 1 that did not fit there yet; later pages take them in.
+  const ideasPoolRef = useRef([]);
 
   // "Hide AI-generated" switched on while shorts are loaded. Page loads filter on
   // their own; this catches what is already in the list. Only shorts AHEAD of the
@@ -617,6 +621,9 @@ const VideoShort = () => {
   feedUserRef.current = feedUser;
   // ?story=1 (with ?user=): the creator's live 24h stories instead of their shorts.
   const storyMode = useMemo(() => !!feedUser && new URLSearchParams(location.search).get('story') === '1', [feedUser, location.search]);
+  // The Ideas tab: only idea shorts this viewer has not seen yet (lib/ideaShorts.js).
+  // Never on a creator's feed or the stories view, which have no feed switch.
+  const ideasMode = shortsFeedMode === 'ideas' && !feedUser && !isStoriesMode;
   const storyModeRef = useRef(storyMode);
   storyModeRef.current = storyMode;
   const invalidateStories = useInvalidateStories();
@@ -651,6 +658,8 @@ const VideoShort = () => {
   // Update URL when current video changes (without page reload)
   const updateUrlWithCurrentVideo = useCallback((video) => {
     if (!video) return;
+    // An idea has no author/permlink to link to: the plain /shorts address stays.
+    if (video._idea) { window.history.replaceState({}, '', window.location.pathname); return; }
     const newUrl = `${window.location.pathname}?v=${video.author}/${video.permlink}`;
     window.history.replaceState({}, '', newUrl);
   }, []);
@@ -853,6 +862,7 @@ const VideoShort = () => {
     if (adPlaying) return;
     const video = videos[currentIndex];
     if (!video) return;
+    if (video._idea) return; // no Hive post behind an idea, nothing to vote on
     if (video.hivePostMissing) {
       toast.error(t('shorts.errors.votingUnavailable'));
       return;
@@ -1010,6 +1020,12 @@ const VideoShort = () => {
     // Update URL with current video (without page reload)
     updateUrlWithCurrentVideo(currentVid);
 
+    // An idea goes on the Ideas "seen" list (this device, and the account when watch
+    // history is on) instead of the watch history: it has no Hive post to record.
+    if (currentVid._idea) {
+      markIdeaSeen(user, currentVid.ideaId, { sync: !!user && watchHistoryEnabled !== false });
+    }
+
     // Record watch history — use hivePermlink so WatchedView can look it up via Hive API
     const historyUser = user || incubationHandle;
     if (historyUser && watchHistoryEnabled !== false && currentVid.author && (currentVid.hivePermlink || currentVid.permlink)) {
@@ -1141,8 +1157,9 @@ const VideoShort = () => {
       pendingPlayRef.current = currentVid.id;
       console.log(`[VideoShort] Loading new source into persistent player: ${currentVid.id}`);
 
-      // Use prefetched source if available, otherwise fetch from API
-      const cachedSource = prefetchedSourcesRef.current.get(currentVid.id);
+      // Use prefetched source if available, otherwise fetch from API. An idea short
+      // plays its own HLS url: there is nothing for the player API to resolve.
+      const cachedSource = currentVid._idea ? { url: currentVid.manifestUrl } : prefetchedSourcesRef.current.get(currentVid.id);
       if (cachedSource) {
         console.log(`[VideoShort] Using prefetched source for ${currentVid.id}`);
         player.load(cachedSource).catch(err => {
@@ -1272,7 +1289,7 @@ const VideoShort = () => {
       player.setLoop(playbackModeRef.current === 'auto-replay');
     }
     if (player && !player.destroyed && vid && !isExpiredStory(vid)) {
-      const cached = prefetchedSourcesRef.current.get(vid.id);
+      const cached = vid._idea ? { url: vid.manifestUrl } : prefetchedSourcesRef.current.get(vid.id);
       player.load(cached || `${vid.author}/${vid.permlink}`)
         .then(() => playPlayerWithMuteSync(player))
         .catch((err) => console.error('[VideoShort] could not resume after the spot:', err));
@@ -1423,6 +1440,7 @@ const VideoShort = () => {
     if (!currentVid) return;
     if (detailsVideoIdRef.current === currentVid.id) return;
     detailsVideoIdRef.current = currentVid.id;
+    if (currentVid._idea) return; // no video record behind an idea short
     const videoId = currentVid.id;
 
     fetch(`${import.meta.env.VITE_CHECKER_URL}/videodetails/${currentVid.author}/${currentVid.permlink}`)
@@ -1598,8 +1616,27 @@ const VideoShort = () => {
     };
     const withWarmupShorts = async (formatted) => {
       const items = await (warmupPending || startWarmupShorts());
-      return interleaveWarmup(formatted, formatIncubationShorts(items), 5);
+      return withIdeas(interleaveWarmup(formatted, formatIncubationShorts(items), 5));
     };
+
+    /**
+     * Ideas mixed into the regular feed (lib/ideaShorts.js): one after every
+     * IDEA_EVERY shorts, ideas matching the viewer's interests first, none already
+     * seen on this device. They are not AI-flagged content, so "Hide AI-generated"
+     * leaves them in (owner, 2026-12-27). Like the warm-up shorts the request starts
+     * with the load and gets the same wait: late or failed, the feed goes without.
+     */
+    let ideasPending = null;
+    const startIdeasToMix = () => {
+      if (feedUser || isStoriesMode) return Promise.resolve([]);
+      return settleWithin(fetchIdeasToMix({ interests: useAppStore.getState().interests || [] }), WARMUP_SHORTS_WAIT_MS, []);
+    };
+    async function withIdeas(formatted) {
+      const ideas = await (ideasPending || startIdeasToMix());
+      const { list, used } = mixIdeas(formatted, ideas);
+      ideasPoolRef.current = ideas.slice(used);
+      return list;
+    }
 
     const formatShorts = (shorts) => shorts.map(short => ({
       id: short.id,
@@ -1759,6 +1796,7 @@ const VideoShort = () => {
         // Both run while the feed loads (see startWarmupShorts / resolveSharedShort).
         startSharedLookup();
         if (!feedUser) warmupPending = startWarmupShorts();
+        if (!feedUser && !ideasMode) ideasPending = startIdeasToMix();
 
         // User-specific feed mode: skip preloading, fetch directly from user endpoint
         if (feedUser) {
@@ -1768,6 +1806,17 @@ const VideoShort = () => {
             const formattedVideos = await dropAiShorts(formatShorts(data.shorts), { hide: useAppStore.getState().hideAi, viewer: useAppStore.getState().user });
             await applySharedVideoLogic(formattedVideos, data);
           }
+        } else if (ideasMode) {
+          // The Ideas tab: ideas this viewer has not seen yet, interest matches first.
+          setLoading(true);
+          const st = useAppStore.getState();
+          const { ideas, more } = await fetchUnseenIdeas(user, {
+            interests: st.interests || [],
+            sync: !!user && st.watchHistoryEnabled !== false,
+          });
+          ideasPoolRef.current = [];
+          setVideos(ideas);
+          setHasMore(more);
         } else {
           // Default global feed
           // Only use preloaded data for guests — logged-in users need
@@ -2020,6 +2069,22 @@ const VideoShort = () => {
     setPage(nextPage);
 
     try {
+      if (!feedUserRef.current && useAppStore.getState().shortsFeedMode === 'ideas' && !location.pathname.includes('/shorts/stories')) {
+        // The Ideas tab: the next unseen ones, leaving out every idea already listed.
+        const st = useAppStore.getState();
+        const { ideas, more } = await fetchUnseenIdeas(st.user, {
+          exclude: videosRef.current.filter((v) => v._idea).map((v) => v.ideaId),
+          interests: st.interests || [],
+          sync: !!st.user && st.watchHistoryEnabled !== false,
+        });
+        setVideos((prev) => {
+          const have = new Set(prev.map((v) => v.id));
+          const fresh = ideas.filter((v) => !have.has(v.id));
+          return fresh.length ? [...prev, ...fresh] : prev;
+        });
+        setHasMore(more && ideas.length > 0);
+        return;
+      }
       const data = feedUserRef.current
         ? await fetchUserShortsWithDetails(feedUserRef.current, nextPage, SHORTS_PAGE_SIZE, false, { story: storyModeRef.current })
         : await hiveApi.fetchShortsWithDetails(nextPage, SHORTS_PAGE_SIZE, user);
@@ -2076,6 +2141,10 @@ const VideoShort = () => {
         // "Hide AI-generated": resolved before the append, because a short cannot
         // disappear from an index-addressed list once it is in.
         const aiFiltered = await dropAiShorts(formattedVideos, { allowEmpty: true, hide: useAppStore.getState().hideAi, viewer: useAppStore.getState().user });
+        // Ideas that did not fit on page 1 go in here, at the same spacing.
+        const pool = feedUserRef.current ? [] : ideasPoolRef.current;
+        const { list: pageWithIdeas, used: ideasUsed } = mixIdeas(aiFiltered, pool);
+        if (ideasUsed) ideasPoolRef.current = pool.slice(ideasUsed);
 
         // Dedup on append: if the server's list ever shifts under us, a page can
         // overlap what we already hold. Appending blindly would show the same short
@@ -2086,7 +2155,7 @@ const VideoShort = () => {
           // the checker's frozen list still carries them on every page, not just the
           // first. `allowEmpty` because an empty append simply means the next page
           // gets fetched, which is not the same problem as an empty feed.
-          const fresh = dropWatchedShorts(aiFiltered, { allowEmpty: true })
+          const fresh = dropWatchedShorts(pageWithIdeas, { allowEmpty: true })
             .filter(v => !seen.has(v.id));
           return fresh.length ? [...prev, ...fresh] : prev;
         });
@@ -2909,6 +2978,11 @@ const VideoShort = () => {
         setFeedNote({ text: t('shorts.feed.interestsExhausted') });
         switchFeedMode('discover');
       }
+      // Same for the Ideas tab once every unseen idea has been shown.
+      if (ideasMode && !hasMore && !loadingMoreRef.current) {
+        setFeedNote({ text: t('shorts.ideas.exhausted') });
+        switchFeedMode('discover');
+      }
       return;
     }
     shortHistoryRef.current = [];
@@ -3093,7 +3167,8 @@ const VideoShort = () => {
     if (startY != null && endY != null && !showComments && !isTransitioning) {
       // `|| interestsMode` so a swipe at the END of the interests feed still reaches
       // handleNext, which is what triggers the automatic fall-back to Discover.
-      if (distance > minSwipeDistance && (currentIndex < videos.length - 1 || hasMore || interestsMode)) {
+      // The Ideas tab falls back the same way.
+      if (distance > minSwipeDistance && (currentIndex < videos.length - 1 || hasMore || interestsMode || ideasMode)) {
         setIsTransitioning(true);
         await handleNext();
         setTimeout(() => setIsTransitioning(false), 350);
@@ -3158,6 +3233,7 @@ const VideoShort = () => {
   // iOS only allows one active <video> — so we prefetch to warm the browser cache instead.
   const prefetchVideo = useCallback((videoId, videoAuthor, videoPermlink) => {
     if (prefetchedSourcesRef.current.has(videoId) || prefetchingRef.current.has(videoId)) return;
+    if (!videoAuthor || !videoPermlink) return; // nothing the player API could resolve
     prefetchingRef.current.add(videoId);
     const api = sdkApiRef.current;
     api.fetchSource(videoAuthor, videoPermlink).then(source => {
@@ -3333,7 +3409,7 @@ const VideoShort = () => {
     const currentVid = videosRef.current[currentIndexRef.current];
     if (currentVid && !isExpiredStory(currentVid)) {
       pendingPlayRef.current = currentVid.id;
-      const cachedSource = prefetchedSourcesRef.current.get(currentVid.id);
+      const cachedSource = currentVid._idea ? { url: currentVid.manifestUrl } : prefetchedSourcesRef.current.get(currentVid.id);
       if (cachedSource) {
         player.load(cachedSource).catch(err => {
           console.error(`[VideoShort SDK] Failed to load initial video:`, err);
@@ -3416,6 +3492,14 @@ const VideoShort = () => {
     const prefetchIdx = (idx) => {
       if (idx === currentIndex) return; // Current video gets a real player, not just prefetch
       const video = videos[idx];
+      if (video?._idea) {
+        // Its source is a plain url; warming the playlist is all there is to do.
+        if (!prefetchedSourcesRef.current.has(video.id)) {
+          prefetchedSourcesRef.current.set(video.id, { url: video.manifestUrl });
+          sdkApiRef.current.prefetchManifest(video.manifestUrl).catch(() => {});
+        }
+        return;
+      }
       if (video) prefetchVideo(video.id, video.author, video.permlink);
     };
 
@@ -3499,6 +3583,24 @@ const VideoShort = () => {
   }
 
   if (!currentVideo) {
+    // The Ideas tab is empty once every idea has been seen: say so, and the way back.
+    if (ideasMode) {
+      return (
+        <main className="short-main no-bottom-bar">
+          <div className="emptyState shortsInterestsEmpty">
+            <EmptyState
+              icon="lightbulb"
+              title={t('shorts.ideas.allSeen')}
+              action={(
+                <Button variant="inverse" next onClick={() => switchFeedMode('discover')}>
+                  {t('shorts.feed.switchToDiscover')}
+                </Button>
+              )}
+            />
+          </div>
+        </main>
+      );
+    }
     // "My interests" can legitimately come back empty (nothing recent matches the
     // user's topics), so say so and offer a way back, rather than a bare dead end.
     if (interestsMode && !feedUser) {
@@ -3528,6 +3630,8 @@ const VideoShort = () => {
   }
 
   const isOwnShort = !!(user && currentVideo.author && user.toLowerCase() === currentVideo.author.toLowerCase());
+  // An idea has no discussion: the desktop panel shows Up next while one is on.
+  const sideTabShown = currentVideo._idea ? 'next' : sideTab;
   const prevVideo = currentIndex > 0 ? videos[currentIndex - 1] : null;
   const isReportedShort = isReported('short', `${currentVideo.author}/${currentVideo.permlink}`);
   const openReport = (e) => {
@@ -3553,8 +3657,8 @@ const VideoShort = () => {
       <button
         type="button"
         role="tab"
-        aria-selected={shortsFeedMode !== 'interests'}
-        className={shortsFeedMode !== 'interests' ? 'active' : ''}
+        aria-selected={shortsFeedMode !== 'interests' && shortsFeedMode !== 'ideas'}
+        className={shortsFeedMode !== 'interests' && shortsFeedMode !== 'ideas' ? 'active' : ''}
         onClick={(e) => { e.stopPropagation(); switchFeedMode('discover'); }}
       >
         {t('shorts.feed.discover')}
@@ -3579,6 +3683,16 @@ const VideoShort = () => {
       >
         {t('shorts.feed.myInterests')}
       </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={shortsFeedMode === 'ideas'}
+        className={shortsFeedMode === 'ideas' ? 'active' : ''}
+        onClick={(e) => { e.stopPropagation(); switchFeedMode('ideas'); }}
+        title={t('shorts.feed.ideasTitle')}
+      >
+        {t('shorts.feed.ideas')}
+      </button>
     </div>
   ) : null;
 
@@ -3601,7 +3715,7 @@ const VideoShort = () => {
   return (
     <>
     <FocusBackdropProvider value={currentVideo?.thumbnailUrl || null}>
-    <main className={`short-main${shortsCommentBar ? '' : ' no-bottom-bar'}${adPlaying ? ' ad-playing' : ''}${commentsVisible ? ' with-comments' : ''}${showPeek ? ' has-peek' : ''}${isStoryView ? ' is-story-view' : ''}`}>
+    <main className={`short-main${shortsCommentBar ? '' : ' no-bottom-bar'}${adPlaying ? ' ad-playing' : ''}${commentsVisible ? ' with-comments' : ''}${showPeek ? ' has-peek' : ''}${isStoryView ? ' is-story-view' : ''}${currentVideo._idea ? ' is-idea' : ''}`}>
       <div className="landscape-block"
         onClick={(e) => { e.stopPropagation(); e.preventDefault(); }}
         onTouchStart={(e) => { e.stopPropagation(); e.preventDefault(); }}
@@ -4296,6 +4410,14 @@ const VideoShort = () => {
             );
           })()}
 
+          {/* An idea short: its own foot instead of a creator's byline, caption and
+              dock, which .is-idea hides (Short.scss). */}
+          {currentVideo._idea && (
+            <IdeaShortOverlay
+              video={currentVideo}
+              onMoreIdeas={ideasMode ? null : () => switchFeedMode('ideas')}
+            />
+          )}
           <div className="bottomOverlay">
             {/* Subtitle overlay: anchored above user badge, moves with bottomOverlay */}
             {subtitleCues.length > 0 && (
@@ -4791,9 +4913,11 @@ const VideoShort = () => {
             className="shortsSideTabs"
             size={36}
             label={t('shorts.comments.title')}
-            value={sideTab}
+            value={sideTabShown}
             onChange={setSideTab}
-            options={[
+            options={currentVideo._idea ? [
+              { value: 'next', label: t('shorts.panel.upNext') },
+            ] : [
               { value: 'discussion', label: t('shorts.panel.discussion'), count: currentVideo.stats.comments || undefined },
               { value: 'next', label: t('shorts.panel.upNext') },
             ]}
@@ -4804,7 +4928,7 @@ const VideoShort = () => {
           </ModalHeader>
         )}
 
-        {sideTab === 'next' && isDeskLayout ? (
+        {sideTabShown === 'next' && isDeskLayout ? (
           <div className="shortsUpNext">
             {videos.slice(currentIndex + 1, currentIndex + 13).map((v, k) => (
               <button
@@ -4818,7 +4942,7 @@ const VideoShort = () => {
                 </span>
                 <span className="shortsUpNext__text">
                   <b>{v.heading || v.caption || v.title || t('shorts.chain.thisVideo')}</b>
-                  <span>@{v.author}{v.timeAgo && !String(v.timeAgo).includes('NaN') ? ` · ${v.timeAgo}` : ''}</span>
+                  <span>{v._idea ? t('shorts.ideas.badge') : `@${v.author}`}{v.timeAgo && !String(v.timeAgo).includes('NaN') ? ` · ${v.timeAgo}` : ''}</span>
                 </span>
               </button>
             ))}

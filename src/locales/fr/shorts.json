@@ -37,7 +37,9 @@
     "noInterestMatches": "Aucun Short ne correspond à vos centres d'intérêt pour le moment.",
     "switchToDiscover": "Passer à Découvrir",
     "empty": "Aucun Short disponible",
-    "loadError": "Erreur de chargement des Shorts : {{error}}"
+    "loadError": "Erreur de chargement des Shorts : {{error}}",
+    "ideas": "Idées",
+    "ideasTitle": "Des idées pratiques que vous n'avez pas encore vues"
   },
   "glow": {
     "subtle": "Lumière ambiante : subtile",
@@ -161,5 +163,14 @@
   "panel": {
     "discussion": "Discussion",
     "upNext": "À suivre"
+  },
+  "ideas": {
+    "badge": "Idées 3Speak",
+    "moreIdeas": "Plus d'idées",
+    "aiNote": "Écrit par une IA à partir de Wikipédia et vérifié avec l'article.",
+    "source": "Source : {{title}} (Wikipédia)",
+    "openSource": "Ouvrir l'article Wikipédia {{title}}",
+    "exhausted": "Vous avez vu toutes les idées. Retour à Découvrir.",
+    "allSeen": "Vous avez vu toutes les idées pour l'instant."
   }
 }

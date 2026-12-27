@@ -35,7 +35,9 @@
     "noInterestMatches": "現在、興味に合ったショートはありません。",
     "switchToDiscover": "発見に切り替える",
     "empty": "表示できるショートはありません",
-    "loadError": "ショートの読み込み中にエラーが発生しました: {{error}}"
+    "loadError": "ショートの読み込み中にエラーが発生しました: {{error}}",
+    "ideas": "アイデア",
+    "ideasTitle": "まだ見ていない実践的なアイデア"
   },
   "glow": {
     "subtle": "アンビエントライト: 控えめ",
@@ -153,5 +155,14 @@
   "panel": {
     "discussion": "ディスカッション",
     "upNext": "次に再生"
+  },
+  "ideas": {
+    "badge": "3Speak アイデア",
+    "moreIdeas": "ほかのアイデア",
+    "aiNote": "Wikipedia をもとに AI が書き、記事と照合しました。",
+    "source": "出典: {{title}}（Wikipedia）",
+    "openSource": "Wikipedia の記事「{{title}}」を開く",
+    "exhausted": "アイデアをすべて見ました。発見を表示します。",
+    "allSeen": "今のところアイデアはすべて見ました。"
   }
 }

@@ -35,7 +35,9 @@
     "noInterestMatches": "지금은 관심사에 맞는 쇼츠가 없어요.",
     "switchToDiscover": "탐색으로 전환",
     "empty": "볼 수 있는 쇼츠가 없어요",
-    "loadError": "쇼츠 불러오기 오류: {{error}}"
+    "loadError": "쇼츠 불러오기 오류: {{error}}",
+    "ideas": "아이디어",
+    "ideasTitle": "아직 보지 않은 실용적인 아이디어"
   },
   "glow": {
     "subtle": "앰비언트 조명: 은은하게",
@@ -153,5 +155,14 @@
   "panel": {
     "discussion": "토론",
     "upNext": "다음 재생"
+  },
+  "ideas": {
+    "badge": "3Speak 아이디어",
+    "moreIdeas": "아이디어 더 보기",
+    "aiNote": "AI가 위키백과를 바탕으로 쓰고 문서와 대조해 확인했습니다.",
+    "source": "출처: {{title}} (위키백과)",
+    "openSource": "위키백과 문서 {{title}} 열기",
+    "exhausted": "아이디어를 모두 봤어요. 탐색을 보여드려요.",
+    "allSeen": "지금은 아이디어를 모두 봤어요."
   }
 }

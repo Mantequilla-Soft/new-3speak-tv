@@ -35,7 +35,9 @@
     "noInterestMatches": "Hiện chưa có Shorts nào phù hợp với sở thích của bạn.",
     "switchToDiscover": "Chuyển sang Khám phá",
     "empty": "Không có Shorts nào",
-    "loadError": "Lỗi khi tải Shorts: {{error}}"
+    "loadError": "Lỗi khi tải Shorts: {{error}}",
+    "ideas": "Ý tưởng",
+    "ideasTitle": "Những ý tưởng thiết thực bạn chưa xem"
   },
   "glow": {
     "subtle": "Ánh sáng nền: nhẹ",
@@ -153,5 +155,14 @@
   "panel": {
     "discussion": "Thảo luận",
     "upNext": "Tiếp theo"
+  },
+  "ideas": {
+    "badge": "Ý tưởng 3Speak",
+    "moreIdeas": "Thêm ý tưởng",
+    "aiNote": "Do AI viết từ Wikipedia và đã đối chiếu với bài viết.",
+    "source": "Nguồn: {{title}} (Wikipedia)",
+    "openSource": "Mở bài viết Wikipedia {{title}}",
+    "exhausted": "Bạn đã xem hết ý tưởng. Đang hiển thị Khám phá.",
+    "allSeen": "Hiện tại bạn đã xem hết ý tưởng."
   }
 }

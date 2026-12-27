@@ -1,0 +1,148 @@
+/**
+ * Ideas: short videos of practical ideas (how to, try this, a better way), made
+ * from Wikipedia articles, written by AI and checked against the article. They
+ * come from the checker (routes/ideaShorts.js), not from Hive: no author, no
+ * votes, no comments, no payout.
+ *
+ * Two places show them on /shorts: a few are mixed into the feed (every Nth slot,
+ * like the warm-up shorts), and the Ideas tab lists only the ones this viewer has
+ * not seen yet.
+ *
+ * "Seen" is kept on this device always, and on the checker too when the viewer is
+ * signed in and left watch history on, so the tab skips them on every device.
+ */
+import { CHECKER_URL } from '../utils/config';
+import { sessionVouch } from './podcastProgress';
+
+const API = `${CHECKER_URL}/idea-shorts`;
+const SEEN_KEY = '3speak-ideas-seen';
+const SEEN_MAX = 500;
+// One idea after every this many shorts in the regular feed.
+export const IDEA_EVERY = 6;
+
+/** Ids seen on this device, newest last. */
+export function seenIdeaIds() {
+  try {
+    const list = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]');
+    return Array.isArray(list) ? list.filter((x) => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+function rememberSeen(id) {
+  try {
+    const list = seenIdeaIds().filter((x) => x !== id);
+    list.push(id);
+    localStorage.setItem(SEEN_KEY, JSON.stringify(list.slice(-SEEN_MAX)));
+  } catch { /* private mode: the tab just repeats on this device */ }
+}
+
+/**
+ * The viewer watched this idea. `sync` (signed in, watch history on) also tells
+ * the checker; that call is best effort and never throws.
+ */
+export async function markIdeaSeen(user, id, { sync = false } = {}) {
+  if (!id) return;
+  rememberSeen(id);
+  if (!sync || !user) return;
+  try {
+    const v = await sessionVouch(user);
+    if (!v) return;
+    await fetch(`${API}/seen`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ user, id, signature: v.signature, timestamp: v.timestamp }),
+      keepalive: true,
+    });
+  } catch { /* the device list already has it */ }
+}
+
+/** A few live ideas to mix into the regular feed, interest matches first, not seen here yet. */
+export async function fetchIdeasToMix({ interests = [], limit = 8 } = {}) {
+  const q = new URLSearchParams({ limit: String(Math.min(30, limit + 12)) });
+  if (interests.length) q.set('interests', interests.slice(0, 20).join(','));
+  const res = await fetch(`${API}?${q}`);
+  if (!res.ok) throw new Error(`ideas: ${res.status}`);
+  const seen = new Set(seenIdeaIds());
+  const data = await res.json();
+  return (data.ideas || []).filter((it) => !seen.has(it.id)).slice(0, limit).map(formatIdeaShort);
+}
+
+/**
+ * The Ideas tab: ideas this viewer has not seen. `exclude` = ids the page already
+ * holds. With `sync`, the checker also leaves out what the account saw elsewhere.
+ */
+export async function fetchUnseenIdeas(user, { exclude = [], interests = [], limit = 20, sync = false } = {}) {
+  const body = { exclude: [...new Set([...seenIdeaIds(), ...exclude])].slice(-500), interests, limit };
+  if (sync && user) {
+    const v = await sessionVouch(user).catch(() => null);
+    if (v) Object.assign(body, { user, signature: v.signature, timestamp: v.timestamp });
+  }
+  const res = await fetch(`${API}/unseen`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(`ideas: ${res.status}`);
+  const data = await res.json();
+  return { ideas: (data.ideas || []).map(formatIdeaShort), more: data.more === true };
+}
+
+/**
+ * An idea in the shape the shorts feed uses. `author` and `permlink` are empty on
+ * purpose: everything that acts on a Hive post (votes, comments, follow, tips,
+ * remix, report) keys on them and must find nothing here. `_idea` is what the page
+ * checks, `_enriched: true` keeps the Hive lookup from running at all.
+ */
+export function formatIdeaShort(it) {
+  return {
+    id: `idea:${it.id}`,
+    ideaId: it.id,
+    author: '',
+    permlink: '',
+    hivePermlink: null,
+    embedUrl: null,
+    manifestUrl: it.manifestUrl,
+    thumbnailUrl: it.thumbnailUrl || it.posterUrl || null,
+    posterUrl: it.posterUrl || null,
+    user: { username: '', avatar: null, isSubscribed: false, followersCount: null, reputation: null },
+    caption: it.title || '',
+    heading: '',
+    title: it.title || '',
+    kicker: it.kicker || '',
+    interests: it.interests || [],
+    source: it.source || null,
+    license: it.license || '',
+    credit: it.credit || [],
+    tags: [],
+    audio: '',
+    sound: null,
+    albumArt: null,
+    stats: { likes: 0, dislikes: 0, comments: 0, shares: 0, remixes: 0, views: 0, payout: null },
+    isLiked: false,
+    isDisliked: false,
+    comments: [],
+    commentsLoaded: true,
+    timeAgo: '',
+    createdAt: it.publishedAt || null,
+    _enriched: true,
+    _idea: true,
+  };
+}
+
+/**
+ * Ideas dropped in after every `every`th short. Like the warm-up shorts: not in a
+ * run, and the same feed on every swipe through it. Leftovers are not appended:
+ * the feed is the product, ideas are the seasoning.
+ */
+export function mixIdeas(main, ideas, every = IDEA_EVERY) {
+  if (!ideas.length) return { list: main, used: 0 };
+  const out = [];
+  let used = 0;
+  for (let i = 0; i < main.length; i += 1) {
+    out.push(main[i]);
+    if ((i + 1) % every === 0 && used < ideas.length) { out.push(ideas[used]); used += 1; }
+  }
+  return { list: out, used };
+}

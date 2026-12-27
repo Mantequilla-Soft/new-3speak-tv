@@ -2595,6 +2595,21 @@ body { --shorts-bottom-reserve: 0px; --shorts-panel-w: 400px; --shorts-top: var(
   }
 }
 
+/* An idea short (lib/ideaShorts.js) has no creator and no Hive post: no byline,
+   caption, comments, votes or tips. Its own foot (IdeaShortOverlay) replaces
+   the bottom overlay; the dock and the comment bar go. Double-tap voting is
+   guarded in quickUpvote(). */
+.short-main.is-idea {
+  .bottomOverlay,
+  .shortsTopLeft,
+  .shortsPeek,
+  .actionSidebar,
+  .shortsBottomComment,
+  .reactionChainOverlay {
+    display: none;
+  }
+}
+
 // The shorts comment boxes (panel composer and phone quick bar) sit inside the
 // shared CommentDropZone wrapper (components/playVideo/commentTools.jsx); the
 // wrapper takes the row space the textarea used to take itself.

@@ -36,7 +36,9 @@
     "noInterestMatches": "No shorts match your interests right now.",
     "switchToDiscover": "Switch to Discover",
     "empty": "No shorts available",
-    "loadError": "Error loading shorts: {{error}}"
+    "loadError": "Error loading shorts: {{error}}",
+    "ideas": "Ideas",
+    "ideasTitle": "Practical ideas you have not seen yet"
   },
   "glow": {
     "subtle": "Ambient light: subtle",
@@ -157,5 +159,14 @@
   "panel": {
     "discussion": "Discussion",
     "upNext": "Up next"
+  },
+  "ideas": {
+    "badge": "3Speak Ideas",
+    "moreIdeas": "More ideas",
+    "aiNote": "Written by AI from Wikipedia and checked against the article.",
+    "source": "Source: {{title}} (Wikipedia)",
+    "openSource": "Open the Wikipedia article {{title}}",
+    "exhausted": "You have seen every idea for now. Showing Discover.",
+    "allSeen": "You have seen every idea for now."
   }
 }

@@ -36,7 +36,9 @@
     "noInterestMatches": "Er zijn nu geen Shorts die passen bij je interesses.",
     "switchToDiscover": "Naar Ontdekken",
     "empty": "Geen Shorts beschikbaar",
-    "loadError": "Fout bij het laden van Shorts: {{error}}"
+    "loadError": "Fout bij het laden van Shorts: {{error}}",
+    "ideas": "Ideeën",
+    "ideasTitle": "Praktische ideeën die je nog niet hebt gezien"
   },
   "glow": {
     "subtle": "Sfeerverlichting: subtiel",
@@ -157,5 +159,14 @@
   "panel": {
     "discussion": "Discussie",
     "upNext": "Hierna"
+  },
+  "ideas": {
+    "badge": "3Speak Ideeën",
+    "moreIdeas": "Meer ideeën",
+    "aiNote": "Door AI geschreven op basis van Wikipedia en gecontroleerd met het artikel.",
+    "source": "Bron: {{title}} (Wikipedia)",
+    "openSource": "Wikipedia-artikel {{title}} openen",
+    "exhausted": "Je hebt alle ideeën gezien. Ontdekken wordt getoond.",
+    "allSeen": "Je hebt voorlopig alle ideeën gezien."
   }
 }

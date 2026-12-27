@@ -36,7 +36,9 @@
     "noInterestMatches": "Walang Shorts na tugma sa mga interes mo ngayon.",
     "switchToDiscover": "Lumipat sa Discover",
     "empty": "Walang available na Shorts",
-    "loadError": "Error sa pag-load ng Shorts: {{error}}"
+    "loadError": "Error sa pag-load ng Shorts: {{error}}",
+    "ideas": "Mga Ideya",
+    "ideasTitle": "Mga praktikal na ideya na hindi mo pa nakikita"
   },
   "glow": {
     "subtle": "Ambient light: banayad",
@@ -157,5 +159,14 @@
   "panel": {
     "discussion": "Talakayan",
     "upNext": "Susunod"
+  },
+  "ideas": {
+    "badge": "3Speak Ideas",
+    "moreIdeas": "Higit pang ideya",
+    "aiNote": "Isinulat ng AI mula sa Wikipedia at sinuri laban sa artikulo.",
+    "source": "Pinagmulan: {{title}} (Wikipedia)",
+    "openSource": "Buksan ang artikulo sa Wikipedia {{title}}",
+    "exhausted": "Nakita mo na ang lahat ng ideya. Ipinapakita ang Discover.",
+    "allSeen": "Nakita mo na ang lahat ng ideya sa ngayon."
   }
 }

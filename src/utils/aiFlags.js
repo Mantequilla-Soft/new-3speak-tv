@@ -130,7 +130,9 @@ export async function dropAiShorts(list, { allowEmpty = false, hide = false, vie
   const me = String(viewer || '').toLowerCase();
   const isOwn = (v) => !!me && [v?.author, v?.user?.username].some((a) => String(a || '').toLowerCase() === me);
   const keysOf = (v) => [aiKey(v?.author, v?.permlink), aiKey(v?.author, v?.hivePermlink), aiKey(v?.user?.username, v?.hivePermlink)];
-  await loadAiFlags(list.filter((v) => !isOwn(v)).flatMap(keysOf).filter(Boolean));
-  const next = list.filter((v) => isOwn(v) || !keysOf(v).some((k) => k && flags.get(k) === true));
+  // Idea shorts (lib/ideaShorts.js) are not AI-flagged content (owner, 2026-12-27):
+  // they stay, and have no Hive post to look up anyway.
+  await loadAiFlags(list.filter((v) => !isOwn(v) && !v?._idea).flatMap(keysOf).filter(Boolean));
+  const next = list.filter((v) => v?._idea || isOwn(v) || !keysOf(v).some((k) => k && flags.get(k) === true));
   return (next.length || allowEmpty) ? next : list;
 }

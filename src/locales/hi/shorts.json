@@ -36,7 +36,9 @@
     "noInterestMatches": "अभी आपकी रुचियों से कोई शॉर्ट मेल नहीं खाता।",
     "switchToDiscover": "डिस्कवर पर जाएँ",
     "empty": "कोई शॉर्ट उपलब्ध नहीं",
-    "loadError": "शॉर्ट्स लोड करने में त्रुटि: {{error}}"
+    "loadError": "शॉर्ट्स लोड करने में त्रुटि: {{error}}",
+    "ideas": "आइडिया",
+    "ideasTitle": "काम के आइडिया जो आपने अभी तक नहीं देखे"
   },
   "glow": {
     "subtle": "एम्बिएंट लाइट: हल्की",
@@ -157,5 +159,14 @@
   "panel": {
     "discussion": "चर्चा",
     "upNext": "आगे"
+  },
+  "ideas": {
+    "badge": "3Speak आइडिया",
+    "moreIdeas": "और आइडिया",
+    "aiNote": "AI ने Wikipedia से लिखा और लेख से मिलाकर जाँचा।",
+    "source": "स्रोत: {{title}} (Wikipedia)",
+    "openSource": "Wikipedia लेख {{title}} खोलें",
+    "exhausted": "आपने सभी आइडिया देख लिए। डिस्कवर दिखा रहे हैं।",
+    "allSeen": "अभी के लिए आपने सभी आइडिया देख लिए।"
   }
 }

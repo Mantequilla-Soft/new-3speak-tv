@@ -35,7 +35,9 @@
     "noInterestMatches": "目前没有符合你兴趣的短视频。",
     "switchToDiscover": "切换到发现",
     "empty": "暂无短视频",
-    "loadError": "短视频加载出错：{{error}}"
+    "loadError": "短视频加载出错：{{error}}",
+    "ideas": "点子",
+    "ideasTitle": "你还没看过的实用点子"
   },
   "glow": {
     "subtle": "氛围光：柔和",
@@ -153,5 +155,14 @@
   "panel": {
     "discussion": "讨论",
     "upNext": "接下来"
+  },
+  "ideas": {
+    "badge": "3Speak 点子",
+    "moreIdeas": "更多点子",
+    "aiNote": "由 AI 根据维基百科撰写，并已与原文核对。",
+    "source": "来源：{{title}}（维基百科）",
+    "openSource": "打开维基百科文章 {{title}}",
+    "exhausted": "你已看完所有点子，正在显示“发现”。",
+    "allSeen": "你暂时已看完所有点子。"
   }
 }
