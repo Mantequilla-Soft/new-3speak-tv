@@ -13,7 +13,7 @@
  */
 
 export const PROFILE_VIEWS = [
-  'overview', 'video', 'shorts', 'audio', 'streams', 'playlists',
+  'overview', 'video', 'shorts', 'audio', 'streams', 'playlists', 'moments',
   'community', 'wall', 'members', 'supports', 'links', 'stats', 'comments', 'curation',
 ];
 
@@ -74,7 +74,7 @@ const OFF_BAR = ['stats', 'comments', 'curation'];
  * @param t        i18n
  * @param view     the view on screen
  * @param has      which optional views this channel has: { streams, members,
- *                 wall, supports, links }. A view that is open is offered even
+ *                 wall, moments, supports, links }. A view that is open is offered even
  *                 without, so a deep link never lands on an unmarked page.
  *                 The menu's views (stats, comments, curation) count as there
  *                 unless set to false: this viewer may not open that one here.
@@ -89,6 +89,8 @@ export function buildProfileTabs({ t, view, has = {} }) {
     { value: 'overview', label: t('profile.tabs.overview') },
     { value: 'content', label: t('profile.tabs.content') },
     { value: 'playlists', label: t('profile.tabs.playlists') },
+    // Stashes it made, or parts others saved from its videos (lib/moments.js).
+    shows('moments', has.moments) && { value: 'moments', label: t('moments.title') },
     { value: 'community', label: t('profile.tabs.community') },
     shows('supports', has.supports) && { value: 'supports', label: t('profile.tabs.supporters') },
     shows('links', has.links) && { value: 'links', label: t('profile.tabs.links') },

@@ -142,6 +142,7 @@
     "editTitle": "Edit postingan terjadwal (detail, tanggal, atau batalkan)"
   },
   "actions": {
+    "extras": "Ekstra",
     "voteOffChain": "Vote video ini. Vote disimpan di 3Speak dan tidak memberi reward.",
     "signInToVote": "Masuk untuk vote",
     "tagVideo": "Beri tag video ini",

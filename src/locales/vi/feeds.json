@@ -160,8 +160,12 @@
   "activity": {
     "warmup": "Khởi động",
     "aria": "Hoạt động trên 3Speak",
+    "all": "Tất cả",
     "community": "Cộng đồng",
+    "quotes": "Trích dẫn",
     "verbs": {
+      "moment": "đã lưu vào {{stash}}",
+      "quote": "đã trích dẫn @{{user}}",
       "snap": "snap",
       "audio": "âm thanh mới",
       "playlist": "danh sách phát",

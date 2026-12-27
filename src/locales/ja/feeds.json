@@ -160,8 +160,12 @@
   "activity": {
     "warmup": "ウォームアップ",
     "aria": "3Speak のアクティビティ",
+    "all": "すべて",
     "community": "コミュニティ",
+    "quotes": "引用",
     "verbs": {
+      "moment": "が {{stash}} に保存",
+      "quote": "が @{{user}} さんを引用",
       "snap": "Snap",
       "audio": "新しい音声",
       "playlist": "再生リスト",

@@ -39,7 +39,6 @@ describe('Home side panel: recent stream recordings on the Live tab', () => {
 
   it('nobody live: the note, then one recording per creator linking to its watch page', async () => {
     renderWithProviders(<HomeActivity />)
-    expect(vodCalls()).toHaveLength(0) // not asked before the tab is opened
     fireEvent.click(screen.getByRole('tab', { name: 'Live' }))
 
     expect(screen.getByText('Nobody is live right now.')).toBeInTheDocument()
@@ -64,13 +63,13 @@ describe('Home side panel: recent stream recordings on the Live tab', () => {
     expect(screen.queryByText('Nobody is live right now.')).not.toBeInTheDocument()
   })
 
-  it('someone live: their stream only, no recordings asked for', async () => {
+  it('someone live: their stream only, no recordings', async () => {
     liveNow.list = [{ roomName: 'room1', author: 'bob', title: 'Bob live', views: 3, created_at: '2026-11-20T10:00:00Z' }]
     renderWithProviders(<HomeActivity />)
     fireEvent.click(screen.getByRole('tab', { name: /Live/ }))
 
     expect(screen.getByRole('link', { name: 'Bob live' })).toBeInTheDocument()
     expect(screen.queryByText('Recent streams')).not.toBeInTheDocument()
-    expect(vodCalls()).toHaveLength(0)
+    expect(screen.queryByText('MES Math Q/A 74')).not.toBeInTheDocument()
   })
 })

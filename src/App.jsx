@@ -82,6 +82,7 @@ const Audio = lazyRoute(() => import("./page/Audio"), "./page/Audio");
 const AudioPost = lazyRoute(() => import("./page/AudioPost"), "./page/AudioPost");
 const Downloads = lazyRoute(() => import("./page/Downloads"), "./page/Downloads");
 const SoundPage = lazyRoute(() => import("./page/SoundPage"), "./page/SoundPage");
+const Moments = lazyRoute(() => import("./page/Moments"), "./page/Moments");
 const ChatPage = lazyRoute(() => import("./components/Chat/ChatPage"), "./components/Chat/ChatPage");
 const CommunityPage = lazyRoute(() => import("./components/Communities/CommunityPage"), "./components/Communities/CommunityPage");
 const Groups = lazyRoute(() => import("./page/Groups"), "./page/Groups");
@@ -940,6 +941,9 @@ function App() {
               <Route path="/audio/:author/:permlink" element={<AudioPost />} />
               <Route path="/downloads" element={<Downloads />} />
               <Route path="/sound/:id" element={<SoundPage />} />
+              <Route path="/moments" element={<Moments />} />
+              <Route path="/moments/:user" element={<Moments />} />
+              <Route path="/moments/:user/:stash" element={<Moments />} />
               <Route path="/login" element={<LoginRedirect openLoginModal={openLoginModal} />} />
               <Route path="/auth/login" element={<LoginRedirect openLoginModal={openLoginModal} />} />
               <Route path="/callback" element={<ManteAuthCallback />} />

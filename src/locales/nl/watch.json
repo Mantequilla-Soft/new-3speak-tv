@@ -144,6 +144,7 @@
     "editTitle": "Ingeplande post bewerken (details, datum of annuleren)"
   },
   "actions": {
+    "extras": "Extra's",
     "voteOffChain": "Vote op deze video. Dit wordt opgeslagen op 3Speak en levert geen beloningen op.",
     "signInToVote": "Log in om te voten",
     "tagVideo": "Tag deze video",

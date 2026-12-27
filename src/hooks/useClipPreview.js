@@ -55,20 +55,21 @@ export function useClipPreview({ currentTime, seek, pause }) {
  * "Make a Short" on the profile's Stats tab links to the watch page with
  * `short=S-E`. Once `ready` (the owner's page, the video's file known), hand that
  * range to `open` a single time and take the parameter out of the address, so a
- * reload does not open the editor again.
+ * reload does not open the editor again. "Turn into clip" on a moment
+ * (components/Moments) links with `clip=S-E` the same way (`param`).
  */
-export function useShortRangeParam({ ready, open }) {
+export function useShortRangeParam({ ready, open, param = 'short' }) {
   const done = useRef(false);
   const openRef = useRef(open);
   useEffect(() => { openRef.current = open; });
   useEffect(() => {
     if (done.current || !ready) return;
-    const range = parseShortRange(window.location.search);
+    const range = parseShortRange(window.location.search, param);
     if (!range) return;
     done.current = true;
     const url = new URL(window.location.href);
-    url.searchParams.delete('short');
+    url.searchParams.delete(param);
     window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
     openRef.current(range);
-  }, [ready]);
+  }, [ready, param]);
 }

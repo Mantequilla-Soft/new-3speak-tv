@@ -146,6 +146,7 @@
     "editTitle": "Editar post agendado (detalhes, data ou cancelar)"
   },
   "actions": {
+    "extras": "Extras",
     "voteOffChain": "Vote neste vídeo. O voto fica salvo no 3Speak e não paga recompensas.",
     "signInToVote": "Entre para votar",
     "tagVideo": "Marcar este vídeo",

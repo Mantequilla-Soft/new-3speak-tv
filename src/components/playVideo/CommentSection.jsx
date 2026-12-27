@@ -42,7 +42,9 @@ import {
 } from './commentTools';
 import {
   linkifyTimestamps, handleTimestampClick, linkTimestampsInMarkdown, unlinkTimestampsInMarkdown, stripTimestampEmbeds,
+  dropMomentPlayer, REPLIED_TO_RE,
 } from '../../utils/timestamps';
+import { momentOfMeta, registerMoment, stashPath } from '../../lib/moments';
 
 // Every toast from this module is headed "Comment"; the message becomes the
 // line under it. See utils/toast.js.
@@ -75,7 +77,6 @@ function parseTimeInput(str) {
 // line that handlePostComment appends. It is ours, not the author's words, so an
 // edit keeps it out of the text box and puts it back unchanged on save; losing it
 // would silently drop the comment's link back to its moment in the video.
-const REPLIED_TO_RE = /\n?<br><sup>replied to \[[^\]]*\]\([^)]*\) on \[[^\]]*\]\([^)]*\)<\/sup>\s*$/;
 function splitRepliedTo(body) {
   const m = REPLIED_TO_RE.exec(body || '');
   return m
@@ -114,7 +115,7 @@ function ComposerModeTabs({ value, onChange }) {
 // video reaction may be a regular (wide) video; every other one is an upright Short.
 // timed: the page plays this post, so a comment can name a moment of it ("at 0:42").
 // A page with no player (PostView: a text post, a comment) has none to name.
-function CommentSection({ videoDetails, author, permlink, currentTime, duration, onSeek, onPause, onRefreshReactions, pinnedComments, pinnable = false, panel = false, backdrop = null, reactLandscape = false, timed = true }) {
+function CommentSection({ videoDetails, author, permlink, currentTime, duration, onSeek, onPause, onRefreshReactions, posted = null, pinnedComments, pinnable = false, panel = false, backdrop = null, reactLandscape = false, timed = true }) {
   const { t } = useI18n();
   const { user, incubationHandle } = useAppStore();
   // The name to SHOW. For an incubating user there is no Hive account, so
@@ -438,17 +439,67 @@ function CommentSection({ videoDetails, author, permlink, currentTime, duration,
     } else {
       // Not rendered (yet): plain text. Never the raw body, which is author HTML
       // that has not been through the sanitizer.
-      html = plainTextToHtml(content);
+      html = plainTextToHtml(dropMomentPlayer(content));
     }
-    // Strip "replied to [timestamp](link)" lines (raw markdown or rendered HTML)
+    // Strip the "replied to 0:42 on 3speak.tv" line: the badge by the name says the time.
     html = html
-      .replace(/<p>\s*<sup>\s*replied to\s*<a[^>]*>.*?<\/a>\s*<\/sup>\s*<\/p>/gi, '')
-      .replace(/<sup>\s*replied to\s*<a[^>]*>.*?<\/a>\s*<\/sup>/gi, '')
-      .replace(/\n?<sup>replied to \[.*?\]\([^)]*\)<\/sup>/g, '');
+      .replace(/(?:<br\s*\/?>\s*)*<sup>\s*replied to[\s\S]*?<\/sup>/gi, '')
+      .replace(/<p>\s*<\/p>/gi, '');
 
     // "4:12" in a comment seeks there, if the video is that long.
     return onSeek ? linkifyTimestamps(html, duration) : html;
   };
+
+  // One of the viewer's own comments as the list has them, shown before Hive answers with it.
+  const ownComment = ({ permlink: ownPermlink, body, metadata, parentAuthor, parentPermlink, onChain }) => ({
+    author: {
+      username: displayName,
+      profile: {
+        images: {
+          // images.hive.blog answers an unknown name with a 500, not a
+          // placeholder, so an incubating handle needs a local avatar or
+          // it renders broken.
+          avatar: incubationHandle
+            ? handleAvatar(incubationHandle)
+            : `/img/u/${user}/avatar/small`,
+        },
+      },
+    },
+    // Marks this as off-chain so the thread can show it differently and
+    // so nothing tries to build a Hive permalink for it.
+    onChain,
+    permlink: ownPermlink,
+    created_at: new Date().toISOString(),
+    parentAuthor,
+    parentPermlink,
+    jsonMetadata: metadata,
+    // The full broadcast body, "replied to" line included, as a fetched
+    // comment carries it, so editing a just-posted comment keeps that line.
+    // processedBody strips it for display.
+    body,
+    parentTimestamp: metadata.parentTimestamp ?? null,
+    has_voted: false,
+    stats: {
+      num_likes: 0,
+      num_dislikes: 0,
+      total_hive_reward: 0,
+    },
+    children: [],
+  });
+
+  // `posted`: a comment the page itself just posted here (a moment saved in the player).
+  useEffect(() => {
+    if (!posted?.permlink) return undefined;
+    let alive = true;
+    const added = ownComment({ ...posted, parentAuthor: author, parentPermlink: permlink, onChain: true });
+    const show = (html) => {
+      if (!alive) return;
+      if (html) setRenderedBodies((prev) => ({ ...prev, [added.permlink]: html }));
+      setCommentList((prev) => (prev.some((c) => c.permlink === added.permlink) ? prev : [added, ...prev]));
+    };
+    getHiveRenderer().then((render) => show(render(splitRepliedTo(added.body).text)), () => show(null));
+    return () => { alive = false; };
+  }, [posted]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // `extraMeta`: what the editor adds to json_metadata (a poll's fields).
   // Resolves false when nothing was posted, so the editor keeps its poll.
@@ -533,41 +584,14 @@ function CommentSection({ videoDetails, author, permlink, currentTime, duration,
         toast.success(t('comments.section.posted'));
         // A stored comment gets the store's permlink; replying to it must use that.
         const postedPermlink = (result.incubation && result.permlink) || new_permlink;
-        const newComment = {
-          author: {
-            username: displayName,
-            profile: {
-              images: {
-                // images.hive.blog answers an unknown name with a 500, not a
-                // placeholder, so an incubating handle needs a local avatar or
-                // it renders broken.
-                avatar: incubationHandle
-                  ? handleAvatar(incubationHandle)
-                  : `/img/u/${user}/avatar/small`,
-              },
-            },
-          },
-          // Marks this as off-chain so the thread can show it differently and
-          // so nothing tries to build a Hive permalink for it.
-          onChain: !incubationHandle && !result.incubation,
+        const newComment = ownComment({
           permlink: postedPermlink,
-          created_at: new Date().toISOString(),
+          body,
+          metadata,
           parentAuthor: parent_author,
           parentPermlink: parent_permlink,
-          jsonMetadata: metadata,
-          // The full broadcast body, "replied to" line included, as a fetched
-          // comment carries it, so editing a just-posted comment keeps that line.
-          // processedBody strips it for display.
-          body,
-          parentTimestamp: metadata.parentTimestamp ?? null,
-          has_voted: false,
-          stats: {
-            num_likes: 0,
-            num_dislikes: 0,
-            total_hive_reward: 0,
-          },
-          children: [],
-        };
+          onChain: !incubationHandle && !result.incubation,
+        });
 
         // Pre-render the optimistic comment body so images/GIFs/markdown show
         // immediately — without it, processedBody falls back to the raw markdown
@@ -657,6 +681,8 @@ function CommentSection({ videoDetails, author, permlink, currentTime, duration,
           return c.children ? { ...c, children: applyEdit(c.children) } : c;
         });
       setCommentList((prev) => applyEdit(prev));
+      // A moment's line is this comment's text: the stash shows the new one.
+      if (momentOfMeta(comment.jsonMetadata)) registerMoment(editableBy, comment.permlink, { waitMs: 8000 });
       try {
         const render = await getHiveRenderer();
         setRenderedBodies((prev) => ({ ...prev, [comment.permlink]: render(stripTimestampEmbeds(body)) }));
@@ -1113,6 +1139,9 @@ function Comment({
     );
   }
 
+  // Saved with "Save this part" (lib/moments.js): a link to the stash it is in.
+  const moment = momentOfMeta(comment.jsonMetadata);
+
   // Panel (02): replies fold under an "N replies" link; on a page they show.
   const visibleReplies = (comment.children || []).filter((c) => !c.isLowReputation && !c.isHidden && !c.isMuted).length;
 
@@ -1146,6 +1175,11 @@ function Comment({
                 title={t('comments.section.atTime', { time: formatTimeInput(comment.parentTimestamp) })}
                 onClick={() => onSeek?.(comment.parentTimestamp)}
               >{formatTimeInput(comment.parentTimestamp)}</button>
+            )}
+            {moment && (
+              <Link to={stashPath(username, moment.stash)} className="comment-stash" title={t('moments.savedBy', { user: username, stash: moment.stash })}>
+                <Icon name="bookmarks" size={14} />{moment.stash}
+              </Link>
             )}
             <button
               type="button"

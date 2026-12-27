@@ -160,8 +160,12 @@
   "activity": {
     "warmup": "Pemanasan",
     "aria": "Aktivitas di 3Speak",
+    "all": "Semua",
     "community": "Komunitas",
+    "quotes": "Kutipan",
     "verbs": {
+      "moment": "menyimpan ke {{stash}}",
+      "quote": "mengutip @{{user}}",
       "snap": "snap",
       "audio": "audio baru",
       "playlist": "playlist",

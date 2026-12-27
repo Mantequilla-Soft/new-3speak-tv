@@ -23,11 +23,11 @@ import { nowPlayingLabel } from '../utils/audioTrack';
  * Pages that set their OWN (dynamic) title render their own <Helmet>/<SEOHead>;
  * they're listed in SELF_TITLED so we don't emit a competing <title> for them.
  * (react-helmet-async lets the last-rendered value win, and we'd rather not
- * depend on mount order.) /watch and /shorts are in SELF_SEO: SEOHead / Short
+ * depend on mount order.) /watch, /shorts and /moments are in SELF_SEO: SEOHead / Short
  * write everything there, so this component stays out of them entirely.
  */
-const SELF_TITLED = ['/watch', '/shorts', '/community/:communityName', '/b/:account', '/badge/:account', '/groups'];
-const SELF_SEO = ['/watch', '/shorts'];
+const SELF_TITLED = ['/watch', '/shorts', '/moments', '/community/:communityName', '/b/:account', '/badge/:account', '/groups'];
+const SELF_SEO = ['/watch', '/shorts', '/moments'];
 
 // Where rel=canonical points. Always the live site: preview and www serve the
 // same pages, and a canonical on 3speak.tv tells search engines which to rank.

@@ -144,6 +144,7 @@
     "editTitle": "Hariri chapisho lililoratibiwa (maelezo, tarehe, au ghairi)"
   },
   "actions": {
+    "extras": "Ziada",
     "voteOffChain": "Pigia kura video hii. Kura inahifadhiwa kwenye 3Speak na hailipi zawadi.",
     "signInToVote": "Ingia ili kupiga kura",
     "tagVideo": "Weka lebo kwenye video hii",

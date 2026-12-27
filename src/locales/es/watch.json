@@ -146,6 +146,7 @@
     "editTitle": "Editar publicación programada (detalles, fecha o cancelar)"
   },
   "actions": {
+    "extras": "Extras",
     "voteOffChain": "Vota este video. Se guarda en 3Speak y no paga recompensas.",
     "signInToVote": "Inicia sesión para votar",
     "tagVideo": "Etiquetar este video",

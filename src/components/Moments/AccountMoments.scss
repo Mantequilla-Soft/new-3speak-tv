@@ -1,0 +1,9 @@
+.account-moments { display: flex; flex-direction: column; gap: 32px; }
+.account-moments__part {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  h2 { margin: 0; }
+  > .v2-btn { align-self: flex-start; }
+}
+.moments-loading { display: grid; place-items: center; min-height: 240px; color: var(--muted); }
