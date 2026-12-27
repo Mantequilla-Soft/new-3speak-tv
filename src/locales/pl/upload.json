@@ -423,7 +423,9 @@
         "failed": "Nie udało się zapisać części słów. Spróbuj ponownie.",
         "language": "Dyktowanie nie jest jeszcze dostępne w tym języku: {{language}}."
       }
-    }
+    },
+    "ideaTake": "Twoje spojrzenie na „{{title}}”: do posta zostanie dodany link do pomysłu.",
+    "ideaTakeNoTitle": "Do posta zostanie dodany link do pomysłu, na który odpowiadasz."
   },
   "review": {
     "payoutDeclined": "Odrzucona (nagrody spalone)",

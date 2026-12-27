@@ -163,6 +163,8 @@
     "source": "ที่มา: {{title}} (Wikipedia)",
     "openSource": "เปิดบทความ Wikipedia {{title}}",
     "exhausted": "คุณดูไอเดียครบแล้ว กำลังแสดงหน้าค้นพบ",
-    "allSeen": "ตอนนี้คุณดูไอเดียครบแล้ว"
+    "allSeen": "ตอนนี้คุณดูไอเดียครบแล้ว",
+    "recordTake": "อัดมุมมองของคุณ",
+    "recordTakeTitle": "โพสต์ Short พร้อมมุมมองของคุณเองต่อไอเดียนี้"
   }
 }

@@ -175,6 +175,8 @@
     "source": "Źródło: {{title}} (Wikipedia)",
     "openSource": "Otwórz artykuł w Wikipedii {{title}}",
     "exhausted": "Widziałeś już wszystkie pomysły. Pokazuję Odkrywaj.",
-    "allSeen": "Na razie widziałeś wszystkie pomysły."
+    "allSeen": "Na razie widziałeś wszystkie pomysły.",
+    "recordTake": "Nagraj swoje ujęcie",
+    "recordTakeTitle": "Opublikuj Short ze swoim spojrzeniem na ten pomysł"
   }
 }

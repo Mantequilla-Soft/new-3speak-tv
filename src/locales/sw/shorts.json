@@ -167,6 +167,8 @@
     "source": "Chanzo: {{title}} (Wikipedia)",
     "openSource": "Fungua makala ya Wikipedia {{title}}",
     "exhausted": "Umeona mawazo yote. Inaonyesha Gundua.",
-    "allSeen": "Kwa sasa umeona mawazo yote."
+    "allSeen": "Kwa sasa umeona mawazo yote.",
+    "recordTake": "Rekodi mtazamo wako",
+    "recordTakeTitle": "Chapisha Short yenye mtazamo wako mwenyewe kuhusu wazo hili"
   }
 }

@@ -171,6 +171,8 @@
     "source": "Fonte: {{title}} (Wikipedia)",
     "openSource": "Apri l'articolo di Wikipedia {{title}}",
     "exhausted": "Hai visto tutte le idee. Mostro Scopri.",
-    "allSeen": "Per ora hai visto tutte le idee."
+    "allSeen": "Per ora hai visto tutte le idee.",
+    "recordTake": "Registra la tua versione",
+    "recordTakeTitle": "Pubblica uno Short con la tua versione di questa idea"
   }
 }

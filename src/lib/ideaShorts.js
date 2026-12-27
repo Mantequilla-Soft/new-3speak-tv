@@ -19,6 +19,37 @@ const SEEN_KEY = '3speak-ideas-seen';
 const SEEN_MAX = 500;
 // One idea after every this many shorts in the regular feed.
 export const IDEA_EVERY = 6;
+export const IDEA_ID_RE = /^idea-[a-z0-9-]{3,90}$/;
+
+/**
+ * The link to one idea in the shorts player. Always the main site, never preview,
+ * like the "Watch on 3Speak" line under every post: it goes into Hive posts.
+ */
+export const ideaLink = (id) => `https://3speak.tv/shorts?idea=${encodeURIComponent(id)}`;
+
+/** "Record your take": the uploader, as a Short, answering this idea. */
+export const recordTakeUrl = (id) => `/embed-studio?from=shorts&idea=${encodeURIComponent(id)}`;
+
+/**
+ * The line a take's post ends with: which idea it answers, linked. The title is
+ * the checker's, flattened so it cannot break the markdown link around it.
+ */
+export function ideaTakeMarkdown({ id, title } = {}) {
+  if (!IDEA_ID_RE.test(String(id || ''))) return '';
+  const name = String(title || '').replace(/[[\]\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
+  return name
+    ? `💡 My take on the 3Speak idea [${name}](${ideaLink(id)})`
+    : `💡 My take on this 3Speak idea: ${ideaLink(id)}`;
+}
+
+/** One live idea by id (a shared link), in the feed shape; null if there is none. */
+export async function fetchIdea(id) {
+  if (!IDEA_ID_RE.test(String(id || ''))) return null;
+  const res = await fetch(`${API}/${encodeURIComponent(id)}`);
+  if (!res.ok) return null;
+  const data = await res.json();
+  return data?.idea ? formatIdeaShort(data.idea) : null;
+}
 
 /** Ids seen on this device, newest last. */
 export function seenIdeaIds() {

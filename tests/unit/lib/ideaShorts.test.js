@@ -159,3 +159,34 @@ describe('fetchUnseenIdeas', () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body).user).toBeUndefined()
   })
 })
+
+describe('record your take', () => {
+  it('links to the idea on the main site and opens the uploader as a Short', () => {
+    expect(m.ideaLink('idea-five-whys-3d58b0')).toBe('https://3speak.tv/shorts?idea=idea-five-whys-3d58b0')
+    expect(m.recordTakeUrl('idea-five-whys-3d58b0')).toBe('/embed-studio?from=shorts&idea=idea-five-whys-3d58b0')
+  })
+
+  it('writes the post line with a flattened title, or the bare link', () => {
+    expect(m.ideaTakeMarkdown({ id: 'idea-a-111', title: '  Fix [it]\nfast ' }))
+      .toBe('💡 My take on the 3Speak idea [Fix it fast](https://3speak.tv/shorts?idea=idea-a-111)')
+    expect(m.ideaTakeMarkdown({ id: 'idea-a-111' })).toBe('💡 My take on this 3Speak idea: https://3speak.tv/shorts?idea=idea-a-111')
+    expect(m.ideaTakeMarkdown({ id: 'not an id', title: 'x' })).toBe('')
+  })
+})
+
+describe('fetchIdea', () => {
+  it('reads one idea in the feed shape', async () => {
+    fetchMock.mockResolvedValue(reply(200, { idea: card('idea-five-whys-3d58b0') }))
+    const v = await m.fetchIdea('idea-five-whys-3d58b0')
+    expect(fetchMock.mock.calls[0][0]).toBe('https://checker.example/idea-shorts/idea-five-whys-3d58b0')
+    expect(v).toMatchObject({ id: 'idea:idea-five-whys-3d58b0', _idea: true })
+  })
+
+  it('is null for an unknown idea, and asks nothing for a malformed id', async () => {
+    fetchMock.mockResolvedValue(reply(404, {}))
+    expect(await m.fetchIdea('idea-gone-000')).toBeNull()
+    fetchMock.mockClear()
+    expect(await m.fetchIdea('../points')).toBeNull()
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+})

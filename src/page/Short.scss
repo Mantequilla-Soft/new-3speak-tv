@@ -2603,10 +2603,36 @@ body { --shorts-bottom-reserve: 0px; --shorts-panel-w: 400px; --shorts-top: var(
   .bottomOverlay,
   .shortsTopLeft,
   .shortsPeek,
-  .actionSidebar,
+  .actionSidebar:not(.actionSidebar--idea),
   .shortsBottomComment,
   .reactionChainOverlay {
     display: none;
+  }
+
+  // Its own dock: "Record your take", the one main action here, so in red.
+  .actionSidebar.actionSidebar--idea .actionItem.actionItem--take {
+    width: auto;
+    min-width: 56px;
+    max-width: 92px;
+    height: auto;
+    min-height: 56px;
+    padding: 8px 6px;
+    background: var(--accent);
+    color: var(--on-accent);
+
+    &:hover { background: var(--accent-hover); }
+
+    .actionLabel {
+      color: inherit;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.15;
+    }
+  }
+
+  // Phones: on the video, clear of the idea's foot strip (IdeaShortOverlay).
+  @include phone {
+    .videoWrapper .actionSidebar.actionSidebar--idea { bottom: 124px; }
   }
 }
 

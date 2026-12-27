@@ -420,7 +420,9 @@
         "failed": "Some of your words could not be typed. Please try again.",
         "language": "Dictation is not available in {{language}} yet."
       }
-    }
+    },
+    "ideaTake": "Your take on \"{{title}}\": a link to the idea is added to your post.",
+    "ideaTakeNoTitle": "A link to the idea you are answering is added to your post."
   },
   "review": {
     "payoutDeclined": "Declined (rewards burned)",

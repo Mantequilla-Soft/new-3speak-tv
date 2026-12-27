@@ -477,6 +477,18 @@ describe('a short', () => {
     expect(meta()['3speak'].source).toEqual({ kind: 'recap', author: 'badadib', permlink: 'badadib-r1', start: 60 })
   })
 
+  it('a take on an idea short links back to the idea in the shorts player', async () => {
+    const { result } = await ready((c) => { asShort(c); c.setIdeaOf({ id: 'idea-five-whys-3d58b0', title: 'Find the [real] cause' }) })
+    await publish(result)
+    expect(postOp().body).toContain('💡 My take on the 3Speak idea [Find the real cause](https://3speak.tv/shorts?idea=idea-five-whys-3d58b0)')
+  })
+
+  it('without the idea\'s title the bare link goes in', async () => {
+    const { result } = await ready((c) => { asShort(c); c.setIdeaOf({ id: 'idea-five-whys-3d58b0', title: '' }) })
+    await publish(result)
+    expect(postOp().body).toContain('💡 My take on this 3Speak idea: https://3speak.tv/shorts?idea=idea-five-whys-3d58b0')
+  })
+
   it('a teaser names the video it teases and links to it', async () => {
     registerDerivedLater.mockClear()
     const { result } = await ready((c) => { asShort(c); c.setTeaserOf({ author: 'badadib', permlink: 'my-premiere' }) })

@@ -167,6 +167,8 @@
     "source": "Quelle: {{title}} (Wikipedia)",
     "openSource": "Wikipedia-Artikel {{title}} öffnen",
     "exhausted": "Du hast alle Ideen gesehen. Zeige Entdecken.",
-    "allSeen": "Du hast vorerst alle Ideen gesehen."
+    "allSeen": "Du hast vorerst alle Ideen gesehen.",
+    "recordTake": "Deine Sicht aufnehmen",
+    "recordTakeTitle": "Poste ein Short mit deiner eigenen Sicht auf diese Idee"
   }
 }

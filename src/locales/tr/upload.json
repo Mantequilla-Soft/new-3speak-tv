@@ -417,7 +417,9 @@
         "failed": "Bazı sözleriniz yazılamadı. Lütfen tekrar deneyin.",
         "language": "Dikte bu dilde henüz kullanılamıyor: {{language}}."
       }
-    }
+    },
+    "ideaTake": "\"{{title}}\" için yorumun: gönderine fikrin bağlantısı eklenir.",
+    "ideaTakeNoTitle": "Yanıtladığın fikrin bağlantısı gönderine eklenir."
   },
   "review": {
     "payoutDeclined": "Reddedildi (ödüller yakılır)",

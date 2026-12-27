@@ -417,7 +417,9 @@
         "failed": "Hindi na-type ang ilan sa iyong mga salita. Pakisubukan muli.",
         "language": "Hindi pa available ang pagdidikta sa {{language}}."
       }
-    }
+    },
+    "ideaTake": "Ang pananaw mo sa \"{{title}}\": may link sa ideya na idaragdag sa post mo.",
+    "ideaTakeNoTitle": "May link sa ideyang sinasagot mo na idaragdag sa post mo."
   },
   "review": {
     "payoutDeclined": "Tinanggihan (sinunog ang rewards)",

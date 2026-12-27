@@ -171,6 +171,8 @@
     "source": "Fonte: {{title}} (Wikipédia)",
     "openSource": "Abrir o artigo da Wikipédia {{title}}",
     "exhausted": "Você já viu todas as ideias. Mostrando Descobrir.",
-    "allSeen": "Por enquanto você já viu todas as ideias."
+    "allSeen": "Por enquanto você já viu todas as ideias.",
+    "recordTake": "Grave a sua versão",
+    "recordTakeTitle": "Publique um Short com a sua própria versão desta ideia"
   }
 }

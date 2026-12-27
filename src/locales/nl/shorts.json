@@ -167,6 +167,8 @@
     "source": "Bron: {{title}} (Wikipedia)",
     "openSource": "Wikipedia-artikel {{title}} openen",
     "exhausted": "Je hebt alle ideeën gezien. Ontdekken wordt getoond.",
-    "allSeen": "Je hebt voorlopig alle ideeën gezien."
+    "allSeen": "Je hebt voorlopig alle ideeën gezien.",
+    "recordTake": "Neem jouw kijk op",
+    "recordTakeTitle": "Plaats een Short met jouw eigen kijk op dit idee"
   }
 }

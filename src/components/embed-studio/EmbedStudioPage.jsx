@@ -13,6 +13,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { generateVideoThumbnailsAt, THUMBNAIL_FRAME_POINTS } from "../../utils/videoThumbnails";
 import { useTranslation } from "react-i18next";
+import { fetchIdea, IDEA_ID_RE } from "../../lib/ideaShorts";
 
 function EmbedStudioPage() {
   const { t } = useTranslation();
@@ -44,6 +45,7 @@ function EmbedStudioPage() {
     setTagsPreview,
     setImportSource,
     setTeaserOf,
+    setIdeaOf,
   } = useEmbedUpload();
 
   // `?trailer=1` — arrived from the "Upload a channel trailer" button on an own
@@ -134,6 +136,23 @@ function EmbedStudioPage() {
     const name = params.get('community') || '';
     if (!/^hive-\d+$/.test(name)) return;
     setCommunity(name === 'hive-181335' ? name : { name, title: params.get('communityTitle') || name });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.search]);
+
+  // `?from=shorts&idea=<id>`: "Record your take" on an idea short. The Short's
+  // post links back to the idea; its title comes from the checker for the line
+  // and the note on the details step. Declared AFTER the reset above, which
+  // clears it, for the same reason as the community.
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const id = params.get('from') === 'shorts' ? params.get('idea') || '' : '';
+    if (!IDEA_ID_RE.test(id)) { setIdeaOf(null); return undefined; }
+    let live = true;
+    setIdeaOf({ id, title: '' });
+    fetchIdea(id)
+      .then((it) => { if (live && it) setIdeaOf({ id, title: it.title }); })
+      .catch(() => { /* the link goes in without the title */ });
+    return () => { live = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.search]);
 

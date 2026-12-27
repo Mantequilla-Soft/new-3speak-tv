@@ -167,6 +167,8 @@
     "source": "Source: {{title}} (Wikipedia)",
     "openSource": "Open the Wikipedia article {{title}}",
     "exhausted": "You have seen every idea for now. Showing Discover.",
-    "allSeen": "You have seen every idea for now."
+    "allSeen": "You have seen every idea for now.",
+    "recordTake": "Record your take",
+    "recordTakeTitle": "Post a Short with your own take on this idea"
   }
 }

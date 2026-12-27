@@ -420,7 +420,9 @@
         "failed": "Certains de vos mots n'ont pas pu être écrits. Veuillez réessayer.",
         "language": "La dictée n'est pas encore disponible pour cette langue : {{language}}."
       }
-    }
+    },
+    "ideaTake": "Votre avis sur « {{title}} » : un lien vers l'idée est ajouté à votre publication.",
+    "ideaTakeNoTitle": "Un lien vers l'idée à laquelle vous répondez est ajouté à votre publication."
   },
   "review": {
     "payoutDeclined": "Refusés (récompenses brûlées)",

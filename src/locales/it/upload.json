@@ -420,7 +420,9 @@
         "failed": "Alcune delle tue parole non sono state scritte. Riprova.",
         "language": "La dettatura non è ancora disponibile per questa lingua: {{language}}."
       }
-    }
+    },
+    "ideaTake": "La tua versione di «{{title}}»: al post viene aggiunto un link all'idea.",
+    "ideaTakeNoTitle": "Al post viene aggiunto un link all'idea a cui rispondi."
   },
   "review": {
     "payoutDeclined": "Rifiutato (ricompense bruciate)",

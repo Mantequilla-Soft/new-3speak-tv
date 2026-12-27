@@ -69,7 +69,7 @@ import { recordWatch } from '../utils/watchHistory';
 import { dropWatchedFromFeeds, rememberWatchedShort, dropWatchedShorts } from '../utils/feedWatched';
 import { dropAiShorts } from '../utils/aiFlags';
 import IdeaShortOverlay from '../components/IdeaShort/IdeaShortOverlay';
-import { fetchIdeasToMix, fetchUnseenIdeas, markIdeaSeen, mixIdeas } from '../lib/ideaShorts';
+import { fetchIdea, fetchIdeasToMix, fetchUnseenIdeas, markIdeaSeen, mixIdeas, recordTakeUrl } from '../lib/ideaShorts';
 import { recordReshare, getResharesForVideo, deleteReshare } from '../utils/reshares';
 import axios from 'axios';
 import { Helmet } from 'react-helmet-async';
@@ -658,8 +658,11 @@ const VideoShort = () => {
   // Update URL when current video changes (without page reload)
   const updateUrlWithCurrentVideo = useCallback((video) => {
     if (!video) return;
-    // An idea has no author/permlink to link to: the plain /shorts address stays.
-    if (video._idea) { window.history.replaceState({}, '', window.location.pathname); return; }
+    // An idea has no author/permlink: its own link is ?idea=<id> (fetchIdea on load).
+    if (video._idea) {
+      window.history.replaceState({}, '', `${window.location.pathname}?idea=${encodeURIComponent(video.ideaId)}`);
+      return;
+    }
     const newUrl = `${window.location.pathname}?v=${video.author}/${video.permlink}`;
     window.history.replaceState({}, '', newUrl);
   }, []);
@@ -1616,7 +1619,16 @@ const VideoShort = () => {
     };
     const withWarmupShorts = async (formatted) => {
       const items = await (warmupPending || startWarmupShorts());
-      return withIdeas(interleaveWarmup(formatted, formatIncubationShorts(items), 5));
+      return withLinkedIdea(await withIdeas(interleaveWarmup(formatted, formatIncubationShorts(items), 5)));
+    };
+
+    // A shared idea (3speak.tv/shorts?idea=<id>, the link every "Record your take"
+    // post carries) plays first, seen or not. Asked for with the feed, not after it.
+    const linkedIdeaId = !feedUser && !isStoriesMode ? new URLSearchParams(window.location.search).get('idea') : null;
+    const linkedIdeaPending = linkedIdeaId ? fetchIdea(linkedIdeaId).catch(() => null) : null;
+    const withLinkedIdea = async (list) => {
+      const it = linkedIdeaPending ? await linkedIdeaPending : null;
+      return it ? [it, ...list.filter((v) => v.id !== it.id)] : list;
     };
 
     /**
@@ -1815,8 +1827,10 @@ const VideoShort = () => {
             sync: !!user && st.watchHistoryEnabled !== false,
           });
           ideasPoolRef.current = [];
-          setVideos(ideas);
+          const list = await withLinkedIdea(ideas);
+          setVideos(list);
           setHasMore(more);
+          if (list[0]) updateUrlWithCurrentVideo(list[0]);
         } else {
           // Default global feed
           // Only use preloaded data for guests — logged-in users need
@@ -2764,6 +2778,15 @@ const VideoShort = () => {
       toast.error(t('shorts.remix.loadFailed'));
     }
   }, [videos, currentIndex, t, user, isPremium]);
+
+  // "Record your take" on an idea short: the uploader as a Short. The post it makes
+  // ends with a link back to this idea (ideaOf in context/EmbedUploadContext.jsx).
+  const handleRecordTake = useCallback(() => {
+    const vid = videos[currentIndex];
+    if (!vid?._idea) return;
+    try { playerRef.current?.pause?.(); } catch { /* not fatal */ }
+    navigate(recordTakeUrl(vid.ideaId));
+  }, [videos, currentIndex, navigate]);
 
   // A window from the rail's More sheet (tip, promote, edit) pauses the short first.
   const openOverPlayer = useCallback((open) => {
@@ -4632,6 +4655,22 @@ const VideoShort = () => {
             </div>
           </div>
         </div>
+
+        {/* An idea short's own dock: one tile, "Record your take". The regular dock
+            below is hidden for it (.short-main.is-idea in Short.scss). */}
+        {currentVideo._idea && (
+          <div className="actionSidebar actionSidebar--idea" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="actionItem actionItem--take"
+              title={t('shorts.ideas.recordTakeTitle')}
+              onClick={(e) => { e.stopPropagation(); handleRecordTake(); }}
+            >
+              <Icon name="videocam" size={24} fill />
+              <span className="actionLabel">{t('shorts.ideas.recordTake')}</span>
+            </button>
+          </div>
+        )}
 
         {/* DOCK: the v2 action tiles (18a). A column beside the player on desktop,
             on the video itself on phones. */}

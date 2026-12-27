@@ -417,7 +417,9 @@
         "failed": "Einige deiner Worte konnten nicht geschrieben werden. Bitte versuche es erneut.",
         "language": "Diktieren ist für {{language}} noch nicht verfügbar."
       }
-    }
+    },
+    "ideaTake": "Deine Sicht auf „{{title}}“: Ein Link zur Idee wird deinem Beitrag angefügt.",
+    "ideaTakeNoTitle": "Ein Link zur Idee, auf die du antwortest, wird deinem Beitrag angefügt."
   },
   "review": {
     "payoutDeclined": "Abgelehnt (Belohnungen werden verbrannt)",
