@@ -16,10 +16,13 @@
   line-height: 1.3;
   pointer-events: auto;
 
+  // When a long label or a narrow phone leaves too little room, "More ideas"
+  // drops to a line of its own instead of sliding over the source.
   &__row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 4px 8px;
     min-width: 0;
   }
 
@@ -36,12 +39,14 @@
     letter-spacing: 0.02em;
   }
 
+  // Never narrower than its icons and licence (109px); only the title gives way.
   &__source {
-    flex: 1 1 auto;
+    flex: 1 1 0;
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    min-width: 0;
+    min-width: 7rem;
+    overflow: hidden;
     color: inherit;
     text-decoration: none;
     opacity: 0.92;
