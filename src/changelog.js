@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.339',
+    category: 'general',
+    date: '2026-12-28',
+    summary: 'The feedback popup now shows its stars clearly in dark mode and tells you when a rating is still missing.',
+  },
+  {
     version: '2.0.338',
     category: 'shorts',
     date: '2026-12-28',
