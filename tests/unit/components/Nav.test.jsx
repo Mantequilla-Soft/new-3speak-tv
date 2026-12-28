@@ -93,17 +93,34 @@ describe('the top bar: the section tabs', () => {
     expect(document.getElementById('nav-tabs')).not.toBeNull()
   })
 
-  it('a member gets a Playlists menu after the sections: Watch Later, Watch History, All Playlists', async () => {
+  // Owner 2026-12-28: like Shorts, Audio and Groups, no chevron; a mouse resting
+  // on it shows the menu, a click opens All Playlists.
+  it('a member gets Playlists after the sections: a resting mouse shows Watch Later, Watch History, All Playlists; a click opens All Playlists', async () => {
     signIn()
-    const { user } = mount()
-    await user.click(screen.getByRole('button', { name: /^Playlists/ }))
-    const rows = screen.getAllByRole('menuitem').map((el) => el.textContent.replace(/^[a-z_]+/, '').trim())
-    expect(rows).toEqual(expect.arrayContaining(['Watch Later', 'Watch History', 'All Playlists']))
+    useFakeClock()
+    try {
+      const { user } = mount({}, { fakeTimers: true })
+      const tabs = document.getElementById('nav-tabs')
+      const playlists = within(tabs).getByRole('link', { name: 'Playlists' })
+      expect(playlists).toHaveAttribute('href', '/profile?tab=playlists')
+      expect(playlists.querySelector('.material-symbols-rounded')).toBeNull()
+      expect(playlists.textContent).toBe('Playlists')
+      await user.hover(playlists)
+      act(() => { vi.advanceTimersByTime(250) })
+      const rows = within(screen.getByRole('menu', { name: 'Playlists' })).getAllByRole('menuitem')
+        .map((el) => el.textContent.replace(/^[a-z_]+/, '').trim())
+      expect(rows).toEqual(['Watch Later', 'Watch History', 'All Playlists'])
+      await user.click(playlists)
+      expect(screen.getByTestId('location').textContent).toBe('/profile?tab=playlists')
+      expect(playlists).toHaveClass('active')
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
-  it('a visitor has no Playlists menu', () => {
+  it('a visitor has no Playlists tab', () => {
     mount()
-    expect(screen.queryByRole('button', { name: /^Playlists/ })).toBeNull()
+    expect(within(document.getElementById('nav-tabs')).queryByRole('link', { name: 'Playlists' })).toBeNull()
   })
 
   it('a visitor always sees them', () => {

@@ -136,18 +136,11 @@
   @media (prefers-reduced-motion: reduce) { animation: none; }
 }
 
-// "Playlists" (Nav.jsx PlaylistsMenu): a tab with a chevron and a menu hung
-// under it, fading like the other bar menus.
+// Playlists, Shorts, Audio and Groups (Nav.jsx PlaylistsMenu, SectionTabMenu):
+// a tab with a menu hung under it, shown on hover and fading like the other bar
+// menus.
 .nav-tab-menu {
   position: relative;
-
-  .nav-tab--menu {
-    gap: 2px;
-    padding-right: 8px;
-    border: 0;
-    font-family: inherit;
-    cursor: pointer;
-  }
 
   .nav-tab-menu__list {
     position: absolute;

@@ -155,12 +155,13 @@ function useCloseOutside(ref, shown, close) {
 
 // "Playlists", last in the section tabs (owner 2026-11-12): a menu with Watch
 // Later, Watch History and All Playlists. Hive accounts only (they are where
-// playlists live); opens on hover like the other bar menus, or on a click.
+// playlists live). Like Shorts, Audio and Groups (owner 2026-12-28): no chevron,
+// a mouse resting on it shows the menu, a click opens All Playlists.
 function PlaylistsMenu() {
   const { t } = useTranslation();
   const user = useAppStore((s) => s.user);
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const ref = useRef(null);
   const menu = useHoverPeek();
   const { shown, close } = menu;
@@ -173,22 +174,20 @@ function PlaylistsMenu() {
 
   const watchLater = mine.find((p) => p.name === "Watch Later");
   const go = (to) => { close(); navigate(to); };
-  const active = pathname.startsWith("/playlist/") || pathname.startsWith("/watched/");
+  const active = pathname.startsWith("/playlist/") || pathname.startsWith("/watched/")
+    || (pathname === "/profile" && new URLSearchParams(search).get("tab") === "playlists");
   return (
     <div className="nav-tab-menu" ref={ref} {...menu.hoverProps}>
-      <button
-        type="button"
-        className={`nav-tab nav-tab--menu${active ? " active" : ""}`}
-        onClick={menu.toggle}
-        aria-haspopup="menu"
-        aria-expanded={shown}
+      <Link
+        to="/profile?tab=playlists"
+        className={`nav-tab${active ? " active" : ""}`}
+        onClick={close}
         title={t("nav.playlists.tooltip")}
       >
         {t("nav.playlists.label")}
-        <Icon name="expand_more" size={18} />
-      </button>
+      </Link>
       {menu.rendered && (
-        <Menu className={`nav-tab-menu__list${menu.leaving ? " is-leaving" : ""}`} {...menu.hoverProps}>
+        <Menu className={`nav-tab-menu__list${menu.leaving ? " is-leaving" : ""}`} aria-label={t("nav.playlists.label")} {...menu.hoverProps}>
           <MenuRow icon="watch_later" onClick={() => go(watchLater ? `/playlist/${watchLater.id}` : "/profile?tab=playlists")}>
             {t("nav.playlists.watchLater")}
           </MenuRow>
