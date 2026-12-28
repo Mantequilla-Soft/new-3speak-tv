@@ -165,6 +165,9 @@
     "exhausted": "你已看完所有点子，正在显示“发现”。",
     "allSeen": "你暂时已看完所有点子。",
     "shareTake": "分享你的看法",
-    "shareTakeTitle": "发布一条 Short，说说你对这个点子的看法"
+    "shareTakeTitle": "发布一条 Short，说说你对这个点子的看法",
+    "pickTopic": "选择主题",
+    "allTopics": "全部点子",
+    "noneForTopic": "目前没有关于{{topic}}的新点子"
   }
 }

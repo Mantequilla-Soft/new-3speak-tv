@@ -169,6 +169,9 @@
     "exhausted": "You have seen every idea for now. Showing Discover.",
     "allSeen": "You have seen every idea for now.",
     "shareTake": "Share your take",
-    "shareTakeTitle": "Post a Short with your own take on this idea"
+    "shareTakeTitle": "Post a Short with your own take on this idea",
+    "pickTopic": "Pick a topic",
+    "allTopics": "All ideas",
+    "noneForTopic": "No new ideas about {{topic}} right now"
   }
 }

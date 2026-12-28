@@ -119,11 +119,30 @@ export async function fetchIdeasToMix({ interests = [], limit = 8 } = {}) {
   return (data.ideas || []).filter((it) => !seen.has(it.id)).slice(0, limit).map(formatIdeaShort);
 }
 
+// The topics idea shorts are made for (the generator's list): the topic chip on
+// an idea short offers these to narrow the Ideas tab.
+export const IDEA_TOPICS = [
+  'technology', 'education', 'science', 'programming', 'finance', 'business',
+  'music', 'gaming', 'lifestyle', 'art', 'diy-crafts', 'photography',
+  'nature', 'travel', 'food', 'pets', 'gardening', 'sports', 'health', 'fitness',
+];
+
+/**
+ * The interests the Ideas tab asks for: one topic, the viewer's own interests
+ * ('mine'), or (no topic) the viewer's interests just to rank by.
+ */
+export function ideaTopicInterests(topic, myInterests = []) {
+  if (topic && topic !== 'mine') return [topic];
+  return Array.isArray(myInterests) ? myInterests : [];
+}
+
 /**
  * The Ideas tab: ideas this viewer has not seen. `exclude` = ids the page already
  * holds. With the sync option, the checker also leaves out what the account saw elsewhere.
+ * The checker puts ideas sharing one of `interests` first; with `only`, the rest
+ * is dropped, so a page that had any of them already held the last match.
  */
-export async function fetchUnseenIdeas(user, { exclude = [], interests = [], limit = 20, sync = false } = {}) {
+export async function fetchUnseenIdeas(user, { exclude = [], interests = [], limit = 20, sync = false, only = false } = {}) {
   const body = { exclude: [...new Set([...seenIdeaIds(), ...exclude])].slice(-500), interests, limit };
   if (sync && user) {
     const v = await sessionVouch(user).catch(() => null);
@@ -136,7 +155,11 @@ export async function fetchUnseenIdeas(user, { exclude = [], interests = [], lim
   });
   if (!res.ok) throw new Error(`ideas: ${res.status}`);
   const data = await res.json();
-  return { ideas: (data.ideas || []).map(formatIdeaShort), more: data.more === true };
+  const all = (data.ideas || []).map(formatIdeaShort);
+  if (!only) return { ideas: all, more: data.more === true };
+  const want = new Set(interests);
+  const ideas = all.filter((it) => it.interests.some((i) => want.has(i)));
+  return { ideas, more: ideas.length === all.length && data.more === true };
 }
 
 /**

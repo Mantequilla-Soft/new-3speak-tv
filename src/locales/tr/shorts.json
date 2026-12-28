@@ -169,6 +169,9 @@
     "exhausted": "Tüm fikirleri gördün. Keşfet gösteriliyor.",
     "allSeen": "Şimdilik tüm fikirleri gördün.",
     "shareTake": "Kendi yorumunu paylaş",
-    "shareTakeTitle": "Bu fikre kendi yorumunla bir Short paylaş"
+    "shareTakeTitle": "Bu fikre kendi yorumunla bir Short paylaş",
+    "pickTopic": "Bir konu seç",
+    "allTopics": "Tüm fikirler",
+    "noneForTopic": "Şu anda {{topic}} hakkında yeni fikir yok"
   }
 }

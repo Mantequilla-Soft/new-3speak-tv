@@ -169,6 +169,9 @@
     "exhausted": "Nakita mo na ang lahat ng ideya. Ipinapakita ang Discover.",
     "allSeen": "Nakita mo na ang lahat ng ideya sa ngayon.",
     "shareTake": "I-share ang pananaw mo",
-    "shareTakeTitle": "Mag-post ng Short na may sarili mong pananaw sa ideyang ito"
+    "shareTakeTitle": "Mag-post ng Short na may sarili mong pananaw sa ideyang ito",
+    "pickTopic": "Pumili ng paksa",
+    "allTopics": "Lahat ng ideya",
+    "noneForTopic": "Wala pang bagong ideya tungkol sa {{topic}} sa ngayon"
   }
 }

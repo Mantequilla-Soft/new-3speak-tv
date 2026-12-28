@@ -169,6 +169,9 @@
     "exhausted": "Du hast alle Ideen gesehen. Zeige Entdecken.",
     "allSeen": "Du hast vorerst alle Ideen gesehen.",
     "shareTake": "Teile deine Sicht",
-    "shareTakeTitle": "Poste ein Short mit deiner eigenen Sicht auf diese Idee"
+    "shareTakeTitle": "Poste ein Short mit deiner eigenen Sicht auf diese Idee",
+    "pickTopic": "Thema wählen",
+    "allTopics": "Alle Ideen",
+    "noneForTopic": "Gerade keine neuen Ideen zu {{topic}}"
   }
 }

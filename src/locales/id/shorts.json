@@ -165,6 +165,9 @@
     "exhausted": "Kamu sudah melihat semua ide. Menampilkan Jelajahi.",
     "allSeen": "Untuk saat ini kamu sudah melihat semua ide.",
     "shareTake": "Bagikan versimu",
-    "shareTakeTitle": "Posting Short dengan versimu sendiri tentang ide ini"
+    "shareTakeTitle": "Posting Short dengan versimu sendiri tentang ide ini",
+    "pickTopic": "Pilih topik",
+    "allTopics": "Semua ide",
+    "noneForTopic": "Belum ada ide baru tentang {{topic}} saat ini"
   }
 }

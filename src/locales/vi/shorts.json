@@ -165,6 +165,9 @@
     "exhausted": "Bạn đã xem hết ý tưởng. Đang hiển thị Khám phá.",
     "allSeen": "Hiện tại bạn đã xem hết ý tưởng.",
     "shareTake": "Chia sẻ góc nhìn của bạn",
-    "shareTakeTitle": "Đăng một Short với góc nhìn riêng của bạn về ý tưởng này"
+    "shareTakeTitle": "Đăng một Short với góc nhìn riêng của bạn về ý tưởng này",
+    "pickTopic": "Chọn chủ đề",
+    "allTopics": "Tất cả ý tưởng",
+    "noneForTopic": "Hiện chưa có ý tưởng mới về {{topic}}"
   }
 }

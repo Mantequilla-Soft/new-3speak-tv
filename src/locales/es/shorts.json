@@ -173,6 +173,9 @@
     "exhausted": "Ya has visto todas las ideas. Mostrando Descubrir.",
     "allSeen": "Por ahora ya has visto todas las ideas.",
     "shareTake": "Comparte tu versión",
-    "shareTakeTitle": "Publica un Short con tu propia versión de esta idea"
+    "shareTakeTitle": "Publica un Short con tu propia versión de esta idea",
+    "pickTopic": "Elige un tema",
+    "allTopics": "Todas las ideas",
+    "noneForTopic": "Ahora mismo no hay ideas nuevas sobre {{topic}}"
   }
 }

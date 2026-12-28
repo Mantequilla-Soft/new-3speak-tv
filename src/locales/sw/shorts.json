@@ -169,6 +169,9 @@
     "exhausted": "Umeona mawazo yote. Inaonyesha Gundua.",
     "allSeen": "Kwa sasa umeona mawazo yote.",
     "shareTake": "Shiriki mtazamo wako",
-    "shareTakeTitle": "Chapisha Short yenye mtazamo wako mwenyewe kuhusu wazo hili"
+    "shareTakeTitle": "Chapisha Short yenye mtazamo wako mwenyewe kuhusu wazo hili",
+    "pickTopic": "Chagua mada",
+    "allTopics": "Mawazo yote",
+    "noneForTopic": "Hakuna mawazo mapya kuhusu {{topic}} kwa sasa"
   }
 }

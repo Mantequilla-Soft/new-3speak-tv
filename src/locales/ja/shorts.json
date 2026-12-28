@@ -165,6 +165,9 @@
     "exhausted": "アイデアをすべて見ました。発見を表示します。",
     "allSeen": "今のところアイデアはすべて見ました。",
     "shareTake": "あなたの考えを共有",
-    "shareTakeTitle": "このアイデアについてのあなたの考えを Short で投稿"
+    "shareTakeTitle": "このアイデアについてのあなたの考えを Short で投稿",
+    "pickTopic": "トピックを選ぶ",
+    "allTopics": "すべてのアイデア",
+    "noneForTopic": "今は{{topic}}の新しいアイデアはありません"
   }
 }

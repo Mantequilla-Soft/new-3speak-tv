@@ -77,6 +77,11 @@ export const useAppStore = create(
       // stay their own date-sorted feed.
       shortsFeedMode: 'discover',
       setShortsFeedMode: (val) => a[0]({ shortsFeedMode: val === 'interests' || val === 'ideas' ? val : 'discover' }),
+      // The Ideas tab narrowed to one topic ('photography'), to the viewer's own
+      // interests ('mine'), or not at all (null). Picked from an idea short's
+      // topic chip; for this visit only, so not persisted.
+      ideasTopic: null,
+      setIdeasTopic: (val) => a[0]({ ideasTopic: val || null }),
       // Show the comment input bar under a short. Off by default — it eats vertical
       // space and the comments panel is a tap away.
       shortsCommentBar: false,

@@ -169,6 +169,9 @@
     "exhausted": "Je hebt alle ideeën gezien. Ontdekken wordt getoond.",
     "allSeen": "Je hebt voorlopig alle ideeën gezien.",
     "shareTake": "Deel jouw kijk",
-    "shareTakeTitle": "Plaats een Short met jouw eigen kijk op dit idee"
+    "shareTakeTitle": "Plaats een Short met jouw eigen kijk op dit idee",
+    "pickTopic": "Kies een onderwerp",
+    "allTopics": "Alle ideeën",
+    "noneForTopic": "Op dit moment geen nieuwe ideeën over {{topic}}"
   }
 }

@@ -165,6 +165,9 @@
     "exhausted": "아이디어를 모두 봤어요. 탐색을 보여드려요.",
     "allSeen": "지금은 아이디어를 모두 봤어요.",
     "shareTake": "내 생각 공유하기",
-    "shareTakeTitle": "이 아이디어에 대한 내 생각을 Short로 올리기"
+    "shareTakeTitle": "이 아이디어에 대한 내 생각을 Short로 올리기",
+    "pickTopic": "주제 선택",
+    "allTopics": "모든 아이디어",
+    "noneForTopic": "지금은 {{topic}} 관련 새 아이디어가 없어요"
   }
 }

@@ -171,6 +171,26 @@ describe('fetchUnseenIdeas', () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({ user: 'alice', signature: 'SIG', timestamp: 7 })
   })
 
+  // The topic chip on an idea short (owner 2026-12-28): the checker ranks
+  // matches first, so `only` keeps those and knows when they ran out.
+  it('with only, keeps the ideas on the asked topics; a page with others in it was the last', async () => {
+    fetchMock.mockResolvedValue(reply(200, { ideas: [card('idea-a-111', { interests: ['photography', 'art'] }), card('idea-b-222')], more: true }))
+    const out = await m.fetchUnseenIdeas(null, { interests: ['photography'], only: true })
+    expect(out.ideas.map((v) => v.ideaId)).toEqual(['idea-a-111'])
+    expect(out.more).toBe(false)
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).interests).toEqual(['photography'])
+
+    fetchMock.mockResolvedValue(reply(200, { ideas: [card('idea-c-333', { interests: ['photography'] })], more: true }))
+    expect((await m.fetchUnseenIdeas(null, { interests: ['photography'], only: true })).more).toBe(true)
+  })
+
+  it('a topic asks for itself; My interests and no topic ask for the viewer\'s interests', () => {
+    expect(m.ideaTopicInterests('photography', ['music'])).toEqual(['photography'])
+    expect(m.ideaTopicInterests('mine', ['music', 'art'])).toEqual(['music', 'art'])
+    expect(m.ideaTopicInterests(null, ['music'])).toEqual(['music'])
+    expect(m.ideaTopicInterests(null, undefined)).toEqual([])
+  })
+
   it('still asks without the account when the vouch fails', async () => {
     h.vouch.mockRejectedValue(new Error('no key'))
     fetchMock.mockResolvedValue(reply(200, { ideas: [], more: false }))

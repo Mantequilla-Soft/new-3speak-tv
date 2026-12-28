@@ -69,7 +69,7 @@ import { recordWatch } from '../utils/watchHistory';
 import { dropWatchedFromFeeds, rememberWatchedShort, dropWatchedShorts } from '../utils/feedWatched';
 import { dropAiShorts } from '../utils/aiFlags';
 import IdeaShortOverlay, { IdeaInterestChip } from '../components/IdeaShort/IdeaShortOverlay';
-import { fetchIdea, fetchIdeasToMix, fetchUnseenIdeas, ideaCaptionsOff, markIdeaSeen, mixIdeas, setIdeaCaptionsOff, shareTakeUrl } from '../lib/ideaShorts';
+import { fetchIdea, fetchIdeasToMix, fetchUnseenIdeas, ideaCaptionsOff, ideaTopicInterests, markIdeaSeen, mixIdeas, setIdeaCaptionsOff, shareTakeUrl } from '../lib/ideaShorts';
 import { recordReshare, getResharesForVideo, deleteReshare } from '../utils/reshares';
 import axios from 'axios';
 import { Helmet } from 'react-helmet-async';
@@ -322,6 +322,9 @@ const VideoShort = () => {
   // store. Never applies to a creator's feed (?user=…), which stays date-sorted.
   const shortsFeedMode = useAppStore((s) => s.shortsFeedMode);
   const setShortsFeedMode = useAppStore((s) => s.setShortsFeedMode);
+  // The Ideas tab narrowed from an idea's topic chip (a topic, 'mine' or null).
+  const ideasTopic = useAppStore((s) => s.ideasTopic);
+  const setIdeasTopic = useAppStore((s) => s.setIdeasTopic);
   const myInterests = useAppStore((s) => s.interests);
   const hasInterests = Array.isArray(myInterests) && myInterests.length > 0;
   const interestsMode = shortsFeedMode === 'interests' && hasInterests;
@@ -1826,7 +1829,8 @@ const VideoShort = () => {
           // A checker without the idea routes, or a failed call, shows the tab's
           // empty state (with its way back to Discover), not the feed's error.
           const { ideas, more } = await fetchUnseenIdeas(user, {
-            interests: st.interests || [],
+            interests: ideaTopicInterests(st.ideasTopic, st.interests),
+            only: !!st.ideasTopic,
             sync: !!user && st.watchHistoryEnabled !== false,
           }).catch((err) => {
             console.warn('[VideoShort] ideas unavailable:', err);
@@ -1885,8 +1889,9 @@ const VideoShort = () => {
     };
 
     fetchShorts();
-    // `shortsFeedMode` is a dep so flipping Discover ⇄ My interests refetches page 1.
-  }, [user, incubationHandle, feedUser, storyMode, shortsFeedMode, getSharedVideoFromUrl, updateUrlWithCurrentVideo]);
+    // `shortsFeedMode` is a dep so flipping Discover ⇄ My interests refetches page 1;
+    // `ideasTopic` so a topic picked on an idea does too.
+  }, [user, incubationHandle, feedUser, storyMode, shortsFeedMode, ideasTopic, getSharedVideoFromUrl, updateUrlWithCurrentVideo]);
 
   /* ---------- HANDLE IN-PAGE NAVIGATION TO A SHORT ---------- */
   // When location.search changes (e.g. clicking "View parent reaction"),
@@ -2094,7 +2099,8 @@ const VideoShort = () => {
         const st = useAppStore.getState();
         const { ideas, more } = await fetchUnseenIdeas(st.user, {
           exclude: videosRef.current.filter((v) => v._idea).map((v) => v.ideaId),
-          interests: st.interests || [],
+          interests: ideaTopicInterests(st.ideasTopic, st.interests),
+          only: !!st.ideasTopic,
           sync: !!st.user && st.watchHistoryEnabled !== false,
         });
         setVideos((prev) => {
@@ -2967,8 +2973,21 @@ const VideoShort = () => {
     setCurrentIndex(0);
     setPage(1);
     setHasMore(true);
+    // A topic narrows the Ideas tab only; leaving it lets go of the topic.
+    if (mode !== 'ideas') setIdeasTopic(null);
     setShortsFeedMode(mode);
-  }, [setShortsFeedMode]);
+  }, [setShortsFeedMode, setIdeasTopic]);
+
+  // A topic picked from an idea's chip: the Ideas tab narrowed to it (a topic,
+  // 'mine' for the viewer's interests, null for all ideas), from its top.
+  const pickIdeaTopic = useCallback((topic) => {
+    const st = useAppStore.getState();
+    if (st.shortsFeedMode === 'ideas' && (st.ideasTopic || null) === (topic || null)) return;
+    switchFeedMode('ideas');
+    setIdeasTopic(topic);
+  }, [switchFeedMode, setIdeasTopic]);
+  // The name of the topic in use, for the notes and the empty tab.
+  const ideasTopicLabel = ideasTopic === 'mine' ? t('shorts.feed.myInterests') : ideasTopic ? t(`tags.labels.${ideasTopic}`, { defaultValue: ideasTopic }) : '';
 
   // The top bar's Shorts menu picks a tab while this feed is open (Nav.jsx).
   useEffect(() => {
@@ -3034,10 +3053,16 @@ const VideoShort = () => {
         setFeedNote({ text: t('shorts.feed.interestsExhausted') });
         switchFeedMode('discover');
       }
-      // Same for the Ideas tab once every unseen idea has been shown.
+      // Same for the Ideas tab once every unseen idea has been shown. Narrowed
+      // to a topic, it goes on with all ideas instead.
       if (ideasMode && !hasMore && !loadingMoreRef.current) {
-        setFeedNote({ text: t('shorts.ideas.exhausted') });
-        switchFeedMode('discover');
+        if (ideasTopic) {
+          setFeedNote({ text: t('shorts.ideas.noneForTopic', { topic: ideasTopicLabel }) });
+          pickIdeaTopic(null);
+        } else {
+          setFeedNote({ text: t('shorts.ideas.exhausted') });
+          switchFeedMode('discover');
+        }
       }
       return;
     }
@@ -3646,8 +3671,12 @@ const VideoShort = () => {
           <div className="emptyState shortsInterestsEmpty">
             <EmptyState
               icon="lightbulb"
-              title={t('shorts.ideas.allSeen')}
-              action={(
+              title={ideasTopic ? t('shorts.ideas.noneForTopic', { topic: ideasTopicLabel }) : t('shorts.ideas.allSeen')}
+              action={ideasTopic ? (
+                <Button variant="inverse" next onClick={() => pickIdeaTopic(null)}>
+                  {t('shorts.ideas.allTopics')}
+                </Button>
+              ) : (
                 <Button variant="inverse" next onClick={() => switchFeedMode('discover')}>
                   {t('shorts.feed.switchToDiscover')}
                 </Button>
@@ -3989,9 +4018,18 @@ const VideoShort = () => {
               </div>
             )}
 
-            {/* An idea short has no creator: the interest it was made for takes
-                the top-left corner, level with the controls on the right. */}
-            {currentVideo._idea && <IdeaInterestChip interests={currentVideo.interests} />}
+            {/* An idea short: the interest it was made for, under the controls
+                on the right; a tap lists the topics to narrow the Ideas tab. */}
+            {currentVideo._idea && (
+              <IdeaInterestChip
+                interests={currentVideo.interests}
+                prefer={ideasMode && ideasTopic && ideasTopic !== 'mine' ? [ideasTopic] : (myInterests || [])}
+                active={ideasMode ? ideasTopic : undefined}
+                mine={hasInterests}
+                onPick={pickIdeaTopic}
+                sheet={!isDeskLayout}
+              />
+            )}
 
             {/* Top-right controls on the video: subtitles, playback options
                 (playback mode and ambient light, 45b), mute. Touch events stop here so
