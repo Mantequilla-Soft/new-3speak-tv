@@ -5,6 +5,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import usePostThumb from '../modal/usePostThumb';
 import { useMyPlaylists, isVideoInPlaylist } from '../../hooks/useMyPlaylists';
 import { addToPlaylist, createPlaylistAndAdd } from '../../utils/playlistOperations';
+import { createPlaylistWithIdea, ideasOfPlaylist, playlistHasIdea, saveIdeaToPlaylist } from '../../lib/playlistIdeas';
 import { AUDIO_KINDS, storedPlaylistType, trackCategoryToKind } from '../../lib/playlistType';
 import { useAppStore } from '../../lib/store';
 import { useTranslation } from 'react-i18next';
@@ -27,7 +28,9 @@ const KIND_ICONS = { podcast: 'podcasts', music: 'library_music', voice: 'keyboa
 
 // `audioCategory` is set (possibly '') when the item is an audio upload: a
 // playlist created from it starts as audio of the matching kind.
-function AddToPlaylistModal({ isOpen, onClose, author, permlink, videoTitle, audioCategory, thumbnail }) {
+// `ideaId` instead of author/permlink saves an idea short (lib/playlistIdeas.js):
+// into video playlists only, kept in the playlist's json_metadata.
+function AddToPlaylistModal({ isOpen, onClose, author, permlink, videoTitle, audioCategory, thumbnail, ideaId }) {
   const { t } = useTranslation();
   const doc = usePortalDoc();
   const { user } = useAppStore();
@@ -49,26 +52,33 @@ function AddToPlaylistModal({ isOpen, onClose, author, permlink, videoTitle, aud
   // Playlists this video went into while the sheet is open (the indexer takes a
   // few seconds, so the tiles show the check straight away).
   const [savedIds, setSavedIds] = useState([]);
-  const fetched = usePostThumb(author, permlink, isOpen && !thumbnail);
+  const fetched = usePostThumb(author, permlink, isOpen && !thumbnail && !ideaId);
   const post = { thumbnail: thumbnail || fetched.thumbnail, duration: fetched.duration };
+
+  // Is what is being saved in this playlist already?
+  const inList = (pl) => (ideaId ? playlistHasIdea(pl, ideaId) : isVideoInPlaylist(pl, author, permlink));
+  // Videos and saved ideas together, as a tile counts them.
+  const countOf = (pl) => (pl?.items?.length || 0) + ideasOfPlaylist(pl).length;
+  const failText = (error, key) => (error?.code === 'full' ? t('playlists.modal.ideasFull') : t(key, { error: error.message }));
 
   // Find the Watch Later playlist if it exists
   const watchLaterPlaylist = playlists.find(p => p.name === WATCH_LATER_NAME);
-  const isInWatchLater = watchLaterPlaylist ? isVideoInPlaylist(watchLaterPlaylist, author, permlink) : false;
+  const isInWatchLater = watchLaterPlaylist ? inList(watchLaterPlaylist) : false;
 
   const fieldId = useId();
 
   if (!isOpen) return null;
 
   const handleAddToPlaylist = async (playlist) => {
-    if (isVideoInPlaylist(playlist, author, permlink) || savedIds.includes(playlist.id)) {
+    if (inList(playlist) || savedIds.includes(playlist.id)) {
       toast.info(t('playlists.modal.alreadyInPlaylist'));
       return;
     }
 
     setIsAdding(playlist.id);
     try {
-      await addToPlaylist(playlist.id, author, permlink, 0);
+      if (ideaId) await saveIdeaToPlaylist(playlist.id, ideaId);
+      else await addToPlaylist(playlist.id, author, permlink, 0);
       toast.success(t('playlists.modal.addedTo', { name: playlist.name }));
       setSavedIds((ids) => [...ids, playlist.id]);
       // Refetch playlists after a short delay
@@ -78,7 +88,7 @@ function AddToPlaylistModal({ isOpen, onClose, author, permlink, videoTitle, aud
         queryClient.invalidateQueries(['userPlaylists', user]);
       }, 2000);
     } catch (error) {
-      toast.error(t('playlists.modal.failedToAdd', { error: error.message }));
+      toast.error(failText(error, 'playlists.modal.failedToAdd'));
     } finally {
       setIsAdding(null);
     }
@@ -94,12 +104,14 @@ function AddToPlaylistModal({ isOpen, onClose, author, permlink, videoTitle, aud
     try {
       if (watchLaterPlaylist) {
         // Add to existing Watch Later playlist
-        await addToPlaylist(watchLaterPlaylist.id, author, permlink, 0);
+        if (ideaId) await saveIdeaToPlaylist(watchLaterPlaylist.id, ideaId);
+        else await addToPlaylist(watchLaterPlaylist.id, author, permlink, 0);
         toast.success(t('playlists.modal.addedToWatchLater'));
       } else {
         // Create Watch Later playlist and add the video
         const playlistId = generatePlaylistId();
-        await createPlaylistAndAdd(WATCH_LATER_NAME, 'private', playlistId, author, permlink);
+        if (ideaId) await createPlaylistWithIdea(WATCH_LATER_NAME, 'private', playlistId, ideaId);
+        else await createPlaylistAndAdd(WATCH_LATER_NAME, 'private', playlistId, author, permlink);
         toast.success(t('playlists.modal.createdWatchLater'));
       }
 
@@ -111,7 +123,7 @@ function AddToPlaylistModal({ isOpen, onClose, author, permlink, videoTitle, aud
         queryClient.invalidateQueries(['userPlaylists', user]);
       }, 2000);
     } catch (error) {
-      toast.error(t('playlists.modal.failed', { error: error.message }));
+      toast.error(failText(error, 'playlists.modal.failed'));
     } finally {
       setIsAddingWatchLater(false);
     }
@@ -140,7 +152,8 @@ function AddToPlaylistModal({ isOpen, onClose, author, permlink, videoTitle, aud
 
       // Single batched transaction: Create playlist + Add video
       toast.info(t('playlists.modal.creatingAndAdding'));
-      await createPlaylistAndAdd(playlistName, newPlaylistAccess, playlistId, author, permlink, newPlaylistTags, newPlaylistType);
+      if (ideaId) await createPlaylistWithIdea(playlistName, newPlaylistAccess, playlistId, ideaId, newPlaylistTags);
+      else await createPlaylistAndAdd(playlistName, newPlaylistAccess, playlistId, author, permlink, newPlaylistTags, newPlaylistType);
 
       toast.success(t('playlists.modal.createdAndAdded', { name: playlistName }));
 
@@ -159,19 +172,20 @@ function AddToPlaylistModal({ isOpen, onClose, author, permlink, videoTitle, aud
       setShowCreateForm(false);
       onClose();
     } catch (error) {
-      toast.error(t('playlists.modal.failed', { error: error.message }));
+      toast.error(failText(error, 'playlists.modal.failed'));
     } finally {
       setIsCreating(false);
     }
   };
 
-  const others = playlists.filter(p => p.name !== WATCH_LATER_NAME);
+  // An idea is a video: it goes into video playlists only.
+  const others = playlists.filter(p => p.name !== WATCH_LATER_NAME && !(ideaId && storedPlaylistType(p).type === 'audio'));
   const busy = isAddingWatchLater || isAdding !== null;
   const stop = (fn) => (e) => { e.preventDefault(); e.stopPropagation(); fn(); };
-  const has = (pl) => !!pl && (savedIds.includes(pl.id) || isVideoInPlaylist(pl, author, permlink));
+  const has = (pl) => !!pl && (savedIds.includes(pl.id) || inList(pl));
   const wlAdded = isInWatchLater || savedIds.includes(WATCH_LATER_ID);
   const savedCount = (wlAdded ? 1 : 0) + others.filter(has).length;
-  const ctxMeta = [author && `@${author}`, post.duration].filter(Boolean).join(' · ');
+  const ctxMeta = ideaId ? t('shorts.ideas.badge') : [author && `@${author}`, post.duration].filter(Boolean).join(' · ');
   const closeForm = () => setShowCreateForm(false);
 
   // One playlist as a tile (07a): a cover (its thumbnail, or the stripes with an
@@ -259,6 +273,7 @@ function AddToPlaylistModal({ isOpen, onClose, author, permlink, videoTitle, aud
             aria-label={t('playlists.modal.name')}
             autoFocus
           />
+          {!ideaId && (
           <div className="atp-types" role="group" aria-label={t('playlists.type.label')}>
             {[
               { type: 'video', icon: 'smart_display', title: t('playlists.type.video'), sub: t('playlists.type.videoSub') },
@@ -281,7 +296,8 @@ function AddToPlaylistModal({ isOpen, onClose, author, permlink, videoTitle, aud
               );
             })}
           </div>
-          {newPlaylistType.type === 'audio' && (
+          )}
+          {!ideaId && newPlaylistType.type === 'audio' && (
             <div className="v2-chips atp-kinds" role="group" aria-label={t('playlists.type.kindLabel')}>
               {AUDIO_KINDS.map((k) => (
                 <Chip key={k} size={32} tone="cyan" selected={newPlaylistType.kind === k} disabled={isCreating}
@@ -343,7 +359,7 @@ function AddToPlaylistModal({ isOpen, onClose, author, permlink, videoTitle, aud
             className: 'watch-later-btn',
             name: t('playlists.watchLater'),
             access: 'private',
-            count: watchLaterPlaylist ? t('common.units.videos', { count: watchLaterPlaylist.items?.length || 0 }) : t('playlists.private'),
+            count: watchLaterPlaylist ? t('common.units.videos', { count: countOf(watchLaterPlaylist) }) : t('playlists.private'),
             cover: watchLaterPlaylist?.thumbnail,
             icon: 'schedule',
             added: wlAdded,
@@ -366,7 +382,7 @@ function AddToPlaylistModal({ isOpen, onClose, author, permlink, videoTitle, aud
               className: 'playlist-item',
               name: playlist.name,
               access: playlist.access,
-              count: t('common.units.videos', { count: playlist.items?.length || 0 }),
+              count: t('common.units.videos', { count: countOf(playlist) }),
               cover: playlist.thumbnail,
               icon: kind.type === 'audio' ? (KIND_ICONS[kind.kind] || 'graphic_eq') : 'playlist_play',
               added: has(playlist),

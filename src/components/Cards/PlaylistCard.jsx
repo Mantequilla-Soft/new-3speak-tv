@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { Icon } from '../v2/Icon';
+import { ideasOfPlaylist } from '../../lib/playlistIdeas';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import { getPlaylistThumbnail } from '../../hooks/useUserPlaylists';
@@ -60,7 +61,8 @@ function PlaylistCard({ playlists = [], loading = false, error = null, showPriva
     <div className="playlist-card-container">
       {leading}
       {playlists.map((playlist) => {
-        const itemCount = playlist.items?.length || 0;
+        // Saved ideas count too (lib/playlistIdeas.js).
+        const itemCount = (playlist.items?.length || 0) + ideasOfPlaylist(playlist).length;
         // Only a cover the playlist really has; no cover draws the icon tile.
         const thumbnailUrl = playlist.thumbnail ? getPlaylistThumbnail(playlist) : '';
         const isPrivate = playlist.access === 'private';

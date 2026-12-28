@@ -18,6 +18,11 @@ vi.mock('../../../src/utils/playlistOperations', () => ({
   addToPlaylist: (...a) => m.add(...a),
   createPlaylistAndAdd: (...a) => m.create(...a),
 }))
+vi.mock('../../../src/lib/playlistIdeas', async (importOriginal) => ({
+  ...(await importOriginal()),
+  saveIdeaToPlaylist: (...a) => m.saveIdea(...a),
+  createPlaylistWithIdea: (...a) => m.createIdea(...a),
+}))
 
 const { toast } = await import('sonner')
 const { useAppStore } = await import('../../../src/lib/store')
@@ -36,6 +41,8 @@ beforeEach(() => {
   m.query = { data: [list('wl', 'Watch Later', [], { access: 'private' }), list('p1', 'Trips', [{ author: 'other', permlink: 'x' }]), list('p2', 'Lakes', [VIDEO])], isLoading: false, refetch: vi.fn() }
   m.add = vi.fn(async () => {})
   m.create = vi.fn(async () => {})
+  m.saveIdea = vi.fn(async () => true)
+  m.createIdea = vi.fn(async () => {})
   useAppStore.setState({ user: 'listener' })
   vi.spyOn(crypto, 'randomUUID').mockReturnValue('uuid-1')
 })
@@ -168,6 +175,71 @@ describe('saving a video to a playlist', () => {
     await user.click(screen.getByRole('button', { name: /New playlist/ }))
     expect(screen.getByRole('textbox', { name: 'Name' })).toBeInTheDocument()
     await user.keyboard('{Escape}')
+    expect(onClose).toHaveBeenCalled()
+  })
+})
+
+describe('saving an idea short to a playlist', () => {
+  const IDEA = 'idea-flea-market-dc6674'
+  const withIdeas = (ids) => ({ json_metadata: JSON.stringify({ ideas: ids }) })
+  const mountIdea = () => mount({ author: undefined, permlink: undefined, ideaId: IDEA, videoTitle: 'Find secondhand treasure', thumbnail: 'https://x/thumb.jpg' })
+
+  beforeEach(() => {
+    m.query.data = [
+      list('wl', 'Watch Later', [], { access: 'private' }),
+      list('p1', 'Trips', [{ author: 'other', permlink: 'x' }], withIdeas(['idea-sprouting-f04ad1'])),
+      list('p2', 'Kept', [], withIdeas([IDEA])),
+      list('a1', 'Podcasts', [], { type: 'audio' }),
+    ]
+  })
+
+  it('lists the video playlists only, marks where the idea is, and counts ideas with the videos', () => {
+    mountIdea()
+    expect(screen.getByText('3Speak Ideas')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Podcasts/ })).not.toBeInTheDocument()
+    expect(within(screen.getByRole('button', { name: /Trips/ })).getByText('2 videos')).toBeInTheDocument()
+    expect(within(screen.getByRole('button', { name: /Kept/ })).getByText('Added')).toBeInTheDocument()
+    expect(within(screen.getByRole('button', { name: /Trips/ })).queryByText('Added')).not.toBeInTheDocument()
+  })
+
+  it('saves the idea into a playlist and does not save it twice', async () => {
+    const { user } = mountIdea()
+    await user.click(screen.getByRole('button', { name: /Trips/ }))
+    expect(m.saveIdea).toHaveBeenCalledWith('p1', IDEA)
+    expect(m.add).not.toHaveBeenCalled()
+    expect(toastMessages(toast.success)).toEqual(['Added to "Trips"'])
+    await user.click(screen.getByRole('button', { name: /Kept/ }))
+    expect(m.saveIdea).toHaveBeenCalledTimes(1)
+  })
+
+  it('says so when the playlist has no room left', async () => {
+    m.saveIdea = vi.fn(async () => { throw Object.assign(new Error('full'), { code: 'full' }) })
+    const { user } = mountIdea()
+    await user.click(screen.getByRole('button', { name: /Trips/ }))
+    await waitFor(() => expect(toastMessages(toast.error)).toEqual(['This playlist has no room for more ideas. Remove some first.']))
+  })
+
+  it('saves into an existing Watch Later, and creates Watch Later with the idea the first time', async () => {
+    const first = mountIdea()
+    await first.user.click(screen.getByRole('button', { name: /Watch Later/ }))
+    expect(m.saveIdea).toHaveBeenCalledWith('wl', IDEA)
+    first.unmount()
+    m.query.data = [list('p1', 'Trips')]
+    const { user } = mountIdea()
+    await user.click(screen.getByRole('button', { name: /Watch Later/ }))
+    expect(m.createIdea).toHaveBeenCalledWith('Watch Later', 'private', 'uuid-1', IDEA)
+    expect(m.create).not.toHaveBeenCalled()
+  })
+
+  it('creates a new video playlist with the idea in it, without the type choice', async () => {
+    const { user, onClose } = mountIdea()
+    await user.click(screen.getByRole('button', { name: /New playlist/ }))
+    expect(screen.queryByRole('group', { name: 'Type' })).not.toBeInTheDocument()
+    await user.type(screen.getByPlaceholderText('My awesome playlist'), 'Weekend')
+    await user.type(screen.getByPlaceholderText('Type a tag and press Enter'), 'diy{Enter}')
+    await user.click(screen.getByRole('button', { name: 'Create & Add' }))
+    expect(m.createIdea).toHaveBeenCalledWith('Weekend', 'public', 'uuid-1', IDEA, ['diy'])
+    expect(m.create).not.toHaveBeenCalled()
     expect(onClose).toHaveBeenCalled()
   })
 })

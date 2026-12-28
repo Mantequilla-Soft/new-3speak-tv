@@ -34,7 +34,8 @@
     "tagMorePlaceholder": "Ongeza zaidi...",
     "creating": "Inaunda...",
     "createAndAdd": "Unda na uongeze",
-    "failed": "Imeshindwa: {{error}}"
+    "failed": "Imeshindwa: {{error}}",
+    "ideasFull": "Orodha hii ya kucheza haina nafasi ya mawazo zaidi. Ondoa baadhi kwanza."
   },
   "view": {
     "pickImage": "Chagua faili ya picha",
@@ -147,5 +148,10 @@
       "own": "Vilivyopakiwa 3Speak",
       "none": "Hakuna vipindi vinavyolingana na vichujio hivi."
     }
+  },
+  "ideas": {
+    "removed": "Wazo limeondolewa kwenye orodha ya kucheza",
+    "removeFailed": "Imeshindikana kuondoa wazo: {{error}}",
+    "gone": "Wazo hili halipatikani tena"
   }
 }

@@ -32,7 +32,8 @@
     "tagMorePlaceholder": "Tambah lagi...",
     "creating": "Membuat...",
     "createAndAdd": "Buat & Tambahkan",
-    "failed": "Gagal: {{error}}"
+    "failed": "Gagal: {{error}}",
+    "ideasFull": "Playlist ini tidak punya ruang lagi untuk ide. Hapus beberapa dulu."
   },
   "view": {
     "pickImage": "Pilih file gambar",
@@ -140,5 +141,10 @@
       "own": "Unggahan 3Speak",
       "none": "Tidak ada episode yang cocok dengan filter ini."
     }
+  },
+  "ideas": {
+    "removed": "Ide dihapus dari playlist",
+    "removeFailed": "Ide tidak bisa dihapus: {{error}}",
+    "gone": "Ide ini sudah tidak tersedia"
   }
 }

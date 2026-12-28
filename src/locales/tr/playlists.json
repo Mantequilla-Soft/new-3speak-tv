@@ -34,7 +34,8 @@
     "tagMorePlaceholder": "Daha fazla ekle...",
     "creating": "Oluşturuluyor...",
     "createAndAdd": "Oluştur ve Ekle",
-    "failed": "Başarısız: {{error}}"
+    "failed": "Başarısız: {{error}}",
+    "ideasFull": "Bu oynatma listesinde başka fikir için yer yok. Önce birkaçını kaldır."
   },
   "view": {
     "pickImage": "Bir görsel dosyası seç",
@@ -147,5 +148,10 @@
       "own": "3Speak yüklemeleri",
       "none": "Bu filtrelere uyan bölüm yok."
     }
+  },
+  "ideas": {
+    "removed": "Fikir oynatma listesinden kaldırıldı",
+    "removeFailed": "Fikir kaldırılamadı: {{error}}",
+    "gone": "Bu fikir artık mevcut değil"
   }
 }

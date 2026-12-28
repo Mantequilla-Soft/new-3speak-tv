@@ -36,7 +36,8 @@
     "tagMorePlaceholder": "Agregar más...",
     "creating": "Creando...",
     "createAndAdd": "Crear y agregar",
-    "failed": "Error: {{error}}"
+    "failed": "Error: {{error}}",
+    "ideasFull": "Esta playlist no tiene espacio para más ideas. Quita algunas primero."
   },
   "view": {
     "pickImage": "Elige un archivo de imagen",
@@ -154,5 +155,10 @@
       "own": "Subidas de 3Speak",
       "none": "Ningún episodio coincide con estos filtros."
     }
+  },
+  "ideas": {
+    "removed": "Idea quitada de la playlist",
+    "removeFailed": "No se pudo quitar la idea: {{error}}",
+    "gone": "Esta idea ya no está disponible"
   }
 }

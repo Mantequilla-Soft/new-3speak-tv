@@ -32,7 +32,8 @@
     "tagMorePlaceholder": "더 추가...",
     "creating": "만드는 중...",
     "createAndAdd": "만들고 추가",
-    "failed": "실패: {{error}}"
+    "failed": "실패: {{error}}",
+    "ideasFull": "이 재생목록에는 아이디어를 더 넣을 공간이 없습니다. 먼저 몇 개를 제거하세요."
   },
   "view": {
     "pickImage": "이미지 파일을 선택하세요",
@@ -140,5 +141,10 @@
       "own": "3Speak 업로드",
       "none": "이 필터에 맞는 에피소드가 없습니다."
     }
+  },
+  "ideas": {
+    "removed": "재생목록에서 아이디어를 제거했습니다",
+    "removeFailed": "아이디어를 제거하지 못했습니다: {{error}}",
+    "gone": "이 아이디어는 더 이상 볼 수 없습니다"
   }
 }

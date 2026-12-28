@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.348',
+    category: 'playlists',
+    date: '2026-12-28',
+    summary: 'Idea shorts have a Save button now: keep the ones you like in your playlists, where they show in their own Ideas row.',
+  },
+  {
     version: '2.0.347',
     category: 'profile',
     date: '2026-12-28',

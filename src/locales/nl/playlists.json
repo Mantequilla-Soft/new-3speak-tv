@@ -34,7 +34,8 @@
     "tagMorePlaceholder": "Meer toevoegen...",
     "creating": "Aanmaken...",
     "createAndAdd": "Maken & toevoegen",
-    "failed": "Mislukt: {{error}}"
+    "failed": "Mislukt: {{error}}",
+    "ideasFull": "Deze playlist heeft geen ruimte meer voor ideeën. Verwijder er eerst een paar."
   },
   "view": {
     "pickImage": "Kies een afbeeldingsbestand",
@@ -147,5 +148,10 @@
       "own": "3Speak-uploads",
       "none": "Geen afleveringen passen bij deze filters."
     }
+  },
+  "ideas": {
+    "removed": "Idee uit de playlist verwijderd",
+    "removeFailed": "Het idee kon niet worden verwijderd: {{error}}",
+    "gone": "Dit idee is niet meer beschikbaar"
   }
 }

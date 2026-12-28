@@ -37,6 +37,9 @@ vi.mock('../../../src/components/Podcasts/PlaylistFeedsModal', () => ({
 vi.mock('../../../src/components/Podcasts/PlaylistFollowButton', () => ({ default: () => <button type="button">Follow</button> }))
 vi.mock('../../../src/components/AddToPlaylistModal/AddToPlaylistModal', () => ({ default: () => null }))
 vi.mock('../../../src/components/AudioItem/AudioItemView', () => ({ audioItemPath: (i) => `/audio?play=${i.owner}/${i.permlink}` }))
+vi.mock('../../../src/components/PlaylistIdeas/PlaylistIdeas', () => ({
+  default: ({ ideaIds, isOwner }) => <div data-testid="playlist-ideas">{`${ideaIds.join(',')}|${isOwner ? 'owner' : 'visitor'}`}</div>,
+}))
 
 const { toast } = await import('sonner')
 const { useAppStore } = await import('../../../src/lib/store')
@@ -484,5 +487,35 @@ describe('a playlist with external shows in it', () => {
     await waitFor(() => expect(screen.queryByText(/Outside Show:/)).not.toBeInTheDocument())
     expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual([expect.stringContaining('Track 1'), expect.stringContaining('Track 2')])
     expect(screen.queryByRole('combobox', { name: 'Season' })).not.toBeInTheDocument()
+  })
+})
+
+describe('ideas saved in a playlist', () => {
+  const IDEAS = ['idea-flea-market-dc6674', 'idea-sprouting-f04ad1']
+
+  it('shows the ideas above the videos and counts them with the videos', async () => {
+    m.playlist = { ...PLAYLIST, json_metadata: JSON.stringify({ tags: ['music'], ideas: IDEAS }) }
+    signIn('badadib')
+    mount()
+    expect(await screen.findByText('First video')).toBeInTheDocument()
+    expect(screen.getByTestId('playlist-ideas').textContent).toBe(`${IDEAS.join(',')}|owner`)
+    expect(screen.getByText('4 items')).toBeInTheDocument()
+  })
+
+  it('a playlist with ideas only is not empty', async () => {
+    m.playlist = { ...PLAYLIST, items: [], json_metadata: JSON.stringify({ ideas: IDEAS.slice(0, 1) }) }
+    mount()
+    expect(await screen.findByTestId('playlist-ideas')).toBeInTheDocument()
+    expect(screen.getByTestId('playlist-ideas').textContent).toBe(`${IDEAS[0]}|visitor`)
+    expect(screen.queryByText('No videos in this playlist')).not.toBeInTheDocument()
+    expect(m.videos).not.toHaveBeenCalled()
+  })
+
+  it('keeps the ideas of a private playlist from anyone but its owner', async () => {
+    m.playlist = { ...PLAYLIST, access: 'private', json_metadata: JSON.stringify({ ideas: IDEAS }) }
+    signIn('someoneelse')
+    mount()
+    expect(await screen.findByText('This playlist is private')).toBeInTheDocument()
+    expect(screen.queryByTestId('playlist-ideas')).not.toBeInTheDocument()
   })
 })

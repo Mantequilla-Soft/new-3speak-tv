@@ -38,7 +38,8 @@
     "tagMorePlaceholder": "Dodaj więcej...",
     "creating": "Tworzenie...",
     "createAndAdd": "Utwórz i dodaj",
-    "failed": "Błąd: {{error}}"
+    "failed": "Błąd: {{error}}",
+    "ideasFull": "Na tej playliście nie ma już miejsca na pomysły. Najpierw usuń kilka."
   },
   "view": {
     "pickImage": "Wybierz plik obrazu",
@@ -161,5 +162,10 @@
       "own": "Materiały z 3Speak",
       "none": "Żaden odcinek nie pasuje do tych filtrów."
     }
+  },
+  "ideas": {
+    "removed": "Usunięto pomysł z playlisty",
+    "removeFailed": "Nie udało się usunąć pomysłu: {{error}}",
+    "gone": "Ten pomysł nie jest już dostępny"
   }
 }

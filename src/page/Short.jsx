@@ -69,6 +69,7 @@ import { recordWatch } from '../utils/watchHistory';
 import { dropWatchedFromFeeds, rememberWatchedShort, dropWatchedShorts } from '../utils/feedWatched';
 import { dropAiShorts } from '../utils/aiFlags';
 import IdeaShortOverlay, { IdeaInterestChip } from '../components/IdeaShort/IdeaShortOverlay';
+import { playlistHasIdea } from '../lib/playlistIdeas';
 import { activeIdeasTopic, fetchIdea, fetchIdeasToMix, fetchUnseenIdeas, ideaCaptionsOff, ideaTopicInterests, markIdeaSeen, mixIdeas, setIdeaCaptionsOff, shareTakeUrl } from '../lib/ideaShorts';
 import { recordReshare, getResharesForVideo, deleteReshare } from '../utils/reshares';
 import axios from 'axios';
@@ -136,6 +137,8 @@ import { plainTextToHtml } from '../lib/hiveRenderer/plainText';
 // Every toast from this module is headed "Shorts"; the message becomes the
 // line under it. See utils/toast.js.
 const toast = toastIn('Shorts');
+// The Save sheet, for an idea short (its own dock): loaded when first opened.
+const AddToPlaylistModal = React.lazy(() => import('../components/AddToPlaylistModal/AddToPlaylistModal'));
 
 // Thin wrapper: reads currentTime from a ref via polling to avoid re-rendering the whole Shorts page
 // How long the neighbour prefetch waits for the first player before going ahead
@@ -2971,6 +2974,24 @@ const VideoShort = () => {
     }
   }, [user, currentVideo, watchLaterBusy, isInWatchLater, watchLaterPlaylist, refetchPlaylists, queryClient, t]);
 
+  // ── Save an idea (its own dock) ──
+  // An idea is no Hive post: it goes into playlists through the Save sheet and
+  // is kept in the playlist's json_metadata (lib/playlistIdeas.js). The sheet
+  // holds the idea it was opened for, whatever the feed does meanwhile.
+  const [ideaToSave, setIdeaToSave] = useState(null);
+  const ideaIdShown = currentVideo?._idea ? currentVideo.ideaId : null;
+  const isIdeaSaved = useMemo(
+    () => !!ideaIdShown && myPlaylists.some((p) => playlistHasIdea(p, ideaIdShown)),
+    [myPlaylists, ideaIdShown],
+  );
+  const openIdeaSave = useCallback(() => {
+    if (!user) { toast.error(t('playlists.loginToAdd')); return; }
+    const vid = videos[currentIndex];
+    if (!vid?._idea) return;
+    try { playerRef.current?.pause?.(); } catch { /* not fatal */ }
+    setIdeaToSave(vid);
+  }, [user, videos, currentIndex, t, setIdeaToSave]);
+
   // Switch the shorts feed mode. Clears the ?v= param first: we replaceState it to
   // the short in view as you swipe, and the refetch would otherwise treat it as a
   // "shared video", prepend it and jump back to it — i.e. you'd land on the exact
@@ -4745,10 +4766,20 @@ const VideoShort = () => {
           </div>
         </div>
 
-        {/* An idea short's own dock: one tile, "Share your take". The regular dock
-            below is hidden for it (.short-main.is-idea in Short.scss). */}
+        {/* An idea short's own dock: Save (into a playlist) and "Share your take".
+            The regular dock below is hidden for it (.short-main.is-idea in Short.scss). */}
         {currentVideo._idea && (
           <div className="actionSidebar actionSidebar--idea" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className={`actionItem actionItem--save${isIdeaSaved ? ' saved' : ''}`}
+              aria-haspopup="dialog"
+              title={t('playlists.addToPlaylist')}
+              onClick={(e) => { e.stopPropagation(); openIdeaSave(); }}
+            >
+              <Icon name="bookmark" size={24} fill={isIdeaSaved} />
+              <span className="actionLabel">{isIdeaSaved ? t('common.actions.saved') : t('common.actions.save')}</span>
+            </button>
             <button
               type="button"
               className="actionItem actionItem--take"
@@ -4759,6 +4790,17 @@ const VideoShort = () => {
               <span className="actionLabel">{t('shorts.ideas.shareTake')}</span>
             </button>
           </div>
+        )}
+        {ideaToSave && (
+          <React.Suspense fallback={null}>
+            <AddToPlaylistModal
+              isOpen
+              onClose={() => setIdeaToSave(null)}
+              ideaId={ideaToSave.ideaId}
+              videoTitle={ideaToSave.title}
+              thumbnail={ideaToSave.thumbnailUrl || undefined}
+            />
+          </React.Suspense>
         )}
 
         {/* DOCK: the v2 action tiles (18a). A column beside the player on desktop,

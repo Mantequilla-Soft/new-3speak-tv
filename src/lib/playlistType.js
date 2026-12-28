@@ -49,7 +49,7 @@ export function kindFromCategories(categories) {
   return best;
 }
 
-function parseJsonMeta(m) {
+export function parseJsonMeta(m) {
   if (!m) return {};
   if (typeof m === 'object') return Array.isArray(m) ? {} : m;
   try {

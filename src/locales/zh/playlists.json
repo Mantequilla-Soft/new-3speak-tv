@@ -32,7 +32,8 @@
     "tagMorePlaceholder": "添加更多...",
     "creating": "创建中...",
     "createAndAdd": "创建并添加",
-    "failed": "失败：{{error}}"
+    "failed": "失败：{{error}}",
+    "ideasFull": "这个播放列表放不下更多点子了。请先移除一些。"
   },
   "view": {
     "pickImage": "请选择一个图片文件",
@@ -140,5 +141,10 @@
       "own": "3Speak 上传",
       "none": "没有符合这些筛选条件的剧集。"
     }
+  },
+  "ideas": {
+    "removed": "已从播放列表中移除该点子",
+    "removeFailed": "无法移除该点子：{{error}}",
+    "gone": "这个点子已不再提供"
   }
 }

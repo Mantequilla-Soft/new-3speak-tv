@@ -32,7 +32,8 @@
     "tagMorePlaceholder": "Thêm nữa...",
     "creating": "Đang tạo...",
     "createAndAdd": "Tạo & thêm",
-    "failed": "Thất bại: {{error}}"
+    "failed": "Thất bại: {{error}}",
+    "ideasFull": "Danh sách phát này không còn chỗ cho thêm ý tưởng. Hãy xóa bớt vài cái trước."
   },
   "view": {
     "pickImage": "Chọn một tệp hình ảnh",
@@ -140,5 +141,10 @@
       "own": "Nội dung tải lên 3Speak",
       "none": "Không có tập nào khớp với các bộ lọc này."
     }
+  },
+  "ideas": {
+    "removed": "Đã xóa ý tưởng khỏi danh sách phát",
+    "removeFailed": "Không thể xóa ý tưởng: {{error}}",
+    "gone": "Ý tưởng này không còn nữa"
   }
 }

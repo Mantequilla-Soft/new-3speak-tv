@@ -34,7 +34,8 @@
     "tagMorePlaceholder": "Magdagdag pa...",
     "creating": "Ginagawa...",
     "createAndAdd": "Gumawa at Idagdag",
-    "failed": "Pumalya: {{error}}"
+    "failed": "Pumalya: {{error}}",
+    "ideasFull": "Wala nang puwang ang playlist na ito para sa iba pang ideya. Mag-alis muna ng ilan."
   },
   "view": {
     "pickImage": "Pumili ng image file",
@@ -147,5 +148,10 @@
       "own": "Mga upload sa 3Speak",
       "none": "Walang episode na tugma sa mga filter na ito."
     }
+  },
+  "ideas": {
+    "removed": "Inalis ang ideya sa playlist",
+    "removeFailed": "Hindi maalis ang ideya: {{error}}",
+    "gone": "Hindi na available ang ideyang ito"
   }
 }
