@@ -8,10 +8,11 @@
 // bell and the account menu.
 import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from 'vitest'
 import { act, screen, within } from '@testing-library/react'
-import { renderWithProviders, stubMatchMedia, useFakeClock } from './_render.jsx'
+import { renderWithProviders, stubMatchMedia, toastMessages, useFakeClock } from './_render.jsx'
 
 const m = vi.hoisted(() => ({ butrauth: true }))
 vi.mock('../../../src/hive-api/aioha', async () => (await import('./_render.jsx')).aiohaModule())
+vi.mock('sonner', async () => (await import('./_render.jsx')).sonnerModule())
 vi.mock('../../../src/utils/config', async (importOriginal) => ({
   ...(await importOriginal()),
   get ENABLE_BUTRAUTH() { return m.butrauth },
@@ -45,6 +46,8 @@ vi.mock('../../../src/components/SettingsModal/SettingsModal', () => ({
 }))
 
 const { useAppStore } = await import('../../../src/lib/store')
+const { toast: sonner } = await import('sonner')
+const { SHORTS_FEED_EVENT } = await import('../../../src/lib/shortsFeedTabs')
 const { default: Nav } = await import('../../../src/components/nav/Nav.jsx')
 
 beforeAll(() => {
@@ -107,6 +110,116 @@ describe('the top bar: the section tabs', () => {
     localStorage.setItem('3speak_nav_tabs_open', 'false')
     mount()
     expect(document.getElementById('nav-tabs')).not.toBeNull()
+  })
+})
+
+// Owner 2026-12-28: a mouse resting on Shorts, Audio or Groups shows that page's
+// own tabs (as the Playlists menu looks), to land on one directly; a click on
+// the tab itself opens the page as before.
+describe('the top bar: the tab menus of Shorts, Audio and Groups', () => {
+  const tab = (name) => within(document.getElementById('nav-tabs')).getByRole('link', { name })
+  // The rows of the menu under a tab, without their icon names.
+  const rowsOf = (name) => within(screen.getByRole('menu', { name })).getAllByRole('menuitem')
+    .map((el) => el.textContent.replace(/^[a-z_]+/, '').trim())
+  const row = (name) => screen.getByRole('menuitem', { name: new RegExp(`${name}$`) })
+  const here = () => screen.getByTestId('location').textContent
+  async function peekAt(name, route = '/') {
+    const r = mount({}, { route, fakeTimers: true })
+    await r.user.hover(tab(name))
+    act(() => { vi.advanceTimersByTime(250) })
+    return r
+  }
+
+  beforeEach(() => {
+    useFakeClock()
+    useAppStore.setState({ shortsFeedMode: 'discover', interests: [] })
+    sonner.error.mockClear()
+  })
+  afterEach(() => { vi.useRealTimers() })
+
+  it('a mouse resting on Shorts shows Discover, My interests and Ideas; a click on the tab still opens the page', async () => {
+    const { user } = mount({}, { route: '/audio', fakeTimers: true })
+    await user.hover(tab('Shorts'))
+    expect(screen.queryByRole('menu', { name: 'Shorts' })).toBeNull()
+    act(() => { vi.advanceTimersByTime(250) })
+    expect(rowsOf('Shorts')).toEqual(['Discover', 'My interests', 'Ideas'])
+    await user.click(tab('Shorts'))
+    expect(here()).toBe('/shorts')
+    expect(useAppStore.getState().shortsFeedMode).toBe('discover')
+  })
+
+  it('from another page, the picked Shorts tab is kept and the feed opens on it', async () => {
+    const { user } = await peekAt('Shorts', '/audio')
+    await user.click(row('Ideas'))
+    expect(useAppStore.getState().shortsFeedMode).toBe('ideas')
+    expect(here()).toBe('/shorts')
+  })
+
+  it('on the Shorts feed, the page is asked to switch (it starts the tab at its top); a creator\'s feed goes to the main feed', async () => {
+    const asked = vi.fn()
+    window.addEventListener(SHORTS_FEED_EVENT, asked)
+    try {
+      const { user, unmount } = await peekAt('Shorts', '/shorts')
+      await user.click(row('Ideas'))
+      expect(asked.mock.calls.map(([e]) => e.detail)).toEqual(['ideas'])
+      expect(useAppStore.getState().shortsFeedMode).toBe('discover')
+      expect(here()).toBe('/shorts')
+      unmount()
+
+      const again = await peekAt('Shorts', '/shorts?user=badadib')
+      await again.user.click(row('Ideas'))
+      expect(asked).toHaveBeenCalledTimes(1)
+      expect(useAppStore.getState().shortsFeedMode).toBe('ideas')
+      expect(here()).toBe('/shorts')
+    } finally {
+      window.removeEventListener(SHORTS_FEED_EVENT, asked)
+    }
+  })
+
+  it('My interests needs interests picked first: it says so, with the way to Settings, and stays', async () => {
+    const { user, unmount } = await peekAt('Shorts', '/audio')
+    await user.click(row('My interests'))
+    expect(toastMessages(sonner.error)).toEqual(["You haven't picked any interests yet — choose them in Settings"])
+    expect(sonner.error.mock.calls[0][1].action.label).toBe('Settings')
+    expect(useAppStore.getState().shortsFeedMode).toBe('discover')
+    expect(here()).toBe('/audio')
+    unmount()
+
+    useAppStore.setState({ interests: ['music'] })
+    const again = await peekAt('Shorts', '/audio')
+    await again.user.click(row('My interests'))
+    expect(useAppStore.getState().shortsFeedMode).toBe('interests')
+    expect(here()).toBe('/shorts')
+  })
+
+  it('Audio offers Mine, Discover and New uploads, each its own view of the page', async () => {
+    const { user } = await peekAt('Audio')
+    expect(rowsOf('Audio')).toEqual(['Mine', 'Discover', 'New uploads'])
+    await user.click(row('New uploads'))
+    expect(here()).toBe('/audio?view=new')
+  })
+
+  it('Groups offers Communities and Badges, and Joined to a member', async () => {
+    const { user, unmount } = await peekAt('Groups')
+    expect(rowsOf('Groups')).toEqual(['Communities', 'Badges'])
+    await user.click(row('Badges'))
+    expect(here()).toBe('/groups?tab=badges')
+    unmount()
+
+    signIn()
+    const member = await peekAt('Groups')
+    expect(rowsOf('Groups')).toEqual(['Communities', 'Joined', 'Badges'])
+    await member.user.click(row('Joined'))
+    expect(here()).toBe('/groups?tab=joined')
+  })
+
+  it('Home and Live have no menu', async () => {
+    const { user } = mount({}, { fakeTimers: true })
+    for (const name of ['Home', 'Live']) {
+      await user.hover(tab(name))
+      act(() => { vi.advanceTimersByTime(250) })
+    }
+    expect(screen.queryByRole('menu')).toBeNull()
   })
 })
 

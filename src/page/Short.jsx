@@ -75,6 +75,7 @@ import axios from 'axios';
 import { Helmet } from 'react-helmet-async';
 import { toastIn } from '../utils/toast';
 import { openSettings, settingsPath } from '../lib/settingsLinks';
+import { SHORTS_FEED_EVENT, feedToSwitchTo } from '../lib/shortsFeedTabs';
 import CommentVoteTooltip from '../components/tooltip/CommentVoteTooltip';
 import { FEATURE_EDITOR } from '../utils/config';
 import { getHiveRenderer } from '../lib/hiveRenderer';
@@ -2968,6 +2969,17 @@ const VideoShort = () => {
     setHasMore(true);
     setShortsFeedMode(mode);
   }, [setShortsFeedMode]);
+
+  // The top bar's Shorts menu picks a tab while this feed is open (Nav.jsx).
+  useEffect(() => {
+    if (feedUser || isStoriesMode) return undefined;
+    const onPick = (e) => {
+      const mode = feedToSwitchTo(e.detail, useAppStore.getState().shortsFeedMode);
+      if (mode) switchFeedMode(mode);
+    };
+    window.addEventListener(SHORTS_FEED_EVENT, onPick);
+    return () => window.removeEventListener(SHORTS_FEED_EVENT, onPick);
+  }, [feedUser, isStoriesMode, switchFeedMode]);
 
   // Find the nearest ready player index in a given direction, skipping up to `maxSkip` non-ready videos
   // 🚨 Both nav functions bail while a spot is on screen, and this is the ONLY place
