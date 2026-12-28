@@ -168,6 +168,7 @@
     "shareTakeTitle": "Đăng một Short với góc nhìn riêng của bạn về ý tưởng này",
     "pickTopic": "Chọn chủ đề",
     "allTopics": "Tất cả ý tưởng",
-    "noneForTopic": "Hiện chưa có ý tưởng mới về {{topic}}"
+    "noneForTopic": "Hiện chưa có ý tưởng mới về {{topic}}",
+    "noneForMine": "Hiện chưa có ý tưởng mới phù hợp với sở thích của bạn"
   }
 }

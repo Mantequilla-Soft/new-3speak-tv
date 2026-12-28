@@ -172,6 +172,7 @@
     "shareTakeTitle": "Mag-post ng Short na may sarili mong pananaw sa ideyang ito",
     "pickTopic": "Pumili ng paksa",
     "allTopics": "Lahat ng ideya",
-    "noneForTopic": "Wala pang bagong ideya tungkol sa {{topic}} sa ngayon"
+    "noneForTopic": "Wala pang bagong ideya tungkol sa {{topic}} sa ngayon",
+    "noneForMine": "Wala pang bagong ideya para sa mga interes mo ngayon"
   }
 }

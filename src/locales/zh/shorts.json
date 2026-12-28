@@ -168,6 +168,7 @@
     "shareTakeTitle": "发布一条 Short，说说你对这个点子的看法",
     "pickTopic": "选择主题",
     "allTopics": "全部点子",
-    "noneForTopic": "目前没有关于{{topic}}的新点子"
+    "noneForTopic": "目前没有关于{{topic}}的新点子",
+    "noneForMine": "目前没有符合你兴趣的新点子"
   }
 }

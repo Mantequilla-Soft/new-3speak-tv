@@ -180,6 +180,7 @@
     "shareTakeTitle": "Opublikuj Short ze swoim spojrzeniem na ten pomysł",
     "pickTopic": "Wybierz temat",
     "allTopics": "Wszystkie pomysły",
-    "noneForTopic": "Na razie brak nowych pomysłów w temacie: {{topic}}"
+    "noneForTopic": "Na razie brak nowych pomysłów w temacie: {{topic}}",
+    "noneForMine": "Na razie brak nowych pomysłów pasujących do twoich zainteresowań"
   }
 }

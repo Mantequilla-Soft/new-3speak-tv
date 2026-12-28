@@ -69,7 +69,7 @@ import { recordWatch } from '../utils/watchHistory';
 import { dropWatchedFromFeeds, rememberWatchedShort, dropWatchedShorts } from '../utils/feedWatched';
 import { dropAiShorts } from '../utils/aiFlags';
 import IdeaShortOverlay, { IdeaInterestChip } from '../components/IdeaShort/IdeaShortOverlay';
-import { fetchIdea, fetchIdeasToMix, fetchUnseenIdeas, ideaCaptionsOff, ideaTopicInterests, markIdeaSeen, mixIdeas, setIdeaCaptionsOff, shareTakeUrl } from '../lib/ideaShorts';
+import { activeIdeasTopic, fetchIdea, fetchIdeasToMix, fetchUnseenIdeas, ideaCaptionsOff, ideaTopicInterests, markIdeaSeen, mixIdeas, setIdeaCaptionsOff, shareTakeUrl } from '../lib/ideaShorts';
 import { recordReshare, getResharesForVideo, deleteReshare } from '../utils/reshares';
 import axios from 'axios';
 import { Helmet } from 'react-helmet-async';
@@ -322,11 +322,15 @@ const VideoShort = () => {
   // store. Never applies to a creator's feed (?user=…), which stays date-sorted.
   const shortsFeedMode = useAppStore((s) => s.shortsFeedMode);
   const setShortsFeedMode = useAppStore((s) => s.setShortsFeedMode);
-  // The Ideas tab narrowed from an idea's topic chip (a topic, 'mine' or null).
-  const ideasTopic = useAppStore((s) => s.ideasTopic);
+  // The Ideas tab narrowed from an idea's topic chip (a topic, 'mine', 'all';
+  // null = not picked, which shows the viewer's interests when they have some).
+  const ideasTopicPicked = useAppStore((s) => s.ideasTopic);
   const setIdeasTopic = useAppStore((s) => s.setIdeasTopic);
   const myInterests = useAppStore((s) => s.interests);
   const hasInterests = Array.isArray(myInterests) && myInterests.length > 0;
+  // Same rule as activeIdeasTopic() in lib/ideaShorts.js (written out here, a
+  // call to it makes the React Compiler skip handleTogglePin's memo).
+  const ideasTopic = ideasTopicPicked || (hasInterests ? 'mine' : 'all');
   const interestsMode = shortsFeedMode === 'interests' && hasInterests;
   // Optional comment input under the short (Settings → "Comment bar on shorts").
   const shortsCommentBar = useAppStore((s) => s.shortsCommentBar);
@@ -628,6 +632,7 @@ const VideoShort = () => {
   // The Ideas tab: only idea shorts this viewer has not seen yet (lib/ideaShorts.js).
   // Never on a creator's feed or the stories view, which have no feed switch.
   const ideasMode = shortsFeedMode === 'ideas' && !feedUser && !isStoriesMode;
+  const ideasTopicInUse = ideasMode ? ideasTopic : null;
   const storyModeRef = useRef(storyMode);
   storyModeRef.current = storyMode;
   const invalidateStories = useInvalidateStories();
@@ -1828,9 +1833,10 @@ const VideoShort = () => {
           const st = useAppStore.getState();
           // A checker without the idea routes, or a failed call, shows the tab's
           // empty state (with its way back to Discover), not the feed's error.
+          const topic = activeIdeasTopic(st.ideasTopic, st.interests);
           const { ideas, more } = await fetchUnseenIdeas(user, {
-            interests: ideaTopicInterests(st.ideasTopic, st.interests),
-            only: !!st.ideasTopic,
+            interests: ideaTopicInterests(topic, st.interests),
+            only: topic !== 'all',
             sync: !!user && st.watchHistoryEnabled !== false,
           }).catch((err) => {
             console.warn('[VideoShort] ideas unavailable:', err);
@@ -1890,8 +1896,8 @@ const VideoShort = () => {
 
     fetchShorts();
     // `shortsFeedMode` is a dep so flipping Discover ⇄ My interests refetches page 1;
-    // `ideasTopic` so a topic picked on an idea does too.
-  }, [user, incubationHandle, feedUser, storyMode, shortsFeedMode, ideasTopic, getSharedVideoFromUrl, updateUrlWithCurrentVideo]);
+    // `ideasTopicInUse` so a topic picked on an idea does too.
+  }, [user, incubationHandle, feedUser, storyMode, shortsFeedMode, ideasTopicInUse, getSharedVideoFromUrl, updateUrlWithCurrentVideo]);
 
   /* ---------- HANDLE IN-PAGE NAVIGATION TO A SHORT ---------- */
   // When location.search changes (e.g. clicking "View parent reaction"),
@@ -2097,10 +2103,11 @@ const VideoShort = () => {
       if (!feedUserRef.current && useAppStore.getState().shortsFeedMode === 'ideas' && !location.pathname.includes('/shorts/stories')) {
         // The Ideas tab: the next unseen ones, leaving out every idea already listed.
         const st = useAppStore.getState();
+        const topic = activeIdeasTopic(st.ideasTopic, st.interests);
         const { ideas, more } = await fetchUnseenIdeas(st.user, {
           exclude: videosRef.current.filter((v) => v._idea).map((v) => v.ideaId),
-          interests: ideaTopicInterests(st.ideasTopic, st.interests),
-          only: !!st.ideasTopic,
+          interests: ideaTopicInterests(topic, st.interests),
+          only: topic !== 'all',
           sync: !!st.user && st.watchHistoryEnabled !== false,
         });
         setVideos((prev) => {
@@ -2979,15 +2986,17 @@ const VideoShort = () => {
   }, [setShortsFeedMode, setIdeasTopic]);
 
   // A topic picked from an idea's chip: the Ideas tab narrowed to it (a topic,
-  // 'mine' for the viewer's interests, null for all ideas), from its top.
+  // 'mine' for the viewer's interests, 'all' for all ideas), from its top.
   const pickIdeaTopic = useCallback((topic) => {
     const st = useAppStore.getState();
-    if (st.shortsFeedMode === 'ideas' && (st.ideasTopic || null) === (topic || null)) return;
+    if (st.shortsFeedMode === 'ideas' && activeIdeasTopic(st.ideasTopic, st.interests) === topic) return;
     switchFeedMode('ideas');
     setIdeasTopic(topic);
   }, [switchFeedMode, setIdeasTopic]);
-  // The name of the topic in use, for the notes and the empty tab.
-  const ideasTopicLabel = ideasTopic === 'mine' ? t('shorts.feed.myInterests') : ideasTopic ? t(`tags.labels.${ideasTopic}`, { defaultValue: ideasTopic }) : '';
+  // What the Ideas tab says when the topic in use has nothing (left).
+  const ideasTopicNone = ideasTopic === 'mine'
+    ? t('shorts.ideas.noneForMine')
+    : t('shorts.ideas.noneForTopic', { topic: t(`tags.labels.${ideasTopic}`, { defaultValue: ideasTopic }) });
 
   // The top bar's Shorts menu picks a tab while this feed is open (Nav.jsx).
   useEffect(() => {
@@ -3054,11 +3063,11 @@ const VideoShort = () => {
         switchFeedMode('discover');
       }
       // Same for the Ideas tab once every unseen idea has been shown. Narrowed
-      // to a topic, it goes on with all ideas instead.
+      // to a topic (or the viewer's interests), it goes on with all ideas instead.
       if (ideasMode && !hasMore && !loadingMoreRef.current) {
-        if (ideasTopic) {
-          setFeedNote({ text: t('shorts.ideas.noneForTopic', { topic: ideasTopicLabel }) });
-          pickIdeaTopic(null);
+        if (ideasTopic !== 'all') {
+          setFeedNote({ text: ideasTopicNone });
+          pickIdeaTopic('all');
         } else {
           setFeedNote({ text: t('shorts.ideas.exhausted') });
           switchFeedMode('discover');
@@ -3673,9 +3682,9 @@ const VideoShort = () => {
           <div className="emptyState shortsInterestsEmpty">
             <EmptyState
               icon="lightbulb"
-              title={ideasTopic ? t('shorts.ideas.noneForTopic', { topic: ideasTopicLabel }) : t('shorts.ideas.allSeen')}
-              action={ideasTopic ? (
-                <Button variant="inverse" next onClick={() => pickIdeaTopic(null)}>
+              title={ideasTopic !== 'all' ? ideasTopicNone : t('shorts.ideas.allSeen')}
+              action={ideasTopic !== 'all' ? (
+                <Button variant="inverse" next onClick={() => pickIdeaTopic('all')}>
                   {t('shorts.ideas.allTopics')}
                 </Button>
               ) : (
@@ -4025,7 +4034,7 @@ const VideoShort = () => {
             {currentVideo._idea && (
               <IdeaInterestChip
                 interests={currentVideo.interests}
-                prefer={ideasMode && ideasTopic && ideasTopic !== 'mine' ? [ideasTopic] : (myInterests || [])}
+                prefer={ideasMode && ideasTopic !== 'mine' && ideasTopic !== 'all' ? [ideasTopic] : (myInterests || [])}
                 active={ideasMode ? ideasTopic : undefined}
                 mine={hasInterests}
                 onPick={pickIdeaTopic}

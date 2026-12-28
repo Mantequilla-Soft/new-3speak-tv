@@ -172,6 +172,7 @@
     "shareTakeTitle": "Bu fikre kendi yorumunla bir Short paylaş",
     "pickTopic": "Bir konu seç",
     "allTopics": "Tüm fikirler",
-    "noneForTopic": "Şu anda {{topic}} hakkında yeni fikir yok"
+    "noneForTopic": "Şu anda {{topic}} hakkında yeni fikir yok",
+    "noneForMine": "Şu an ilgi alanlarına uyan yeni fikir yok"
   }
 }

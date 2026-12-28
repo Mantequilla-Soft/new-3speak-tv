@@ -128,11 +128,20 @@ export const IDEA_TOPICS = [
 ];
 
 /**
- * The interests the Ideas tab asks for: one topic, the viewer's own interests
- * ('mine'), or (no topic) the viewer's interests just to rank by.
+ * The topic the Ideas tab shows: the one picked ('all', 'mine' or a topic), else
+ * the viewer's interests when they picked some (owner 2026-12-28), else all.
+ */
+export function activeIdeasTopic(picked, myInterests = []) {
+  if (picked) return picked;
+  return Array.isArray(myInterests) && myInterests.length ? 'mine' : 'all';
+}
+
+/**
+ * The interests the Ideas tab asks for: one topic, or the viewer's own
+ * interests ('mine', and for 'all' just to rank by).
  */
 export function ideaTopicInterests(topic, myInterests = []) {
-  if (topic && topic !== 'mine') return [topic];
+  if (topic && topic !== 'mine' && topic !== 'all') return [topic];
   return Array.isArray(myInterests) ? myInterests : [];
 }
 

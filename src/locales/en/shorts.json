@@ -172,6 +172,7 @@
     "shareTakeTitle": "Post a Short with your own take on this idea",
     "pickTopic": "Pick a topic",
     "allTopics": "All ideas",
-    "noneForTopic": "No new ideas about {{topic}} right now"
+    "noneForTopic": "No new ideas about {{topic}} right now",
+    "noneForMine": "No new ideas for your interests right now"
   }
 }

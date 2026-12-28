@@ -77,7 +77,7 @@ const STOP_PROPS = { onClick: stop, onTouchStart: stop, onTouchMove: stop, onTou
  * (the topic picked, or the viewer's interests), else its first known one. The name is the site's own
  * for that interest, in the viewer's language. A tap lists the idea topics (all
  * ideas, the viewer's interests when they picked some, then each topic) to
- * narrow the Ideas tab with `onPick(topic | 'mine' | null)`; `active` marks the
+ * narrow the Ideas tab with `onPick(topic | 'mine' | 'all')`; `active` marks the
  * one in use. A menu under the chip, or a bottom sheet with `sheet` (phones).
  */
 export function IdeaInterestChip({ interests, prefer = [], active, mine = false, onPick = null, sheet = false }) {
@@ -110,12 +110,12 @@ export function IdeaInterestChip({ interests, prefer = [], active, mine = false,
 
   const pick = (value) => { setOpen(false); onPick(value); };
   const rows = [
-    { value: null, icon: 'lightbulb', label: t('shorts.ideas.allTopics') },
+    { value: 'all', icon: 'lightbulb', label: t('shorts.ideas.allTopics') },
     ...(mine ? [{ value: 'mine', icon: 'interests', label: t('shorts.feed.myInterests') }] : []),
     ...TOPIC_ROWS.map((tp) => ({ value: tp.slug, icon: emojiIcon(tp.emoji), label: t(tp.labelKey) })),
   ];
   const list = rows.map((r) => (
-    <MenuRow key={r.value || 'all'} icon={r.icon} on={active !== undefined && r.value === active} onClick={() => pick(r.value)}>
+    <MenuRow key={r.value} icon={r.icon} on={active !== undefined && r.value === active} onClick={() => pick(r.value)}>
       {r.label}
     </MenuRow>
   ));

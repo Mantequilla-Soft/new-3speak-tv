@@ -168,6 +168,7 @@
     "shareTakeTitle": "このアイデアについてのあなたの考えを Short で投稿",
     "pickTopic": "トピックを選ぶ",
     "allTopics": "すべてのアイデア",
-    "noneForTopic": "今は{{topic}}の新しいアイデアはありません"
+    "noneForTopic": "今は{{topic}}の新しいアイデアはありません",
+    "noneForMine": "今は興味に合った新しいアイデアはありません"
   }
 }

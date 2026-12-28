@@ -184,11 +184,20 @@ describe('fetchUnseenIdeas', () => {
     expect((await m.fetchUnseenIdeas(null, { interests: ['photography'], only: true })).more).toBe(true)
   })
 
-  it('a topic asks for itself; My interests and no topic ask for the viewer\'s interests', () => {
+  it('a topic asks for itself; My interests and All ideas ask for the viewer\'s interests', () => {
     expect(m.ideaTopicInterests('photography', ['music'])).toEqual(['photography'])
     expect(m.ideaTopicInterests('mine', ['music', 'art'])).toEqual(['music', 'art'])
-    expect(m.ideaTopicInterests(null, ['music'])).toEqual(['music'])
-    expect(m.ideaTopicInterests(null, undefined)).toEqual([])
+    expect(m.ideaTopicInterests('all', ['music'])).toEqual(['music'])
+    expect(m.ideaTopicInterests('all', undefined)).toEqual([])
+  })
+
+  // Owner 2026-12-28: the Ideas tab starts on My interests for anyone with some.
+  it('the Ideas tab shows what was picked, else My interests when there are some, else all ideas', () => {
+    expect(m.activeIdeasTopic('photography', ['music'])).toBe('photography')
+    expect(m.activeIdeasTopic('all', ['music'])).toBe('all')
+    expect(m.activeIdeasTopic(null, ['music'])).toBe('mine')
+    expect(m.activeIdeasTopic(null, [])).toBe('all')
+    expect(m.activeIdeasTopic(undefined, undefined)).toBe('all')
   })
 
   it('still asks without the account when the vouch fails', async () => {

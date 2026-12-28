@@ -172,6 +172,7 @@
     "shareTakeTitle": "Plaats een Short met jouw eigen kijk op dit idee",
     "pickTopic": "Kies een onderwerp",
     "allTopics": "Alle ideeën",
-    "noneForTopic": "Op dit moment geen nieuwe ideeën over {{topic}}"
+    "noneForTopic": "Op dit moment geen nieuwe ideeën over {{topic}}",
+    "noneForMine": "Er zijn nu geen nieuwe ideeën die bij je interesses passen"
   }
 }

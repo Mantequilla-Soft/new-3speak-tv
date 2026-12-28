@@ -172,6 +172,7 @@
     "shareTakeTitle": "Poste ein Short mit deiner eigenen Sicht auf diese Idee",
     "pickTopic": "Thema wählen",
     "allTopics": "Alle Ideen",
-    "noneForTopic": "Gerade keine neuen Ideen zu {{topic}}"
+    "noneForTopic": "Gerade keine neuen Ideen zu {{topic}}",
+    "noneForMine": "Gerade keine neuen Ideen zu deinen Interessen"
   }
 }

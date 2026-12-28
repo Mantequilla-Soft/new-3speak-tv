@@ -96,15 +96,15 @@ describe('IdeaInterestChip', () => {
     expect(rows.some((r) => r.className.includes('is-on'))).toBe(false)
   })
 
-  it('All ideas picks null; on phones the list is a bottom sheet', () => {
+  it('All ideas picks \'all\'; on phones the list is a bottom sheet', () => {
     const onPick = vi.fn()
-    const { getByTitle, getByRole } = render(<IdeaInterestChip interests={['music']} onPick={onPick} active={null} sheet />)
+    const { getByTitle, getByRole } = render(<IdeaInterestChip interests={['music']} onPick={onPick} active="all" sheet />)
     fireEvent.click(getByTitle('shorts.ideas.pickTopic'))
     const sheet = getByRole('dialog')
     const all = [...sheet.querySelectorAll('[role=menuitem]')][0]
     expect(all.className).toContain('is-on')
     fireEvent.click(all)
-    expect(onPick).toHaveBeenCalledWith(null)
+    expect(onPick).toHaveBeenCalledWith('all')
   })
 
   it('shows the picked topic or one of the viewer\'s interests when the idea has it', () => {

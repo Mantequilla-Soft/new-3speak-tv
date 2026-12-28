@@ -176,6 +176,7 @@
     "shareTakeTitle": "Pubblica uno Short con la tua versione di questa idea",
     "pickTopic": "Scegli un argomento",
     "allTopics": "Tutte le idee",
-    "noneForTopic": "Al momento nessuna nuova idea su {{topic}}"
+    "noneForTopic": "Al momento nessuna nuova idea su {{topic}}",
+    "noneForMine": "Al momento nessuna nuova idea per i tuoi interessi"
   }
 }
