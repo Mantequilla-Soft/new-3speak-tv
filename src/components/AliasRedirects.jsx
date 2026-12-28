@@ -1,4 +1,6 @@
-import { Navigate, useLocation, useParams } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useAppStore } from '../lib/store';
 import { profilePath } from '../utils/urls';
 
 /**
@@ -29,4 +31,26 @@ export function LinksAliasRedirect() {
   const { handle } = useParams();
   const location = useLocation();
   return <Navigate to={`/links/${encodeURIComponent(String(handle || '').replace(/^@/, ''))}${location.search}`} state={location.state} replace />;
+}
+
+/**
+ * /ideas: the Shorts feed on its Ideas tab. The feed keeps its tab in the store,
+ * not the address, so the tab is stored first (as the top bar's Shorts menu does)
+ * and the page then opens on it with a single load. The topic is cleared, so
+ * whoever picked interests starts on My interests and everyone else on all
+ * ideas. In an effect: the top bar follows the store, and React does not allow
+ * changing it while rendering.
+ */
+export function IdeasRedirect() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  useEffect(() => {
+    const st = useAppStore.getState();
+    st.setIdeasTopic(null);
+    st.setShortsFeedMode('ideas');
+    navigate(`/shorts${location.search}${location.hash}`, { replace: true, state: location.state });
+    // Once, on arrival: the address is gone right after.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return null;
 }

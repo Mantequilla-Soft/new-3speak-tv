@@ -4,11 +4,12 @@
  * query kept.
  */
 import { describe, it, expect } from 'vitest'
-import { screen } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import { Routes, Route } from 'react-router-dom'
 import { renderWithProviders } from './_render.jsx'
 
-const { CurationRedirect, BadgeAliasRedirect, LinksAliasRedirect } = await import('../../../src/components/AliasRedirects.jsx')
+const { CurationRedirect, BadgeAliasRedirect, LinksAliasRedirect, IdeasRedirect } = await import('../../../src/components/AliasRedirects.jsx')
+const { useAppStore } = await import('../../../src/lib/store')
 
 const where = () => screen.getByTestId('location').textContent
 const App = () => (
@@ -16,6 +17,7 @@ const App = () => (
     <Route path="/curation/:user" element={<CurationRedirect />} />
     <Route path="/badge/:account" element={<BadgeAliasRedirect />} />
     <Route path="/:handle/links" element={<LinksAliasRedirect />} />
+    <Route path="/ideas" element={<IdeasRedirect />} />
     <Route path="*" element={null} />
   </Routes>
 )
@@ -34,5 +36,13 @@ describe('alias redirects', () => {
   it('/@handle/links moves to /links/handle', () => {
     renderWithProviders(<App />, { route: '/@alice/links?utm_source=bio' })
     expect(where()).toBe('/links/alice?utm_source=bio')
+  })
+
+  it('/ideas opens the Shorts feed on its Ideas tab, topic cleared, query kept', async () => {
+    useAppStore.setState({ shortsFeedMode: 'discover', ideasTopic: 'music' })
+    renderWithProviders(<App />, { route: '/ideas?idea=idea-flea-market-dc6674' })
+    await waitFor(() => expect(where()).toBe('/shorts?idea=idea-flea-market-dc6674'))
+    expect(useAppStore.getState().shortsFeedMode).toBe('ideas')
+    expect(useAppStore.getState().ideasTopic).toBe(null)
   })
 })

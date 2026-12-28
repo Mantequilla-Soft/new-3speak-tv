@@ -248,6 +248,25 @@ const CARDS = {
         <div style="position:absolute;left:16px;top:34px;display:flex;align-items:center;gap:8px">${avatar(AV[0], 32)}<span class="t1" style="font-size:16px">@creator</span><span class="t2" style="font-size:15px">5h</span></div>
         <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)" class="play"></div>`)}`,
   },
+  // /ideas (2026-12-28): one idea short, as the feed shows it, with the topics beside it.
+  ideas: {
+    head: ['Ideas on', ['3', 'Speak'], '.'],
+    chips: ['💡 One idea each', '🎯 Your topics'],
+    sub: 'Short how-to videos <b>you can try today.</b>',
+    art: `<div class="abs" style="left:705px;top:120px;display:flex;flex-direction:column;gap:14px">${['🌱 Gardening', '🍳 Food', '🎵 Music'].map((t, i) => pill(t, i === 0 ? `border-color:${BLUE};background:rgba(109,197,215,0.22)` : '')).join('')}</div>
+      ${panel('left:880px;top:40px;width:290px;height:550px;padding:0;overflow:hidden;background:#0e0f14', `
+        <div style="position:absolute;left:18px;right:18px;top:18px;display:flex;gap:6px">${[1, 1, 0.5, 0, 0].map((f) => `<div style="flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,0.25)"><div style="height:5px;border-radius:3px;width:${f * 100}%;background:#fff"></div></div>`).join('')}</div>
+        <div style="position:absolute;left:18px;top:38px;display:flex;align-items:center;gap:8px"><span style="background:${RED};color:#fff;font-size:13px;font-weight:800;letter-spacing:0.08em;padding:3px 8px;border-radius:4px">IDEA</span><span style="font-size:13px;font-weight:800;letter-spacing:0.1em">HOW TO</span></div>
+        <div style="position:absolute;left:18px;right:18px;top:120px;border-radius:16px;background:#f4f1ec;padding:22px 20px">
+          <div style="width:40px;height:40px;border-radius:20px;background:${RED};color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800">2</div>
+          <div style="margin-top:14px;font-size:34px;line-height:1.02;font-weight:800;color:#0e0f14;letter-spacing:-0.02em">RINSE, THEN SOAK</div>
+          <div style="margin-top:12px;font-size:17px;font-weight:600;color:#3a3d48">A spoonful of seeds, overnight</div>
+        </div>
+        <div style="position:absolute;left:18px;right:18px;top:375px;border-radius:16px;background:${RED};padding:18px 20px">
+          <div style="font-size:12px;font-weight:800;letter-spacing:0.1em">TRY IT TODAY</div>
+          <div style="margin-top:6px;font-size:24px;line-height:1.05;font-weight:800">SOAK A SPOONFUL TONIGHT</div>
+        </div>`)}`,
+  },
   watched: {
     head: ['Your watch', ['hist', 'ory'], '.'],
     chips: ['🔒 Only you', '▶️ Videos and Shorts'],

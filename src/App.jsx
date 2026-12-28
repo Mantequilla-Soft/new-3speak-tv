@@ -204,7 +204,7 @@ import useCardSize from "./hooks/useCardSize";
 import useHoverPeek from "./hooks/useHoverPeek";
 import MountWhenOpened, { LazyBoundary } from "./components/common/LazyMount";
 import { FeedTabRedirect, TrendRoute, NewRoute } from "./components/FeedTabRedirect";
-import { CurationRedirect, BadgeAliasRedirect, LinksAliasRedirect } from "./components/AliasRedirects";
+import { CurationRedirect, BadgeAliasRedirect, LinksAliasRedirect, IdeasRedirect } from "./components/AliasRedirects";
 
 // Kept out of the first download so the home page draws as early as it can.
 // Dialogs load when first opened (MountWhenOpened); the rest are always on the
@@ -986,6 +986,8 @@ function App() {
               <Route path="/imprint" element={<Legal />} />
               <Route path="/shorts/stories" element={<ShortsStoryFeed />} />
               <Route path="/shorts" element={<Short />} />
+              {/* The Ideas tab of the Shorts feed under an address of its own. */}
+              <Route path="/ideas" element={<IdeasRedirect />} />
               <Route
                 path="/community/:communityName"
                 element={<CommunityPage />}

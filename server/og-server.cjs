@@ -1066,6 +1066,12 @@ const PAGE_CARDS = {
     description: 'Connect your Nostr key once. After that, the videos you upload from your Nostr app go up on 3Speak by themselves.',
     image: '/og/onboard.jpg',
   },
+  // The Shorts feed's Ideas tab under an address of its own (the app moves on to /shorts).
+  '/ideas': {
+    title: '3S | Ideas on 3Speak',
+    description: 'Short how-to videos, one idea each, on the topics you pick. Swipe through and try one today.',
+    image: '/og/ideas.jpg',
+  },
   '/chat': {
     title: '3S | Chat on 3Speak',
     description: 'Messages and public channels with people on Hive. Sign in with your Hive account to send and receive messages.',

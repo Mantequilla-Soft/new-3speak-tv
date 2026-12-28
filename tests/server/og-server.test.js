@@ -342,7 +342,7 @@ describe('cards for the pages that had none (2026-12-20)', () => {
       '/recap': 'recap', '/galaxy': 'galaxy', '/clips': 'clips', '/live': 'live', '/explore': 'explore',
       '/witnesses': 'witnesses', '/downloads': 'downloads', '/translate': 'translate', '/share-earn': 'share-earn',
       '/scripts': 'scripts', '/memberships': 'memberships', '/narrate': 'narrate', '/ad-wizard': 'ad-wizard',
-      '/onboard': 'onboard', '/chat': 'chat', '/shorts/stories': 'stories',
+      '/onboard': 'onboard', '/chat': 'chat', '/shorts/stories': 'stories', '/ideas': 'ideas',
     }
     // One short in the stories player keeps its own card.
     expect(meta((await crawl('/shorts/stories?v=alice/snap-post', DISCORD)).text, 'og:image') || '').not.toContain('/og/stories.jpg')

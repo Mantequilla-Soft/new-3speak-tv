@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.346',
+    category: 'shorts',
+    date: '2026-12-28',
+    summary: '3speak.tv/ideas now opens the Shorts feed right on its Ideas tab, and a shared /ideas link gets its own preview picture.',
+  },
+  {
     version: '2.0.340',
     category: 'watch',
     date: '2026-12-28',
