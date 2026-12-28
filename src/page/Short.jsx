@@ -68,7 +68,7 @@ import { useRewardDisplay } from '../utils/hivePrice';
 import { recordWatch } from '../utils/watchHistory';
 import { dropWatchedFromFeeds, rememberWatchedShort, dropWatchedShorts } from '../utils/feedWatched';
 import { dropAiShorts } from '../utils/aiFlags';
-import IdeaShortOverlay from '../components/IdeaShort/IdeaShortOverlay';
+import IdeaShortOverlay, { IdeaInterestChip } from '../components/IdeaShort/IdeaShortOverlay';
 import { fetchIdea, fetchIdeasToMix, fetchUnseenIdeas, ideaCaptionsOff, markIdeaSeen, mixIdeas, setIdeaCaptionsOff, shareTakeUrl } from '../lib/ideaShorts';
 import { recordReshare, getResharesForVideo, deleteReshare } from '../utils/reshares';
 import axios from 'axios';
@@ -3988,6 +3988,10 @@ const VideoShort = () => {
                 <span>{feedNote.text}</span>
               </div>
             )}
+
+            {/* An idea short has no creator: the interest it was made for takes
+                the top-left corner, level with the controls on the right. */}
+            {currentVideo._idea && <IdeaInterestChip interests={currentVideo.interests} />}
 
             {/* Top-right controls on the video: subtitles, playback options
                 (playback mode and ambient light, 45b), mute. Touch events stop here so

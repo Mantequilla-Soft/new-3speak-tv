@@ -10,6 +10,7 @@
  */
 import { useTranslation } from 'react-i18next';
 import { Icon } from '../v2/Icon';
+import { getTagEmoji, isKnownTag } from '../../utils/tagsV2';
 import './IdeaShortOverlay.scss';
 
 export default function IdeaShortOverlay({ video, onMoreIdeas = null, captions = null }) {
@@ -56,6 +57,25 @@ export default function IdeaShortOverlay({ video, onMoreIdeas = null, captions =
         </div>
         <p className="ideaShortOverlay__note">{t('shorts.ideas.aiNote')}</p>
       </div>
+    </div>
+  );
+}
+
+/**
+ * The interest an idea short was made for (its first known one), at the top left
+ * of the player, where a regular short shows its creator (owner 2026-12-28). The
+ * name is the site's own for that interest, in the viewer's language. Taps go
+ * through to the video.
+ */
+export function IdeaInterestChip({ interests }) {
+  const { t } = useTranslation();
+  const slug = (Array.isArray(interests) ? interests : []).find((s) => isKnownTag(s));
+  if (!slug) return null;
+  const emoji = getTagEmoji(slug);
+  return (
+    <div className="ideaInterestChip">
+      {emoji && <span className="ideaInterestChip__emoji" aria-hidden="true">{emoji}</span>}
+      <span className="ideaInterestChip__label">{t(`tags.labels.${slug}`, { defaultValue: slug })}</span>
     </div>
   );
 }

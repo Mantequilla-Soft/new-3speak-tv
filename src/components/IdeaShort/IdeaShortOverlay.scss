@@ -111,3 +111,33 @@
     white-space: nowrap;
   }
 }
+
+// The interest the idea was made for (IdeaInterestChip): top left of the video,
+// level with its top-right buttons (Short.scss .shortsTopControls, which also
+// moves both under the feed switch on phones), on the media scrim like a
+// creator's chip. Taps go through to the video.
+.ideaInterestChip {
+  position: absolute;
+  top: calc(12px + var(--safe-top, 0px));
+  left: 12px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 156px);
+  height: 36px;
+  padding: 0 14px 0 10px;
+  border-radius: var(--r-xl);
+  background: var(--media-scrim);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--on-media);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  white-space: nowrap;
+  pointer-events: none;
+
+  &__emoji { font-size: 16px; line-height: 1; }
+  &__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}

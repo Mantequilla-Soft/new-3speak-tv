@@ -3,9 +3,12 @@
 // strip with the source and "More ideas", and the idea's captions right above it.
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { render, cleanup, fireEvent } from '@testing-library/react'
-import IdeaShortOverlay from '../../../src/components/IdeaShort/IdeaShortOverlay'
+import IdeaShortOverlay, { IdeaInterestChip } from '../../../src/components/IdeaShort/IdeaShortOverlay'
 
-vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (k) => k, i18n: { language: 'en' } }) }))
+vi.mock('react-i18next', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useTranslation: () => ({ t: (k) => k, i18n: { language: 'en' } }),
+}))
 
 const idea = {
   _idea: true,
@@ -52,5 +55,22 @@ describe('IdeaShortOverlay', () => {
     const again = render(<IdeaShortOverlay video={idea} />)
     expect(again.container.querySelector('.ideaShortOverlay__more')).toBeNull()
     expect(container).toBeTruthy()
+  })
+})
+
+// Owner 2026-12-28: the interest an idea was made for, prominent on the player.
+describe('IdeaInterestChip', () => {
+  it('shows the first known interest with its emoji, by the site\'s own name for it', () => {
+    const { container } = render(<IdeaInterestChip interests={['not-a-topic', 'photography', 'art']} />)
+    expect(container.querySelector('.ideaInterestChip__label').textContent).toBe('tags.labels.photography')
+    expect(container.querySelector('.ideaInterestChip__emoji').textContent).toBe('📷')
+  })
+
+  it('shows nothing without a known interest', () => {
+    for (const interests of [undefined, [], ['not-a-topic']]) {
+      const { container, unmount } = render(<IdeaInterestChip interests={interests} />)
+      expect(container.innerHTML).toBe('')
+      unmount()
+    }
   })
 })

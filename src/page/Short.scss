@@ -744,9 +744,11 @@ body { --shorts-bottom-reserve: 0px; --shorts-panel-w: 400px; --shorts-top: var(
   }
 
   // Phones: with the feed switch across the top, the subtitles / playback / mute
-  // buttons drop to a row under it, on the right.
+  // buttons drop to a row under it, on the right (an idea's interest chip on the
+  // left of that row).
   @include phone {
-    .videoOverlay:has(> .shortsFeedSwitch) > .shortsTopControls { top: calc(60px + var(--safe-top, 0px)); }
+    .videoOverlay:has(> .shortsFeedSwitch) > .shortsTopControls,
+    .videoOverlay:has(> .shortsFeedSwitch) > .ideaInterestChip { top: calc(60px + var(--safe-top, 0px)); }
   }
 
   // "That's all the shorts for your interests. Showing Discover." (45b)
