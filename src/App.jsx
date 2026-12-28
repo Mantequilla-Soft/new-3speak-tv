@@ -30,7 +30,8 @@ import ScrollToTop from "./components/ScrollToTop";
 import RouteErrorBoundary from "./components/RouteErrorBoundary";
 import BlacklistGate from "./components/BlacklistGate/BlacklistGate";
 import lazyRoute from "./utils/lazyRoute";
-import { parseHivePath, profilePath, watchPath, lowercaseAccountPath } from "./utils/urls";
+import { parseHivePath, profilePath, watchPath, lowercaseAccountPath, bareAccountName } from "./utils/urls";
+import BareAccountRedirect from "./components/BareAccountRedirect";
 import { ensure3SpeakStatus, getCachedPost } from "./utils/threeSpeakDetection";
 import { fetchPlaySource } from "./lib/videoData";
 import { useQueryClient } from "@tanstack/react-query";
@@ -248,7 +249,11 @@ const HiveLinkRedirect = () => {
     return <Navigate to={`${lowered}${location.search}${location.hash}`} state={location.state} replace />;
   }
   const hit = parseHivePath(location.pathname);
-  if (!hit) return <NotFound />;
+  if (!hit) {
+    // /tibfox, typed without the @: that profile when the account exists.
+    const name = bareAccountName(location.pathname);
+    return name ? <BareAccountRedirect name={name} /> : <NotFound />;
+  }
   if (hit.kind === 'shorts') {
     return <Navigate to={profilePath(hit.user, 'tab=shorts')} replace />;
   }

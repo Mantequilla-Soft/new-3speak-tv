@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { profilePath, watchPath, parseHivePath, isWatchPath, isProfilePath, lowercaseAccountPath } from '../../../src/utils/urls'
+import { profilePath, watchPath, parseHivePath, isWatchPath, isProfilePath, lowercaseAccountPath, bareAccountName } from '../../../src/utils/urls'
 
 describe('building addresses', () => {
   it('a profile is /@user, with an optional query', () => {
@@ -55,3 +55,18 @@ describe('lowercaseAccountPath', () => {
   })
 })
 
+
+describe('bareAccountName', () => {
+  it('reads a one-segment address as the account it could be, in lowercase', () => {
+    expect(bareAccountName('/tibfox')).toBe('tibfox')
+    expect(bareAccountName('/BadAdib/')).toBe('badadib')
+    expect(bareAccountName('/threespeak-pro')).toBe('threespeak-pro')
+    expect(bareAccountName('/foo.bar1')).toBe('foo.bar1')
+  })
+
+  it('says null for anything that cannot be a Hive account name', () => {
+    for (const p of ['/', '/ab', '/abcdefghijklmnopq', '/1abc', '/abc-', '/ab.cde', '/a_b_c', '/@tibfox', '/tibfox/videos', '/caf%C3%A9', '', null]) {
+      expect(bareAccountName(p), String(p)).toBe(null)
+    }
+  })
+})

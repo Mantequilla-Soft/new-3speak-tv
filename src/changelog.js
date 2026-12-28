@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.347',
+    category: 'profile',
+    date: '2026-12-28',
+    summary: 'Typing a username without the @, like 3speak.tv/tibfox, now takes you straight to that profile.',
+  },
+  {
     version: '2.0.346',
     category: 'shorts',
     date: '2026-12-28',

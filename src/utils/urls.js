@@ -59,6 +59,23 @@ export function lowercaseAccountPath(pathname) {
   return String(pathname || '').replace(/^\/@([^/]+)/, (_, name) => `/@${name.toLowerCase()}`);
 }
 
+/**
+ * The account a bare one-segment address could mean (/tibfox, /TibFox/ →
+ * 'tibfox'), or null when the segment cannot be a Hive account name: 3 to 16
+ * characters, dot-separated parts of at least 3, each starting with a letter,
+ * ending in a letter or digit, with only a-z, 0-9 and dashes between. Whether
+ * the account exists is the caller's lookup; the app's own pages are matched
+ * by the router before this is ever asked.
+ */
+export function bareAccountName(pathname) {
+  const m = String(pathname || '').match(/^\/([^/@]+)\/?$/);
+  if (!m) return null;
+  const name = m[1].toLowerCase();
+  if (name.length < 3 || name.length > 16) return null;
+  const valid = name.split('.').every((part) => part.length >= 3 && /^[a-z][a-z0-9-]*[a-z0-9]$/.test(part));
+  return valid ? name : null;
+}
+
 /** True on a video's watch page, old or new address. */
 export function isWatchPath(pathname) {
   return pathname === '/watch' || parseHivePath(pathname)?.kind === 'post';
