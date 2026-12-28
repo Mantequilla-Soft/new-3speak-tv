@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.338',
+    category: 'shorts',
+    date: '2026-12-28',
+    summary: 'Idea shorts now show the interest they were made for, like Photography or DIY & Crafts, at the top of the player.',
+  },
+  {
     version: '2.0.337',
     category: 'general',
     date: '2026-12-28',
