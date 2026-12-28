@@ -289,8 +289,9 @@ function useSectionMenus() {
 const SECTION_TABS = [
   { to: '/', end: true, label: (t) => t('common.nav.home'), tip: 'nav.tabs.overviewTooltip' },
   { to: '/shorts', label: (t) => t('common.nav.shorts'), tip: 'nav.tabs.shortsTooltip' },
-  { to: '/live', label: (t) => t('nav.tabs.live'), tip: 'nav.tabs.liveTooltip' },
   { to: '/audio', label: (t) => t('nav.bottom.audio'), tip: 'nav.tabs.audioTooltip' },
+  // After Audio (owner 2026-12-28).
+  { to: '/live', label: (t) => t('nav.tabs.live'), tip: 'nav.tabs.liveTooltip' },
   { to: '/groups', label: (t) => t('nav.bottom.groups'), tip: 'nav.tabs.groupsTooltip' },
 ];
 

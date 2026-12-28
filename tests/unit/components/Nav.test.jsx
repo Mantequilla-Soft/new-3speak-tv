@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // The top bar (components/nav/Nav.jsx, 20a). The logo goes home and the section
-// tabs (Home, Shorts, Live, Audio, Groups) are out, unless a member folded them
+// tabs (Home, Shorts, Audio, Live, Groups) are out, unless a member folded them
 // away from the account menu; a visitor gets FAQ, Log in, Sign up (Sign up only
 // where an account can be made) and Settings (a peek under the gear, a click
 // opens the window); a member gets Create, which a resting mouse peeks at (a
@@ -74,12 +74,12 @@ beforeEach(() => {
 })
 
 describe('the top bar: the section tabs', () => {
-  it('shows Home, Shorts, Live, Audio and Groups, marks the current one, and the logo goes home', () => {
+  it('shows Home, Shorts, Audio, Live and Groups, marks the current one, and the logo goes home', () => {
     mount({}, { route: '/audio' })
     expect(logo()).toHaveAttribute('href', '/')
     const tabs = document.getElementById('nav-tabs')
     expect(within(tabs).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
-      ['Home', '/'], ['Shorts', '/shorts'], ['Live', '/live'], ['Audio', '/audio'], ['Groups', '/groups'],
+      ['Home', '/'], ['Shorts', '/shorts'], ['Audio', '/audio'], ['Live', '/live'], ['Groups', '/groups'],
     ])
     expect(within(tabs).getByRole('link', { name: 'Audio' })).toHaveClass('active')
     expect(within(tabs).getByRole('link', { name: 'Home' })).not.toHaveClass('active')
