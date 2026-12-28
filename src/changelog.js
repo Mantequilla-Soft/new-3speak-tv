@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.337',
+    category: 'general',
+    date: '2026-12-28',
+    summary: 'Rest the mouse on Shorts, Audio or Groups in the top bar to jump straight to one of their tabs, such as Ideas or New uploads.',
+  },
+  {
     version: '2.0.336',
     category: 'watch',
     date: '2026-12-27',
