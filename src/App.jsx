@@ -40,6 +40,7 @@ import { SettingsRoute } from "./components/SettingsModal/SettingsLink";
 import GlobalPullToRefresh from "./components/PullToRefresh/GlobalPullToRefresh";
 import RouteFallback from "./components/RouteFallback";
 import { Toaster } from 'sonner';
+import { InFullscreen } from './utils/portalDocument';
 import { toastIn } from './utils/toast';
 import { useTranslation } from 'react-i18next';
 import { t } from './i18n';
@@ -816,6 +817,9 @@ function App() {
     <EmbedUploadProvider>
     <ChatProvider>
     <div onClick={()=> {setGlobalCloseRender(true)}}>
+      {/* Inside the fullscreen player while it is fullscreen, so the toasts its
+          action row raises show over the video (utils/portalDocument). */}
+      <InFullscreen>
       <Toaster
         /* The island (STYLE_GUIDE §7, designs 07f/17i/34d): top centre, just
            under the top bar, never a corner toast. Centred, it also stays off
@@ -848,6 +852,7 @@ function App() {
         }}
         toastOptions={{ classNames: TOAST_CLASSNAMES }}
       />
+      </InFullscreen>
       <LazyBoundary name="changelog"><ChangelogModal /></LazyBoundary>
       <AnnouncementModal />
       {/* Once per account: what 3Speak Points are (waits for the popups above). */}

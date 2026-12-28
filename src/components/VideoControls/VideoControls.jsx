@@ -120,6 +120,9 @@ function VideoControls({
   onToggleLoop = null,
   // Opens the keyboard shortcut list (the "?" key); a button under Quality.
   onShowShortcuts = null,
+  // Drawn at the top of the bar, above the timeline: the fullscreen player's
+  // action row (playVideo/FullscreenActions). Shows and hides with the bar.
+  actionsSlot = null,
 }) {
   const { t } = useTranslation();
   const resolvedMarkers = markers || [];
@@ -409,6 +412,7 @@ function VideoControls({
       onMouseEnter={() => { if (!isTouchDevice) setHovering(true); }}
       onMouseLeave={() => { if (!isTouchDevice) setHovering(false); }}
     >
+      {actionsSlot}
       {/* Progress bar */}
       <div className={`vc-progress-row${adPlaying ? ' vc-ad-locked' : ''}${!adPlaying && adLocked ? ' vc-ad-imminent' : ''}`}>
         <div

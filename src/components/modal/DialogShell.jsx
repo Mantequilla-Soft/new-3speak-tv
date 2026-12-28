@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import useDialog from "../../hooks/useDialog";
+import { usePortalRoot } from "../../utils/portalDocument";
 import ModalHeader from "../ModalHeader/ModalHeader";
 import { StepBar } from "../v2/ui";
 import { cx } from "../v2/helpers";
@@ -73,6 +74,8 @@ export default function DialogShell({
     };
   }, [open, panelRef]);
 
+  // Inside the fullscreen player while it is fullscreen, else the body.
+  const root = usePortalRoot(doc || document, open);
   if (!open) return null;
   const stop = isolate ? (e) => e.stopPropagation() : undefined;
   return createPortal(
@@ -101,7 +104,7 @@ export default function DialogShell({
         {footer && <div className="v2-dialog__foot">{footer}</div>}
       </div>
     </div>,
-    (doc || document).body,
+    root,
   );
 }
 

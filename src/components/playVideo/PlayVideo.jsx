@@ -73,6 +73,7 @@ import SubtitleOverlay from '../SubtitleOverlay/SubtitleOverlay';
 import TimelineToasters from './TimelineToasters';
 import ReportModal, { isReported } from '../modal/ReportModal';
 import EditVideoModal from './EditVideoModal';
+import FullscreenActions from './FullscreenActions';
 import useTitleMeta from '../../hooks/useTitleMeta';
 import TitleTranslate from '../TitleTranslate/TitleTranslate';
 import VideoAbout from '../VideoIndex/VideoAbout';
@@ -114,6 +115,10 @@ dayjs.extend(relativeTime);
 
 // Stable identity for "no chapters", so memo deps don't change every render.
 const EMPTY_CHAPTERS = [];
+
+// The dock's actions that work over the fullscreen player (FullscreenActions):
+// in place, or in a dialog that portals into it. The rest leave fullscreen first.
+const FULLSCREEN_STAY = new Set(['share', 'shareEarn', 'save', 'tip', 'hype', 'promote', 'fundShare', 'follow', 'watch-later', 'not-interested', 'hide-creator', 'report']);
 
 const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, mediaBlocked = false, onRetryPlayback = null, mediaLoading = false, playlistData, onClosePlaylist, videoControls, cinemaReactionPanel, videoRef, wrapperRef, onVideoEdited, overrideBody, scheduled = false, scheduledOn = null, mediaScheduledOn = null, onEditScheduled, isLive = false, streamRoom = null, liveChatSlot = null, onLiveChatSent = null, vodAssetPending = false, onStreamRoomMeta = null, belowPlayerSlot = null, sponsorLabel = null, adCountdown = null, bannerHit = null, tickerSlot = null, adSkip = null, adPlaying = false, adLocked = false, timelineLinks = null, timelineResetKey = null, tickerShown = false, surfActive = false, onReact = null, upNext = null, playerOverlay = null, premiereTab = null }) => {
   const { t } = useTranslation();
@@ -1805,6 +1810,48 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
     },
   ];
 
+  // The fullscreen player's action row (FullscreenActions, owner 2026-12-27,
+  // "like on YouTube"): vote, comment, share, save, then More with the rest of
+  // the dock's menu. Share is always in the row (the reblog is in its sheet),
+  // so More drops it; Hype and the owner's Edit come along in More, as on a
+  // phone. `stay`: the action works over the fullscreen player, in place or
+  // in a dialog that portals into it (utils/portalDocument), toasts included.
+  // Everything else opens below the video, so it leaves fullscreen first.
+  const fsItem = (item) => item && { ...item, stay: FULLSCREEN_STAY.has(item.id) };
+  const fsDock = Object.fromEntries(dockTiles.map((tile) => [tile.id, tile]));
+  const fsTiles = [
+    // The voters list opens below the video; the vote window and the off-chain vote stay.
+    fsDock.vote && { ...fsDock.vote, stay: onVote !== showVoters },
+    fsItem(fsDock.comment),
+    fsItem({ ...shareTile, primary: false }),
+    fsItem(fsDock.save),
+  ].filter(Boolean);
+  const fsMoreTiles = [...extrasTiles, ...moreTiles]
+    .filter((tile) => tile && tile.id !== 'share' && tile.id !== 'shareEarn')
+    .map(fsItem);
+  const fsMoreRows = moreRows.filter(Boolean).map(fsItem);
+  // Out of fullscreen, then the action: right away from a turned phone's CSS
+  // fullscreen, after the browser has left it otherwise.
+  const leaveFullscreenThen = (run) => {
+    if (!document.fullscreenElement) {
+      if (videoControls?.isFullscreen) videoControls.onToggleFullscreen?.();
+      run();
+      return;
+    }
+    let done = false;
+    let timer = null;
+    const go = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      document.removeEventListener('fullscreenchange', go);
+      run();
+    };
+    document.addEventListener('fullscreenchange', go);
+    timer = setTimeout(go, 800);
+    videoControls?.onToggleFullscreen?.();
+  };
+
   // "Support @creator" under supporters and voters (02): the tip window.
   const supportButton = !isOwner ? (
     <UiButton variant="danger" size={44} block next className="wv2-support-btn" title={t('watch.actions.tipTitle')} onClick={() => setIsTipModalOpen(true)} {...lockProps}>
@@ -2385,6 +2432,9 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
                     loop={!!videoControls.loop}
                     onToggleLoop={videoControls.onToggleLoop}
                     onShowShortcuts={() => setKeysOpen(true)}
+                    actionsSlot={videoControls.isFullscreen && !adPlaying && !scheduled && !clipMode ? (
+                      <FullscreenActions tiles={fsTiles} moreTiles={fsMoreTiles} moreRows={fsMoreRows} leave={leaveFullscreenThen} raised={(videoControls.markers?.length || 0) > 0} />
+                    ) : null}
                   />
                 </>
               )}
