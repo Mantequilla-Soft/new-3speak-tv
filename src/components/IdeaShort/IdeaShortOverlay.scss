@@ -164,6 +164,7 @@ span.ideaInterestChip__btn { cursor: default; padding-right: 14px; }
   min-width: 220px;
   max-height: min(60vh, 440px);
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .ideaTopicList {

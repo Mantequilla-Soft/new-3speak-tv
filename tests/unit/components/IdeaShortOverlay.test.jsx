@@ -68,7 +68,7 @@ describe('IdeaInterestChip', () => {
 
   it('a tap lists all ideas, my interests when picked, and every idea topic; a pick says which', () => {
     const onPick = vi.fn()
-    const { getByTitle, getAllByRole, queryByRole } = render(
+    const { getByTitle, getByRole, getAllByRole, queryByRole } = render(
       <IdeaInterestChip interests={['photography']} mine onPick={onPick} active="photography" />,
     )
     expect(queryByRole('menu')).toBeNull()
@@ -77,6 +77,8 @@ describe('IdeaInterestChip', () => {
     expect(rows).toHaveLength(22)
     expect(rows[0].textContent).toContain('shorts.ideas.allTopics')
     expect(rows[1].textContent).toContain('shorts.feed.myInterests')
+    // The shorts page leaves the wheel to the list (Short.jsx onWheel): no swipe.
+    expect(getByRole('menu').hasAttribute('data-own-wheel')).toBe(true)
     const photo = rows.find((r) => r.textContent.includes('tags.labels.photography'))
     expect(photo.className).toContain('is-on')
     expect(rows.filter((r) => r.className.includes('is-on'))).toHaveLength(1)

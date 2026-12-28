@@ -134,7 +134,8 @@ export function IdeaInterestChip({ interests, prefer = [], active, mine = false,
         <Icon name="expand_more" size={16} />
       </button>
       {open && !sheet && (
-        <Menu className="ideaTopicMenu" aria-label={t('shorts.ideas.pickTopic')}>{list}</Menu>
+        // data-own-wheel: the shorts page leaves the wheel to it (no swipe).
+        <Menu className="ideaTopicMenu" aria-label={t('shorts.ideas.pickTopic')} data-own-wheel="">{list}</Menu>
       )}
       {sheet && (
         <Dialog open={open} onClose={() => setOpen(false)} title={t('shorts.ideas.pickTopic')} closeLabel={t('common.actions.close')} className="ideaTopicSheet">

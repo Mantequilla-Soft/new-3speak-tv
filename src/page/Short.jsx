@@ -3145,6 +3145,8 @@ const VideoShort = () => {
     if (!el) return;
     const onWheel = (e) => {
       if (Math.abs(e.deltaY) < 8) return; // ignore tiny trackpad jitter
+      // A list open over the video (an idea's topic list) scrolls itself.
+      if (e.target?.closest?.('[data-own-wheel]')) return;
       e.preventDefault();
       if (wheelLockRef.current || isTransitioning) return;
       wheelLockRef.current = true;
