@@ -8,6 +8,7 @@ import { lazy, useEffect, useRef, useState } from "react";
 import NavSearch from "./NavSearch";
 import { Icon } from "../v2/Icon";
 import { OPEN_CREATE_EVENT, useNavTabsOpen } from "./navTabsPref";
+import { SHORTS_FEED_EVENT } from "../../lib/shortsFeedTabs";
 import UploadLinks from "../UploadLinks";
 import { creatorKey, isUploadBlocked, useCreatorSettings } from "../../utils/creatorSettings";
 import useHoverPeek from "../../hooks/useHoverPeek";
@@ -16,7 +17,7 @@ import { useMyPlaylists } from "../../hooks/useMyPlaylists";
 import NavProgress from '../Incubation/NavProgress';
 import IncubationBell from '../Incubation/IncubationBell';
 import NotificationBell from "./NotificationBell";
-import { hideToastLayer, showToastLayer } from "../../utils/toast";
+import { hideToastLayer, showToastLayer, toastIn } from "../../utils/toast";
 import ChatButton from "../Chat/ChatButton";
 import PremiumBadge from "../PremiumBadge/PremiumBadge";
 import MountWhenOpened, { LazyBoundary } from "../common/LazyMount";
@@ -25,7 +26,7 @@ import { useAvatarUrl } from "../../utils/avatarCache";
 import { useCosmeticLook } from "../../hooks/useCosmetics";
 import { isRememberedAdvertiser, rememberAdvertiserAccount, hasAdvertiserProduct } from "../../utils/advertiserAccount";
 import { isWatchPath } from '../../utils/urls';
-import { OPEN_SETTINGS_EVENT } from '../../lib/settingsLinks';
+import { OPEN_SETTINGS_EVENT, openSettings, settingsPath } from '../../lib/settingsLinks';
 
 // Opened from the gear (click or hover peek): not part of the first download.
 const SettingsModal = lazy(() => import("../SettingsModal/SettingsModal"));
@@ -142,14 +143,25 @@ function NavUploadDropdown() {
   );
 }
 
+// A bar menu closes on a mouse press anywhere outside it.
+function useCloseOutside(ref, shown, close) {
+  useEffect(() => {
+    if (!shown) return undefined;
+    const outside = (e) => { if (!ref.current?.contains(e.target)) close(); };
+    document.addEventListener("mousedown", outside);
+    return () => document.removeEventListener("mousedown", outside);
+  }, [ref, shown, close]);
+}
+
 // "Playlists", last in the section tabs (owner 2026-11-12): a menu with Watch
 // Later, Watch History and All Playlists. Hive accounts only (they are where
-// playlists live); opens on hover like the other bar menus, or on a click.
+// playlists live). Like Shorts, Audio and Groups (owner 2026-12-28): no chevron,
+// a mouse resting on it shows the menu, a click opens All Playlists.
 function PlaylistsMenu() {
   const { t } = useTranslation();
   const user = useAppStore((s) => s.user);
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const ref = useRef(null);
   const menu = useHoverPeek();
   const { shown, close } = menu;
@@ -157,32 +169,25 @@ function PlaylistsMenu() {
   const [asked, setAsked] = useState(false);
   useEffect(() => { if (shown) setAsked(true); }, [shown]);
   const { data: mine = [] } = useMyPlaylists({ enabled: !!user && asked });
-  useEffect(() => {
-    if (!shown) return undefined;
-    const outside = (e) => { if (!ref.current?.contains(e.target)) close(); };
-    document.addEventListener("mousedown", outside);
-    return () => document.removeEventListener("mousedown", outside);
-  }, [shown, close]);
+  useCloseOutside(ref, shown, close);
   if (!user) return null;
 
   const watchLater = mine.find((p) => p.name === "Watch Later");
   const go = (to) => { close(); navigate(to); };
-  const active = pathname.startsWith("/playlist/") || pathname.startsWith("/watched/");
+  const active = pathname.startsWith("/playlist/") || pathname.startsWith("/watched/")
+    || (pathname === "/profile" && new URLSearchParams(search).get("tab") === "playlists");
   return (
     <div className="nav-tab-menu" ref={ref} {...menu.hoverProps}>
-      <button
-        type="button"
-        className={`nav-tab nav-tab--menu${active ? " active" : ""}`}
-        onClick={menu.toggle}
-        aria-haspopup="menu"
-        aria-expanded={shown}
+      <Link
+        to="/profile?tab=playlists"
+        className={`nav-tab${active ? " active" : ""}`}
+        onClick={close}
         title={t("nav.playlists.tooltip")}
       >
         {t("nav.playlists.label")}
-        <Icon name="expand_more" size={18} />
-      </button>
+      </Link>
       {menu.rendered && (
-        <Menu className={`nav-tab-menu__list${menu.leaving ? " is-leaving" : ""}`} {...menu.hoverProps}>
+        <Menu className={`nav-tab-menu__list${menu.leaving ? " is-leaving" : ""}`} aria-label={t("nav.playlists.label")} {...menu.hoverProps}>
           <MenuRow icon="watch_later" onClick={() => go(watchLater ? `/playlist/${watchLater.id}` : "/profile?tab=playlists")}>
             {t("nav.playlists.watchLater")}
           </MenuRow>
@@ -194,13 +199,99 @@ function PlaylistsMenu() {
   );
 }
 
+// Shorts, Audio and Groups (owner 2026-12-28): a click on the tab opens its
+// page as before; a mouse resting on it shows that page's own tabs, in the
+// Playlists menu's look, to land on one of them directly.
+function SectionTabMenu({ tab, rows }) {
+  const { t } = useTranslation();
+  const ref = useRef(null);
+  const menu = useHoverPeek();
+  const { shown, close } = menu;
+  useCloseOutside(ref, shown, close);
+  return (
+    <div className="nav-tab-menu" ref={ref} {...menu.hoverProps}>
+      <NavLink
+        to={tab.to}
+        end={tab.end}
+        title={t(tab.tip)}
+        onClick={close}
+        className={({ isActive }) => `nav-tab${isActive ? " active" : ""}`}
+      >
+        {tab.label(t)}
+      </NavLink>
+      {menu.rendered && (
+        <Menu className={`nav-tab-menu__list${menu.leaving ? " is-leaving" : ""}`} aria-label={tab.label(t)} {...menu.hoverProps}>
+          {rows.map((r) => (
+            <MenuRow key={r.id} icon={r.icon} onClick={() => { close(); r.go(); }}>{t(r.label)}</MenuRow>
+          ))}
+        </Menu>
+      )}
+    </div>
+  );
+}
+
+// The tabs of each page, as the page itself names them.
+const SHORTS_FEEDS = [
+  { id: "discover", icon: "explore", label: "shorts.feed.discover" },
+  { id: "interests", icon: "interests", label: "shorts.feed.myInterests" },
+  { id: "ideas", icon: "lightbulb", label: "shorts.feed.ideas" },
+];
+const AUDIO_VIEWS = [
+  { id: "mine", icon: "library_music", label: "audio.podcasts.views.mine" },
+  { id: "discover", icon: "explore", label: "audio.podcasts.views.discover" },
+  { id: "new", icon: "fiber_new", label: "audio.page.newUploads" },
+];
+const GROUP_TABS = [
+  { id: "communities", icon: "groups", label: "common.nav.communities", to: "/groups" },
+  { id: "joined", icon: "how_to_reg", label: "communities.directory.joined", to: "/groups?tab=joined", member: true },
+  { id: "badges", icon: "military_tech", label: "misc.groups.badges", to: "/groups?tab=badges" },
+];
+
+const shortsToast = toastIn("Shorts");
+
+/** The menu rows of the section tabs that have one, by the tab's address. */
+function useSectionMenus() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { pathname, search } = useLocation();
+  const member = useAppStore((s) => !!(s.user || s.incubationHandle));
+
+  // The Shorts feed keeps its tab in the store, not in the address.
+  const pickShortsFeed = (mode) => {
+    const st = useAppStore.getState();
+    // As on the page: My interests needs some picked first.
+    if (mode === "interests" && !(Array.isArray(st.interests) && st.interests.length)) {
+      shortsToast.error(t("shorts.feed.noInterests"), {
+        action: { label: t("common.nav.settings"), onClick: () => { if (!openSettings("feed")) navigate(settingsPath("feed")); } },
+      });
+      return;
+    }
+    // On the feed itself the page switches tabs (and starts the new one at
+    // its top); from anywhere else the tab is stored first, so the page opens
+    // on it with a single load.
+    if (pathname === "/shorts" && !new URLSearchParams(search).has("user")) {
+      window.dispatchEvent(new CustomEvent(SHORTS_FEED_EVENT, { detail: mode }));
+      return;
+    }
+    st.setShortsFeedMode(mode);
+    navigate("/shorts");
+  };
+
+  return {
+    "/shorts": SHORTS_FEEDS.map((f) => ({ ...f, go: () => pickShortsFeed(f.id) })),
+    "/audio": AUDIO_VIEWS.map((v) => ({ ...v, go: () => navigate(`/audio?view=${v.id}`) })),
+    "/groups": GROUP_TABS.filter((g) => !g.member || member).map((g) => ({ ...g, go: () => navigate(g.to) })),
+  };
+}
+
 // The section tabs of the bar (20a): a segmented track, text only.
 // Live leads to the live grid; the rest are the app's main sections.
 const SECTION_TABS = [
   { to: '/', end: true, label: (t) => t('common.nav.home'), tip: 'nav.tabs.overviewTooltip' },
   { to: '/shorts', label: (t) => t('common.nav.shorts'), tip: 'nav.tabs.shortsTooltip' },
-  { to: '/live', label: (t) => t('nav.tabs.live'), tip: 'nav.tabs.liveTooltip' },
   { to: '/audio', label: (t) => t('nav.bottom.audio'), tip: 'nav.tabs.audioTooltip' },
+  // After Audio (owner 2026-12-28).
+  { to: '/live', label: (t) => t('nav.tabs.live'), tip: 'nav.tabs.liveTooltip' },
   { to: '/groups', label: (t) => t('nav.bottom.groups'), tip: 'nav.tabs.groupsTooltip' },
 ];
 
@@ -208,6 +299,7 @@ function Nav({ toggleProfileNav, profileMenuHover, openLoginModal }) {
   const { t } = useTranslation();
   const { authenticated, user, initializeTheme } = useAppStore();
   const incubationHandle = useAppStore((s) => s.incubationHandle);
+  const sectionMenus = useSectionMenus();
   // Only a warm-up user is looked up here; a Hive account always keeps Create.
   const warmupKey = !user && incubationHandle ? creatorKey(null, incubationHandle) : null;
   const warmupUploadBlocked = isUploadBlocked(useCreatorSettings(warmupKey));
@@ -370,7 +462,9 @@ function Nav({ toggleProfileNav, profileMenuHover, openLoginModal }) {
 
         {tabsOpen && (
           <div className="nav-tabs" id="nav-tabs">
-            {SECTION_TABS.map((tab) => (
+            {SECTION_TABS.map((tab) => (sectionMenus[tab.to] ? (
+              <SectionTabMenu key={tab.to} tab={tab} rows={sectionMenus[tab.to]} />
+            ) : (
               <NavLink
                 key={tab.to}
                 to={tab.to}
@@ -380,7 +474,7 @@ function Nav({ toggleProfileNav, profileMenuHover, openLoginModal }) {
               >
                 {tab.label(t)}
               </NavLink>
-            ))}
+            )))}
             <PlaylistsMenu />
           </div>
         )}

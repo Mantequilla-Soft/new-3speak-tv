@@ -181,8 +181,12 @@
   "activity": {
     "warmup": "Разминка",
     "aria": "Активность на 3Speak",
+    "all": "Все",
     "community": "Сообщество",
+    "quotes": "Цитаты",
     "verbs": {
+      "moment": "сохраняет в {{stash}}",
+      "quote": "цитирует @{{user}}",
       "snap": "snap",
       "audio": "новое аудио",
       "playlist": "плейлист",

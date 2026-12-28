@@ -144,6 +144,7 @@
     "editTitle": "Geplanten Post bearbeiten (Details, Datum oder abbrechen)"
   },
   "actions": {
+    "extras": "Extras",
     "voteOffChain": "Für dieses Video voten. Der Vote wird auf 3Speak gespeichert und bringt keine Belohnungen.",
     "signInToVote": "Melde dich an, um zu voten",
     "tagVideo": "Dieses Video taggen",

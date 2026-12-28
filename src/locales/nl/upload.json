@@ -417,7 +417,9 @@
         "failed": "Sommige van je woorden konden niet worden getypt. Probeer het opnieuw.",
         "language": "Dicteren is nog niet beschikbaar in het {{language}}."
       }
-    }
+    },
+    "ideaTake": "Jouw kijk op \"{{title}}\": er wordt een link naar het idee aan je bericht toegevoegd.",
+    "ideaTakeNoTitle": "Er wordt een link naar het idee waarop je reageert aan je bericht toegevoegd."
   },
   "review": {
     "payoutDeclined": "Geweigerd (beloningen worden verbrand)",

@@ -146,6 +146,7 @@
     "editTitle": "Modifica il post programmato (dettagli, data o annullamento)"
   },
   "actions": {
+    "extras": "Extra",
     "voteOffChain": "Vota questo video. Il voto viene salvato su 3Speak e non genera ricompense.",
     "signInToVote": "Accedi per votare",
     "tagVideo": "Tagga questo video",

@@ -254,6 +254,7 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onh
     hasBottomBar && { key: 'groups', to: '/groups', icon: 'groups', label: t('nav.bottom.groups') },
     hasBottomBar && { key: 'live', to: '/live', icon: 'sensors', label: t('nav.tabs.live') },
     isPhone && !(chat.warmup && !chat.ready) && { key: 'chat', to: '/chat', icon: 'chat_bubble', label: t('chat.button.label'), extra: chat.ready ? <ChatUnread /> : null },
+    !isIncubating && { key: 'moments', to: '/moments', icon: 'bookmarks', label: t('moments.title') },
     { key: 'rankings', to: '/leaderboard', icon: 'leaderboard', label: t('app.routes.rankings') },
     // Also the way back to the challenge once its Home strip is hidden
     { key: 'challenge', to: '/challenge', icon: 'emoji_events', label: t('challenges.menuEntry') },

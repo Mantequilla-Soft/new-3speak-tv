@@ -420,7 +420,9 @@
         "failed": "Algunas de tus palabras no se pudieron escribir. Inténtalo de nuevo.",
         "language": "El dictado aún no está disponible en {{language}}."
       }
-    }
+    },
+    "ideaTake": "Tu versión de «{{title}}»: se añade a tu publicación un enlace a la idea.",
+    "ideaTakeNoTitle": "Se añade a tu publicación un enlace a la idea a la que respondes."
   },
   "review": {
     "payoutDeclined": "Rechazado (recompensas quemadas)",

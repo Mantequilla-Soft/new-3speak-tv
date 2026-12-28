@@ -160,8 +160,12 @@
   "activity": {
     "warmup": "วอร์มอัพ",
     "aria": "กิจกรรมบน 3Speak",
+    "all": "ทั้งหมด",
     "community": "ชุมชน",
+    "quotes": "คำพูด",
     "verbs": {
+      "moment": "บันทึกลงใน {{stash}}",
+      "quote": "อ้างคำพูดของ @{{user}}",
       "snap": "โพสต์ Snap",
       "audio": "เสียงใหม่",
       "playlist": "เพลย์ลิสต์",

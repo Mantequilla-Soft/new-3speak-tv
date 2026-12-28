@@ -12,10 +12,12 @@
 .review-rating {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
-// 43c: five filled stars, accent up to the rating and surface-2 after it.
+// Five stars: filled accent up to the rating, muted outlines after it (surface-2
+// was close to invisible on the dark dialog).
 .review-stars {
   display: flex;
   gap: 4px;
@@ -27,13 +29,13 @@
     border: 0;
     border-radius: var(--r-md);
     background: none;
-    color: var(--surface-2);
+    color: var(--muted);
     display: grid;
     place-items: center;
     cursor: pointer;
     transition: color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
 
-    &:hover { color: color-mix(in srgb, var(--accent) 60%, var(--surface-2)); }
+    &:hover { color: color-mix(in srgb, var(--accent) 60%, var(--muted)); }
     &:active { transform: scale(.96); }
     &.on { color: var(--accent); }
 
@@ -45,6 +47,14 @@
   @include v2.text(meta);
   font-weight: 700;
   color: var(--text);
+
+  &.is-hint { font-weight: 500; color: var(--muted); }
+}
+
+// Send was pressed without a rating: the stars and their hint turn red.
+.review-rating.is-missing {
+  .star, .star-label { color: var(--accent); }
+  .star-label { font-weight: 700; }
 }
 
 // "What's this about?": outlined 28 chips, the picked ones in cyan (43c).

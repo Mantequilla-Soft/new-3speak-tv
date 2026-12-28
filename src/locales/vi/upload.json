@@ -414,7 +414,9 @@
         "failed": "Một số lời của bạn không nhập được. Vui lòng thử lại.",
         "language": "Tính năng đọc để nhập chưa hỗ trợ ngôn ngữ này: {{language}}."
       }
-    }
+    },
+    "ideaTake": "Góc nhìn của bạn về \"{{title}}\": một liên kết tới ý tưởng sẽ được thêm vào bài đăng.",
+    "ideaTakeNoTitle": "Một liên kết tới ý tưởng bạn đang phản hồi sẽ được thêm vào bài đăng."
   },
   "review": {
     "payoutDeclined": "Từ chối (phần thưởng bị hủy)",

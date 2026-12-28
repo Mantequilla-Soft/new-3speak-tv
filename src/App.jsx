@@ -40,6 +40,7 @@ import { SettingsRoute } from "./components/SettingsModal/SettingsLink";
 import GlobalPullToRefresh from "./components/PullToRefresh/GlobalPullToRefresh";
 import RouteFallback from "./components/RouteFallback";
 import { Toaster } from 'sonner';
+import { InFullscreen } from './utils/portalDocument';
 import { toastIn } from './utils/toast';
 import { useTranslation } from 'react-i18next';
 import { t } from './i18n';
@@ -82,6 +83,7 @@ const Audio = lazyRoute(() => import("./page/Audio"), "./page/Audio");
 const AudioPost = lazyRoute(() => import("./page/AudioPost"), "./page/AudioPost");
 const Downloads = lazyRoute(() => import("./page/Downloads"), "./page/Downloads");
 const SoundPage = lazyRoute(() => import("./page/SoundPage"), "./page/SoundPage");
+const Moments = lazyRoute(() => import("./page/Moments"), "./page/Moments");
 const ChatPage = lazyRoute(() => import("./components/Chat/ChatPage"), "./components/Chat/ChatPage");
 const CommunityPage = lazyRoute(() => import("./components/Communities/CommunityPage"), "./components/Communities/CommunityPage");
 const Groups = lazyRoute(() => import("./page/Groups"), "./page/Groups");
@@ -815,6 +817,9 @@ function App() {
     <EmbedUploadProvider>
     <ChatProvider>
     <div onClick={()=> {setGlobalCloseRender(true)}}>
+      {/* Inside the fullscreen player while it is fullscreen, so the toasts its
+          action row raises show over the video (utils/portalDocument). */}
+      <InFullscreen>
       <Toaster
         /* The island (STYLE_GUIDE §7, designs 07f/17i/34d): top centre, just
            under the top bar, never a corner toast. Centred, it also stays off
@@ -847,6 +852,7 @@ function App() {
         }}
         toastOptions={{ classNames: TOAST_CLASSNAMES }}
       />
+      </InFullscreen>
       <LazyBoundary name="changelog"><ChangelogModal /></LazyBoundary>
       <AnnouncementModal />
       {/* Once per account: what 3Speak Points are (waits for the popups above). */}
@@ -940,6 +946,9 @@ function App() {
               <Route path="/audio/:author/:permlink" element={<AudioPost />} />
               <Route path="/downloads" element={<Downloads />} />
               <Route path="/sound/:id" element={<SoundPage />} />
+              <Route path="/moments" element={<Moments />} />
+              <Route path="/moments/:user" element={<Moments />} />
+              <Route path="/moments/:user/:stash" element={<Moments />} />
               <Route path="/login" element={<LoginRedirect openLoginModal={openLoginModal} />} />
               <Route path="/auth/login" element={<LoginRedirect openLoginModal={openLoginModal} />} />
               <Route path="/callback" element={<ManteAuthCallback />} />

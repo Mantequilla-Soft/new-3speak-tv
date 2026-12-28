@@ -420,7 +420,9 @@
         "failed": "Algumas das suas palavras não puderam ser escritas. Tente novamente.",
         "language": "O ditado ainda não está disponível em {{language}}."
       }
-    }
+    },
+    "ideaTake": "Sua versão de \"{{title}}\": um link para a ideia é adicionado à sua publicação.",
+    "ideaTakeNoTitle": "Um link para a ideia que você está respondendo é adicionado à sua publicação."
   },
   "review": {
     "payoutDeclined": "Recusado (recompensas queimadas)",

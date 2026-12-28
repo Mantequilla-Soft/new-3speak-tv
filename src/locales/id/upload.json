@@ -414,7 +414,9 @@
         "failed": "Sebagian kata-kata Anda tidak dapat diketik. Silakan coba lagi.",
         "language": "Dikte belum tersedia dalam bahasa ini: {{language}}."
       }
-    }
+    },
+    "ideaTake": "Versimu tentang \"{{title}}\": tautan ke ide ini ditambahkan ke postinganmu.",
+    "ideaTakeNoTitle": "Tautan ke ide yang kamu tanggapi ditambahkan ke postinganmu."
   },
   "review": {
     "payoutDeclined": "Ditolak (reward dibakar)",

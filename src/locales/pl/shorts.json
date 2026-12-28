@@ -38,7 +38,9 @@
     "noInterestMatches": "Żadne Shorts nie pasują teraz do twoich zainteresowań.",
     "switchToDiscover": "Przełącz na Odkrywaj",
     "empty": "Brak dostępnych Shorts",
-    "loadError": "Błąd wczytywania Shorts: {{error}}"
+    "loadError": "Błąd wczytywania Shorts: {{error}}",
+    "ideas": "Pomysły",
+    "ideasTitle": "Praktyczne pomysły, których jeszcze nie widziałeś"
   },
   "glow": {
     "subtle": "Podświetlenie otoczenia: subtelne",
@@ -165,5 +167,20 @@
   "panel": {
     "discussion": "Dyskusja",
     "upNext": "Następne"
+  },
+  "ideas": {
+    "badge": "Pomysły 3Speak",
+    "moreIdeas": "Więcej pomysłów",
+    "aiNote": "Napisane przez AI na podstawie Wikipedii i sprawdzone z artykułem.",
+    "source": "Źródło: {{title}} (Wikipedia)",
+    "openSource": "Otwórz artykuł w Wikipedii {{title}}",
+    "exhausted": "Widziałeś już wszystkie pomysły. Pokazuję Odkrywaj.",
+    "allSeen": "Na razie widziałeś wszystkie pomysły.",
+    "shareTake": "Podziel się swoim spojrzeniem",
+    "shareTakeTitle": "Opublikuj Short ze swoim spojrzeniem na ten pomysł",
+    "pickTopic": "Wybierz temat",
+    "allTopics": "Wszystkie pomysły",
+    "noneForTopic": "Na razie brak nowych pomysłów w temacie: {{topic}}",
+    "noneForMine": "Na razie brak nowych pomysłów pasujących do twoich zainteresowań"
   }
 }

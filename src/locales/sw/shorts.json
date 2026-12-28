@@ -36,7 +36,9 @@
     "noInterestMatches": "Hakuna Shorts zinazolingana na mambo unayopenda kwa sasa.",
     "switchToDiscover": "Badili kwenda Gundua",
     "empty": "Hakuna Shorts zinazopatikana",
-    "loadError": "Hitilafu katika kupakia Shorts: {{error}}"
+    "loadError": "Hitilafu katika kupakia Shorts: {{error}}",
+    "ideas": "Mawazo",
+    "ideasTitle": "Mawazo ya vitendo ambayo bado hujayaona"
   },
   "glow": {
     "subtle": "Mwanga wa mazingira: hafifu",
@@ -157,5 +159,20 @@
   "panel": {
     "discussion": "Mjadala",
     "upNext": "Kinachofuata"
+  },
+  "ideas": {
+    "badge": "Mawazo ya 3Speak",
+    "moreIdeas": "Mawazo zaidi",
+    "aiNote": "Imeandikwa na AI kutoka Wikipedia na kukaguliwa dhidi ya makala.",
+    "source": "Chanzo: {{title}} (Wikipedia)",
+    "openSource": "Fungua makala ya Wikipedia {{title}}",
+    "exhausted": "Umeona mawazo yote. Inaonyesha Gundua.",
+    "allSeen": "Kwa sasa umeona mawazo yote.",
+    "shareTake": "Shiriki mtazamo wako",
+    "shareTakeTitle": "Chapisha Short yenye mtazamo wako mwenyewe kuhusu wazo hili",
+    "pickTopic": "Chagua mada",
+    "allTopics": "Mawazo yote",
+    "noneForTopic": "Hakuna mawazo mapya kuhusu {{topic}} kwa sasa",
+    "noneForMine": "Hakuna mawazo mapya yanayolingana na mambo unayopenda kwa sasa"
   }
 }

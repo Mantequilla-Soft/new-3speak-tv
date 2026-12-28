@@ -1,4 +1,4 @@
-// Whether the top bar shows its section tabs (Home, Shorts, Live, Audio,
+// Whether the top bar shows its section tabs (Home, Shorts, Audio, Live,
 // Groups). Out by default, as the 20a bar draws them; the account menu's
 // "Hide pages" (42b) folds them away and the choice is remembered per browser.
 // The bar and the menu both read it, so it lives here with a change event

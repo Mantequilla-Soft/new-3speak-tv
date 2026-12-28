@@ -64,6 +64,8 @@ function ReviewModal({ area = 'global', username = null, permlink = null, allowS
   const [screenshot, setScreenshot] = useState(null); // JPEG data URL
   const [preparingShot, setPreparingShot] = useState(false);
   const fileInput = useRef(null);
+  const starsRow = useRef(null);
+  const [starsMissing, setStarsMissing] = useState(false); // Send pressed without a rating
 
   const takeScreenshot = async (file) => {
     setPreparingShot(true);
@@ -98,7 +100,10 @@ function ReviewModal({ area = 'global', username = null, permlink = null, allowS
 
   const submit = async () => {
     if (!stars) {
-      toast.error(t('comments.review.errors.pickStars'));
+      // The rating is the one required answer: point at it instead of failing quietly.
+      setStarsMissing(true);
+      starsRow.current?.scrollIntoView?.({ block: 'center' });
+      starsRow.current?.querySelector('button')?.focus();
       return;
     }
     setSubmitting(true);
@@ -146,16 +151,19 @@ function ReviewModal({ area = 'global', username = null, permlink = null, allowS
             <button type="button" className="v2-btn v2-btn--secondary h40 is-center review-cancel" onClick={onClose} disabled={submitting}>
               <span className="v2-btn__label">{t('comments.review.notNow')}</span>
             </button>
-            <button type="button" className="v2-btn v2-btn--primary h40 is-center review-submit" onClick={submit} disabled={submitting || preparingShot || !stars}>
+            <button type="button" className="v2-btn v2-btn--primary h40 is-center review-submit" onClick={submit} disabled={submitting || preparingShot}>
               <span className="v2-btn__label">{submitting ? t('comments.review.sending') : t('comments.review.sendFeedback')}</span>
               <Icon name={submitting ? 'progress_activity' : 'send'} size={18} className={submitting ? 'v2-spin' : undefined} />
             </button>
           </>
         )}
       >
-          {/* Five stars in a row with the word for the rating beside them (43c). */}
-          <div className="review-rating">
-          <div className="review-stars" role="radiogroup" aria-label={t('comments.review.starRating')}>
+          {/* Five stars in a row with the word for the rating beside them (43c);
+              until one is picked, that spot says a rating is needed. */}
+          <div className="review-field">
+          <span className="v2-eyebrow">{t('comments.review.starRating')}</span>
+          <div className={`review-rating${starsMissing && !stars ? ' is-missing' : ''}`}>
+          <div ref={starsRow} className="review-stars" role="radiogroup" aria-label={t('comments.review.starRating')}>
             {[1, 2, 3, 4, 5].map((n) => (
               <button
                 key={n}
@@ -167,11 +175,12 @@ function ReviewModal({ area = 'global', username = null, permlink = null, allowS
                 aria-label={t('comments.review.starsAria', { count: n })}
                 aria-pressed={stars === n}
               >
-                <Icon name="star" size={28} fill />
+                <Icon name="star" size={28} fill={n <= shown} />
               </button>
             ))}
           </div>
-          <span className="star-label" aria-live="polite">{STAR_LABELS[shown] ? t(STAR_LABELS[shown]) : ''}</span>
+          <span className={`star-label${shown ? '' : ' is-hint'}`} aria-live="polite">{t(STAR_LABELS[shown] || 'comments.review.errors.pickStars')}</span>
+          </div>
           </div>
 
           <div className="review-field">

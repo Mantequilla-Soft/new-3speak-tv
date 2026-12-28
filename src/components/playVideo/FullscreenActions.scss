@@ -1,0 +1,124 @@
+// The fullscreen player's action row (FullscreenActions): a small pill at the
+// right end of the control bar, just above the timeline. Flat (3Speak CI):
+// the media scrim, white icons, the vote in the accent colour once cast.
+.fs-actions {
+  position: relative;
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 10px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--media-scrim);
+  color: var(--on-media);
+
+  // Flags on the timeline (VideoControls .vc-marker): their avatars, with a
+  // reply count on top, stand about 44px above the bar; the row goes up clear of them.
+  &.is-raised { margin-bottom: 52px; }
+
+  &__btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: background var(--t-fast) var(--ease);
+
+    &:hover:not(:disabled),
+    &.is-open { background: color-mix(in srgb, var(--on-media) 16%, transparent); }
+    &:focus-visible { outline: 2px solid var(--on-media); outline-offset: -2px; }
+    &:disabled { cursor: default; opacity: .5; }
+    &[aria-disabled='true'] { opacity: .5; }
+
+    // A cast vote, a video saved: the accent colour, like the dock's tile.
+    &.is-on { color: var(--accent); }
+  }
+
+  // The label above the button, where a pointer can hover (a tap would leave it stuck).
+  @media (hover: hover) {
+    &__btn[data-tip]:hover::after,
+    &__btn[data-tip]:focus-visible::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--media-scrim-strong);
+      color: var(--on-media);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    // The last buttons sit near the screen's edge: their label grows leftwards.
+    &__btn[data-tip]:last-of-type:hover::after,
+    &__btn[data-tip]:last-of-type:focus-visible::after {
+      left: auto;
+      right: 0;
+      transform: none;
+    }
+  }
+
+  // More: the dock's menu (WatchMoreMenu), above the row.
+  &__menu {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    width: 300px;
+    max-width: calc(100vw - 32px);
+    max-height: min(520px, calc(100vh - 130px));
+    padding: 12px;
+    border-radius: var(--r-2xl);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    color: var(--text);
+    animation: v2-pop var(--t-base) var(--ease);
+  }
+}
+
+// A vertical video in fullscreen centres play and skip, with the timeline and
+// the right-hand buttons pinned to the bottom (PlayVideo.scss): the row sits
+// above those, at the right.
+.video-iframe-wrapper.vertical-video .fs-actions {
+  position: absolute;
+  right: 8px;
+  bottom: 60px;
+  margin: 0;
+  z-index: 1;
+}
+
+// Phones (the compact bar, VideoControls.scss compact-controls): the bar is a
+// full overlay that is always laid out, its parts fading in one by one, play
+// centred and the buttons pinned to the bottom right. The row fades with
+// them, above those buttons.
+@mixin fs-actions-compact {
+  .video-controls .fs-actions {
+    position: absolute;
+    right: 10px;
+    bottom: 56px;
+    margin: 0;
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--t-slow) var(--ease);
+  }
+
+  .video-controls.visible .fs-actions {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 767px) { @include fs-actions-compact; }
+@media screen and (orientation: landscape) and (max-height: 500px) { @include fs-actions-compact; }

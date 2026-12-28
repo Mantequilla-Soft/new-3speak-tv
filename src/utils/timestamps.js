@@ -226,6 +226,30 @@ export function watchTimeUrl(author, permlink, seconds) {
   return `${SITE}/watch?v=${author}/${permlink}&t=${Math.floor(seconds)}`;
 }
 
+// ── The player of a saved moment ─────────────────────────────────────────
+//
+// A moment's comment (lib/moments.js) ends with a player link, so PeakD, Ecency
+// and the like show the video there, starting at the moment. Both keep only the
+// `v=author/permlink` of such a link and drop `&t=59`, so the second is part of
+// it: `v=author/permlink--t59` (the player splits it off again, startTime.js in
+// snapievideoplayer). On 3Speak the comment stands under that very video, so the
+// link is taken out before anything is rendered.
+
+export function momentPlayerUrl(author, permlink, seconds) {
+  // /watch and not /embed: it also knows the videos from before the embed upload.
+  return `https://play.3speak.tv/watch?v=${author}/${permlink}--t${Math.max(0, Math.floor(Number(seconds) || 0))}`;
+}
+
+const MOMENT_PLAYER = String.raw`\s*https:\/\/play\.3speak\.tv\/watch\?v=[\w.-]+\/[\w-]+--t\d+(?=\s|$)`;
+const MOMENT_PLAYER_RE = new RegExp(`(<sup>replied to [^\\n]*</sup>)${MOMENT_PLAYER}`, 'i');
+/** A comment without the moment player under its "replied to" line; any other player link stays. */
+export function dropMomentPlayer(body) {
+  return String(body || '').replace(MOMENT_PLAYER_RE, '$1');
+}
+
+/** The "replied to [0:42](…) on [host](…)" line that ends a timed comment, with a moment's player. */
+export const REPLIED_TO_RE = new RegExp(String.raw`\n?<br><sup>replied to \[[^\]]*\]\([^)]*\) on \[[^\]]*\]\([^)]*\)</sup>(?:${MOMENT_PLAYER})?\s*$`);
+
 const escapeRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // Stretches of markdown a timestamp must not be linked inside: fenced and inline

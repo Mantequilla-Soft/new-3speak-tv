@@ -29,6 +29,7 @@
 import { DefaultRenderer } from '@hiveio/content-renderer';
 import DOMPurify from 'isomorphic-dompurify';
 import { plainTextToHtml } from './plainText.js';
+import { dropMomentPlayer } from '../../utils/timestamps';
 
 const DEFAULT_IPFS_GATEWAY = 'https://ipfs.3speak.tv';
 const DEFAULT_IPFS_FALLBACKS = [
@@ -541,7 +542,9 @@ export function createHiveRenderer(options = {}) {
     console.warn('[hiveRenderer] could not disable @hiveio/content-renderer embedders');
   }
 
-  return function renderHiveMarkdown(markdown) {
+  return function renderHiveMarkdown(source) {
+    // A saved moment's comment carries its player for other Hive sites, not for here.
+    const markdown = dropMomentPlayer(source);
     let html;
     try {
       html = renderer.render(markdown);

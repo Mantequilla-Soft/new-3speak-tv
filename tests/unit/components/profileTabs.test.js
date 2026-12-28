@@ -79,6 +79,15 @@ describe('tabs and chips', () => {
     ])
   })
 
+  it('Moments is a tab of its own, after Playlists, only where there is something', () => {
+    expect(values(buildProfileTabs({ t, view: 'overview', has: {} }).tabs)).not.toContain('moments')
+    const r = buildProfileTabs({ t, view: 'moments', has: { moments: true } })
+    expect(values(r.tabs)).toEqual(['overview', 'content', 'playlists', 'moments', 'community'])
+    expect(r.tab).toBe('moments')
+    expect(r.chips).toEqual([])
+    expect(profileTabParam('moments')).toBe('moments')
+  })
+
   it('a deep link to a view the channel lacks still marks it', () => {
     expect(values(buildProfileTabs({ t, view: 'streams', has: {} }).chips)).toContain('streams')
     expect(values(buildProfileTabs({ t, view: 'members', has: {} }).chips)).toEqual(['community', 'members'])

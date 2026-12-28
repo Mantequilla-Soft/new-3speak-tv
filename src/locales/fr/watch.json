@@ -146,6 +146,7 @@
     "editTitle": "Modifier la publication programmée (détails, date ou annulation)"
   },
   "actions": {
+    "extras": "Extras",
     "voteOffChain": "Votez pour cette vidéo. Le vote est enregistré sur 3Speak et ne rapporte aucune récompense.",
     "signInToVote": "Connectez-vous pour voter",
     "tagVideo": "Taguer cette vidéo",

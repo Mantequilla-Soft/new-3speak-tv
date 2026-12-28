@@ -144,6 +144,7 @@
     "editTitle": "Planlanmış gönderiyi düzenle (ayrıntılar, tarih veya iptal)"
   },
   "actions": {
+    "extras": "Ekstralar",
     "voteOffChain": "Bu videoya oy ver. Oy 3Speak'e kaydedilir ve ödül ödemez.",
     "signInToVote": "Oy vermek için giriş yap",
     "tagVideo": "Bu videoyu etiketle",

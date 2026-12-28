@@ -47,6 +47,6 @@ describe('Home side panel: Warm-up tab', () => {
     act(() => useAppStore.setState({ user: 'alice' }))
     renderWithProviders(<HomeActivity />)
     expect(tabNames()).not.toContain('Warm-up')
-    expect(screen.getByRole('tab', { name: 'Community' })).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByRole('tab', { name: 'All' })).toHaveAttribute('aria-selected', 'true')
   })
 })

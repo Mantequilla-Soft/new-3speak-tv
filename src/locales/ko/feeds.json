@@ -160,8 +160,12 @@
   "activity": {
     "warmup": "워밍업",
     "aria": "3Speak 활동",
+    "all": "전체",
     "community": "커뮤니티",
+    "quotes": "인용",
     "verbs": {
+      "moment": "님이 {{stash}}에 저장",
+      "quote": "님이 @{{user}} 님을 인용",
       "snap": "Snap",
       "audio": "새 오디오",
       "playlist": "재생목록",

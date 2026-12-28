@@ -1,0 +1,128 @@
+@use "../../styles/v2" as v2;
+
+.save-part {
+  &__frame {
+    position: relative;
+    height: 200px;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--media-black);
+    video { width: 100%; height: 100%; object-fit: contain; display: block; }
+    @include v2.mobile { height: 160px; }
+  }
+
+  &__time { position: absolute; left: 8px; bottom: 8px; pointer-events: none; @include v2.scrim-pill; }
+
+  // The whole picture is the button; while it plays the icon only shows on hover or focus.
+  &__play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    > span {
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--media-scrim);
+      color: var(--on-media);
+      transition: opacity var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+    }
+    &:hover > span { background: var(--media-scrim-strong); }
+    &:focus-visible { outline: none; > span { outline: 2px solid var(--on-media); outline-offset: 2px; } }
+    &.is-playing > span:not(:has(.v2-spin)) { opacity: 0; }
+    &.is-playing:focus-visible > span { opacity: 1; }
+    @media (hover: hover) { &.is-playing:hover > span { opacity: 1; } }
+  }
+
+  // Where it is playing, on the track.
+  &__at {
+    position: absolute;
+    z-index: 2;
+    top: 12px;
+    width: 2px;
+    height: 20px;
+    margin-left: -1px;
+    border-radius: 1px;
+    background: var(--text);
+    pointer-events: none;
+  }
+
+  &__trim { display: flex; flex-direction: column; gap: 4px; }
+
+  // Two range inputs on one track: only their thumbs take the pointer.
+  &__track {
+    position: relative;
+    height: 44px;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 19px;
+      height: 6px;
+      border-radius: 3px;
+    }
+    &::before { left: 0; right: 0; background: var(--border); }
+    &::after { left: var(--from); width: calc(var(--to) - var(--from)); background: var(--accent); }
+
+    input {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      height: 44px;
+      margin: 0;
+      appearance: none;
+      background: none;
+      pointer-events: none;
+
+      &::-webkit-slider-runnable-track { background: none; }
+      &::-moz-range-track { background: none; }
+      &::-webkit-slider-thumb {
+        appearance: none;
+        pointer-events: auto;
+        width: 20px;
+        height: 32px;
+        border: 2px solid var(--surface);
+        border-radius: 8px;
+        background: var(--accent);
+        cursor: ew-resize;
+      }
+      &::-moz-range-thumb {
+        pointer-events: auto;
+        width: 16px;
+        height: 28px;
+        border: 2px solid var(--surface);
+        border-radius: 8px;
+        background: var(--accent);
+        cursor: ew-resize;
+      }
+      &:focus-visible { outline: none; }
+      &:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--text); outline-offset: 2px; }
+      &:focus-visible::-moz-range-thumb { outline: 2px solid var(--text); outline-offset: 2px; }
+    }
+  }
+
+  &__times {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+    b { color: var(--text); font-weight: 700; }
+  }
+
+  &__choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  &__names { display: flex; flex-wrap: wrap; gap: 8px; }
+}

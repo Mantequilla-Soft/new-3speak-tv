@@ -157,6 +157,7 @@ function EmbedDetails() {
     timelineLinks = [],
     timelineSeeded, setTimelineSeeded = NOOP,
     videoDuration,
+    ideaOf,
   } = useEmbedUpload();
 
   // A video planned in Scripts ("Upload this video"): its title, description
@@ -890,6 +891,13 @@ function EmbedDetails() {
                     placeholder={fromStories ? t("upload.details.descriptionPlaceholderShort") : t("upload.details.descriptionPlaceholder")}
                   />
                 </div>
+                {/* A take on an idea short: say that the link back is added. */}
+                {fromStories && ideaOf && (
+                  <p className="details-chapters-hint is-found">
+                    <Icon name="lightbulb" size={16} />
+                    <span>{ideaOf.title ? t('upload.details.ideaTake', { title: ideaOf.title }) : t('upload.details.ideaTakeNoTitle')}</span>
+                  </p>
+                )}
                 {!fromStories && (
                   <p className={`details-chapters-hint${descHasChapters ? ' is-found' : ''}`} aria-live="polite">
                     <Icon name={descHasChapters ? 'check_circle' : 'info'} size={16} />

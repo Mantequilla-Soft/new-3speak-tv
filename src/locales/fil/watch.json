@@ -144,6 +144,7 @@
     "editTitle": "I-edit ang naka-schedule na post (detalye, petsa, o i-cancel)"
   },
   "actions": {
+    "extras": "Extras",
     "voteOffChain": "I-vote ang video na ito. Naka-save ito sa 3Speak at walang ibinibigay na rewards.",
     "signInToVote": "Mag-sign in para mag-vote",
     "tagVideo": "I-tag ang video na ito",

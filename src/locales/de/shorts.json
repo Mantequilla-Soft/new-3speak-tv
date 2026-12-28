@@ -36,7 +36,9 @@
     "noInterestMatches": "Gerade passen keine Shorts zu deinen Interessen.",
     "switchToDiscover": "Zu Entdecken wechseln",
     "empty": "Keine Shorts verfügbar",
-    "loadError": "Fehler beim Laden der Shorts: {{error}}"
+    "loadError": "Fehler beim Laden der Shorts: {{error}}",
+    "ideas": "Ideen",
+    "ideasTitle": "Praktische Ideen, die du noch nicht gesehen hast"
   },
   "glow": {
     "subtle": "Umgebungslicht: dezent",
@@ -157,5 +159,20 @@
   "panel": {
     "discussion": "Diskussion",
     "upNext": "Als Nächstes"
+  },
+  "ideas": {
+    "badge": "3Speak Ideen",
+    "moreIdeas": "Mehr Ideen",
+    "aiNote": "Von KI aus Wikipedia geschrieben und mit dem Artikel abgeglichen.",
+    "source": "Quelle: {{title}} (Wikipedia)",
+    "openSource": "Wikipedia-Artikel {{title}} öffnen",
+    "exhausted": "Du hast alle Ideen gesehen. Zeige Entdecken.",
+    "allSeen": "Du hast vorerst alle Ideen gesehen.",
+    "shareTake": "Teile deine Sicht",
+    "shareTakeTitle": "Poste ein Short mit deiner eigenen Sicht auf diese Idee",
+    "pickTopic": "Thema wählen",
+    "allTopics": "Alle Ideen",
+    "noneForTopic": "Gerade keine neuen Ideen zu {{topic}}",
+    "noneForMine": "Gerade keine neuen Ideen zu deinen Interessen"
   }
 }

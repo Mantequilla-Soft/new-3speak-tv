@@ -93,6 +93,15 @@ describe('dropAiShorts', () => {
     expect(axios.post).not.toHaveBeenCalled()
   })
 
+  it('keeps idea shorts, and does not look them up: they are not AI-flagged content', async () => {
+    const m = await load(['a/x'])
+    const idea = { id: 'idea:idea-x-abc123', author: '', permlink: '', _idea: true }
+    expect(await m.dropAiShorts([s('a', 'x'), idea, s('b', 'y')], { hide: true })).toEqual([idea, s('b', 'y')])
+    const asked = axios.post.mock.calls.flatMap(([, body]) => body.keys)
+    expect(asked).not.toContain('/')
+    expect(asked.every((k) => k && !k.startsWith('/'))).toBe(true)
+  })
+
   it('drops flagged shorts by asset permlink, Hive permlink or the user record', async () => {
     const m = await load(['a/asset1', 'b/hive2', 'c/hive3'])
     const list = [

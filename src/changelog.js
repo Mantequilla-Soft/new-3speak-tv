@@ -18,6 +18,42 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.340',
+    category: 'watch',
+    date: '2026-12-28',
+    summary: 'In fullscreen, Vote, Comment, Share, Save and More now sit in a small row above the timeline at the bottom right; Vote, Share and Save work without leaving fullscreen.',
+  },
+  {
+    version: '2.0.339',
+    category: 'general',
+    date: '2026-12-28',
+    summary: 'The feedback popup now shows its stars clearly in dark mode and tells you when a rating is still missing.',
+  },
+  {
+    version: '2.0.338',
+    category: 'shorts',
+    date: '2026-12-28',
+    summary: 'Idea shorts now show the interest they were made for, like Photography or DIY & Crafts, at the top of the player.',
+  },
+  {
+    version: '2.0.337',
+    category: 'general',
+    date: '2026-12-28',
+    summary: 'Rest the mouse on Shorts, Audio or Groups in the top bar to jump straight to one of their tabs, such as Ideas or New uploads.',
+  },
+  {
+    version: '2.0.336',
+    category: 'watch',
+    date: '2026-12-27',
+    summary: "Save the best part of a video: press Save this part, add one line and collect it in a stash others can follow. New stashes and quote cards show on the home page and on profiles. You'll find it with Clip, React and Share & earn under the new Extras button.",
+  },
+  {
+    version: '2.0.335',
+    category: 'shorts',
+    date: '2026-12-27',
+    summary: 'New in Shorts: quick how-to Ideas with subtitles, in their own tab and between other shorts. Share your take on any of them.',
+  },
+  {
     version: '2.0.333',
     category: 'watch',
     date: '2026-12-26',

@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 import { toastIn } from './toast';
 import { Icon } from '../components/v2/Icon';
-import { addOffer, removeOffer } from '../lib/offers';
+import { addOffer, removeOffer, useOffers } from '../lib/offers';
 
 /** How long an offer stays up before it goes away by itself (owner 2026-12-08:
  * longer than the 15 s it had, since offers behind the front one in the stack
@@ -72,7 +72,7 @@ export function offerToast(category, {
   };
   if (typeof document !== 'undefined') installOfferTaps(document);
   addOffer({ id, title, description, icon, open: onOpen });
-  return toastIn(category)(title, {
+  const show = () => toastIn(category)(title, {
     id,
     duration,
     closeButton: true,
@@ -83,6 +83,26 @@ export function offerToast(category, {
     onDismiss: gone('dismissed'),
     onAutoClose: gone('timeout'),
   });
+  // Nothing pops up over a video in fullscreen, where toasts now show (the
+  // player's action row raises them there, utils/portalDocument InFullscreen).
+  // The offer is in the bell already; its toast waits until fullscreen ends,
+  // and stays away if the offer was opened or withdrawn meanwhile.
+  if (typeof document !== 'undefined' && inFullscreen(document)) {
+    const later = () => {
+      if (inFullscreen(document)) return;
+      document.removeEventListener('fullscreenchange', later);
+      if (useOffers.getState().offers.some((o) => o.id === id)) show();
+    };
+    document.addEventListener('fullscreenchange', later);
+    return id;
+  }
+  return show();
+}
+
+// An element in fullscreen (the video player); the whole page in fullscreen is no video.
+function inFullscreen(doc) {
+  const fs = doc.fullscreenElement;
+  return !!fs && fs !== doc.documentElement && fs !== doc.body;
 }
 
 /** The component that made the offer is going away: take it out of the bell too. */

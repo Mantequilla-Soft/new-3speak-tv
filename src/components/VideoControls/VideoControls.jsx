@@ -93,6 +93,8 @@ function VideoControls({
   getPlaybackHeight,
   onMarkerSelect,
   onReactToMoment,
+  // "Save this part" (components/Moments): the last 30 seconds into a stash or a quote card.
+  onSavePart = null,
   qualityLevels,
   currentQuality,
   onQualityChange,
@@ -118,6 +120,9 @@ function VideoControls({
   onToggleLoop = null,
   // Opens the keyboard shortcut list (the "?" key); a button under Quality.
   onShowShortcuts = null,
+  // Drawn at the top of the bar, above the timeline: the fullscreen player's
+  // action row (playVideo/FullscreenActions). Shows and hides with the bar.
+  actionsSlot = null,
 }) {
   const { t } = useTranslation();
   const resolvedMarkers = markers || [];
@@ -407,6 +412,7 @@ function VideoControls({
       onMouseEnter={() => { if (!isTouchDevice) setHovering(true); }}
       onMouseLeave={() => { if (!isTouchDevice) setHovering(false); }}
     >
+      {actionsSlot}
       {/* Progress bar */}
       <div className={`vc-progress-row${adPlaying ? ' vc-ad-locked' : ''}${!adPlaying && adLocked ? ' vc-ad-imminent' : ''}`}>
         <div
@@ -558,6 +564,12 @@ function VideoControls({
           )}
         </div>
         <div className="vc-controls-right">
+          {onSavePart && (
+            <button type="button" className="vc-btn vc-btn--react vc-btn--save-part" onClick={onSavePart} title={t('moments.save.button')} aria-label={t('moments.save.button')}>
+              <Icon name="bookmark_add" size={20} />
+              <span className="vc-btn-label">{t('moments.save.short')}</span>
+            </button>
+          )}
           {onReactToMoment && (
             <button type="button" className="vc-btn vc-btn--react" onClick={onReactToMoment} title={t('player.controls.reactToMoment')} aria-label={t('player.controls.reactToMoment')}>
               <Icon name="videocam" size={20} />

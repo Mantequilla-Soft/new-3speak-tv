@@ -14,6 +14,8 @@ import usePictureTurn from './usePictureTurn';
  *   preview       → { visible, leftPx, time } for positioning + timestamp
  *   previewWidth  → box width (px), used for clamping
  *   showAt(clientX), hide()  → drive from the scrubber's hover/drag handlers
+ *   showTime(seconds)        → the frame at that time, no scrubber involved
+ *   playFrom(seconds), stopPlaying() → play the preview itself from there (with sound)
  *   fmtTime(s)    → mm:ss / h:mm:ss label formatter
  */
 const PREVIEW_W = 168;
@@ -34,6 +36,7 @@ export default function useSeekPreview({ videoId, trackRef, duration, getPlaybac
   const readyRef = useRef(false);
   const loadedRef = useRef(false); // lazy: only load the stream on first interaction
   const pendingRef = useRef(null); // latest requested preview time
+  const playingRef = useRef(false); // playFrom: the picture runs, nothing to chase
   const [preview, setPreview] = useState({ visible: false, leftPx: 0, time: 0 });
   // Kept for the callers' "timestamp only" styling. Nothing sets it any more — the
   // rung-based suppression that did is gone (see the createLowResPreviewPlayer note
@@ -58,6 +61,7 @@ export default function useSeekPreview({ videoId, trackRef, duration, getPlaybac
     readyRef.current = false;
     loadedRef.current = false;
     pendingRef.current = null;
+    playingRef.current = false;
     setFrameless(false);
     const el = videoRef.current;
     if (!videoId || !el) return undefined;
@@ -73,12 +77,17 @@ export default function useSeekPreview({ videoId, trackRef, duration, getPlaybac
     playerRef.current = player;
 
     const onReady = () => { readyRef.current = true; applySeek(); };
+    // While it plays, a seek that arrived is done with: the time runs on from there.
+    const onSeeked = () => {
+      if (playingRef.current && Math.abs(el.currentTime - (pendingRef.current ?? el.currentTime)) < 0.5) pendingRef.current = null;
+      applySeek();
+    };
     el.addEventListener('loadeddata', onReady);
-    el.addEventListener('seeked', applySeek);
+    el.addEventListener('seeked', onSeeked);
 
     return () => {
       el.removeEventListener('loadeddata', onReady);
-      el.removeEventListener('seeked', applySeek);
+      el.removeEventListener('seeked', onSeeked);
       try { player.destroy(); } catch { /* noop */ }
       playerRef.current = null;
     };
@@ -111,6 +120,30 @@ export default function useSeekPreview({ videoId, trackRef, duration, getPlaybac
     setPreview({ visible: true, leftPx, time: t });
   }, [trackRef, duration, applySeek, ensureLoaded]);
 
+  // The frame at `t`, for a preview that is always on screen (the "Save this part" dialog).
+  const showTime = useCallback((t) => {
+    ensureLoaded();
+    pendingRef.current = t;
+    applySeek();
+  }, [applySeek, ensureLoaded]);
+
+  // Rejects when the browser refuses to play.
+  const playFrom = useCallback((t) => {
+    const v = videoRef.current;
+    if (!v) return Promise.reject(new Error('no video'));
+    playingRef.current = true;
+    ensureLoaded();
+    pendingRef.current = t;
+    applySeek();
+    // Already on that frame: no seek, so none to wait for.
+    if (readyRef.current && !v.seeking) pendingRef.current = null;
+    return Promise.resolve(v.play());
+  }, [applySeek, ensureLoaded]);
+  const stopPlaying = useCallback(() => {
+    playingRef.current = false;
+    videoRef.current?.pause();
+  }, []);
+
   const hide = useCallback(() => {
     // Only hide the box. Do NOT stop the underlying stream: tearing segment loading
     // down on mouseleave left the element half-buffered (a black frame) and it did
@@ -119,5 +152,5 @@ export default function useSeekPreview({ videoId, trackRef, duration, getPlaybac
     setPreview((p) => (p.visible ? { ...p, visible: false } : p));
   }, []);
 
-  return { videoRef, preview, previewWidth: PREVIEW_W, frameless, showAt, hide, fmtTime };
+  return { videoRef, preview, previewWidth: PREVIEW_W, frameless, showAt, showTime, playFrom, stopPlaying, hide, fmtTime };
 }

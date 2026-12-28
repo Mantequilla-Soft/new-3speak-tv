@@ -414,7 +414,9 @@
         "failed": "部分内容未能输入，请重试。",
         "language": "语音输入暂不支持{{language}}。"
       }
-    }
+    },
+    "ideaTake": "你对“{{title}}”的看法：帖子中会附上这个点子的链接。",
+    "ideaTakeNoTitle": "帖子中会附上你所回应的点子的链接。"
   },
   "review": {
     "payoutDeclined": "已放弃（奖励被销毁）",

@@ -142,6 +142,7 @@
     "editTitle": "Chỉnh sửa bài đăng đã lên lịch (thông tin, ngày hoặc hủy)"
   },
   "actions": {
+    "extras": "Tiện ích",
     "voteOffChain": "Vote cho video này. Lượt vote được lưu trên 3Speak và không trả phần thưởng.",
     "signInToVote": "Đăng nhập để vote",
     "tagVideo": "Gắn thẻ video này",

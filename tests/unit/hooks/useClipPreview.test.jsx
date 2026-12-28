@@ -71,3 +71,24 @@ describe('useShortRangeParam', () => {
     expect(open).not.toHaveBeenCalled()
   })
 })
+
+describe('"Turn into clip" on a moment', () => {
+  afterEach(() => window.history.replaceState(null, '', '/'))
+
+  it('opens clip=S-E once and leaves the short= link alone', () => {
+    window.history.replaceState(null, '', '/@badadib/my-video?clip=60-90')
+    const clip = vi.fn()
+    const short = vi.fn()
+    const { rerender } = renderHook(({ ready }) => {
+      useShortRangeParam({ ready, open: short })
+      useShortRangeParam({ ready, open: clip, param: 'clip' })
+    }, { initialProps: { ready: false } })
+    expect(clip).not.toHaveBeenCalled()
+    rerender({ ready: true })
+    rerender({ ready: true })
+    expect(clip).toHaveBeenCalledTimes(1)
+    expect(clip).toHaveBeenCalledWith({ start: 60, end: 90 })
+    expect(short).not.toHaveBeenCalled()
+    expect(window.location.search).toBe('')
+  })
+})

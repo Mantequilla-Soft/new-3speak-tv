@@ -70,12 +70,14 @@ import MembersWall from "../components/memberships/MembersWall";
 import ShopDialog from "../components/Shop/ShopDialog";
 import { usePointsInfo, usePointsShop } from "../components/Wallet/channelPoints";
 import { Button, Dialog, Field, Segmented, Progress, EmptyState } from "../components/v2/ui";
+import useAccountMoments from "../components/Moments/useAccountMoments";
 import { Icon } from "../components/v2/Icon";
 import "./ProfilePage.scss";
 import { blockIfMaintenance } from "../lib/uploadsPaused";
 
 // Lazy: the inbox carries the video-reply recorder (tus upload), which no other tab needs.
 const CommentInbox = React.lazy(() => import("../components/CommentInbox/CommentInbox"));
+const AccountMoments = React.lazy(() => import("../components/Moments/AccountMoments"));
 const CurationView = React.lazy(() => import("./Curation").then((m) => ({ default: m.CurationView })));
 
 // Every toast from this module is headed "Profile"; the message becomes the
@@ -611,6 +613,9 @@ function ProfilePage({ user: userProp }) {
   const { data: supportersData } = useSupporters(isOwn ? null : user);
   const { data: supportedData } = useSupported(isOwn ? null : user);
   const hasSupports = isOwn || (supportersData?.total || 0) > 0 || (supportedData?.total || 0) > 0;
+  // Moments (lib/moments.js): the tab is there once the channel made a stash or
+  // somebody saved a part of one of its videos.
+  const { data: moments } = useAccountMoments(user);
 
   // The Streams chip only exists when there's something to show: a running
   // OpenPods session, or the VOD of a finished one. Counts both.
@@ -768,6 +773,7 @@ function ProfilePage({ user: userProp }) {
       members: hasGated,
       wall: hasWall,
       supports: hasSupports,
+      moments: moments?.stashes.length > 0 || moments?.saved > 0,
       links: isOwn,
       stats: canSeeStats,
       // The creator's own inbox.
@@ -1093,6 +1099,8 @@ function ProfilePage({ user: userProp }) {
           <div className="watched-view-container curation-page is-tab">
             <React.Suspense fallback={<BarLoader />}><CurationView user={user} withSub /></React.Suspense>
           </div>
+        ) : show === "moments" ? (
+          <React.Suspense fallback={<BarLoader />}><AccountMoments owner={user} own={isOwn} /></React.Suspense>
         ) : show === "playlists" ? (
           <>
             {isOwn && (

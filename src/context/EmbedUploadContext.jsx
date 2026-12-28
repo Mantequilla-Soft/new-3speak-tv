@@ -44,6 +44,7 @@ import { uploadLimitFromAxios, uploadLimitError, uploadLimitMessage, isUploadLim
 import { publishLimitFromError, refreshPublishQuota } from '../lib/publishQuota';
 import { earlyAccessBody, createOneTimeSale, savePaidPost } from '../lib/memberships';
 import { withVideoOwnerProof, uploadProofMetadata, UPLOAD_PERMLINK } from '../utils/videoOwnerProof';
+import { ideaTakeMarkdown } from '../lib/ideaShorts';
 
 // Every toast from this module is headed "Upload"; the message becomes the
 // line under it. See utils/toast.js.
@@ -223,6 +224,9 @@ export function EmbedUploadProvider({ children }) {
   // A Story or Short teasing one of the creator's videos or premieres
   // (`?teaser=author/permlink`, "Tease as Story" on the watch page): { author, permlink } or null.
   const [teaserOf, setTeaserOf] = useState(null);
+  // A Short answering an idea short ("Share your take", `?idea=<id>`): { id, title }
+  // or null. The post ends with a link back to the idea (lib/ideaShorts.js).
+  const [ideaOf, setIdeaOf] = useState(null);
   // The piece of the source a clip or remix was opened on in the editor
   // ({ start, end } seconds), for its 3speak.source (and "Part 2 of 4" order).
   const [sourceRange, setSourceRange] = useState(null);
@@ -540,6 +544,7 @@ export function EmbedUploadProvider({ children }) {
     setCollaborator(null);
     setStreamClip(null);
     setTeaserOf(null);
+    setIdeaOf(null);
     setSourceRange(null);
     SetDeclineRewards(false);
     setRewardPowerup(false);
@@ -1927,6 +1932,12 @@ export function EmbedUploadProvider({ children }) {
         postBody += `\n\n▶ Full video: https://3speak.tv/@${teaserOf.author}/${teaserOf.permlink}`;
       }
 
+      // A take on an idea short links back to the idea in the shorts player.
+      if (ideaOf && fromStories) {
+        const line = ideaTakeMarkdown(ideaOf);
+        if (line) postBody += `\n\n${line}`;
+      }
+
       // "Watch on 3Speak" link at the bottom, pointing at the right page for the
       // content type: shorts → /shorts, regular videos → /watch. Always points at
       // the main instance (3speak.tv), never preview, regardless of where posted.
@@ -2643,6 +2654,7 @@ export function EmbedUploadProvider({ children }) {
     collaborator, setCollaborator,
     streamClip, setStreamClip,
     teaserOf, setTeaserOf,
+    ideaOf, setIdeaOf,
     sourceRange, setSourceRange,
     isScheduled, setIsScheduled,
     scheduleDateTime, setScheduleDateTime,

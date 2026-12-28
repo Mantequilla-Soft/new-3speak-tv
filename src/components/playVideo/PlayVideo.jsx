@@ -73,6 +73,7 @@ import SubtitleOverlay from '../SubtitleOverlay/SubtitleOverlay';
 import TimelineToasters from './TimelineToasters';
 import ReportModal, { isReported } from '../modal/ReportModal';
 import EditVideoModal from './EditVideoModal';
+import FullscreenActions from './FullscreenActions';
 import useTitleMeta from '../../hooks/useTitleMeta';
 import TitleTranslate from '../TitleTranslate/TitleTranslate';
 import VideoAbout from '../VideoIndex/VideoAbout';
@@ -103,6 +104,7 @@ import { rememberShareJoined } from '../../lib/shareJoined';
 import ShareEarnNote from '../ShareBounty/ShareEarnNote';
 import MountWhenOpened from '../common/LazyMount';
 const QuoteCardModal = lazy(() => import("../QuoteCard/QuoteCardModal"));
+const SavePartDialog = lazy(() => import("../Moments/SavePartDialog"));
 const FundShareModal = lazy(() => import("../ShareBounty/FundShareModal"));
 
 // Every toast from this module is headed "Video"; the message becomes the
@@ -113,6 +115,10 @@ dayjs.extend(relativeTime);
 
 // Stable identity for "no chapters", so memo deps don't change every render.
 const EMPTY_CHAPTERS = [];
+
+// The dock's actions that work over the fullscreen player (FullscreenActions):
+// in place, or in a dialog that portals into it. The rest leave fullscreen first.
+const FULLSCREEN_STAY = new Set(['share', 'shareEarn', 'save', 'tip', 'hype', 'promote', 'fundShare', 'follow', 'watch-later', 'not-interested', 'hide-creator', 'report']);
 
 const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, mediaBlocked = false, onRetryPlayback = null, mediaLoading = false, playlistData, onClosePlaylist, videoControls, cinemaReactionPanel, videoRef, wrapperRef, onVideoEdited, overrideBody, scheduled = false, scheduledOn = null, mediaScheduledOn = null, onEditScheduled, isLive = false, streamRoom = null, liveChatSlot = null, onLiveChatSent = null, vodAssetPending = false, onStreamRoomMeta = null, belowPlayerSlot = null, sponsorLabel = null, adCountdown = null, bannerHit = null, tickerSlot = null, adSkip = null, adPlaying = false, adLocked = false, timelineLinks = null, timelineResetKey = null, tickerShown = false, surfActive = false, onReact = null, upNext = null, playerOverlay = null, premiereTab = null }) => {
   const { t } = useTranslation();
@@ -674,6 +680,9 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
   const [isEditOpen, setIsEditOpen] = useState(false);
   // The transcript line a quote card is being made of (components/QuoteCard).
   const [quoteCue, setQuoteCue] = useState(null);
+  // "Save this part" (components/Moments/SavePartDialog): { at, resume } while open.
+  const [savePart, setSavePart] = useState(null);
+  const [savedMoment, setSavedMoment] = useState(null); // its comment, for the discussion
   // "Publish as audio": the MP3 is being made on the server (lib/audioVersion.js).
   const [audioVersionBusy, setAudioVersionBusy] = useState(false);
   // Chapters the edit dialog starts from (a stream's highlights, StreamChapters).
@@ -700,6 +709,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
 
   // Remix/clip eligibility (embed videos only, except meno)
   const [canRemixClip, setCanRemixClip] = useState(false);
+  const [remixClipKnown, setRemixClipKnown] = useState(false);
 
   // Editor modal state
   const [showEditorModal, setShowEditorModal] = useState(false);
@@ -975,9 +985,11 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
       setTooltipVoters(updates.tooltipVoters || []);
 
       // Determine remix/clip eligibility from MongoDB via checker
+      setRemixClipKnown(false);
       try {
         const reusableRes = await axios.get(`${CHECKER_URL}/api/video/${author}/${permlink}`);
         setCanRemixClip(reusableRes.data?.success && !!reusableRes.data.reusable);
+        setRemixClipKnown(true);
       } catch {
         setCanRemixClip(false);
       }
@@ -1409,6 +1421,27 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
   };
   useShortRangeParam({ ready: canSuggestShorts && FEATURE_EDITOR && !!videoUrlSelected, open: makeShortFrom });
 
+  // "Save this part" (the player's button, and in Extras): the last 30 seconds into
+  // a stash (lib/moments.js) or a quote card. On a published video only.
+  const canSavePart = !isLive && !scheduled && !postIsOffChain && !mediaUnavailable && !mediaBlocked;
+  const openSavePart = () => {
+    if (!loggedInOnChain) { toast.info(lockedForIncubation ? LOCKED_TITLE : t('moments.save.signIn')); return; }
+    // The dialog is drawn over the page, which fullscreen hides.
+    if (document.fullscreenElement) document.exitFullscreen?.().catch?.(() => {});
+    setSavePart({ at: videoControls?.currentTime || 0, resume: !!videoControls?.isPlaying });
+    videoControls?.onPause?.();
+  };
+  const closeSavePart = ({ keepPaused = false } = {}) => {
+    if (savePart?.resume && !keepPaused) controlsRef.current?.onTogglePlay?.();
+    setSavePart(null);
+  };
+  // "Turn into clip" on a moment links here with clip=S-E.
+  useShortRangeParam({
+    param: 'clip',
+    ready: FEATURE_EDITOR && loggedInOnChain && !lockedForIncubation && !!videoUrlSelected && (remixClipKnown || canSuggestShorts),
+    open: (range) => { if (canRemixClip || canSuggestShorts) makeShortFrom(range); else toast.info(t('moments.clipOff')); },
+  });
+
   // "Post as Short" (More, the creator's own video): what a finished upload's
   // "Make a Short from this video" does (TeaserShortCard), from the published
   // video. The whole video goes on the Shorts editor's track, the creator picks
@@ -1669,15 +1702,18 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
   };
   // Listen (the global audio player) and Download (offline), for every viewer.
   const [listenTile, downloadTile] = listenSaveTiles;
-  const moreTiles = [
-    // Share sits in More only while Reblog holds its place in the dock.
-    !shareInDock && { ...shareTile, kbd: isLive ? null : '⇧S', keys: isLive ? null : 'Shift+S' },
-    tipOrEditTile && { ...tipOrEditTile, narrowOnly: true },
-    listenTile,
-    downloadTile,
-    !isLive && { id: 'react', icon: 'videocam', label: t('comments.section.reactTab'), title: t('player.controls.reactToMoment'), onClick: () => { openSide('discussion'); onReact?.(); } },
-    { ...hypeTile, narrowOnly: true },
-    loggedInOnChain && { id: 'promote', icon: 'rocket_launch', label: t('watch.actions.promote'), title: t('watch.actions.promoteTitle'), lock: lockProps, onClick: () => setPromoteOpen(true) },
+  // The Extras menu, a button of its own next to More (owner 2026-12-27): what to
+  // do with this video beyond watching it.
+  const extrasTiles = [
+    // The last 30 seconds as a moment in a stash or a quote card.
+    canSavePart && {
+      id: 'savePart',
+      icon: 'bookmark_add',
+      label: t('moments.save.button'),
+      title: t('moments.save.button'),
+      lock: lockProps,
+      onClick: openSavePart,
+    },
     FEATURE_EDITOR && canRemixClip && {
       id: 'clip',
       icon: 'content_cut',
@@ -1688,6 +1724,27 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
       lock: lockProps,
       onClick: clipMode ? handleCancelClip : handleStartClipMode,
     },
+    !isLive && { id: 'react', icon: 'videocam', label: t('comments.section.reactTab'), title: t('player.controls.reactToMoment'), onClick: () => { openSide('discussion'); onReact?.(); } },
+    // Share & earn: put HBD on this video so people earn by sharing it. The
+    // creator on their own video; anyone else when the creator accepts pools
+    // from others (default yes). "Add to the pool" once a pool runs, so it never
+    // shares its label with the "Share & earn" share tile.
+    canFundShare({ open: shareEarnOpen, onChain: loggedInOnChain, isOwner, othersMayFund, isLive, scheduled, offChain: postIsOffChain }) && {
+      id: 'fundShare',
+      icon: 'payments',
+      label: t(`shareEarn.${fundShareLabels(shareBounty).label}`),
+      title: t(`shareEarn.${fundShareLabels(shareBounty).title}`),
+      onClick: () => setFundShareOpen(true),
+    },
+  ].filter(Boolean);
+  const moreTiles = [
+    // Share sits in More only while Reblog holds its place in the dock.
+    !shareInDock && { ...shareTile, kbd: isLive ? null : '⇧S', keys: isLive ? null : 'Shift+S' },
+    tipOrEditTile && { ...tipOrEditTile, narrowOnly: true },
+    listenTile,
+    downloadTile,
+    { ...hypeTile, narrowOnly: true },
+    loggedInOnChain && { id: 'promote', icon: 'rocket_launch', label: t('watch.actions.promote'), title: t('watch.actions.promoteTitle'), lock: lockProps, onClick: () => setPromoteOpen(true) },
     canSeeVideoStats && {
       id: 'stats',
       icon: 'bar_chart',
@@ -1712,17 +1769,6 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
       label: t('derived.teaser.label'),
       title: scheduled ? t('derived.teaser.titlePremiere') : t('derived.teaser.title'),
       onClick: () => navigate(`/embed-studio?from=story&teaser=${author}/${permlink}`),
-    },
-    // Share & earn: put HBD on this video so people earn by sharing it. The
-    // creator on their own video; anyone else when the creator accepts pools
-    // from others (default yes). "Add to the pool" once a pool runs, so it never
-    // shares its label with the "Share & earn" share tile.
-    canFundShare({ open: shareEarnOpen, onChain: loggedInOnChain, isOwner, othersMayFund, isLive, scheduled, offChain: postIsOffChain }) && {
-      id: 'fundShare',
-      icon: 'payments',
-      label: t(`shareEarn.${fundShareLabels(shareBounty).label}`),
-      title: t(`shareEarn.${fundShareLabels(shareBounty).title}`),
-      onClick: () => setFundShareOpen(true),
     },
     // The creator's own video again as an audio episode (lib/audioVersion.js).
     isOwner && loggedInOnChain && !isLive && !scheduled && !postIsOffChain && {
@@ -1763,6 +1809,48 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
       onClick: () => setIsReportOpen(true),
     },
   ];
+
+  // The fullscreen player's action row (FullscreenActions, owner 2026-12-27,
+  // "like on YouTube"): vote, comment, share, save, then More with the rest of
+  // the dock's menu. Share is always in the row (the reblog is in its sheet),
+  // so More drops it; Hype and the owner's Edit come along in More, as on a
+  // phone. `stay`: the action works over the fullscreen player, in place or
+  // in a dialog that portals into it (utils/portalDocument), toasts included.
+  // Everything else opens below the video, so it leaves fullscreen first.
+  const fsItem = (item) => item && { ...item, stay: FULLSCREEN_STAY.has(item.id) };
+  const fsDock = Object.fromEntries(dockTiles.map((tile) => [tile.id, tile]));
+  const fsTiles = [
+    // The voters list opens below the video; the vote window and the off-chain vote stay.
+    fsDock.vote && { ...fsDock.vote, stay: onVote !== showVoters },
+    fsItem(fsDock.comment),
+    fsItem({ ...shareTile, primary: false }),
+    fsItem(fsDock.save),
+  ].filter(Boolean);
+  const fsMoreTiles = [...extrasTiles, ...moreTiles]
+    .filter((tile) => tile && tile.id !== 'share' && tile.id !== 'shareEarn')
+    .map(fsItem);
+  const fsMoreRows = moreRows.filter(Boolean).map(fsItem);
+  // Out of fullscreen, then the action: right away from a turned phone's CSS
+  // fullscreen, after the browser has left it otherwise.
+  const leaveFullscreenThen = (run) => {
+    if (!document.fullscreenElement) {
+      if (videoControls?.isFullscreen) videoControls.onToggleFullscreen?.();
+      run();
+      return;
+    }
+    let done = false;
+    let timer = null;
+    const go = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      document.removeEventListener('fullscreenchange', go);
+      run();
+    };
+    document.addEventListener('fullscreenchange', go);
+    timer = setTimeout(go, 800);
+    videoControls?.onToggleFullscreen?.();
+  };
 
   // "Support @creator" under supporters and voters (02): the tip window.
   const supportButton = !isOwner ? (
@@ -1827,6 +1915,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
           duration={videoControls?.duration}
           onSeek={isLive ? videoControls?.onSeek : seekFromText}
           onRefreshReactions={videoControls?.onRefreshReactions}
+          posted={savedMoment}
           onPause={videoControls?.onPause}
           pinnedComments={extendedDetails?.pinned_comments}
           pinnable={!isLive && !scheduled}
@@ -2319,6 +2408,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
                     getPlaybackHeight={videoControls.getPlaybackHeight}
                     onMarkerSelect={videoControls.onMarkerSelect}
                     onReactToMoment={() => { openSide('discussion'); videoControls.onReactToMoment?.(); }}
+                    onSavePart={canSavePart && !adPlaying ? openSavePart : null}
                     onTogglePip={videoControls.onTogglePip}
                     qualityLevels={videoControls.qualityLevels}
                     currentQuality={videoControls.currentQuality}
@@ -2342,6 +2432,9 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
                     loop={!!videoControls.loop}
                     onToggleLoop={videoControls.onToggleLoop}
                     onShowShortcuts={() => setKeysOpen(true)}
+                    actionsSlot={videoControls.isFullscreen && !adPlaying && !scheduled && !clipMode ? (
+                      <FullscreenActions tiles={fsTiles} moreTiles={fsMoreTiles} moreRows={fsMoreRows} leave={leaveFullscreenThen} raised={(videoControls.markers?.length || 0) > 0} />
+                    ) : null}
                   />
                 </>
               )}
@@ -2473,7 +2566,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
               )}
 
             </div>
-            {!scheduled && <WatchDock tiles={dockTiles} moreTiles={moreTiles} moreRows={moreRows} wide={wide} />}
+            {!scheduled && <WatchDock tiles={dockTiles} extrasTiles={extrasTiles} moreTiles={moreTiles} moreRows={moreRows} wide={wide} />}
           </div>
 
           {/* Voters list for the hovered/pinned topic chip. */}
@@ -2786,6 +2879,23 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
             permlink={permlink}
             title={videoDetails?.title}
             cue={quoteCue}
+          />
+        </Suspense>
+      )}
+
+      {savePart && (
+        <Suspense fallback={null}>
+          <SavePartDialog
+            onClose={closeSavePart}
+            user={user}
+            author={author}
+            permlink={permlink}
+            currentTime={savePart.at}
+            duration={videoControls?.duration}
+            videoId={videoControls?.previewVideoId || `${author}/${permlink}`}
+            canQuote={hasSubtitles}
+            onQuote={setQuoteCue}
+            onSaved={(comment) => { setSavedMoment(comment); videoControls?.onRefreshReactions?.(); }}
           />
         </Suspense>
       )}

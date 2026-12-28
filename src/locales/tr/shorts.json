@@ -36,7 +36,9 @@
     "noInterestMatches": "Şu an ilgi alanlarına uyan Shorts yok.",
     "switchToDiscover": "Keşfet'e geç",
     "empty": "Shorts yok",
-    "loadError": "Shorts yüklenirken hata: {{error}}"
+    "loadError": "Shorts yüklenirken hata: {{error}}",
+    "ideas": "Fikirler",
+    "ideasTitle": "Henüz görmediğin pratik fikirler"
   },
   "glow": {
     "subtle": "Ortam ışığı: hafif",
@@ -157,5 +159,20 @@
   "panel": {
     "discussion": "Tartışma",
     "upNext": "Sıradaki"
+  },
+  "ideas": {
+    "badge": "3Speak Fikirleri",
+    "moreIdeas": "Daha fazla fikir",
+    "aiNote": "Yapay zekâ tarafından Vikipedi'den yazıldı ve makaleyle karşılaştırıldı.",
+    "source": "Kaynak: {{title}} (Vikipedi)",
+    "openSource": "Vikipedi makalesini aç: {{title}}",
+    "exhausted": "Tüm fikirleri gördün. Keşfet gösteriliyor.",
+    "allSeen": "Şimdilik tüm fikirleri gördün.",
+    "shareTake": "Kendi yorumunu paylaş",
+    "shareTakeTitle": "Bu fikre kendi yorumunla bir Short paylaş",
+    "pickTopic": "Bir konu seç",
+    "allTopics": "Tüm fikirler",
+    "noneForTopic": "Şu anda {{topic}} hakkında yeni fikir yok",
+    "noneForMine": "Şu an ilgi alanlarına uyan yeni fikir yok"
   }
 }

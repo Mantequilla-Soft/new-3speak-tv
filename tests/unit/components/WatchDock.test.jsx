@@ -2,7 +2,7 @@
 // The action dock under the player (components/playVideo/WatchDock): primary
 // tiles (vote, Share & earn) wear the accent tint at rest with a text-coloured
 // icon and label (is-primary); other tiles only when they are on.
-import { describe, it, expect, afterEach } from 'vitest'
+import { describe, it, expect, vi, afterEach } from 'vitest'
 import { screen, fireEvent } from '@testing-library/react'
 import { renderWithProviders } from './_render.jsx'
 import WatchDock, { popoverPlacement } from '../../../src/components/playVideo/WatchDock.jsx'
@@ -43,6 +43,33 @@ describe('wideOnly / narrowOnly tiles', () => {
     expect(screen.queryByRole('button', { name: 'Hype' })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'More' }))
     expect(screen.getByText('Hype')).toBeInTheDocument()
+  })
+})
+
+// A second menu next to More (owner 2026-12-27): save a part, clip, Share & earn.
+describe('the Extras menu', () => {
+  const extras = [{ id: 'savePart', icon: 'bookmark_add', label: 'Save this part' }, { id: 'clip', icon: 'content_cut', label: 'Clip video', onClick: vi.fn() }]
+  const more = [{ id: 'listen', icon: 'headphones', label: 'Listen' }]
+
+  it.each([['wide', true], ['narrow', false]])('%s: its own button, one menu open at a time, a pick closes it', (_name, wide) => {
+    renderWithProviders(<WatchDock tiles={tiles} extrasTiles={extras} moreTiles={more} wide={wide} />)
+    expect(screen.queryByText('Clip video')).toBeNull()
+    fireEvent.click(tile('Extras'))
+    expect(screen.getByText('Save this part')).toBeInTheDocument()
+    expect(screen.queryByText('Listen')).toBeNull()
+    fireEvent.click(tile('More'))
+    expect(screen.queryByText('Clip video')).toBeNull()
+    expect(screen.getByText('Listen')).toBeInTheDocument()
+    fireEvent.click(tile('Extras'))
+    fireEvent.click(screen.getByText('Clip video'))
+    expect(extras[1].onClick).toHaveBeenCalled()
+    expect(screen.queryByText('Clip video')).toBeNull()
+    extras[1].onClick.mockClear()
+  })
+
+  it('is not there with nothing in it', () => {
+    renderWithProviders(<WatchDock tiles={tiles} moreTiles={more} wide />)
+    expect(screen.queryByRole('button', { name: 'Extras' })).toBeNull()
   })
 })
 

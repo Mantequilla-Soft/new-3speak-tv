@@ -142,6 +142,7 @@
     "editTitle": "编辑定时帖子（详情、日期或取消）"
   },
   "actions": {
+    "extras": "附加功能",
     "voteOffChain": "给这个视频点赞。点赞保存在 3Speak 上，不产生奖励。",
     "signInToVote": "登录后点赞",
     "tagVideo": "给这个视频打标签",

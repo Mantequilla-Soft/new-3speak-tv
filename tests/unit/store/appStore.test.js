@@ -161,6 +161,7 @@ describe('the setters', () => {
 
   it.each([
     ['interests', 'interests'],
+    ['ideas', 'ideas'],
     ['discover', 'discover'],
     ['anything else', 'discover'],
     [undefined, 'discover'],

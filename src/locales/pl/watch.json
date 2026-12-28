@@ -148,6 +148,7 @@
     "editTitle": "Edytuj zaplanowany post (szczegóły, datę lub anuluj)"
   },
   "actions": {
+    "extras": "Dodatki",
     "voteOffChain": "Zagłosuj na ten film. Głos jest zapisywany na 3Speak i nie daje nagród.",
     "signInToVote": "Zaloguj się, aby zagłosować",
     "tagVideo": "Otaguj ten film",

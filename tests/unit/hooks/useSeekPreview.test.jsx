@@ -55,6 +55,33 @@ describe('the hidden player', () => {
     expect(preview.players[0].load).toHaveBeenCalledWith('badadib/p1')
   })
 
+  it('shows the frame at a time without a scrubber (the "Save this part" window)', () => {
+    render(<Scrubber />)
+    act(() => api.showTime(42))
+    expect(preview.players[0].load).toHaveBeenCalledTimes(1)
+    fire('loadeddata')
+    expect(videoEl.currentTime).toBe(42)
+    expect(api.preview.visible).toBe(false)
+  })
+
+  it('plays from a time: one seek there, then the time runs on without being pulled back', () => {
+    render(<Scrubber />)
+    fire('loadeddata')
+    const play = vi.spyOn(videoEl, 'play').mockResolvedValue()
+    const pause = vi.spyOn(videoEl, 'pause').mockImplementation(() => {})
+    act(() => { api.playFrom(60) })
+    expect(play).toHaveBeenCalled()
+    expect(videoEl.currentTime).toBe(60)
+    fire('seeked')
+    videoEl.currentTime = 75
+    fire('seeked') // the player hopped over a gap
+    expect(videoEl.currentTime).toBe(75)
+    act(() => api.stopPlaying())
+    expect(pause).toHaveBeenCalled()
+    act(() => api.showTime(60))
+    expect(videoEl.currentTime).toBe(60)
+  })
+
   it('a failed load is tried again on the next hover', async () => {
     render(<Scrubber />)
     preview.players[0].load.mockRejectedValueOnce(new Error('network'))

@@ -417,7 +417,9 @@
         "failed": "Baadhi ya maneno yako hayakuweza kuandikwa. Tafadhali jaribu tena.",
         "language": "Kuandika kwa sauti bado hakupatikani kwa lugha hii: {{language}}."
       }
-    }
+    },
+    "ideaTake": "Mtazamo wako kuhusu \"{{title}}\": kiungo cha wazo kinaongezwa kwenye chapisho lako.",
+    "ideaTakeNoTitle": "Kiungo cha wazo unalojibu kinaongezwa kwenye chapisho lako."
   },
   "review": {
     "payoutDeclined": "Imekataliwa (zawadi zinachomwa)",

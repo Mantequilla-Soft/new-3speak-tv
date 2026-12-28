@@ -353,6 +353,8 @@ $menu-bg: color-mix(in srgb, var(--media-black) 90%, transparent);
     gap: 6px;
     min-width: 0;
   }
+  // Short of room the chapter's name gives way, never the buttons at the end.
+  .vc-controls-right { flex: none; }
 
   // Glass tiles: 36 square at radius 12, the play button 40 in accent.
   .vc-btn {
@@ -397,6 +399,16 @@ $menu-bg: color-mix(in srgb, var(--media-black) 90%, transparent);
     .vc-btn-label { white-space: nowrap; }
   }
 
+  // "Save this part": its name only where the bar has room for it, or the
+  // fullscreen button at the end is pushed out of the player.
+  .vc-btn--save-part {
+    @media (max-width: 1699px) {
+      width: 36px;
+      padding: 0;
+      .vc-btn-label { display: none; }
+    }
+  }
+
   .vc-time {
     @include v2.mono(13, 700);
     color: var(--on-media);
@@ -414,6 +426,10 @@ $menu-bg: color-mix(in srgb, var(--media-black) 90%, transparent);
     font-size: 12px;
     font-weight: 700;
     color: var(--on-media);
+    // Nothing readable is left of it on small screens (the names under the bar stay).
+    @media (max-width: 1365px) { display: none; }
+    flex: 0 1 auto;
+    min-width: 0;
     max-width: 220px;
     overflow: hidden;
     text-overflow: ellipsis;

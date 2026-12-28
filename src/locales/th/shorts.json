@@ -35,7 +35,9 @@
     "noInterestMatches": "ขณะนี้ไม่มี Shorts ที่ตรงกับความสนใจของคุณ",
     "switchToDiscover": "เปลี่ยนไปที่สำรวจ",
     "empty": "ไม่มี Shorts",
-    "loadError": "โหลด Shorts ไม่สำเร็จ: {{error}}"
+    "loadError": "โหลด Shorts ไม่สำเร็จ: {{error}}",
+    "ideas": "ไอเดีย",
+    "ideasTitle": "ไอเดียที่ใช้ได้จริงที่คุณยังไม่ได้ดู"
   },
   "glow": {
     "subtle": "แสงรอบข้าง: อ่อน",
@@ -153,5 +155,20 @@
   "panel": {
     "discussion": "การพูดคุย",
     "upNext": "ถัดไป"
+  },
+  "ideas": {
+    "badge": "ไอเดีย 3Speak",
+    "moreIdeas": "ไอเดียเพิ่มเติม",
+    "aiNote": "เขียนโดย AI จาก Wikipedia และตรวจกับบทความแล้ว",
+    "source": "ที่มา: {{title}} (Wikipedia)",
+    "openSource": "เปิดบทความ Wikipedia {{title}}",
+    "exhausted": "คุณดูไอเดียครบแล้ว กำลังแสดงหน้าค้นพบ",
+    "allSeen": "ตอนนี้คุณดูไอเดียครบแล้ว",
+    "shareTake": "แชร์มุมมองของคุณ",
+    "shareTakeTitle": "โพสต์ Short พร้อมมุมมองของคุณเองต่อไอเดียนี้",
+    "pickTopic": "เลือกหัวข้อ",
+    "allTopics": "ไอเดียทั้งหมด",
+    "noneForTopic": "ตอนนี้ยังไม่มีไอเดียใหม่เกี่ยวกับ{{topic}}",
+    "noneForMine": "ขณะนี้ยังไม่มีไอเดียใหม่ที่ตรงกับความสนใจของคุณ"
   }
 }
