@@ -112,6 +112,28 @@ describe('mixIdeasInFeed', () => {
   })
 })
 
+describe('ideaLinkOpensIdeasTab', () => {
+  it('a shared idea link opens the Ideas tab', () => {
+    expect(m.ideaLinkOpensIdeasTab({ search: '?idea=idea-pet-sitting-094241' })).toBe(true)
+    expect(m.ideaLinkOpensIdeasTab({ search: '?idea=idea-pet-sitting-094241&s=badadib', historyState: { idx: 0 } })).toBe(true)
+  })
+
+  it('not without a valid idea id', () => {
+    expect(m.ideaLinkOpensIdeasTab()).toBe(false)
+    expect(m.ideaLinkOpensIdeasTab({ search: '?v=badadib/snap' })).toBe(false)
+    expect(m.ideaLinkOpensIdeasTab({ search: '?idea=../../etc' })).toBe(false)
+  })
+
+  it('not on one creator\'s shorts or in Stories', () => {
+    expect(m.ideaLinkOpensIdeasTab({ search: '?idea=idea-pet-sitting-094241', feedUser: 'badadib' })).toBe(false)
+    expect(m.ideaLinkOpensIdeasTab({ search: '?idea=idea-pet-sitting-094241', storiesMode: true })).toBe(false)
+  })
+
+  it('not for the address the regular feed wrote for an idea it mixed in (a reload there)', () => {
+    expect(m.ideaLinkOpensIdeasTab({ search: '?idea=idea-pet-sitting-094241', historyState: m.IDEA_IN_FEED_STATE })).toBe(false)
+  })
+})
+
 describe('seen on this device', () => {
   it('remembers ids once, newest last, and caps the list', async () => {
     await m.markIdeaSeen(null, 'idea-a-111')

@@ -70,7 +70,7 @@ import { dropWatchedFromFeeds, rememberWatchedShort, dropWatchedShorts } from '.
 import { dropAiShorts } from '../utils/aiFlags';
 import IdeaShortOverlay, { IdeaInterestChip } from '../components/IdeaShort/IdeaShortOverlay';
 import { playlistHasIdea } from '../lib/playlistIdeas';
-import { activeIdeasTopic, fetchIdea, fetchIdeasToMix, fetchUnseenIdeas, ideaCaptionsOff, ideaTopicInterests, markIdeaSeen, mixIdeas, mixIdeasInFeed, setIdeaCaptionsOff, shareTakeUrl } from '../lib/ideaShorts';
+import { IDEA_IN_FEED_STATE, activeIdeasTopic, fetchIdea, fetchIdeasToMix, fetchUnseenIdeas, ideaCaptionsOff, ideaLinkOpensIdeasTab, ideaTopicInterests, markIdeaSeen, mixIdeas, mixIdeasInFeed, setIdeaCaptionsOff, shareTakeUrl } from '../lib/ideaShorts';
 import { recordReshare, getResharesForVideo, deleteReshare } from '../utils/reshares';
 import axios from 'axios';
 import { Helmet } from 'react-helmet-async';
@@ -636,6 +636,17 @@ const VideoShort = () => {
   // Never on a creator's feed or the stories view, which have no feed switch.
   const ideasMode = shortsFeedMode === 'ideas' && !feedUser && !isStoriesMode;
   const ideasTopicInUse = ideasMode ? ideasTopic : null;
+  // A shared idea (/shorts?idea=<id>) opens the Ideas tab: it plays first and
+  // scrolling on brings more ideas, not the regular feed (owner 2026-12-29).
+  // Once, on arrival, before the feed loads (the load waits for the switch).
+  useEffect(() => {
+    if (!ideaLinkOpensIdeasTab({ search: window.location.search, historyState: window.history.state, feedUser, storiesMode: isStoriesMode })) return;
+    const st = useAppStore.getState();
+    if (st.shortsFeedMode === 'ideas') return;
+    st.setIdeasTopic(null);
+    st.setShortsFeedMode('ideas');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const storyModeRef = useRef(storyMode);
   storyModeRef.current = storyMode;
   const invalidateStories = useInvalidateStories();
@@ -672,7 +683,9 @@ const VideoShort = () => {
     if (!video) return;
     // An idea has no author/permlink: its own link is ?idea=<id> (fetchIdea on load).
     if (video._idea) {
-      window.history.replaceState({}, '', `${window.location.pathname}?idea=${encodeURIComponent(video.ideaId)}`);
+      // One mixed into the regular feed is marked, so a reload there stays on it.
+      const state = useAppStore.getState().shortsFeedMode === 'ideas' ? {} : IDEA_IN_FEED_STATE;
+      window.history.replaceState(state, '', `${window.location.pathname}?idea=${encodeURIComponent(video.ideaId)}`);
       return;
     }
     const newUrl = `${window.location.pathname}?v=${video.author}/${video.permlink}`;
@@ -1522,6 +1535,9 @@ const VideoShort = () => {
 
   /* ---------- FETCH SHORTS DATA ---------- */
   useEffect(() => {
+    // A tab switch is on its way (a shared idea opening the Ideas tab, above):
+    // this run still has the old tab, the one after the switch loads the feed.
+    if (useAppStore.getState().shortsFeedMode !== shortsFeedMode) return;
     /**
      * Warm-up shorts, in the shape the shorts feed already speaks.
      *

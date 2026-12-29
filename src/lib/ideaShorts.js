@@ -46,6 +46,25 @@ export function setIdeaCaptionsOff(off) {
  */
 export const ideaLink = (id) => `https://3speak.tv/shorts?idea=${encodeURIComponent(id)}`;
 
+/**
+ * What the shorts feed keeps in the page's history entry while it shows an idea
+ * it mixed into the regular feed (its address is ?idea=<id> then too), so that a
+ * reload there stays on that feed instead of opening the Ideas tab.
+ */
+export const IDEA_IN_FEED_STATE = Object.freeze({ ideaInFeed: 1 });
+
+/**
+ * Whether /shorts opened on a shared idea (?idea=<id>) should switch to the Ideas
+ * tab, so scrolling on from it brings more ideas, not the regular feed (owner
+ * 2026-12-29; /ideas?idea=<id> does the same). Not on one creator's shorts or in
+ * Stories, and not for the address the regular feed wrote for a mixed-in idea.
+ */
+export function ideaLinkOpensIdeasTab({ search = '', historyState = null, feedUser = null, storiesMode = false } = {}) {
+  if (feedUser || storiesMode) return false;
+  if (historyState && historyState.ideaInFeed) return false;
+  return IDEA_ID_RE.test(String(new URLSearchParams(search).get('idea') || ''));
+}
+
 /** "Share your take": the uploader, as a Short, answering this idea. */
 export const shareTakeUrl = (id) => `/embed-studio?from=shorts&idea=${encodeURIComponent(id)}`;
 
