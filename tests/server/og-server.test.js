@@ -121,6 +121,12 @@ const FIXTURES = {
     { url: 'https://checker.test.invalid/shorts-challenges', json: { success: true, week: '2026-W48', current: { week: '2026-W48', tag: 'challenge2026w48', theme: 'workspace', texts: { en: { title: 'Your workspace', prompt: 'Show where you create.' }, de: { title: 'Dein Arbeitsplatz', prompt: 'x' } }, starts_at: '2026-11-22T00:00:00.000Z', ends_at: '2026-11-28T23:59:59.999Z' }, next: null, past: [] } },
     { url: 'https://checker.test.invalid/shorts-challenges/2026-W49', json: { success: true, challenge: { week: '2026-W49', texts: { en: { title: 'One skill in 60 seconds', prompt: 'Teach one thing you know well.' } }, starts_at: '2026-11-29T00:00:00.000Z', ends_at: '2026-12-05T23:59:59.999Z' } } },
     { url: 'https://checker.test.invalid/shorts-challenges/2031-W02', status: 404, json: { success: false } },
+    // Idea shorts (checker idea_shorts): one live, one the checker does not list.
+    {
+      url: 'https://checker.test.invalid/idea-shorts/idea-sprouting-f04ad1',
+      json: { idea: { id: 'idea-sprouting-f04ad1', title: 'Grow Fresh Sprouts in a Jar', kind: 'how_to', thumbnailUrl: 'https://ipfs-audio.3speak.tv/ipfs/QmIdeaThumb/thumb.jpg', source: { title: 'Sprouting', url: 'https://en.wikipedia.org/w/index.php?oldid=1' } } },
+    },
+    { url: 'https://checker.test.invalid/idea-shorts/idea-gone-000000', status: 404, json: { error: 'not found' } },
     // 2026-12-20 cards: a banned creator, a Shorts sound, a text post, a topic.
     {
       url: 'https://api.hive.blog', method: 'POST', body: { method: 'bridge.get_profile', params: { account: 'mallory' } },
@@ -353,6 +359,27 @@ describe('cards for the pages that had none (2026-12-20)', () => {
       expect(meta(r.text, 'og:title'), path).toMatch(/^3S \| /)
       expect(fs.existsSync(`${PUBLIC}/og/${name}.jpg`), name).toBe(true)
     }
+  })
+
+  it('one idea short (/shorts?idea=<id>) gets its title, a line on what it is and its drawn card', async () => {
+    for (const path of ['/shorts?idea=idea-sprouting-f04ad1', '/ideas?idea=idea-sprouting-f04ad1', '/shorts/?idea=IDEA-SPROUTING-F04AD1']) {
+      const r = await crawl(path, DISCORD)
+      expect(r.status, path).toBe(200)
+      expect(meta(r.text, 'og:title'), path).toBe('Grow Fresh Sprouts in a Jar')
+      expect(meta(r.text, 'og:description'), path).toBe('One practical idea in a short video, on 3Speak Ideas. Based on the Wikipedia article \u201cSprouting\u201d.')
+      expect(meta(r.text, 'og:image'), path).toMatch(/^https:\/\/3speak\.tv\/api\/og-card\/idea\/idea-sprouting-f04ad1\.jpg/)
+      expect(meta(r.text, 'og:url'), path).toBe('https://3speak.tv/shorts?idea=idea-sprouting-f04ad1')
+      expect(canonical(r.text), path).toBe('https://3speak.tv/shorts?idea=idea-sprouting-f04ad1')
+    }
+  })
+
+  it('an idea the checker does not list, or no idea id at all, keeps the plain card', async () => {
+    for (const path of ['/shorts?idea=idea-gone-000000', '/shorts?idea=../../etc', '/ideas?idea=nope', '/watch?idea=idea-sprouting-f04ad1']) {
+      const r = await crawl(path, DISCORD)
+      expect(meta(r.text, 'og:image') || '', path).not.toContain('/og-card/idea/')
+      expect(meta(r.text, 'og:title') || '', path).not.toBe('Grow Fresh Sprouts in a Jar')
+    }
+    expect(meta((await crawl('/ideas?idea=idea-gone-000000', DISCORD)).text, 'og:title')).toBe('3S | Ideas on 3Speak')
   })
 
   it('a page under a name that shows only your own gets the card of its section', async () => {

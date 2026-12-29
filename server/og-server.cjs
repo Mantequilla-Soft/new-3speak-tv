@@ -1168,6 +1168,65 @@ async function challengeCard(pathname) {
   return card;
 }
 
+// 💡 One idea short: /shorts?idea=<id>, the link the Share button and every
+// "Share your take" post carry (/ideas?idea=<id> lands there too). Its title, a
+// line on what it is, and its drawn card (og-cards.cjs 'idea': the thumbnail in
+// a portrait frame). Looked up at the checker and cached for a few minutes; an
+// idea it does not list, or a checker that does not answer, leaves the plain
+// Shorts card (owner 2026-12-29).
+const IDEA_ID_RE = /^idea-[a-z0-9-]{3,90}$/;
+const IDEA_CACHE_MS = 10 * 60 * 1000;
+const ideaCache = new Map(); // id -> { at, idea }; idea null = not listed
+
+async function lookupIdea(id) {
+  const hit = ideaCache.get(id);
+  if (hit && Date.now() - hit.at < IDEA_CACHE_MS) return hit.idea;
+  let idea = null;
+  let keep = true;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 3000);
+  try {
+    const res = await fetch(`${CHECKER_URL}/idea-shorts/${encodeURIComponent(id)}`, { signal: ctrl.signal });
+    if (res.ok) {
+      const data = await res.json();
+      idea = data && data.idea && data.idea.title ? data.idea : null;
+    } else if (res.status !== 404) {
+      keep = false; // a checker error is not "no such idea": ask again next time
+    }
+  } catch (_) {
+    keep = false;
+  } finally {
+    clearTimeout(timer);
+  }
+  if (keep) {
+    ideaCache.set(id, { at: Date.now(), idea });
+    if (ideaCache.size > 500) ideaCache.delete(ideaCache.keys().next().value);
+  }
+  return idea;
+}
+
+/** { card, siteUrl, canonical } for a link to one live idea, or null. */
+async function ideaCardFor(url, origin) {
+  const p = url.pathname.replace(/\/+$/, '');
+  if (p !== '/shorts' && p !== '/ideas') return null;
+  const id = String(url.searchParams.get('idea') || '').toLowerCase();
+  if (!IDEA_ID_RE.test(id)) return null;
+  const idea = await lookupIdea(id);
+  if (!idea) return null;
+  const source = idea.source && idea.source.title
+    ? ` Based on the Wikipedia article “${String(idea.source.title).replace(/\s+/g, ' ').trim()}”.`
+    : '';
+  return {
+    siteUrl: `${origin}/shorts?idea=${id}`,
+    canonical: `${CANONICAL_ORIGIN}/shorts?idea=${id}`,
+    card: {
+      title: String(idea.title).replace(/\s+/g, ' ').trim(),
+      description: `One practical idea in a short video, on 3Speak Ideas.${source}`,
+      image: cardUrl(origin, 'idea', id),
+    },
+  };
+}
+
 function buildGenericHtml(siteUrl, card = GENERIC_CARD, { canonical, noindex = false } = {}) {
   const url = escapeHtml(siteUrl);
   let canonicalUrl = canonical;
@@ -1647,6 +1706,12 @@ const server = http.createServer(async (req, res) => {
   const challenge = await challengeCard(url.pathname);
   if (challenge) {
     return sendHtml(req, res, 200, buildGenericHtml(origin + url.pathname, { ...challenge, image: origin + challenge.image }));
+  }
+
+  // One idea short (/shorts?idea=<id>): its own card, before the Shorts list card.
+  const idea = await ideaCardFor(url, origin);
+  if (idea) {
+    return sendHtml(req, res, 200, buildGenericHtml(idea.siteUrl, idea.card, { canonical: idea.canonical }));
   }
 
   const page = ogPages.match(url);

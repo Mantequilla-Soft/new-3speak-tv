@@ -113,6 +113,13 @@ describe('what the other cards say', () => {
     expect((await cards.shortText('vynith', '')).headline).toBe('Short by @vynith')
   })
 
+  it('an idea short: its title and "3Speak Ideas"', async () => {
+    expect(await cards.ideaText('Grow Fresh Sprouts in a Jar')).toMatchObject({
+      headline: 'Grow Fresh Sprouts in a Jar', subtitle: [['3Speak', true], [' Ideas']],
+    })
+    expect((await cards.ideaText('')).headline).toBe('3Speak Ideas')
+  })
+
   it('an audio post: its title, a song or audio, and whose', async () => {
     expect(await cards.audioText('alice', 'Sunday Tune', true)).toMatchObject({
       headline: 'Sunday Tune', subtitle: [['Song', true], [' by '], ['@alice', true]],
@@ -173,6 +180,10 @@ describe('the card file', () => {
     expect(cards.cardVersion('short', 'alice/../../etc')).toBe('')
     expect(cards.validCardId('short', 'alice/snapasset')).toBe(true)
     expect(cards.validCardId('short', 'alice/Snap Asset')).toBe(false)
+    expect(cards.validCardId('idea', 'idea-sprouting-f04ad1')).toBe(true)
+    expect(cards.validCardId('idea', 'idea-../../etc')).toBe(false)
+    expect(cards.validCardId('idea', 'alice/snapasset')).toBe(false)
+    expect(cards.cardVersion('idea', 'idea-x/../y')).toBe('')
   })
 
   it('names an invite card by its code and keeps it under the inviter', async () => {
