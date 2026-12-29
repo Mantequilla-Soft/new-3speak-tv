@@ -29,6 +29,10 @@
 //   GET /api/og-card/post/<author>/<permlink>.jpg a text post: its first picture (square), title, whose
 //   GET /api/og-card/topic/<slug>.jpg             one of the video index's topics, its glyph in the frame
 //
+// And since 2026-12-29:
+//
+//   GET /api/og-card/idea/<idea id>.jpg           an idea short: its thumbnail (portrait), title, "3Speak Ideas"
+//
 // Files live in data/og-cards/<kind>/<id>.jpg (OG_CARD_DIR to move them):
 //   - communities: every Hive community is drawn by the weekly sync below; one
 //     that is new since then is drawn on its first request.
@@ -59,10 +63,10 @@ const W = 1200
 const H = 630
 const CARD_DIR = process.env.OG_CARD_DIR || path.join(__dirname, 'data', 'og-cards')
 const KINDS = new Set(['community', 'user', 'badge', 'tag', 'invite', 'stream', 'playlist', 'audio', 'podcast', 'episode', 'short',
-  'galaxy', 'wallet', 'sound', 'post', 'topic'])
+  'galaxy', 'wallet', 'sound', 'post', 'topic', 'idea'])
 // Kinds whose cards the weekly sync draws again (communities are listed from
 // Hive instead). A stream's room is gone once it ends, so its card is only
-// kept for STREAM_KEEP_MS; a tag or topic card never changes.
+// kept for STREAM_KEEP_MS; a tag, topic or idea card never changes.
 const REDRAWN = ['user', 'badge', 'invite', 'playlist', 'audio', 'short', 'galaxy', 'wallet', 'sound', 'post']
 // Kinds whose id is `<account>/<permlink>`, kept as <account>/<permlink>.jpg.
 const NESTED = new Set(['audio', 'short', 'post'])
@@ -93,6 +97,8 @@ const EPISODE_FILE_RE = /^[0-9a-f]{24}_[A-Za-z0-9_-]{16}$/
 const SOUND_ID_RE = /^(lib-[a-z0-9][a-z0-9-]{0,79}|short_[a-z][a-z0-9.-]{1,14}[a-z0-9]_[a-z0-9-]{1,255}|ext-[0-9a-f]{10})$/
 const MAX_FILE_ID = 200
 const POST_ID_RE = /^[a-z][a-z0-9.-]{2,15}\/[a-z0-9][a-z0-9-]{0,199}$/
+// An idea short (the checker's idea_shorts, src/lib/ideaShorts.js IDEA_ID_RE).
+const IDEA_ID_RE = /^idea-[a-z0-9-]{3,90}$/
 // The video index's topics (/topic/:slug), their English names (as og-lists.cjs
 // reads them) and a glyph each, in the spirit of the app's icons (src/lib/videoIndex.js).
 const INDEX_TOPICS = require('./index-topics.cjs')
@@ -165,6 +171,7 @@ function validId(kind, id) {
   if (kind === 'sound') return id.length <= MAX_FILE_ID && SOUND_ID_RE.test(id)
   if (kind === 'post') return POST_ID_RE.test(id)
   if (kind === 'topic') return INDEX_TOPICS.includes(id)
+  if (kind === 'idea') return IDEA_ID_RE.test(id)
   return false
 }
 
@@ -799,6 +806,11 @@ async function shortText(owner, title) {
   return { ...await drawnOr(title, `Short by @${owner}`), subtitle: fitSubtitle([['Short', true], [' by '], [`@${owner}`, true]]) }
 }
 
+/** What an idea short's card says: its title, "3Speak Ideas". Exported for the tests. */
+async function ideaText(title) {
+  return { ...await drawnOr(title, '3Speak Ideas'), subtitle: [['3Speak', true], [' Ideas']] }
+}
+
 /** What an audio post's card says. Exported for the tests. */
 async function audioText(author, title, isSong) {
   return { ...await drawnOr(title, `@${author}`), subtitle: [[isSong ? 'Song' : 'Audio', true], [' by '], [`@${author}`, true]] }
@@ -1062,6 +1074,14 @@ async function buildCard(kind, id, { checkerUrl, community } = {}) {
         avatar: thumb || await fetchAvatar(owner),
         shape: thumb ? 'portrait' : 'ring',
       })
+    }
+    case 'idea': {
+      // Only an idea the checker lists (published, not taken down).
+      const data = await checkerJson(checkerUrl, `/idea-shorts/${encodeURIComponent(id)}`)
+      const idea = data && data.idea
+      if (!idea || !idea.title) return null
+      const thumb = await fetchPicture(idea.thumbnailUrl || idea.posterUrl, { portrait: true })
+      return renderCard({ ...await ideaText(idea.title), avatar: thumb, shape: thumb ? 'portrait' : 'ring', initial: '💡' })
     }
     case 'podcast': {
       // 404 for a private feed or one nobody follows any more.
@@ -1461,6 +1481,7 @@ module.exports = {
   playlistText,
   audioText,
   shortText,
+  ideaText,
   podcastText,
   episodeText,
   accountPageText,
