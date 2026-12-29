@@ -4,6 +4,7 @@ import { Trans, useTranslation } from 'react-i18next';
 import { Icon } from '../v2/ui';
 import HiveAvatar from '../HiveAvatar/HiveAvatar';
 import { useAppStore } from '../../lib/store';
+import { useReminderOn } from '../../lib/homeReminders';
 import { useShareBounties, useSharerEarnings, fundedBy } from '../../lib/shareBountyApi';
 import { poolKey, pruneShareJoined, readShareJoined } from '../../lib/shareJoined';
 import { readHiddenPools, writeHiddenPools } from './shareStripHidden';
@@ -32,7 +33,7 @@ import './ShareEarnStrip.scss';
  */
 const poolId = (b) => String(b.id || `${b.author}/${b.permlink}`);
 
-export default function ShareEarnStrip() {
+function ShareEarnCard() {
   const { t } = useTranslation();
   const authenticated = useAppStore((s) => s.authenticated);
   const user = useAppStore((s) => s.user);
@@ -99,4 +100,11 @@ export default function ShareEarnStrip() {
       </div>
     </section>
   );
+}
+
+// Switched off in Settings (lib/homeReminders.js): nothing at all, and nothing
+// fetched for it either.
+export default function ShareEarnStrip() {
+  const on = useReminderOn('shareEarn');
+  return on ? <ShareEarnCard /> : null;
 }

@@ -169,6 +169,13 @@
     "pickTopic": "Chọn chủ đề",
     "allTopics": "Tất cả ý tưởng",
     "noneForTopic": "Hiện chưa có ý tưởng mới về {{topic}}",
-    "noneForMine": "Hiện chưa có ý tưởng mới phù hợp với sở thích của bạn"
+    "noneForMine": "Hiện chưa có ý tưởng mới phù hợp với sở thích của bạn",
+    "strip": {
+      "aria": "Ý tưởng trên 3Speak",
+      "text": "<b>Ý tưởng</b>: tìm cảm hứng từ các hướng dẫn theo sở thích của bạn",
+      "hide": "Ẩn",
+      "hideTitle": "Không hiện lại",
+      "action": "Thử ngay"
+    }
   }
 }

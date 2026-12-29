@@ -214,6 +214,10 @@
       "title": "Nascondi utenti in riscaldamento",
       "desc": "Esclude dai feed i nuovi utenti non ancora su Hive"
     },
+    "hideIdeas": {
+      "title": "Nascondi le idee nel feed Shorts",
+      "desc": "Restano nella scheda Idee"
+    },
     "privateMode": {
       "title": "Modalità privata",
       "desc": "Tieni il tuo paese fuori dalle statistiche dei creator. Non salviamo mai il tuo IP."
@@ -225,6 +229,34 @@
     "kidsSafe": {
       "title": "Solo video adatti ai bambini",
       "desc": "Ricerca, pagine degli argomenti e Video simili mostrano solo video valutati adatti ai bambini"
+    }
+  },
+  "reminders": {
+    "title": "Promemoria",
+    "note": "Le strisce in cima alla Home. «Nascondi» su una striscia aspetta qualcosa di nuovo; spenta qui, non torna più.",
+    "following": {
+      "title": "Novità dalle persone che segui",
+      "desc": "Video che non hai ancora visto"
+    },
+    "live": {
+      "title": "In diretta ora: persone che segui",
+      "desc": "Mentre qualcuno che segui è in diretta"
+    },
+    "continue": {
+      "title": "Continua a guardare",
+      "desc": "Video lasciati a metà"
+    },
+    "shareEarn": {
+      "title": "Condividi e guadagna",
+      "desc": "Video che ti pagano HBD se li condividi"
+    },
+    "challenge": {
+      "title": "Sfida Short",
+      "desc": "Il tema di questa settimana"
+    },
+    "premieres": {
+      "title": "Prossime prime visioni",
+      "desc": "Prime visioni di tutti i creator"
     }
   },
   "about": {

@@ -169,6 +169,13 @@
     "pickTopic": "トピックを選ぶ",
     "allTopics": "すべてのアイデア",
     "noneForTopic": "今は{{topic}}の新しいアイデアはありません",
-    "noneForMine": "今は興味に合った新しいアイデアはありません"
+    "noneForMine": "今は興味に合った新しいアイデアはありません",
+    "strip": {
+      "aria": "3Speak のアイデア",
+      "text": "<b>アイデア</b>：興味に合わせたハウツーからヒントを見つけよう",
+      "hide": "非表示",
+      "hideTitle": "今後表示しない",
+      "action": "試してみる"
+    }
   }
 }

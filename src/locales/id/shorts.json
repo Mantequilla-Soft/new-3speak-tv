@@ -169,6 +169,13 @@
     "pickTopic": "Pilih topik",
     "allTopics": "Semua ide",
     "noneForTopic": "Belum ada ide baru tentang {{topic}} saat ini",
-    "noneForMine": "Belum ada ide baru yang sesuai minatmu saat ini"
+    "noneForMine": "Belum ada ide baru yang sesuai minatmu saat ini",
+    "strip": {
+      "aria": "Ide di 3Speak",
+      "text": "<b>Ide</b>: dapatkan inspirasi dari panduan sesuai minatmu",
+      "hide": "Sembunyikan",
+      "hideTitle": "Jangan tampilkan lagi",
+      "action": "Coba"
+    }
   }
 }

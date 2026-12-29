@@ -34,7 +34,8 @@
     "tagMorePlaceholder": "Add more...",
     "creating": "Creating...",
     "createAndAdd": "Create & Add",
-    "failed": "Failed: {{error}}"
+    "failed": "Failed: {{error}}",
+    "ideasFull": "This playlist has no room for more ideas. Remove some first."
   },
   "view": {
     "pickImage": "Pick an image file",
@@ -147,5 +148,10 @@
       "own": "3Speak uploads",
       "none": "No episodes match these filters."
     }
+  },
+  "ideas": {
+    "removed": "Idea removed from the playlist",
+    "removeFailed": "Could not remove the idea: {{error}}",
+    "gone": "This idea is no longer available"
   }
 }

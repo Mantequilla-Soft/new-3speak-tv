@@ -214,6 +214,10 @@
       "title": "Warming-up-gebruikers verbergen",
       "desc": "Laat nieuwe gebruikers die nog niet op Hive zitten weg uit de feeds"
     },
+    "hideIdeas": {
+      "title": "Ideeën verbergen in de Shorts-feed",
+      "desc": "Ze blijven op het tabblad Ideeën staan"
+    },
     "privateMode": {
       "title": "Privémodus",
       "desc": "Houd je land buiten de statistieken van makers. We slaan je IP-adres nooit op."
@@ -225,6 +229,34 @@
     "kidsSafe": {
       "title": "Alleen kindvriendelijke video's",
       "desc": "Zoeken, onderwerppagina's en Meer zoals dit tonen alleen video's die als kindvriendelijk zijn beoordeeld"
+    }
+  },
+  "reminders": {
+    "title": "Herinneringen",
+    "note": "De balken bovenaan Home. \"Verbergen\" op een balk wacht op iets nieuws; hier uitgezet, blijft hij weg.",
+    "following": {
+      "title": "Nieuw van mensen die je volgt",
+      "desc": "Video's die je nog niet hebt gezien"
+    },
+    "live": {
+      "title": "Nu live van mensen die je volgt",
+      "desc": "Terwijl iemand die je volgt streamt"
+    },
+    "continue": {
+      "title": "Verder kijken",
+      "desc": "Video's die je halverwege stopte"
+    },
+    "shareEarn": {
+      "title": "Delen & verdienen",
+      "desc": "Video's die je HBD betalen voor delen"
+    },
+    "challenge": {
+      "title": "Shorts-challenge",
+      "desc": "Het thema van deze week"
+    },
+    "premieres": {
+      "title": "Komende premières",
+      "desc": "Premières van alle makers"
     }
   },
   "about": {

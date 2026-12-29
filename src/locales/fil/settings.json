@@ -214,6 +214,10 @@
       "title": "Itago ang mga warm-up user",
       "desc": "Hindi isinasama sa mga feed ang mga bagong user na wala pa sa Hive"
     },
+    "hideIdeas": {
+      "title": "Itago ang mga ideya sa Shorts feed",
+      "desc": "Makikita pa rin sila sa tab na Mga Ideya"
+    },
     "privateMode": {
       "title": "Private mode",
       "desc": "Huwag isama ang bansa mo sa stats ng mga creator. Hindi namin kailanman sine-save ang IP mo."
@@ -225,6 +229,34 @@
     "kidsSafe": {
       "title": "Mga video lang na ligtas para sa bata",
       "desc": "Sa search, mga pahina ng paksa at “Mga katulad nito”, mga video lang na ligtas para sa bata ang ipinapakita"
+    }
+  },
+  "reminders": {
+    "title": "Mga paalala",
+    "note": "Ang mga strip sa itaas ng Home. Ang \"Itago\" sa isang strip ay naghihintay ng bago; kapag pinatay dito, hindi na ito babalik.",
+    "following": {
+      "title": "Bago mula sa mga fina-follow mo",
+      "desc": "Mga video na hindi mo pa napapanood"
+    },
+    "live": {
+      "title": "Live ngayon mula sa mga fina-follow mo",
+      "desc": "Habang nag-i-stream ang isang fina-follow mo"
+    },
+    "continue": {
+      "title": "Ituloy ang panonood",
+      "desc": "Mga video na hindi mo natapos"
+    },
+    "shareEarn": {
+      "title": "Ibahagi at kumita",
+      "desc": "Mga video na nagbabayad sa iyo ng HBD sa pag-share"
+    },
+    "challenge": {
+      "title": "Shorts challenge",
+      "desc": "Ang tema ngayong linggo"
+    },
+    "premieres": {
+      "title": "Mga paparating na premiere",
+      "desc": "Mga premiere mula sa lahat ng creator"
     }
   },
   "about": {

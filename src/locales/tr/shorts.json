@@ -173,6 +173,13 @@
     "pickTopic": "Bir konu seç",
     "allTopics": "Tüm fikirler",
     "noneForTopic": "Şu anda {{topic}} hakkında yeni fikir yok",
-    "noneForMine": "Şu an ilgi alanlarına uyan yeni fikir yok"
+    "noneForMine": "Şu an ilgi alanlarına uyan yeni fikir yok",
+    "strip": {
+      "aria": "3Speak'te Fikirler",
+      "text": "<b>Fikirler</b>: ilgi alanlarına göre nasıl yapılır videolarıyla ilham al",
+      "hide": "Gizle",
+      "hideTitle": "Bir daha gösterme",
+      "action": "Dene"
+    }
   }
 }

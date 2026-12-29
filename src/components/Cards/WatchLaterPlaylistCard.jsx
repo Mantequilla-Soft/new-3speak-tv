@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { Icon } from '../v2/Icon';
+import { ideasOfPlaylist } from '../../lib/playlistIdeas';
 import './PlaylistCard.scss';
 import { useTranslation } from 'react-i18next';
 
 function WatchLaterPlaylistCard({ playlist }) {
   const { t } = useTranslation();
-  const count = playlist?.items?.length || 0;
+  // Saved ideas count too (lib/playlistIdeas.js).
+  const count = (playlist?.items?.length || 0) + ideasOfPlaylist(playlist).length;
 
   return (
     <div className="watch-later-playlist-card-container">

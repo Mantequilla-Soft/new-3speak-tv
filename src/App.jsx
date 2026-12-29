@@ -30,7 +30,8 @@ import ScrollToTop from "./components/ScrollToTop";
 import RouteErrorBoundary from "./components/RouteErrorBoundary";
 import BlacklistGate from "./components/BlacklistGate/BlacklistGate";
 import lazyRoute from "./utils/lazyRoute";
-import { parseHivePath, profilePath, watchPath, lowercaseAccountPath } from "./utils/urls";
+import { parseHivePath, profilePath, watchPath, lowercaseAccountPath, bareAccountName } from "./utils/urls";
+import BareAccountRedirect from "./components/BareAccountRedirect";
 import { ensure3SpeakStatus, getCachedPost } from "./utils/threeSpeakDetection";
 import { fetchPlaySource } from "./lib/videoData";
 import { useQueryClient } from "@tanstack/react-query";
@@ -204,7 +205,7 @@ import useCardSize from "./hooks/useCardSize";
 import useHoverPeek from "./hooks/useHoverPeek";
 import MountWhenOpened, { LazyBoundary } from "./components/common/LazyMount";
 import { FeedTabRedirect, TrendRoute, NewRoute } from "./components/FeedTabRedirect";
-import { CurationRedirect, BadgeAliasRedirect, LinksAliasRedirect } from "./components/AliasRedirects";
+import { CurationRedirect, BadgeAliasRedirect, LinksAliasRedirect, IdeasRedirect } from "./components/AliasRedirects";
 
 // Kept out of the first download so the home page draws as early as it can.
 // Dialogs load when first opened (MountWhenOpened); the rest are always on the
@@ -248,7 +249,11 @@ const HiveLinkRedirect = () => {
     return <Navigate to={`${lowered}${location.search}${location.hash}`} state={location.state} replace />;
   }
   const hit = parseHivePath(location.pathname);
-  if (!hit) return <NotFound />;
+  if (!hit) {
+    // /tibfox, typed without the @: that profile when the account exists.
+    const name = bareAccountName(location.pathname);
+    return name ? <BareAccountRedirect name={name} /> : <NotFound />;
+  }
   if (hit.kind === 'shorts') {
     return <Navigate to={profilePath(hit.user, 'tab=shorts')} replace />;
   }
@@ -986,6 +991,8 @@ function App() {
               <Route path="/imprint" element={<Legal />} />
               <Route path="/shorts/stories" element={<ShortsStoryFeed />} />
               <Route path="/shorts" element={<Short />} />
+              {/* The Ideas tab of the Shorts feed under an address of its own. */}
+              <Route path="/ideas" element={<IdeasRedirect />} />
               <Route
                 path="/community/:communityName"
                 element={<CommunityPage />}

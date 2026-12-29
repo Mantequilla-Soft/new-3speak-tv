@@ -214,6 +214,10 @@
       "title": "Ukryj użytkowników na rozgrzewce",
       "desc": "Pomija w kanałach nowych użytkowników, którzy nie są jeszcze na Hive"
     },
+    "hideIdeas": {
+      "title": "Ukryj pomysły w kanale Shorts",
+      "desc": "Nadal są na karcie Pomysły"
+    },
     "privateMode": {
       "title": "Tryb prywatny",
       "desc": "Nie pokazuj swojego kraju w statystykach twórców. Nigdy nie przechowujemy twojego IP."
@@ -225,6 +229,34 @@
     "kidsSafe": {
       "title": "Tylko filmy bezpieczne dla dzieci",
       "desc": "Wyszukiwanie, strony tematów i Więcej podobnych pokazują tylko filmy oznaczone jako bezpieczne dla dzieci"
+    }
+  },
+  "reminders": {
+    "title": "Przypomnienia",
+    "note": "Paski na górze strony głównej. „Ukryj” na pasku czeka na coś nowego; wyłączony tutaj, już nie wróci.",
+    "following": {
+      "title": "Nowości od obserwowanych osób",
+      "desc": "Filmy, których jeszcze nie obejrzano"
+    },
+    "live": {
+      "title": "Teraz na żywo: osoby, które obserwujesz",
+      "desc": "Gdy ktoś, kogo obserwujesz, nadaje na żywo"
+    },
+    "continue": {
+      "title": "Oglądaj dalej",
+      "desc": "Filmy przerwane w połowie"
+    },
+    "shareEarn": {
+      "title": "Udostępniaj i zarabiaj",
+      "desc": "Filmy, które płacą HBD za udostępnianie"
+    },
+    "challenge": {
+      "title": "Wyzwanie Shorts",
+      "desc": "Temat tego tygodnia"
+    },
+    "premieres": {
+      "title": "Nadchodzące premiery",
+      "desc": "Premiery od wszystkich twórców"
     }
   },
   "about": {

@@ -36,7 +36,8 @@
     "tagMorePlaceholder": "Ajouter...",
     "creating": "Création...",
     "createAndAdd": "Créer et ajouter",
-    "failed": "Échec : {{error}}"
+    "failed": "Échec : {{error}}",
+    "ideasFull": "Cette playlist n'a plus de place pour d'autres idées. Retirez-en d'abord quelques-unes."
   },
   "view": {
     "pickImage": "Choisissez un fichier image",
@@ -154,5 +155,10 @@
       "own": "Mises en ligne 3Speak",
       "none": "Aucun épisode ne correspond à ces filtres."
     }
+  },
+  "ideas": {
+    "removed": "Idée retirée de la playlist",
+    "removeFailed": "Impossible de retirer l'idée : {{error}}",
+    "gone": "Cette idée n'est plus disponible"
   }
 }

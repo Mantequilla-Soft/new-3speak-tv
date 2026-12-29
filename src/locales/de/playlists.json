@@ -34,7 +34,8 @@
     "tagMorePlaceholder": "Weitere hinzufügen...",
     "creating": "Wird erstellt...",
     "createAndAdd": "Erstellen & hinzufügen",
-    "failed": "Fehlgeschlagen: {{error}}"
+    "failed": "Fehlgeschlagen: {{error}}",
+    "ideasFull": "In dieser Playlist ist kein Platz für weitere Ideen. Entferne zuerst ein paar."
   },
   "view": {
     "pickImage": "Wähle eine Bilddatei",
@@ -147,5 +148,10 @@
       "own": "3Speak-Uploads",
       "none": "Keine Folgen passen zu diesen Filtern."
     }
+  },
+  "ideas": {
+    "removed": "Idee aus der Playlist entfernt",
+    "removeFailed": "Die Idee konnte nicht entfernt werden: {{error}}",
+    "gone": "Diese Idee ist nicht mehr verfügbar"
   }
 }

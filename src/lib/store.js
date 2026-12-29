@@ -131,6 +131,20 @@ export const useAppStore = create(
       // before this existed simply has no value and gets the default.
       hideWarmup: false,
       setHideWarmup: (val) => a[0]({ hideWarmup: !!(typeof val === 'function' ? val(a[1]().hideWarmup) : val) }),
+      // Leave idea shorts out of the regular Shorts feed (Discover, My interests);
+      // the Ideas tab and a shared ?idea= link still play them (lib/ideaShorts
+      // mixIdeasInFeed). Default OFF, so no store migration (owner 2026-12-29).
+      hideIdeasInFeed: false,
+      setHideIdeasInFeed: (val) => a[0]({ hideIdeasInFeed: !!(typeof val === 'function' ? val(a[1]().hideIdeasInFeed) : val) }),
+      // The reminder strips on Home (lib/homeReminders.js) switched off in
+      // Settings, as { following: true, ... }. Absent = on, so the default is an
+      // empty map and no store migration is needed.
+      remindersOff: {},
+      setReminderOn: (key, on) => {
+        const next = { ...(a[1]().remindersOff || {}) };
+        if (on) delete next[key]; else next[key] = true;
+        a[0]({ remindersOff: next });
+      },
       // Private mode: suppresses the COUNTRY on this viewer's watch sessions.
       //
       // It is no longer about the IP. As of 2026-07-14 no viewer IP is stored for
@@ -194,6 +208,8 @@ export const useAppStore = create(
         followFeedSort: state.followFeedSort,
         hideAi: state.hideAi,
         hideWarmup: state.hideWarmup,
+        hideIdeasInFeed: state.hideIdeasInFeed,
+        remindersOff: state.remindersOff,
         privateMode: state.privateMode,
       }),
     }

@@ -27,6 +27,8 @@ import PlaylistFollowButton from '../components/Podcasts/PlaylistFollowButton';
 import PlaylistEpisodeTile from '../components/Podcasts/PlaylistEpisodeTile';
 import PlaylistFeedsModal from '../components/Podcasts/PlaylistFeedsModal';
 import PlaylistMergedList from '../components/Podcasts/PlaylistMergedList';
+import PlaylistIdeas from '../components/PlaylistIdeas/PlaylistIdeas';
+import { playlistIdeasOf } from '../lib/playlistIdeas';
 import { PODCAST_PLACEHOLDER, artUrl, episodeToTrack, podcastPath } from '../lib/podcasts';
 import { playlistFeedsOf, usePlaylistBundle, mergeByDate, OWN_ITEMS } from '../lib/playlistFeeds';
 import { fixVideoThumbnail, fallbackImg, squareCover } from '../utils/fixThumbnails';
@@ -257,6 +259,9 @@ function PlaylistView() {
     } catch { return {}; }
   }, [playlist]);
   const playlistTags = useMemo(() => playlistJsonMeta.tags || [], [playlistJsonMeta]);
+  // Idea shorts saved in it (lib/playlistIdeas.js): their own section above the list.
+  const ideaIds = useMemo(() => (isHiddenFromViewer ? [] : playlistIdeasOf(playlistJsonMeta)), [playlistJsonMeta, isHiddenFromViewer]);
+  const hasIdeas = ideaIds.length > 0;
   // A series (lib/series.js): its parts in order, "Part 1" first; the owner adds parts.
   const series = isSeries(playlist);
   const [addingParts, setAddingParts] = useState(false);
@@ -304,9 +309,10 @@ function PlaylistView() {
   // only lists audio, so a video in it (nothing stops one being added) brings
   // back the plain list, where everything shows.
   // Outside shows are audio too: with some in it, an all-audio playlist is a show.
-  const isAudioShow = listedVideos.length > 0
+  // Ideas are videos: with some saved, it is a plain playlist.
+  const isAudioShow = !hasIdeas && (listedVideos.length > 0
     ? (playlistType === 'audio' || hasFeeds) && listedVideos.every((v) => v.isAudio && v.audioDoc)
-    : hasFeeds || (videosLoading && playlistType === 'audio');
+    : hasFeeds || (videosLoading && playlistType === 'audio'));
   const showCover = playlist?.thumbnail || listedVideos.find((v) => v.audioDoc?.thumbnail_url)?.audioDoc.thumbnail_url || '';
   const outsideArt = outsideFeeds.find((f) => f.art)?.art;
   const headerCover = showCover ? squareCover(showCover) : outsideArt ? artUrl(outsideArt, 512) : PODCAST_PLACEHOLDER;
@@ -764,7 +770,8 @@ function PlaylistView() {
       {hasFeeds && !reorderMode ? mergedList : videosLoading ? (
         <PvRowsSkeleton label={t('common.status.loading')} />
       ) : displayVideos.length === 0 ? (
-        <EmptyState icon="playlist_play" title={dateFilter !== 'all' ? t('playlists.view.emptyPeriod') : t('playlists.view.empty')} className="pv-empty" />
+        // Only ideas in it: their section says enough.
+        hasIdeas && dateFilter === 'all' ? null : <EmptyState icon="playlist_play" title={dateFilter !== 'all' ? t('playlists.view.emptyPeriod') : t('playlists.view.empty')} className="pv-empty" />
       ) : reorderMode ? (
         /* Reorder: rows with a grip, dragged into place */
         <div className="video-list">
@@ -1048,7 +1055,7 @@ function PlaylistView() {
             ) : null}
             <Icon name="playlist_play" size={48} className="pv-cover-icon" />
             <span className="v2-media-pill is-br pv-cover-count">
-              <span>{t('playlists.view.items', { count: listedVideos.length })}</span>
+              <span>{t('playlists.view.items', { count: listedVideos.length + ideaIds.length })}</span>
               {totalDuration ? <span> · {totalDuration}</span> : null}
             </span>
           </div>
@@ -1167,6 +1174,7 @@ function PlaylistView() {
             {isOwner ? <div className="owner-actions">{ownerButtons}</div> : null}
           </div>
           {saveBar}
+          {!reorderMode && hasIdeas && <PlaylistIdeas playlistId={playlistId} ideaIds={ideaIds} isOwner={!!isOwner} />}
           {videoList}
         </section>
       </div>

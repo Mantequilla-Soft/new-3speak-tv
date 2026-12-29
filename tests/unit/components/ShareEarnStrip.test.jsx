@@ -27,7 +27,7 @@ beforeEach(() => {
   m.enabledArg = []
   m.earnings = {}
   m.list = listOf([pool('a'), pool('b', 'bob')])
-  useAppStore.setState({ authenticated: true, user: 'fan' })
+  useAppStore.setState({ authenticated: true, user: 'fan', remindersOff: {} })
 })
 
 describe('ShareEarnStrip', () => {
@@ -36,6 +36,13 @@ describe('ShareEarnStrip', () => {
     expect(container.querySelector('.nff-summary b')).toHaveTextContent('2 videos')
     expect(container.querySelector('.nff-summary')).toHaveTextContent('2 videos pay HBD when you share them')
     expect(screen.getByRole('link', { name: 'See all' })).toHaveAttribute('href', '/share-earn')
+  })
+
+  it('switched off in Settings: nothing, and the list is not even loaded', () => {
+    useAppStore.setState({ remindersOff: { shareEarn: true } })
+    const { container } = renderWithProviders(<ShareEarnStrip />)
+    expect(card(container)).toBeNull()
+    expect(m.enabledArg).toEqual([])
   })
 
   it('uses the singular for one pool', () => {

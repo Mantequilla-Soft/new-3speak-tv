@@ -18,6 +18,30 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.349',
+    category: 'settings',
+    date: '2026-12-29',
+    summary: 'Each strip at the top of Home, like Continue watching or Premieres coming up, can now be switched off in Settings, on the Feed tab.',
+  },
+  {
+    version: '2.0.348',
+    category: 'playlists',
+    date: '2026-12-28',
+    summary: 'Idea shorts have a Save button now: keep the ones you like in your playlists, where they show in their own Ideas row.',
+  },
+  {
+    version: '2.0.347',
+    category: 'profile',
+    date: '2026-12-28',
+    summary: 'Typing a username without the @, like 3speak.tv/tibfox, now takes you straight to that profile.',
+  },
+  {
+    version: '2.0.346',
+    category: 'shorts',
+    date: '2026-12-28',
+    summary: '3speak.tv/ideas now opens the Shorts feed right on its Ideas tab, and a shared /ideas link gets its own preview picture.',
+  },
+  {
     version: '2.0.340',
     category: 'watch',
     date: '2026-12-28',

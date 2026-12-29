@@ -35,6 +35,7 @@ import './SettingsModal.scss';
 import useCardSize, { useIsCardSizeMobile } from '../../hooks/useCardSize';
 import { useDataSaver } from '../../lib/dataSaver';
 import { settingsTab } from '../../lib/settingsLinks';
+import { HOME_REMINDERS } from '../../lib/homeReminders';
 
 // Every toast from this module is headed "Settings"; the message becomes the
 // line under it. See utils/toast.js.
@@ -568,6 +569,37 @@ const KIND_GROUPS = [
   { labelKey: 'settings.notifications.groups.aboutYou', kinds: ['chat', 'replies', 'mentions', 'follows', 'votes', 'reblogs'] },
 ];
 
+// The reminder strips at the top of Home, one switch each (owner 2026-12-29),
+// lib/homeReminders.js. "Hide" on a strip only waits for something new; off here
+// keeps it away. Signed out: only the strips everyone sees. No recap switch.
+function RemindersSection({ signedIn }) {
+  const { t } = useTranslation();
+  const remindersOff = useAppStore((s) => s.remindersOff);
+  const setReminderOn = useAppStore((s) => s.setReminderOn);
+  const text = {
+    following: [t('settings.reminders.following.title'), t('settings.reminders.following.desc')],
+    live: [t('settings.reminders.live.title'), t('settings.reminders.live.desc')],
+    continue: [t('settings.reminders.continue.title'), t('settings.reminders.continue.desc')],
+    shareEarn: [t('settings.reminders.shareEarn.title'), t('settings.reminders.shareEarn.desc')],
+    challenge: [t('settings.reminders.challenge.title'), t('settings.reminders.challenge.desc')],
+    premieres: [t('settings.reminders.premieres.title'), t('settings.reminders.premieres.desc')],
+  };
+  return (
+    <Section title={t('settings.reminders.title')} className="settings-reminders">
+      <p className="settings-note">{t('settings.reminders.note')}</p>
+      {HOME_REMINDERS.filter((r) => signedIn || !r.signedIn).map(({ key }) => (
+        <Row
+          key={key}
+          title={text[key][0]}
+          desc={text[key][1]}
+          checked={!(remindersOff && remindersOff[key])}
+          onChange={(v) => setReminderOn(key, v)}
+        />
+      ))}
+    </Section>
+  );
+}
+
 function NotificationsSection() {
   const { t } = useTranslation();
   const user = useAppStore((s) => s.user);
@@ -731,7 +763,7 @@ const DROPDOWN_WIDTH = 600;
 // /settings/<tab> does (lib/settingsLinks.js). Old tab names still resolve.
 export default function SettingsModal({ isOpen, onClose, dropdown = null, leaving = false, hoverProps, typingProps, initialTab = null }) {
   const { t } = useTranslation();
-  const { theme, showNsfw, setShowNsfw, toggleTheme, homeCardSize, setHomeCardSize, previewEnabled, setPreviewEnabled, shortsCommentBar, setShortsCommentBar, resumeLastPage, setResumeLastPage, inlineShorts, setInlineShorts, hideWatched, setHideWatched, hideAi, setHideAi, hideWarmup, setHideWarmup, privateMode, setPrivateMode, heroPreviewEnabled, setHeroPreviewEnabled, setDataSaver, searchHideSensitive, setSearchHideSensitive, searchKidsSafe, setSearchKidsSafe } = useAppStore();
+  const { theme, showNsfw, setShowNsfw, toggleTheme, homeCardSize, setHomeCardSize, previewEnabled, setPreviewEnabled, shortsCommentBar, setShortsCommentBar, resumeLastPage, setResumeLastPage, inlineShorts, setInlineShorts, hideWatched, setHideWatched, hideAi, setHideAi, hideWarmup, setHideWarmup, hideIdeasInFeed, setHideIdeasInFeed, privateMode, setPrivateMode, heroPreviewEnabled, setHeroPreviewEnabled, setDataSaver, searchHideSensitive, setSearchHideSensitive, searchKidsSafe, setSearchKidsSafe } = useAppStore();
   // On by choice, or by itself on a data-saving connection (lib/dataSaver.js).
   const dataSaver = useDataSaver();
   const cardSize = useCardSize();
@@ -952,7 +984,8 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
     ),
     feed: (
       <>
-        {/* Order (owner 2026-11-12): feed, shorts (phone only), interests. */}
+        {/* Order (owner 2026-11-12): feed, reminders (2026-12-29), shorts (phone
+            only), interests. */}
         <Section tone="cyan" title={t('settings.contentTabs.feed')}>
           <Row
             tone="cyan"
@@ -999,6 +1032,14 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
             checked={!!hideWarmup}
             onChange={(v) => setHideWarmup(v)}
           />
+          {/* Idea shorts out of Discover and My interests; the Ideas tab keeps them. */}
+          <Row
+            tone="cyan"
+            title={t('settings.feed.hideIdeas.title')}
+            desc={t('settings.feed.hideIdeas.desc')}
+            checked={!!hideIdeasInFeed}
+            onChange={(v) => setHideIdeasInFeed(v)}
+          />
           <Row
             tone="cyan"
             title={t('settings.feed.privateMode.title')}
@@ -1014,6 +1055,7 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
             onChange={(v) => setInlineShorts(v)}
           />
         </Section>
+        <RemindersSection signedIn={!!settingsUser} />
         {/* The Shorts card is only the comment bar now (owner 2026-11-16: "Open Shorts
             on start" is gone, Shorts in the feeds moved to Feed), and that bar is
             only rendered under 768px, so the card shows on a phone only. */}

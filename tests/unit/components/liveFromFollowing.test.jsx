@@ -18,7 +18,7 @@ const live = (author, roomName, title) => ({ _liveStream: true, author, roomName
 beforeEach(() => {
   h.streams = []
   h.levels = {}
-  useAppStore.setState({ authenticated: true, user: 'fan' })
+  useAppStore.setState({ authenticated: true, user: 'fan', remindersOff: {} })
 })
 
 describe('Live now from people you follow', () => {
@@ -33,6 +33,13 @@ describe('Live now from people you follow', () => {
     expect(screen.getByText('2 people you follow are live now')).toBeInTheDocument()
     const links = screen.getAllByRole('link')
     expect(links.map((a) => a.getAttribute('href'))).toEqual(['/watch/room-1', '/watch/q'])
+  })
+
+  it('switched off in Settings: nothing, even with someone live', () => {
+    h.streams = [live('badadib', 'room-1', 'Building in public')]
+    useAppStore.setState({ remindersOff: { live: true } })
+    const { container } = renderWithProviders(<LiveFromFollowing />)
+    expect(container.querySelector('.live-from-following')).toBeNull()
   })
 
   it('leaves out creators set to Off', () => {

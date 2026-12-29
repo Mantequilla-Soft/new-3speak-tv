@@ -96,6 +96,22 @@ describe('mixIdeas', () => {
   })
 })
 
+describe('mixIdeasInFeed', () => {
+  it('mixes ideas into the regular feed by default', () => {
+    expect(m.mixIdeasInFeed()).toBe(true)
+    expect(m.mixIdeasInFeed({ feedUser: null, storiesMode: false, hideIdeasInFeed: false })).toBe(true)
+  })
+
+  it('never on one creator\'s shorts or in Stories', () => {
+    expect(m.mixIdeasInFeed({ feedUser: 'badadib' })).toBe(false)
+    expect(m.mixIdeasInFeed({ storiesMode: true })).toBe(false)
+  })
+
+  it('not when "Hide ideas in the Shorts feed" is on', () => {
+    expect(m.mixIdeasInFeed({ hideIdeasInFeed: true })).toBe(false)
+  })
+})
+
 describe('seen on this device', () => {
   it('remembers ids once, newest last, and caps the list', async () => {
     await m.markIdeaSeen(null, 'idea-a-111')

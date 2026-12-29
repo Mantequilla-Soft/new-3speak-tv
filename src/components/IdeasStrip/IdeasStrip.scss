@@ -1,0 +1,25 @@
+@use "../../styles/v2" as v2;
+
+// The Ideas strip on Home: the follow strip's cyan (NewFromFollowing.scss), with
+// a lightbulb in a cyan circle where the others show avatars, like the
+// challenge strip's trophy.
+.new-from-following.ideas-strip {
+  .ideas-strip__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--cyan) 18%, var(--surface));
+    color: var(--cyan);
+
+    @include v2.mobile { width: 32px; height: 32px; }
+  }
+
+  .ideas-strip__action {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+}

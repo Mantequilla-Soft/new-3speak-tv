@@ -181,6 +181,13 @@
     "pickTopic": "Wybierz temat",
     "allTopics": "Wszystkie pomysły",
     "noneForTopic": "Na razie brak nowych pomysłów w temacie: {{topic}}",
-    "noneForMine": "Na razie brak nowych pomysłów pasujących do twoich zainteresowań"
+    "noneForMine": "Na razie brak nowych pomysłów pasujących do twoich zainteresowań",
+    "strip": {
+      "aria": "Pomysły na 3Speak",
+      "text": "<b>Pomysły</b>: zainspiruj się poradnikami dopasowanymi do twoich zainteresowań",
+      "hide": "Ukryj",
+      "hideTitle": "Nie pokazuj więcej",
+      "action": "Wypróbuj"
+    }
   }
 }

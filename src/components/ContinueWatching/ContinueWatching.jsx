@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../../lib/store';
+import { useReminderOn } from '../../lib/homeReminders';
 import { fetchContinueWatching, hideFromContinueWatching } from '../../lib/continueWatching';
 import { fixVideoThumbnail } from '../../utils/fixThumbnails';
 import { formatRelativeDate } from '../../utils/dateFilters';
@@ -79,7 +80,7 @@ function ContinueCard({ video, onRemove }) {
   );
 }
 
-export default function ContinueWatching() {
+function ContinueWatchingStrip() {
   const { t } = useTranslation();
   const authenticated = useAppStore((s) => s.authenticated);
   const user = useAppStore((s) => s.user);
@@ -219,4 +220,11 @@ export default function ContinueWatching() {
       )}
     </section>
   );
+}
+
+// Switched off in Settings (lib/homeReminders.js): nothing at all, and nothing
+// fetched for it either.
+export default function ContinueWatching() {
+  const on = useReminderOn('continue');
+  return on ? <ContinueWatchingStrip /> : null;
 }

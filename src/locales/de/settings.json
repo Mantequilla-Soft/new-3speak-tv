@@ -214,6 +214,10 @@
       "title": "Warm-up-Nutzer ausblenden",
       "desc": "Neue Nutzer, die noch nicht auf Hive sind, erscheinen nicht in den Feeds"
     },
+    "hideIdeas": {
+      "title": "Ideen im Shorts-Feed ausblenden",
+      "desc": "Auf dem Tab Ideen bleiben sie zu sehen"
+    },
     "privateMode": {
       "title": "Privater Modus",
       "desc": "Dein Land aus den Statistiken der Creator heraushalten. Wir speichern deine IP-Adresse nie."
@@ -225,6 +229,34 @@
     "kidsSafe": {
       "title": "Nur kindgerechte Videos",
       "desc": "Suche, Themenseiten und Mehr davon zeigen nur Videos, die als kindgerecht eingestuft sind"
+    }
+  },
+  "reminders": {
+    "title": "Erinnerungen",
+    "note": "Die Leisten oben auf der Startseite. „Ausblenden“ an einer Leiste wartet auf etwas Neues; hier ausgeschaltet, bleibt sie weg.",
+    "following": {
+      "title": "Neues von Leuten, denen du folgst",
+      "desc": "Videos, die du noch nicht gesehen hast"
+    },
+    "live": {
+      "title": "Jetzt live von Leuten, denen du folgst",
+      "desc": "Während jemand, dem du folgst, streamt"
+    },
+    "continue": {
+      "title": "Weiterschauen",
+      "desc": "Videos, die du mittendrin verlassen hast"
+    },
+    "shareEarn": {
+      "title": "Teilen & verdienen",
+      "desc": "Videos, die dir fürs Teilen HBD zahlen"
+    },
+    "challenge": {
+      "title": "Shorts-Challenge",
+      "desc": "Das Thema dieser Woche"
+    },
+    "premieres": {
+      "title": "Kommende Premieren",
+      "desc": "Premieren von allen Creatorn"
     }
   },
   "about": {

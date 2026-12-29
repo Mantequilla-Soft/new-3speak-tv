@@ -7,6 +7,7 @@ import { watchPath } from '../../utils/urls';
 import { Icon, StatusPill } from '../v2/ui';
 import { splitCountdown } from './PremiereCountdown';
 import { premiereId, readHiddenPremieres, writeHiddenPremieres } from './premieresHidden';
+import { useReminderOn } from '../../lib/homeReminders';
 import '../NewFromFollowing/NewFromFollowing.scss';
 import '../ContinueWatching/ContinueWatching.scss';
 import './Premiere.scss';
@@ -91,7 +92,7 @@ export default function UpcomingPremieres({ owner = null }) {
  * browser, and leaves them out; the strip comes back as soon as a premiere it
  * has not seen is announced, showing only the new ones.
  */
-export function UpcomingPremieresStrip() {
+function PremieresStrip() {
   const { t } = useTranslation();
   const { list: all, skew } = usePremieres(null);
   const [hidden, setHidden] = useState(readHiddenPremieres);
@@ -184,4 +185,11 @@ export function UpcomingPremieresStrip() {
       )}
     </section>
   );
+}
+
+// Switched off in Settings (lib/homeReminders.js): nothing at all, and nothing
+// fetched for it either. The premieres row on a channel has no switch.
+export function UpcomingPremieresStrip() {
+  const on = useReminderOn('premieres');
+  return on ? <PremieresStrip /> : null;
 }

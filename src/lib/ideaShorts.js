@@ -108,6 +108,16 @@ export async function markIdeaSeen(user, id, { sync = false } = {}) {
   } catch { /* the device list already has it */ }
 }
 
+/**
+ * Whether ideas are mixed into a Shorts feed at all: never on one creator's
+ * shorts or in Stories, and not when the viewer switched "Hide ideas in the
+ * Shorts feed" on (Settings, Feed; owner 2026-12-29). The Ideas tab and a shared
+ * ?idea= link are not affected by that switch.
+ */
+export function mixIdeasInFeed({ feedUser = null, storiesMode = false, hideIdeasInFeed = false } = {}) {
+  return !feedUser && !storiesMode && !hideIdeasInFeed;
+}
+
 /** A few live ideas to mix into the regular feed, interest matches first, not seen here yet. */
 export async function fetchIdeasToMix({ interests = [], limit = 8 } = {}) {
   const q = new URLSearchParams({ limit: String(Math.min(30, limit + 12)) });

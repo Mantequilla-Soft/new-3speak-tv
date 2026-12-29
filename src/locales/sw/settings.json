@@ -214,6 +214,10 @@
       "title": "Ficha watumiaji walio kwenye maandalizi",
       "desc": "Watumiaji wapya ambao bado hawako kwenye Hive hawaonekani kwenye milisho"
     },
+    "hideIdeas": {
+      "title": "Ficha mawazo kwenye mlisho wa Shorts",
+      "desc": "Bado yataonekana kwenye kichupo cha Mawazo"
+    },
     "privateMode": {
       "title": "Hali ya faragha",
       "desc": "Usiweke nchi yako kwenye takwimu za watayarishaji. Hatuhifadhi kamwe IP yako."
@@ -225,6 +229,34 @@
     "kidsSafe": {
       "title": "Video salama kwa watoto pekee",
       "desc": "Utafutaji, kurasa za mada na “Video kama hii” zinaonyesha tu video zilizokadiriwa kuwa salama kwa watoto"
+    }
+  },
+  "reminders": {
+    "title": "Vikumbusho",
+    "note": "Vipande vilivyo juu ya Nyumbani. \"Ficha\" kwenye kipande husubiri kitu kipya; ukikizima hapa, hakirudi tena.",
+    "following": {
+      "title": "Mpya kutoka kwa watu unaowafuata",
+      "desc": "Video ambazo bado hujatazama"
+    },
+    "live": {
+      "title": "Mubashara sasa kutoka kwa watu unaowafuata",
+      "desc": "Wakati mtu unayemfuata anatiririsha"
+    },
+    "continue": {
+      "title": "Endelea kutazama",
+      "desc": "Video ulizosimamisha katikati"
+    },
+    "shareEarn": {
+      "title": "Shiriki upate",
+      "desc": "Video zinazokulipa HBD kwa kuzishiriki"
+    },
+    "challenge": {
+      "title": "Changamoto ya Shorts",
+      "desc": "Mada ya wiki hii"
+    },
+    "premieres": {
+      "title": "Maonyesho ya kwanza yajayo",
+      "desc": "Maonyesho ya kwanza ya watayarishaji wote"
     }
   },
   "about": {
