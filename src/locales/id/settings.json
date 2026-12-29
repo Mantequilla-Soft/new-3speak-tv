@@ -214,6 +214,10 @@
       "title": "Sembunyikan pengguna pemanasan",
       "desc": "Pengguna baru yang belum ada di Hive tidak muncul di feed"
     },
+    "hideIdeas": {
+      "title": "Sembunyikan ide di feed Shorts",
+      "desc": "Tetap muncul di tab Ide"
+    },
     "privateMode": {
       "title": "Mode privat",
       "desc": "Jangan sertakan negaramu dalam statistik kreator. Kami tidak pernah menyimpan IP-mu."

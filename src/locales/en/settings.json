@@ -214,6 +214,10 @@
       "title": "Hide warm-up users",
       "desc": "Leaves new users who are not on Hive yet out of the feeds"
     },
+    "hideIdeas": {
+      "title": "Hide ideas in the Shorts feed",
+      "desc": "They still show on the Ideas tab"
+    },
     "privateMode": {
       "title": "Private mode",
       "desc": "Keep your country out of creators' stats. We never store your IP."

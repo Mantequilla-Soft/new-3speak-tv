@@ -214,6 +214,10 @@
       "title": "Warming-up-gebruikers verbergen",
       "desc": "Laat nieuwe gebruikers die nog niet op Hive zitten weg uit de feeds"
     },
+    "hideIdeas": {
+      "title": "Ideeën verbergen in de Shorts-feed",
+      "desc": "Ze blijven op het tabblad Ideeën staan"
+    },
     "privateMode": {
       "title": "Privémodus",
       "desc": "Houd je land buiten de statistieken van makers. We slaan je IP-adres nooit op."

@@ -214,6 +214,10 @@
       "title": "Isınmadaki kullanıcıları gizle",
       "desc": "Henüz Hive'da olmayan yeni kullanıcıları akışlarda göstermez"
     },
+    "hideIdeas": {
+      "title": "Shorts akışında fikirleri gizle",
+      "desc": "Fikirler sekmesinde görünmeye devam eder"
+    },
     "privateMode": {
       "title": "Gizli mod",
       "desc": "Ülkeni içerik üreticilerinin istatistiklerinin dışında tut. IP adresini asla saklamayız."

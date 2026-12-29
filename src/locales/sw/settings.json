@@ -214,6 +214,10 @@
       "title": "Ficha watumiaji walio kwenye maandalizi",
       "desc": "Watumiaji wapya ambao bado hawako kwenye Hive hawaonekani kwenye milisho"
     },
+    "hideIdeas": {
+      "title": "Ficha mawazo kwenye mlisho wa Shorts",
+      "desc": "Bado yataonekana kwenye kichupo cha Mawazo"
+    },
     "privateMode": {
       "title": "Hali ya faragha",
       "desc": "Usiweke nchi yako kwenye takwimu za watayarishaji. Hatuhifadhi kamwe IP yako."

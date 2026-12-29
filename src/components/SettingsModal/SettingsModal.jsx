@@ -763,7 +763,7 @@ const DROPDOWN_WIDTH = 600;
 // /settings/<tab> does (lib/settingsLinks.js). Old tab names still resolve.
 export default function SettingsModal({ isOpen, onClose, dropdown = null, leaving = false, hoverProps, typingProps, initialTab = null }) {
   const { t } = useTranslation();
-  const { theme, showNsfw, setShowNsfw, toggleTheme, homeCardSize, setHomeCardSize, previewEnabled, setPreviewEnabled, shortsCommentBar, setShortsCommentBar, resumeLastPage, setResumeLastPage, inlineShorts, setInlineShorts, hideWatched, setHideWatched, hideAi, setHideAi, hideWarmup, setHideWarmup, privateMode, setPrivateMode, heroPreviewEnabled, setHeroPreviewEnabled, setDataSaver, searchHideSensitive, setSearchHideSensitive, searchKidsSafe, setSearchKidsSafe } = useAppStore();
+  const { theme, showNsfw, setShowNsfw, toggleTheme, homeCardSize, setHomeCardSize, previewEnabled, setPreviewEnabled, shortsCommentBar, setShortsCommentBar, resumeLastPage, setResumeLastPage, inlineShorts, setInlineShorts, hideWatched, setHideWatched, hideAi, setHideAi, hideWarmup, setHideWarmup, hideIdeasInFeed, setHideIdeasInFeed, privateMode, setPrivateMode, heroPreviewEnabled, setHeroPreviewEnabled, setDataSaver, searchHideSensitive, setSearchHideSensitive, searchKidsSafe, setSearchKidsSafe } = useAppStore();
   // On by choice, or by itself on a data-saving connection (lib/dataSaver.js).
   const dataSaver = useDataSaver();
   const cardSize = useCardSize();
@@ -1031,6 +1031,14 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
             desc={t('settings.feed.hideWarmup.desc')}
             checked={!!hideWarmup}
             onChange={(v) => setHideWarmup(v)}
+          />
+          {/* Idea shorts out of Discover and My interests; the Ideas tab keeps them. */}
+          <Row
+            tone="cyan"
+            title={t('settings.feed.hideIdeas.title')}
+            desc={t('settings.feed.hideIdeas.desc')}
+            checked={!!hideIdeasInFeed}
+            onChange={(v) => setHideIdeasInFeed(v)}
           />
           <Row
             tone="cyan"

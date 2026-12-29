@@ -96,7 +96,7 @@ beforeEach(() => {
   useAppStore.setState({
     user: null, authenticated: false, theme: 'light', showNsfw: false, hideWatched: true, hideAi: true, hideWarmup: false,
     privateMode: false, previewEnabled: true, resumeLastPage: false, inlineShorts: true,
-    shortsCommentBar: false, interests: [], homeCardSize: 'small', remindersOff: {},
+    shortsCommentBar: false, interests: [], homeCardSize: 'small', remindersOff: {}, hideIdeasInFeed: false,
   })
 })
 afterEach(() => {
@@ -325,6 +325,18 @@ describe('settings: General and Feed', () => {
     await user.click(sw('Hide warm-up users'))
     await user.click(sw('Private mode'))
     expect(useAppStore.getState()).toMatchObject({ showNsfw: true, hideWatched: false, hideAi: false, hideWarmup: true, privateMode: true })
+  })
+
+  it('Hide ideas in the Shorts feed is on the Feed card, off until turned on, and kept with the saved settings', async () => {
+    const { user } = mount()
+    await user.click(screen.getByRole('tab', { name: 'Feed' }))
+    const feedCard = screen.getByRole('heading', { name: 'Feed', level: 3 }).closest('section')
+    const toggle = within(feedCard).getByRole('switch', { name: 'Hide ideas in the Shorts feed' })
+    expect(toggle).toHaveAttribute('aria-checked', 'false')
+    expect(within(feedCard).getByText('They still show on the Ideas tab')).toBeInTheDocument()
+    await user.click(toggle)
+    expect(useAppStore.getState().hideIdeasInFeed).toBe(true)
+    expect(useAppStore.persist.getOptions().partialize(useAppStore.getState()).hideIdeasInFeed).toBe(true)
   })
 
   it('Shorts inside the feeds is on the Feed card; there is no Open Shorts on start, and no Shorts card on a desktop', async () => {

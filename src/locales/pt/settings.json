@@ -214,6 +214,10 @@
       "title": "Ocultar usuários em aquecimento",
       "desc": "Deixa fora dos feeds os novos usuários que ainda não estão no Hive"
     },
+    "hideIdeas": {
+      "title": "Ocultar ideias no feed de Shorts",
+      "desc": "Elas continuam na aba Ideias"
+    },
     "privateMode": {
       "title": "Modo privado",
       "desc": "Deixe seu país fora das estatísticas dos criadores. Nunca guardamos seu IP."

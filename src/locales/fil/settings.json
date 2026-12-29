@@ -214,6 +214,10 @@
       "title": "Itago ang mga warm-up user",
       "desc": "Hindi isinasama sa mga feed ang mga bagong user na wala pa sa Hive"
     },
+    "hideIdeas": {
+      "title": "Itago ang mga ideya sa Shorts feed",
+      "desc": "Makikita pa rin sila sa tab na Mga Ideya"
+    },
     "privateMode": {
       "title": "Private mode",
       "desc": "Huwag isama ang bansa mo sa stats ng mga creator. Hindi namin kailanman sine-save ang IP mo."

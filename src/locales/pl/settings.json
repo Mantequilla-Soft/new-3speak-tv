@@ -214,6 +214,10 @@
       "title": "Ukryj użytkowników na rozgrzewce",
       "desc": "Pomija w kanałach nowych użytkowników, którzy nie są jeszcze na Hive"
     },
+    "hideIdeas": {
+      "title": "Ukryj pomysły w kanale Shorts",
+      "desc": "Nadal są na karcie Pomysły"
+    },
     "privateMode": {
       "title": "Tryb prywatny",
       "desc": "Nie pokazuj swojego kraju w statystykach twórców. Nigdy nie przechowujemy twojego IP."

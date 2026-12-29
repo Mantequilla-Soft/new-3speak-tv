@@ -70,7 +70,7 @@ import { dropWatchedFromFeeds, rememberWatchedShort, dropWatchedShorts } from '.
 import { dropAiShorts } from '../utils/aiFlags';
 import IdeaShortOverlay, { IdeaInterestChip } from '../components/IdeaShort/IdeaShortOverlay';
 import { playlistHasIdea } from '../lib/playlistIdeas';
-import { activeIdeasTopic, fetchIdea, fetchIdeasToMix, fetchUnseenIdeas, ideaCaptionsOff, ideaTopicInterests, markIdeaSeen, mixIdeas, setIdeaCaptionsOff, shareTakeUrl } from '../lib/ideaShorts';
+import { activeIdeasTopic, fetchIdea, fetchIdeasToMix, fetchUnseenIdeas, ideaCaptionsOff, ideaTopicInterests, markIdeaSeen, mixIdeas, mixIdeasInFeed, setIdeaCaptionsOff, shareTakeUrl } from '../lib/ideaShorts';
 import { recordReshare, getResharesForVideo, deleteReshare } from '../utils/reshares';
 import axios from 'axios';
 import { Helmet } from 'react-helmet-async';
@@ -1649,10 +1649,12 @@ const VideoShort = () => {
      * seen on this device. They are not AI-flagged content, so "Hide AI-generated"
      * leaves them in (owner, 2026-12-27). Like the warm-up shorts the request starts
      * with the load and gets the same wait: late or failed, the feed goes without.
+     * "Hide ideas in the Shorts feed" (Settings) is read at load time, like
+     * hideWarmup: no ideas fetched, so none on later pages either.
      */
     let ideasPending = null;
     const startIdeasToMix = () => {
-      if (feedUser || isStoriesMode) return Promise.resolve([]);
+      if (!mixIdeasInFeed({ feedUser, storiesMode: isStoriesMode, hideIdeasInFeed: useAppStore.getState().hideIdeasInFeed })) return Promise.resolve([]);
       return settleWithin(fetchIdeasToMix({ interests: useAppStore.getState().interests || [] }), WARMUP_SHORTS_WAIT_MS, []);
     };
     async function withIdeas(formatted) {
