@@ -173,6 +173,13 @@
     "pickTopic": "Pick a topic",
     "allTopics": "All ideas",
     "noneForTopic": "No new ideas about {{topic}} right now",
-    "noneForMine": "No new ideas for your interests right now"
+    "noneForMine": "No new ideas for your interests right now",
+    "strip": {
+      "aria": "Ideas on 3Speak",
+      "text": "<b>Ideas</b>: quick how-tos on the topics you pick",
+      "hide": "Hide",
+      "hideTitle": "Don't show this again",
+      "action": "Try it"
+    }
   }
 }

@@ -169,6 +169,13 @@
     "pickTopic": "주제 선택",
     "allTopics": "모든 아이디어",
     "noneForTopic": "지금은 {{topic}} 관련 새 아이디어가 없어요",
-    "noneForMine": "지금은 관심사에 맞는 새 아이디어가 없어요"
+    "noneForMine": "지금은 관심사에 맞는 새 아이디어가 없어요",
+    "strip": {
+      "aria": "3Speak 아이디어",
+      "text": "<b>아이디어</b>: 고른 주제에 대한 짧은 사용법 영상",
+      "hide": "숨기기",
+      "hideTitle": "다시 보지 않기",
+      "action": "사용해 보기"
+    }
   }
 }

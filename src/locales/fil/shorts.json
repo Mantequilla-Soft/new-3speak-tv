@@ -173,6 +173,13 @@
     "pickTopic": "Pumili ng paksa",
     "allTopics": "Lahat ng ideya",
     "noneForTopic": "Wala pang bagong ideya tungkol sa {{topic}} sa ngayon",
-    "noneForMine": "Wala pang bagong ideya para sa mga interes mo ngayon"
+    "noneForMine": "Wala pang bagong ideya para sa mga interes mo ngayon",
+    "strip": {
+      "aria": "Mga Ideya sa 3Speak",
+      "text": "<b>Mga Ideya</b>: mabilis na how-to sa mga paksang pipiliin mo",
+      "hide": "Itago",
+      "hideTitle": "Huwag nang ipakita ulit",
+      "action": "Subukan"
+    }
   }
 }

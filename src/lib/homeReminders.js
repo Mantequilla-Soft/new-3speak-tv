@@ -7,7 +7,8 @@ import { useAppStore } from './store';
  * a switch turned off keeps that strip away for good, on every page it shows.
  *
  * The recap strip ("Your year on 3Speak is ready") has no switch: it only shows
- * in the recap season (owner: not for the recap).
+ * in the recap season (owner: not for the recap). The Ideas strip
+ * (components/IdeasStrip) has none either, only its Hide (owner 2026-12-29).
  *
  * `signedIn`: the strip only ever shows to a signed-in account, so Settings
  * only lists its switch then.

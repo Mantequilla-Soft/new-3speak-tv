@@ -177,6 +177,13 @@
     "pickTopic": "Elige un tema",
     "allTopics": "Todas las ideas",
     "noneForTopic": "Ahora mismo no hay ideas nuevas sobre {{topic}}",
-    "noneForMine": "Ahora mismo no hay ideas nuevas para tus intereses"
+    "noneForMine": "Ahora mismo no hay ideas nuevas para tus intereses",
+    "strip": {
+      "aria": "Ideas en 3Speak",
+      "text": "<b>Ideas</b>: guías rápidas sobre los temas que elijas",
+      "hide": "Ocultar",
+      "hideTitle": "No volver a mostrar",
+      "action": "Pruébalo"
+    }
   }
 }

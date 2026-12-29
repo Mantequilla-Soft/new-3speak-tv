@@ -169,6 +169,13 @@
     "pickTopic": "选择主题",
     "allTopics": "全部点子",
     "noneForTopic": "目前没有关于{{topic}}的新点子",
-    "noneForMine": "目前没有符合你兴趣的新点子"
+    "noneForMine": "目前没有符合你兴趣的新点子",
+    "strip": {
+      "aria": "3Speak 点子",
+      "text": "<b>点子</b>：你所选主题的快速教程",
+      "hide": "隐藏",
+      "hideTitle": "不再显示",
+      "action": "试试看"
+    }
   }
 }

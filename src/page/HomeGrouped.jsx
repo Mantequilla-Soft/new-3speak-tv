@@ -25,6 +25,7 @@ import ShortsStories from "../components/ShortsStories/ShortsStories";
 import WelcomeBanner from "../components/WelcomeTour/WelcomeBanner";
 import NewFromFollowing from "../components/NewFromFollowing/NewFromFollowing";
 import ChallengeStrip from "../components/ChallengeBanner/ChallengeStrip";
+import IdeasStrip from "../components/IdeasStrip/IdeasStrip";
 import RecapStrip from "../components/Recap/RecapStrip";
 import ContinueWatching from "../components/ContinueWatching/ContinueWatching";
 import ShareEarnStrip from "../components/ShareBounty/ShareEarnStrip";
@@ -1294,7 +1295,8 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
       <LiveFromFollowing />
       {/* Logged-in only (the challenge and premieres strips: everyone); each
           renders nothing when it has nothing to show. From tablet width up: up
-          to three in one row, four as two rows of two, five as three and two.
+          to three in one row, four as two rows of two, five or more in rows of
+          three.
           Stacked on a phone. */}
       <div className="home-strips">
         {/* "Your year on 3Speak is ready": signed in, in the recap season
@@ -1306,6 +1308,8 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
         <ShareEarnStrip />
         {/* This week's Shorts challenge (lib/shortsChallenge.js): for everyone */}
         <ChallengeStrip />
+        {/* Idea shorts, Try it to /ideas: for everyone until Hide (no Settings switch) */}
+        <IdeasStrip />
         {/* Premieres coming up (and running), from every creator, with Hide. */}
         <UpcomingPremieresStrip />
       </div>
