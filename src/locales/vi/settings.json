@@ -227,6 +227,34 @@
       "desc": "Tìm kiếm, trang chủ đề và Video tương tự chỉ hiện video được đánh giá là an toàn cho trẻ em"
     }
   },
+  "reminders": {
+    "title": "Lời nhắc",
+    "note": "Các dải ở đầu Trang chủ. Nút \"Ẩn\" trên một dải chờ đến khi có gì mới; tắt ở đây thì dải đó không quay lại nữa.",
+    "following": {
+      "title": "Mới từ những người bạn theo dõi",
+      "desc": "Video bạn chưa xem"
+    },
+    "live": {
+      "title": "Đang trực tiếp từ những người bạn theo dõi",
+      "desc": "Khi người bạn theo dõi đang phát trực tiếp"
+    },
+    "continue": {
+      "title": "Xem tiếp",
+      "desc": "Video bạn xem dở"
+    },
+    "shareEarn": {
+      "title": "Chia sẻ & kiếm tiền",
+      "desc": "Video trả HBD cho bạn khi chia sẻ"
+    },
+    "challenge": {
+      "title": "Thử thách Shorts",
+      "desc": "Chủ đề tuần này"
+    },
+    "premieres": {
+      "title": "Công chiếu sắp tới",
+      "desc": "Công chiếu từ mọi nhà sáng tạo"
+    }
+  },
   "about": {
     "title": "Giới thiệu",
     "version": "Phiên bản ứng dụng",

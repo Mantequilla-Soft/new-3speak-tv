@@ -25,7 +25,7 @@ const creators = [
 beforeEach(() => {
   localStorage.clear()
   get.mockReset()
-  useAppStore.setState({ authenticated: true, user: 'fan', showNsfw: false })
+  useAppStore.setState({ authenticated: true, user: 'fan', showNsfw: false, remindersOff: {} })
 })
 
 describe('new from following: mark all as seen', () => {
@@ -45,6 +45,14 @@ describe('new from following: mark all as seen', () => {
     expect(stored).toMatch(/^\d{4}-\d{2}-\d{2}T/)
     await waitFor(() => expect(screen.queryByText(/new videos?/)).toBeNull())
     await waitFor(() => expect(get.mock.calls.at(-1)[1].params.since).toBe(stored))
+  })
+
+  it('switched off in Settings: nothing, and the checker is not asked', () => {
+    get.mockResolvedValue({ data: { creators } })
+    useAppStore.setState({ remindersOff: { following: true } })
+    const { container } = renderWithProviders(<NewFromFollowing />)
+    expect(container.querySelector('.new-from-following')).toBeNull()
+    expect(get).not.toHaveBeenCalled()
   })
 
   it('Hide does the same without opening the strip first', async () => {

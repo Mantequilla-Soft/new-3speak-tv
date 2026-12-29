@@ -227,6 +227,34 @@
       "desc": "Pencarian, halaman topik, dan “Video serupa” hanya menampilkan video yang dinilai aman untuk anak"
     }
   },
+  "reminders": {
+    "title": "Pengingat",
+    "note": "Strip di bagian atas Beranda. \"Sembunyikan\" pada strip menunggu ada yang baru; jika dimatikan di sini, strip itu tidak muncul lagi.",
+    "following": {
+      "title": "Baru dari orang yang kamu ikuti",
+      "desc": "Video yang belum kamu tonton"
+    },
+    "live": {
+      "title": "Sedang live dari orang yang kamu ikuti",
+      "desc": "Saat orang yang kamu ikuti sedang streaming"
+    },
+    "continue": {
+      "title": "Lanjutkan menonton",
+      "desc": "Video yang kamu hentikan di tengah jalan"
+    },
+    "shareEarn": {
+      "title": "Bagikan & dapatkan",
+      "desc": "Video yang membayarmu HBD saat dibagikan"
+    },
+    "challenge": {
+      "title": "Tantangan Shorts",
+      "desc": "Tema minggu ini"
+    },
+    "premieres": {
+      "title": "Tayang perdana mendatang",
+      "desc": "Tayang perdana dari semua kreator"
+    }
+  },
   "about": {
     "title": "Tentang",
     "version": "Versi aplikasi",

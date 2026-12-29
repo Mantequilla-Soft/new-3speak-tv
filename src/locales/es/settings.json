@@ -227,6 +227,34 @@
       "desc": "La búsqueda, las páginas de temas y Más como este solo muestran videos calificados como aptos para niños"
     }
   },
+  "reminders": {
+    "title": "Recordatorios",
+    "note": "Las franjas de arriba en Inicio. «Ocultar» en una franja espera algo nuevo; si la apagas aquí, ya no vuelve.",
+    "following": {
+      "title": "Lo nuevo de personas que sigues",
+      "desc": "Videos que aún no has visto"
+    },
+    "live": {
+      "title": "En vivo ahora: personas que sigues",
+      "desc": "Mientras alguien que sigues transmite"
+    },
+    "continue": {
+      "title": "Seguir viendo",
+      "desc": "Videos que dejaste a medias"
+    },
+    "shareEarn": {
+      "title": "Comparte y gana",
+      "desc": "Videos que te pagan HBD por compartirlos"
+    },
+    "challenge": {
+      "title": "Reto de Shorts",
+      "desc": "El tema de esta semana"
+    },
+    "premieres": {
+      "title": "Próximos estrenos",
+      "desc": "Estrenos de todos los creadores"
+    }
+  },
   "about": {
     "title": "Acerca de",
     "version": "Versión de la app",

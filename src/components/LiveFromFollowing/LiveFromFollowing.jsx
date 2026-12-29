@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../../lib/store';
+import { useReminderOn } from '../../lib/homeReminders';
 import { useLiveStreams } from '../../hooks/useLiveStreams';
 import { useNotifyLevels, levelOf } from '../../lib/notifyLevels';
 import HiveAvatar from '../HiveAvatar/HiveAvatar';
@@ -15,7 +16,7 @@ import './LiveFromFollowing.scss';
  * The live list is the one the feeds already poll (hooks/useLiveStreams.js, every
  * 30 s, `following: true`); creators set to Off (lib/notifyLevels.js) stay out.
  */
-export default function LiveFromFollowing() {
+function LiveFromFollowingStrip() {
   const { t } = useTranslation();
   const authenticated = useAppStore((s) => s.authenticated);
   const user = useAppStore((s) => s.user);
@@ -62,4 +63,11 @@ export default function LiveFromFollowing() {
       </div>
     </section>
   );
+}
+
+// Switched off in Settings (lib/homeReminders.js): nothing at all, and nothing
+// fetched for it either.
+export default function LiveFromFollowing() {
+  const on = useReminderOn('live');
+  return on ? <LiveFromFollowingStrip /> : null;
 }

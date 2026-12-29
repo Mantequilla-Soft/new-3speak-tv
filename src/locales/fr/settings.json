@@ -227,6 +227,34 @@
       "desc": "La recherche, les pages de thèmes et Dans le même genre n'affichent que des vidéos jugées adaptées aux enfants"
     }
   },
+  "reminders": {
+    "title": "Rappels",
+    "note": "Les bandeaux en haut de l'Accueil. « Masquer » sur un bandeau attend du nouveau ; désactivé ici, il ne revient plus.",
+    "following": {
+      "title": "Nouveautés de vos abonnements",
+      "desc": "Vidéos que vous n'avez pas encore vues"
+    },
+    "live": {
+      "title": "En direct maintenant : vos abonnements",
+      "desc": "Pendant qu'un de vos abonnements diffuse"
+    },
+    "continue": {
+      "title": "Reprendre la lecture",
+      "desc": "Vidéos arrêtées en cours de route"
+    },
+    "shareEarn": {
+      "title": "Partager et gagner",
+      "desc": "Vidéos qui vous rapportent des HBD quand vous les partagez"
+    },
+    "challenge": {
+      "title": "Défi Shorts",
+      "desc": "Le thème de la semaine"
+    },
+    "premieres": {
+      "title": "Premières à venir",
+      "desc": "Premières de tous les créateurs"
+    }
+  },
   "about": {
     "title": "À propos",
     "version": "Version de l'app",

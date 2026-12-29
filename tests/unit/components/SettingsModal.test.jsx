@@ -96,7 +96,7 @@ beforeEach(() => {
   useAppStore.setState({
     user: null, authenticated: false, theme: 'light', showNsfw: false, hideWatched: true, hideAi: true, hideWarmup: false,
     privateMode: false, previewEnabled: true, resumeLastPage: false, inlineShorts: true,
-    shortsCommentBar: false, interests: [], homeCardSize: 'small',
+    shortsCommentBar: false, interests: [], homeCardSize: 'small', remindersOff: {},
   })
 })
 afterEach(() => {
@@ -287,6 +287,30 @@ describe('settings: General and Feed', () => {
     stubMatchMedia(false)
     mount()
     expect(screen.queryByRole('switch', { name: 'Video previews' })).not.toBeInTheDocument()
+  })
+
+  it('Feed has a Reminders card: a switch per Home strip, the signed-in ones only when signed in, none for the recap', async () => {
+    const { user } = mount()
+    await user.click(screen.getByRole('tab', { name: 'Feed' }))
+    const card = () => screen.getByRole('heading', { name: 'Reminders', level: 3 }).closest('section')
+    const names = () => within(card()).getAllByRole('switch').map((s) => s.getAttribute('aria-label') || s.textContent)
+    expect(within(card()).getByText(/waits for something new/)).toBeInTheDocument()
+    expect(within(card()).getAllByRole('switch')).toHaveLength(2)
+    expect(within(card()).getByRole('switch', { name: 'Shorts challenge' })).toBeInTheDocument()
+    expect(within(card()).getByRole('switch', { name: 'Premieres coming up' })).toBeInTheDocument()
+
+    signIn()
+    expect(within(card()).getAllByRole('switch')).toHaveLength(6)
+    for (const name of ['New from people you follow', 'Live now from people you follow', 'Continue watching', 'Share & earn']) {
+      expect(within(card()).getByRole('switch', { name })).toHaveAttribute('aria-checked', 'true')
+    }
+    expect(names().some((n) => /year|recap/i.test(n))).toBe(false)
+
+    await user.click(within(card()).getByRole('switch', { name: 'Continue watching' }))
+    expect(useAppStore.getState().remindersOff).toEqual({ continue: true })
+    expect(within(card()).getByRole('switch', { name: 'Continue watching' })).toHaveAttribute('aria-checked', 'false')
+    await user.click(within(card()).getByRole('switch', { name: 'Continue watching' }))
+    expect(useAppStore.getState().remindersOff).toEqual({})
   })
 
   it('Feed shows the Feed card, whose switches change what the feeds leave out', async () => {

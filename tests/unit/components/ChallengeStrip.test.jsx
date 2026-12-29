@@ -11,6 +11,7 @@ vi.mock('../../../src/lib/shortsChallenge', async (importOriginal) => ({
   ...(await importOriginal()),
   useCurrentChallenge: () => m.challenge,
 }))
+const { useAppStore } = await import('../../../src/lib/store')
 const { default: ChallengeStrip } = await import('../../../src/components/ChallengeBanner/ChallengeStrip.jsx')
 
 const W48 = { week: '2026-W48', tag: 'challenge2026w48', theme: 'workspace', texts: { en: { title: 'Your workspace', prompt: 'Show where you create.' } } }
@@ -18,6 +19,7 @@ const W48 = { week: '2026-W48', tag: 'challenge2026w48', theme: 'workspace', tex
 beforeEach(() => {
   m.challenge = null
   localStorage.clear()
+  useAppStore.setState({ remindersOff: {} })
 })
 
 describe('ChallengeStrip', () => {
@@ -32,6 +34,13 @@ describe('ChallengeStrip', () => {
     expect(container.querySelector('.nff-summary b')).toHaveTextContent('Your workspace')
     expect(container.querySelector('.nff-summary')).toHaveTextContent("Your workspace is this week's Shorts challenge")
     expect(screen.getByRole('link', { name: 'See it' })).toHaveAttribute('href', '/challenge')
+  })
+
+  it('switched off in Settings: nothing, even in a week with a challenge', () => {
+    m.challenge = W48
+    useAppStore.setState({ remindersOff: { challenge: true } })
+    const { container } = renderWithProviders(<ChallengeStrip />)
+    expect(container.querySelector('.challenge-strip')).toBeNull()
   })
 
   it('Hide keeps it away for this week only; the next week shows again', () => {

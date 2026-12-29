@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { Icon } from '../v2/ui';
+import { useReminderOn } from '../../lib/homeReminders';
 import {
   challengeText, hideChallengeWeek, readHiddenChallengeWeek, useCurrentChallenge,
 } from '../../lib/shortsChallenge';
@@ -18,7 +19,7 @@ import './ChallengeBanner.scss';
  * "Hide" keeps it away for the rest of that week only (owner 2026-11-25: the
  * next week's challenge shows again).
  */
-export default function ChallengeStrip() {
+function ChallengeStripCard() {
   const { t } = useTranslation();
   const challenge = useCurrentChallenge();
   const [hiddenWeek, setHiddenWeek] = useState(readHiddenChallengeWeek);
@@ -54,4 +55,11 @@ export default function ChallengeStrip() {
       </div>
     </section>
   );
+}
+
+// Switched off in Settings (lib/homeReminders.js): nothing at all, and nothing
+// fetched for it either.
+export default function ChallengeStrip() {
+  const on = useReminderOn('challenge');
+  return on ? <ChallengeStripCard /> : null;
 }

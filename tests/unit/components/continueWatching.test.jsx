@@ -28,7 +28,7 @@ beforeEach(() => {
   hideFromContinueWatching.mockReset()
   success.mockReset()
   error.mockReset()
-  useAppStore.setState({ authenticated: true, user: 'fan' })
+  useAppStore.setState({ authenticated: true, user: 'fan', remindersOff: {} })
   localStorage.clear()
 })
 
@@ -42,6 +42,14 @@ describe('continue watching', () => {
 
   it('nothing signed out, and the checker is not asked', () => {
     useAppStore.setState({ authenticated: false, user: null })
+    const { container } = renderWithProviders(<ContinueWatching />)
+    expect(container.querySelector('.continue-watching')).toBeNull()
+    expect(fetchContinueWatching).not.toHaveBeenCalled()
+  })
+
+  it('switched off in Settings: nothing, and the checker is not asked', () => {
+    fetchContinueWatching.mockResolvedValue({ enabled: true, videos: [video('a', 120, 600)] })
+    useAppStore.setState({ remindersOff: { continue: true } })
     const { container } = renderWithProviders(<ContinueWatching />)
     expect(container.querySelector('.continue-watching')).toBeNull()
     expect(fetchContinueWatching).not.toHaveBeenCalled()

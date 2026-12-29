@@ -170,7 +170,20 @@ describe('Upcoming premieres', () => {
 })
 
 describe('Upcoming premieres on Home (the strip)', () => {
-  beforeEach(() => { try { localStorage.clear() } catch { /* none */ } })
+  beforeEach(() => {
+    try { localStorage.clear() } catch { /* none */ }
+    useAppStore.setState({ remindersOff: {} })
+  })
+
+  it('switched off in Settings: nothing, and the list is not fetched; a channel\'s row has no switch', async () => {
+    api.upcoming = vi.fn(async () => ({ premieres: [premiere()], skew: 0 }))
+    useAppStore.setState({ remindersOff: { premieres: true } })
+    const { container } = renderWithProviders(<UpcomingPremieresStrip />)
+    expect(container.querySelector('.upcoming-premieres')).toBeNull()
+    expect(api.upcoming).not.toHaveBeenCalled()
+    renderWithProviders(<UpcomingPremieres owner="badadib" />)
+    expect(await screen.findByRole('region', { name: 'Upcoming premieres' })).toBeInTheDocument()
+  })
 
   it('is not there when there are none', async () => {
     const { container } = renderWithProviders(<UpcomingPremieresStrip />)

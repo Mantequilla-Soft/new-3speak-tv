@@ -4,6 +4,7 @@ import axios from 'axios';
 import { Link } from 'react-router-dom';
 import { NEW_FROM_FOLLOWING_URL } from '../../utils/config';
 import { useAppStore } from '../../lib/store';
+import { useReminderOn } from '../../lib/homeReminders';
 import HiveAvatar from '../HiveAvatar/HiveAvatar';
 import { Icon } from '../v2/Icon';
 import { useTranslation } from 'react-i18next';
@@ -42,7 +43,7 @@ function countsLabel({ shorts = 0, videos = 0 }, t) {
   return parts.join(' / ');
 }
 
-export default function NewFromFollowing() {
+function NewFromFollowingStrip() {
   const { t } = useTranslation();
   const authenticated = useAppStore((s) => s.authenticated);
   const user = useAppStore((s) => s.user);
@@ -193,4 +194,11 @@ export default function NewFromFollowing() {
       )}
     </section>
   );
+}
+
+// Switched off in Settings (lib/homeReminders.js): nothing at all, and nothing
+// fetched for it either.
+export default function NewFromFollowing() {
+  const on = useReminderOn('following');
+  return on ? <NewFromFollowingStrip /> : null;
 }

@@ -227,6 +227,34 @@
       "desc": "A pesquisa, as páginas de temas e Mais como este mostram só vídeos classificados como seguros para crianças"
     }
   },
+  "reminders": {
+    "title": "Lembretes",
+    "note": "As faixas no topo do Início. \"Ocultar\" numa faixa espera algo novo; desligada aqui, ela não volta mais.",
+    "following": {
+      "title": "Novidades de pessoas que você segue",
+      "desc": "Vídeos que você ainda não assistiu"
+    },
+    "live": {
+      "title": "Ao vivo agora: pessoas que você segue",
+      "desc": "Enquanto alguém que você segue transmite"
+    },
+    "continue": {
+      "title": "Continuar assistindo",
+      "desc": "Vídeos que você parou no meio"
+    },
+    "shareEarn": {
+      "title": "Compartilhe e ganhe",
+      "desc": "Vídeos que pagam HBD para você compartilhar"
+    },
+    "challenge": {
+      "title": "Desafio de Shorts",
+      "desc": "O tema desta semana"
+    },
+    "premieres": {
+      "title": "Próximas estreias",
+      "desc": "Estreias de todos os criadores"
+    }
+  },
   "about": {
     "title": "Sobre",
     "version": "Versão do app",

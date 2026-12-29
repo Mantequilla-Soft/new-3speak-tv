@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.349',
+    category: 'settings',
+    date: '2026-12-29',
+    summary: 'Each strip at the top of Home, like Continue watching or Premieres coming up, can now be switched off in Settings, on the Feed tab.',
+  },
+  {
     version: '2.0.348',
     category: 'playlists',
     date: '2026-12-28',

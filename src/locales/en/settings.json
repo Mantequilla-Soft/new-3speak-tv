@@ -227,6 +227,34 @@
       "desc": "Search, topic pages and More like this show only videos rated safe for kids"
     }
   },
+  "reminders": {
+    "title": "Reminders",
+    "note": "The strips at the top of Home. \"Hide\" on a strip waits for something new; switched off here, it stays away.",
+    "following": {
+      "title": "New from people you follow",
+      "desc": "Videos you haven't watched yet"
+    },
+    "live": {
+      "title": "Live now from people you follow",
+      "desc": "While someone you follow is streaming"
+    },
+    "continue": {
+      "title": "Continue watching",
+      "desc": "Videos you stopped partway through"
+    },
+    "shareEarn": {
+      "title": "Share & earn",
+      "desc": "Videos that pay you HBD for sharing them"
+    },
+    "challenge": {
+      "title": "Shorts challenge",
+      "desc": "This week's theme"
+    },
+    "premieres": {
+      "title": "Premieres coming up",
+      "desc": "Premieres from every creator"
+    }
+  },
   "about": {
     "title": "About",
     "version": "App version",

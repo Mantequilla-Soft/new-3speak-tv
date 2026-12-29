@@ -227,6 +227,34 @@
       "desc": "Arama, konu sayfaları ve Benzer videolar yalnızca çocuklar için güvenli olarak işaretlenen videoları gösterir"
     }
   },
+  "reminders": {
+    "title": "Hatırlatıcılar",
+    "note": "Ana sayfanın üstündeki şeritler. Bir şeritteki \"Gizle\" yeni bir şey gelene kadar bekler; burada kapatılırsa bir daha gelmez.",
+    "following": {
+      "title": "Takip ettiklerinden yeni",
+      "desc": "Henüz izlemediğin videolar"
+    },
+    "live": {
+      "title": "Takip ettiklerin şu an canlı yayında",
+      "desc": "Takip ettiğin biri yayındayken"
+    },
+    "continue": {
+      "title": "İzlemeye devam et",
+      "desc": "Yarıda bıraktığın videolar"
+    },
+    "shareEarn": {
+      "title": "Paylaş ve kazan",
+      "desc": "Paylaşınca sana HBD kazandıran videolar"
+    },
+    "challenge": {
+      "title": "Shorts meydan okuması",
+      "desc": "Bu haftanın teması"
+    },
+    "premieres": {
+      "title": "Yaklaşan prömiyerler",
+      "desc": "Tüm içerik üreticilerinden prömiyerler"
+    }
+  },
   "about": {
     "title": "Hakkında",
     "version": "Uygulama sürümü",
