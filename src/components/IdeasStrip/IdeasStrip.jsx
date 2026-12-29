@@ -8,7 +8,8 @@ import './IdeasStrip.scss';
 /**
  * Idea shorts as a Home strip, beside the Shorts challenge and the others
  * (HomeGrouped .home-strips): the follow strip's shape and cyan, a lightbulb
- * where they show avatars, "Ideas: quick how-tos on the topics you pick",
+ * where they show avatars, "Ideas: get inspired by how-tos based on your
+ * interests" (owner's wording 2026-12-29),
  * "Try it" to /ideas (Shorts on its Ideas tab) and "Hide". For everyone,
  * signed in or not: the Ideas feed works for both.
  *

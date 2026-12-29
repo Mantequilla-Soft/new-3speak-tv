@@ -20,7 +20,7 @@ describe('IdeasStrip', () => {
     const { container } = renderWithProviders(<IdeasStrip />)
     expect(screen.getByRole('region', { name: 'Ideas on 3Speak' })).toBeInTheDocument()
     expect(container.querySelector('.nff-summary b')).toHaveTextContent('Ideas')
-    expect(container.querySelector('.nff-summary')).toHaveTextContent('Ideas: quick how-tos on the topics you pick')
+    expect(container.querySelector('.nff-summary')).toHaveTextContent('Ideas: get inspired by how-tos based on your interests')
     expect(screen.getByRole('link', { name: 'Try it' })).toHaveAttribute('href', '/ideas')
   })
 
