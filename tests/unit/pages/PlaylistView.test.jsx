@@ -8,6 +8,9 @@ import { act, fireEvent, screen, within, waitFor } from '@testing-library/react'
 import { renderWithProviders, toastMessages } from '../components/_render.jsx'
 
 const m = vi.hoisted(() => ({}))
+// The Pro mark and worn badges come from live lists: without this, a real account
+// turning Pro changes the names these tests read.
+vi.mock('../../../src/components/PremiumBadge/PremiumBadge', () => ({ default: () => null }))
 vi.mock('sonner', async () => (await import('../components/_render.jsx')).sonnerModule())
 vi.mock('../../../src/hive-api/aioha', async () => (await import('../components/_render.jsx')).aiohaModule())
 vi.mock('axios', () => {
