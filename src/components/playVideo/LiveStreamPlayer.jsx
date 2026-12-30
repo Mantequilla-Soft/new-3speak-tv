@@ -10,6 +10,7 @@ import StreamSignInButton from '../openpods/StreamSignInButton';
 import LiveAdLayer from '../openpods/LiveAdLayer';
 import StreamFullscreenButton from '../openpods/StreamFullscreenButton';
 import StreamWatermark from '../openpods/StreamWatermark';
+import StreamBoosts from '../openpods/StreamBoosts';
 import StreamVolumeControl, { useStreamVolume } from '../openpods/StreamVolume';
 import { useBoostLabels } from '../openpods/boostLabels';
 import { useBattleLabels } from '../openpods/battleLabels';
@@ -128,6 +129,7 @@ export default function LiveStreamPlayer({ roomName, chatSlot = null, onChatSent
             {/* A free host's stream from OBS: the page draws the 3Speak mark
                 the browser studio would have burned into the picture. */}
             <StreamWatermark show={!!(roomMeta?.headless && roomMeta?.watermark)} />
+            <StreamBoosts headless={!!roomMeta?.headless} host={roomMeta?.host} viewer={hangoutsUser} volume={vol.volume} muted={prerollHold || rewind.active || vol.muted} />
             {/* Ticker + drawn banner; the host comes from the room lookup above. */}
             {roomMeta?.host && <LiveAdLayer host={roomMeta.host} room={roomName} onPreroll={setPrerollHold} />}
             {/* The host's own choice is the reliable signal; an encoder row

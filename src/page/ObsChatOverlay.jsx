@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { LiveKitRoom, useParticipants, useRoomInfo } from "@livekit/components-react";
-import { useChat, resolveStreamCap, BoostAlerts, HangoutsProvider, StudioLivePanel, BoostSettingsPanel, useGpuRelay } from "@snapie/hangouts-react";
+import { LiveKitRoom, useDataChannel, useParticipants, useRoomInfo } from "@livekit/components-react";
+import { useChat, useBoosts, resolveStreamCap, BoostAlerts, HangoutsProvider, StudioLivePanel, BoostSettingsPanel, useGpuRelay, readReadAloudPacket } from "@snapie/hangouts-react";
 import { useShopLabels } from "../components/openpods/shopLabels";
 import GpuRelayBox from "../components/openpods/GpuRelayBox";
 import "@snapie/hangouts-react/src/styles/hangouts.css";
@@ -239,7 +239,8 @@ function Avatar({ msg }) {
  * One chat line. It notes when it arrived HERE (the sender's timestamp comes
  * from their clock, which can be off by minutes) and fades itself out.
  */
-function ChatLine({ msg, fade }) {
+/** Over the video a line fades out after `fade` seconds (0 = it stays). */
+function useFade(fade) {
   const [fading, setFading] = useState(false);
   const [gone, setGone] = useState(false);
 
@@ -250,7 +251,11 @@ function ChatLine({ msg, fade }) {
     const t2 = setTimeout(() => setGone(true), ms);
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, [fade]);
+  return { fading, gone };
+}
 
+function ChatLine({ msg, fade }) {
+  const { fading, gone } = useFade(fade);
   if (gone) return null;
   return (
     <li className={`obs-chat__msg${fading ? " is-fading" : ""}`}>
@@ -262,6 +267,55 @@ function ChatLine({ msg, fade }) {
           <PremiumBadge username={String(msg.identity || "").replace(/~watch$/, "")} size={12} />
         </span>
         <span className="obs-chat__text">{msg.text}</span>
+      </span>
+    </li>
+  );
+}
+
+/** "0.750" HBD -> "0.75 HBD", "2500" POINTS -> "2,500 points". */
+function boostAmount({ amount, asset }) {
+  const n = Number(amount);
+  if (asset === "POINTS") return `${n.toLocaleString("en-US")} points`;
+  return `${Number(n.toFixed(3))} ${asset}`;
+}
+
+/** A boost among the chat messages: who, how much, and what they wrote. */
+function BoostLine({ boost, fade }) {
+  const { fading, gone } = useFade(fade);
+  if (gone) return null;
+  return (
+    <li className={`obs-chat__msg obs-chat__msg--boost${fading ? " is-fading" : ""}`}>
+      <Icon name="rocket_launch" size={20} className="obs-chat__boost-icon" />
+      <span className="obs-chat__body">
+        <span className="obs-chat__name">{boost.displayName || boost.sender}</span>
+        <b className="obs-chat__boost-amount">{boostAmount(boost)}</b>
+        {boost.message && <span className="obs-chat__text">{boost.message}</span>}
+      </span>
+    </li>
+  );
+}
+
+/** The read-aloud messages viewers bought with points since the dock opened. */
+function useBoughtMessages() {
+  const [bought, setBought] = useState([]);
+  // Only the server's word counts (the SDK checks the sender).
+  useDataChannel("boost", ({ payload, from }) => {
+    const event = readReadAloudPacket(payload, from);
+    if (event) setBought((list) => (list.some((e) => e.id === event.id) ? list : [...list, event].slice(-100)));
+  });
+  return bought;
+}
+
+/** A bought read-aloud message among the chat messages. */
+function ReadAloudLine({ event, fade }) {
+  const { fading, gone } = useFade(fade);
+  if (gone) return null;
+  return (
+    <li className={`obs-chat__msg obs-chat__msg--readaloud${fading ? " is-fading" : ""}`}>
+      <Icon name="record_voice_over" size={20} className="obs-chat__readaloud-icon" />
+      <span className="obs-chat__body">
+        <span className="obs-chat__name">{event.sender}</span>
+        <span className="obs-chat__text">{event.message}</span>
       </span>
     </li>
   );
@@ -419,15 +473,36 @@ function DockBrand() {
 function ChatFeed({ fade, max, dock }) {
   const { t } = useTranslation();
   const { messages } = useChat();
-  if (dock && messages.length === 0) {
+  const { boosts } = useBoosts();
+  const bought = useBoughtMessages();
+  // Messages, boosts and bought messages in the order they got here. Not by their own times:
+  // those come from the sender's clock and from Hive.
+  const [arrival] = useState(() => new Map());
+  // The server also writes a bought message into the chat (`ra-<order>`, the same
+  // id): one line for both, and after a reload the chat's copy is the only one.
+  const inChat = new Set(messages.map((m) => m.id));
+  const lines = [
+    ...messages.map((msg) => (msg.system && String(msg.id).startsWith("ra-")
+      ? { id: msg.id, event: { id: msg.id, sender: msg.name, message: msg.text } }
+      : { id: `chat-${msg.id}`, msg })),
+    ...boosts.map((boost) => ({ id: `boost-${boost.id}`, boost })),
+    ...bought.filter((event) => !inChat.has(event.id)).map((event) => ({ id: event.id, event })),
+  ];
+  lines.forEach(({ id }) => { if (!arrival.has(id)) arrival.set(id, arrival.size); });
+  lines.sort((a, b) => arrival.get(a.id) - arrival.get(b.id));
+  if (dock && lines.length === 0) {
     return <p className="obs-chat__status">{t("live.obs.chatOverlay.empty")}</p>;
   }
   const list = (
     <ul className="obs-chat__list">
-      {messages.slice(-max).map((m) => <ChatLine key={m.id} msg={m} fade={fade} />)}
+      {lines.slice(-max).map(({ id, msg, boost, event }) => {
+        if (boost) return <BoostLine key={id} boost={boost} fade={fade} />;
+        if (event) return <ReadAloudLine key={id} event={event} fade={fade} />;
+        return <ChatLine key={id} msg={msg} fade={fade} />;
+      })}
     </ul>
   );
-  return dock ? <DockScroll newest={messages[messages.length - 1].id}>{list}</DockScroll> : list;
+  return dock ? <DockScroll newest={lines[lines.length - 1].id}>{list}</DockScroll> : list;
 }
 
 // Closer to the end than this still counts as reading the newest messages.
@@ -599,6 +674,7 @@ export default function ObsChatOverlay() {
         {opts.alerts && (
           <BoostAlerts
             speechTemplate={t("live.boost.alertSpeech")}
+            readAloudTemplate={t("liveShop.readAloudSpeech")}
             speechLang={i18n.resolvedLanguage || i18n.language}
           />
         )}

@@ -11,10 +11,13 @@ vi.mock('@livekit/components-react', () => ({
   LiveKitRoom: ({ children }) => <div data-testid="lk-room">{children}</div>,
   useParticipants: () => [],
   useRoomInfo: () => ({ metadata: '{}' }),
+  useDataChannel: () => ({}),
 }))
 const alertsProps = []
 vi.mock('@snapie/hangouts-react', () => ({
   useChat: () => ({ messages: [] }),
+  useBoosts: () => ({ boosts: [] }),
+  readReadAloudPacket: () => null,
   resolveStreamCap: () => ({ capMs: 4 * 3600 * 1000 }),
   BoostAlerts: (props) => { alertsProps.push(props); return <span data-testid="boost-alerts" /> },
   HangoutsProvider: ({ children }) => children,
@@ -71,6 +74,7 @@ describe('OBS chat dock boosts', () => {
     expect(screen.getByTitle('New mic')).toBeInTheDocument()
     expect(screen.getByTestId('boost-alerts')).toBeInTheDocument()
     expect(alertsProps.at(-1).speechTemplate).toBe('{name} boosted {amount} {asset}. {message}')
+    expect(alertsProps.at(-1).readAloudTemplate).toBe('{name} says: {message}')
     expect(globalThis.fetch.mock.calls.some(([u]) => String(u).includes('/boosts/ledger'))).toBe(false)
   })
 

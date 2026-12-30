@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.368',
+    category: 'account',
+    date: '2026-12-30',
+    summary: 'Your wallet now shows which points you can spend right away and which are still being confirmed.',
+  },
+  {
     version: '2.0.366',
     category: 'live',
     date: '2026-12-30',

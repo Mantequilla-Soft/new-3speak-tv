@@ -334,7 +334,7 @@
     "onHive": "Hive'da",
     "token": {
       "onChain": "Bunların {{n}} tanesi Magi'de 3SP olarak duruyor.",
-      "onTheWay": "{{n}} tane daha bir saat içinde gelir."
+      "onTheWay": "{{n}} tane daha onaylanıyor. Bu günde bir kez olur ya da harcamayı denediğinde birkaç dakika içinde."
     },
     "openVideo": "Videoyu aç",
     "earnGroup": {
@@ -406,7 +406,10 @@
       "failed": "Puanlar gönderilemedi. Tekrar dene."
     },
     "receive": "Puan al",
-    "slow": "Bu bir dakikaya kadar sürebilir."
+    "slow": "Bu bir dakikaya kadar sürebilir.",
+    "ready": "{{n}} harcamaya hazır",
+    "confirming": "{{n}} onaylanıyor",
+    "notReady": "Şu anda {{ready}} puan harcayabilirsin. {{waiting}} puan daha onaylanıyor. Bir iki dakika sonra tekrar dene."
   },
   "helper": {
     "title": "Yardımcı puanı",

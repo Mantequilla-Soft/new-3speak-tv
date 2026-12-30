@@ -16,7 +16,7 @@ vi.mock('../../../src/lib/sessionVouch', () => ({ fetchSessionVouch: (...a) => s
 const toasts = vi.hoisted(() => ({ message: vi.fn(), dismiss: vi.fn() }))
 vi.mock('../../../src/utils/toast', () => ({ toastIn: () => toasts }))
 
-import { spendPoints, spendPointsAs, walletSigner, SLOW_SPEND_MS } from '../../../src/lib/pointsSpend.js'
+import { pointsWaitText, spendPoints, spendPointsAs, walletSigner, SLOW_SPEND_MS } from '../../../src/lib/pointsSpend.js'
 
 const API = 'https://live.example'
 const answer = (status, body) => ({ ok: status >= 200 && status < 300, status, json: async () => body })
@@ -283,5 +283,20 @@ describe('spendPointsAs', () => {
     expect(out).toEqual({ ok: true, body: { balance: 3311 } })
     expect(wallet.signIn).toHaveBeenCalledWith('badadib')
     expect(f.mock.calls[0][1].headers).toEqual({ 'Content-Type': 'application/json', ...AUTH })
+  })
+})
+
+describe('points in the balance that are not confirmed yet', () => {
+  it('a refusal carries both numbers, and the text names them', async () => {
+    fetchQueue(answer(400, { code: 'insufficient', message: 'You have 228 points ready to spend.', onChain: 228, unminted: 5644 }))
+    const out = await spend()
+    expect(out).toMatchObject({ ok: false, code: 'insufficient', ready: 228, waiting: 5644 })
+    expect(pointsWaitText(out)).toBe('You can spend 228 points right now. 5,644 more are still being confirmed. Try again in a minute or two.')
+  })
+
+  it('says nothing when the points really are too few, or it failed for another reason', async () => {
+    fetchQueue(answer(400, { code: 'insufficient', message: 'You do not have that many points.', onChain: 10, unminted: 0 }))
+    expect(pointsWaitText(await spend())).toBeNull()
+    expect(pointsWaitText({ ok: false, code: 'failed', waiting: 5 })).toBeNull()
   })
 })

@@ -334,7 +334,7 @@
     "onHive": "op Hive",
     "token": {
       "onChain": "{{n}} daarvan staan als 3SP op Magi.",
-      "onTheWay": "Nog {{n}} komen binnen het uur."
+      "onTheWay": "Nog {{n}} worden bevestigd. Dat gebeurt één keer per dag, of binnen een paar minuten als je ze probeert uit te geven."
     },
     "openVideo": "Video openen",
     "earnGroup": {
@@ -406,7 +406,10 @@
       "failed": "De punten konden niet worden verstuurd. Probeer het opnieuw."
     },
     "receive": "Punten ontvangen",
-    "slow": "Dit kan tot een minuut duren."
+    "slow": "Dit kan tot een minuut duren.",
+    "ready": "{{n}} klaar om uit te geven",
+    "confirming": "{{n}} worden bevestigd",
+    "notReady": "Je kunt nu {{ready}} punten uitgeven. Nog eens {{waiting}} worden nog bevestigd. Probeer het over een minuut of twee opnieuw."
   },
   "helper": {
     "title": "Helperscore",

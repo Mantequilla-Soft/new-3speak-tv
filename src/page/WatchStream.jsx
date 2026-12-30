@@ -16,6 +16,7 @@ import CroppableStreamVideo from '../components/openpods/CroppableStreamVideo';
 import LiveAdLayer from '../components/openpods/LiveAdLayer';
 import StreamFullscreenButton from '../components/openpods/StreamFullscreenButton';
 import StreamWatermark from '../components/openpods/StreamWatermark';
+import StreamBoosts from '../components/openpods/StreamBoosts';
 import StreamSignInButton from '../components/openpods/StreamSignInButton';
 import StreamBoostGoalBar from '../components/openpods/StreamBoostGoalBar';
 import StreamVolumeControl, { useStreamVolume } from '../components/openpods/StreamVolume';
@@ -516,14 +517,15 @@ export default function WatchStream() {
                     {/* Free host streaming from OBS: draw the 3Speak mark the
                         browser studio would have burned in. Follows the crop. */}
                     <StreamWatermark show={showWatermark} />
+                    <StreamBoosts headless={!!room.headless} host={host} viewer={hangoutsUser} volume={vol.volume} muted={prerollHold || rewind.active || vol.muted} />
                     <LiveCaptionsOverlay show={captionsOn && !controlsHidden} />
                     <StreamRewindPlayer rewind={rewind} />
-                    {/* Ticker + drawn banner. Below the back button / quality row. */}
+                    {/* Ticker + drawn banner. The ticker runs along the top edge, over the back button / quality row. */}
                     <LiveAdLayer
                       host={host}
                       room={streamId}
                       fit={verticalOn && streamLandscape ? 'cover' : 'contain'}
-                      tickerTop="calc(52px + env(safe-area-inset-top, 0px))"
+                      tickerTop="env(safe-area-inset-top, 0px)"
                       onPreroll={setPrerollHold}
                     />
 
@@ -713,6 +715,7 @@ export default function WatchStream() {
               <div className="ws-player">
                 <StreamVideo showLiveBadge={false} boostLabels={boostLabels} battleLabels={battleLabels} />
                 <StreamWatermark show={showWatermark} />
+                <StreamBoosts headless={!!room.headless} host={host} viewer={hangoutsUser} volume={vol.volume} muted={prerollHold || rewind.active || vol.muted} />
                 <StreamVolumeControl volume={vol.volume} muted={vol.muted} onVolume={vol.setVolume} onToggleMute={vol.toggleMute} />
                 <LiveCaptionsOverlay show={captionsOn} />
                 <StreamRewindPlayer rewind={rewind} />

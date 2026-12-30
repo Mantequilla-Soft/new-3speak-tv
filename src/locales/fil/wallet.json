@@ -334,7 +334,7 @@
     "onHive": "nasa Hive",
     "token": {
       "onChain": "{{n}} sa mga ito ay nasa Magi bilang 3SP.",
-      "onTheWay": "{{n}} pa ang darating sa loob ng isang oras."
+      "onTheWay": "{{n}} pa ang kinukumpirma. Nangyayari ito isang beses sa isang araw, o sa loob ng ilang minuto kapag sinubukan mong gastusin."
     },
     "openVideo": "Buksan ang video",
     "earnGroup": {
@@ -406,7 +406,10 @@
       "failed": "Hindi naipadala ang points. Subukan ulit."
     },
     "receive": "Tumanggap ng points",
-    "slow": "Maaaring abutin ito ng hanggang isang minuto."
+    "slow": "Maaaring abutin ito ng hanggang isang minuto.",
+    "ready": "{{n}} ang puwedeng gastusin",
+    "confirming": "{{n}} ang kinukumpirma",
+    "notReady": "{{ready}} points ang magagastos mo ngayon. Kinukumpirma pa ang {{waiting}} pa. Subukan ulit pagkalipas ng isa o dalawang minuto."
   },
   "helper": {
     "title": "Helper score",

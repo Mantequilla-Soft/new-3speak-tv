@@ -7,21 +7,24 @@ import { act, render, screen, fireEvent, waitFor } from '@testing-library/react'
 
 const API = 'https://live.example'
 const roomInfo = vi.hoisted(() => ({ metadata: '' }))
+const data = vi.hoisted(() => ({ handlers: new Map() }))
 const META = JSON.stringify({ boost: { enabled: true, minBoostUsd: 1, creatorPayoutAccount: 'badadib' } })
 
 vi.mock('@livekit/components-react', () => ({
   LiveKitRoom: ({ children }) => <div data-testid="lk-room">{children}</div>,
   useParticipants: () => [],
   useRoomInfo: () => ({ metadata: roomInfo.metadata }),
+  useDataChannel: (topic, handler) => { data.handlers.set(topic, handler) },
 }))
 // Like the SDK's useChat: messages live in the mounted component only.
-const chat = vi.hoisted(() => ({ listeners: new Set() }))
+const chat = vi.hoisted(() => ({ listeners: new Set(), boostListeners: new Set() }))
 const seen = { provider: [], live: [], boost: [], relay: [] }
 vi.mock('@snapie/hangouts-react', async () => {
   const { useState, useEffect } = await import('react')
   // The GPU relay's hook and text helpers are the SDK's own (plain modules),
   // so the dock talks to the mocked server below like it does to the real one.
   const relayLib = await vi.importActual('@snapie/hangouts-react/dist/lib/gpuRelay.js')
+  const { readReadAloudPacket } = await vi.importActual('@snapie/hangouts-react/dist/lib/dataTrust.js')
   const { useGpuRelay } = await vi.importActual('@snapie/hangouts-react/dist/hooks/useGpuRelay.js')
   return {
     useChat: () => {
@@ -33,12 +36,22 @@ vi.mock('@snapie/hangouts-react', async () => {
       }, [])
       return { messages }
     },
+    useBoosts: () => {
+      const [boosts, setBoosts] = useState([])
+      useEffect(() => {
+        const add = (b) => setBoosts((list) => [...list, b])
+        chat.boostListeners.add(add)
+        return () => { chat.boostListeners.delete(add) }
+      }, [])
+      return { boosts }
+    },
     resolveStreamCap: () => ({ capMs: 4 * 3600 * 1000 }),
     BoostAlerts: () => null,
     HangoutsProvider: (props) => { seen.provider.push(props); return props.children },
     StudioLivePanel: (props) => { seen.live.push(props); return <div data-testid="live-panel" /> },
     BoostSettingsPanel: (props) => { seen.boost.push(props); return <div data-testid="boost-panel" /> },
     useGpuRelay,
+    readReadAloudPacket,
     describeGpuRelay: relayLib.describeGpuRelay,
     fillGpuRelayLabel: relayLib.fillGpuRelayLabel,
   }
@@ -100,6 +113,53 @@ describe('OBS dock controls', () => {
 
     fireEvent.click(screen.getByRole('tab', { name: 'Chat' }))
     expect(await screen.findByText(/You are live/)).toBeInTheDocument()
+  })
+
+  it('shows boosts in the chat, between the messages, also one that arrives on another tab', async () => {
+    const { container } = await renderDock('?key=k1&dock=1&control=badadib.secret')
+    await screen.findByRole('tab', { name: 'Boosts' })
+    const say = (id, text) => act(() => { chat.listeners.forEach((add) => add({ id, text, identity: 'badadib', name: 'badadib' })) })
+    // Its own time (from Hive) is old: the order is when it got here.
+    const boost = (b) => act(() => { chat.boostListeners.forEach((add) => add({ asset: 'HBD', sender: 'badadib', timestamp: 1, ...b })) })
+    say('1', 'before')
+    boost({ id: 'b1', amount: '0.750', message: 'Omg awesome!' })
+    say('2', 'after')
+    fireEvent.click(screen.getByRole('tab', { name: 'Boosts' }))
+    boost({ id: 'b2', amount: '2500', asset: 'POINTS', message: 'Test yooo' })
+    fireEvent.click(screen.getByRole('tab', { name: 'Chat' }))
+    const lines = [...container.querySelectorAll('.obs-chat__msg')]
+    expect(lines.map((l) => l.querySelector('.obs-chat__text').textContent)).toEqual(['before', 'Omg awesome!', 'after', 'Test yooo'])
+    expect(screen.getByText('0.75 HBD')).toBeVisible()
+    expect(screen.getByText('2,500 points')).toBeVisible()
+  })
+
+  it('shows a message bought to be read aloud, once, and only from the server', async () => {
+    const { container } = await renderDock('?key=k1&dock=1&control=badadib.secret')
+    await screen.findByRole('tab', { name: 'Boosts' })
+    const packet = (id, message) => new TextEncoder().encode(JSON.stringify({ type: 'readaloud', id, sender: 'badadib', message, timestamp: Date.now() }))
+    const send = (payload, from) => act(() => { data.handlers.get('boost')({ payload, from }) })
+    send(packet('ra-1', 'Read this out loud'), undefined)
+    send(packet('ra-1', 'Read this out loud'), undefined)
+    send(packet('ra-2', 'Not paid for'), { identity: 'badadib' })
+    expect(screen.getByText('Read this out loud')).toBeVisible()
+    expect(container.querySelectorAll('.obs-chat__msg--readaloud')).toHaveLength(1)
+    expect(screen.queryByText('Not paid for')).not.toBeInTheDocument()
+  })
+
+  it('shows a bought message once when the server also writes it into the chat, and after a reload', async () => {
+    const { container } = await renderDock('?key=k1&dock=1&control=badadib.secret')
+    await screen.findByRole('tab', { name: 'Boosts' })
+    const line = (id, message) => act(() => {
+      chat.listeners.forEach((add) => add({ id, text: message, identity: 'badadib', name: 'badadib', system: { kind: 'highlight', from: 'badadib' } }))
+    })
+    const event = { type: 'readaloud', id: 'ra-1', sender: 'badadib', message: 'Read this out loud', timestamp: Date.now() }
+    act(() => { data.handlers.get('boost')({ payload: new TextEncoder().encode(JSON.stringify(event)), from: undefined }) })
+    line('ra-1', 'Read this out loud')
+    expect(screen.getAllByText('Read this out loud')).toHaveLength(1)
+    // From before this dock opened: only the chat has it.
+    line('ra-0', 'Bought earlier')
+    expect(screen.getByText('Bought earlier')).toBeVisible()
+    expect(container.querySelectorAll('.obs-chat__msg--readaloud')).toHaveLength(2)
   })
 
   it('keeps the messages, and those that arrive while another tab is open', async () => {
@@ -188,7 +248,7 @@ describe('OBS dock controls', () => {
       await renderDock('?key=k1&dock=1&control=badadib.secret')
       expect(await screen.findByText(/Starting a GPU server for your stream \(1:0\d\)/)).toBeInTheDocument()
       expect(screen.getByText('GPU relay')).toBeInTheDocument()
-      expect(screen.getByText(/OBS streams straight to 3Speak/)).toBeInTheDocument()
+      expect(screen.getByText(/goes straight to 3Speak and does not switch over/)).toBeInTheDocument()
       expect(seen.relay[0]).toEqual({ path: '/gpu-relay/warm', method: 'POST', auth: 'Bearer dock-tok' })
       // Started once, not again for the same dock.
       expect(seen.relay.filter((r) => r.path === '/gpu-relay/warm')).toHaveLength(1)

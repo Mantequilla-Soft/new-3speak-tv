@@ -331,7 +331,7 @@
     "onHive": "di Hive",
     "token": {
       "onChain": "{{n}} di antaranya ada di Magi sebagai 3SP.",
-      "onTheWay": "{{n}} lagi tiba dalam satu jam."
+      "onTheWay": "{{n}} lagi sedang dikonfirmasi. Ini terjadi sekali sehari, atau dalam beberapa menit saat kamu mencoba memakainya."
     },
     "openVideo": "Buka video",
     "earnGroup": {
@@ -403,7 +403,10 @@
       "failed": "Poin tidak bisa dikirim. Coba lagi."
     },
     "receive": "Terima poin",
-    "slow": "Ini bisa memakan waktu hingga satu menit."
+    "slow": "Ini bisa memakan waktu hingga satu menit.",
+    "ready": "{{n}} siap dipakai",
+    "confirming": "{{n}} sedang dikonfirmasi",
+    "notReady": "Saat ini kamu bisa memakai {{ready}} poin. {{waiting}} poin lagi masih dikonfirmasi. Coba lagi dalam satu atau dua menit."
   },
   "helper": {
     "title": "Skor penolong",

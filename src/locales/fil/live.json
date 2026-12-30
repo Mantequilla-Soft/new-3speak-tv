@@ -529,9 +529,9 @@
   "gpuRelay": {
     "title": "GPU relay",
     "about": "Dumadaan muna ang OBS stream mo sa sarili mong GPU server. Pinapakinis nito ang pabagu-bagong koneksyon at malinis na nire-re-encode ang larawan bago ito makarating sa 3Speak.",
-    "idle": "Hindi tumatakbo. Simulan ito ilang minuto bago ka mag-live.",
+    "idle": "Hindi tumatakbo. Simulan muna ito at hintayin ang “Handa na” bago ka magsimulang mag-stream sa OBS.",
     "starting": "Sinisimulan ang GPU server para sa stream mo ({elapsed}). Tumatagal ito nang mga {min} minuto.",
-    "direct": "Hangga't hindi pa ito handa, diretso pa ring nagsi-stream ang OBS sa 3Speak gaya ng dati.",
+    "direct": "Hintayin ang “Handa na” bago ka magsimulang mag-stream sa OBS. Ang stream na mas maagang sinimulan ay diretso sa 3Speak at hindi kusang lilipat.",
     "ready": "Handa na: {box}. Dadaan dito ang stream mo kapag kumonekta ang OBS.",
     "readyIdle": "Mamamatay ito kung walang stream na magsisimula sa loob ng {min} min.",
     "reconnect": "Handa na: {box}. Nagsimula ang stream mo bago ito naging handa: ihinto at simulan ulit ang pag-stream sa OBS para lumipat.",

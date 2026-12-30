@@ -334,7 +334,7 @@
     "onHive": "kwenye Hive",
     "token": {
       "onChain": "{{n}} kati yake ziko kwenye Magi kama 3SP.",
-      "onTheWay": "{{n}} zaidi zinafika ndani ya saa moja."
+      "onTheWay": "{{n}} zaidi zinathibitishwa. Hufanyika mara moja kwa siku, au ndani ya dakika chache ukijaribu kuzitumia."
     },
     "openVideo": "Fungua video",
     "earnGroup": {
@@ -406,7 +406,10 @@
       "failed": "Pointi hazikuweza kutumwa. Jaribu tena."
     },
     "receive": "Pokea pointi",
-    "slow": "Hii inaweza kuchukua hadi dakika moja."
+    "slow": "Hii inaweza kuchukua hadi dakika moja.",
+    "ready": "{{n}} tayari kutumika",
+    "confirming": "{{n}} zinathibitishwa",
+    "notReady": "Kwa sasa unaweza kutumia pointi {{ready}}. Pointi nyingine {{waiting}} bado zinathibitishwa. Jaribu tena baada ya dakika moja au mbili."
   },
   "helper": {
     "title": "Alama ya msaidizi",

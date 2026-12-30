@@ -43,16 +43,16 @@ describe('GpuRelayBox', () => {
     expect(screen.getByRole('status')).toHaveAttribute('data-state', 'idle')
     expect(screen.getByText('GPU relay')).toBeInTheDocument()
     expect(screen.getByText('Off')).toBeInTheDocument()
-    expect(screen.getByText('Not running. Start it a few minutes before you go live.')).toBeInTheDocument()
+    expect(screen.getByText('Not running. Start it first and wait for “Ready” before you start streaming in OBS.')).toBeInTheDocument()
     expect(screen.getByText(/re-encodes the picture cleanly/)).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Start' }))
     expect(relay.warm).toHaveBeenCalledTimes(1)
   })
 
-  it('starting: counts the time, and says OBS goes straight to 3Speak meanwhile', () => {
+  it('starting: counts the time, and says to wait with OBS until it is ready', () => {
     renderWithProviders(<GpuRelayBox relay={fakeRelay(on({ state: 'starting', since: Date.now() - 125_000 }))} />)
     expect(screen.getByText(/^Starting a GPU server for your stream \(2:0\d\)\. This takes about 6 minutes\.$/)).toBeInTheDocument()
-    expect(screen.getByText('Until it is ready, OBS streams straight to 3Speak, as usual.')).toBeInTheDocument()
+    expect(screen.getByText('Wait for “Ready” before you start streaming in OBS. A stream that starts earlier goes straight to 3Speak and does not switch over by itself.')).toBeInTheDocument()
     expect(screen.getByText('Starting')).toBeInTheDocument()
     expect(screen.queryByRole('button')).toBeNull()
   })

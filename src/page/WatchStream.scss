@@ -675,6 +675,20 @@
   }
 }
 
+/* A running ticker lies over everything along the top edge: the back button
+   and the quality picker (55). Only the strip is lifted, so the layer gives up
+   its own stacking and a banner keeps the level it had (30). */
+.ws-shorts .live-ads:has(.live-ads__ticker) {
+  z-index: auto;
+
+  // Always the slim phone strip, also sideways, so the buttons under it still
+  // show and take a tap below it.
+  .live-ads__ticker { z-index: 56; height: 28px; }
+  .watch-ticker { height: 100%; }
+  .watch-banner-hit { z-index: 30; }
+  .watch-banner-close { z-index: 31; }
+}
+
 /* Sideways drags anywhere over the picture pan the vertical crop
    (CroppableStreamVideo listens on the whole box): the browser keeps only
    vertical panning here, the stream pager's swipe and the chat's scroll. */
@@ -851,6 +865,8 @@ body:has(.ws-shorts--landscape) {
 /* The chat column, while the chat is on. */
 .ws-shorts.ws-shorts--landscape:not(.ws-chat-off) {
   .actionSidebar { right: calc(var(--ws-side-w) + 12px); }
+  // Over the picture only: the column's fold button is in the same corner.
+  .live-ads__ticker { right: var(--ws-side-w); }
   .ws-shorts__quality { right: calc(var(--ws-side-w) + 12px); }
 
   .ws-shorts__chat {

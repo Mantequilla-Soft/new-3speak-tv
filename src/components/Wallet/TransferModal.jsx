@@ -12,6 +12,7 @@ import { cx } from '../v2/helpers';
 import AvatarBadge from '../HiveAvatar/AvatarBadge';
 import DialogShell from '../modal/DialogShell';
 import { POINTS_ACCOUNT_RE, sendPoints } from '../../lib/pointsTransfer';
+import { pointsWaitText } from '../../lib/pointsSpend';
 
 // Every toast from this module is headed "Wallet"; the message becomes the
 // line under it. See utils/toast.js.
@@ -24,7 +25,7 @@ const COINS = ['HBD', 'HIVE'];
  * the memo, and one button that says exactly what will be sent to whom.
  * `recent` (optional) is a list of account names this wallet sent to lately,
  * `prices` (optional) the USD price per coin ({ HIVE, HBD }).
- * With `points` ({ balance }, when the points server sends points) a Points
+ * With `points` ({ balance, split } (splitPoints), when the points server sends points) a Points
  * chip sends 3Speak Points through 3Speak instead (lib/pointsTransfer.js):
  * whole points, no memo, no active key. `user` sends; `initial` ({ to,
  * amount }) fills in a points request opened from a Receive link.
@@ -62,6 +63,8 @@ function TransferModal({showModal, selectedCoin, balances, recent = [], prices, 
     };
 
     const balance = isPoints ? (points?.balance || 0) : coin === "HIVE" ? balances.hive : balances.hbd;
+    // Points earned lately can't be sent until they are confirmed: Max is what can go now.
+    const split = isPoints ? points?.split : null;
     const usdPrice = isPoints ? null : prices?.[coin] ?? (coin === selectedCoin?.name ? selectedCoin?.usdPrice : (coin === 'HBD' ? 1 : null));
 
     // Points go through 3Speak with the session vouch, never more than the
@@ -84,8 +87,9 @@ function TransferModal({showModal, selectedCoin, balances, recent = [], prices, 
             });
             if (!outcome.ok) {
                 if (outcome.code === 'sign' && /cancel|reject|denied/i.test(outcome.message || '')) return;
+                // About the amount, not the recipient.
+                if (outcome.code === 'insufficient') { setBalErr(pointsWaitText(outcome) || t('wallet.points.send.tooMany', { n: formatNumber(balance) })); return; }
                 const byCode = {
-                    insufficient: t('wallet.points.send.tooMany', { n: formatNumber(balance) }),
                     session: t('ads.promote.pointsSignInFailed'),
                     timeout: t('wallet.points.send.pending'),
                 };
@@ -238,8 +242,14 @@ function TransferModal({showModal, selectedCoin, balances, recent = [], prices, 
       <div className="transfer-v2__meta">
         {usdPrice && shownAmount ? <span>≈ {formatNumber(parseFloat(amount) * usdPrice, { style: 'currency', currency: 'USD' })} · </span> : null}
         <span>{t('wallet.transferModal.available', { balance: isPoints ? `${formatNumber(balance)} ${unit}` : `${fmt(balance)} ${coin}` })}</span>
-        <button type="button" className="transfer-v2__max" onClick={() => setAmount(balance)}>{t('wallet.transferModal.max')}</button>
+        <button type="button" className="transfer-v2__max" onClick={() => setAmount(split?.ready > 0 ? split.ready : balance)}>{t('wallet.transferModal.max')}</button>
       </div>
+      {split && (
+        <div className="transfer-v2__split num">
+          <span>{t('wallet.points.ready', { n: formatNumber(split.ready) })}</span>
+          <span>{t('wallet.points.confirming', { n: formatNumber(split.waiting) })}</span>
+        </div>
+      )}
       {balErr && <div className="v2-field__err" role="alert">{balErr}</div>}
 
       {!isPoints && <Field

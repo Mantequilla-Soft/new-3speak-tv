@@ -88,7 +88,7 @@
   "readAloudAlert": "@{name}: {message}",
   "readAloudSpeech": "{name} dice: {message}",
   "readAloudToggle": "Leer en voz alta los mensajes pagados con puntos",
-  "readAloudHint": "Se leen como un impulso, sea cual sea el mínimo. Necesita «Leer impulsos en voz alta».",
+  "readAloudHint": "Las oís tú y tus espectadores, sea cual sea el mínimo de impulso.",
   "readAloudLocalOnly": "Guardado solo en este dispositivo: este servidor aún no guarda el ajuste, así que los espectadores todavía pueden comprar mensajes en voz alta.",
   "buyMinutes": "+{minutes} min por {points} puntos",
   "buyMinutesBusy": "Añadiendo tiempo…",

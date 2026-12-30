@@ -9,6 +9,9 @@ import { act, screen, within, waitFor } from '@testing-library/react'
 import { renderWithProviders, toastMessages } from './_render.jsx'
 
 const n = vi.hoisted(() => ({}))
+// The Pro mark and worn badges come from live lists: without this, a real account
+// turning Pro changes the names these tests read.
+vi.mock('../../../src/components/PremiumBadge/PremiumBadge', () => ({ default: () => null }))
 vi.mock('sonner', async () => (await import('./_render.jsx')).sonnerModule())
 vi.mock('../../../src/hive-api/aioha', async () => (await import('./_render.jsx')).aiohaModule())
 vi.mock('../../../src/hooks/useHiveNotifications', () => ({ useHiveNotifications: (...a) => n.hive(...a) }))

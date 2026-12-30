@@ -88,7 +88,7 @@
   "readAloudAlert": "@{name}: {message}",
   "readAloudSpeech": "{name} sagt: {message}",
   "readAloudToggle": "Mit Punkten bezahlte Nachrichten vorlesen",
-  "readAloudHint": "Wird wie ein Boost vorgelesen, egal wie hoch das Minimum ist. Braucht „Boosts vorlesen“.",
+  "readAloudHint": "Du und deine Zuschauer hören sie, egal wie hoch das Boost-Minimum ist.",
   "readAloudLocalOnly": "Nur auf diesem Gerät gespeichert: Dieser Server speichert die Einstellung noch nicht, Zuschauer können also weiter Vorlese-Nachrichten kaufen.",
   "buyMinutes": "+{minutes} Min. für {points} Punkte",
   "buyMinutesBusy": "Zeit wird hinzugefügt…",

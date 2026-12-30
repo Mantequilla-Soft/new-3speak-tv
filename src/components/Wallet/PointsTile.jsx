@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { Button, Icon, IconButton, Progress, Segmented } from '../v2/ui';
 import { cx } from '../v2/helpers';
 import { formatDate, formatNumber } from '../../i18n';
-import { POINTS_KIND, usePointsAwardsConfig, usePointsPromoteQuote, usePointsShop } from './channelPoints';
+import { POINTS_KIND, splitPoints, usePointsAwardsConfig, usePointsPromoteQuote, usePointsShop } from './channelPoints';
 import { SPEND_GROUPS, buildSpendRows } from './pointsSpend';
 import { buildEarnGroups } from './pointsEarn';
 import ShopDialog from '../Shop/ShopDialog';
@@ -92,6 +92,8 @@ export default function PointsTile({ info, own, onSend, onReceive, onShowHistory
   // 3Speak Points (3SP) on Magi: what is there now, and earnings on the way.
   const token = info.token && typeof info.token.onChain === 'number' ? info.token : null;
 
+  const split = splitPoints(info);
+
   const row = (
     <>
       <span className="wallet-v2__sym"><Icon name="toll" size={18} /></span>
@@ -99,7 +101,15 @@ export default function PointsTile({ info, own, onSend, onReceive, onShowHistory
         <b>{t('wallet.points.title')}</b>
         {canOpen && <span className="points-tile__hint">{t(own ? 'wallet.points.spend.title' : 'wallet.points.earnTitle')}</span>}
       </span>
-      <span className="points-tile__balance num">{formatNumber(info.balance)}</span>
+      <span className="points-tile__amount">
+        <span className="points-tile__balance num">{formatNumber(info.balance)}</span>
+        {split && (
+          <span className="points-tile__split num">
+            <span>{t('wallet.points.ready', { n: formatNumber(split.ready) })}</span>
+            <span className="is-waiting">{t('wallet.points.confirming', { n: formatNumber(split.waiting) })}</span>
+          </span>
+        )}
+      </span>
       {canOpen && <Icon name="expand_more" size={20} className={cx('points-tile__chev', open && 'is-open')} />}
     </>
   );

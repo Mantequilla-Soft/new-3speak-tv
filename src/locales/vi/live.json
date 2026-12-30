@@ -527,9 +527,9 @@
   "gpuRelay": {
     "title": "Bộ chuyển tiếp GPU",
     "about": "Buổi phát từ OBS của bạn đi qua máy chủ GPU riêng của bạn trước. Nó làm mượt kết nối chập chờn và mã hóa lại hình ảnh gọn gàng trước khi đến 3Speak.",
-    "idle": "Chưa chạy. Hãy khởi động vài phút trước khi bạn phát trực tiếp.",
+    "idle": "Chưa chạy. Hãy khởi động trước và đợi đến khi hiện “Sẵn sàng” rồi mới bắt đầu phát trong OBS.",
     "starting": "Đang khởi động máy chủ GPU cho buổi phát của bạn ({elapsed}). Việc này mất khoảng {min} phút.",
-    "direct": "Cho đến khi sẵn sàng, OBS vẫn phát thẳng lên 3Speak như bình thường.",
+    "direct": "Hãy đợi đến khi hiện “Sẵn sàng” rồi mới bắt đầu phát trong OBS. Buổi phát bắt đầu sớm hơn sẽ đi thẳng lên 3Speak và không tự chuyển sang.",
     "ready": "Sẵn sàng: {box}. Buổi phát của bạn sẽ đi qua máy chủ này khi OBS kết nối.",
     "readyIdle": "Sẽ tắt nếu không có buổi phát nào bắt đầu trong {min} phút.",
     "reconnect": "Sẵn sàng: {box}. Buổi phát của bạn bắt đầu trước khi máy chủ sẵn sàng: hãy dừng rồi bắt đầu phát lại trong OBS để chuyển sang.",

@@ -17,13 +17,15 @@
  *
  * Servers without the token answer as before (200/201 or an error).
  *
- * Resolves { ok: true, body } or { ok: false, message, code }. It never throws
+ * Resolves { ok: true, body } or { ok: false, message, code } (code
+ * 'insufficient' also carries `ready` and `waiting` when points are on their
+ * way, see pointsWaitText). It never throws
  * for an HTTP answer; a network error on the first request does throw.
  */
 
 import { pointsApiBase, pointsAuthHeaders, dayVouchBesides } from '../utils/pointsApi';
 import { toastIn } from '../utils/toast';
-import { t } from '../i18n';
+import { t, formatNumber } from '../i18n';
 
 const toast = toastIn('Wallet');
 
@@ -149,9 +151,21 @@ export async function spendPoints(opts) {
       ok: false,
       code: typeof json?.code === 'string' ? json.code : undefined,
       message: text(json?.message, `Failed (${res.status})`),
+      ...(json?.code === 'insufficient' && json.unminted > 0 ? { ready: Number(json.onChain) || 0, waiting: Number(json.unminted) } : {}),
     };
   }
   return { ok: true, body: json || {} };
+}
+
+/**
+ * Why a spend was refused although the balance covers it: points earned lately
+ * count in the balance at once, but can be spent only when they are confirmed
+ * (the refused spend asks the server to do that now). Null when nothing is on
+ * its way, so the points really are too few.
+ */
+export function pointsWaitText(outcome) {
+  if (outcome?.code !== 'insufficient' || !(outcome.waiting > 0)) return null;
+  return t('wallet.points.notReady', { ready: formatNumber(outcome.ready || 0), waiting: formatNumber(outcome.waiting) });
 }
 
 /**

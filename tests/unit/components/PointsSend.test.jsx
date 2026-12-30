@@ -33,6 +33,7 @@ const { toast } = await import('sonner')
 const { default: PointsTile } = await import('../../../src/components/Wallet/PointsTile.jsx')
 const { default: TransferModal } = await import('../../../src/components/Wallet/TransferModal.jsx')
 const { buildSpendRows } = await import('../../../src/components/Wallet/pointsSpend.js')
+const { splitPoints } = await import('../../../src/components/Wallet/channelPoints.js')
 const { POINTS_CHANGED } = await import('../../../src/utils/pointsApi.js')
 
 const info = (balance) => ({ account: 'badadib', balance, start: 1000, ttlDays: 90, earn: {}, boostMin: 2500 })
@@ -180,5 +181,36 @@ describe('buildSpendRows', () => {
     expect(buildSpendRows(t, { balance: 10, boostMin: 2500 }).map((r) => r.key)).toEqual(['boost', 'predict'])
     expect(buildSpendRows(t, { balance: 10, boostMin: 2500, transfers: true }).map((r) => r.key)).toEqual(['boost', 'predict', 'send', 'tip'])
     expect(buildSpendRows(t, { balance: 0, transfers: true }).find((r) => r.key === 'send').missing).toBe(1)
+  })
+})
+
+describe('points that can be spent now, and points still being confirmed', () => {
+  const token = (onChain, unminted) => ({ ...info(5872), token: { symbol: '3SP', onChain, unminted } })
+
+  it('splits a balance, and not one that is all ready or says nothing', () => {
+    expect(splitPoints(token(228, 5644))).toEqual({ ready: 228, waiting: 5644 })
+    // A spend still confirming: the chain is behind the balance.
+    expect(splitPoints({ balance: 4500, token: { onChain: 5000, unminted: 500 } })).toEqual({ ready: 4000, waiting: 500 })
+    expect(splitPoints(token(5872, 0))).toBeNull()
+    expect(splitPoints(info(600))).toBeNull()
+    expect(splitPoints(null)).toBeNull()
+  })
+
+  it('the points row shows both', () => {
+    renderWithProviders(<PointsTile info={token(228, 5644)} own onSend={vi.fn()} />)
+    expect(screen.getByText('228 ready to spend')).toBeInTheDocument()
+    expect(screen.getByText('5,644 being confirmed')).toBeInTheDocument()
+  })
+
+  it('the Send window shows both, and Max is what can go now', () => {
+    send({ points: { balance: 5872, split: { ready: 228, waiting: 5644 } } })
+    expect(screen.getByText('5,644 being confirmed')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Max' }))
+    expect(screen.getByRole('spinbutton')).toHaveValue(228)
+  })
+
+  it('shows neither when all points are ready', () => {
+    renderWithProviders(<PointsTile info={token(5872, 0)} own onSend={vi.fn()} />)
+    expect(screen.queryByText(/being confirmed|ready to spend/)).not.toBeInTheDocument()
   })
 })

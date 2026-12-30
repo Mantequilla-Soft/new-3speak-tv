@@ -7,7 +7,7 @@ import { CHECKER_URL, CHECKER_API_KEY, selfPromoEnabledFor, ENABLE_SUBS } from '
 import { transferWithAioha, isLoggedIn, broadcastWithAioha } from '../../hive-api/aioha';
 import { fetchBalances } from '../../hive-api/api';
 import { useAppStore } from '../../lib/store';
-import { spendPointsAs, walletSigner } from '../../lib/pointsSpend';
+import { pointsWaitText, spendPointsAs, walletSigner } from '../../lib/pointsSpend';
 import { pointsApiBase, notifyPointsChanged, pointsAuthedFetch } from '../../utils/pointsApi';
 import { proPlansPath } from '../../lib/uploadQuota';
 import { usePointsInfo } from '../Wallet/channelPoints';
@@ -333,7 +333,7 @@ export default function PromoteModal({ open, onClose, author, permlink, promoted
 
       if (!outcome.ok) {
         const byCode = {
-          insufficient: t('ads.promote.notEnoughPoints'),
+          insufficient: pointsWaitText(outcome) || t('ads.promote.notEnoughPoints'),
           ineligible: t('ads.promote.pointsIneligible'),
           timeout: t('ads.promote.pointsTimeout'),
         };

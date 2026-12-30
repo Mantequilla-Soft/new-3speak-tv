@@ -21,6 +21,9 @@ vi.mock('../../../src/components/Wallet/QrScanSheet', () => ({
   ),
 }))
 
+const pts = vi.hoisted(() => ({ send: vi.fn() }))
+vi.mock('../../../src/lib/pointsTransfer', async (importOriginal) => ({ ...(await importOriginal()), sendPoints: (...a) => pts.send(...a) }))
+
 const { default: TransferModal } = await import('../../../src/components/Wallet/TransferModal.jsx')
 
 const mount = () => renderWithProviders(
@@ -71,5 +74,27 @@ describe('the Send window: scanning a QR code', () => {
     Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: undefined })
     mount()
     expect(screen.queryByRole('button', { name: 'Scan a QR code' })).not.toBeInTheDocument()
+  })
+})
+
+describe('the Send window: points still being confirmed', () => {
+  const sendPointsOf = async (outcome) => {
+    pts.send.mockResolvedValueOnce(outcome)
+    const { user } = renderWithProviders(
+      <TransferModal showModal={vi.fn()} selectedCoin={{ name: 'POINTS' }} balances={{ hive: 0, hbd: 0 }} points={{ balance: 5872 }} user="alice" initial={{ to: 'badadib', amount: 1500 }} />,
+    )
+    await user.click(screen.getByRole('button', { name: /1,500/ }))
+  }
+
+  it('says how many can be sent now, and does not mark the recipient as wrong', async () => {
+    await sendPointsOf({ ok: false, code: 'insufficient', ready: 228, waiting: 5644 })
+    expect(await screen.findByText(/You can spend 228 points right now\. 5,644 more/)).toBeInTheDocument()
+    expect(screen.queryByText('You only have 5,872 points.')).not.toBeInTheDocument()
+    expect(recipient()).toHaveAttribute('aria-invalid', 'false')
+  })
+
+  it('keeps the plain message when nothing is on its way', async () => {
+    await sendPointsOf({ ok: false, code: 'insufficient', ready: 100, waiting: 0 })
+    expect(await screen.findByText('You only have 5,872 points.')).toBeInTheDocument()
   })
 })

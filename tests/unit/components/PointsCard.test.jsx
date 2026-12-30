@@ -76,7 +76,7 @@ describe('the points tile: what the old points card said', () => {
     const earn = { ...info.earn, login: 1, rank: 100, remix: 100, remixPerDay: 3 }
     openTile({ info: { ...info, earn, token } })
     expect(screen.getByText(/3,000 of them are on Magi as 3SP\./)).toBeTruthy()
-    expect(screen.getByText(/250 more arrive within the hour\./)).toBeTruthy()
+    expect(screen.getByText(/250 more are being confirmed\./)).toBeTruthy()
     fireEvent.click(screen.getByRole('tab', { name: /^Earn/ }))
     expect(screen.getByText('Signing in, once a day')).toBeTruthy()
     expect(screen.getByText('1 a day')).toBeTruthy()

@@ -331,7 +331,7 @@
     "onHive": "trên Hive",
     "token": {
       "onChain": "{{n}} điểm trong số đó đã có trên Magi dưới dạng 3SP.",
-      "onTheWay": "Thêm {{n}} điểm sẽ đến trong vòng một giờ."
+      "onTheWay": "Thêm {{n}} điểm đang được xác nhận. Việc này diễn ra mỗi ngày một lần, hoặc trong vài phút khi bạn thử dùng chúng."
     },
     "openVideo": "Mở video",
     "earnGroup": {
@@ -403,7 +403,10 @@
       "failed": "Không gửi được điểm. Hãy thử lại."
     },
     "receive": "Nhận điểm",
-    "slow": "Việc này có thể mất tới một phút."
+    "slow": "Việc này có thể mất tới một phút.",
+    "ready": "{{n}} có thể dùng ngay",
+    "confirming": "{{n}} đang được xác nhận",
+    "notReady": "Hiện bạn có thể dùng {{ready}} điểm. {{waiting}} điểm nữa đang được xác nhận. Hãy thử lại sau một hoặc hai phút."
   },
   "helper": {
     "title": "Điểm giúp đỡ",

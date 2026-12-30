@@ -334,7 +334,7 @@
     "onHive": "auf Hive",
     "token": {
       "onChain": "{{n}} davon liegen als 3SP auf Magi.",
-      "onTheWay": "{{n}} weitere kommen innerhalb einer Stunde."
+      "onTheWay": "{{n}} weitere werden noch bestätigt. Das passiert einmal am Tag, oder innerhalb weniger Minuten, wenn du sie ausgeben willst."
     },
     "openVideo": "Video öffnen",
     "earnGroup": {
@@ -406,7 +406,10 @@
       "failed": "Die Punkte konnten nicht gesendet werden. Versuch es noch einmal."
     },
     "receive": "Punkte empfangen",
-    "slow": "Das kann bis zu einer Minute dauern."
+    "slow": "Das kann bis zu einer Minute dauern.",
+    "ready": "{{n}} sofort verfügbar",
+    "confirming": "{{n}} werden bestätigt",
+    "notReady": "Du kannst gerade {{ready}} Punkte ausgeben. {{waiting}} weitere werden noch bestätigt. Versuch es in ein bis zwei Minuten noch einmal."
   },
   "helper": {
     "title": "Helfer-Wert",

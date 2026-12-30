@@ -88,7 +88,7 @@
   "readAloudAlert": "@{name}: {message}",
   "readAloudSpeech": "{name} anasema: {message}",
   "readAloudToggle": "Soma kwa sauti jumbe zilizolipiwa kwa pointi",
-  "readAloudHint": "Zinasomwa kama boost, bila kujali kiwango cha chini. Inahitaji \"Soma boost kwa sauti\".",
+  "readAloudHint": "Wewe na watazamaji wako mnaisikia, bila kujali kiwango cha chini cha boost.",
   "readAloudLocalOnly": "Imehifadhiwa kwenye kifaa hiki tu: seva hii bado haihifadhi mpangilio huu, kwa hiyo watazamaji bado wanaweza kununua jumbe za kusomwa kwa sauti.",
   "buyMinutes": "+dakika {minutes} kwa pointi {points}",
   "buyMinutesBusy": "Inaongeza muda…",

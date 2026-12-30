@@ -337,7 +337,7 @@
     "onHive": "na Hive",
     "token": {
       "onChain": "{{n}} deles estão na Magi como 3SP.",
-      "onTheWay": "Mais {{n}} chegam em até uma hora."
+      "onTheWay": "Mais {{n}} estão em confirmação. Isso acontece uma vez por dia, ou em poucos minutos quando você tenta gastá-los."
     },
     "openVideo": "Abrir vídeo",
     "earnGroup": {
@@ -409,7 +409,10 @@
       "failed": "Não foi possível enviar os pontos. Tente de novo."
     },
     "receive": "Receber pontos",
-    "slow": "Isso pode levar até um minuto."
+    "slow": "Isso pode levar até um minuto.",
+    "ready": "{{n}} prontos para gastar",
+    "confirming": "{{n}} em confirmação",
+    "notReady": "Você pode gastar {{ready}} pontos agora. Outros {{waiting}} ainda estão sendo confirmados. Tente de novo em um ou dois minutos."
   },
   "helper": {
     "title": "Pontuação de ajudante",
