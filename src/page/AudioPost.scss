@@ -185,7 +185,7 @@
   cursor: pointer;
   // Its hit area and drag look: components/GlobalAudioPlayer/ScrubOverlay.scss.
 }
-.audio-post-progress-fill { height: 100%; border-radius: 3px; background: var(--accent); }
+.audio-post-progress-fill { height: 100%; border-radius: 3px; background: var(--accent-fill); }
 .audio-post-times {
   display: flex;
   justify-content: space-between;
@@ -211,9 +211,9 @@
   padding: 0;
   justify-content: center;
   flex: none;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
-  &:hover { background: var(--accent-hover); }
+  &:hover { background: var(--accent-fill-hover); }
 }
 .audio-post-skip {
   @include v2.control(56);

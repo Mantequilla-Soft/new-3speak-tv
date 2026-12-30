@@ -646,7 +646,7 @@ function Editor({ me }) {
           </ul>
         </nav>
 
-        <main className="translate-main">
+        <div className="translate-main">
           {!q && area && (
             <div className="translate-area-head">
               <h2>{area}</h2>
@@ -755,7 +755,7 @@ function Editor({ me }) {
               )}
             </>
           )}
-        </main>
+        </div>
       </div>
 
       <div className={cx('translate-savebar', dirtyKeys.length > 0 && 'is-dirty')}>

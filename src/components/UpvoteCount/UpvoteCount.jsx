@@ -15,7 +15,7 @@ function UpvoteCount({ count, voted, onClick, loading, onCountEnter, onCountLeav
     <Root
       className={`upvote-count-badge${voted ? ' voted' : ''}${pill ? ' is-pill' : ''}`}
       style={size ? { fontSize: size } : undefined}
-      {...(asButton ? { type: 'button', onClick, 'aria-pressed': !!voted, 'aria-label': label, title: label } : {})}
+      {...(asButton ? { type: 'button', onClick, 'aria-pressed': !!voted, 'aria-label': label && count != null ? `${label} (${count})` : label, title: label } : {})}
     >
       {loading ? (
         children

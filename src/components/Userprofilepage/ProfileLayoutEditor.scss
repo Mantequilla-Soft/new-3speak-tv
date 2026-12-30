@@ -132,7 +132,7 @@
   &:hover { outline-color: var(--muted); }
   // The section whose settings are open: accent frame and handle (37c).
   &.is-open { outline-color: var(--accent); }
-  &.is-open .ple-resize::before { background: var(--accent); }
+  &.is-open .ple-resize::before { background: var(--accent-fill); }
 
   // The section's own spacing is for the plain page; the frame has its own.
   .ple-body .pov-section { margin-bottom: 4px; }
@@ -150,7 +150,7 @@
     right: 0;
     height: 4px;
     border-radius: var(--r-bar);
-    background: var(--accent);
+    background: var(--accent-fill);
   }
   &.is-target--top::after { top: -14px; }
   &.is-target--bottom::after { bottom: -14px; }
@@ -317,7 +317,7 @@
       height: 22px;
       flex: none;
       border-radius: var(--r-bar);
-      background: var(--accent);
+      background: var(--accent-fill);
     }
 
     strong {
@@ -463,7 +463,7 @@
 .ple-frame.is-resizing {
   outline-color: var(--accent);
 
-  .ple-resize::before { background: var(--accent); }
+  .ple-resize::before { background: var(--accent-fill); }
 }
 
 .ple-resize-label {
@@ -667,7 +667,7 @@
     }
   }
 
-  &.is-over::before { height: 4px; background: var(--accent); }
+  &.is-over::before { height: 4px; background: var(--accent-fill); }
 
   span {
     position: relative;
@@ -676,7 +676,7 @@
     display: inline-flex;
     align-items: center;
     border-radius: 7px;
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--on-accent);
     font-size: 10px;
     font-weight: 900;
@@ -732,7 +732,7 @@
 
   > * { grid-column: 1 / -1 !important; }
 
-  .pov-head h3 { @include v2.text(title-sm); }
+  .pov-head h2 { @include v2.text(title-sm); }
 
   .card-container > * { width: 240px; }
   .playlist-card-container > * { width: 200px; }

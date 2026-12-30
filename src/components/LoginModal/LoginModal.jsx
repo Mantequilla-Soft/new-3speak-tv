@@ -332,6 +332,16 @@ function LoginModal({ displayed, onLogin, onClose, loginOptions, intent }) {
       if (ENABLE_METAMASK_SNAP) injectMetaMaskButton();
       tagProviders();
       const modalContent = document.querySelector('#aioha-modal > div > div');
+      // The library does not say it is a window; screen readers need to hear it,
+      // and the keyboard has to start inside it.
+      if (modalContent && modalContent.getAttribute('role') !== 'dialog') {
+        modalContent.setAttribute('role', 'dialog');
+        modalContent.setAttribute('aria-modal', 'true');
+        modalContent.setAttribute('aria-label', t('common.actions.login'));
+        modalContent.tabIndex = -1;
+        modalContent.style.outline = 'none';
+        if (!modalContent.contains(document.activeElement)) modalContent.focus({ preventScroll: true });
+      }
       if (modalContent) {
         // Only show on provider selection page (check for provider list)
         const providerList = modalContent.querySelector('ul');

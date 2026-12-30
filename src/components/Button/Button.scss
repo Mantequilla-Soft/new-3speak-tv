@@ -7,10 +7,10 @@
   white-space: nowrap;
 
   &.prominent {
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--on-accent);
     font-weight: 900;
 
-    &:hover:not(:disabled) { background: var(--accent-hover); color: var(--on-accent); }
+    &:hover:not(:disabled) { background: var(--accent-fill-hover); color: var(--on-accent); }
   }
 }

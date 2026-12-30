@@ -16,6 +16,9 @@ import { sessionVouch } from './podcastProgress';
 
 const BASE = `${CHECKER_URL}/ask-bot`;
 
+/** Opens the bot's window from elsewhere (the simple layout's menu). */
+export const OPEN_ASK_BOT_EVENT = '3speak:open-ask-bot';
+
 export async function fetchAskBotStatus() {
   const res = await fetch(`${BASE}/status`);
   if (!res.ok) return { enabled: false };

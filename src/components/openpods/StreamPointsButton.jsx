@@ -1,3 +1,4 @@
+import { pressable } from '../../lib/pressable';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PointsShopActions, useStreamContext } from '@snapie/hangouts-react';
@@ -33,7 +34,7 @@ export default function StreamPointsButton({ variant = 'button' }) {
   return (
     <>
       {variant === 'rail' ? (
-        <div className="actionItem" onClick={() => setOpen(true)}>
+        <div className="actionItem" {...pressable(() => setOpen(true))} aria-haspopup="dialog">
           <div className="actionButton"><Icon name="toll" size={24} /></div>
           <span className="actionLabel">{label}</span>
         </div>

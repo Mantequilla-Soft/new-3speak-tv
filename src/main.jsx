@@ -76,6 +76,7 @@ import { startDitherSkeletons } from './utils/ditherSkeleton';
 // The v2 design system (tokens, base, .v2-* primitives) loads first; every
 // other stylesheet builds on it. See src/styles/design-system.scss.
 import './styles/design-system.scss';
+import './styles/simple-layout.scss';
 // Icon font, subset to the icons we use (4.5 MB -> ~110 KB). See the file.
 import './styles/material-symbols.css';
 import './index.css';
@@ -132,7 +133,7 @@ const boot = () => createRoot(document.getElementById('root')).render(
             <QueryClientProvider client={queryClient}>
               <Provider store={store}> {/* Wrap the app with the Redux Provider */}
                 <Bootstrap />
-                <ToastContainer className="custom-toast-body"/>
+                <ToastContainer className="custom-toast-body" aria-label="3Speak"/>
               </Provider>
             </QueryClientProvider>
           </AppProviders>

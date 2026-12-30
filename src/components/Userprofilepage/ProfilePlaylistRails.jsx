@@ -121,7 +121,7 @@ export function PlaylistRail({ playlist, count = ITEM_CAP, title, view = 'row', 
       {videos.length > 0 && (
         <section className={`pov-section pov-section--${more ? 'grid' : view}`}>
           <div className="pov-head">
-            <h3>{title || playlist.name}</h3>
+            <h2>{title || playlist.name}</h2>
             <Button as={Link} variant="ghost" size={32} trailing="arrow_forward" className="pov-more" to={`/playlist/${playlist.id}`}>
               {t('profile.overview.viewAll')}
             </Button>

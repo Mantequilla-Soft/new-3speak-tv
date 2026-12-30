@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import SimpleFold from '../Simple/SimpleFold';
+import { useSimpleLayout } from '../../lib/simpleLayout';
 import { Icon } from '../v2/Icon';
 import HiveAvatar from '../HiveAvatar/HiveAvatar';
 import PremiumBadge from '../PremiumBadge/PremiumBadge';
@@ -63,6 +65,7 @@ export default function ProfileHeader({
   // Frame, theme and badge bought with 3Speak Points (lib/cosmetics.js).
   const look = useCosmeticLook(username);
   const { t } = useTranslation();
+  const simple = useSimpleLayout();
   const [hiveBio, setHiveBio] = useState('');
   const [hiveName, setHiveName] = useState('');
   const [hiveLocation, setHiveLocation] = useState('');
@@ -209,7 +212,7 @@ export default function ProfileHeader({
           </div>
           <div className="user-meta">
             <div className="name-row">
-              <h2>{heading}</h2>
+              <h1>{heading}</h1>
             </div>
             {displayName || locationText ? (
               <p className="profile-sub">
@@ -224,10 +227,13 @@ export default function ProfileHeader({
               </p>
             ) : null}
             {meta || aside ? (
+              <SimpleFold label={t('simple.menu.figures')} icon="info">
               <div className="profile-meta-row">
                 {meta}
                 {aside ? <div className="header-aside">{aside}</div> : null}
+                {simple && badges ? <div className="user-badges">{badges}</div> : null}
               </div>
+              </SimpleFold>
             ) : null}
           </div>
           {nameActions || actions ? (
@@ -238,7 +244,7 @@ export default function ProfileHeader({
           ) : null}
         </div>
         {bioText ? <p className="profile-bio">{bioText}</p> : null}
-        {badges ? <div className="user-badges">{badges}</div> : null}
+        {badges && !simple ? <div className="user-badges">{badges}</div> : null}
       </div>
     </div>
   );

@@ -82,6 +82,9 @@ import { useIndexMeta, betterTitle } from '../../lib/videoIndex';
 import AccountImg from '../HiveAvatar/AccountImg';
 import useUnstickPlayerWhileTyping from '../../hooks/useUnstickPlayerWhileTyping';
 import Transcript from './Transcript';
+import { useSimpleLayout } from '../../lib/simpleLayout';
+import SimplePanels from '../Simple/SimplePanels';
+import SimpleFold from '../Simple/SimpleFold';
 import WatchTabs, { useWideWatch, useSideTab } from './WatchTabs';
 import WatchDock from './WatchDock';
 import useListenAndSaveTiles from './useListenAndSaveTiles';
@@ -1320,7 +1323,9 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
   // Wide: the player and a side panel side by side, the dock, chapters and the
   // description below, supporters and voters in a card beside them. Narrow: one
   // column, and every panel is a chip tab above one fixed scroll area.
-  const wide = useWideWatch();
+  // The simple layout is one column at every width, its panels rows that open.
+  const simple = useSimpleLayout();
+  const wide = useWideWatch() && !simple;
   wideRef.current = wide;
   const isOwner = !!user && user.toLowerCase() === String(author || '').toLowerCase();
   const loggedInOnChain = authenticated && isLoggedIn();
@@ -1366,13 +1371,27 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
     !wide && upNext?.length > 0 && 'upnext',
   ].filter(Boolean);
   const [sideTab, pickSideTab] = useSideTab(sideIds);
+  const [openPanels, setOpenPanels] = useState(() => new Set());
+  const togglePanel = useCallback((id, on) => setOpenPanels((prev) => {
+    const next = new Set(prev);
+    if (on) next.add(id); else next.delete(id);
+    return next;
+  }), []);
+  // All closed on every new video; a live chat is what a stream is watched for.
+  const hasChatPanel = isLive || premiereLive;
+  useEffect(() => { setOpenPanels(new Set(hasChatPanel ? ['chat'] : [])); }, [author, permlink, hasChatPanel]);
 
   // A chip below the player opens its panel; on a narrow screen the panel is
   // further down the page, so bring it into view (under the sticky player).
   const openSide = useCallback((id, { remember = true } = {}) => {
+    if (simple) {
+      togglePanel(id, true);
+      requestAnimationFrame(() => document.getElementById(`simple-panel-${id}`)?.scrollIntoView({ block: 'start' }));
+      return;
+    }
     pickSideTab(id, { remember });
     if (!wide) sidePanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, [pickSideTab, wide]);
+  }, [pickSideTab, wide, simple, togglePanel]);
   const openDiscussion = useCallback(() => {
     openSide('discussion');
     setTimeout(() => {
@@ -1810,6 +1829,16 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
     },
   ];
 
+  // The simple layout's dock: vote, save, share and More, which takes the rest.
+  const simpleDock = (() => {
+    const byId = Object.fromEntries(dockTiles.map((tile) => [tile.id, tile]));
+    const main = [byId.vote && { ...byId.vote, label: voteCount > 0 ? `${tagMode ? t('watch.actions.tag') : t('watch.actions.vote')} (${compactNumber(voteCount)})` : byId.vote.label }, byId.save, shareTile].filter(Boolean);
+    const inMain = new Set(main.map((tile) => tile.id));
+    const more = [...dockTiles.filter((tile) => tile.id !== 'comment' && !tile.wideOnly), ...extrasTiles, ...moreTiles]
+      .filter((tile) => tile && !inMain.has(tile.id));
+    return { main, more };
+  })();
+
   // The fullscreen player's action row (FullscreenActions, owner 2026-12-27,
   // "like on YouTube"): vote, comment, share, save, then More with the rest of
   // the dock's menu. Share is always in the row (the reblog is in its sheet),
@@ -1901,6 +1930,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
     {
       id: 'discussion',
       label: t('communities.page.tabs.discussion'),
+      simpleLabel: t('simple.watch.comments'),
       count: videoDetails?.stats?.num_comments || null,
       keepMounted: true,
       flush: true,
@@ -1950,6 +1980,8 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
     !!analysis && {
       id: 'about',
       label: t('watch.about.tab'),
+      // The simple layout has its own "About this video" row.
+      simpleLabel: t('simple.watch.summary'),
       content: <VideoAbout analysis={analysis} embedded />,
     },
     !wide && chapters.length > 0 && {
@@ -2006,14 +2038,91 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
     </div>
   ) : null;
 
-  return (
-    <>
-      <div className={cx('play-video', 'wv2', wide ? 'is-wide' : 'is-narrow', isLive && 'is-live')}>
-        {/* Where it was posted (02 community strip), with Join, the playlist
-            this video is part of, and the title's translation (22a). Above the
-            player and the side panel on a wide screen, under the player on a
-            narrow one. */}
-        {(community_id || playlistData?.playlist || titleMeta.selectedLang) && (
+  // Views · age · payout (02 meta line). The payout opens who shares it.
+  const metaLine = (
+              <div className="wv2-meta">
+                <span>{t('nav.search.views', { count: view || 0, formatted: compactNumber(view || 0) })}</span>
+                <span aria-hidden="true">·</span>
+                <span>{formatRelativeTime(videoDetails?.created_at)}</span>
+                {/* Collab post: "with @fan" once the co-creator accepted. */}
+                {!postIsOffChain && !scheduled && <WatchCollaborators author={author} permlink={permlink} />}
+                {!postIsOffChain && !scheduled && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    {/* An off-chain post has no payout and no beneficiaries: there is
+                        no Hive post to reward. "$0.00" beside it read as "this earned
+                        nothing", which is a different and much worse statement. */}
+                    <span
+                      ref={payoutRef}
+                      className="wv2-meta__payout"
+                      onMouseEnter={() => setShowBeneficiaries(true)}
+                      onMouseLeave={() => setShowBeneficiaries(false)}
+                    >
+                      <PayoutAmount amount={videoDetails?.stats?.total_hive_reward ?? 0} size={12} onClick={() => setPinnedBeneficiaries(prev => !prev)} />
+                    </span>
+                    {(showBeneficiaries || pinnedBeneficiaries) && beneficiaries.length > 0 && (
+                      <BeneficiariesTooltip
+                        beneficiaries={beneficiaries}
+                        payoutInfo={payoutInfo}
+                        displayTotal={videoDetails?.stats?.total_hive_reward ?? 0}
+                        anchorRef={payoutRef}
+                        pinned={pinnedBeneficiaries}
+                        onClose={() => setPinnedBeneficiaries(false)}
+                      />
+                    )}
+                  </>
+                )}
+                {/* The author's tags, as chips in the meta line (02). */}
+                {tags.map((tag) => (
+                  <button type="button" key={tag} className="wv2-tag" onClick={() => handleSelectTag(tag)}>#{tag}</button>
+                ))}
+              </div>
+  );
+
+  // Curated, then the crowd's topics with their share, then "Tag this
+  // video" once voting has closed (33a): a row of 36px chips.
+  const topicChips = (extendedDetails?.mantecurated || (SHOW_TOPIC_TAGS && topicTags?.counts?.length > 0) || canTag) && (
+                <div className="wv2-topics">
+                  {extendedDetails?.mantecurated && (
+                    <button type="button" className="wv2-topic is-curated" onClick={() => handleSelectTag('mantecurated')}>
+                      <img src={mantequillaLogo} alt="" className="wv2-topic__logo" />
+                      {t('watch.tags.curated')}
+                    </button>
+                  )}
+                  {SHOW_TOPIC_TAGS && topicTags?.counts?.map((c) => {
+                    const mine = (interests || []).includes(c.tag);
+                    return (
+                      <button
+                        type="button"
+                        key={`topic-${c.tag}`}
+                        className={cx('wv2-topic', c.count > 0 && 'is-voted', c.auto && 'is-auto', mine && 'is-mine')}
+                        onMouseEnter={(e) => { if (!tagTipPinned) setTagTipHover({ tag: c.tag, el: e.currentTarget }); }}
+                        onMouseLeave={() => { if (!tagTipPinned) setTagTipHover(null); }}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setTagTipPinned((prev) => (prev?.tag === c.tag ? null : { tag: c.tag, el: e.currentTarget }));
+                        }}
+                      >
+                        <Icon name={mine ? 'check' : 'sell'} size={16} />
+                        {displayTag(c.tag)}
+                        <span className="wv2-topic__n num">{c.pct}%</span>
+                      </button>
+                    );
+                  })}
+                  {canTag && (
+                    <button type="button" className="wv2-topic is-add" onClick={toggleTooltip}>
+                      <Icon name="sell" size={16} />
+                      {t('watch.actions.tagVideo')}
+                    </button>
+                  )}
+                </div>
+              );
+
+  // Where it was posted (02 community strip), with Join, the playlist
+  // this video is part of, and the title's translation (22a). Above the
+  // player and the side panel on a wide screen, under the player on a
+  // narrow one.
+  const communityStrip = (community_id || playlistData?.playlist || titleMeta.selectedLang) && (
           <div className="wv2-community">
             {community_id ? (
               <button type="button" className="wv2-community__link" onClick={() => handleCommunityNavigate(community_id)}>
@@ -2065,7 +2174,35 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
               </UiButton>
             )}
           </div>
-        )}
+        );
+
+  // Who made it. On the player in the full layout; under the title, always
+  // there, in the simple one.
+  const creatorBadges = (
+    <>
+      <AuthorBadge
+        author={videoDetails?.author?.id || author}
+        followersCount={followData?.follower_count}
+        showFollow
+        // A follow of an author with no Hive account is stored
+        // off-chain, and they are told when it lands.
+        offChainAuthor={!!postIsOffChain}
+        // Left to the badge for an off-chain author: it reads that
+        // state from the incubation store.
+        isFollowing={postIsOffChain ? undefined : isFollowingCreator}
+        onFollow={(_, willFollow) => setIsFollowingCreator(willFollow)}
+      />
+      {/* A collab post: every co-creator who accepted, each with Follow. */}
+      {collaborators.map((c) => (
+        <AuthorBadge key={c.account} author={c.account} fetchFollowers showFollow />
+      ))}
+    </>
+  );
+
+  return (
+    <>
+      <div className={cx('play-video', 'wv2', simple && 'is-simple', wide ? 'is-wide' : 'is-narrow', isLive && 'is-live')}>
+        {!simple && communityStrip}
 
         <div className="wv2-stage">
           <span className="wv2-glow" aria-hidden="true" />
@@ -2109,25 +2246,8 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
               <video ref={attachVideo} className="wv2-video" playsInline />
               {/* The creator on the video (02): who made this, and Follow. Shown
                   with the controls, so it never sits on a playing picture. */}
-              {!isLive && (
-                <div className={cx('wv2-creator', creatorShown && 'is-shown')}>
-                  <AuthorBadge
-                    author={videoDetails?.author?.id || author}
-                    followersCount={followData?.follower_count}
-                    showFollow
-                    // A follow of an author with no Hive account is stored
-                    // off-chain, and they are told when it lands.
-                    offChainAuthor={!!postIsOffChain}
-                    // Left to the badge for an off-chain author: it reads that
-                    // state from the incubation store.
-                    isFollowing={postIsOffChain ? undefined : isFollowingCreator}
-                    onFollow={(_, willFollow) => setIsFollowingCreator(willFollow)}
-                  />
-                  {/* A collab post: every co-creator who accepted, each with Follow. */}
-                  {collaborators.map((c) => (
-                    <AuthorBadge key={c.account} author={c.account} fetchFollowers showFollow />
-                  ))}
-                </div>
+              {!isLive && !simple && (
+                <div className={cx('wv2-creator', creatorShown && 'is-shown')}>{creatorBadges}</div>
               )}
               {/* Branded preload cover — the SAME splash as the site's initial load
                   (EmergencyScreen "checking"): 3Speak logo + TailChase. Opaque, so it
@@ -2446,14 +2566,16 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
           )}
         </div>
 
-        <WatchTabs
-          tabs={sideTabs}
-          active={sideTab}
-          onChange={(id) => pickSideTab(id)}
-          wide={wide}
-          label={t('watch.side.label')}
-          panelRef={sidePanelRef}
-        />
+        {!simple && (
+          <WatchTabs
+            tabs={sideTabs}
+            active={sideTab}
+            onChange={(id) => pickSideTab(id)}
+            wide={wide}
+            label={t('watch.side.label')}
+            panelRef={sidePanelRef}
+          />
+        )}
 
         <div className="wv2-main">
           {/* Notices that belong to the video rather than the page — the
@@ -2487,86 +2609,15 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
                 <p className="wv2-title-original">{t('watch.about.originalTitle', { title: videoDetails?.title })}</p>
               )}
 
-              {/* Views · age · payout (02 meta line). The payout opens who shares it. */}
-              <div className="wv2-meta">
-                <span>{t('nav.search.views', { count: view || 0, formatted: compactNumber(view || 0) })}</span>
-                <span aria-hidden="true">·</span>
-                <span>{formatRelativeTime(videoDetails?.created_at)}</span>
-                {/* Collab post: "with @fan" once the co-creator accepted. */}
-                {!postIsOffChain && !scheduled && <WatchCollaborators author={author} permlink={permlink} />}
-                {!postIsOffChain && !scheduled && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    {/* An off-chain post has no payout and no beneficiaries: there is
-                        no Hive post to reward. "$0.00" beside it read as "this earned
-                        nothing", which is a different and much worse statement. */}
-                    <span
-                      ref={payoutRef}
-                      className="wv2-meta__payout"
-                      onMouseEnter={() => setShowBeneficiaries(true)}
-                      onMouseLeave={() => setShowBeneficiaries(false)}
-                    >
-                      <PayoutAmount amount={videoDetails?.stats?.total_hive_reward ?? 0} size={12} onClick={() => setPinnedBeneficiaries(prev => !prev)} />
-                    </span>
-                    {(showBeneficiaries || pinnedBeneficiaries) && beneficiaries.length > 0 && (
-                      <BeneficiariesTooltip
-                        beneficiaries={beneficiaries}
-                        payoutInfo={payoutInfo}
-                        displayTotal={videoDetails?.stats?.total_hive_reward ?? 0}
-                        anchorRef={payoutRef}
-                        pinned={pinnedBeneficiaries}
-                        onClose={() => setPinnedBeneficiaries(false)}
-                      />
-                    )}
-                  </>
-                )}
-                {/* The author's tags, as chips in the meta line (02). */}
-                {tags.map((tag) => (
-                  <button type="button" key={tag} className="wv2-tag" onClick={() => handleSelectTag(tag)}>#{tag}</button>
-                ))}
-              </div>
+              {!simple && metaLine}
 
-              {/* Curated, then the crowd's topics with their share, then "Tag this
-                  video" once voting has closed (33a): a row of 36px chips. */}
-              {(extendedDetails?.mantecurated || (SHOW_TOPIC_TAGS && topicTags?.counts?.length > 0) || canTag) && (
-                <div className="wv2-topics">
-                  {extendedDetails?.mantecurated && (
-                    <button type="button" className="wv2-topic is-curated" onClick={() => handleSelectTag('mantecurated')}>
-                      <img src={mantequillaLogo} alt="" className="wv2-topic__logo" />
-                      {t('watch.tags.curated')}
-                    </button>
-                  )}
-                  {SHOW_TOPIC_TAGS && topicTags?.counts?.map((c) => {
-                    const mine = (interests || []).includes(c.tag);
-                    return (
-                      <button
-                        type="button"
-                        key={`topic-${c.tag}`}
-                        className={cx('wv2-topic', c.count > 0 && 'is-voted', c.auto && 'is-auto', mine && 'is-mine')}
-                        onMouseEnter={(e) => { if (!tagTipPinned) setTagTipHover({ tag: c.tag, el: e.currentTarget }); }}
-                        onMouseLeave={() => { if (!tagTipPinned) setTagTipHover(null); }}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setTagTipPinned((prev) => (prev?.tag === c.tag ? null : { tag: c.tag, el: e.currentTarget }));
-                        }}
-                      >
-                        <Icon name={mine ? 'check' : 'sell'} size={16} />
-                        {displayTag(c.tag)}
-                        <span className="wv2-topic__n num">{c.pct}%</span>
-                      </button>
-                    );
-                  })}
-                  {canTag && (
-                    <button type="button" className="wv2-topic is-add" onClick={toggleTooltip}>
-                      <Icon name="sell" size={16} />
-                      {t('watch.actions.tagVideo')}
-                    </button>
-                  )}
-                </div>
-              )}
+              {!simple && topicChips}
 
             </div>
-            {!scheduled && <WatchDock tiles={dockTiles} extrasTiles={extrasTiles} moreTiles={moreTiles} moreRows={moreRows} wide={wide} />}
+            {simple && !isLive && <div className="wv2-creator-row">{creatorBadges}</div>}
+            {!scheduled && (simple
+              ? <WatchDock tiles={simpleDock.main} moreTiles={simpleDock.more} moreRows={moreRows} wide={false} />
+              : <WatchDock tiles={dockTiles} extrasTiles={extrasTiles} moreTiles={moreTiles} moreRows={moreRows} wide={wide} />)}
           </div>
 
           {/* Voters list for the hovered/pinned topic chip. */}
@@ -2679,7 +2730,7 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
           )}
 
           {/* Show PlaylistBar when watching from a playlist, otherwise show VideoPlaylists */}
-          {playlistData ? (
+          {!playlistData && simple ? null : playlistData ? (
             <PlaylistBar
               playlist={playlistData.playlist}
               videos={playlistData.videos}
@@ -2710,6 +2761,15 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
 
           {wide && <ChapterCards chapters={chapters} current={chapterAt} onSeek={seekChapter} videoId={videoControls?.previewVideoId} />}
 
+          <SimpleFold row label={t('simple.watch.about')}>
+          {simple && (
+            <>
+              {communityStrip}
+              {metaLine}
+              {topicChips}
+              {!playlistData && <VideoPlaylists author={author} permlink={permlink} />}
+            </>
+          )}
           <div className="wv2-desc">
             {/* BlogContent falls back to fetching the post from Hive, which has
                 never heard of an off-chain one — that is the "No content
@@ -2756,6 +2816,8 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
             />
           )}
 
+          </SimpleFold>
+
           {/* Cinema reaction size: the reactions run full width under the description. */}
           {cinemaReactionPanel && (
             <div className="cinema-reactions-slot">
@@ -2763,6 +2825,16 @@ const PlayVideo = ({ videoDetails, author, permlink, mediaUnavailable = false, m
             </div>
           )}
         </div>
+
+        {simple && (
+          <SimplePanels
+            tabs={sideTabs.filter((tab) => tab && tab.id !== 'upnext')}
+            open={openPanels}
+            onToggle={togglePanel}
+            label={t('watch.side.label')}
+            panelRef={sidePanelRef}
+          />
+        )}
 
         {wide && !scheduled && (
           <aside className="wv2-aside" ref={creditsRef}>

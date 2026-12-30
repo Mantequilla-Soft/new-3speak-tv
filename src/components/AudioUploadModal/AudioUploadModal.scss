@@ -155,7 +155,7 @@
     border-color: var(--accent);
     background: var(--accent-tint-strong);
 
-    .audio-upload-step-n { background: var(--accent); color: var(--on-accent); }
+    .audio-upload-step-n { background: var(--accent-fill); color: var(--on-accent); }
   }
 
   &.is-next {
@@ -520,10 +520,10 @@
   padding: 0;
   border: 0;
   border-radius: var(--r-md);
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
 
-  &:is(button) { cursor: pointer; &:hover { background: var(--accent-hover); } }
+  &:is(button) { cursor: pointer; &:hover { background: var(--accent-fill-hover); } }
 }
 
 .audio-upload-rec-text {
@@ -543,7 +543,7 @@
   flex: none;
   margin-right: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--accent-fill);
   animation: audio-upload-pulse 1.1s ease-in-out infinite;
 }
 

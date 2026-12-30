@@ -207,7 +207,7 @@ $wide: 1024px;
     .author-badge-link { gap: 6px; img { width: 24px; height: 24px; } }
     .author-name { font-size: 12px; }
     .followers-count { display: none; }
-    .follow-btn { height: 28px; border-radius: 8px; padding: 0 10px; background: var(--accent); color: var(--on-accent); }
+    .follow-btn { height: 28px; border-radius: 8px; padding: 0 10px; background: var(--accent-fill); color: var(--on-accent); }
   }
 }
 
@@ -553,7 +553,7 @@ $wide: 1024px;
   &:active { transform: scale(.98); }
 
   &__logo { width: 16px; height: 16px; border-radius: var(--r-xs); }
-  &__n { @include v2.mono(10, 500); opacity: .7; }
+  &__n { @include v2.mono(10, 500); }
 
   &.is-curated { background: var(--cyan-tint); border-color: var(--cyan); color: var(--cyan); }
   &.is-mine { background: var(--cyan-tint); color: var(--cyan); }

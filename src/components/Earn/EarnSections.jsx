@@ -70,7 +70,7 @@ export function ShareEarnSection() {
   }
 
   return (
-    <Section title={t('shareEarn.title')}>
+    <Section heading="h2" title={t('shareEarn.title')}>
       <Row
         variant="well"
         title={t('shareEarn.settings.acceptOthers')}
@@ -107,7 +107,7 @@ export function ReferralSection() {
   // 38a: the link in a well with Copy, what a referral earns as three tiles,
   // and the fine print.
   return (
-    <Section title={t('settings.referrals.title')}>
+    <Section heading="h2" title={t('settings.referrals.title')}>
       <div className="settings-copy-well v2-well">
         <input
           id="settings-referral-link"

@@ -586,6 +586,7 @@ function VideoControls({
                   ref={volSliderRef}
                   type="range"
                   className="vc-volume-slider"
+                  aria-label={t('audio.player.volume')}
                   min="0"
                   max="1"
                   step="0.01"

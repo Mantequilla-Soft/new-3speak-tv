@@ -88,6 +88,7 @@ const HiveAvatar = forwardRef(function HiveAvatar(
           username={username}
           size={badgeSize}
           className="hive-avatar__badge"
+          focusable={alt !== ''} // a picture beside its own name is decoration: no extra Tab stop
         />
       )}
     </span>

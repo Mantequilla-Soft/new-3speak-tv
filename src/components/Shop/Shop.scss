@@ -73,7 +73,7 @@
     color: var(--muted);
     pointer-events: none;
   }
-  &__owned.is-on { background: var(--accent); color: var(--on-accent, #fff); }
+  &__owned.is-on { background: var(--accent-fill); color: var(--on-accent, #fff); }
   .shop-swatch { width: 36px; height: 36px; }
   .shop-swatch.is-badge { font-size: 28px; line-height: 36px; }
   .shop-list__name { flex: none; width: 100%; font-size: 12px; line-height: 1.2; text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; hyphens: auto; }

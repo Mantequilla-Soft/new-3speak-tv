@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Icon } from '../v2/Icon';
 import { useReviewModal } from '../../lib/reviewStore';
 import { useAppStore } from '../../lib/store';
+import { useSimpleLayout } from '../../lib/simpleLayout';
 import './ReviewModal.scss';
 
 // Placeholder trigger for the review popup (area: 'global'). Shown ONLY on the
@@ -17,7 +18,9 @@ export default function ReviewFab() {
   // the FAB above it while it's showing (else the FAB covers that bar).
   const miniPlayer = useAppStore((s) => s.miniPlayer);
 
-  if (location.pathname !== '/') return null;
+  // The simple layout has Feedback in its menu instead of a floating button.
+  const simple = useSimpleLayout();
+  if (simple || location.pathname !== '/') return null;
 
   return (
     <button

@@ -100,7 +100,7 @@
 
 // Dock: a header (viewers, time live, time left, boosts, goal, then the tabs
 // when the link carries the dock key) over a body. The chat stacks from the
-// bottom of the body and overflows at its top, so the header always stays.
+// bottom of the body and scrolls there, so the header always stays.
 .obs-chat--dock {
   justify-content: flex-start;
   padding: 0;
@@ -111,6 +111,15 @@
   select option {
     background: var(--surface);
     color: var(--text);
+  }
+
+  // LiveKitRoom's own wrapper around the header and body: without this it grows
+  // with its content, past the window's end, and nothing in it can scroll.
+  > .lk-room-container {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
   }
 }
 
@@ -177,7 +186,7 @@
   min-height: 36px;
   padding: 0 12px;
   border-radius: var(--r-md);
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
   font-weight: 700;
   text-decoration: none;
@@ -213,6 +222,43 @@
   }
 }
 
+// The dock's messages: newest at the bottom, older ones by scrolling up.
+.obs-chat__feed {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.obs-chat__scroll {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+
+  // Few messages sit at the bottom. (justify-content: flex-end would put the
+  // older ones out of reach of the scrollbar.)
+  > .obs-chat__list { flex: none; margin-top: auto; }
+}
+
+.obs-chat__to-end {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cyan);
+  color: var(--on-cyan, #000);
+  cursor: pointer;
+}
+
 // Chat, Live, Boosts: the dock's own segmented row.
 .obs-chat__tabs {
   display: flex;
@@ -241,6 +287,7 @@
   }
 }
 
+.obs-chat--dock > .obs-chat__notice { margin: 12px 10px 0; }
 .obs-chat__notice {
   margin: 0 8px 8px;
   padding: 8px 10px;

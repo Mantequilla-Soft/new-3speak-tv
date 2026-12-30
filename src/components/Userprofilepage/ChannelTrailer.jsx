@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { isSimpleLayout } from '../../lib/simpleLayout';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
@@ -113,7 +114,7 @@ export default function ChannelTrailer({
   useEffect(() => {
     if (!valid || !player || !attached) return;
     loadVideo(`${author}/${permlink}`)
-      .then(() => player.play?.().catch(() => {}))   // blocked autoplay is not an error worth surfacing
+      .then(() => (isSimpleLayout() ? null : player.play?.().catch(() => {})))   // blocked autoplay is not an error worth surfacing
       .catch(() => {});
   }, [valid, author, permlink, player, attached, loadVideo]);
 
@@ -211,7 +212,7 @@ export default function ChannelTrailer({
       {/* 20b: the player and its text in one surface card. */}
       <div className="ct-card">
         <div className="channel-trailer">
-          <video ref={videoRef} playsInline controls={!turned} muted autoPlay />
+          <video ref={videoRef} playsInline controls={!turned} muted autoPlay={!isSimpleLayout()} />
           {turned !== 0 && (
             <TurnedControls
               playerState={playerState}

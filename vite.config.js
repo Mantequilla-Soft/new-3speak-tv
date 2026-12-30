@@ -78,6 +78,20 @@ const preloadRouteChunks = () => ({
   },
 });
 
+// Small text (10 to 14px) can be raised as a whole: every such font-size becomes
+// max(13px, var(--min-text, 0px)). --min-text is only set by the simple layout
+// (src/styles/simple-layout.scss); without it the size is what it always was.
+const minTextSize = () => ({
+  postcssPlugin: "3speak-min-text",
+  Declaration: {
+    "font-size": (decl) => {
+      const px = decl.value.match(/^(\d+(?:\.\d+)?)px$/)?.[1];
+      if (px && Number(px) >= 10 && Number(px) <= 14) decl.value = `max(${px}px, var(--min-text, 0px))`;
+    },
+  },
+});
+minTextSize.postcss = true;
+
 export default defineConfig({
   plugins: [
     react(),
@@ -331,6 +345,7 @@ export default defineConfig({
   },
 
   css: {
+    postcss: { plugins: [minTextSize()] },
     devSourcemap: true,
   },
 

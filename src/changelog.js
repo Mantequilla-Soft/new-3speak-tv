@@ -18,6 +18,78 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.366',
+    category: 'live',
+    date: '2026-12-30',
+    summary: 'In a live prediction on your phone, you now see when your points are still being confirmed.',
+  },
+  {
+    version: '2.0.365',
+    category: 'live',
+    date: '2026-12-30',
+    summary: 'Tap the boost goal on a live stream to send a boost, and see your balance before you send.',
+  },
+  {
+    version: '2.0.364',
+    category: 'live',
+    date: '2026-12-30',
+    summary: 'In a live chat, the badge someone wears now sits on their avatar.',
+  },
+  {
+    version: '2.0.363',
+    category: 'live',
+    date: '2026-12-30',
+    summary: 'Sending a message in a live chat on your phone now closes the keyboard, and the stream fills the screen again.',
+  },
+  {
+    version: '2.0.362',
+    category: 'live',
+    date: '2026-12-30',
+    summary: 'In fullscreen on a phone, the live chat is no longer covered by a dark layer, and you can scroll it.',
+  },
+  {
+    version: '2.0.361',
+    category: 'live',
+    date: '2026-12-30',
+    summary: 'The button to turn on a live stream\'s sound is now on the player, where you can see it.',
+  },
+  {
+    version: '2.0.360',
+    category: 'live',
+    date: '2026-12-30',
+    summary: 'Fullscreen on a live stream now turns your phone sideways and stays in fullscreen.',
+  },
+  {
+    version: '2.0.359',
+    category: 'general',
+    date: '2026-12-30',
+    summary: 'Red and cyan are a little deeper across 3Speak, so text and buttons are easier to read.',
+  },
+  {
+    version: '2.0.358',
+    category: 'comments',
+    date: '2026-12-30',
+    summary: 'Adding a picture to a comment? You can now describe it for people who can\'t see it.',
+  },
+  {
+    version: '2.0.357',
+    category: 'general',
+    date: '2026-12-30',
+    summary: '3Speak is now easier to use with just a keyboard, from the video player to the menus.',
+  },
+  {
+    version: '2.0.356',
+    category: 'settings',
+    date: '2026-12-30',
+    summary: 'New Simple layout: fewer things on the page and larger text. Switch any time under Layout in the menu or in Settings.',
+  },
+  {
+    version: '2.0.355',
+    category: 'upload',
+    date: '2026-12-30',
+    summary: 'YouTube imports now keep trying longer when YouTube blocks a download, so fewer of them fail.',
+  },
+  {
     version: '2.0.349',
     category: 'settings',
     date: '2026-12-29',

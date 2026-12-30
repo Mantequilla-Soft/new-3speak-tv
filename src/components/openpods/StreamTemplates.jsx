@@ -187,7 +187,8 @@ function SecretBox({ token }) {
 /**
  * The user's chat URL for OBS: one link for all their streams (the server
  * finds whichever room they are live in), meant as a Custom Browser Dock. See
- * page/ObsChatOverlay; without dock=1 the same page is an overlay for the video.
+ * page/ObsChatOverlay; without dock=1 the same page is an overlay for the video
+ * ("Copy overlay URL").
  *
  * The dock link also carries the dock key (`control`), which lets the dock run
  * polls, predictions, raids and the boost settings: a credential like the
@@ -203,13 +204,26 @@ function ChatUrlBox({ overlayKey, token }) {
   const copy = async () => {
     setBusy(true);
     try {
-      // Without the dock key (an older server) the dock still shows the chat.
-      const dockKey = await getDockKey(token).then((d) => d?.key || null).catch(() => null);
+      // An older server has no dock keys (404): its dock still shows the chat.
+      // Any other failure must not hand out a link that lacks the controls.
+      const dockKey = await getDockKey(token).then((d) => d?.key || null, (err) => {
+        if (err?.status === 404) return null;
+        throw err;
+      });
       if (await copyText(urlWith(dockKey))) toast.success(t('live.obs.chatBox.copied'));
       else toast.error(t('live.obs.copyFailed'));
+    } catch {
+      toast.error(t('live.obs.copyFailed'));
     } finally {
       setBusy(false);
     }
+  };
+  // The chat over the video, as a Browser Source: the same page without dock=1.
+  // Never with the dock key, which it has no use for.
+  const copyOverlay = async () => {
+    const url = `${window.location.origin}/obs/chat?key=${encodeURIComponent(overlayKey)}`;
+    if (await copyText(url)) toast.success(t('live.obs.chatBox.overlayCopied'));
+    else toast.error(t('live.obs.copyFailed'));
   };
   const reset = async () => {
     setBusy(true);
@@ -232,6 +246,7 @@ function ChatUrlBox({ overlayKey, token }) {
         <span> · {t('live.obs.chatBox.desc')}</span>
       </p>
       <Button variant="cyan" size={36} onClick={copy} disabled={busy}>{t('live.obs.chatBox.copy')}</Button>
+      <Button variant="secondary" size={36} onClick={copyOverlay}>{t('live.obs.chatBox.copyOverlay')}</Button>
       <Button variant="danger" size={36} onClick={() => setConfirmReset(true)} disabled={busy}>{t('common.actions.reset')}</Button>
       {confirmReset && (
         <ConfirmSheet

@@ -176,10 +176,12 @@
       "resetFailed": "Nie udało się zresetować sekretu transmisji."
     },
     "chatBox": {
-      "title": "Twój czat w OBS",
+      "title": "Steruj swoim streamem 3Speak przez dok OBS",
       "desc": "dodaj jako niestandardowy dok przeglądarki: czat, ankiety, przewidywania, rajdy i ustawienia boostów. Zachowaj link dla siebie.",
       "copy": "Kopiuj URL czatu",
       "copied": "Skopiowano URL czatu",
+      "copyOverlay": "Kopiuj URL nakładki",
+      "overlayCopied": "Skopiowano URL nakładki",
       "resetTitle": "Zresetować link doku?",
       "resetConfirm": "Doki ze starym linkiem od razu przestają obsługiwać ankiety, rajdy i ustawienia boostów; ich czat działa dalej. Potem wklej nowy link do OBS.",
       "resetButton": "Zresetuj link",
@@ -214,9 +216,9 @@
       "audio": "Dźwięk 48 kHz",
       "bframes": "Bez B-frames",
       "chatTitle": "Zobacz czat w OBS",
-      "chatCopy": "Na górze tej strony, w sekcji „Twój czat w OBS”, kliknij „Kopiuj URL czatu”. To jeden link do wszystkich twoich streamów.",
+      "chatCopy": "Na górze tej strony, w sekcji „Steruj swoim streamem 3Speak przez dok OBS”, kliknij „Kopiuj URL czatu”. To jeden link do wszystkich twoich streamów.",
       "chat2": "W OBS otwórz menu \"Docks\" i wybierz \"Custom Browser Docks\". Wpisz nazwę, np. \"Czat 3Speak\", wklej URL i kliknij \"Apply\". Nowe wiadomości pojawiają się w tym panelu, gdy jesteś na żywo. Widzowie nigdy go nie widzą.",
-      "chat3": "Widzowie już widzą czat obok twojego streamu, więc nie musisz dodawać go do obrazu. Tylko jeśli udostępniasz stream także gdzie indziej: dodaj ten sam URL jako źródło \"Browser\" i usuń \"&dock=1\" z końca. Wtedy wiadomości pojawiają się na obrazie i znikają po 30 sekundach.",
+      "chat3": "Widzowie już widzą czat obok twojego streamu, więc nie musisz dodawać go do obrazu. Tylko jeśli udostępniasz stream także gdzie indziej: kliknij \"Kopiuj URL nakładki\" u góry tej strony i dodaj go jako źródło \"Browser\". Wtedy wiadomości pojawiają się na obrazie i znikają po 30 sekundach.",
       "chatOptions": "Opcjonalnie dopisz na końcu URL: &max=10 pokazuje mniej linii, &size=18 powiększa tekst, &fade=0 zostawia wiadomości na obrazie.",
       "limitsFree": "Darmowe transmisje kończą się po 30 minutach i mają znak wodny 3Speak. Z 3Speak Pro możesz nadawać przez 4 godziny bez znaku wodnego.",
       "limitsPro": "Z 3Speak Pro twoje transmisje mogą trwać 4 godziny i nie mają znaku wodnego."
@@ -311,6 +313,8 @@
       "timeLeft": "Pozostały czas do końca transmisji",
       "boosts": "Boosty otrzymane w tej transmisji",
       "controlInvalid": "Ten link doku został zresetowany, więc ankiety, rajdy i ustawienia boostów są tu wyłączone. Skopiuj ponownie URL czatu z karty Szablony w Stream Studio.",
+      "controlMissing": "To stary link doku, więc pokazuje tylko czat: bez ankiet, rajdów, ustawień boostów i przekaźnika GPU. Skopiuj ponownie URL czatu z karty Szablony w Stream Studio.",
+      "toNewest": "Przejdź do najnowszych wiadomości",
       "tabs": {
         "label": "Dok",
         "chat": "Czat",

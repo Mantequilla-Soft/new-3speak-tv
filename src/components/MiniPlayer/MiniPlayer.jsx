@@ -1,3 +1,4 @@
+import { pressKeys } from '../../lib/pressable';
 import { useEffect, useCallback, useRef, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { createPortal } from 'react-dom';
@@ -91,7 +92,7 @@ const MiniPlayer = () => {
       <div className="mini-player-video">
         <video ref={videoRef} playsInline muted={false} />
       </div>
-      <div className="mini-player-info">
+      <div className="mini-player-info" {...pressKeys(handleNavigateToWatch)}>
         <span className="mini-player-title">{miniPlayer.title || t('player.mini.untitled')}</span>
         <span className="mini-player-author">@{miniPlayer.author}</span>
       </div>

@@ -114,7 +114,7 @@
     &.is-on {
       border-color: var(--accent);
       background: var(--accent-tint-strong);
-      .lb-cat__icon { background: var(--accent); color: var(--on-accent); }
+      .lb-cat__icon { background: var(--accent-fill); color: var(--on-accent); }
     }
 
     // On a phone the tile is icon + name; the board list is the chips below.
@@ -195,7 +195,7 @@
       place-items: center;
       // A tint, not a second solid red: the podium medal and the page action own the fills
       background: var(--accent-tint-strong);
-      color: var(--accent);
+      color: var(--accent-hover);
       font-family: var(--font-mono);
       font-size: 13px;
       font-weight: 900;
@@ -276,7 +276,7 @@
         background: var(--accent-tint-strong);
         border-color: var(--accent);
 
-        .lb-podium-medal { background: var(--accent); color: var(--on-accent); }
+        .lb-podium-medal { background: var(--accent-fill); color: var(--on-accent); }
         .lb-podium-avatar img { width: 72px; height: 72px; }
 
         @include v2.mobile {

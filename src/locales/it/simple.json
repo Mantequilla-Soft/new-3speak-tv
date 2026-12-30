@@ -1,0 +1,33 @@
+{
+  "layout": {
+    "title": "Aspetto",
+    "question": "Quale aspetto preferisci?",
+    "hint": "Puoi tornare indietro quando vuoi, dal menu o dalle Impostazioni.",
+    "full": "Completo",
+    "fullSub": "Tutto in una pagina, come sempre.",
+    "simple": "Semplice",
+    "simpleSub": "Meno cose sulla pagina, testo più grande e niente si muove da solo. Tutto il resto è nel menu."
+  },
+  "options": "Filtro e opzioni",
+  "on": "Sì",
+  "off": "No",
+  "menu": {
+    "title": "Menu",
+    "content": "Contenuti",
+    "account": "Account",
+    "unread": "{{count}} nuove",
+    "watch": "Guarda",
+    "mine": "I tuoi contenuti",
+    "help": "Impostazioni e aiuto",
+    "stories": "Storie",
+    "updates": "Novità per te",
+    "activity": "Attività recente",
+    "figures": "Dati dell'account"
+  },
+  "watch": {
+    "about": "Su questo video",
+    "summary": "Riassunto",
+    "comments": "Commenti"
+  },
+  "skip": "Vai al contenuto"
+}

@@ -797,7 +797,7 @@ describe('the audio player: the queue', () => {
     act(() => { store().audioAddToQueue(B) })
     await user.click(screen.getByRole('button', { name: /^Queue/ }))
     const row = screen.getByText('Track 2').closest('li')
-    for (const b of within(row).getAllByRole('button')) expect(b).toHaveAccessibleName(/remove|move/i)
+    for (const b of within(row).getAllByRole('button')) expect(b).toHaveAccessibleName(/remove|move|Track 2/i) // the track itself plays
   })
 
   it('after closing, keeps a small "continue" bar while the queue holds something', async () => {

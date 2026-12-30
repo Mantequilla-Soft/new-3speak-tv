@@ -51,6 +51,9 @@ import { cx } from "../components/v2/helpers";
 import { useTranslation } from "react-i18next";
 import useCardSize from "../hooks/useCardSize";
 import HomeHero from "../components/HomeHero/HomeHero";
+import { useSimpleLayout } from "../lib/simpleLayout";
+import SimpleFold from "../components/Simple/SimpleFold";
+import OfferNotifications from "../components/nav/OfferNotifications";
 import HomeActivity from "../components/HomeActivity/HomeActivity";
 import { fetchFeaturedPages } from "../lib/featuredPages";
 import { spreadIn } from "../lib/spreadIn";
@@ -75,6 +78,14 @@ const feedParams = (feed = null) => {
   // order is stable across navigation and only changes on a real refresh.
   p += `&seed=${getFeedSeed()}`;
   return p;
+};
+
+// /?show=<part> in the simple layout, and each one's title.
+const HOME_PARTS = {
+  spotlight: 'cards.badges.spotlight',
+  stories: 'simple.menu.stories',
+  updates: 'simple.menu.updates',
+  activity: 'simple.menu.activity',
 };
 
 // Only for the follow feed with nobody followed yet: out of the first download.
@@ -623,6 +634,7 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
   const { t } = useTranslation();
   const { authenticated, user, showNsfw, hideWatched, hideAi, hideWarmup, interests } = useAppStore();
   const navigate = useNavigate();
+  const simple = useSimpleLayout();
   const homeCardSize = useCardSize(); // large only on mobile, see hooks/useCardSize
   // Who is looking, for feature gates that are keyed on a name. A warm-up user
   // has a handle and no Hive username, so `user` alone is null for them.
@@ -840,7 +852,13 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
   );
   // The hero's videos are not repeated in the grid below it.
   const spotlightKeys = useMemo(() => new Set(spotlight.map((v) => featuredKeyOf(v).toLowerCase())), [spotlight]);
-  const withFeatured = (vids) => (spotlightKeys.size
+  // The simple layout has no Spotlight over the feed, so they stay in it, and the
+  // week's paid Spotlight leads the feed, labelled Promoted.
+  const paidLead = simple && paidSpotlight && !isDismissed(paidSpotlight) ? { ...paidSpotlight, promoted: true } : null;
+  const withPaidLead = (vids) => (paidLead
+    ? [paidLead, ...vids.filter((v) => featuredKeyOf(v).toLowerCase() !== featuredKeyOf(paidLead).toLowerCase())]
+    : vids);
+  const withFeatured = (vids) => (simple ? withPaidLead(vids) : spotlightKeys.size
     ? vids.filter((v) => !spotlightKeys.has(featuredKeyOf(v).toLowerCase()))
     : vids);
 
@@ -903,13 +921,13 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
   // skips the shorts request entirely rather than fetching and hiding.
   const inlineShorts = useAppStore((st) => st.inlineShorts);
   const shortsMode = useMemo(() => {
-    if (inlineShorts === false) return null;
+    if (inlineShorts === false || simple) return null;
     const k = activeSection?.key;
     if (k === 'discover' || k === 'interests') return 'ranked';
     if (k === 'home' && authenticated && user) return 'follow';
     if (k === 'new') return 'chrono';
     return null;
-  }, [inlineShorts, activeSection?.key, authenticated, user]);
+  }, [inlineShorts, activeSection?.key, authenticated, user, simple]);
 
   const shortsSectionKey = activeSection?.key || null;
   const shortsQ = useInfiniteQuery({
@@ -960,12 +978,12 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
   // you follow. null = none for this section.
   const communityMode = useMemo(() => {
     // From 1280px up the activity panel beside the feed shows these instead.
-    if (isWide) return null;
+    if (isWide || simple) return null;
     const k = activeSection?.key;
     if (k === 'discover' || k === 'new') return 'all';
     if ((k === 'interests' || k === 'home') && authenticated && user) return 'following';
     return null;
-  }, [activeSection?.key, authenticated, user, isWide]);
+  }, [activeSection?.key, authenticated, user, isWide, simple]);
 
   // Discover is a browse surface, so it gets a TIGHTER freshness window than the
   // other sections: community posts from the last 3 days, playlist changes from
@@ -1241,7 +1259,7 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
     // Only interest-having users get the "follow these" rail (it's interest-matched).
     // Gating here — not just inside the component — keeps an empty rail from ever
     // reserving an interleave slot (which would open a grid-gap where nothing renders).
-    const creatorsMode = hasInterests && (s.key === 'discover' || s.key === 'interests');
+    const creatorsMode = !simple && hasInterests && (s.key === 'discover' || s.key === 'interests');
     return (
       <>
         {toolbar}
@@ -1282,11 +1300,45 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
     );
   };
 
+  // Simple layout: the sections of the full Home that are not the feed are pages
+  // of their own, opened from the menu (/?show=spotlight and so on).
+  const part = simple ? HOME_PARTS[searchParams.get('show')] : null;
+  if (part) {
+    const show = searchParams.get('show');
+    return (
+      <div className="home-grouped-container home-simple-part" data-card-size={homeCardSize || 'small'}>
+        <Link to="/" className="home-simple-part__back"><Icon name="arrow_back" size={24} /> {t('common.nav.home')}</Link>
+        <h1>{t(part)}</h1>
+        {show === 'spotlight' && <Card3 videos={spotlight} loading={featuredLoading} getContentForVideo={getContentForVideo} getViewCount={getViewCount} surface="home" />}
+        {show === 'stories' && <ShortsStories tiles />}
+        {show === 'activity' && <HomeActivity />}
+        {show === 'updates' && (
+          <>
+            <OfferNotifications />
+            <LiveFromFollowing />
+            <div className="home-strips">
+              <RecapStrip />
+              <NewFromFollowing />
+              <ContinueWatching />
+              <ShareEarnStrip />
+              <ChallengeStrip />
+              <IdeasStrip />
+              <UpcomingPremieresStrip />
+            </div>
+            <SuggestedCreators variant="interests" perRow={3} />
+          </>
+        )}
+      </div>
+    );
+  }
+
   return (
     <PullToRefresh onRefresh={handleRefresh}>
     <div className="home-grouped-container home-tabbed" data-card-size={homeCardSize || 'small'}>
+      <h1 className="v2-sr">{t('common.nav.home')}</h1>
       {/* Logged-out first visits only. */}
       <WelcomeBanner />
+      {!simple && (<>
       {/* The Spotlight (20a): the featured videos, full width under the bar. */}
       <HomeHero videos={spotlight} pending={featuredLoading && !spotlight.length} />
       <ShortsStories tiles />
@@ -1313,6 +1365,7 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
         {/* Premieres coming up (and running), from every creator, with Hide. */}
         <UpcomingPremieresStrip />
       </div>
+      </>)}
       {/* A creator blocked from uploading: the banner sits here on Home, under
           the Spotlight and over the feed tabs (the app-level copy hides it). */}
       <UploadBlockNotice inline />
@@ -1338,6 +1391,7 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
                 </button>
               ))}
             </div>
+            <SimpleFold className="home-simple-tools">
             <div className="home-tabs-tools">
               {/* The "Watched videos" filter of the tab on show (For you,
                   Following), signed in only: the checker needs currentuser to
@@ -1353,6 +1407,7 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
                 <Icon name="tune" size={18} /> <span>{t('feeds.home.customize')}</span>
               </button>
             </div>
+            </SimpleFold>
           </div>
 
           {customizeOpen && (
@@ -1368,7 +1423,7 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
             {renderPanel(activeSection)}
           </div>
         </div>
-        {isWide && (
+        {isWide && !simple && (
           <aside className="home-aside">
             <HomeActivity />
           </aside>

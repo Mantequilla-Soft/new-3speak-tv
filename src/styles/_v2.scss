@@ -76,7 +76,7 @@ $roles: (
   @include control($h);
   @include text(label);
   @if $h <= 32 { font-size: 12px; }
-  @if $variant == primary { background: var(--accent); color: var(--on-accent); font-weight: 900; &:hover { background: var(--accent-hover); color: var(--on-accent); } }
+  @if $variant == primary { background: var(--accent-fill); color: var(--on-accent); font-weight: 900; &:hover { background: var(--accent-fill-hover); color: var(--on-accent); } }
   @else if $variant == cyan { background: var(--cyan); color: var(--bg); font-weight: 900; &:hover { filter: brightness(1.08); } }
   @else if $variant == ghost { background: transparent; color: var(--text); &:hover { background: var(--bg-hover); } }
   @else if $variant == danger { background: var(--accent-tint); color: var(--accent); &:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); } }

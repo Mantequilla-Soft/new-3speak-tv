@@ -414,7 +414,7 @@ html[data-card-size="large"] .card-container .card {
   &.is-accent { --pill-tone: var(--accent); }
   &.status-badge:not(.is-cyan):not(.is-accent) { color: color-mix(in srgb, var(--on-media) 75%, transparent); }
   &.card-live-badge,
-  &.card-gated-badge { background: var(--accent); color: var(--on-accent); text-transform: uppercase; }
+  &.card-gated-badge { background: var(--accent-fill); color: var(--on-accent); text-transform: uppercase; }
   &.card-gated-badge .material-symbols-rounded { display: none; }
   &.card-new-badge { --pill-tone: var(--accent); text-transform: uppercase; }
   // A stream recording (VOD): light words on the scrim, quieter than LIVE
@@ -741,7 +741,7 @@ html[data-card-size="large"] .card-container .card {
     left: 0;
     bottom: 0;
     height: 4px;
-    background: var(--accent);
+    background: var(--accent-fill);
   }
   .card-hover-bar-handle {
     position: absolute;
@@ -749,7 +749,7 @@ html[data-card-size="large"] .card-container .card {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: var(--accent);
+    background: var(--accent-fill);
     transform: translateX(-50%);
     opacity: 0;
     transition: opacity var(--t-fast) var(--ease);

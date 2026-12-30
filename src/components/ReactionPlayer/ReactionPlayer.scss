@@ -288,7 +288,7 @@ $glass-hover: color-mix(in srgb, var(--on-media) 22%, transparent);
     top: 0;
     left: 0;
     height: 100%;
-    background: var(--accent);
+    background: var(--accent-fill);
     border-radius: var(--r-bar);
     transition: width var(--t-fast) linear;
     pointer-events: none;
@@ -328,7 +328,7 @@ $glass-hover: color-mix(in srgb, var(--on-media) 22%, transparent);
       height: 32px;
       border-radius: var(--r-md);
       background: color-mix(in srgb, var(--accent) 90%, transparent);
-      &:hover { background: var(--accent); }
+      &:hover { background: var(--accent-fill); }
     }
   }
 
@@ -467,7 +467,7 @@ $glass-hover: color-mix(in srgb, var(--on-media) 22%, transparent);
     color: var(--on-accent);
   }
 
-  .reaction-item--video .reaction-item-type-badge { background: var(--accent); }
+  .reaction-item--video .reaction-item-type-badge { background: var(--accent-fill); }
   .reaction-item--comment .reaction-item-type-badge { background: var(--cyan); color: var(--bg); }
 
   .reaction-item-count {

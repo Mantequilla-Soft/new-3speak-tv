@@ -16,6 +16,8 @@ import { fetchVideoDetails, fetchPlaySource, fetchTrendingFeed, fetchAuthorVideo
 import InfiniteSentinel from '../components/InfiniteSentinel/InfiniteSentinel';
 // BarLoader is intentionally not imported: this page renders immediately rather
 // than blocking on the post-metadata query (see the note above the render return).
+import { useSimpleLayout } from '../lib/simpleLayout';
+import SimpleFold from '../components/Simple/SimpleFold';
 import { useAppStore } from '../lib/store';
 import { withViewer } from '../utils/userFilters';
 import { hasConsent } from '../lib/consent';
@@ -209,6 +211,7 @@ const APPLE_HLS_CAPS = {
 // `routeV` ("author/permlink") comes from the /@author/permlink path (see
 // App.jsx); the old /watch?v=author/permlink form carries it as `v`.
 function Watch({ v2 = false, routeV = null }) {
+  const simple = useSimpleLayout();
   const { t, i18n } = useTranslation();
   const [searchParams] = useSearchParams();
   const location = useLocation();
@@ -2241,7 +2244,7 @@ function Watch({ v2 = false, routeV = null }) {
           structuredData={seo.ld}
         />
       )}
-      <AmbientGlow getVideoEl={() => player?.element} glowMode={glowMode} />
+      <AmbientGlow getVideoEl={() => player?.element} glowMode={simple ? 'off' : glowMode} />
       <PlayVideo
         belowPlayerSlot={(
           <>
@@ -2558,7 +2561,14 @@ function Watch({ v2 = false, routeV = null }) {
           growing as you scroll. The wide grid and the phone grid are BOTH mounted
           (CSS picks one), so each measures its own columns for the rails; the
           hidden one's sentinel never comes into view. */}
-      {suggestedVideos.length > 0 && (
+      {/* Simple layout: one plain list behind its own row. */}
+      {simple && suggestedVideos.length > 0 && (
+        <SimpleFold row label={t('watch.moreVideos')} className="watch-more-fold">
+          <Card3 videos={moreVideos} loading={false} shortTimeAgo={false} getContentForVideo={getSuggestedContent} />
+          <InfiniteSentinel hasMore={moreHasNext} loading={moreLoading} onLoadMore={loadMore} />
+        </SimpleFold>
+      )}
+      {!simple && suggestedVideos.length > 0 && (
         <section className="watch-more watch-more--wide" ref={desktopRecRef} aria-label={t('watch.moreVideos')}>
           <div className="watch-more__head">
             <h2>{t('watch.moreVideos')}</h2>
@@ -2576,7 +2586,7 @@ function Watch({ v2 = false, routeV = null }) {
         </section>
       )}
 
-      {suggestedVideos.length > 0 && (
+      {!simple && suggestedVideos.length > 0 && (
         <section className="watch-more watch-more--narrow mobile-recommended" ref={mobileRecRef} aria-label={t('watch.moreVideos')}>
           <div className="watch-more__head">
             <h2>{t('watch.moreVideos')}</h2>

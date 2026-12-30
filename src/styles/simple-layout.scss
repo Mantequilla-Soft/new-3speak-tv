@@ -1,0 +1,111 @@
+@use "v2" as v2;
+
+/* ============================================================================
+   The simple layout (lib/simpleLayout.js, <html data-layout="simple">): what it
+   changes on every page. Fewer things, larger text, nothing moves by itself.
+   What a page folds away is decided in its JSX (components/Simple).
+   ========================================================================== */
+html[data-layout="simple"] {
+  // No text under 16px anywhere (vite.config.js minTextSize).
+  --min-text: 16px;
+  --content-max: 1280px;
+  --card-min-w: 320px;
+
+  // Colours with more contrast (at least 4.5 to 1 for text): the brand's own
+  // darker red, and the cyan mixed towards the text colour.
+  --accent: #c62828;
+  --cyan: #0b6b84;
+  --muted: #4a4a4a;
+
+  // The floating credit bar is off: Powered by Hive is at the end of the menu.
+  --hive-bar-h: 0px;
+  --hive-bar-gap: 0px;
+  --bottom-bar-clearance: 8px;
+  .site-hive-footer { display: none !important; }
+
+  // Nothing moves by itself. Spinners stay: they say something is loading.
+  *:not(.v2-spin), *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  // Links in running text are underlined, not told apart by colour alone.
+  .markdown-view a, .blog-content a, .comment-body a { text-decoration: underline; }
+
+  // A clear ring around what the keyboard is on.
+  :focus-visible { outline: 3px solid var(--text) !important; outline-offset: 2px !important; }
+
+  // ── Top bar: solid, logo, Content, search, Create, Menu ──
+  .nav-bar {
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .nav-left { gap: 12px; }
+  .nav-right .v2-btn, .nav-left .v2-btn { height: 48px; border-radius: var(--r-lg); }
+  @media (max-width: 1024px) {
+    // The bottom bar has Content, Create and Menu.
+    .simple-menu-btn { display: none; }
+  }
+  .bottom-nav { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface); }
+
+  // ── Video cards: picture, title, creator, length and what must be said ──
+  .card-container {
+    gap: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min-w)), 1fr));
+    @include v2.mobile { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+
+    .card .card-avatar,
+    .card .card-topic-chip,
+    .card .card-stats,
+    .card .card-share-badge,
+    .card .card-new-badge { display: none; }
+    .card { border-color: transparent; }
+    .card .card-controls .card-options-btn { opacity: 1; width: 40px; height: 40px; border-radius: var(--r-md); }
+    .card .card-pill { min-height: 28px; padding: 2px 10px; background: var(--media-black); color: var(--on-media); }
+    .card h2 { font-size: 18px; line-height: 1.35; min-height: 0; }
+    .card .card-duration { font-size: 16px; }
+  }
+  .card-container--shorts { @include v2.mobile { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  // ── Home ──
+  .home-layout { grid-template-columns: minmax(0, 1fr); padding-top: 24px; }
+  .home-tabs-row { flex-wrap: wrap; }
+  .home-tab { min-height: 44px; }
+  // Phones: the options button gets a line of its own, so no tab is cut off
+  // and its label stays on one line.
+  @media (max-width: 640px) {
+    .home-tabs-row > .home-tabs { flex: 1 0 100%; max-width: 100%; }
+    .home-simple-tools { margin-left: 0; }
+    // Opened, the tools say what they are: words, not icons alone.
+    .home-tab-tool.home-tab-customize {
+      width: auto;
+      padding: 0 16px;
+      > span:not(.material-symbols-rounded) { display: inline; }
+    }
+    .feed-seen select { width: auto; height: 44px; padding: 0 16px 0 40px; color: var(--text); }
+    .groups-filters { flex-wrap: wrap; }
+    .groups-filters > .simple-fold, .groups-filters > .groups-search { flex: 1 0 100%; max-width: 100%; }
+  }
+
+  // ── Other pages: no decorative banners ──
+  .group-card__banner, .profile-header { display: none; }
+  .group-card__body { margin-top: 0 !important; padding-top: 16px !important; }
+  .profile-body { margin-top: 0 !important; padding-top: 16px; }
+  .profile-card .name-row h1 { font-size: 32px; letter-spacing: 0; }
+  .audio-simple-filters { margin-bottom: 16px; }
+
+  // Room to press: nothing under 44 tall that stands on its own.
+  .v2-chip, .v2-seg__opt, .home-tab-tool, .groups-topic { min-height: 44px; }
+  .v2-seg { height: auto; }
+
+  // Phones and tablets: above the bottom bar.
+  @media (max-width: 1024px) { --bottom-bar-clearance: calc(var(--bottom-nav-float-h) + env(safe-area-inset-bottom, 0px)); }
+}
+[data-theme="dark"][data-layout="simple"] {
+  --accent: #ff6b6b;
+  --cyan: #22d3ee;
+  --muted: #bdbdbd;
+}

@@ -623,7 +623,7 @@ body { --shorts-bottom-reserve: 0px; --shorts-panel-w: 400px; --shorts-top: var(
     top: 0;
     left: 0;
     height: 100%;
-    background-color: var(--accent);
+    background-color: var(--accent-fill);
     border-radius: 0 var(--r-bar) var(--r-bar) 0;
     pointer-events: none;
   }
@@ -633,7 +633,7 @@ body { --shorts-bottom-reserve: 0px; --shorts-panel-w: 400px; --shorts-top: var(
     top: 50%;
     width: 12px;
     height: 12px;
-    background-color: var(--accent);
+    background-color: var(--accent-fill);
     border-radius: 50%;
     transform: translate(-50%, -50%) scale(0);
     opacity: 0;
@@ -1322,7 +1322,7 @@ body { --shorts-bottom-reserve: 0px; --shorts-panel-w: 400px; --shorts-top: var(
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--accent);
+      background: var(--accent-fill);
     }
 
     // The creator's `## Title` line: one bold line above the caption.
@@ -2484,12 +2484,12 @@ body { --shorts-bottom-reserve: 0px; --shorts-panel-w: 400px; --shorts-top: var(
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
   cursor: pointer;
   transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
 
-  &:hover:not(:disabled) { background: var(--accent-hover); }
+  &:hover:not(:disabled) { background: var(--accent-fill-hover); }
   &:active:not(:disabled) { transform: scale(.98); }
 
   &:disabled {
@@ -2619,10 +2619,10 @@ body { --shorts-bottom-reserve: 0px; --shorts-panel-w: 400px; --shorts-top: var(
     height: auto;
     min-height: 56px;
     padding: 8px 6px;
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--on-accent);
 
-    &:hover { background: var(--accent-hover); }
+    &:hover { background: var(--accent-fill-hover); }
 
     .actionLabel {
       color: inherit;

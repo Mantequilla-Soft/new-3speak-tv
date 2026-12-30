@@ -38,11 +38,13 @@
   --border: #ebebeb;
   --text: #111111;
   --muted: #5a5a5a;
-  --accent: #e53935;          /* brand red: primary actions, earnings, live */
+  --accent: #c62828;          /* brand red: primary actions, earnings, live */
   --brand-indigo: #313886;    /* the logo's blue: the 3Speak card behind a loading Spotlight */
-  --accent-hover: #c62828;
+  --accent-hover: #a31f1f;
+  --accent-fill: var(--accent);        /* red under white text: deeper than the red used for text in dark */
+  --accent-fill-hover: var(--accent-hover);
   --on-accent: #ffffff;
-  --cyan: #0891b2;            /* community, info, selected-but-not-primary */
+  --cyan: #0b6b84;            /* community, info, selected-but-not-primary */
   --avatar: #dcdcdc;
   --thumb-a: #ecebe8;         /* striped thumbnail placeholder */
   --thumb-b: #e4e3df;
@@ -54,8 +56,8 @@
   --media-black: #000000;     /* letterbox behind video */
 
   /* tints: always color-mix, never new hues */
-  --accent-tint: color-mix(in srgb, var(--accent) 14%, transparent);
-  --accent-tint-strong: color-mix(in srgb, var(--accent) 16%, transparent);
+  --accent-tint: color-mix(in srgb, var(--accent) 10%, transparent);
+  --accent-tint-strong: color-mix(in srgb, var(--accent) 12%, transparent);
   --accent-wash: color-mix(in srgb, var(--accent) 10%, var(--bg));
   --cyan-tint: color-mix(in srgb, var(--cyan) 14%, transparent);
   --cyan-tint-strong: color-mix(in srgb, var(--cyan) 16%, transparent);
@@ -149,7 +151,7 @@
   --border-light: var(--border);
   --divider: var(--border);
   --accent-primary: var(--accent);
-  --accent-primary-rgb: 229, 57, 53;
+  --accent-primary-rgb: 198, 40, 40;
   --accent-light: var(--accent-tint);
   --accent-color: var(--accent);
   --story-cyan: var(--cyan);
@@ -187,6 +189,8 @@
   --muted: #a3a3a3;
   --accent: #ff5252;
   --accent-hover: #ff6b6b;
+  --accent-fill: #d63535;
+  --accent-fill-hover: #c62828;
   --on-accent: #ffffff;        /* white on red in both themes (owner 2026-11-12) */
   --cyan: #22d3ee;
   --avatar: #2d2d2d;
@@ -242,6 +246,9 @@ p { text-wrap: pretty; }
 
 /* ─── 4. Primitives ──────────────────────────────────────────────────────── */
 
+/* Read out by screen readers, not drawn */
+.v2-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
 /* Text */
 .v2-eyebrow { @include v2.text(eyebrow); color: var(--muted); &.is-accent { color: var(--accent); } &.is-cyan { color: var(--cyan); } }
 .v2-heading-lg { @include v2.text(heading-lg); }
@@ -267,7 +274,7 @@ p { text-wrap: pretty; }
 .v2-btn.h24, .v2-btn.h28, .v2-btn.h32 { font-size: 12px; padding: 0 10px; }
 .v2-btn.h48, .v2-btn.h56, .v2-btn.h64 { font-size: 14px; font-weight: 900; padding: 0 16px; }
 
-.v2-btn--primary  { background: var(--accent); color: var(--on-accent); font-weight: 900; &:hover { background: var(--accent-hover); color: var(--on-accent); } }
+.v2-btn--primary  { background: var(--accent-fill); color: var(--on-accent); font-weight: 900; &:hover { background: var(--accent-fill-hover); color: var(--on-accent); } }
 .v2-btn--cyan     { background: var(--cyan); color: var(--bg); font-weight: 900; &:hover { filter: brightness(1.08); color: var(--bg); } }
 .v2-btn--secondary{ background: var(--surface-2); color: var(--text); &:hover { background: color-mix(in srgb, var(--text) 10%, var(--surface-2)); color: var(--text); } }
 .v2-btn--ghost    { background: transparent; color: var(--text); &:hover { background: var(--bg-hover); color: var(--text); } }
@@ -300,7 +307,7 @@ p { text-wrap: pretty; }
     &.h36 { height: 36px; }
     &.h40 { height: 40px; }
   }
-  .v2-seg__n { font-size: 11px; opacity: .7; }
+  .v2-seg__n { font-size: 11px; color: var(--muted); }
 }
 .v2-card .v2-seg { background: var(--bg); }
 
@@ -347,7 +354,7 @@ p { text-wrap: pretty; }
 .v2-toggle { width: 44px; height: 26px; border-radius: 13px; border: 0; padding: 3px; background: var(--surface-2); cursor: pointer; flex: none; transition: background var(--t-base) var(--ease);
   box-shadow: inset 0 0 0 1px var(--border);
   .v2-toggle__thumb { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--muted); transition: transform var(--t-base) var(--ease), background var(--t-base) var(--ease); }
-  &.is-on { background: var(--accent); box-shadow: none; .v2-toggle__thumb { transform: translateX(18px); background: var(--on-accent); } }
+  &.is-on { background: var(--accent-fill); box-shadow: none; .v2-toggle__thumb { transform: translateX(18px); background: var(--on-accent); } }
   &.is-cyan.is-on { background: var(--cyan); .v2-toggle__thumb { background: var(--bg); } }
   &:disabled { opacity: .45; cursor: not-allowed; }
 }
@@ -358,7 +365,7 @@ p { text-wrap: pretty; }
 }
 .v2-check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; color: var(--text);
   input { appearance: none; width: 18px; height: 18px; border-radius: 4px; border: 2px solid var(--muted); margin: 0; display: grid; place-items: center; cursor: pointer; flex: none;
-    &:checked { background: var(--accent); border-color: var(--accent); }
+    &:checked { background: var(--accent-fill); border-color: var(--accent); }
     &:checked::after { content: ""; width: 5px; height: 9px; border: solid var(--on-accent); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
     &[type="radio"] { border-radius: 50%; &:checked::after { width: 8px; height: 8px; border: 0; border-radius: 50%; background: var(--on-accent); transform: none; } }
   }
@@ -379,10 +386,10 @@ p { text-wrap: pretty; }
   &.is-neutral { background: var(--surface-2); }
 }
 .v2-pill { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 8px; border-radius: 7px; font-size: 10px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; flex: none;
-  &.is-accent { background: var(--accent-tint-strong); color: var(--accent); }
+  &.is-accent { background: var(--accent-tint-strong); color: var(--accent-hover); }
   &.is-cyan { background: var(--cyan-tint); color: var(--cyan); }
   &.is-muted { background: var(--surface-2); color: var(--muted); }
-  &.is-live { background: var(--accent); color: var(--on-accent); }
+  &.is-live { background: var(--accent-fill); color: var(--on-accent); }
   &.is-media { background: var(--media-scrim); color: var(--on-media); }
   // Sentence case (StatusPill caps={false}): the 46b/46d pills, "Getting started", "On 3Speak only".
   &.is-sentence { text-transform: none; letter-spacing: 0; }
@@ -395,10 +402,10 @@ p { text-wrap: pretty; }
 }
 .v2-stats { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
 .v2-progress { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden;
-  span { display: block; height: 100%; border-radius: 3px; background: var(--accent); transition: width var(--t-slow) var(--ease); &.is-cyan { background: var(--cyan); } }
+  span { display: block; height: 100%; border-radius: 3px; background: var(--accent-fill); transition: width var(--t-slow) var(--ease); &.is-cyan { background: var(--cyan); } }
   &.is-thin { height: 4px; }
 }
-.v2-steps { display: flex; gap: 4px; span { flex: 1; height: 4px; border-radius: 2px; background: var(--surface-2); &.is-on { background: var(--accent); } } }
+.v2-steps { display: flex; gap: 4px; span { flex: 1; height: 4px; border-radius: 2px; background: var(--surface-2); &.is-on { background: var(--accent-fill); } } }
 .v2-steplist { display: flex; flex-direction: column; gap: 8px; list-style: none; margin: 0; padding: 0;
   li { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
   li.is-current { color: var(--text); font-weight: 700; .material-symbols-rounded { color: var(--cyan); animation: v2-spin 1s linear infinite; } }
@@ -413,7 +420,7 @@ p { text-wrap: pretty; }
   &.r8 { border-radius: 8px; } &.r12 { border-radius: 12px; } &.r16 { border-radius: 16px; } &.r20 { border-radius: 20px; } &.r28 { border-radius: 28px; }
   &.is-playing { outline: 2px solid var(--accent); outline-offset: 0; }
 }
-.v2-media-pill { position: absolute; @include v2.scrim-pill; &.is-br { right: 6px; bottom: 6px; } &.is-tl { left: 6px; top: 6px; } &.is-tr { right: 6px; top: 6px; } &.is-bl { left: 6px; bottom: 6px; } &.is-live { background: var(--accent); color: var(--on-accent); } }
+.v2-media-pill { position: absolute; @include v2.scrim-pill; &.is-br { right: 6px; bottom: 6px; } &.is-tl { left: 6px; top: 6px; } &.is-tr { right: 6px; top: 6px; } &.is-bl { left: 6px; bottom: 6px; } &.is-live { background: var(--accent-fill); color: var(--on-accent); } }
 .v2-skeleton { @include v2.thumb-placeholder; border-radius: var(--r-md); &.is-line { height: 12px; border-radius: 6px; } }
 // A placeholder drawn by utils/ditherSkeleton.js: a flat tint under its canvas of
 // block characters replaces the stripes and the pulse. Set by the driver, so it
@@ -473,7 +480,7 @@ p { text-wrap: pretty; }
   &.has-tone { gap: 10px; }
 }
 .v2-dialog__bar { width: 4px; height: 22px; border-radius: var(--r-bar); flex: none; background: var(--text);
-  &.is-accent { background: var(--accent); }
+  &.is-accent { background: var(--accent-fill); }
   &.is-cyan { background: var(--cyan); }
   &.is-muted { background: var(--muted); }
 }

@@ -1,0 +1,33 @@
+{
+  "layout": {
+    "title": "Layout",
+    "question": "Qual layout você prefere?",
+    "hint": "Você pode voltar quando quiser, no menu ou nas Configurações.",
+    "full": "Completo",
+    "fullSub": "Tudo em uma página, como sempre.",
+    "simple": "Simples",
+    "simpleSub": "Menos coisas na página, texto maior e nada se move sozinho. Todo o resto está no menu."
+  },
+  "options": "Filtro e opções",
+  "on": "Ligado",
+  "off": "Desligado",
+  "menu": {
+    "title": "Menu",
+    "content": "Conteúdo",
+    "account": "Conta",
+    "unread": "{{count}} novas",
+    "watch": "Assistir",
+    "mine": "Seu conteúdo",
+    "help": "Configurações e ajuda",
+    "stories": "Stories",
+    "updates": "Novidades para você",
+    "activity": "Atividade recente",
+    "figures": "Números da conta"
+  },
+  "watch": {
+    "about": "Sobre este vídeo",
+    "summary": "Resumo",
+    "comments": "Comentários"
+  },
+  "skip": "Ir para o conteúdo"
+}

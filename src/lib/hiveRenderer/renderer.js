@@ -315,7 +315,7 @@ const audioContainer = (url) =>
   `<div class="audio-container"><iframe src="${audioEmbedUrl(url)}" loading="lazy" allow="autoplay; encrypted-media" allowtransparency="true"></iframe></div>`;
 
 const videoContainer = (embedUrl) =>
-  `<div class="video-container"><iframe src="${embedUrl}" ${SPEAK_VIDEO_ALLOW} allowfullscreen></iframe></div>`;
+  `<div class="video-container"><iframe title="3Speak video" src="${embedUrl}" ${SPEAK_VIDEO_ALLOW} allowfullscreen></iframe></div>`;
 
 // Every host/path a 3Speak player link is written as. `3speak.online` and
 // `3speak.co` are legacy domains, and `/embed` appears without the `play.`
@@ -576,6 +576,13 @@ export function createHiveRenderer(options = {}) {
     html = externalLinksToNewTab(html);
 
     html = DOMPurify.sanitize(html, DOMPURIFY_CONFIG);
+
+    // A picture its author gave no text for: an empty alt, or a screen reader
+    // reads out its whole address.
+    html = html.replace(/<img(?![^>]*\salt=)/gi, '<img alt=""');
+    // A link that is only such a picture is called after where it leads.
+    html = html.replace(/<a\b([^>]*?\shref="(?:https?:\/\/)?([^"]+)"[^>]*)>(\s*(?:<img[^>]*\salt=""[^>]*>\s*)+)<\/a>/gi, (all, attrs, to, inner) => (
+      /\saria-label=/i.test(attrs) ? all : `<a${attrs} aria-label="${to}">${inner}</a>`));
 
     // A player replaces a link *inside* a paragraph, and a <div> can't live in a
     // <p> — so the HTML parser (inside DOMPurify, which is why this runs last)

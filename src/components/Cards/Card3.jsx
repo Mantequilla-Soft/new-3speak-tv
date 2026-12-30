@@ -32,6 +32,7 @@ import { useShareBounties, bountyFor, poolPots } from "../../lib/shareBountyApi"
 import { moneyText, potsText } from "../ShareBounty/poolMoney";
 import { aiKey, isAiFlagged, useAiFlags } from "../../utils/aiFlags";
 import { useAppStore } from "../../lib/store";
+import { useSimpleLayout } from "../../lib/simpleLayout";
 import { useDismissals, isDismissed } from "../../utils/userFilters";
 import { useTranslation } from "react-i18next";
 import { formatDate } from "../../i18n";
@@ -254,6 +255,8 @@ function Card3({ videos = [], loading = false, error = null, interleaveEvery = 0
   // these from the next fetch, but feeds are cached for minutes, so every grid
   // filters by the shared list too. CardOptionsMenu's hide / undo update it.
   const viewer = useAppStore((s) => s.user);
+  // Simple layout: no preview overlay, so the card menu is always on the card.
+  const simple = useSimpleLayout();
   const dismissalsVersion = useDismissals(viewer);
 
   // Hover-to-play preview (single reused player overlay) — shared with other grids.
@@ -430,7 +433,7 @@ function Card3({ videos = [], loading = false, error = null, interleaveEvery = 0
                Hover-capable devices get it inside the preview overlay instead,
                see renderCardControls above. Touch devices never get the
                `.card:hover` transform, so drawing it on the card works for them. */
-            renderControls={!canHover && !video._featured ? () => (
+            renderControls={(simple || !canHover) && !video._featured ? () => (
               <CardOptionsMenu
                 author={cardAuthor}
                 permlink={video.permlink}
@@ -689,7 +692,7 @@ function Card3({ videos = [], loading = false, error = null, interleaveEvery = 0
                         {t('cards.watchingNow', { count: views })}
                       </span>
                     )
-                  ) : views != null && (
+                  ) : views != null && (!simple || hideAuthor) && (
                     <ViewCount
                       views={views}
                       watched={isWatched?.(cardAuthor, video.permlink) === true}

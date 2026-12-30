@@ -243,7 +243,7 @@
       align-items: center;
       gap: 10px;
       font-size: 20px;
-      &::before { content: ""; flex: none; width: 4px; height: 22px; border-radius: var(--r-bar); background: var(--accent); }
+      &::before { content: ""; flex: none; width: 4px; height: 22px; border-radius: var(--r-bar); background: var(--accent-fill); }
     }
   }
   .v2-dialog__body { padding: 8px 20px 16px; gap: 8px; }

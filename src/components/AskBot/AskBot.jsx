@@ -12,7 +12,8 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAppStore } from "../../lib/store";
-import { CHAT_TTL_HOURS, useAskBotStatus } from "../../lib/askBot";
+import { CHAT_TTL_HOURS, OPEN_ASK_BOT_EVENT, useAskBotStatus } from "../../lib/askBot";
+import { useSimpleLayout } from "../../lib/simpleLayout";
 import ModalHeader from "../ModalHeader/ModalHeader";
 import { FaCommentNodes } from "react-icons/fa6";
 import { Icon } from "../v2/Icon";
@@ -62,10 +63,17 @@ export default function AskBot() {
   const miniPlayerOn = useAppStore((s) => Boolean(s.miniPlayer));
   const { data: status } = useAskBotStatus();
   const [open, setOpen] = useState(false);
+  const simple = useSimpleLayout();
   const [docked, setDocked] = useState(readDocked);
   const toggleDocked = () => setDocked((on) => { saveDocked(!on); return !on; });
   const scrimRef = useRef(null);
   useVisibleBox(scrimRef, open && Boolean(status?.enabled) && Boolean(user));
+
+  useEffect(() => {
+    const openIt = () => setOpen(true);
+    window.addEventListener(OPEN_ASK_BOT_EVENT, openIt);
+    return () => window.removeEventListener(OPEN_ASK_BOT_EVENT, openIt);
+  }, []);
 
   // Signing out closes it, so signing in again never finds it already open.
   useEffect(() => { if (!user) setOpen(false); }, [user]);
@@ -74,7 +82,8 @@ export default function AskBot() {
 
   if (!open) {
     // The button: home page only, and not while the mini player has the corner.
-    if (pathname !== "/" || miniPlayerOn) return null;
+    // The simple layout has it in its menu instead.
+    if (simple || pathname !== "/" || miniPlayerOn) return null;
     return (
       <button type="button" className="ask-bot-fab" onClick={() => setOpen(true)} aria-label={t("askBot.open")} title={t("askBot.open")}>
         <FaCommentNodes size={22} aria-hidden="true" />

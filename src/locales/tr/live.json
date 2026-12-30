@@ -174,10 +174,12 @@
       "resetFailed": "Yayın anahtarın sıfırlanamadı."
     },
     "chatBox": {
-      "title": "OBS'de sohbetin",
+      "title": "3Speak yayınını bir OBS panelinden yönet",
       "desc": "özel tarayıcı paneli olarak ekle: sohbet, anketler, tahminler, baskınlar ve boost ayarları. Bağlantıyı gizli tut.",
       "copy": "Sohbet URL'sini kopyala",
       "copied": "Sohbet URL'si kopyalandı",
+      "copyOverlay": "Overlay URL'sini kopyala",
+      "overlayCopied": "Overlay URL'si kopyalandı",
       "resetTitle": "Panel bağlantısı sıfırlansın mı?",
       "resetConfirm": "Eski bağlantıyı kullanan paneller anketleri, baskınları ve boost ayarlarını hemen yönetemez olur; sohbetleri çalışmaya devam eder. Ardından yeni bağlantıyı OBS'ye yapıştır.",
       "resetButton": "Bağlantıyı sıfırla",
@@ -212,9 +214,9 @@
       "audio": "48 kHz ses",
       "bframes": "B-frame yok",
       "chatTitle": "Sohbeti OBS'de gör",
-      "chatCopy": "Bu sayfanın üstünde, \"OBS'de sohbetin\" altında \"Sohbet URL'sini kopyala\"ya tıkla. Tüm yayınların için tek bir bağlantıdır.",
+      "chatCopy": "Bu sayfanın üstünde, \"3Speak yayınını bir OBS panelinden yönet\" altında \"Sohbet URL'sini kopyala\"ya tıkla. Tüm yayınların için tek bir bağlantıdır.",
       "chat2": "OBS'de \"Docks\" menüsünü aç ve \"Custom Browser Docks\"u seç. \"3Speak sohbet\" gibi bir ad gir, URL'yi yapıştır ve \"Apply\"a tıkla. Canlıdayken yeni mesajlar o panelde görünür. İzleyiciler onu asla görmez.",
-      "chat3": "İzleyiciler sohbeti zaten yayınının yanında görüyor, yani onu videoya eklemene gerek yok. Sadece yayını başka bir yerde de paylaşıyorsan: aynı URL'yi \"Browser\" kaynağı olarak ekle ve sonundaki \"&dock=1\"i sil. O zaman mesajlar videonun üzerinde görünür ve 30 saniye sonra kaybolur.",
+      "chat3": "İzleyiciler sohbeti zaten yayınının yanında görüyor, yani onu videoya eklemene gerek yok. Sadece yayını başka bir yerde de paylaşıyorsan: bu sayfanın üstündeki \"Overlay URL'sini kopyala\" düğmesine tıkla ve URL'yi \"Browser\" kaynağı olarak ekle. O zaman mesajlar videonun üzerinde görünür ve 30 saniye sonra kaybolur.",
       "chatOptions": "İsteğe bağlı, URL'nin sonuna ekle: &max=10 daha az satır gösterir, &size=18 yazıyı büyütür, &fade=0 mesajları videoda tutar.",
       "limitsFree": "Ücretsiz yayınlar 30 dakika sonra biter ve 3Speak filigranı gösterir. 3Speak Pro ile filigransız 4 saat yayın yapabilirsin.",
       "limitsPro": "3Speak Pro ile yayınların 4 saat sürebilir ve filigran içermez."
@@ -309,6 +311,8 @@
       "timeLeft": "Yayının bitmesine kalan süre",
       "boosts": "Bu yayında alınan boostlar",
       "controlInvalid": "Bu panel bağlantısı sıfırlandı, bu yüzden burada anketler, baskınlar ve boost ayarları kapalı. Sohbet URL'sini Stream Studio'daki Şablonlar sekmesinden tekrar kopyala.",
+      "controlMissing": "Bu eski bir panel bağlantısı, bu yüzden yalnızca sohbeti gösterir: anket, baskın, boost ayarları veya GPU aktarıcı yok. Sohbet URL'sini Stream Studio'daki Şablonlar sekmesinden tekrar kopyala.",
+      "toNewest": "En yeni mesajlara git",
       "tabs": {
         "label": "Panel",
         "chat": "Sohbet",

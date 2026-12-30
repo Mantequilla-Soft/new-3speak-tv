@@ -105,7 +105,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--accent);
+    background: var(--accent-fill);
     animation: surf-blink 1.6s ease-in-out infinite;
   }
 
@@ -202,9 +202,9 @@
   }
 
   .surf-key--zap.v2-dock {
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--on-accent);
-    &:hover:not(:disabled) { background: var(--accent-hover); }
+    &:hover:not(:disabled) { background: var(--accent-fill-hover); }
     &:hover:not(:disabled) .material-symbols-rounded { animation: surf-nudge .5s var(--ease); }
   }
 
@@ -287,12 +287,12 @@
 
 .surf-fs .surf-fs__flip {
   padding: 0 12px 0 14px;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
   @include v2.text(label);
   font-weight: 900;
 
-  &:hover:not(:disabled) { background: var(--accent-hover); }
+  &:hover:not(:disabled) { background: var(--accent-fill-hover); }
 }
 
 // ── Channel guide (Dialog; a bottom sheet under 768px) ───────────────────────

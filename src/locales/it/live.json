@@ -175,10 +175,12 @@
       "resetFailed": "Impossibile reimpostare il tuo segreto di diretta."
     },
     "chatBox": {
-      "title": "La tua chat in OBS",
+      "title": "Controlla la tua diretta 3Speak da un dock OBS",
       "desc": "aggiungilo come dock del browser personalizzato: chat, sondaggi, previsioni, raid e impostazioni dei boost. Tieni privato il link.",
       "copy": "Copia URL della chat",
       "copied": "URL della chat copiato",
+      "copyOverlay": "Copia URL dell'overlay",
+      "overlayCopied": "URL dell'overlay copiato",
       "resetTitle": "Reimpostare il link del dock?",
       "resetConfirm": "I dock con il vecchio link smettono subito di gestire sondaggi, raid e impostazioni dei boost; la loro chat continua. Poi incolla il nuovo link in OBS.",
       "resetButton": "Reimposta link",
@@ -213,9 +215,9 @@
       "audio": "Audio a 48 kHz",
       "bframes": "Nessun B-frame",
       "chatTitle": "Vedi la chat in OBS",
-      "chatCopy": "In cima a questa pagina, sotto “La tua chat in OBS”, fai clic su “Copia URL della chat”. È un solo link per tutte le tue dirette.",
+      "chatCopy": "In cima a questa pagina, sotto “Controlla la tua diretta 3Speak da un dock OBS”, fai clic su “Copia URL della chat”. È un solo link per tutte le tue dirette.",
       "chat2": "In OBS, apri il menu \"Docks\" e scegli \"Custom Browser Docks\". Inserisci un nome come \"Chat 3Speak\", incolla l'URL e fai clic su \"Apply\". I nuovi messaggi compaiono in quel pannello mentre sei in diretta. Gli spettatori non lo vedono mai.",
-      "chat3": "Gli spettatori vedono già la chat accanto alla tua diretta, quindi non serve inserirla nel video. Solo se condividi la diretta anche altrove: aggiungi lo stesso URL come fonte \"Browser\" e togli \"&dock=1\" dalla fine. Così i messaggi scorrono sopra il video e svaniscono dopo 30 secondi.",
+      "chat3": "Gli spettatori vedono già la chat accanto alla tua diretta, quindi non serve inserirla nel video. Solo se condividi la diretta anche altrove: clicca \"Copia URL dell'overlay\" in cima a questa pagina e aggiungilo come fonte \"Browser\". Così i messaggi scorrono sopra il video e svaniscono dopo 30 secondi.",
       "chatOptions": "Facoltativo, aggiungi alla fine dell'URL: &max=10 mostra meno righe, &size=18 ingrandisce il testo, &fade=0 lascia i messaggi sul video.",
       "limitsFree": "Le dirette gratuite terminano dopo 30 minuti e mostrano una filigrana 3Speak. Con 3Speak Pro puoi trasmettere per 4 ore senza filigrana.",
       "limitsPro": "Con 3Speak Pro le tue dirette possono durare 4 ore e non hanno filigrana."
@@ -310,6 +312,8 @@
       "timeLeft": "Tempo rimasto prima della fine della diretta",
       "boosts": "Boost ricevuti in questa diretta",
       "controlInvalid": "Questo link del dock è stato reimpostato: qui sondaggi, raid e impostazioni dei boost sono disattivati. Copia di nuovo l'URL della chat dalla scheda Modelli dello Stream Studio.",
+      "controlMissing": "Questo è un vecchio link del dock e mostra solo la chat: niente sondaggi, raid, impostazioni dei boost o relay GPU. Copia di nuovo l'URL della chat dalla scheda Modelli dello Stream Studio.",
+      "toNewest": "Vai ai messaggi più recenti",
       "tabs": {
         "label": "Dock",
         "chat": "Chat",

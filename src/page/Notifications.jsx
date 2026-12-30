@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
+import SimpleFold from '../components/Simple/SimpleFold';
 import { getHiveUrl } from '../utils/hiveNode';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -444,6 +445,7 @@ function Notifications() {
 
       {/* ─── Activity Summary (tabbed) ─────── */}
       {authenticated && user && filter !== 'points' && (
+        <SimpleFold label={t('notifications.summary.title')} icon="insights">
         <div className="notif-summary-section">
           <div className="notif-summary-header">
             <h2 className="notif-summary-title"><Icon name="insights" size={18} /> {t('notifications.summary.title')}</h2>
@@ -495,6 +497,7 @@ function Notifications() {
           )}
           </div>
         </div>
+        </SimpleFold>
       )}
 
       {error && (

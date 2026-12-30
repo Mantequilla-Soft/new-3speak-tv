@@ -1244,7 +1244,7 @@ function Comment({
             <button
               type="button"
               className={cx('comment-vote', comment.has_voted && 'is-voted')}
-              aria-label={t('engagement.vote.vote')}
+              aria-label={`${t('engagement.vote.vote')} (${comment?.stats?.num_likes ?? 0})`}
               aria-pressed={!!comment.has_voted}
               title={t('engagement.vote.vote')}
               onClick={() => toggleTooltip(username, comment.permlink, commentIndex)}

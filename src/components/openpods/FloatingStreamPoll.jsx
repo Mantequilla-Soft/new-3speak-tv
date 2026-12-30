@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { usePolls, PollCardView, isPollFinished } from '@snapie/hangouts-react';
+import { useAppStore } from '../../lib/store';
 import { Icon } from '../v2/ui';
 import './FloatingStreamPoll.scss';
 
@@ -125,6 +126,7 @@ const clockLabel = (ms) => {
 export default function FloatingStreamPoll({ roomName, labels }) {
   const { t } = useTranslation();
   const polls = usePolls(roomName);
+  const user = useAppStore((s) => s.user);
   const poll = polls.poll;
   const pollId = poll?.id ?? null;
   const open = !!poll && poll.status === 'open';
@@ -145,6 +147,9 @@ export default function FloatingStreamPoll({ roomName, labels }) {
 
   if (!live) return null;
   const prediction = poll.kind === 'prediction';
+  // The host cannot stake in their own prediction (the server refuses it): they
+  // see how it stands, without the stake box.
+  const ownPrediction = prediction && !!user && String(poll.host || '').toLowerCase() === String(user).toLowerCase();
   const badge = (prediction ? labels?.predictionBadge : labels?.pollBadge)
     || t(prediction ? 'liveInteract.labels.predictionBadge' : 'liveInteract.labels.pollBadge');
 
@@ -197,12 +202,15 @@ export default function FloatingStreamPoll({ roomName, labels }) {
         myVote={polls.myVote}
         myStake={polls.myStake}
         balance={polls.balance}
-        canVote={polls.isAuthenticated}
+        canVote={polls.isAuthenticated && !ownPrediction}
+        hostView={ownPrediction}
         busy={polls.busy}
         error={polls.error}
         onVote={(o) => { void polls.vote(o); }}
         onStake={(o, a) => { void polls.stake(o, a); }}
       />
+      {/* A stake joins the pot only once its points are confirmed, up to a minute. */}
+      {polls.confirming && <p className="ws-poll__confirming" role="status">{t('live.boost.dialog.pointsConfirming')}</p>}
     </div>
   );
 }

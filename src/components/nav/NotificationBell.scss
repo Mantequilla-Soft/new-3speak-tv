@@ -367,7 +367,7 @@
   border: 2px solid var(--surface);
   z-index: 5;
 
-  &.is-accent { background: var(--accent); color: var(--on-accent); }
+  &.is-accent { background: var(--accent-fill); color: var(--on-accent); }
   &.is-cyan { background: var(--cyan); color: var(--bg); }
 }
 

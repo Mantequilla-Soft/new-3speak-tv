@@ -1,3 +1,4 @@
+import { pressKeys } from '../../lib/pressable';
 /**
  * The frame of a notification row that is not on Hive (points earned, a new
  * podcast episode, the checker's "went live" / collab invite), so each source
@@ -43,7 +44,7 @@ export default function TimelineRow({ variant = 'section', kind, className = '',
 
   if (variant === 'page') {
     return (
-      <li className={`notifications-row notifications-row-${kind}${more}${unseen ? ' unread' : ''}`} onClick={onOpen}>
+      <li className={`notifications-row notifications-row-${kind}${more}${unseen ? ' unread' : ''}`} {...pressKeys(onOpen)} role={undefined} onClick={onOpen}>
         <div className="notifications-avatar-wrap">{media}</div>
         <div className="notifications-body">
           <div className="notifications-msg">{msg}</div>
@@ -56,7 +57,7 @@ export default function TimelineRow({ variant = 'section', kind, className = '',
   }
 
   return (
-    <li className={`podcast-notif ${kind}-notif${more}${unseen ? ' podcast-notif--unseen' : ''}`} onClick={onOpen}>
+    <li className={`podcast-notif ${kind}-notif${more}${unseen ? ' podcast-notif--unseen' : ''}`} {...pressKeys(onOpen)} role={undefined} onClick={onOpen}>
       {media}
       <div className="podcast-notif-body">
         <div className="podcast-notif-msg">{msg}</div>

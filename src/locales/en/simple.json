@@ -1,0 +1,33 @@
+{
+  "layout": {
+    "title": "Layout",
+    "question": "Which layout do you like?",
+    "hint": "You can switch back at any time, in the menu or in Settings.",
+    "full": "Full",
+    "fullSub": "Everything on one page, as usual.",
+    "simple": "Simple",
+    "simpleSub": "Fewer things on the page, larger text, and nothing moves by itself. Everything else is in the menu."
+  },
+  "options": "Filter and options",
+  "on": "On",
+  "off": "Off",
+  "menu": {
+    "title": "Menu",
+    "content": "Content",
+    "account": "Account",
+    "unread": "{{count}} new",
+    "watch": "Watch",
+    "mine": "Yours",
+    "help": "Settings and help",
+    "stories": "Stories",
+    "updates": "New for you",
+    "activity": "Latest activity",
+    "figures": "Account figures"
+  },
+  "watch": {
+    "about": "About this video",
+    "summary": "Summary",
+    "comments": "Comments"
+  },
+  "skip": "Skip to content"
+}

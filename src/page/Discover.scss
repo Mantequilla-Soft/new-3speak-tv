@@ -86,7 +86,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--accent);
+      background: var(--accent-fill);
     }
   }
 
@@ -293,7 +293,7 @@
   left: 8px;
   top: 8px;
 
-  &.is-live { background: var(--accent); color: var(--on-accent); font-weight: 900; }
+  &.is-live { background: var(--accent-fill); color: var(--on-accent); font-weight: 900; }
   @include v2.mobile { left: 4px; top: 4px; padding: 1px 6px; font-size: 10px; }
 }
 
@@ -360,9 +360,9 @@
   font-size: 28px;
   font-weight: 900;
 
-  &.is-first { background: var(--accent); color: var(--on-accent); }
+  &.is-first { background: var(--accent-fill); color: var(--on-accent); }
   &.is-podium { background: var(--accent-tint-strong); color: var(--accent); }
-  &.is-live { background: var(--accent); color: var(--on-accent); }
+  &.is-live { background: var(--accent-fill); color: var(--on-accent); }
 
   @include v2.mobile { width: 44px; height: 44px; border-radius: var(--r-lg); font-size: 20px; }
 }
@@ -521,7 +521,7 @@
   font-size: 12px;
   font-weight: 700;
 
-  &.is-first { background: var(--accent); color: var(--on-accent); font-weight: 900; }
+  &.is-first { background: var(--accent-fill); color: var(--on-accent); font-weight: 900; }
   &.is-podium { background: var(--accent-tint-strong); color: var(--accent); font-weight: 900; }
 }
 
@@ -684,7 +684,7 @@
   width: 4px;
   height: 22px;
   border-radius: var(--r-bar);
-  background: var(--accent);
+  background: var(--accent-fill);
 
   &.is-cyan { background: var(--cyan); }
 }

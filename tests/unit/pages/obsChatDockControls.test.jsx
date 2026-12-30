@@ -3,7 +3,7 @@
 // trades its key for a dock session and shows Chat, Polls and raids, and Boosts
 // (payout locked). Without a key, or with an old one, it is the chat only.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { act, render, screen, fireEvent, waitFor } from '@testing-library/react'
 
 const API = 'https://live.example'
 const roomInfo = vi.hoisted(() => ({ metadata: '' }))
@@ -14,14 +14,25 @@ vi.mock('@livekit/components-react', () => ({
   useParticipants: () => [],
   useRoomInfo: () => ({ metadata: roomInfo.metadata }),
 }))
+// Like the SDK's useChat: messages live in the mounted component only.
+const chat = vi.hoisted(() => ({ listeners: new Set() }))
 const seen = { provider: [], live: [], boost: [], relay: [] }
 vi.mock('@snapie/hangouts-react', async () => {
+  const { useState, useEffect } = await import('react')
   // The GPU relay's hook and text helpers are the SDK's own (plain modules),
   // so the dock talks to the mocked server below like it does to the real one.
   const relayLib = await vi.importActual('@snapie/hangouts-react/dist/lib/gpuRelay.js')
   const { useGpuRelay } = await vi.importActual('@snapie/hangouts-react/dist/hooks/useGpuRelay.js')
   return {
-    useChat: () => ({ messages: [] }),
+    useChat: () => {
+      const [messages, setMessages] = useState([])
+      useEffect(() => {
+        const add = (m) => setMessages((list) => [...list, m])
+        chat.listeners.add(add)
+        return () => { chat.listeners.delete(add) }
+      }, [])
+      return { messages }
+    },
     resolveStreamCap: () => ({ capMs: 4 * 3600 * 1000 }),
     BoostAlerts: () => null,
     HangoutsProvider: (props) => { seen.provider.push(props); return props.children },
@@ -91,6 +102,42 @@ describe('OBS dock controls', () => {
     expect(await screen.findByText(/You are live/)).toBeInTheDocument()
   })
 
+  it('keeps the messages, and those that arrive while another tab is open', async () => {
+    await renderDock('?key=k1&dock=1&control=badadib.secret')
+    await screen.findByRole('tab', { name: 'Boosts' })
+    const say = (id, text) => act(() => { chat.listeners.forEach((add) => add({ id, text, identity: 'badadib', name: 'badadib' })) })
+    say('1', 'before')
+    expect(screen.getByText('before')).toBeVisible()
+    fireEvent.click(screen.getByRole('tab', { name: 'Boosts' }))
+    expect(await screen.findByTestId('boost-panel')).toBeInTheDocument()
+    expect(screen.getByText('before')).not.toBeVisible()
+    say('2', 'meanwhile')
+    fireEvent.click(screen.getByRole('tab', { name: 'Chat' }))
+    expect(screen.getByText('before')).toBeVisible()
+    expect(screen.getByText('meanwhile')).toBeVisible()
+    expect(screen.queryByTestId('boost-panel')).toBeNull()
+  })
+
+  it('follows new messages at the end; scrolled up it stays, with a button back down', async () => {
+    await renderDock('?key=k1&dock=1&control=badadib.secret')
+    await screen.findByRole('tab', { name: 'Chat' })
+    const say = (id) => act(() => { chat.listeners.forEach((add) => add({ id, text: `m${id}`, identity: 'badadib', name: 'badadib' })) })
+    say('1')
+    const box = document.querySelector('.obs-chat__scroll')
+    Object.defineProperty(box, 'clientHeight', { configurable: true, value: 100 })
+    Object.defineProperty(box, 'scrollHeight', { configurable: true, value: 500 })
+    say('2')
+    expect(box.scrollTop).toBe(500)
+    box.scrollTop = 50
+    fireEvent.scroll(box)
+    say('3')
+    expect(box.scrollTop).toBe(50)
+    fireEvent.click(screen.getByRole('button', { name: 'Go to the newest messages' }))
+    expect(box.scrollTop).toBe(500)
+    fireEvent.scroll(box)
+    expect(screen.queryByRole('button', { name: 'Go to the newest messages' })).toBeNull()
+  })
+
   it('opens the boost form only on the room\'s real settings, from the server before the room metadata arrives', async () => {
     roomInfo.metadata = ''
     await renderDock('?key=k1&dock=1&control=badadib.secret')
@@ -109,9 +156,21 @@ describe('OBS dock controls', () => {
   it('a reset key: says so, and keeps the chat', async () => {
     sessionStatus = 401
     await renderDock('?key=k1&dock=1&control=badadib.old')
+    // The offline view says it too, so wait for the live one first.
+    expect(await screen.findByText(/You are live/)).toBeInTheDocument()
     expect(await screen.findByText(/This dock link was reset/)).toBeInTheDocument()
     expect(screen.queryByRole('tab')).toBeNull()
-    expect(screen.getByText(/You are live/)).toBeInTheDocument()
+  })
+
+  it('before the stream, a link without a key or with a reset one says how to get the controls', async () => {
+    offline = true
+    const { unmount } = await renderDock('?key=k1&dock=1')
+    expect(await screen.findByText(/This is an old dock link/)).toBeInTheDocument()
+    unmount()
+    sessionStatus = 401
+    await renderDock('?key=k1&dock=1&control=badadib.old')
+    expect(await screen.findByText(/This dock link was reset/)).toBeInTheDocument()
+    expect(screen.queryByText(/This is an old dock link/)).toBeNull()
   })
 
   it('over the video (no dock) the key is ignored', async () => {

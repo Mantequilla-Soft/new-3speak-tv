@@ -1,3 +1,4 @@
+import { pressable } from '../lib/pressable';
 import { SHORTS_ADS_ENABLED } from '../utils/config';
 
 /* How long a spot may sit there without producing a frame before we give the feed back.
@@ -101,6 +102,7 @@ import { timeAgo } from '../lib/creatorStats';
 import { warmupRailEnabledFor } from '../utils/config';
 import { settleWithin } from '../utils/settleWithin';
 import { commentWithAioha, isLoggedIn } from '../hive-api/aioha';
+import { isSimpleLayout, useSimpleLayout } from '../lib/simpleLayout';
 import AmbientGlow, { useAmbientGlow } from '../components/AmbientGlow/AmbientGlow';
 import EditorModal from '../components/modal/EditorModal';
 import { checkRemix, remixBlockedMessage } from '../utils/remixChain';
@@ -414,7 +416,10 @@ const VideoShort = () => {
   }, [hideWarmup]);
   // Desktop opens the comments side-panel by default, or as the viewer last left it;
   // mobile keeps it closed (it's a full-screen bottom sheet there, opened per short).
+  // Simple layout: only the short, the discussion opens from its button.
+  const simple = useSimpleLayout();
   const [showComments, setShowComments] = useState(() => {
+    if (isSimpleLayout()) return false;
     if (typeof window === 'undefined' || window.innerWidth <= 768) return false;
     try { return localStorage.getItem('3speak-shorts-comments') !== '0'; } catch { return true; }
   });
@@ -3686,9 +3691,9 @@ const VideoShort = () => {
 
   if (loading && videos.length === 0) {
     return (
-      <main className="short-main no-bottom-bar">
+      <div className="short-main no-bottom-bar">
         <ShortsLoadingScreen />
-      </main>
+      </div>
     );
   }
 
@@ -3697,7 +3702,7 @@ const VideoShort = () => {
 
   if (error && videos.length === 0) {
     return (
-      <main className="short-main no-bottom-bar">
+      <div className="short-main no-bottom-bar">
         <div className="errorState">
           <EmptyState
             icon="error"
@@ -3709,7 +3714,7 @@ const VideoShort = () => {
             )}
           />
         </div>
-      </main>
+      </div>
     );
   }
 
@@ -3717,7 +3722,7 @@ const VideoShort = () => {
     // The Ideas tab is empty once every idea has been seen: say so, and the way back.
     if (ideasMode) {
       return (
-        <main className="short-main no-bottom-bar">
+        <div className="short-main no-bottom-bar">
           <div className="emptyState shortsInterestsEmpty">
             <EmptyState
               icon="lightbulb"
@@ -3733,14 +3738,14 @@ const VideoShort = () => {
               )}
             />
           </div>
-        </main>
+        </div>
       );
     }
     // "My interests" can legitimately come back empty (nothing recent matches the
     // user's topics), so say so and offer a way back, rather than a bare dead end.
     if (interestsMode && !feedUser) {
       return (
-        <main className="short-main no-bottom-bar">
+        <div className="short-main no-bottom-bar">
           <div className="emptyState shortsInterestsEmpty">
             <EmptyState
               icon="interests"
@@ -3752,15 +3757,15 @@ const VideoShort = () => {
               )}
             />
           </div>
-        </main>
+        </div>
       );
     }
     return (
-      <main className="short-main no-bottom-bar">
+      <div className="short-main no-bottom-bar">
         <div className="emptyState">
           <EmptyState icon="smart_display" title={t('shorts.feed.empty')} />
         </div>
-      </main>
+      </div>
     );
   }
 
@@ -3850,7 +3855,7 @@ const VideoShort = () => {
   return (
     <>
     <FocusBackdropProvider value={currentVideo?.thumbnailUrl || null}>
-    <main className={`short-main${shortsCommentBar ? '' : ' no-bottom-bar'}${adPlaying ? ' ad-playing' : ''}${commentsVisible ? ' with-comments' : ''}${showPeek ? ' has-peek' : ''}${isStoryView ? ' is-story-view' : ''}${currentVideo._idea ? ' is-idea' : ''}`}>
+    <div className={`short-main${shortsCommentBar ? '' : ' no-bottom-bar'}${adPlaying ? ' ad-playing' : ''}${commentsVisible ? ' with-comments' : ''}${showPeek ? ' has-peek' : ''}${isStoryView ? ' is-story-view' : ''}${currentVideo._idea ? ' is-idea' : ''}`}>
       <div className="landscape-block"
         onClick={(e) => { e.stopPropagation(); e.preventDefault(); }}
         onTouchStart={(e) => { e.stopPropagation(); e.preventDefault(); }}
@@ -3861,7 +3866,7 @@ const VideoShort = () => {
         <Icon name="screen_rotation" size={28} />
         <p>{t('shorts.rotateDevice')}</p>
       </div>
-      <AmbientGlow getVideoEl={() => videoElRef.current} glowMode={glowMode} />
+      <AmbientGlow getVideoEl={() => videoElRef.current} glowMode={simple ? 'off' : glowMode} />
 
       {/* Browser-tab title for the short currently in view (RouteTitle skips
           /shorts so it doesn't fight us for the <title> tag). */}
@@ -3876,12 +3881,13 @@ const VideoShort = () => {
       </Helmet>
 
       <div
-        tabIndex={0}
+        tabIndex={-1}
         ref={keyboardRef}
         onKeyDown={handleKeyDownCapture}
         className="keyboard-capture"
         aria-hidden="true"
       />
+      <h1 className="v2-sr">{t('common.nav.shorts')}</h1>
       {/* Desktop row over the player (18a): no bar of its own any more (owner
           2026-11-12), just whose shorts these are (a creator's feed) and the
           feed switch on the right. The stories view has its own bar instead. */}
@@ -4829,7 +4835,7 @@ const VideoShort = () => {
             className={`actionItem actionItem--vote${currentVideo.isLiked ? ' liked' : ''}${isOwnShort ? ' disabled' : ''}`}
             aria-disabled={isOwnShort || undefined}
             aria-pressed={!!currentVideo.isLiked}
-            aria-label={t('watch.actions.vote')}
+            aria-label={`${t('watch.actions.vote')} (${formatNumber(currentVideo.stats.likes)})`}
             onClick={(e) => {
               e.stopPropagation();
               if (isOwnShort) return;
@@ -4870,7 +4876,7 @@ const VideoShort = () => {
             type="button"
             className={`actionItem${showComments ? ' active' : ''}`}
             aria-pressed={!!showComments}
-            aria-label={t('shorts.comments.title')}
+            aria-label={`${t('shorts.comments.title')} (${currentVideo.stats.comments || 0})`}
             onClick={(e) => { e.stopPropagation(); handleToggleComments(); }}
           >
             <Icon name="chat_bubble" size={24} fill={!!showComments} />
@@ -4880,7 +4886,7 @@ const VideoShort = () => {
 
           {/* Reblog onto the viewer's Hive blog: two taps, like the watch page's
               dock (hooks/useReblog.js). Not for a signed-out viewer or their own short. */}
-          {reblog.canReblog && (
+          {reblog.canReblog && !simple && (
             <button
               type="button"
               className={`actionItem${reblog.reblogged ? ' reshared' : ''}${reblog.armed ? ' armed' : ''}`}
@@ -4895,17 +4901,17 @@ const VideoShort = () => {
           )}
 
           {/* Hype (3Speak only, not a Hive reblog) */}
-          <button
+          {!simple && <button
             type="button"
             className={`actionItem${hasReshared ? ' reshared' : ''}`}
             aria-pressed={!!hasReshared}
             title={hasReshared ? t('common.hype.hyped') : t('common.hype.title')}
-            aria-label={hasReshared ? t('common.hype.hyped') : t('common.hype.title')}
+            aria-label={`${hasReshared ? t('common.hype.hyped') : t('common.hype.title')} (${reshareCount || 0})`}
             onClick={(e) => { e.stopPropagation(); handleReshare(); }}
           >
             <Icon name="local_fire_department" size={24} fill={!!hasReshared} />
             <span className="actionLabel">{reshareCount || 0}</span>
-          </button>
+          </button>}
 
           <button
             type="button"
@@ -4947,6 +4953,11 @@ const VideoShort = () => {
               onEdit: () => openOverPlayer(setIsEditShortOpen),
               onReport: openReport,
             });
+            // Simple layout: reblog and hype are in here instead of on the rail.
+            if (simple) {
+              tiles.unshift({ id: 'hype', icon: 'local_fire_department', label: t('common.hype.hype'), active: !!hasReshared, onClick: () => handleReshare() });
+              if (reblog.canReblog) tiles.unshift({ id: 'reblog', icon: 'repeat', label: reblog.label, active: reblog.reblogged || reblog.armed, disabled: reblog.busy, keepOpen: true, onClick: () => reblog.press() });
+            }
             return (
               <>
                 <button
@@ -5084,7 +5095,7 @@ const VideoShort = () => {
       />
 
       {/* COMMENTS PANEL */}
-      <div className={`commentsPanel ${commentsVisible ? 'open' : ''}`} ref={commentsPanelRef}>
+      <div className={`commentsPanel ${commentsVisible ? 'open' : ''}`} ref={commentsPanelRef} role="complementary" aria-label={t('shorts.comments.title')} inert={!commentsVisible && !isDeskLayout}>
         {/* Mobile drag handle */}
         <div
           className="commentsPanelHandle"
@@ -5312,7 +5323,7 @@ const VideoShort = () => {
           submitLabel={t('shorts.comments.send')}
         />
       )}
-    </main>
+    </div>
     </FocusBackdropProvider>
   {isReportOpen && (
     <ReportModal
@@ -5410,7 +5421,7 @@ export const CommentItem = ({
   if (collapsed) {
     return (
       <div className="commentItem">
-        <div className="comment-collapsed-bar" onClick={() => setCollapsed(false)}>
+        <div className="comment-collapsed-bar" {...pressable(() => setCollapsed(false))} aria-expanded={false}>
           <img className="comment-collapsed-avatar" src={authorAvatar} alt="" />
           <span className="comment-collapsed-name">@{authorName}<PremiumBadge username={authorName} size={11} /></span>
           <Icon name="expand_more" size={18} className="comment-collapsed-chevron" />
@@ -5426,7 +5437,7 @@ export const CommentItem = ({
       {/* Main comment row */}
       <div className="commentItem">
         {authorName ? (
-          <Link to={`/@${authorName}`} className="commentAvatar" onClick={(e) => e.stopPropagation()}>
+          <Link to={`/@${authorName}`} className="commentAvatar" aria-label={`@${authorName}`} onClick={(e) => e.stopPropagation()}>
             <img src={authorAvatar} alt="" />
           </Link>
         ) : (

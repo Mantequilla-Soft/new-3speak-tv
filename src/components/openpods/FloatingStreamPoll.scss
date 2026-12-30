@@ -83,3 +83,13 @@
   cursor: pointer;
   touch-action: none;
 }
+
+.ws-poll__confirming {
+  margin: 0;
+  margin-top: 4px;
+  padding: 6px 12px;
+  border-radius: var(--r-md);
+  background: var(--media-scrim-strong);
+  color: var(--on-media);
+  font-size: 13px;
+}

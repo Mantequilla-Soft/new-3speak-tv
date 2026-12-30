@@ -73,7 +73,7 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
   font-size: 10px;
   font-weight: 900;
@@ -243,7 +243,7 @@
   border-radius: var(--r-bar);
   flex: none;
 
-  &.is-accent { background: var(--accent); }
+  &.is-accent { background: var(--accent-fill); }
   &.is-cyan { background: var(--cyan); }
 }
 

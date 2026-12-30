@@ -174,10 +174,12 @@
       "resetFailed": "Imeshindwa kuweka upya siri ya mtiririko wako."
     },
     "chatBox": {
-      "title": "Gumzo lako ndani ya OBS",
+      "title": "Dhibiti mtiririko wako wa 3Speak kupitia dock ya OBS",
       "desc": "ongeza kama custom browser dock: gumzo, kura, utabiri, raid na mipangilio ya boost. Weka kiungo kiwe siri.",
       "copy": "Nakili URL ya gumzo",
       "copied": "URL ya gumzo imenakiliwa",
+      "copyOverlay": "Nakili URL ya overlay",
+      "overlayCopied": "URL ya overlay imenakiliwa",
       "resetTitle": "Weka upya kiungo cha dock?",
       "resetConfirm": "Dock zenye kiungo cha zamani zinaacha mara moja kuendesha kura, raid na mipangilio ya boost; gumzo lake linaendelea. Kisha bandika kiungo kipya kwenye OBS.",
       "resetButton": "Weka upya kiungo",
@@ -212,9 +214,9 @@
       "audio": "Sauti 48 kHz",
       "bframes": "Bila B-frames",
       "chatTitle": "Ona gumzo ndani ya OBS",
-      "chatCopy": "Juu ya ukurasa huu, chini ya \"Gumzo lako ndani ya OBS\", bofya \"Nakili URL ya gumzo\". Ni kiungo kimoja kwa mitiririko yako yote.",
+      "chatCopy": "Juu ya ukurasa huu, chini ya \"Dhibiti mtiririko wako wa 3Speak kupitia dock ya OBS\", bofya \"Nakili URL ya gumzo\". Ni kiungo kimoja kwa mitiririko yako yote.",
       "chat2": "Katika OBS, fungua menyu ya \"Docks\" na uchague \"Custom Browser Docks\". Andika jina kama \"Gumzo la 3Speak\", bandika URL na ubofye \"Apply\". Ujumbe mpya huonekana kwenye paneli hiyo ukiwa mubashara. Watazamaji hawaioni kamwe.",
-      "chat3": "Watazamaji tayari wanaona gumzo kando ya mtiririko wako, kwa hivyo huhitaji kuliweka kwenye video. Ikiwa tu unashiriki mtiririko mahali pengine pia: ongeza URL hiyo hiyo kama chanzo cha \"Browser\" na uondoe \"&dock=1\" mwishoni. Hapo ujumbe huelea juu ya video na kufifia baada ya sekunde 30.",
+      "chat3": "Watazamaji tayari wanaona gumzo kando ya mtiririko wako, kwa hivyo huhitaji kuliweka kwenye video. Ikiwa tu unashiriki mtiririko mahali pengine pia: bofya \"Nakili URL ya overlay\" juu ya ukurasa huu na uiongeze kama chanzo cha \"Browser\". Hapo ujumbe huelea juu ya video na kufifia baada ya sekunde 30.",
       "chatOptions": "Si lazima, ongeza mwishoni mwa URL: &max=10 huonyesha mistari michache, &size=18 hukuza maandishi, &fade=0 huacha ujumbe kwenye video.",
       "limitsFree": "Mitiririko ya bure huisha baada ya dakika 30 na huonyesha alama ya maji ya 3Speak. Ukiwa na 3Speak Pro unaweza kutiririsha kwa saa 4 bila alama ya maji.",
       "limitsPro": "Ukiwa na 3Speak Pro mitiririko yako inaweza kudumu saa 4 bila alama ya maji."
@@ -309,6 +311,8 @@
       "timeLeft": "Muda uliobaki kabla mtiririko kuisha",
       "boosts": "Boost zilizopokelewa katika mtiririko huu",
       "controlInvalid": "Kiungo hiki cha dock kimewekwa upya, kwa hiyo kura, raid na mipangilio ya boost vimezimwa hapa. Nakili tena URL ya gumzo kutoka kichupo cha Violezo katika Stream Studio.",
+      "controlMissing": "Hiki ni kiungo cha zamani cha dock, kwa hiyo kinaonyesha gumzo tu: hakuna kura, raid, mipangilio ya boost wala relei ya GPU. Nakili tena URL ya gumzo kutoka kichupo cha Violezo katika Stream Studio.",
+      "toNewest": "Nenda kwenye ujumbe mpya zaidi",
       "tabs": {
         "label": "Dock",
         "chat": "Gumzo",

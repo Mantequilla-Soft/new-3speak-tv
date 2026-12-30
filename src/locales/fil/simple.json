@@ -1,0 +1,33 @@
+{
+  "layout": {
+    "title": "Layout",
+    "question": "Aling layout ang gusto mo?",
+    "hint": "Maaari kang bumalik anumang oras, sa menu o sa Settings.",
+    "full": "Buo",
+    "fullSub": "Lahat sa isang page, gaya ng dati.",
+    "simple": "Simple",
+    "simpleSub": "Mas kaunti sa page, mas malaking text, at walang gumagalaw nang kusa. Nasa menu ang lahat ng iba pa."
+  },
+  "options": "Filter at mga opsyon",
+  "on": "Naka-on",
+  "off": "Naka-off",
+  "menu": {
+    "title": "Menu",
+    "content": "Content",
+    "account": "Account",
+    "unread": "{{count}} bago",
+    "watch": "Manood",
+    "mine": "Sa iyo",
+    "help": "Settings at tulong",
+    "stories": "Stories",
+    "updates": "Bago para sa iyo",
+    "activity": "Pinakabagong aktibidad",
+    "figures": "Mga numero ng account"
+  },
+  "watch": {
+    "about": "Tungkol sa video na ito",
+    "summary": "Buod",
+    "comments": "Mga komento"
+  },
+  "skip": "Lumaktaw sa nilalaman"
+}

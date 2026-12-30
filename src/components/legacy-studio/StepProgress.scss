@@ -79,7 +79,7 @@
   border-color: var(--accent);
   background: var(--accent-tint-strong);
   color: var(--text);
-  .step-progress__circle { background: var(--accent); color: var(--on-accent); }
+  .step-progress__circle { background: var(--accent-fill); color: var(--on-accent); }
 }
 
 .step-progress__actions {

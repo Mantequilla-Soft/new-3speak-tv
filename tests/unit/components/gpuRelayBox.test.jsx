@@ -6,7 +6,7 @@
 // reads the status: it starts the server when asked.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { screen, fireEvent, waitFor } from '@testing-library/react'
-import { renderWithProviders, stubMatchMedia } from './_render.jsx'
+import { renderWithProviders, stubClipboard, stubMatchMedia } from './_render.jsx'
 
 const API = 'https://live.example'
 const api = vi.hoisted(() => ({ listTemplates: vi.fn() }))
@@ -112,13 +112,23 @@ describe('the templates page', () => {
     renderWithProviders(<StreamTemplatesPanel token="tok" user="badadib" isPremium={false} />)
     expect(await screen.findByText('GPU relay')).toBeInTheDocument()
     expect(screen.getByText('Your stream secret')).toBeInTheDocument()
-    expect(screen.getByText('Your chat in OBS')).toBeInTheDocument()
+    expect(screen.getByText('Control your 3Speak stream via an OBS dock')).toBeInTheDocument()
     expect(screen.queryByText('Streaming from OBS is part of 3Speak Pro')).toBeNull()
     expect(calls).toEqual([{ path: '/gpu-relay/status', method: 'GET', auth: 'Bearer tok' }])
 
     fireEvent.click(screen.getByRole('button', { name: 'Start' }))
     expect(await screen.findByText(/^Starting a GPU server for your stream/)).toBeInTheDocument()
     expect(calls.at(-1)).toEqual({ path: '/gpu-relay/warm', method: 'POST', auth: 'Bearer tok' })
+  })
+
+  it('copies the chat overlay link: no dock mode, and never the dock key', async () => {
+    renderWithProviders(<StreamTemplatesPanel token="tok" user="badadib" isPremium />)
+    // After the render: its user-event setup installs a clipboard of its own.
+    const clip = stubClipboard()
+    fireEvent.click(await screen.findByRole('button', { name: 'Copy overlay URL' }))
+    await waitFor(() => expect(clip.writeText).toHaveBeenCalledWith(`${window.location.origin}/obs/chat?key=k`))
+    expect(fetch.mock.calls.some(([u]) => String(u).endsWith('/dock-key'))).toBe(false)
+    clip.restore()
   })
 
   it('relay off and no Pro: the Pro notice, and no relay box', async () => {

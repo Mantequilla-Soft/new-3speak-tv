@@ -23,11 +23,11 @@
 
     // The one primary action here: "Keep it"
     &--primary {
-      background: var(--accent);
+      background: var(--accent-fill);
       color: var(--on-accent);
       font-weight: 900;
 
-      &:hover:not(:disabled) { background: var(--accent-hover); }
+      &:hover:not(:disabled) { background: var(--accent-fill-hover); }
     }
   }
 
@@ -229,11 +229,11 @@
     &:hover:not(:disabled) { background: color-mix(in srgb, var(--on-media) 18%, transparent); }
 
     &.is-primary {
-      background: var(--accent);
+      background: var(--accent-fill);
       color: var(--on-accent);
       font-weight: 900;
 
-      &:hover:not(:disabled) { background: var(--accent-hover); }
+      &:hover:not(:disabled) { background: var(--accent-fill-hover); }
     }
   }
 }

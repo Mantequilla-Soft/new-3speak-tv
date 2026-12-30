@@ -1,0 +1,17 @@
+// The skip link: out of sight until the Tab key reaches it.
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 10000;
+  padding: 12px 20px;
+  border-radius: var(--r-md);
+  background: var(--text);
+  color: var(--bg);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+  &:focus { transform: none; }
+}
+#content:focus { outline: none !important; }

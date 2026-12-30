@@ -109,7 +109,7 @@ describe('the comments under a video', () => {
     expect(screen.getByRole('heading', { name: '3 comments' })).toBeInTheDocument()
     expect(screen.getByText('Body of c2')).toBeInTheDocument()
     expect(within(commentOf('Body of c1')).getByText('Body of r1')).toBeInTheDocument()
-    expect(within(commentOf('Body of c1')).getAllByRole('button', { name: 'Vote' })[0]).toHaveTextContent('1')
+    expect(within(commentOf('Body of c1')).getAllByRole('button', { name: 'Vote (1)' })[0]).toHaveTextContent('1')
   })
 
   it('folds low-reputation accounts behind a bar, also out of the count', async () => {

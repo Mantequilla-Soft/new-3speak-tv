@@ -1,0 +1,33 @@
+{
+  "layout": {
+    "title": "Diseño",
+    "question": "¿Qué diseño prefieres?",
+    "hint": "Puedes volver a cambiarlo cuando quieras, en el menú o en Ajustes.",
+    "full": "Completo",
+    "fullSub": "Todo en una página, como siempre.",
+    "simple": "Sencillo",
+    "simpleSub": "Menos cosas en la página, texto más grande y nada se mueve solo. Todo lo demás está en el menú."
+  },
+  "options": "Filtro y opciones",
+  "on": "Sí",
+  "off": "No",
+  "menu": {
+    "title": "Menú",
+    "content": "Contenido",
+    "account": "Cuenta",
+    "unread": "{{count}} nuevas",
+    "watch": "Ver",
+    "mine": "Lo tuyo",
+    "help": "Ajustes y ayuda",
+    "stories": "Historias",
+    "updates": "Novedades para ti",
+    "activity": "Actividad reciente",
+    "figures": "Datos de la cuenta"
+  },
+  "watch": {
+    "about": "Sobre este vídeo",
+    "summary": "Resumen",
+    "comments": "Comentarios"
+  },
+  "skip": "Ir al contenido"
+}

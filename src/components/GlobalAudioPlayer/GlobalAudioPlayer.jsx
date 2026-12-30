@@ -1,3 +1,4 @@
+import { pressable } from '../../lib/pressable';
 import { useEffect, useRef, useState, useCallback, useMemo, useSyncExternalStore } from 'react';
 import { getHiveUrl } from '../../utils/hiveNode';
 import { createPortal } from 'react-dom';
@@ -1693,7 +1694,7 @@ function GlobalAudioPlayer() {
             <img src={audioThumb(item)} alt="" loading="lazy" onError={thumbFallback(item)} />
             {current && <span className="audio-queue-now" aria-hidden="true"><Icon name="graphic_eq" size={20} /></span>}
           </span>
-          <div className="audio-queue-info" onClick={() => audioPlay(item)}>
+          <div className="audio-queue-info" {...pressable(() => audioPlay(item))} aria-current={current || undefined}>
             <span className="audio-queue-title">{titleOf(item)}</span>
             <span className="audio-queue-author">{bylineOf(item)}</span>
           </div>
@@ -2159,14 +2160,14 @@ function GlobalAudioPlayer() {
         <div className="audio-np-info gap-bar__info" onClick={toggleExpanded}>
           <span
             className={cx('audio-np-title', page && 'has-post')}
-            onClick={openPage}
+            {...(page ? pressable(openPage) : {})}
             title={page ? (nowPlaying.external ? t('audio.podcasts.openEpisode') : t('audio.player.openPost')) : ''}
           >
             <span className="audio-np-title-text">{titleOf(nowPlaying)}</span>
           </span>
           <span className="audio-np-subline">
             {isLive && <span className="v2-pill is-live">{t('audio.player.live')}</span>}
-            <span className="audio-np-author" onClick={goCreator}>{bylineOf(nowPlaying)}</span>
+            <span className="audio-np-author" {...pressable(goCreator)}>{bylineOf(nowPlaying)}</span>
             {curChapter?.title && <span className="audio-np-chapter-now" title={curChapter.title}>{curChapter.title}</span>}
             {/* Where it is and how long it runs, in the bar itself. */}
             {!isLive && <span className="audio-np-subline-time num">{fmt(audioCurrentTime)} / {fmt(audioDuration)}</span>}

@@ -536,6 +536,7 @@ function ReactionPlayer({
           return (
             <iframe
               key={reaction.id}
+              title={t('comments.section.reactTab')}
               ref={el => { iframeRefs.current[originalIdx] = el; }}
               src={`${reaction.videoUrl}${reaction.videoUrl.includes('?') ? '&' : '?'}layout=desktop&mode=iframe&controls=0`}
               className={`rct-iframe${originalIdx === idx ? ' rct-iframe--active' : ''}`}

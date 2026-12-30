@@ -291,7 +291,7 @@ export default function ScriptsHome({ openLoginModal }) {
               placeholder={t('scripts.home.capture')}
               aria-label={t('scripts.home.captureLabel')}
             />
-            <Button type="submit" variant="primary" size={40} icon="add" loading={creating} disabled={!draft.trim()}>
+            <Button type="submit" variant="primary" size={40} icon="add" aria-label={t('scripts.home.add')} loading={creating} disabled={!draft.trim()}>
               {t('scripts.home.add')}
             </Button>
           </form>
@@ -334,7 +334,7 @@ export default function ScriptsHome({ openLoginModal }) {
           {loading ? <BoardSkeleton /> : !data.error && mine.length === 0 && shared.length === 0 ? (
             <EmptyState icon="edit_note" title={t('scripts.home.emptyTitle')}>{t('scripts.home.empty')}</EmptyState>
           ) : view === 'board' && !phone ? (
-            <div className="scripts-board">
+            <div className="scripts-board" tabIndex={0} role="group" aria-label={t('scripts.title')}>
               {stages.map((st) => {
                 const items = byStage(st);
                 return (

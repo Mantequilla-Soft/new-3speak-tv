@@ -82,14 +82,14 @@ function UserAudioList({ user, limit = 0, isOwnProfile = false, sort = 'newest' 
         </div>
       )}
       <section className={`user-audio-section${grid && sub !== 'playlists' ? ' is-sub-hidden' : ''}`}>
-        <h3 className="user-audio-heading">{t('audio.page.sections.podcasts')}</h3>
+        <h2 className="user-audio-heading">{t('audio.page.sections.podcasts')}</h2>
         <div className="audio-tile-grid user-audio-list-grid">
           {podcasts.map((p) => <AudioPlaylistTile key={p.id} playlist={p} />)}
         </div>
       </section>
       {grid && (
         <section className={`user-audio-section${sub !== 'audio' ? ' is-sub-hidden' : ''}`}>
-          <h3 className="user-audio-heading">{t('profile.audioTab.files')}</h3>
+          <h2 className="user-audio-heading">{t('profile.audioTab.files')}</h2>
           {grid}
         </section>
       )}

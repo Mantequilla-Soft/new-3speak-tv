@@ -232,7 +232,7 @@
       justify-content: center;
       border-radius: var(--r-sm);
       border: 2px solid var(--bg);
-      background: var(--accent);
+      background: var(--accent-fill);
       color: var(--on-accent);
       @include v2.mono(10, 700);
       line-height: 1;
@@ -248,7 +248,7 @@
       place-items: center;
       border-radius: var(--r-sm);
       border: 2px solid var(--bg);
-      background: var(--accent);
+      background: var(--accent-fill);
       color: var(--on-accent);
     }
 
@@ -341,7 +341,7 @@
     border: 0;
     background: color-mix(in srgb, var(--text) 45%, transparent);
 
-    &.border-primary { background: var(--accent); }
+    &.border-primary { background: var(--accent-fill); }
 
     // The countdown: the ring is drawn by .story-timer::before in the 2px
     // padding (the arc for the time left, a faint track for the rest).

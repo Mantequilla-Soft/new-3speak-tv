@@ -1,3 +1,4 @@
+import { pressable } from '../../lib/pressable';
 import { useRef, useState, useEffect, useCallback } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
@@ -281,7 +282,7 @@ const ShortsStories = ({ activeCreator, activeStory = false, onCreatorSelect, co
                 </div>
               )}
               {authenticated && !tiles && (
-                <div className="story-item own-story" onClick={handleOwnAvatarClick}>
+                <div className="story-item own-story" {...pressable(handleOwnAvatarClick)}>
                   <div
                     className={`story-avatar-wrap ${
                       currentUserHasShort ? "border-foreground" : "border-primary"

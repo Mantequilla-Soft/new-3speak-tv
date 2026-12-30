@@ -7,7 +7,7 @@ import { screen, waitFor } from '@testing-library/react'
 import { renderWithProviders } from './_render.jsx'
 
 const bot = vi.hoisted(() => ({ status: { enabled: true, maxChars: 300, dailyLimit: 10 } }))
-vi.mock('../../../src/lib/askBot', () => ({ CHAT_TTL_HOURS: 24, useAskBotStatus: () => ({ data: bot.status }) }))
+vi.mock('../../../src/lib/askBot', () => ({ CHAT_TTL_HOURS: 24, OPEN_ASK_BOT_EVENT: '3speak:open-ask-bot', useAskBotStatus: () => ({ data: bot.status }) }))
 
 const { default: AskBot } = await import('../../../src/components/AskBot/AskBot.jsx')
 const { useAppStore } = await import('../../../src/lib/store')

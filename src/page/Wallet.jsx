@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import SimpleFold from '../components/Simple/SimpleFold';
 import './Wallet.scss';
 import TrxHistory from '../components/Wallet/TrxHistory';
 import { useAppStore } from '../lib/store';
@@ -403,12 +404,14 @@ function Wallet() {
                   the helper score on their right (how much your own videos are lifted for
                   helping other creators). Both are the signed-in account's own. */}
               {own && (
+                <SimpleFold label={t('wallet.points.questsPanel.title')} icon="emoji_events">
                 <div className="wallet-v2__quests-row">
                   {/* Held (a skeleton) while the points are still being read, so the
                       helper score does not take the whole row for a moment. */}
                   {(pointsInfo || pointsLoading) && <div className="wallet-v2__quests"><PointsQuests user={user} pending={!pointsInfo} /></div>}
                   <HelperScoreCard user={user} />
                 </div>
+                </SimpleFold>
               )}
               <div className="wallet-v2__points">
                 <PointsTile info={pointsInfo} own={own} onSend={pointsSend ? () => handleTransfer('POINTS') : null}

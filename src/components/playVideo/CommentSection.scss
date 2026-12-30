@@ -736,7 +736,7 @@
         background: var(--surface-2);
       }
       &:hover { background: transparent; .material-symbols-rounded { background: color-mix(in srgb, var(--text) 10%, var(--surface-2)); } }
-      &.is-voted { background: transparent; color: var(--text); .material-symbols-rounded { background: var(--accent); color: var(--on-accent); } }
+      &.is-voted { background: transparent; color: var(--text); .material-symbols-rounded { background: var(--accent-fill); color: var(--on-accent); } }
     }
     .comment-action { gap: 6px; margin-top: 10px; }
     .comment-act.v2-btn { background: var(--surface-2); color: var(--text); &:hover { background: color-mix(in srgb, var(--text) 10%, var(--surface-2)); } &.is-on { color: var(--cyan); } }

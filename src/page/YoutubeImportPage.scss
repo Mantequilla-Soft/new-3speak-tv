@@ -342,7 +342,7 @@
     place-items: center;
     cursor: pointer;
 
-    &.is-on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    &.is-on { background: var(--accent-fill); border-color: var(--accent); color: var(--on-accent); }
     // Coming automatically / waiting in a batch.
     &.is-clock { border-color: transparent; background: var(--media-scrim); color: var(--on-media); }
   }
@@ -719,7 +719,7 @@
     color: var(--muted);
   }
 
-  li.is-on .yt-batch-steps__bar { background: var(--accent); }
+  li.is-on .yt-batch-steps__bar { background: var(--accent-fill); }
   li.is-on .yt-batch-steps__label { color: var(--text); }
 
   @include v2.mobile { margin: 10px 16px 8px; }

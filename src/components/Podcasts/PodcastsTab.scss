@@ -36,7 +36,7 @@
   line-height: 1.2;
   color: var(--text);
   // The accent bar of 28e / 36c instead of the old leading icon.
-  &::before { content: ""; width: 4px; height: 22px; border-radius: 2px; background: var(--accent); flex: none; }
+  &::before { content: ""; width: 4px; height: 22px; border-radius: 2px; background: var(--accent-fill); flex: none; }
   > .material-symbols-rounded { display: none; }
 }
 .pod-empty {
@@ -65,8 +65,8 @@
   text-decoration: none;
   white-space: nowrap;
   flex: none;
-  &--primary { background: var(--accent); color: var(--on-accent); font-weight: 900; &:hover { background: var(--accent-hover); color: var(--on-accent); } }
-  &--solid { background: var(--accent); color: var(--on-accent); font-weight: 900; &:hover { background: var(--accent-hover); color: var(--on-accent); } }
+  &--primary { background: var(--accent-fill); color: var(--on-accent); font-weight: 900; &:hover { background: var(--accent-fill-hover); color: var(--on-accent); } }
+  &--solid { background: var(--accent-fill); color: var(--on-accent); font-weight: 900; &:hover { background: var(--accent-fill-hover); color: var(--on-accent); } }
   &--on { background: var(--cyan-tint); color: var(--cyan); &:hover { background: var(--cyan-tint-strong); color: var(--cyan); } }
   &--hot { background: var(--accent-tint-strong); color: var(--accent); &:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent); } }
 }
@@ -105,7 +105,7 @@
   flex: none;
   &--accent { background: var(--accent-tint-strong); color: var(--accent); }
   &--cyan { background: var(--cyan-tint-strong); color: var(--cyan); }
-  &--live { background: var(--accent); color: var(--on-accent); }
+  &--live { background: var(--accent-fill); color: var(--on-accent); }
   &--lock { color: var(--muted); }
 }
 .pod-chip {
@@ -197,7 +197,7 @@
   top: 8px;
   right: 8px;
   @include v2.scrim-pill;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
   font-weight: 900;
   letter-spacing: .04em;
@@ -269,7 +269,7 @@
   display: grid;
   place-items: center;
   @include v2.mono(12, 900);
-  &.is-first { background: var(--accent); color: var(--on-accent); }
+  &.is-first { background: var(--accent-fill); color: var(--on-accent); }
 }
 .pod-result-art { width: 40px; height: 40px; flex: none; border-radius: var(--r-md); object-fit: cover; display: block; background: var(--avatar); }
 .pod-result-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -355,7 +355,7 @@
   transition: opacity var(--t-fast) var(--ease);
   .pod-tile-cover:hover &, .pod-tile-cover:focus-visible &, .pod-card-art:hover & { opacity: 1; }
   &--on { opacity: 1; background: color-mix(in srgb, var(--accent) 80%, transparent); color: var(--on-accent); }
-  @media (hover: none) { opacity: 1; background: transparent; .material-symbols-rounded { width: 36px; height: 36px; border-radius: var(--r-md); background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-size: 24px !important; } }
+  @media (hover: none) { opacity: 1; background: transparent; .material-symbols-rounded { width: 36px; height: 36px; border-radius: var(--r-md); background: var(--accent-fill); color: var(--on-accent); display: grid; place-items: center; font-size: 24px !important; } }
 }
 .pod-tile-head { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
 .pod-tile-show, .pod-tile-title {
@@ -406,7 +406,7 @@
   border-radius: 2px;
   background: var(--surface-2);
   overflow: hidden;
-  > span { display: block; height: 100%; border-radius: 2px; background: var(--accent); }
+  > span { display: block; height: 100%; border-radius: 2px; background: var(--accent-fill); }
 }
 .pod-tile > .pod-tile-bar { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 0; }
 
@@ -577,7 +577,7 @@ button.pod-show-kicker { cursor: pointer; &:hover { text-decoration: underline; 
   height: 20px;
   padding: 0 8px;
   border-radius: 7px;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
   font-size: 10px;
   font-weight: 900;
@@ -682,7 +682,7 @@ button.pod-show-kicker { cursor: pointer; &:hover { text-decoration: underline; 
   width: 28px;
   height: 28px;
   border-radius: var(--r-sm);
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
   display: grid;
   place-items: center;
@@ -697,7 +697,7 @@ button.pod-show-kicker { cursor: pointer; &:hover { text-decoration: underline; 
   border-radius: 2px;
   background: var(--surface-2);
   overflow: hidden;
-  > span { display: block; height: 100%; border-radius: 2px; background: var(--accent); }
+  > span { display: block; height: 100%; border-radius: 2px; background: var(--accent-fill); }
 }
 .pod-continue-left { margin-top: 4px; @include v2.mono(10, 500); color: var(--muted); }
 .pod-continue-actions {
@@ -1007,7 +1007,7 @@ button.pod-show-kicker { cursor: pointer; &:hover { text-decoration: underline; 
   background: var(--surface-2);
   color: var(--text);
   &:hover { background: color-mix(in srgb, var(--text) 10%, var(--surface-2)); }
-  &.is-on { background: var(--accent); color: var(--on-accent); &:hover { background: var(--accent-hover); } }
+  &.is-on { background: var(--accent-fill); color: var(--on-accent); &:hover { background: var(--accent-fill-hover); } }
 }
 .pod-row-body { min-width: 0; }
 .pod-row-head { display: flex; align-items: center; gap: 6px; min-width: 0; .pod-badge { height: auto; padding: 1px 6px; border-radius: var(--r-sm); } }
@@ -1035,7 +1035,7 @@ button.pod-show-kicker { cursor: pointer; &:hover { text-decoration: underline; 
   border-radius: 2px;
   background: var(--surface-2);
   overflow: hidden;
-  > span { display: block; height: 100%; border-radius: 2px; background: var(--accent); }
+  > span { display: block; height: 100%; border-radius: 2px; background: var(--accent-fill); }
 }
 .pod-row-state { display: block; margin-top: 4px; @include v2.mono(10, 500); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 

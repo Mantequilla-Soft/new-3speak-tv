@@ -1,0 +1,33 @@
+{
+  "layout": {
+    "title": "Ansicht",
+    "question": "Welche Ansicht gefällt dir?",
+    "hint": "Du kannst jederzeit zurückwechseln, im Menü oder in den Einstellungen.",
+    "full": "Voll",
+    "fullSub": "Alles auf einer Seite, wie gewohnt.",
+    "simple": "Einfach",
+    "simpleSub": "Weniger auf der Seite, größere Schrift, und nichts bewegt sich von selbst. Alles andere ist im Menü."
+  },
+  "options": "Filter und Optionen",
+  "on": "An",
+  "off": "Aus",
+  "menu": {
+    "title": "Menü",
+    "content": "Inhalte",
+    "account": "Konto",
+    "unread": "{{count}} neu",
+    "watch": "Ansehen",
+    "mine": "Deins",
+    "help": "Einstellungen und Hilfe",
+    "stories": "Storys",
+    "updates": "Neu für dich",
+    "activity": "Neueste Aktivität",
+    "figures": "Kontowerte"
+  },
+  "watch": {
+    "about": "Über dieses Video",
+    "summary": "Zusammenfassung",
+    "comments": "Kommentare"
+  },
+  "skip": "Zum Inhalt springen"
+}

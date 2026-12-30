@@ -56,7 +56,7 @@
   margin-left: 6px;
   padding: 0 5px;
   border-radius: 9px;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #fff;
   font-size: 11px;
   font-weight: 800;
@@ -114,7 +114,7 @@
   display: grid;
   place-items: center;
   border-radius: var(--r-sm);
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
 }
 
@@ -224,12 +224,12 @@
   padding: 0;
   border: 0;
   border-radius: var(--r-sm);
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
   cursor: pointer;
   transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
 
-  &:hover { background: var(--accent-hover); }
+  &:hover { background: var(--accent-fill-hover); }
   &:active { transform: scale(.98); }
 }
 

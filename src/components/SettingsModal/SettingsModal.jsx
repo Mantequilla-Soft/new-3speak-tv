@@ -25,6 +25,7 @@ import { friendlyProviderName } from '../../utils/aiohaProviderUi';
 import { useGetMyQuery } from '../../hooks/getUserDetails';
 import DataRequestForm from './DataRequestForm';
 import LanguagePicker from '../LanguagePicker/LanguagePicker';
+import LayoutChoice from '../Simple/LayoutChoice';
 import useDialog from '../../hooks/useDialog';
 import AccountImg from '../HiveAvatar/AccountImg';
 import PremiumBadge from '../PremiumBadge/PremiumBadge';
@@ -650,7 +651,7 @@ function NotificationsSection() {
 
   if (!user) {
     return (
-      <Section tone="cyan" title={t('common.nav.notifications')}>
+      <Section tone="cyan" title={t('common.nav.notifications')} className="settings-notifications">
         <p className="settings-note">{t('settings.notifications.loginHint')}</p>
       </Section>
     );
@@ -660,7 +661,7 @@ function NotificationsSection() {
   const noWorker = state.worker === false;
 
   return (
-    <Section tone="cyan" title={t('common.nav.notifications')}>
+    <Section tone="cyan" title={t('common.nav.notifications')} className="settings-notifications">
       {!pushSupported() ? (
         <Banner tone="info" icon="notifications_off">{t('settings.notifications.unsupported')}</Banner>
       ) : (
@@ -925,7 +926,10 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
     general: (
       <>
         {/* Order (owner 2026-11-12): general, appearance, notifications. The first card
-            (owner 2026-11-16) is the language and "Continue where I left off". */}
+            (owner 2026-11-16) is the language and "Continue where I left off".
+            Layout sits under it in the same column; with three columns
+            Notifications takes the middle one (owner 2026-12-30). */}
+        <div className="settings-col">
         <Section tone="cyan" title={t('settings.tabs.general')} className="settings-language">
           <LanguagePicker onNavigate={onClose} />
           <Row
@@ -936,7 +940,11 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
             onChange={(v) => setResumeLastPage(v)}
           />
         </Section>
-        <Section title={t('settings.appearance.title')}>
+        <Section title={t('simple.layout.title')} className="settings-layout">
+          <LayoutChoice />
+        </Section>
+        </div>
+        <Section title={t('settings.appearance.title')} className="settings-appearance">
           <Row
             title={t('settings.appearance.darkMode.title')}
             desc={t('settings.appearance.darkMode.desc')}

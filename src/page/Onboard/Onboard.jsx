@@ -255,11 +255,11 @@ export default function Onboard() {
   }
 
   return (
-    <main className="onboard">
+    <div className="onboard">
       <div className="onboard__card">
         <h1>{title}</h1>
         {body}
       </div>
-    </main>
+    </div>
   );
 }

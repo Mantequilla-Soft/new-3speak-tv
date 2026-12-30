@@ -174,10 +174,12 @@
       "resetFailed": "Hindi ma-reset ang stream secret mo."
     },
     "chatBox": {
-      "title": "Ang chat mo sa OBS",
+      "title": "Kontrolin ang 3Speak stream mo gamit ang OBS dock",
       "desc": "idagdag bilang custom browser dock: chat, poll, prediksyon, raid at boost settings. Panatilihing pribado ang link.",
       "copy": "Kopyahin ang chat URL",
       "copied": "Nakopya ang chat URL",
+      "copyOverlay": "Kopyahin ang overlay URL",
+      "overlayCopied": "Nakopya ang overlay URL",
       "resetTitle": "I-reset ang dock link?",
       "resetConfirm": "Agad na hihinto ang mga dock na may lumang link sa pagpapatakbo ng poll, raid at boost settings; tuloy pa rin ang chat nila. Pagkatapos, i-paste ang bagong link sa OBS.",
       "resetButton": "I-reset ang link",
@@ -212,9 +214,9 @@
       "audio": "48 kHz na audio",
       "bframes": "Walang B-frames",
       "chatTitle": "Tingnan ang chat sa OBS",
-      "chatCopy": "Sa itaas ng page na ito, sa ilalim ng \"Ang chat mo sa OBS\", i-click ang \"Kopyahin ang chat URL\". Iisang link ito para sa lahat ng stream mo.",
+      "chatCopy": "Sa itaas ng page na ito, sa ilalim ng \"Kontrolin ang 3Speak stream mo gamit ang OBS dock\", i-click ang \"Kopyahin ang chat URL\". Iisang link ito para sa lahat ng stream mo.",
       "chat2": "Sa OBS, buksan ang menu na \"Docks\" at piliin ang \"Custom Browser Docks\". Maglagay ng pangalan gaya ng \"3Speak chat\", i-paste ang URL at i-click ang \"Apply\". Lalabas sa panel na iyon ang mga bagong mensahe habang live ka. Hindi ito nakikita ng mga manonood.",
-      "chat3": "Nakikita na ng mga manonood ang chat sa tabi ng stream mo, kaya hindi mo na kailangang ilagay ito sa video. Kung ibinabahagi mo rin ang stream sa ibang lugar: idagdag ang parehong URL bilang \"Browser\" source at alisin ang \"&dock=1\" sa dulo. Lulutang ang mga mensahe sa ibabaw ng video at mawawala pagkalipas ng 30 segundo.",
+      "chat3": "Nakikita na ng mga manonood ang chat sa tabi ng stream mo, kaya hindi mo na kailangang ilagay ito sa video. Kung ibinabahagi mo rin ang stream sa ibang lugar: i-click ang \"Kopyahin ang overlay URL\" sa itaas ng page na ito at idagdag ito bilang \"Browser\" source. Lulutang ang mga mensahe sa ibabaw ng video at mawawala pagkalipas ng 30 segundo.",
       "chatOptions": "Opsyonal, idagdag sa dulo ng URL: &max=10 para mas kaunting linya, &size=18 para lumaki ang text, &fade=0 para manatili ang mga mensahe sa video.",
       "limitsFree": "Natatapos ang mga libreng stream pagkalipas ng 30 minuto at may 3Speak watermark. Sa 3Speak Pro, puwede kang mag-stream nang 4 na oras nang walang watermark.",
       "limitsPro": "Sa 3Speak Pro, puwedeng tumagal nang 4 na oras ang mga stream mo nang walang watermark."
@@ -309,6 +311,8 @@
       "timeLeft": "Natitirang oras bago matapos ang stream",
       "boosts": "Mga boost na natanggap sa stream na ito",
       "controlInvalid": "Na-reset ang dock link na ito kaya patay dito ang poll, raid at boost settings. Kopyahin ulit ang chat URL mula sa tab na Templates ng Stream Studio.",
+      "controlMissing": "Lumang dock link ito kaya chat lang ang ipinapakita: walang poll, raid, boost settings o GPU relay. Kopyahin ulit ang chat URL mula sa tab na Templates ng Stream Studio.",
+      "toNewest": "Pumunta sa pinakabagong mensahe",
       "tabs": {
         "label": "Dock",
         "chat": "Chat",

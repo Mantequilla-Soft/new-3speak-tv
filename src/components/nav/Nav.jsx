@@ -16,6 +16,8 @@ import { Dialog, Menu, MenuRow } from "../v2/ui";
 import { useMyPlaylists } from "../../hooks/useMyPlaylists";
 import NavProgress from '../Incubation/NavProgress';
 import IncubationBell from '../Incubation/IncubationBell';
+import SimpleMenuButton, { SimpleContentButton } from '../Simple/SimpleMenuButton';
+import { useSimpleLayout } from '../../lib/simpleLayout';
 import NotificationBell from "./NotificationBell";
 import { hideToastLayer, showToastLayer, toastIn } from "../../utils/toast";
 import ChatButton from "../Chat/ChatButton";
@@ -300,6 +302,7 @@ function Nav({ toggleProfileNav, profileMenuHover, openLoginModal }) {
   const { authenticated, user, initializeTheme } = useAppStore();
   const incubationHandle = useAppStore((s) => s.incubationHandle);
   const sectionMenus = useSectionMenus();
+  const simple = useSimpleLayout();
   // Only a warm-up user is looked up here; a Hive account always keeps Create.
   const warmupKey = !user && incubationHandle ? creatorKey(null, incubationHandle) : null;
   const warmupUploadBlocked = isUploadBlocked(useCreatorSettings(warmupKey));
@@ -451,16 +454,18 @@ function Nav({ toggleProfileNav, profileMenuHover, openLoginModal }) {
     // window, lined up with the 1280 frame, over whatever is behind it (the
     // Home hero runs up under it). --nav-height is measured off the strip, so
     // sticky rows below it land right under the card.
-    <nav ref={navContainerRef} className={`nav-container${navHidden ? ' nav-hidden' : ''}`}>
+    <nav ref={navContainerRef} aria-label="3Speak" className={`nav-container${navHidden ? ' nav-hidden' : ''}`}>
       <div className="nav-bar">
         <div className="nav-left">
           {/* The logo goes home. Class kept for the welcome tour. */}
           <Link to="/" className="nav-logo-btn" aria-label="3Speak" title={t('common.nav.home')}>
             <img className="logo" src={mark} alt="" />
           </Link>
+          {simple && <SimpleContentButton />}
         </div>
 
-        {tabsOpen && (
+        {/* Simple layout: no tabs, bells or avatar: Content (left) and Menu (right) hold them. */}
+        {tabsOpen && !simple && (
           <div className="nav-tabs" id="nav-tabs">
             {SECTION_TABS.map((tab) => (sectionMenus[tab.to] ? (
               <SectionTabMenu key={tab.to} tab={tab} rows={sectionMenus[tab.to]} />
@@ -488,7 +493,7 @@ function Nav({ toggleProfileNav, profileMenuHover, openLoginModal }) {
         {authenticated ? (
           <div className="nav-right" onClickCapture={hideToastLayer}>
             {/* Hive accounts only: an incubating user cannot book ads yet. */}
-            {!incubationHandle && <NavAdvertiseButton user={user} />}
+            {!incubationHandle && !simple && <NavAdvertiseButton user={user} />}
             {/* Hidden outright for a warm-up user blocked from uploads (their
                 `~<handle>` row has canUpload: false). A Hive account keeps it and
                 gets the "contact support" popup from the entries instead. */}
@@ -496,16 +501,16 @@ function Nav({ toggleProfileNav, profileMenuHover, openLoginModal }) {
             <Link to="/discover" className="nav-icon-btn nav-mobile-discover" title={t('app.routes.discover')} aria-label={t('app.routes.discover')}>
               <Icon name="search" size={24} />
             </Link>
-            <ChatButton />
+            {!simple && <ChatButton />}
             {/* One bell or the other. Hive's notifications need a Hive account,
                 so an incubating user's bell reads from the incubation service
                 instead of showing them a permanently empty one. */}
-            {incubationHandle ? <IncubationBell /> : <NotificationBell />}
+            {incubationHandle ? <IncubationBell /> : (!simple && <NotificationBell />)}
             {/* The account button. A warm-up user's progress ring (NavProgress,
                 renders nothing for everyone else) goes around it (46a); on
                 phones and tablets, where the avatar is in the bottom bar, the
                 ring stands on its own. */}
-            <div className="nav-avatar-group">
+            {simple ? <SimpleMenuButton /> : <div className="nav-avatar-group">
               <NavProgress />
               <button
                 type="button"
@@ -513,14 +518,14 @@ function Nav({ toggleProfileNav, profileMenuHover, openLoginModal }) {
                 onClick={toggleProfileNav}
                 {...profileMenuHover}
                 aria-label={t('nav.profile.accountMenu')}
-                aria-haspopup="menu"
+                aria-haspopup="dialog"
               >
                 <span className={`nav-avatar-face${myLook.frame ? ` avatar-frame is-${myLook.frame}` : ''}`}>
                   {myAvatar ? <img src={myAvatar} alt="" /> : <span className="nav-avatar-initial" aria-hidden="true">{initial}</span>}
                 </span>
                 <PremiumBadge username={user} size={10} className="nav-avatar-premium" />
               </button>
-            </div>
+            </div>}
           </div>
         ) : (
           <div className="nav-right" onClickCapture={hideToastLayer}>
@@ -529,10 +534,10 @@ function Nav({ toggleProfileNav, profileMenuHover, openLoginModal }) {
             </Link>
             {/* Help for first-time visitors: a button on desktop, a bare ? icon
                 on phones and tablets, where the button is hidden. */}
-            <Link to="/faq" className="nav-icon-btn nav-mobile-discover nav-guest-faq-icon" title={t('nav.faqAria')} aria-label={t('nav.faqAria')}>
+            {!simple && <Link to="/faq" className="nav-icon-btn nav-mobile-discover nav-guest-faq-icon" title={t('nav.faqAria')} aria-label={t('nav.faqAria')}>
               <Icon name="help" size={24} />
-            </Link>
-            <Link to="/faq" className="v2-btn v2-btn--ghost h40 nav-guest-about" aria-label={t('nav.faqAria')}>{t('nav.faqLink')}</Link>
+            </Link>}
+            {!simple && <Link to="/faq" className="v2-btn v2-btn--ghost h40 nav-guest-about" aria-label={t('nav.faqAria')}>{t('nav.faqLink')}</Link>}
             {/* No guest buttons until the stored session has been read: a logged-in
                 refresh otherwise flashes Log in before the avatar replaces it. */}
             {authChecked && (<>
@@ -557,7 +562,7 @@ function Nav({ toggleProfileNav, profileMenuHover, openLoginModal }) {
               </button>
             )}
             </>)}
-            {settingsGear}
+            {simple ? <SimpleMenuButton /> : settingsGear}
           </div>
         )}
       </div>

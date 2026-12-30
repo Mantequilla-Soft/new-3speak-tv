@@ -218,10 +218,10 @@ $left-w: 312px;
     flex: none;
     border-radius: 50%;
 
-    &--center { width: 12px; height: 12px; background: var(--accent); }
+    &--center { width: 12px; height: 12px; background: var(--accent-fill); }
     &--follow { width: 6px; height: 6px; margin: 0 3px; background: var(--text); }
     &--oneway { width: 6px; height: 6px; margin: 0 3px; background: var(--muted); }
-    &--suggest { width: 10px; height: 10px; margin: 0 1px; background: var(--accent); }
+    &--suggest { width: 10px; height: 10px; margin: 0 1px; background: var(--accent-fill); }
   }
 
   .galaxy-legend-note { color: var(--muted); padding-left: 20px; }
@@ -344,7 +344,7 @@ $left-w: 312px;
     position: absolute;
     inset: 26px;
     border-radius: 50%;
-    background: var(--accent);
+    background: var(--accent-fill);
   }
 
   .galaxy-loader-orbit {

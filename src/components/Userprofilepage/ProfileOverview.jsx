@@ -62,7 +62,7 @@ function Section({ title, count, view = 'row', className = '', onViewMore, bare 
     <section className={`pov-section pov-section--${view} ${className}`} aria-label={bare ? title : undefined}>
       {bare ? null : (
         <div className="pov-head">
-          <h3>{title}</h3>
+          <h2>{title}</h2>
           {onViewMore ? (
             <Button variant="ghost" size={32} trailing="arrow_forward" className="pov-more" onClick={onViewMore}>
               {t('profile.overview.viewMore')}

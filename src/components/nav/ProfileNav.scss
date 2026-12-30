@@ -46,6 +46,7 @@
 
 .profile-wrap {
   @include v2.floating;
+  &:focus { outline: none; } // the panel itself; its rows keep their ring
   position: absolute;
   // Right under the bar, at the bar's right edge (the bar is the 1280 column
   // minus the page padding, centred; see nav.scss).
@@ -136,7 +137,7 @@
   height: 52px;
   border-radius: 50%;
   object-fit: cover;
-  background: var(--accent);
+  background: var(--accent-fill);
   border: 2px solid var(--cyan);
 
   &.is-initial {
@@ -268,7 +269,7 @@
 .pn-meter-fill {
   height: 100%;
   border-radius: 2px;
-  background: var(--accent);
+  background: var(--accent-fill);
   transition: width var(--t-slow) var(--ease);
   .is-rc & { background: var(--cyan); }
 }

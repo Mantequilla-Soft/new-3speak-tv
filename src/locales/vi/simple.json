@@ -1,0 +1,33 @@
+{
+  "layout": {
+    "title": "Bố cục",
+    "question": "Bạn thích bố cục nào?",
+    "hint": "Bạn có thể đổi lại bất cứ lúc nào, trong menu hoặc Cài đặt.",
+    "full": "Đầy đủ",
+    "fullSub": "Mọi thứ trên một trang, như thường lệ.",
+    "simple": "Đơn giản",
+    "simpleSub": "Ít thứ hơn trên trang, chữ lớn hơn và không có gì tự chuyển động. Mọi thứ khác nằm trong menu."
+  },
+  "options": "Bộ lọc và tùy chọn",
+  "on": "Bật",
+  "off": "Tắt",
+  "menu": {
+    "title": "Menu",
+    "content": "Nội dung",
+    "account": "Tài khoản",
+    "unread": "{{count}} mới",
+    "watch": "Xem",
+    "mine": "Của bạn",
+    "help": "Cài đặt và trợ giúp",
+    "stories": "Tin",
+    "updates": "Mới cho bạn",
+    "activity": "Hoạt động gần đây",
+    "figures": "Chỉ số tài khoản"
+  },
+  "watch": {
+    "about": "Về video này",
+    "summary": "Tóm tắt",
+    "comments": "Bình luận"
+  },
+  "skip": "Chuyển đến nội dung"
+}

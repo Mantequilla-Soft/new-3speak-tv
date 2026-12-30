@@ -62,7 +62,7 @@
   width: 4px;
   height: 22px;
   border-radius: var(--r-bar);
-  background: var(--accent);
+  background: var(--accent-fill);
   &.is-cyan { background: var(--cyan); }
 }
 
@@ -132,6 +132,7 @@
 /* ── Chat dock URL: a cyan wash row (39b) ───────────────────────────────── */
 .st-chatbox {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
@@ -139,13 +140,13 @@
   background: var(--cyan-wash);
   border: 1px solid color-mix(in srgb, var(--cyan) 25%, transparent);
 
-  @include v2.mobile { flex-wrap: wrap; .v2-btn { width: 100%; } }
+  @include v2.mobile { .v2-btn { width: 100%; } }
 }
 
 .st-chatbox__icon { color: var(--cyan); }
 
 .st-chatbox__text {
-  flex: 1;
+  flex: 1 1 200px;
   min-width: 0;
   margin: 0;
   @include v2.text(body-sm);

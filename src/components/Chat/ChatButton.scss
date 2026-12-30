@@ -40,7 +40,7 @@
     height: 18px;
     padding: 0 5px;
     border-radius: 9px;
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--on-accent);
     @include v2.mono(10, 900);
     line-height: 18px;

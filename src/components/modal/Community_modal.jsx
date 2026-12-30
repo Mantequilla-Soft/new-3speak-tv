@@ -1,3 +1,4 @@
+import { pressKeys } from '../../lib/pressable';
 import React, { useState, useEffect, useRef } from "react";
 import "./Community_modal.scss";
 import { useQuery } from "@tanstack/react-query";
@@ -107,7 +108,7 @@ function CommunityCard({ community, onSelect, selected = false, joined = false }
           loading="lazy"
           onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
         />
-        <div className="community-card-info">
+        <div className="community-card-info" {...pressKeys(() => onSelect(community))} aria-pressed={!!selected}>
           <span className="community-card-title">{community.title || community.name}</span>
           {sub && <span className="community-card-sub">{sub}</span>}
         </div>

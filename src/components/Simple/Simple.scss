@@ -1,0 +1,216 @@
+@use "../../styles/v2" as v2;
+
+/* The simple layout's own parts: the layout choice (both layouts), the Content
+   and Menu buttons and their dialog, the bottom bar, folds, and the watch page's rows. */
+
+// ── The layout choice: two cards with a drawing of each ──
+.layout-choice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  &__hint { margin: 0 0 16px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border: 2px solid var(--border);
+    border-radius: var(--r-xl);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    &:hover { border-color: var(--muted); }
+    &.is-on { border-color: var(--text); }
+  }
+  &__name { display: flex; align-items: center; justify-content: space-between; min-height: 24px; font-size: 16px; b { font-weight: 700; } }
+  &__sub { color: var(--muted); font-size: 14px; line-height: 1.45; }
+
+  &__pic {
+    display: grid;
+    gap: 4px;
+    height: 88px;
+    padding: 8px;
+    border-radius: var(--r-md);
+    background: var(--bg);
+    i { border-radius: var(--r-xs); background: color-mix(in srgb, var(--text) 18%, transparent); }
+    i:first-child { grid-column: 1 / -1; }
+    &.is-full { grid-template-columns: repeat(5, 1fr); grid-template-rows: 8px 1.6fr 1fr 1fr; i:nth-child(2) { grid-column: 1 / -1; } }
+    &.is-simple { grid-template-columns: repeat(3, 1fr); grid-template-rows: 12px 1fr 1fr; gap: 8px; }
+  }
+}
+.simple-menu__value { margin-left: auto; color: var(--muted); font-size: 14px; font-weight: 500; white-space: nowrap; }
+
+// ── The two menus ──
+.simple-menu {
+  // One column per group (two short ones may share it); each group is a card.
+  &__columns {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+    @media (max-width: 1100px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @include v2.mobile { grid-template-columns: minmax(0, 1fr); }
+  }
+  &__column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    section { padding: 16px 8px 8px; border-radius: var(--r-xl); background: var(--bg); }
+    h3 { margin: 0 8px 8px; font-size: 18px; font-weight: 700; }
+  }
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    padding: 8px;
+    border: 0;
+    border-radius: var(--r-md);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    &:hover { background: var(--surface-2); color: var(--text); }
+    &[aria-current="page"] { background: var(--surface-2); font-weight: 700; }
+    > .material-symbols-rounded { flex: none; }
+    &.is-sub { padding-left: 44px; }
+    .pn-folder-title { flex: none; font-size: 16px; font-weight: 400; }
+    .pn-folder-icon { width: 24px; height: 24px; font-size: 24px !important; background: none; color: inherit; }
+  }
+  &__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    .pn-socials { flex: 1; }
+  }
+  &__hive { color: var(--text); font-size: 14px; }
+}
+
+// ── Bottom bar: Home, Content, Create, Menu ──
+.bottom-nav.bottom-nav-simple { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.bottom-nav-simple__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  .bottom-nav-label { font-size: 14px; }
+  &[aria-current="page"] .bottom-nav-label { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+// ── Folds ──
+.simple-fold {
+  min-width: 0;
+
+  &__h { margin: 0; font: inherit; }
+  &__head {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    &:hover { background: var(--surface-2); }
+  }
+  &:not(.is-row) > &__head { white-space: nowrap; }
+  &__body { padding: 12px 0; min-width: 0; &[hidden] { display: none; } }
+
+  // A full-width row: the watch page's lists.
+  &.is-row {
+    border-radius: var(--r-xl);
+    background: var(--surface);
+    > .simple-fold__head, > .simple-fold__h > .simple-fold__head {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 64px;
+      padding: 0 20px;
+      border-radius: var(--r-xl);
+      font-size: 18px;
+    }
+    > .simple-fold__body { padding: 4px 20px 20px; @include v2.mobile { padding: 4px 12px 16px; } }
+  }
+}
+.home-simple-tools { margin-left: auto; &.is-open { flex-basis: 100%; margin-left: 0; .home-tabs-tools { margin-left: 0; flex-wrap: wrap; } } }
+.home-simple-part {
+  padding-top: 24px;
+  h1 { margin: 12px 0 20px; font-size: 32px; font-weight: 700; }
+  &__back { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: var(--text); font-size: 16px; font-weight: 700; }
+}
+.infinite-sentinel.is-simple { display: flex; justify-content: center; padding: 32px 0; }
+
+// ── The watch page ──
+.play-video.wv2.is-simple {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "stage" "main" "side";
+  gap: 12px;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+
+  .wv2-glow { display: none; }
+  .wv2-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; container-type: normal; }
+  .wv2-headrow { flex-direction: column; gap: 16px; }
+  .wv2-title { font-size: 28px; line-height: 1.25; letter-spacing: 0; }
+  .wv2-dock__tiles { grid-auto-columns: minmax(0, 1fr); max-width: 720px; }
+  .wv2-dock .v2-dock { height: auto; min-height: 72px; font-size: 16px; border-radius: var(--r-lg); white-space: normal; }
+
+  .wv2-creator-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    .author-badge { display: inline-flex; align-items: center; gap: 16px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--text); }
+    .author-badge-link { display: inline-flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; } }
+    .author-text { display: flex; flex-direction: column; }
+    .author-name { font-size: 18px; font-weight: 700; color: var(--text); }
+    .followers-count { color: var(--muted); }
+    .follow-btn { @include v2.control(48); padding: 0 20px; border: 0; background: var(--text); color: var(--bg); font-size: 16px; font-weight: 700; cursor: pointer;
+      &.following { background: var(--surface-2); color: var(--text); } }
+  }
+}
+.simple-panels.wv2-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: auto;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+
+  .simple-fold { scroll-margin-top: calc(var(--nav-top-offset, 64px) + 16px); }
+
+  // The panels were made for a fixed box that scrolls inside; here the page scrolls.
+  .vid-comment-wrap.is-panel { height: auto; .comment-list { overflow: visible; padding: 0; } > .comment-composer { max-height: none; overflow: visible; padding: 12px 0; } .comments-header-row { padding: 0; } }
+  .transcript.embedded { height: auto; padding: 0; .transcript-body { max-height: 60dvh; overflow-y: auto; } }
+  .is-chat:not([hidden]) { height: min(72dvh, 640px); display: flex; flex-direction: column; > * { flex: 1; min-height: 0; } }
+}
+.watch-more-fold { width: 100%; max-width: 1040px; margin: 12px auto 0; }

@@ -499,7 +499,7 @@
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: var(--accent);
+    background: var(--accent-fill);
   }
 
   @include v2.mobile { padding-left: 12px; }

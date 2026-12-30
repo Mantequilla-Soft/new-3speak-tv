@@ -1,0 +1,33 @@
+{
+  "layout": {
+    "title": "Affichage",
+    "question": "Quel affichage préfères-tu ?",
+    "hint": "Tu peux revenir en arrière à tout moment, dans le menu ou les paramètres.",
+    "full": "Complet",
+    "fullSub": "Tout sur une seule page, comme d'habitude.",
+    "simple": "Simple",
+    "simpleSub": "Moins d'éléments sur la page, un texte plus grand et rien ne bouge tout seul. Tout le reste est dans le menu."
+  },
+  "options": "Filtre et options",
+  "on": "Activé",
+  "off": "Désactivé",
+  "menu": {
+    "title": "Menu",
+    "content": "Contenu",
+    "account": "Compte",
+    "unread": "{{count}} nouvelles",
+    "watch": "Regarder",
+    "mine": "À toi",
+    "help": "Paramètres et aide",
+    "stories": "Stories",
+    "updates": "Nouveautés pour toi",
+    "activity": "Activité récente",
+    "figures": "Chiffres du compte"
+  },
+  "watch": {
+    "about": "À propos de cette vidéo",
+    "summary": "Résumé",
+    "comments": "Commentaires"
+  },
+  "skip": "Aller au contenu"
+}

@@ -106,8 +106,8 @@
     &:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; box-shadow: none; border-color: transparent; }
     &:disabled { opacity: .45; }
   }
-  .hh-btn--primary { background: var(--accent); color: var(--on-accent); font-weight: 900;
-    &:hover:not(:disabled) { background: var(--accent-hover); color: var(--on-accent); } }
+  .hh-btn--primary { background: var(--accent-fill); color: var(--on-accent); font-weight: 900;
+    &:hover:not(:disabled) { background: var(--accent-fill-hover); color: var(--on-accent); } }
   .hh-btn--secondary { background: var(--surface-2); color: var(--text);
     &:hover:not(:disabled) { background: color-mix(in srgb, var(--text) 10%, var(--surface-2)); } }
   .hh-btn--ghost { background: transparent; color: var(--text);
@@ -136,6 +136,24 @@
   &:focus { outline: none; border-color: var(--accent); box-shadow: none; }
 }
 
+// The badge a chatter wears (points shop), on the top right of their avatar. The
+// SDK gives it the class of its unread counter, which sits in the corner of the
+// whole chat. The message body starts 8px (the gap) right of the 24px avatar.
+@mixin chat-badge-on-avatar {
+  .hh-chat__msg-body { position: relative; }
+  .hh-chat__msg-name .hh-chat__badge {
+    top: -3px;
+    right: auto;
+    left: -17px;
+    width: 14px;
+    height: 14px;
+    background: none;
+    font-size: 11px;
+    line-height: 1;
+    text-shadow: none;
+  }
+}
+
 // The live chat (ChatPanel) inside a v2 surface: messages scroll inside, the
 // composer is a 44px filled field over a divider.
 @mixin chat {
@@ -158,6 +176,7 @@
   }
   .hh-chat__msg { gap: 8px; }
   .hh-chat__msg-avatar { width: 24px; height: 24px; border-radius: 50%; }
+  @include chat-badge-on-avatar;
   .hh-chat__msg-name { color: var(--text); font-size: 14px; font-weight: 700; }
   .hh-chat__msg-text { color: var(--text); font-size: 14px; line-height: 1.4; }
   .hh-chat__mention { color: var(--cyan); font-weight: 700; }
@@ -207,6 +226,14 @@
   .hh-chat__msg { display: block; padding: 0; }
   .hh-chat__msg-avatar { display: none; }
   .hh-chat__msg-body { display: inline; }
+  // No avatar here: the worn badge sits in the line, before the name.
+  .hh-chat__msg-name .hh-chat__badge {
+    position: static;
+    display: inline;
+    margin-right: 4px;
+    background: none;
+    font-size: 13px;
+  }
   .hh-chat__msg-name { display: inline; margin-right: 4px; color: var(--cyan); font-size: 14px; font-weight: 700; }
   .hh-chat__msg-name--tappable { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 700; color: var(--cyan); }
   .hh-chat__msg-text { display: inline; }
@@ -299,7 +326,7 @@
   .hh-cd__switch { gap: 12px; }
   .hh-cd__switch-track { width: 44px; height: 26px; border-radius: 13px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
   .hh-cd__switch-thumb { top: 3px; left: 3px; width: 20px; height: 20px; background: var(--muted); box-shadow: none; }
-  .hh-cd__switch input:checked + .hh-cd__switch-track { background: var(--accent); box-shadow: none; }
+  .hh-cd__switch input:checked + .hh-cd__switch-track { background: var(--accent-fill); box-shadow: none; }
   .hh-cd__switch input:checked + .hh-cd__switch-track .hh-cd__switch-thumb { background: var(--on-accent); transform: translateX(18px); }
   .hh-cd__switch input:focus-visible + .hh-cd__switch-track { outline: 2px solid var(--accent); outline-offset: 2px; }
   .hh-cd__switch-label { font-size: 14px; font-weight: 700; }
@@ -366,19 +393,19 @@
       svg { display: none; } }
     .hh-cd-steps__label { color: var(--text); } }
   .hh-cd-steps__step.is-active { border-color: var(--accent); background: var(--accent-tint-strong);
-    .hh-cd-steps__ring { background: var(--accent); color: var(--on-accent); border: 0; box-shadow: none; }
+    .hh-cd-steps__ring { background: var(--accent-fill); color: var(--on-accent); border: 0; box-shadow: none; }
     .hh-cd-steps__label { color: var(--text); font-weight: 700; } }
 
   .hh-cd__actions--steps .hh-btn { min-width: 120px; min-height: 48px; border-radius: var(--r-lg); font-size: 14px; justify-content: flex-start; padding: 0 16px; }
   .hh-cd__actions--bottom { padding-top: 16px; border-top: 1px solid var(--border); }
   .hh-cd__next.hh-btn--primary,
   .hh-cd__submit.hh-btn--primary {
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--on-accent);
     border: 0;
     font-weight: 900;
     padding: 0 16px;
-    &:hover:not(:disabled) { background: var(--accent-hover); }
+    &:hover:not(:disabled) { background: var(--accent-fill-hover); }
   }
 
   // Switches and checkboxes as setting rows (39a): the label on the left (13/700,
@@ -430,7 +457,7 @@
       background: var(--muted);
       transition: transform var(--t-base) var(--ease), background var(--t-base) var(--ease);
     }
-    &:checked { background: var(--accent); box-shadow: none; }
+    &:checked { background: var(--accent-fill); box-shadow: none; }
     &:checked::before { transform: translateX(18px); background: var(--on-accent); }
     &:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     &:disabled { cursor: not-allowed; }
@@ -470,7 +497,7 @@
     height: 20px;
     padding: 0 8px;
     border-radius: 7px;
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--on-accent);
     font-size: 10px;
     font-weight: 900;
@@ -503,7 +530,7 @@
       bottom: 9px;
       width: 4px;
       border-radius: var(--r-bar);
-      background: var(--accent);
+      background: var(--accent-fill);
     }
     @media (max-width: 1280px) { font-size: 12px; }
   }
@@ -513,7 +540,7 @@
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--on-accent);
     @include glyph("warning", 18px);
     // The glyph covers the whole disc and centres itself: the span still holds
@@ -718,7 +745,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--on-accent);
     .hh-studio__icon { display: none; }
     &::after {
@@ -729,7 +756,7 @@
       line-height: 1;
       font-feature-settings: "liga";
     }
-    &:hover:not(:disabled) { background: var(--accent-hover); filter: none; }
+    &:hover:not(:disabled) { background: var(--accent-fill-hover); filter: none; }
   }
   .hh-studio__pause-btn,
   .hh-studio__end-btn { display: flex; align-items: center; gap: 8px; }
@@ -770,7 +797,7 @@
     color: var(--text);
     cursor: pointer;
   }
-  .hh-studio__rbtn-dot { background: var(--accent); box-shadow: none; }
+  .hh-studio__rbtn-dot { background: var(--accent-fill); box-shadow: none; }
 
   // Write / Preview: a segmented pair (selected = surface-2), never an outline.
   .hh-post__desc-tabs {
@@ -1229,7 +1256,7 @@
   .hh-streaming-panel__header {
     font-size: 18px;
     font-weight: 700;
-    &::before { content: ""; width: 4px; height: 22px; margin-right: 10px; border-radius: var(--r-bar); background: var(--accent); }
+    &::before { content: ""; width: 4px; height: 22px; margin-right: 10px; border-radius: var(--r-bar); background: var(--accent-fill); }
     > span { flex: 1; }
     .hh-btn--icon { width: 32px; height: 32px; min-height: 32px; border-radius: 50%; background: transparent; }
   }
@@ -1274,7 +1301,7 @@
     backdrop-filter: none;
   }
   .hh-obs-panel .hh-obs-panel__title { gap: 10px; color: var(--text); font-size: 18px; font-weight: 700; letter-spacing: 0; text-transform: none; }
-  .hh-obs-panel .hh-obs-panel__title-dot { width: 4px; height: 22px; border-radius: var(--r-bar); background: var(--accent); box-shadow: none; animation: none; }
+  .hh-obs-panel .hh-obs-panel__title-dot { width: 4px; height: 22px; border-radius: var(--r-bar); background: var(--accent-fill); box-shadow: none; animation: none; }
   .hh-obs-panel .hh-obs-panel__close { width: 32px; height: 32px; border-radius: 50%; background: transparent; color: var(--text); font-size: 14px;
     &:hover { background: var(--bg-hover); color: var(--text); } }
   .hh-obs-panel .hh-obs-panel__divider { background: var(--border); }
@@ -1288,8 +1315,8 @@
   .hh-obs-panel .hh-obs-panel__check-icon { color: var(--bg); }
   .hh-obs-panel .hh-obs-panel__url { padding: 12px 14px; border: 0; border-radius: var(--r-lg); background: var(--bg); color: var(--text); @include v2.mono(12, 700); line-height: 1.5; box-shadow: none; }
   .hh-obs-panel .hh-obs-panel__url--invalid { color: var(--muted); font-family: inherit; font-weight: 400; }
-  .hh-obs-panel .hh-obs-panel__copy { min-height: 48px; border-radius: var(--r-lg); background: var(--accent); color: var(--on-accent); font-family: inherit; font-size: 14px; font-weight: 900; box-shadow: none;
-    &:hover:not(:disabled) { background: var(--accent-hover); box-shadow: none; transform: none; } }
+  .hh-obs-panel .hh-obs-panel__copy { min-height: 48px; border-radius: var(--r-lg); background: var(--accent-fill); color: var(--on-accent); font-family: inherit; font-size: 14px; font-weight: 900; box-shadow: none;
+    &:hover:not(:disabled) { background: var(--accent-fill-hover); box-shadow: none; transform: none; } }
   .hh-obs-panel .hh-obs-panel__copy--copied { background: var(--cyan) !important; color: var(--bg); }
   .hh-obs-panel .hh-obs-panel__hint { color: var(--muted); font-size: 11px; }
 }
@@ -1330,7 +1357,7 @@
   .hh-boost-goal__title { font-weight: 700; }
   .hh-boost-goal__amount { @include v2.mono(12, 700); opacity: .75; }
   .hh-boost-goal__track { height: 6px; border-radius: var(--r-bar); background: color-mix(in srgb, currentColor 20%, transparent); }
-  .hh-boost-goal__fill { background: var(--accent); }
+  .hh-boost-goal__fill { background: var(--accent-fill); }
   .hh-boost-goal--reached .hh-boost-goal__fill { background: var(--cyan); }
   .hh-boost-goal__celebrate {
     padding: 2px 10px;
@@ -1376,16 +1403,16 @@
   }
   .hh-battle-bar__row { font-size: 13px; }
   .hh-battle-bar__name { font-weight: 700; }
-  .hh-battle-bar__tag { border-radius: var(--r-sm); background: var(--accent); color: var(--on-accent); @include v2.text(eyebrow); font-size: 10px; }
+  .hh-battle-bar__tag { border-radius: var(--r-sm); background: var(--accent-fill); color: var(--on-accent); @include v2.text(eyebrow); font-size: 10px; }
   .hh-battle-bar__clock { @include v2.mono(12, 700); }
   .hh-battle-bar__meter { height: 6px; border-radius: var(--r-bar); background: color-mix(in srgb, currentColor 25%, transparent); }
-  .hh-battle-bar__fill { background: var(--accent); }
+  .hh-battle-bar__fill { background: var(--accent-fill); }
   .hh-battle-bar__row--amounts { @include v2.mono(12, 700); opacity: .8; }
   .hh-battle-bar__hint { font-family: var(--font-sans); font-weight: 400; }
   .hh-battle-bar__banner {
     padding: 2px 10px;
     border-radius: var(--r-sm);
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--on-accent);
     font-size: 12px;
     font-weight: 900;
@@ -1404,4 +1431,32 @@
     line-height: 1.4;
   }
   .hh-battle-invite__sub { color: var(--muted); opacity: 1; font-size: 13px; }
+}
+
+// The SDK's "Click to enable audio" pill. The caller places it.
+@mixin start-audio {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px 0 14px;
+  border-radius: 22px;
+  background: var(--text);
+  color: var(--bg);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: var(--shadow-float);
+  animation: v2-drop var(--t-slow) var(--ease);
+
+  &::before {
+    content: "volume_up"; content: "volume_up" / "";
+    font-family: "Material Symbols Rounded";
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1;
+    font-feature-settings: "liga";
+  }
+  &:hover { background: var(--text); filter: brightness(.92); }
 }

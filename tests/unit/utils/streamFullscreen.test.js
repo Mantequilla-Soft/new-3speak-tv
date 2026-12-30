@@ -2,7 +2,7 @@
 // Phone fullscreen for a stream (utils/streamFullscreen.js): the whole page,
 // turned sideways; leaving it again; the iPhone falls back to the video's own.
 import { describe, it, expect, vi } from 'vitest'
-import { toggleStreamFullscreen, releaseStreamOrientation } from '../../../src/utils/streamFullscreen.js'
+import { toggleStreamFullscreen, releaseStreamOrientation, enterBoxFullscreen } from '../../../src/utils/streamFullscreen.js'
 
 function fakeDoc({ full = null, enabled = true, video = null } = {}) {
   const requestFullscreen = vi.fn(() => Promise.resolve())
@@ -55,5 +55,33 @@ describe('releaseStreamOrientation', () => {
     expect(unlock).toHaveBeenCalled()
     expect(() => releaseStreamOrientation({ orientation: { unlock: () => { throw new Error('x') } } })).not.toThrow()
     expect(() => releaseStreamOrientation(undefined)).not.toThrow()
+  })
+})
+
+describe('enterBoxFullscreen', () => {
+  const setup = ({ w = 1920, h = 1080, touch = true, refuse = false } = {}) => {
+    const lock = vi.fn(() => Promise.resolve())
+    const box = {
+      requestFullscreen: vi.fn(() => (refuse ? Promise.reject(new Error('no')) : Promise.resolve())),
+      querySelector: () => ({ videoWidth: w, videoHeight: h }),
+    }
+    return { lock, box, run: () => enterBoxFullscreen(box, { orientation: { lock } }, { matchMedia: () => ({ matches: touch }) }) }
+  }
+
+  it('turns a phone sideways', async () => {
+    const s = setup()
+    expect(await s.run()).toBe(true)
+    expect(s.lock).toHaveBeenCalledWith('landscape')
+  })
+
+  it.each([
+    ['a vertical stream', { w: 720, h: 1280 }],
+    ['a desktop', { touch: false }],
+    ['a refused fullscreen', { refuse: true }],
+  ])('does not turn for %s', async (_, opts) => {
+    const s = setup(opts)
+    expect(await s.run()).toBe(false)
+    expect(s.box.requestFullscreen).toHaveBeenCalled()
+    expect(s.lock).not.toHaveBeenCalled()
   })
 })
