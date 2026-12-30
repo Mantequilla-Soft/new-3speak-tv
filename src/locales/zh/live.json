@@ -311,6 +311,7 @@
       "boosts": "本场直播收到的助推",
       "controlInvalid": "此停靠窗口链接已被重置，这里的投票、突袭和助推设置已关闭。请在 Stream Studio 的模板标签页重新复制聊天 URL。",
       "controlMissing": "这是旧的停靠窗口链接，只显示聊天：没有投票、突袭、助推设置或 GPU 中继。请在 Stream Studio 的模板标签页重新复制聊天 URL。",
+      "toNewest": "跳到最新消息",
       "tabs": {
         "label": "停靠窗口",
         "chat": "聊天",

@@ -313,6 +313,7 @@
       "boosts": "Boosts recebidos nesta transmissão",
       "controlInvalid": "Este link do dock foi redefinido, então enquetes, raids e ajustes de boosts estão desligados aqui. Copie de novo a URL do chat na aba Modelos do Stream Studio.",
       "controlMissing": "Este é um link antigo do dock e mostra só o chat: sem enquetes, raids, ajustes de boosts nem relay de GPU. Copie de novo a URL do chat na aba Modelos do Stream Studio.",
+      "toNewest": "Ir para as mensagens mais recentes",
       "tabs": {
         "label": "Dock",
         "chat": "Chat",

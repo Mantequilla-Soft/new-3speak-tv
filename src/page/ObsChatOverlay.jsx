@@ -422,10 +422,53 @@ function ChatFeed({ fade, max, dock }) {
   if (dock && messages.length === 0) {
     return <p className="obs-chat__status">{t("live.obs.chatOverlay.empty")}</p>;
   }
-  return (
+  const list = (
     <ul className="obs-chat__list">
       {messages.slice(-max).map((m) => <ChatLine key={m.id} msg={m} fade={fade} />)}
     </ul>
+  );
+  return dock ? <DockScroll newest={messages[messages.length - 1].id}>{list}</DockScroll> : list;
+}
+
+// Closer to the end than this still counts as reading the newest messages.
+const AT_END_PX = 40;
+
+/**
+ * The dock's chat scrolls. It follows new messages while the streamer is at the
+ * end; scrolled up to read, it stays there and a button leads back down.
+ */
+function DockScroll({ newest, children }) {
+  const { t } = useTranslation();
+  const boxRef = useRef(null);
+  const atEndRef = useRef(true);
+  const [atEnd, setAtEnd] = useState(true);
+  const toEnd = () => { const el = boxRef.current; if (el) el.scrollTop = el.scrollHeight; };
+
+  useEffect(() => { if (atEndRef.current) toEnd(); }, [newest]);
+  // The room for the chat changes too: the dock is resized, the GPU box above
+  // it grows, or the Chat tab opens again.
+  useEffect(() => {
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(() => { if (atEndRef.current) toEnd(); });
+    ro.observe(boxRef.current);
+    return () => ro.disconnect();
+  }, []);
+
+  const onScroll = () => {
+    const el = boxRef.current;
+    if (!el.clientHeight) return; // hidden behind another tab
+    atEndRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < AT_END_PX;
+    setAtEnd(atEndRef.current);
+  };
+  return (
+    <div className="obs-chat__feed">
+      <div className="obs-chat__scroll" ref={boxRef} onScroll={onScroll}>{children}</div>
+      {!atEnd && (
+        <button type="button" className="obs-chat__to-end" onClick={toEnd} aria-label={t("live.obs.chatOverlay.toNewest")} title={t("live.obs.chatOverlay.toNewest")}>
+          <Icon name="arrow_downward" size={18} />
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -540,9 +583,12 @@ export default function ObsChatOverlay() {
               )}
             </div>
             <div className={`obs-chat__body${controls && tab !== "chat" ? " is-panel" : ""}`}>
-              {controls && tab !== "chat"
-                ? <DockPanel room={room} session={controls} tab={tab} />
-                : <ChatFeed fade={opts.fade} max={opts.max} dock />}
+              {/* The chat stays mounted behind the other tabs: it holds the
+                  messages, and one that arrives meanwhile must be there after. */}
+              <div style={{ display: controls && tab !== "chat" ? "none" : "contents" }}>
+                <ChatFeed fade={opts.fade} max={opts.max} dock />
+              </div>
+              {controls && tab !== "chat" && <DockPanel room={room} session={controls} tab={tab} />}
             </div>
           </>
         ) : (

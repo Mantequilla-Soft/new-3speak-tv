@@ -312,6 +312,7 @@
       "boosts": "Bu yayında alınan boostlar",
       "controlInvalid": "Bu panel bağlantısı sıfırlandı, bu yüzden burada anketler, baskınlar ve boost ayarları kapalı. Sohbet URL'sini Stream Studio'daki Şablonlar sekmesinden tekrar kopyala.",
       "controlMissing": "Bu eski bir panel bağlantısı, bu yüzden yalnızca sohbeti gösterir: anket, baskın, boost ayarları veya GPU aktarıcı yok. Sohbet URL'sini Stream Studio'daki Şablonlar sekmesinden tekrar kopyala.",
+      "toNewest": "En yeni mesajlara git",
       "tabs": {
         "label": "Panel",
         "chat": "Sohbet",

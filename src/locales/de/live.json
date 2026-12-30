@@ -312,6 +312,7 @@
       "boosts": "Boosts in diesem Stream",
       "controlInvalid": "Dieser Dock-Link wurde zurückgesetzt, Umfragen, Raids und Boost-Einstellungen sind hier aus. Kopiere die Chat-URL erneut im Tab Vorlagen des Stream Studios.",
       "controlMissing": "Das ist ein alter Dock-Link, er zeigt nur den Chat: keine Umfragen, Raids, Boost-Einstellungen und kein GPU-Relay. Kopiere die Chat-URL erneut im Tab Vorlagen des Stream Studios.",
+      "toNewest": "Zu den neuesten Nachrichten",
       "tabs": {
         "label": "Dock",
         "chat": "Chat",

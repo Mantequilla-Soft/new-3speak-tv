@@ -312,6 +312,7 @@
       "boosts": "Boosts received this stream",
       "controlInvalid": "This dock link was reset, so polls, raids and boost settings are off here. Copy the chat URL again from the Templates tab of the Stream Studio.",
       "controlMissing": "This is an old dock link, so it shows the chat only: no polls, raids, boost settings or GPU relay. Copy the chat URL again from the Templates tab of the Stream Studio.",
+      "toNewest": "Go to the newest messages",
       "tabs": {
         "label": "Dock",
         "chat": "Chat",

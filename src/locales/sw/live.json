@@ -312,6 +312,7 @@
       "boosts": "Boost zilizopokelewa katika mtiririko huu",
       "controlInvalid": "Kiungo hiki cha dock kimewekwa upya, kwa hiyo kura, raid na mipangilio ya boost vimezimwa hapa. Nakili tena URL ya gumzo kutoka kichupo cha Violezo katika Stream Studio.",
       "controlMissing": "Hiki ni kiungo cha zamani cha dock, kwa hiyo kinaonyesha gumzo tu: hakuna kura, raid, mipangilio ya boost wala relei ya GPU. Nakili tena URL ya gumzo kutoka kichupo cha Violezo katika Stream Studio.",
+      "toNewest": "Nenda kwenye ujumbe mpya zaidi",
       "tabs": {
         "label": "Dock",
         "chat": "Gumzo",

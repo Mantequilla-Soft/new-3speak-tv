@@ -312,6 +312,7 @@
       "boosts": "Mga boost na natanggap sa stream na ito",
       "controlInvalid": "Na-reset ang dock link na ito kaya patay dito ang poll, raid at boost settings. Kopyahin ulit ang chat URL mula sa tab na Templates ng Stream Studio.",
       "controlMissing": "Lumang dock link ito kaya chat lang ang ipinapakita: walang poll, raid, boost settings o GPU relay. Kopyahin ulit ang chat URL mula sa tab na Templates ng Stream Studio.",
+      "toNewest": "Pumunta sa pinakabagong mensahe",
       "tabs": {
         "label": "Dock",
         "chat": "Chat",

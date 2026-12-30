@@ -312,6 +312,7 @@
       "boosts": "Boosts ontvangen in deze stream",
       "controlInvalid": "Deze docklink is gereset, dus polls, raids en boost-instellingen staan hier uit. Kopieer de chat-URL opnieuw via het tabblad Sjablonen in de Stream Studio.",
       "controlMissing": "Dit is een oude docklink, dus je ziet alleen de chat: geen polls, raids, boost-instellingen of GPU-relay. Kopieer de chat-URL opnieuw via het tabblad Sjablonen in de Stream Studio.",
+      "toNewest": "Naar de nieuwste berichten",
       "tabs": {
         "label": "Dock",
         "chat": "Chat",
