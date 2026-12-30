@@ -13,7 +13,7 @@ for (const path of withVideos) {
 const pages = [
   ['/shorts', 'video'],
   ['/audio', 'h1, h2'],
-  ['/groups', 'h3'],
+  ['/groups', '.group-card__name'],
   ['/leaderboard', PROFILE_LINK],
   ['/advertise', 'h1, h2'],
   ['/faq', 'h1, h2'],
