@@ -112,9 +112,15 @@ async function signLocally(account, permlink, lang, srtSha256) {
  * A language the video has no captions in yet is added (the author only: the
  * shorts editor's captions of a Short just published, utils/editorSubtitles.js);
  * `burnedIn` marks those as burnt into the picture (only read when adding).
+ * `source`: the creator wrote these themselves (the upload's Subtitles page),
+ * so they are the language the generator translates the others from.
+ * `embedPermlink`: the upload's own id when it differs from the post's; the
+ * checker puts the same lines there too (it checks the upload is the author's).
+ * Neither is in the signed message: they say how to file the lines the author
+ * signed, on their own videos only.
  * Resolves to { cid, cues } with the lines exactly as stored.
  */
-export async function saveCaptionEdit({ author, permlink, lang, cues, burnedIn = false }) {
+export async function saveCaptionEdit({ author, permlink, lang, cues, burnedIn = false, source = false, embedPermlink }) {
   const clean = normaliseCues(cues);
   if (!clean.length) throw new Error(t('comments.transcript.edit.empty'));
   const srtSha256 = await sha256Hex(cuesToSrt(clean));
@@ -130,7 +136,12 @@ export async function saveCaptionEdit({ author, permlink, lang, cues, burnedIn =
   const r = await fetch(`${CHECKER_URL}/subtitles/edit`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ author, permlink, lang, cues: clean, ...signed, ...(burnedIn ? { burnedIn: true } : {}) }),
+    body: JSON.stringify({
+      author, permlink, lang, cues: clean, ...signed,
+      ...(burnedIn ? { burnedIn: true } : {}),
+      ...(source ? { source: true } : {}),
+      ...(source && embedPermlink && embedPermlink !== permlink ? { embedPermlink } : {}),
+    }),
   });
   const d = await r.json().catch(() => ({}));
   if (!r.ok || !d.success) throw new Error(d.error || t('comments.transcript.edit.saveFailed'));

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "../v2/Icon";
 import { useTranslation } from "react-i18next";
 import TimelineToasters from "../playVideo/TimelineToasters";
+import SubtitleOverlay from "../SubtitleOverlay/SubtitleOverlay";
 import { chaptersWithEnds } from "../../utils/videoTimeline";
 import { chapterAt, formatStamp } from "../../utils/timestamps";
 
@@ -13,8 +14,9 @@ import { chapterAt, formatStamp } from "../../utils/timestamps";
 //
 // Long-form videos also get their Timeline: the link toasters over the picture
 // (the watch page's own component; a click pauses instead of leaving the
-// wizard) and a chapter strip under it that seeks.
-const EmbedPreviewPlayer = ({ file, poster, portrait = false, chapters = [], links = [], duration = 0 }) => {
+// wizard) and a chapter strip under it that seeks. The creator's own subtitles
+// (the Subtitles page) show on the picture the way the watch page draws them.
+const EmbedPreviewPlayer = ({ file, poster, portrait = false, chapters = [], links = [], subtitles = [], duration = 0 }) => {
   const { t } = useTranslation();
   const [objectUrl, setObjectUrl] = useState(null);
   const [playing, setPlaying] = useState(false);
@@ -152,6 +154,7 @@ const EmbedPreviewPlayer = ({ file, poster, portrait = false, chapters = [], lin
           resetKey={links}
           onSelect={() => videoRef.current?.pause()}
         />
+        {subtitles.length > 0 && <SubtitleOverlay currentTime={currentTime} cues={subtitles} />}
       </div>
       {chapterStrip}
     </>

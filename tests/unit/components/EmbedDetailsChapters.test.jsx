@@ -129,11 +129,33 @@ describe('EmbedDetails: three steps, the thumbnail and the chapters as tiles', (
     expect(m.nav.at(-1)).toEqual(['/embed-studio/timeline'])
   })
 
-  it('a Short has the Thumbnail tile but no Chapters tile', async () => {
+  it('a Short has the Thumbnail and Subtitles tiles but no Chapters tile', async () => {
     m.ctx = { ...m.ctx, fromStories: true, title: '', tagsPreview: [], description: 'hi' }
-    mount()
+    const { user } = mount()
     expect(await screen.findByText('Thumbnail')).toBeInTheDocument()
     expect(screen.queryByText('Chapters and links')).toBeNull()
+    await user.click(tile('Subtitles'))
+    expect(m.nav.at(-1)).toEqual(['/embed-studio/subtitles'])
+  })
+
+  it('a Subtitles tile opens the subtitle editor and counts the written lines', async () => {
+    m.ctx.authorSubtitles = { lang: 'de', lines: [{ start: 0, end: 1, text: 'Hallo' }, { start: 1, end: 2, text: ' ' }, { start: 2, end: 3, text: 'Welt' }] }
+    const { user } = mount()
+    expect(await screen.findByText('Subtitles')).toBeInTheDocument()
+    expect(tile('Subtitles')).toHaveTextContent('2 lines · German')
+    await user.click(tile('Subtitles'))
+    expect(m.nav.at(-1)).toEqual(['/embed-studio/subtitles'])
+  })
+
+  it('no lines yet: the Subtitles tile says it is optional; an off-chain post has none', async () => {
+    const { unmount } = mount()
+    await screen.findByText('Subtitles')
+    expect(tile('Subtitles')).toHaveTextContent('Optional')
+    unmount()
+    useAppStore.setState({ user: 'badadib', incubationHandle: 'newbie' })
+    mount()
+    await screen.findByText('Thumbnail')
+    expect(screen.queryByText('Subtitles')).toBeNull()
   })
 })
 

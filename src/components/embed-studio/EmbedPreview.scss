@@ -81,6 +81,11 @@
     width: 100%;
     margin: 0 auto;
   }
+
+  // The creator's subtitles: above the native control bar, not the watch
+  // page's own (SubtitleOverlay.scss sits them higher for that one).
+  .subtitle-overlay { bottom: 56px; }
+  @include v2.mobile { .subtitle-overlay { bottom: 48px; } }
 }
 
 // The thumbnail as poster with a play button, until the creator hits play.

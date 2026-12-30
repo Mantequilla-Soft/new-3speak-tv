@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useRef, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { resolveSnapsContainer } from '../utils/snapsContainer';
 import { creatorKey, getCreatorSettings, isUploadBlocked } from '../utils/creatorSettings';
 import { useSupportBlock } from '../lib/supportBlockStore';
@@ -30,6 +30,7 @@ import { isWeakLinkForced } from '../utils/uploadFaults';
 import { useTranslation } from 'react-i18next';
 import { readAddToBlog, writeAddToBlog, reblogOp } from '../utils/addToBlog';
 import { readContentLanguage, writeContentLanguage } from '../utils/contentLanguage';
+import { clearDraft, defaultSubtitleLanguage, downloadSrt, draftKeyFor, linesForSaving, loadDraft, saveDraft, subtitleLanguage } from '../utils/authorSubtitles';
 import { timelineMeta, applyTimelineToDescription } from '../utils/videoTimeline';
 import { registerStory } from '../lib/stories';
 import { dataUrlToBlob } from '../utils/videoThumbnails';
@@ -326,6 +327,40 @@ export function EmbedUploadProvider({ children }) {
   // checked: utils/editorSubtitles.js), saved as the Short's subtitles once it is published
   const [editorSubtitles, setEditorSubtitles] = useState(null);
 
+  // 💬 The creator's own subtitles (videos and Shorts, embed-studio/EmbedSubtitles.jsx).
+  // The language is null until picked, and follows the spoken language picked
+  // on Details until then. Kept in this browser per file until the video is
+  // published (utils/authorSubtitles drafts), then saved as the video's
+  // subtitles in that language, the one the generator translates from.
+  const [authorSubtitleLines, setAuthorSubtitleLinesRaw] = useState([]);
+  const [authorSubtitleLangPicked, setAuthorSubtitleLang] = useState(null);
+  const [authorSubtitlesRestored, setAuthorSubtitlesRestored] = useState(false);
+  // Only an edit writes the draft: a freshly picked file must not wipe the one kept for it.
+  const subtitlesTouchedRef = useRef(false);
+  const setAuthorSubtitleLines = useCallback((lines) => {
+    subtitlesTouchedRef.current = true;
+    setAuthorSubtitleLinesRaw(Array.isArray(lines) ? lines : []);
+  }, []);
+  const authorSubtitles = useMemo(() => ({
+    lines: authorSubtitleLines,
+    lang: subtitleLanguage(authorSubtitleLangPicked) || defaultSubtitleLanguage(contentLanguage, i18n?.language),
+  }), [authorSubtitleLines, authorSubtitleLangPicked, contentLanguage, i18n?.language]);
+  const subtitleDraftKey = useMemo(() => draftKeyFor(prevVideoFile || videoFile), [prevVideoFile, videoFile]);
+  // The same file picked again (after a reload or a crash): the lines written for it come back.
+  useEffect(() => {
+    const kept = loadDraft(subtitleDraftKey);
+    if (!kept) return;
+    subtitlesTouchedRef.current = false;
+    setAuthorSubtitleLinesRaw(kept.lines);
+    if (kept.lang) setAuthorSubtitleLang(kept.lang);
+    setAuthorSubtitlesRestored(true);
+  }, [subtitleDraftKey]);
+  useEffect(() => {
+    if (!subtitleDraftKey || !subtitlesTouchedRef.current) return undefined;
+    const id = setTimeout(() => saveDraft(subtitleDraftKey, authorSubtitles), 400);
+    return () => clearTimeout(id);
+  }, [subtitleDraftKey, authorSubtitles]);
+
   // Reusable flag (allow others to remix/clip this video)
   const [reusable, setReusable] = useState(true);
 
@@ -568,6 +603,10 @@ export function EmbedUploadProvider({ children }) {
     setRemixChain([]);
     setMusicCreditsRaw([]);
     setEditorSubtitles(null);
+    subtitlesTouchedRef.current = false;
+    setAuthorSubtitleLinesRaw([]);
+    setAuthorSubtitleLang(null);
+    setAuthorSubtitlesRestored(false);
     setReusable(true);
     setChapters([]);
     setTimelineLinks([]);
@@ -1645,6 +1684,43 @@ export function EmbedUploadProvider({ children }) {
    * 2. Post to Hive via aioha
    * 3. Link embed video to Hive post
    */
+  // ─── The creator's own subtitles → the video's subtitles in their language ───
+  // After the post exists (or is scheduled), under its Hive permlink: what the
+  // watch page asks for. `source` makes it the language the generator
+  // translates into the others, and `embedPermlink` lets the checker put the
+  // same lines on the upload's own record (the embed player and the generator
+  // read that one). Tried a few times: these are a creator's hours of typing.
+  // On failure the lines stay kept in this browser and can be downloaded.
+  // In the language of the video editor's captions they take their place, and
+  // stay marked as burnt in when those were (the words are in the picture).
+  const saveAuthorSubtitles = async (hivePermlink, embedPermlink) => {
+    const lines = linesForSaving(authorSubtitles.lines);
+    if (!lines.length || !user || incubationHandle || !hivePermlink) return;
+    const lang = authorSubtitles.lang;
+    const burnedIn = editorSubtitles?.burnedIn === true && subtitleLanguage(editorSubtitles.language) === lang;
+    setStatusText(t('upload.subtitles.saving'));
+    let lastErr = null;
+    for (const wait of [0, 1500, 4000]) {
+      if (wait) await new Promise((r) => setTimeout(r, wait));
+      try {
+        await saveCaptionEdit({ author: user, permlink: hivePermlink, lang, cues: lines, burnedIn, source: true, embedPermlink: embedPermlink || undefined });
+        clearDraft(subtitleDraftKey);
+        addMessage(t('upload.subtitles.savedLog', { count: lines.length }), 'success');
+        return;
+      } catch (err) {
+        lastErr = err;
+        // A signature the creator turned down is an answer, not a hiccup.
+        if (err?.message === t('comments.transcript.edit.signatureRejected')) break;
+      }
+    }
+    console.warn('Failed to save the subtitles:', lastErr);
+    addMessage(t('upload.subtitles.saveFailedLog'), 'warning');
+    toast.warning(t('upload.subtitles.saveFailed'), {
+      duration: 30000,
+      action: { label: t('upload.subtitles.download'), onClick: () => downloadSrt(lines, `${hivePermlink}.${lang}`) },
+    });
+  };
+
   const publishToEmbed = async () => {
     // `assetOwner` is the Hive account when there is one and the incubation
     // handle otherwise. Guarding on `user` alone refused every incubating
@@ -2298,6 +2374,8 @@ export function EmbedUploadProvider({ children }) {
             addMessage(t('upload.publishing.scheduledFor', { when: new Date(scheduledOnIso).toLocaleString() }), 'success');
             toast.success(t('upload.publishing.scheduled'));
           }
+          // The subtitles go on now, under the permlink the post will have.
+          await saveAuthorSubtitles(hivePermlink, embedPermlink);
           setCompleted(true);
           setUploading(false);
           setUploadProgress(100);
@@ -2566,8 +2644,11 @@ export function EmbedUploadProvider({ children }) {
       // After the post exists, under its Hive permlink (what the watch page and
       // the transcript ask for). The author adds the language (checker POST
       // /subtitles/edit); burnt-in ones are marked so CC stays off for them by
-      // default. Non-fatal: the Short is out either way.
-      if (editorSubtitles?.cues?.length && !result.incubation && user) {
+      // default. Non-fatal: the Short is out either way. Not when the creator's
+      // own lines are in that language: those were made from these and replace them.
+      const replacedByOwn = linesForSaving(authorSubtitles.lines).length > 0
+        && subtitleLanguage(editorSubtitles?.language) === authorSubtitles.lang;
+      if (editorSubtitles?.cues?.length && !result.incubation && user && !replacedByOwn) {
         try {
           await saveCaptionEdit({ author: user, permlink: hivePermlink, lang: editorSubtitles.language || 'en', cues: editorSubtitles.cues, burnedIn: editorSubtitles.burnedIn === true });
           addMessage(t('editorLink.captionsSaved'), 'success');
@@ -2576,6 +2657,10 @@ export function EmbedUploadProvider({ children }) {
           addMessage(t('editorLink.captionsFailed'), 'warning');
         }
       }
+
+      // ─── The creator's own subtitles (the Subtitles page) ───
+      // Non-fatal like the rest after the post: the video is out either way.
+      if (!result.incubation) await saveAuthorSubtitles(hivePermlink, embedPermlink);
 
       // ─── Imported video: remember it is on 3Speak now ───
       // Non-fatal and silent: it only feeds the ✓ on the import page.
@@ -2711,6 +2796,8 @@ export function EmbedUploadProvider({ children }) {
     remixChain, setRemixChain,
     musicCredits, setMusicCredits,
     editorSubtitles, setEditorSubtitles,
+    authorSubtitles, setAuthorSubtitleLines, setAuthorSubtitleLang,
+    authorSubtitlesRestored, setAuthorSubtitlesRestored,
     // Reusable flag
     reusable, setReusable,
     // Timeline step

@@ -101,6 +101,21 @@ describe('saveCaptionEdit', () => {
     expect(JSON.parse(fetchMock.mock.calls[3][1].body)).not.toHaveProperty('burnedIn')
   })
 
+  it('the creator\'s own subtitles are the source language, filed on the upload too', async () => {
+    const signed = () => res(200, { signature: 'sig', timestamp: 111, username: 'alice' })
+    signAnswers = [signed(), signed(), signed()]
+    await saveCaptionEdit({ author: 'alice', permlink: 'my-talk-123', lang: 'de', cues, source: true, embedPermlink: 'xq7k2m' })
+    expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toMatchObject({ lang: 'de', source: true, embedPermlink: 'xq7k2m' })
+    // The same id as the post: nothing extra to file
+    await saveCaptionEdit({ author: 'alice', permlink: 'my-talk-123', lang: 'de', cues, source: true, embedPermlink: 'my-talk-123' })
+    expect(JSON.parse(fetchMock.mock.calls[3][1].body)).not.toHaveProperty('embedPermlink')
+    // An ordinary correction says neither
+    await saveCaptionEdit({ author: 'alice', permlink: 'p', lang: 'de', cues, embedPermlink: 'xq7k2m' })
+    const body = JSON.parse(fetchMock.mock.calls[5][1].body)
+    expect(body).not.toHaveProperty('source')
+    expect(body).not.toHaveProperty('embedPermlink')
+  })
+
   it('refuses to save captions that are all empty', async () => {
     await expect(saveCaptionEdit({ author: 'a', permlink: 'p', lang: 'en', cues: [{ start: 0, end: 1, text: '<b></b>' }] }))
       .rejects.toThrow('comments.transcript.edit.empty')

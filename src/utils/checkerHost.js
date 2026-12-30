@@ -84,7 +84,9 @@ export function getCheckerOrigin() {
 // other instances answered spends with 503 "not sent" (2026-12), so a viewer routed
 // to them could not send or spend points at all. Reads go along: the balance shown
 // right after a spend then comes from the same instance that made it.
-const PRIMARY_ONLY_PATH = /^\/(?:points|scripts|video\/rotation|moments|idea-shorts)(\/|$)/;
+// A caption save pins the file on the IPFS node next to the primary, the one the
+// gateways and the subtitle proxy read first.
+const PRIMARY_ONLY_PATH = /^\/(?:points|scripts|video\/rotation|moments|idea-shorts|subtitles\/edit)(\/|$)/;
 export function staysOnPrimary(url) {
   try { return PRIMARY_ONLY_PATH.test(new URL(String(url)).pathname); } catch { return false; }
 }

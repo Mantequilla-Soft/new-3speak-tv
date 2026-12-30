@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.369',
+    category: 'upload',
+    date: '2026-12-30',
+    summary: 'New Subtitles step when you upload a video: play it, type what is said, and we translate your lines into other languages.',
+  },
+  {
     version: '2.0.368',
     category: 'account',
     date: '2026-12-30',

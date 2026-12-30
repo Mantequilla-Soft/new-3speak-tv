@@ -105,6 +105,7 @@ const EmbedDetails = lazyRoute(() => import("./components/embed-studio/EmbedDeta
 const EmbedPlayer = lazyRoute(() => import("./page/EmbedPlayer"), "./page/EmbedPlayer");
 const EmbedPreview = lazyRoute(() => import("./components/embed-studio/EmbedPreview"), "./components/embed-studio/EmbedPreview");
 const EmbedTimeline = lazyRoute(() => import("./components/embed-studio/EmbedTimeline"), "./components/embed-studio/EmbedTimeline");
+const EmbedSubtitles = lazyRoute(() => import("./components/embed-studio/EmbedSubtitles"), "./components/embed-studio/EmbedSubtitles");
 const EmbedStudioPage = lazyRoute(() => import("./components/embed-studio/EmbedStudioPage"), "./components/embed-studio/EmbedStudioPage");
 const EmbedThumbnail = lazyRoute(() => import("./components/embed-studio/EmbedThumbnail"), "./components/embed-studio/EmbedThumbnail");
 const YoutubeImportPage = lazyRoute(() => import("./page/YoutubeImportPage"), "./page/YoutubeImportPage");
@@ -981,6 +982,7 @@ function App() {
               <Route path="/embed-studio/thumbnail" element={uploadRoute(<EmbedThumbnail />)} />
               <Route path="/embed-studio/details" element={uploadRoute(<EmbedDetails />)} />
               <Route path="/embed-studio/timeline" element={uploadRoute(<EmbedTimeline />)} />
+              <Route path="/embed-studio/subtitles" element={uploadRoute(<EmbedSubtitles />)} />
               <Route path="/embed-studio/preview" element={uploadRoute(<EmbedPreview />)} />
               <Route path="/draft" element={<DraftStudio />} />
               {/* Retired pages: the studio opens both editors as popups now

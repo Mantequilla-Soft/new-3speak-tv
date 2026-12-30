@@ -173,7 +173,7 @@
   }
 }
 
-// ── Choices as tiles (21c): community, tags, thumbnail, chapters ─────────────
+// ── Choices as tiles (21c): community, tags, thumbnail, chapters, subtitles ──
 .details-meta {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -183,8 +183,22 @@
   &:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   &:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   &:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+  // Five (with Subtitles): three on top, two below, no hole.
+  &:has(> :nth-child(5):last-child) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    > * { grid-column: span 2; }
+    > :nth-child(n + 4) { grid-column: span 3; }
+  }
 
-  @include v2.mobile { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @include v2.mobile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    &:has(> :nth-child(5):last-child) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      > *, > :nth-child(n + 4) { grid-column: auto; }
+      > :nth-child(5) { grid-column: 1 / -1; }
+    }
+  }
 }
 
 .details-meta__tile {

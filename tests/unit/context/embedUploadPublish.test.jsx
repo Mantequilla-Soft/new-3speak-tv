@@ -1026,4 +1026,34 @@ describe('a Short with the shorts editor\'s auto captions', () => {
     await publish(result)
     expect(saveCaptionEdit).not.toHaveBeenCalled()
   })
+
+  // The Subtitles page starts from the editor's captions; what the creator fixed there wins.
+  const OWN = [{ start: 0, end: 1.5, text: 'Hallo badadib Fans', _k: 'a' }]
+  const withOwnLines = (lang) => (c) => { c.setAuthorSubtitleLang(lang); c.setAuthorSubtitleLines(OWN) }
+
+  it('the creator\'s own lines in the editor\'s language replace its captions: saved once, as the source, still burnt in', async () => {
+    const { result } = await ready((c) => { asEditorShort({ language: 'de', cues: CUES, burnedIn: true })(c); withOwnLines('de')(c) })
+    await publish(result)
+    expect(saveCaptionEdit).toHaveBeenCalledTimes(1)
+    expect(saveCaptionEdit).toHaveBeenCalledWith(expect.objectContaining({
+      author: 'badadib', permlink: 'sunset-at-the-beach-42', lang: 'de',
+      cues: [{ start: 0, end: 1.5, text: 'Hallo badadib Fans' }], burnedIn: true, source: true,
+    }))
+    expect(result.current.completed).toBe(true)
+  })
+
+  it('own lines in another language: the editor\'s captions are saved as well, and only they are burnt in', async () => {
+    const { result } = await ready((c) => { asEditorShort({ language: 'de', cues: CUES, burnedIn: true })(c); withOwnLines('en')(c) })
+    await publish(result)
+    expect(saveCaptionEdit).toHaveBeenCalledTimes(2)
+    expect(saveCaptionEdit).toHaveBeenCalledWith({ author: 'badadib', permlink: 'sunset-at-the-beach-42', lang: 'de', cues: CUES, burnedIn: true })
+    expect(saveCaptionEdit).toHaveBeenCalledWith(expect.objectContaining({ lang: 'en', burnedIn: false, source: true }))
+  })
+
+  it('a Short without editor captions saves the creator\'s lines too', async () => {
+    const { result } = await ready((c) => { asEditorShort(null)(c); withOwnLines('de')(c) })
+    await publish(result)
+    expect(saveCaptionEdit).toHaveBeenCalledTimes(1)
+    expect(saveCaptionEdit).toHaveBeenCalledWith(expect.objectContaining({ lang: 'de', burnedIn: false, source: true, permlink: 'sunset-at-the-beach-42' }))
+  })
 })
