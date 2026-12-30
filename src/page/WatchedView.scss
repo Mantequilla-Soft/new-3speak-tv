@@ -33,7 +33,7 @@
       height: 28px;
       margin-top: 2px;
       border-radius: var(--r-bar);
-      background: var(--accent);
+      background: var(--accent-fill);
     }
 
     .watched-details {
@@ -172,7 +172,7 @@
       height: 4px;
       background: var(--surface-2);
 
-      span { display: block; height: 100%; background: var(--accent); }
+      span { display: block; height: 100%; background: var(--accent-fill); }
     }
 
     &__text {

@@ -1,0 +1,33 @@
+{
+  "layout": {
+    "title": "Weergave",
+    "question": "Welke weergave vind je fijn?",
+    "hint": "Je kunt altijd terugschakelen, in het menu of bij Instellingen.",
+    "full": "Volledig",
+    "fullSub": "Alles op één pagina, zoals altijd.",
+    "simple": "Eenvoudig",
+    "simpleSub": "Minder op de pagina, grotere tekst en niets beweegt vanzelf. Al het andere staat in het menu."
+  },
+  "options": "Filter en opties",
+  "on": "Aan",
+  "off": "Uit",
+  "menu": {
+    "title": "Menu",
+    "content": "Content",
+    "account": "Account",
+    "unread": "{{count}} nieuw",
+    "watch": "Kijken",
+    "mine": "Van jou",
+    "help": "Instellingen en hulp",
+    "stories": "Stories",
+    "updates": "Nieuw voor jou",
+    "activity": "Laatste activiteit",
+    "figures": "Accountcijfers"
+  },
+  "watch": {
+    "about": "Over deze video",
+    "summary": "Samenvatting",
+    "comments": "Reacties"
+  },
+  "skip": "Naar de inhoud"
+}

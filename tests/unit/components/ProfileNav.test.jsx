@@ -58,7 +58,7 @@ function mount(props = {}) {
   const onclose = vi.fn()
   const openLoginModal = vi.fn()
   const r = renderWithProviders(<><ProfileNav isVisible onclose={onclose} openLoginModal={openLoginModal} {...props} /><GoElsewhere /></>, { route: '/feed' })
-  return { ...r, onclose, openLoginModal, menu: () => screen.getByRole('menu', { name: 'Account menu' }) }
+  return { ...r, onclose, openLoginModal, menu: () => screen.getByRole('dialog', { name: 'Account menu' }) }
 }
 
 beforeEach(() => {
@@ -75,6 +75,9 @@ beforeEach(() => {
 // Opens one of the folders by its title.
 const openFolder = (user, name) => user.click(screen.getByRole('button', { name: new RegExp(`^${name}`) }))
 afterEach(() => localStorage.clear())
+
+// Every place the menu leads to, in order: Switch, the tiles, Layout, the open folder's rows.
+const entries = (menu) => [...menu.querySelectorAll('.pn-switch, .pn-pro-link, .pn-tile, .pn-layout-row, .pn-item')]
 
 describe('the account menu', () => {
   it('names the account and shows its voting power and resource credits', async () => {
@@ -181,7 +184,7 @@ describe('the account menu', () => {
     expect(within(dialog).getByText(/refills by 20% a day/)).toBeInTheDocument()
     expect(within(dialog).getByRole('link', { name: 'Open the wallet' })).toHaveAttribute('href', '/wallet')
     await user.click(within(dialog).getByRole('button', { name: /close/i }))
-    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(screen.queryByRole('dialog', { name: (n) => n !== 'Account menu' })).toBeNull()
 
     await user.click(screen.getByRole('button', { name: 'About Resource credits' }))
     dialog = screen.getByRole('dialog', { name: 'Resource credits' })
@@ -201,7 +204,7 @@ describe('the account menu', () => {
     const wallet = within(dialog).getByRole('link', { name: 'Open the wallet' })
     expect(wallet).toHaveAttribute('href', '/wallet')
     await user.click(wallet)
-    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(screen.queryByRole('dialog', { name: (n) => n !== 'Account menu' })).toBeNull()
     expect(onclose).toHaveBeenCalled()
   })
 
@@ -239,12 +242,14 @@ describe('the account menu', () => {
   it('lists the pages every member gets, as menu items', () => {
     const { menu } = mount()
     // The visible label only: the Material Symbols glyph is ligature text.
-    const label = (el) => (el.querySelector('.pn-label') || el).textContent.trim()
-    const items = within(menu()).getAllByRole('menuitem').map(label)
+    const label = (el) => (el.querySelector('.pn-label, .pn-folder-title') || el).textContent.trim()
+    const items = entries(menu()).map(label)
     expect(items).toEqual([
       // Settings is the sixth tile, in place of Badges (owner 2026-11-21); then
       // Creator tools, the folder open at first (owner 2026-11-22, design 6).
       'Switch', 'Channel', 'Studio', 'Wallet', 'Playlists', 'History', 'Settings',
+      // Full or Simple (2026-12-30).
+      'Layout',
       // Memberships: the test accounts (badadib is one) while it is under test.
       // Curation left the profile's tab bar for here.
       'Analytics', 'Comment inbox', 'Curation', 'Memberships',
@@ -260,11 +265,11 @@ describe('the account menu', () => {
     await openFolder(user, 'Community')
     expect(head('Community')).toHaveAttribute('aria-expanded', 'true')
     expect(head('Creator tools')).toHaveAttribute('aria-expanded', 'false')
-    expect(within(menu()).queryByRole('menuitem', { name: 'Analytics' })).toBeNull()
-    expect(within(menu()).getByRole('menuitem', { name: 'Rankings' })).toHaveAttribute('href', '/leaderboard')
-    expect(within(menu()).getByRole('menuitem', { name: 'Weekly challenge' })).toHaveAttribute('href', '/challenge')
-    expect(within(menu()).getByRole('menuitem', { name: 'Earn' })).toHaveAttribute('href', '/share-earn')
-    expect(within(menu()).getByRole('menuitem', { name: 'Live' })).toHaveAttribute('href', '/live')
+    expect(within(menu()).queryByRole('link', { name: 'Analytics' })).toBeNull()
+    expect(within(menu()).getByRole('link', { name: 'Rankings' })).toHaveAttribute('href', '/leaderboard')
+    expect(within(menu()).getByRole('link', { name: 'Weekly challenge' })).toHaveAttribute('href', '/challenge')
+    expect(within(menu()).getByRole('link', { name: 'Earn' })).toHaveAttribute('href', '/share-earn')
+    expect(within(menu()).getByRole('link', { name: 'Live' })).toHaveAttribute('href', '/live')
     // Tapping the open one closes it.
     await openFolder(user, 'Community')
     expect(head('Community')).toHaveAttribute('aria-expanded', 'false')
@@ -291,8 +296,8 @@ describe('the account menu', () => {
     m.invites = [{ code: 'a' }]
     const { user, menu } = mount()
     await openFolder(user, 'Community')
-    expect(await within(menu()).findByRole('menuitem', { name: 'Earn' })).toHaveAttribute('href', '/share-earn')
-    expect(within(menu()).queryByRole('menuitem', { name: 'Invite links' })).toBeNull()
+    expect(await within(menu()).findByRole('link', { name: 'Earn' })).toHaveAttribute('href', '/share-earn')
+    expect(within(menu()).queryByRole('link', { name: 'Invite links' })).toBeNull()
     m.shareEarn = true
   })
 
@@ -308,14 +313,14 @@ describe('the account menu', () => {
     first.unmount()
     mount()
     expect(screen.getByRole('button', { name: /^Help and 3Speak/ })).toHaveAttribute('aria-expanded', 'true')
-    expect(screen.getByRole('menuitem', { name: 'FAQ' })).toHaveAttribute('href', '/faq')
+    expect(screen.getByRole('link', { name: 'FAQ' })).toHaveAttribute('href', '/faq')
   })
 
   it('on a desktop Community holds no Groups, Live or Chat: the top bar has Groups, Live and Chat', async () => {
     stubMatchMedia(false)
     const { user, menu } = mount()
     await openFolder(user, 'Community')
-    const names = within(menu()).getAllByRole('menuitem').map((el) => (el.querySelector('.pn-label') || el).textContent.trim())
+    const names = entries(menu()).map((el) => (el.querySelector('.pn-label, .pn-folder-title') || el).textContent.trim())
     expect(names).toContain('Rankings')
     for (const gone of ['Groups', 'Live', 'Chat']) expect(names).not.toContain(gone)
   })
@@ -329,24 +334,24 @@ describe('the account menu', () => {
 
   it('the comment inbox is the Comments tab of your own profile', () => {
     const { menu } = mount()
-    expect(within(menu()).getByRole('menuitem', { name: 'Comment inbox' })).toHaveAttribute('href', '/profile?tab=comments')
+    expect(within(menu()).getByRole('link', { name: 'Comment inbox' })).toHaveAttribute('href', '/profile?tab=comments')
   })
 
   it('Curation is the Curation view of your own profile (it left the tab bar)', () => {
     const { menu } = mount()
-    expect(within(menu()).getByRole('menuitem', { name: 'Curation' })).toHaveAttribute('href', '/profile?tab=curation')
+    expect(within(menu()).getByRole('link', { name: 'Curation' })).toHaveAttribute('href', '/profile?tab=curation')
   })
 
   it('adds Automations (closed beta) only for the accounts in it', () => {
     m.automations = true
     const { menu } = mount()
-    expect(within(menu()).getByRole('menuitem', { name: 'Automations' })).toHaveAttribute('href', '/automations')
+    expect(within(menu()).getByRole('link', { name: 'Automations' })).toHaveAttribute('href', '/automations')
   })
 
   it('adds Narrate a post (blog to podcast) only for the accounts it is open for', () => {
     m.narration = true
     const { menu } = mount()
-    expect(within(menu()).getByRole('menuitem', { name: 'Narrate a post' })).toHaveAttribute('href', '/narrate')
+    expect(within(menu()).getByRole('link', { name: 'Narrate a post' })).toHaveAttribute('href', '/narrate')
   })
 
   it('adds Advertise, the translation editor and the publish backlog for those who have them (invite links are on Earn)', async () => {
@@ -355,20 +360,20 @@ describe('the account menu', () => {
     m.translator = true
     m.backlog = 3
     const { menu } = mount()
-    expect(await within(menu()).findByRole('menuitem', { name: /Publish backlog/ })).toHaveTextContent('3')
-    expect(within(menu()).getByRole('menuitem', { name: 'Advertise' })).toHaveAttribute('href', '/advertise')
-    expect(within(menu()).queryByRole('menuitem', { name: 'Invite links' })).toBeNull()
-    expect(await within(menu()).findByRole('menuitem', { name: 'Edit translations' })).toHaveAttribute('href', '/translate')
+    expect(await within(menu()).findByRole('link', { name: /Publish backlog/ })).toHaveTextContent('3')
+    expect(within(menu()).getByRole('link', { name: 'Advertise' })).toHaveAttribute('href', '/advertise')
+    expect(within(menu()).queryByRole('link', { name: 'Invite links' })).toBeNull()
+    expect(await within(menu()).findByRole('link', { name: 'Edit translations' })).toHaveAttribute('href', '/translate')
   })
 
   it('an account still incubating gets no wallet, meters or analytics', () => {
     act(() => useAppStore.setState({ user: null, incubationHandle: 'newbie' }))
     const { menu } = mount()
     expect(within(menu()).getByText('@newbie')).toBeInTheDocument()
-    expect(within(menu()).queryByRole('menuitem', { name: 'Wallet' })).not.toBeInTheDocument()
-    expect(within(menu()).queryByRole('menuitem', { name: 'Analytics' })).not.toBeInTheDocument()
-    expect(within(menu()).queryByRole('menuitem', { name: 'Comment inbox' })).not.toBeInTheDocument()
-    expect(within(menu()).queryByRole('menuitem', { name: 'Curation' })).not.toBeInTheDocument()
+    expect(within(menu()).queryByRole('button', { name: 'Wallet' })).not.toBeInTheDocument()
+    expect(within(menu()).queryByRole('link', { name: 'Analytics' })).not.toBeInTheDocument()
+    expect(within(menu()).queryByRole('link', { name: 'Comment inbox' })).not.toBeInTheDocument()
+    expect(within(menu()).queryByRole('link', { name: 'Curation' })).not.toBeInTheDocument()
     expect(within(menu()).queryByText('VP')).not.toBeInTheDocument()
   })
 
@@ -388,14 +393,14 @@ describe('the account menu', () => {
 
   it('Wallet opens the member\'s wallet and closes the menu', async () => {
     const { user, onclose } = mount()
-    await user.click(screen.getByRole('menuitem', { name: 'Wallet' }))
+    await user.click(screen.getByRole('button', { name: 'Wallet' }))
     expect(screen.getByTestId('location')).toHaveTextContent('/wallet/badadib')
     expect(onclose).toHaveBeenCalled()
   })
 
   it('Settings opens the settings window', async () => {
     const { user, onclose } = mount()
-    await user.click(screen.getByRole('menuitem', { name: 'Settings' }))
+    await user.click(screen.getByRole('button', { name: 'Settings' }))
     // Settings loads on first open (code-split), so wait for it.
     expect(await screen.findByRole('dialog', { name: 'Settings' })).toBeInTheDocument()
     expect(onclose).toHaveBeenCalled()
@@ -403,7 +408,7 @@ describe('the account menu', () => {
 
   it('Change account opens the login window', async () => {
     const { user, onclose, openLoginModal } = mount()
-    await user.click(screen.getByRole('menuitem', { name: 'Change account' }))
+    await user.click(screen.getByRole('button', { name: 'Change account' }))
     expect(onclose).toHaveBeenCalled()
     expect(openLoginModal).toHaveBeenCalledTimes(1)
   })
@@ -411,7 +416,7 @@ describe('the account menu', () => {
   it('has no Log out (Switch covers changing account, owner 2026-11-12)', () => {
     localStorage.setItem('manteauth_login', 'true')
     mount()
-    expect(screen.queryByRole('menuitem', { name: 'Log out' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Log out' })).toBeNull()
   })
 
   it('closes on Escape, on the backdrop, and when the page changes, but not on a click inside', async () => {
@@ -436,7 +441,7 @@ describe('the account menu', () => {
     m.pwa = { canInstallPrompt: false, isIOS: true, showInstall: true, promptInstall: vi.fn() }
     const { user } = mount()
     await openFolder(user, 'Help and 3Speak')
-    await user.click(screen.getByRole('menuitem', { name: 'Install App' }))
+    await user.click(screen.getByRole('button', { name: 'Install App' }))
     expect(toast).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ description: expect.stringMatching(/Add to Home Screen/) }))
     expect(m.pwa.promptInstall).not.toHaveBeenCalled()
   })
@@ -445,13 +450,13 @@ describe('the account menu', () => {
     m.pwa = { canInstallPrompt: true, isIOS: false, showInstall: true, promptInstall: vi.fn() }
     const { user } = mount()
     await openFolder(user, 'Help and 3Speak')
-    await user.click(screen.getByRole('menuitem', { name: 'Install App' }))
+    await user.click(screen.getByRole('button', { name: 'Install App' }))
     expect(m.pwa.promptInstall).toHaveBeenCalledTimes(1)
   })
 
   it('has no "Hide pages" switch any more (owner 2026-11-12)', () => {
     mount()
-    expect(screen.queryByRole('menuitem', { name: /Hide pages|Show pages/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: /Hide pages|Show pages/ })).toBeNull()
   })
 
   it('the moon button by Switch turns dark mode on and off', async () => {
@@ -468,7 +473,7 @@ describe('the account menu', () => {
   it('offers Get 3Speak Pro under the meters to an account without Pro, linking to the plans', async () => {
     m.premium = { premium: false }
     const { user, onclose, menu } = mount()
-    const link = within(menu()).getByRole('menuitem', { name: /Get 3Speak Pro/ })
+    const link = within(menu()).getByRole('link', { name: /Get 3Speak Pro/ })
     expect(link).toHaveAttribute('href', '/wallet/badadib#pro')
     // Right after the meters, before the tiles.
     expect(link.closest('.pn-pro').previousElementSibling).toHaveClass('pn-meters')
@@ -479,30 +484,30 @@ describe('the account menu', () => {
   it('does not offer Pro to a Pro account, nor while the answer is not in yet', () => {
     m.premium = { premium: true }
     const { unmount } = mount()
-    expect(screen.queryByRole('menuitem', { name: /Get 3Speak Pro/ })).toBeNull()
+    expect(screen.queryByRole('link', { name: /Get 3Speak Pro/ })).toBeNull()
     unmount()
     m.premium = null
     mount()
-    expect(screen.queryByRole('menuitem', { name: /Get 3Speak Pro/ })).toBeNull()
+    expect(screen.queryByRole('link', { name: /Get 3Speak Pro/ })).toBeNull()
   })
 
   it('its x hides Get 3Speak Pro on this device, and the menu stays open', async () => {
     m.premium = { premium: false }
     const { user, onclose, unmount } = mount()
     await user.click(screen.getByRole('button', { name: 'Hide on this device' }))
-    expect(screen.queryByRole('menuitem', { name: /Get 3Speak Pro/ })).toBeNull()
+    expect(screen.queryByRole('link', { name: /Get 3Speak Pro/ })).toBeNull()
     expect(onclose).not.toHaveBeenCalled()
     expect(localStorage.getItem('3speak_pro_cta_hidden')).toBe('1')
     unmount()
     mount()
-    expect(screen.queryByRole('menuitem', { name: /Get 3Speak Pro/ })).toBeNull()
+    expect(screen.queryByRole('link', { name: /Get 3Speak Pro/ })).toBeNull()
   })
 
   it('no Get 3Speak Pro during the warm-up (no Hive account yet)', () => {
     m.premium = { premium: false }
     useAppStore.setState({ user: null, incubationHandle: 'newbie' })
     mount()
-    expect(screen.queryByRole('menuitem', { name: /Get 3Speak Pro/ })).toBeNull()
+    expect(screen.queryByRole('link', { name: /Get 3Speak Pro/ })).toBeNull()
   })
 
   it('links to 3Speak on Discord, X and Telegram in new tabs, in the Help folder', async () => {

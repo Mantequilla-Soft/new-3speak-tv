@@ -94,6 +94,18 @@
   @media (max-width: 1099px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+// Cards stacked in one column of the grid.
+.settings-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+// Three columns: Notifications in the middle, Appearance on the right.
+@media (min-width: 1100px) {
+  .settings-body .settings-grid > .settings-appearance { order: 1; }
+}
+
 // ─── Cards ───
 .settings-section {
   @include v2.card;
@@ -128,7 +140,7 @@
     width: 4px;
     height: 22px;
     border-radius: 2px;
-    background: var(--accent);
+    background: var(--accent-fill);
   }
 
   &.is-cyan::before { background: var(--cyan); }
@@ -373,7 +385,7 @@
   span {
     display: block;
     height: 100%;
-    background: var(--accent);
+    background: var(--accent-fill);
     transition: width var(--t-base) var(--ease);
   }
 }

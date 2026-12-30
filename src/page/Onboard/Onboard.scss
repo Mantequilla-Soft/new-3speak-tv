@@ -65,13 +65,13 @@
     min-height: 44px;
     border: 0;
     border-radius: 8px;
-    background: var(--accent, #e53935);
+    background: var(--accent-fill);
     color: var(--on-accent, #fff);
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
 
-    &:hover { background: var(--accent-hover, var(--accent, #e53935)); color: var(--on-accent, #fff); }
+    &:hover { background: var(--accent-fill-hover); color: var(--on-accent, #fff); }
     &:disabled { opacity: 0.5; cursor: not-allowed; }
     &--link { margin-top: 8px; }
 

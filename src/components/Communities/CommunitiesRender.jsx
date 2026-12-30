@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import SimpleFold from '../Simple/SimpleFold';
 import { getHiveClient } from '../../utils/hiveNode';
 import TimeAgo from '../TimeAgo/TimeAgo';
 import { useAppStore } from '../../lib/store';
@@ -316,6 +317,7 @@ function CommunitiesRender({ mine: mineProp, setMine: setMineProp, joinedOnly = 
     <div className="communities-render">
       {/* 19d: the sorts, a divider, the topics; the search at the end. */}
       <div className="groups-filters">
+        <SimpleFold>
         <GroupSort
           options={SORTS}
           field={sortField}
@@ -337,6 +339,7 @@ function CommunitiesRender({ mine: mineProp, setMine: setMineProp, joinedOnly = 
             </button>
           ))}
         </div>
+        </SimpleFold>
         <label className="groups-search">
           <Icon name="search" size={18} />
           <input
@@ -370,12 +373,12 @@ function CommunitiesRender({ mine: mineProp, setMine: setMineProp, joinedOnly = 
                     className="group-card__pic"
                     loading="lazy"
                   />
-                  <h3 className="group-card__name">
+                  <h2 className="group-card__name">
                     {/* The title is the card's link; it stretches over the whole
                         card, while the thumbnails and the Join button stay
                         their own targets above it. */}
                     <Link className="group-card__link" to={`/community/${community.name}`}>{community.title}</Link>
-                  </h3>
+                  </h2>
                   {community.about && <p className="group-card__about">{community.about}</p>}
                   <div className="group-card__foot">
                     {/* Each number is dropped rather than shown as zero when

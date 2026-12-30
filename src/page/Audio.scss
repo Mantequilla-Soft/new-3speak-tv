@@ -176,7 +176,7 @@
   font-weight: 700;
   line-height: 1.2;
   color: var(--text);
-  &::before { content: ""; width: 4px; height: 22px; border-radius: 2px; background: var(--accent); flex: none; }
+  &::before { content: ""; width: 4px; height: 22px; border-radius: 2px; background: var(--accent-fill); flex: none; }
   &.is-cyan::before { background: var(--cyan); }
 }
 .audio-section-count { @include v2.mono(12, 700); color: var(--muted); }
@@ -189,6 +189,7 @@
   @include v2.scroll-x;
 }
 .audio-author-badge {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -203,9 +204,20 @@
 }
 .audio-author-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--avatar); display: block; }
 .audio-author-info { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+.audio-author-name {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  &::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); }
+  &:focus-visible { outline: none; &::after { outline: 2px solid var(--accent); outline-offset: -2px; } }
+}
 .audio-author-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .audio-author-tracks { font-size: 11px; color: var(--muted); }
-.audio-author-follow-btn { margin-left: 4px; }
+.audio-author-follow-btn { position: relative; z-index: 1; margin-left: 4px; }
 
 .audio-creator-view { display: flex; flex-direction: column; gap: 16px; }
 .audio-creator-header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -258,7 +270,7 @@
   display: grid;
   place-items: center;
   @include v2.mono(12, 900);
-  &.is-first { background: var(--accent); color: var(--on-accent); }
+  &.is-first { background: var(--accent-fill); color: var(--on-accent); }
   @include v2.mobile { width: 28px; height: 28px; border-radius: var(--r-sm); }
 }
 .audio-rank-row__cover {
@@ -355,10 +367,10 @@
   border-radius: v2.radius-for(44);
   display: grid;
   place-items: center;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
   transition: background var(--t-fast) var(--ease);
-  .audio-tile-cover:hover & { background: var(--accent-hover); }
+  .audio-tile-cover:hover & { background: var(--accent-fill-hover); }
   @include v2.mobile { right: 8px; bottom: 8px; width: 40px; height: 40px; border-radius: v2.radius-for(40); }
 }
 // Playing: three bars over the cover, top left.
@@ -372,7 +384,7 @@
   height: 22px;
   padding: 4px 6px;
   border-radius: 6px;
-  background: var(--accent);
+  background: var(--accent-fill);
   span {
     display: block;
     width: 3px;
@@ -438,6 +450,7 @@
 }
 .audio-tile-author {
   display: inline-flex;
+  min-height: 24px;
   align-items: center;
   gap: 6px;
   min-width: 0;
@@ -539,7 +552,7 @@
   padding: 0 8px;
   background: var(--media-scrim-strong);
   color: var(--on-media);
-  &.is-primary { background: var(--accent); color: var(--on-accent); }
+  &.is-primary { background: var(--accent-fill); color: var(--on-accent); }
   &:hover:not(:disabled) { filter: brightness(1.08); }
 }
 .audio-tile-kind { margin-bottom: -2px; }

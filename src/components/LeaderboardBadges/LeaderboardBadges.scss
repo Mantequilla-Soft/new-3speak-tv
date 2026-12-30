@@ -37,7 +37,7 @@
     }
   }
 
-  .lb-badge-top1 { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); color: var(--accent); }
+  .lb-badge-top1 { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); color: var(--accent-hover); }
   .lb-badge-top3 { background: color-mix(in srgb, var(--cyan) 16%, var(--surface)); color: var(--cyan); }
   .lb-badge-top10,
   .lb-badge-top50 { background: var(--surface-2); color: var(--muted); }

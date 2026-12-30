@@ -1,0 +1,33 @@
+{
+  "layout": {
+    "title": "布局",
+    "question": "你喜欢哪种布局?",
+    "hint": "你可以随时在菜单或设置中切换回来。",
+    "full": "完整",
+    "fullSub": "一切都在一个页面上,和往常一样。",
+    "simple": "简洁",
+    "simpleSub": "页面内容更少,文字更大,没有任何东西会自己动。其他内容都在菜单里。"
+  },
+  "options": "筛选和选项",
+  "on": "开",
+  "off": "关",
+  "menu": {
+    "title": "菜单",
+    "content": "内容",
+    "account": "账户",
+    "unread": "{{count}} 条新消息",
+    "watch": "观看",
+    "mine": "我的",
+    "help": "设置和帮助",
+    "stories": "快拍",
+    "updates": "为你更新",
+    "activity": "最新动态",
+    "figures": "账户数据"
+  },
+  "watch": {
+    "about": "关于此视频",
+    "summary": "摘要",
+    "comments": "评论"
+  },
+  "skip": "跳到正文"
+}

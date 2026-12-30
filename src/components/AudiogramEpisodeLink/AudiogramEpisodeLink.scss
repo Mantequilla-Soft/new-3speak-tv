@@ -18,7 +18,7 @@
   pointer-events: auto;
   transition: background var(--t-fast) var(--ease);
 
-  &:hover { background: var(--accent); color: var(--on-accent); }
+  &:hover { background: var(--accent-fill); color: var(--on-accent); }
   &:focus-visible { outline: 2px solid var(--on-media); outline-offset: 2px; }
 }
 

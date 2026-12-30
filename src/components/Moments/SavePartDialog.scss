@@ -70,7 +70,7 @@
       border-radius: 3px;
     }
     &::before { left: 0; right: 0; background: var(--border); }
-    &::after { left: var(--from); width: calc(var(--to) - var(--from)); background: var(--accent); }
+    &::after { left: var(--from); width: calc(var(--to) - var(--from)); background: var(--accent-fill); }
 
     input {
       position: absolute;
@@ -92,7 +92,7 @@
         height: 32px;
         border: 2px solid var(--surface);
         border-radius: 8px;
-        background: var(--accent);
+        background: var(--accent-fill);
         cursor: ew-resize;
       }
       &::-moz-range-thumb {
@@ -101,7 +101,7 @@
         height: 28px;
         border: 2px solid var(--surface);
         border-radius: 8px;
-        background: var(--accent);
+        background: var(--accent-fill);
         cursor: ew-resize;
       }
       &:focus-visible { outline: none; }

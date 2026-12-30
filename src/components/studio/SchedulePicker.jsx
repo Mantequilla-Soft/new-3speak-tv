@@ -1,3 +1,4 @@
+import { pressable } from '../../lib/pressable';
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { IoChevronBack, IoChevronForward, IoGlobeOutline } from 'react-icons/io5';
 import './SchedulePicker.scss';
@@ -378,7 +379,7 @@ function SchedulePicker({ value, onChange, minDate, maxDate, onValidChange }) {
           <div className="schedule-picker__time-picker">
             <div className="time-columns">
               <div className="time-col">
-                <button type="button" className="spin-btn" onClick={() => incrementHour(1)}>
+                <button type="button" className="spin-btn" onClick={() => incrementHour(1)} aria-label={`${t('a11y.hours')} +1`}>
                   <IoChevronForward size={16} style={{ transform: 'rotate(-90deg)' }} />
                 </button>
                 {editingHour ? (
@@ -394,15 +395,15 @@ function SchedulePicker({ value, onChange, minDate, maxDate, onValidChange }) {
                     autoFocus
                   />
                 ) : (
-                  <span className="time-value" onClick={startEditHour}>{String(h12).padStart(2, '0')}</span>
+                  <span className="time-value" {...pressable(startEditHour)} aria-label={`${t('a11y.hours')} ${h12}`}>{String(h12).padStart(2, '0')}</span>
                 )}
-                <button type="button" className="spin-btn" onClick={() => incrementHour(-1)}>
+                <button type="button" className="spin-btn" onClick={() => incrementHour(-1)} aria-label={`${t('a11y.hours')} −1`}>
                   <IoChevronForward size={16} style={{ transform: 'rotate(90deg)' }} />
                 </button>
               </div>
               <span className="time-sep">:</span>
               <div className="time-col">
-                <button type="button" className="spin-btn" onClick={() => incrementMinute(1)}>
+                <button type="button" className="spin-btn" onClick={() => incrementMinute(1)} aria-label={`${t('a11y.minutes')} +1`}>
                   <IoChevronForward size={16} style={{ transform: 'rotate(-90deg)' }} />
                 </button>
                 {editingMinute ? (
@@ -418,9 +419,9 @@ function SchedulePicker({ value, onChange, minDate, maxDate, onValidChange }) {
                     autoFocus
                   />
                 ) : (
-                  <span className="time-value" onClick={startEditMinute}>{String(minute).padStart(2, '0')}</span>
+                  <span className="time-value" {...pressable(startEditMinute)} aria-label={`${t('a11y.minutes')} ${minute}`}>{String(minute).padStart(2, '0')}</span>
                 )}
-                <button type="button" className="spin-btn" onClick={() => incrementMinute(-1)}>
+                <button type="button" className="spin-btn" onClick={() => incrementMinute(-1)} aria-label={`${t('a11y.minutes')} −1`}>
                   <IoChevronForward size={16} style={{ transform: 'rotate(90deg)' }} />
                 </button>
               </div>

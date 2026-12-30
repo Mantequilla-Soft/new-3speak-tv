@@ -101,7 +101,7 @@
     border-radius: var(--r-lg);
     display: grid;
     place-items: center;
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--on-accent);
   }
   > b { @include v2.text(title); }

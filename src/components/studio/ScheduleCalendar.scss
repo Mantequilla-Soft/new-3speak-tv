@@ -64,7 +64,7 @@
     &.is-today { box-shadow: inset 0 0 0 1px var(--border); }
 
     &.is-selected {
-      background: var(--accent);
+      background: var(--accent-fill);
       color: var(--on-accent);
     }
 

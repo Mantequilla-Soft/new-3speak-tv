@@ -223,7 +223,7 @@
     height: 18px;
     padding: 0 5px;
     border-radius: 9px;
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--on-accent);
     font-size: 10px;
     font-weight: 900;
@@ -309,7 +309,7 @@
   border: 0;
   // 20a: a rounded square, not a circle, like the bell beside it.
   border-radius: var(--r-lg);
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
   cursor: pointer;
   transition: transform var(--t-fast) var(--ease);
@@ -395,7 +395,7 @@
   padding: 2px;
   line-height: 1;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
   box-shadow: 0 0 0 2px var(--surface);
 }

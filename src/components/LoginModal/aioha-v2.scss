@@ -391,9 +391,9 @@ $m: "#aioha-modal#aioha-modal";
     padding: 0 !important;
     justify-content: center !important;
     border-radius: var(--r-lg) !important;
-    background: var(--accent) !important;
+    background: var(--accent-fill) !important;
     color: var(--on-accent) !important;
-    &:hover { background: var(--accent-hover) !important; color: var(--on-accent) !important; }
+    &:hover { background: var(--accent-fill-hover) !important; color: var(--on-accent) !important; }
     svg { width: 20px !important; height: 20px !important; color: var(--on-accent) !important; fill: currentColor; }
     svg:not(.animate-spin) { display: none !important; }
     &:not(:has(.animate-spin))::before { @include ms-glyph(20px); content: "arrow_forward"; content: "arrow_forward" / ""; }

@@ -92,12 +92,12 @@
   padding: 0;
   border: 0;
   border-radius: var(--r-lg);
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
   cursor: pointer;
   transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
 
-  &:hover { background: var(--accent-hover); }
+  &:hover { background: var(--accent-fill-hover); }
   &:active { transform: scale(.98); }
 }
 
@@ -141,7 +141,7 @@
   margin: 0;
   padding: 2px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
   box-shadow: 0 0 0 2px var(--surface);
 }

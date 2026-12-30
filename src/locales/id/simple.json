@@ -1,0 +1,33 @@
+{
+  "layout": {
+    "title": "Tata letak",
+    "question": "Tata letak mana yang kamu suka?",
+    "hint": "Kamu bisa kembali kapan saja, di menu atau di Pengaturan.",
+    "full": "Lengkap",
+    "fullSub": "Semuanya di satu halaman, seperti biasa.",
+    "simple": "Sederhana",
+    "simpleSub": "Lebih sedikit hal di halaman, teks lebih besar, dan tidak ada yang bergerak sendiri. Yang lainnya ada di menu."
+  },
+  "options": "Filter dan opsi",
+  "on": "Aktif",
+  "off": "Nonaktif",
+  "menu": {
+    "title": "Menu",
+    "content": "Konten",
+    "account": "Akun",
+    "unread": "{{count}} baru",
+    "watch": "Tonton",
+    "mine": "Milikmu",
+    "help": "Pengaturan dan bantuan",
+    "stories": "Cerita",
+    "updates": "Baru untukmu",
+    "activity": "Aktivitas terbaru",
+    "figures": "Angka akun"
+  },
+  "watch": {
+    "about": "Tentang video ini",
+    "summary": "Ringkasan",
+    "comments": "Komentar"
+  },
+  "skip": "Lewati ke konten"
+}

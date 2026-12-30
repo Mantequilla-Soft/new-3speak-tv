@@ -46,7 +46,7 @@
     border-radius: 2px;
     vertical-align: baseline;
 
-    &.is-votes { background: var(--accent); }
+    &.is-votes { background: var(--accent-fill); }
     &.is-curation { background: color-mix(in srgb, var(--accent) 45%, transparent); }
     &.is-tips { background: var(--cyan); }
     &.is-ads { background: color-mix(in srgb, var(--cyan) 45%, transparent); }

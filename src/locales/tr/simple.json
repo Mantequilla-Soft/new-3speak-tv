@@ -1,0 +1,33 @@
+{
+  "layout": {
+    "title": "Görünüm",
+    "question": "Hangi görünümü seviyorsun?",
+    "hint": "İstediğin zaman menüden veya Ayarlar'dan geri dönebilirsin.",
+    "full": "Tam",
+    "fullSub": "Her zamanki gibi her şey tek sayfada.",
+    "simple": "Basit",
+    "simpleSub": "Sayfada daha az şey, daha büyük yazı ve hiçbir şey kendiliğinden hareket etmez. Geri kalan her şey menüde."
+  },
+  "options": "Filtre ve seçenekler",
+  "on": "Açık",
+  "off": "Kapalı",
+  "menu": {
+    "title": "Menü",
+    "content": "İçerik",
+    "account": "Hesap",
+    "unread": "{{count}} yeni",
+    "watch": "İzle",
+    "mine": "Senin",
+    "help": "Ayarlar ve yardım",
+    "stories": "Hikayeler",
+    "updates": "Senin için yeni",
+    "activity": "Son etkinlikler",
+    "figures": "Hesap değerleri"
+  },
+  "watch": {
+    "about": "Bu video hakkında",
+    "summary": "Özet",
+    "comments": "Yorumlar"
+  },
+  "skip": "İçeriğe geç"
+}

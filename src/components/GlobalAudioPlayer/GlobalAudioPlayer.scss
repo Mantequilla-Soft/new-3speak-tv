@@ -40,8 +40,8 @@ $wide: 1025px;   // the side-by-side full player; the bottom nav shows up to 102
   &.is-on { background: var(--cyan-tint); color: var(--cyan); }
   &.is-lg { width: 44px; height: 44px; border-radius: v2.radius-for(44); }
 }
-.gap-more { width: 44px; height: 44px; border-radius: v2.radius-for(44); background: var(--accent); color: var(--on-accent);
-  &:hover, &.is-on { background: var(--accent-hover); color: var(--on-accent); }
+.gap-more { width: 44px; height: 44px; border-radius: v2.radius-for(44); background: var(--accent-fill); color: var(--on-accent);
+  &:hover, &.is-on { background: var(--accent-fill-hover); color: var(--on-accent); }
 }
 .gap-hype-icon { color: var(--accent); &.is-on { background: var(--accent-tint-strong); } }
 .gap-mirror { transform: scaleX(-1); }
@@ -80,9 +80,9 @@ $wide: 1025px;   // the side-by-side full player; the bottom nav shows up to 102
   padding: 0;
   justify-content: center;
   flex: none;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
-  &:hover { background: var(--accent-hover); }
+  &:hover { background: var(--accent-fill-hover); }
 }
 
 // The seek bar of a track without a waveform, with chapter ticks.
@@ -93,7 +93,7 @@ $wide: 1025px;   // the side-by-side full player; the bottom nav shows up to 102
   background: var(--surface-2);
   cursor: pointer;
   &.is-live { cursor: default; background: var(--accent-tint); }
-  .audio-np-progress-fill { height: 100%; border-radius: 3px; background: var(--accent); }
+  .audio-np-progress-fill { height: 100%; border-radius: 3px; background: var(--accent-fill); }
   .audio-np-progress-marker { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--bg); }
 }
 
@@ -486,7 +486,7 @@ $wide: 1025px;   // the side-by-side full player; the bottom nav shows up to 102
   gap: 10px;
   min-width: 0;
   .gap-tool { width: 44px; height: 44px; border-radius: v2.radius-for(44); }
-  .gap-more { background: var(--accent); color: var(--on-accent); &:hover, &.is-on { background: var(--accent-hover); color: var(--on-accent); } }
+  .gap-more { background: var(--accent-fill); color: var(--on-accent); &:hover, &.is-on { background: var(--accent-fill-hover); color: var(--on-accent); } }
 }
 .gap-head__space { flex: 1; }
 .gap-from {
@@ -930,7 +930,7 @@ $wide: 1025px;   // the side-by-side full player; the bottom nav shows up to 102
   text-align: left;
   cursor: text;
   .gap-time { height: 32px; padding: 0 8px; border-radius: var(--r-md); background: var(--surface-2); }
-  &:hover .gap-compose__send { background: var(--accent-hover); }
+  &:hover .gap-compose__send { background: var(--accent-fill-hover); }
   &:hover .gap-compose__ph { border-color: color-mix(in srgb, var(--text) 20%, transparent); }
 }
 .gap-compose__ph {
@@ -952,7 +952,7 @@ $wide: 1025px;   // the side-by-side full player; the bottom nav shows up to 102
   width: 44px;
   height: 44px;
   border-radius: var(--r-lg);
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
   display: grid;
   place-items: center;
@@ -1158,7 +1158,7 @@ $wide: 1025px;   // the side-by-side full player; the bottom nav shows up to 102
   background: var(--surface-2);
   color: var(--text);
   &:hover { background: color-mix(in srgb, var(--text) 10%, var(--surface-2)); }
-  &.is-play { background: var(--accent); color: var(--on-accent); &:hover { background: var(--accent-hover); } }
+  &.is-play { background: var(--accent-fill); color: var(--on-accent); &:hover { background: var(--accent-fill-hover); } }
 }
 .audio-now-playing.gap-full.audio-np-in-pip {
   .gap-hero__art { width: min(100%, 300px); }
@@ -1245,7 +1245,7 @@ $wide: 1025px;   // the side-by-side full player; the bottom nav shows up to 102
   font-size: 20px;
   font-weight: 700;
   line-height: 1.2;
-  &::before { content: ""; width: 4px; height: 22px; border-radius: 2px; background: var(--accent); flex: none; }
+  &::before { content: ""; width: 4px; height: 22px; border-radius: 2px; background: var(--accent-fill); flex: none; }
   &.is-cyan::before { background: var(--cyan); }
 }
 .audio-pm-body {

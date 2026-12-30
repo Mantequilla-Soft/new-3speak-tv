@@ -163,7 +163,16 @@ export function pinnedFirst(list, pinned) {
 
 // Images in the text, as markdown: ![alt](https://...). GIFs from the picker
 // count too, so every picture in the comment can be seen and taken out.
-const IMAGE_MD_RE = /!\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/g;
+const IMAGE_MD_RE = /!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/g;
+
+// What a picture is called until someone describes it.
+const PLAIN_ALT = ['image', 'gif', ''];
+
+// Describe one image: its alt text in the markdown, read out by screen readers.
+function describeImageAt(text, image, description) {
+  const alt = description.replace(/[[\]\n\r]/g, '') || 'image';
+  return `${text.slice(0, image.index)}![${alt}](${image.url})${text.slice(image.index + image.text.length)}`;
+}
 
 // Take one image out of the text: the occurrence at `index`, plus ONE of the
 // separators around it (a line break, or a space for the inline form), so it
@@ -241,7 +250,7 @@ export function CommentDropZone({
   }, [over, reset]);
 
   const found = useMemo(
-    () => [...(value || '').matchAll(IMAGE_MD_RE)].map((m) => ({ url: m[1], index: m.index, text: m[0] })),
+    () => [...(value || '').matchAll(IMAGE_MD_RE)].map((m) => ({ url: m[2], alt: m[1], index: m.index, text: m[0] })),
     [value],
   );
   const pending = images?.pending || [];
@@ -296,8 +305,9 @@ export function CommentDropZone({
       )}
       {!previewing && (found.length > 0 || pending.length > 0) && (
         <div className="comment-image-previews">
-          {found.map((f) => (
-            <div key={`${f.index}-${f.url}`} className="comment-image-preview">
+          {found.map((f, i) => (
+            <div key={`${i}-${f.url}`} className="comment-image-described">
+            <div className="comment-image-preview">
               <img src={f.url} alt="" loading="lazy" />
               {!disabled && (
                 <button
@@ -309,6 +319,20 @@ export function CommentDropZone({
                 >
                   <Icon name="close" size={14} />
                 </button>
+              )}
+            </div>
+              {!disabled && (
+                <input
+                  type="text"
+                  className="v2-input comment-image-alt"
+                  value={PLAIN_ALT.includes(f.alt) ? '' : f.alt}
+                  onChange={(e) => setValue(describeImageAt(value || '', f, e.target.value))}
+                  onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault(); e.stopPropagation(); }}
+                  placeholder={t('a11y.describeImage')}
+                  aria-label={t('a11y.describeImage')}
+                  title={t('a11y.describeImageHint')}
+                  maxLength={300}
+                />
               )}
             </div>
           ))}

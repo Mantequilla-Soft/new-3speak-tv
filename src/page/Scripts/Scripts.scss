@@ -37,7 +37,7 @@
   margin-bottom: 16px;
   h1 { margin: 0; @include v2.text(heading-lg); @include v2.mobile { @include v2.text(heading); } }
   p { margin: 2px 0 0; @include v2.text(body-sm); color: var(--muted); }
-  &__bar { flex: none; width: 4px; height: 28px; margin-top: 2px; border-radius: var(--r-bar); background: var(--accent); }
+  &__bar { flex: none; width: 4px; height: 28px; margin-top: 2px; border-radius: var(--r-bar); background: var(--accent-fill); }
   &__text { flex: 1; min-width: 0; }
   &__help { flex: none; align-self: flex-start; }
   // A phone puts "How it works" under the title, in line with the text.
@@ -404,7 +404,7 @@
     border: 2px solid var(--border);
     background: var(--surface-2);
     cursor: pointer;
-    &.is-accent { background: var(--accent); border-color: var(--accent); }
+    &.is-accent { background: var(--accent-fill); border-color: var(--accent); }
     &.is-cyan { background: var(--cyan); border-color: var(--cyan); }
     &.is-on { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
     &:disabled { cursor: default; }
@@ -1115,7 +1115,7 @@
     background: var(--media-scrim);
     color: var(--on-media);
   }
-  &__hit.is-on &__mark { background: var(--accent); color: var(--on-accent); }
+  &__hit.is-on &__mark { background: var(--accent-fill); color: var(--on-accent); }
   &__credit {
     position: absolute;
     left: 0;

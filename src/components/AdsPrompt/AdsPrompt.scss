@@ -31,7 +31,7 @@
       white-space: nowrap;
       text-overflow: ellipsis;
     }
-    .is-creators { background: var(--accent); color: var(--on-accent); }
+    .is-creators { background: var(--accent-fill); color: var(--on-accent); }
     .is-viewers { background: var(--cyan); color: var(--bg); }
     .is-platform { flex: 1; color: var(--text); }
   }

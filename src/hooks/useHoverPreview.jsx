@@ -95,7 +95,8 @@ async function prefetchManifestAbortable(hlsUrl, signal, onGone) {
 export default function useHoverPreview({ renderControls } = {}) {
   // Data saver (lib/dataSaver.js) turns the previews off as well.
   const dataSaver = useDataSaver();
-  const previewEnabled = useAppStore((s) => s.previewEnabled !== false) && !dataSaver;
+  // Nothing plays by itself in the simple layout.
+  const previewEnabled = useAppStore((s) => s.previewEnabled !== false && s.layout !== 'simple') && !dataSaver;
   const cardSize = useCardSize();
 
   const canHover = useMemo(

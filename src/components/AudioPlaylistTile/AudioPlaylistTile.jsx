@@ -1,3 +1,4 @@
+import { pressable } from '../../lib/pressable';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -114,7 +115,7 @@ export default function AudioPlaylistTile({ playlist, kind }) {
             {kind === 'artist' ? t('audio.tile.artistAlbum') : t('audio.tile.listenerPlaylist')}
           </span>
         )}
-        <span className="audio-tile-title" title={playlist.name} onClick={open}>{playlist.name}</span>
+        <span className="audio-tile-title" title={playlist.name} {...pressable(open)}>{playlist.name}</span>
         <span className="audio-playlist-meta num" onClick={open}>
           {t('audio.page.tracks', { count: playlist.trackCount ?? tracks.length })}
           <span className="audio-playlist-owner">· @{playlist.owner}<PremiumBadge username={playlist.owner} size={11} /></span>

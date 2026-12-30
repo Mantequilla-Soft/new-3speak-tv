@@ -55,7 +55,7 @@
     min-width: 0;
 
     .bene-tile__bar { width: 6px; height: 32px; border-radius: 3px; background: var(--cyan); flex: none; }
-    &.is-you .bene-tile__bar { background: var(--accent); }
+    &.is-you .bene-tile__bar { background: var(--accent-fill); }
     &.is-locked .bene-tile__bar { background: var(--muted); }
 
     .bene-tile__body { flex: 1; min-width: 0; display: flex; flex-direction: column; }

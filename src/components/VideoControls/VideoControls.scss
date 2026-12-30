@@ -29,6 +29,8 @@ $menu-bg: color-mix(in srgb, var(--media-black) 90%, transparent);
   z-index: 10;
   pointer-events: none;
 
+  // Whoever tabs into the controls sees them, for as long as the keyboard is there.
+  &:has(:focus-visible),
   &.visible {
     opacity: 1;
     pointer-events: auto;
@@ -204,7 +206,7 @@ $menu-bg: color-mix(in srgb, var(--media-black) 90%, transparent);
     top: 0;
     left: 0;
     height: 100%;
-    background: var(--accent);
+    background: var(--accent-fill);
     border-radius: var(--r-bar);
     transition: width var(--t-fast) linear;
     pointer-events: none;
@@ -297,7 +299,7 @@ $menu-bg: color-mix(in srgb, var(--media-black) 90%, transparent);
 
     // Video reactions in accent, comments in white.
     &--video .vc-marker-avatar { border-color: var(--accent); }
-    &--video .vc-marker-line { background: var(--accent); }
+    &--video .vc-marker-line { background: var(--accent-fill); }
     &--comment .vc-marker-line { background: color-mix(in srgb, var(--on-media) 70%, transparent); }
 
     &--active, &:hover {
@@ -385,7 +387,7 @@ $menu-bg: color-mix(in srgb, var(--media-black) 90%, transparent);
       width: 40px;
       height: 40px;
       background: color-mix(in srgb, var(--accent) 90%, transparent);
-      &:hover { background: var(--accent); }
+      &:hover { background: var(--accent-fill); }
     }
 
     &--react,

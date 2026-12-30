@@ -196,7 +196,7 @@
   align-items: center;
   gap: 10px;
 
-  &::before { content: ""; width: 4px; height: 22px; flex: none; border-radius: var(--r-bar); background: var(--accent); }
+  &::before { content: ""; width: 4px; height: 22px; flex: none; border-radius: var(--r-bar); background: var(--accent-fill); }
 
   h3 { flex: 1; margin: 0; @include v2.text(title); color: var(--text); }
   .sp-who-count { @include v2.mono(12, 700); color: var(--muted); }

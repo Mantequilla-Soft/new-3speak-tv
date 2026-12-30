@@ -561,7 +561,7 @@
       background: var(--text);
       border-color: var(--text);
       color: var(--bg);
-      .recap-rank-badge { background: var(--accent); color: var(--on-accent); }
+      .recap-rank-badge { background: var(--accent-fill); color: var(--on-accent); }
     }
 
     @include v2.mobile { height: 44px; border-radius: var(--r-lg); }
@@ -759,7 +759,7 @@
     border-radius: 2px;
     margin-left: 6px;
 
-    &--red { background: var(--accent); }
+    &--red { background: var(--accent-fill); }
     &--grey { background: color-mix(in srgb, var(--text) 20%, var(--surface)); }
     &--light { background: color-mix(in srgb, var(--text) 42%, var(--surface)); }
   }

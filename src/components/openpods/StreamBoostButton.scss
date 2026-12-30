@@ -209,7 +209,7 @@ div.hh-boost-dialog {
     font-weight: 700;
     &:hover:not(:disabled) { transform: none; box-shadow: none; }
   }
-  .hh-btn--primary { background: var(--accent); color: var(--on-accent); font-weight: 900; }
+  .hh-btn--primary { background: var(--accent-fill); color: var(--on-accent); font-weight: 900; }
   .hh-btn--secondary { background: var(--surface-2); color: var(--text); }
 }
 

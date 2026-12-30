@@ -226,7 +226,7 @@
   @include v2.mobile { width: 20px; height: 20px; font-size: 10px; }
 }
 
-.home-hero__chip-time { color: var(--muted); font-weight: 500; }
+.home-hero__chip-time { color: inherit; font-weight: 500; }
 
 .home-hero__title {
   margin: 16px 0 0;

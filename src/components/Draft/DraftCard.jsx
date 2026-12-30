@@ -108,7 +108,7 @@ export default function DraftCard({ draft, owner, onChanged }) {
       </div>
 
       <div className="studio-row__main">
-        <h3 className="studio-row__title" title={draft.title || ''}>{draft.title || t('studio.drafts.untitled')}</h3>
+        <h2 className="studio-row__title" title={draft.title || ''}>{draft.title || t('studio.drafts.untitled')}</h2>
         <div className="studio-row__meta">
           {saved ? t('episodes.drafts.savedOn', { date: dayjs(saved).format('MMM D, YYYY') }) : ''}
         </div>

@@ -8,12 +8,12 @@ import './SettingsModal.scss';
 // One card of settings (38a-c): a 4px bar in the section's tone and its title,
 // then the rows. On/off rows are SettingRow + Toggle, divided by 1px lines
 // (STYLE_GUIDE §11). `aside` sits at the right of the title.
-export function Section({ title, tone = 'accent', aside, children, className, id }) {
+export function Section({ title, tone = 'accent', aside, children, className, id, heading: Heading = 'h3' }) {
   return (
     <section className={cx('settings-section', className)} id={id}>
       {(title || aside) && (
         <div className="settings-section-head">
-          {title && <h3 className={cx('settings-section-title', tone === 'cyan' && 'is-cyan')}>{title}</h3>}
+          {title && <Heading className={cx('settings-section-title', tone === 'cyan' && 'is-cyan')}>{title}</Heading>}
           {aside}
         </div>
       )}

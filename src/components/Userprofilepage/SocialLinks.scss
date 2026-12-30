@@ -39,21 +39,31 @@
   // Owner only: unlink. A small round badge on the tile's corner.
   &__remove {
     position: absolute;
-    top: -6px;
+    // 24 to press, 18 to see: the badge is drawn at the bottom of the button.
+    top: -16px;
     right: -6px;
-    width: 18px;
-    height: 18px;
+    width: 24px;
+    height: 24px;
     padding: 0;
-    border-radius: 50%;
-    border: 2px solid var(--bg);
-    background: var(--surface-2);
+    border: 0;
+    background: none;
     color: var(--muted);
     cursor: pointer;
     display: grid;
-    place-items: center;
-    transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+    place-items: end center;
 
-    &:hover { background: var(--accent-tint-strong); color: var(--accent); }
+    > .material-symbols-rounded {
+      box-sizing: border-box;
+      display: grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      background: var(--surface-2);
+      transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+    }
+    &:hover { color: var(--accent); > .material-symbols-rounded { background: var(--accent-tint-strong); } }
     &:disabled { opacity: .45; cursor: not-allowed; }
   }
 }

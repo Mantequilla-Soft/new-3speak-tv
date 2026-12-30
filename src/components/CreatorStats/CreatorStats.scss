@@ -251,7 +251,7 @@
 
     > span { display: inline-flex; align-items: center; gap: 6px; }
     i { width: 14px; height: 3px; flex: none; }
-    i.is-a { background: var(--accent); }
+    i.is-a { background: var(--accent-fill); }
     i.is-b { background: var(--cyan); }
   }
 
@@ -332,7 +332,7 @@
     overflow: hidden;
     background: var(--cyan);
 
-    span { display: block; height: 100%; background: var(--accent); }
+    span { display: block; height: 100%; background: var(--accent-fill); }
   }
 
   .cs-split-legend {
@@ -377,7 +377,7 @@
     border-radius: 4px;
     background: var(--text);
 
-    &.is-accent { background: var(--accent); }
+    &.is-accent { background: var(--accent-fill); }
     &.is-cyan { background: var(--cyan); }
   }
 
@@ -392,7 +392,7 @@
     aspect-ratio: 1;
     border-radius: var(--r-xs);
 
-    &.is-best { background: var(--accent); }
+    &.is-best { background: var(--accent-fill); }
   }
 
   .cs-when-best {
@@ -466,7 +466,7 @@
     flex: none;
     @include v2.mono(12, 900);
 
-    &.is-first { background: var(--accent); color: var(--on-accent); }
+    &.is-first { background: var(--accent-fill); color: var(--on-accent); }
   }
 
   .cs-item-thumb {

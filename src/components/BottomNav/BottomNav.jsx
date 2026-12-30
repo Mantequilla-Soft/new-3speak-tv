@@ -11,6 +11,7 @@ import { usePwaInstall } from "../../utils/pwaInstall";
 import "./BottomNav.scss";
 import { isWatchPath } from '../../utils/urls';
 import { OPEN_CREATE_EVENT } from "../nav/navTabsPref";
+import { useSimpleLayout, useSimpleUi } from "../../lib/simpleLayout";
 import { creatorKey, isUploadBlocked, useCreatorSettings } from "../../utils/creatorSettings";
 
 
@@ -27,6 +28,8 @@ const BottomNav = ({ openLoginModal, onOpenProfileMenu, profileMenuOpen }) => {
   const warmupRing = !!warmup && !warmup.needsTrack && warmupNums.total > 0;
   const createBlocked = isUploadBlocked(useCreatorSettings(warmupKey));
   const path = location.pathname;
+  const simple = useSimpleLayout();
+  const simpleUi = useSimpleUi();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
 
@@ -93,8 +96,28 @@ const BottomNav = ({ openLoginModal, onOpenProfileMenu, profileMenuOpen }) => {
     window.dispatchEvent(new CustomEvent(OPEN_CREATE_EVENT));
   };
 
+  // Simple layout: Home, Content, Create and Menu, each with its name.
+  if (simple) {
+    const item = (icon, label, props) => (
+      <button type="button" className="bottom-nav-simple__item" {...props}>
+        <Icon name={icon} size={28} className="bottom-nav-icon" /><span className="bottom-nav-label">{label}</span>
+      </button>
+    );
+    return createPortal(
+      <nav className={`bottom-nav bottom-nav-simple${isWatchPath(path) ? ' bottom-nav--watch' : ''}`} aria-label={t('simple.menu.title')}>
+        <Link to="/" className="bottom-nav-simple__item" aria-current={isActive("/") ? "page" : undefined}>
+          <Icon name="home" size={28} className="bottom-nav-icon" /><span className="bottom-nav-label">{t('common.nav.home')}</span>
+        </Link>
+        {item('grid_view', t('simple.menu.content'), { onClick: simpleUi.openContent, 'aria-haspopup': 'dialog', 'aria-expanded': simpleUi.menuOpen && simpleUi.menuKind === 'content' })}
+        {!createBlocked && item('add', t('nav.create'), { onClick: onCreate })}
+        {item('menu', simpleUi.unread > 0 ? `${t('simple.menu.title')} (${simpleUi.unread})` : t('simple.menu.title'), { onClick: simpleUi.openMenu, 'aria-haspopup': 'dialog', 'aria-expanded': simpleUi.menuOpen && simpleUi.menuKind === 'menu' })}
+      </nav>,
+      document.body
+    );
+  }
+
   return createPortal(
-    <nav className={`bottom-nav${isWatchPath(path) ? ' bottom-nav--watch' : ''}`} ref={menuRef}>
+    <nav className={`bottom-nav${isWatchPath(path) ? ' bottom-nav--watch' : ''}`} ref={menuRef} aria-label={t('simple.menu.title')}>
       {tab("/", "home", t('common.nav.home'), isActive("/"))}
       {tab("/shorts", "smart_display", t('common.nav.shorts'), isShortsActive)}
       {!createBlocked ? (

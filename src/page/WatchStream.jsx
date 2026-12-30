@@ -1,3 +1,4 @@
+import { pressable } from '../lib/pressable';
 import { useEffect, useState, useRef, useCallback, useMemo } from 'react';
 import { useParams, useNavigate, Navigate, Link } from 'react-router-dom';
 import axios from 'axios';
@@ -498,7 +499,7 @@ export default function WatchStream() {
         >
           {!connectReady ? <BarLoader /> : (
             <StandaloneWatch key={joinKey} roomName={streamId} connecting={<BarLoader />} audioMuted={prerollHold || rewind.active || vol.muted} audioVolume={vol.volume} onRaid={onRaid} liveLabels={liveLabels}>
-              <main className={`short-main no-bottom-bar ws-shorts${wide ? ' ws-shorts--landscape' : ''}${!infoVisible ? ' ws-info-hidden' : ''}${prerollHold ? ' ws-preroll-on' : ''}${chatOverlayOn ? '' : ' ws-chat-off'}${controlsHidden ? ' ws-controls-hidden' : ''}`}>
+              <div className={`short-main no-bottom-bar ws-shorts${wide ? ' ws-shorts--landscape' : ''}${!infoVisible ? ' ws-info-hidden' : ''}${prerollHold ? ' ws-preroll-on' : ''}${chatOverlayOn ? '' : ' ws-chat-off'}${controlsHidden ? ' ws-controls-hidden' : ''}`}>
                 <div className="videoWrapper">
                   <div className="videoContainer" ref={pagerRef} onClick={revealInfo}>
                     {/* The goal bar goes in the info block below, not over the bottom
@@ -566,7 +567,7 @@ export default function WatchStream() {
                     <div className="actionSidebar" onClick={(e) => e.stopPropagation()}>
                       {/* Announced on Hive: vote on the stream's post (nothing otherwise). */}
                       <StreamVoteButton variant="rail" author={host} permlink={streamId} post={state.hivePost} />
-                      <div className="actionItem" onClick={toggleChat}>
+                      <div className="actionItem" {...pressable(toggleChat)} aria-pressed={chatOverlayOn}>
                         <div className={`actionButton${chatOverlayOn ? ' liked' : ''}`}>
                           <Icon name="chat" size={24} fill={chatOverlayOn} />
                         </div>
@@ -577,12 +578,12 @@ export default function WatchStream() {
                       <StreamPointsButton variant="rail" />
                       <StreamVolumeControl variant="rail" volume={vol.volume} muted={vol.muted} onVolume={vol.setVolume} onToggleMute={vol.toggleMute} />
                       {streamLandscape === true && (
-                        <div className="actionItem" onClick={toggleFullscreen} role="button" aria-pressed={phoneFull}>
+                        <div className="actionItem" {...pressable(toggleFullscreen)} aria-pressed={phoneFull}>
                           <div className="actionButton"><Icon name={phoneFull ? 'fullscreen_exit' : 'fullscreen'} size={24} /></div>
                           <span className="actionLabel">{phoneFull ? t('player.controls.exitFullscreen') : t('player.controls.fullscreen')}</span>
                         </div>
                       )}
-                      <div className="actionItem" onClick={copyLink}>
+                      <div className="actionItem" {...pressable(copyLink)}>
                         <div className="actionButton"><Icon name={copied ? 'check' : 'share'} size={24} /></div>
                         <span className="actionLabel">{copied ? t('common.actions.copied') : t('common.actions.share')}</span>
                       </div>
@@ -651,7 +652,7 @@ export default function WatchStream() {
                 {chatOverlayOn && !controlsHidden && (
                   <StreamChatBar canChat={canInteract} needsSignIn={needsSignIn} onSignIn={signIn} signingIn={signingIn} onSent={mirrorChatToHive} />
                 )}
-              </main>
+              </div>
             </StandaloneWatch>
           )}
         </HangoutsProvider>

@@ -396,7 +396,7 @@ export default function IncubatingProfile({ handle, own = false }) {
             question comes first, whichever tab is open. */}
         {showSidebar && <TrackQuestion />}
 
-        <main className="inc-main">
+        <div className="inc-main">
           {/* For 3Speak's admins visiting someone else's warm-up page: the private
               details only they may see. Renders nothing for anyone else. */}
           {!own && <AdvertiserAdminPanel handle={handle} profile={p} interests={profile.interests || []} counts={profile.counts || {}} />}
@@ -520,7 +520,7 @@ export default function IncubatingProfile({ handle, own = false }) {
               )}
             </>
           )}
-        </main>
+        </div>
       </div>
 
       {own && (

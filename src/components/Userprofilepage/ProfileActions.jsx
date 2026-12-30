@@ -233,7 +233,7 @@ export function ProfileSearchResults({
   return (
     <section className="ph-results" aria-live="polite">
       <div className="ph-results__head">
-        <h3>{t('profile.search.results', { count: total, query: query.trim() })}</h3>
+        <h2>{t('profile.search.results', { count: total, query: query.trim() })}</h2>
         {hasMore ? (
           <Button variant="secondary" size={32} icon="history" loading={loadingMore} onClick={onMore}>
             {t('profile.search.older')}

@@ -54,7 +54,7 @@
     margin-top: 2px;
     border-radius: var(--r-bar);
     background: var(--cyan);
-    &.is-accent { background: var(--accent); }
+    &.is-accent { background: var(--accent-fill); }
   }
 
   .about-head__text {

@@ -1,0 +1,33 @@
+{
+  "layout": {
+    "title": "Mpangilio",
+    "question": "Unapenda mpangilio upi?",
+    "hint": "Unaweza kurudi wakati wowote, kwenye menyu au Mipangilio.",
+    "full": "Kamili",
+    "fullSub": "Kila kitu kwenye ukurasa mmoja, kama kawaida.",
+    "simple": "Rahisi",
+    "simpleSub": "Vitu vichache kwenye ukurasa, maandishi makubwa zaidi, na hakuna kinachosogea chenyewe. Mengine yote yako kwenye menyu."
+  },
+  "options": "Kichujio na chaguo",
+  "on": "Imewashwa",
+  "off": "Imezimwa",
+  "menu": {
+    "title": "Menyu",
+    "content": "Maudhui",
+    "account": "Akaunti",
+    "unread": "{{count}} mpya",
+    "watch": "Tazama",
+    "mine": "Vyako",
+    "help": "Mipangilio na msaada",
+    "stories": "Hadithi",
+    "updates": "Mapya kwako",
+    "activity": "Shughuli za karibuni",
+    "figures": "Takwimu za akaunti"
+  },
+  "watch": {
+    "about": "Kuhusu video hii",
+    "summary": "Muhtasari",
+    "comments": "Maoni"
+  },
+  "skip": "Ruka hadi maudhui"
+}

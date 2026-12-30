@@ -210,7 +210,7 @@
     width: 36px;
     height: 36px;
     border-radius: var(--r-md);
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--on-accent);
     font-family: "Material Symbols Rounded";
     font-size: 20px;
@@ -647,7 +647,7 @@
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--on-accent);
     cursor: pointer;
     &:disabled { opacity: .45; cursor: not-allowed; }

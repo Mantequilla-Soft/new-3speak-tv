@@ -88,7 +88,7 @@ function QuotesRail({ children }) {
   return (
     <div className="about-quotes-rail">
       {ends.left && <IconButton icon="chevron_left" label={t('profile.creators.scrollLeft')} size={36} round className="about-quotes-rail__btn is-left" onClick={() => go(-1)} />}
-      <div className="about-quotes" ref={ref}>{children}</div>
+      <div className="about-quotes" ref={ref} tabIndex={0} role="group" aria-labelledby="about-quotes-title">{children}</div>
       {ends.right && <IconButton icon="chevron_right" label={t('profile.creators.scrollRight')} size={36} round className="about-quotes-rail__btn is-right" onClick={() => go(1)} />}
     </div>
   );

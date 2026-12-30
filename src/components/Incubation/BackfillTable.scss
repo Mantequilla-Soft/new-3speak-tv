@@ -251,7 +251,7 @@
     border-radius: var(--r-xs);
     cursor: pointer;
 
-    &:checked { background: var(--accent); border-color: var(--accent); }
+    &:checked { background: var(--accent-fill); border-color: var(--accent); }
     &:checked::after {
       content: "";
       width: 5px;

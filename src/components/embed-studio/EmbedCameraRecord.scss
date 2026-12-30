@@ -117,7 +117,7 @@
       border-radius: v2.radius-for(28);
       @include v2.mono(12, 900);
     }
-    .cr-rec-badge { background: var(--accent); color: var(--on-accent); }
+    .cr-rec-badge { background: var(--accent-fill); color: var(--on-accent); }
     .cr-rec-dot {
       width: 8px; height: 8px; border-radius: 50%;
       background: currentColor;
@@ -364,7 +364,7 @@
       width: 52px;
       height: 52px;
       border-radius: 20px;
-      background: var(--accent);
+      background: var(--accent-fill);
       transition: width var(--t-base) var(--ease), height var(--t-base) var(--ease), border-radius var(--t-base) var(--ease);
     }
     &--recording .cr-fab-inner {
@@ -551,7 +551,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      .cr-mark { width: 4px; height: 22px; border-radius: 2px; background: var(--accent); flex: none; }
+      .cr-mark { width: 4px; height: 22px; border-radius: 2px; background: var(--accent-fill); flex: none; }
       .cr-title { @include v2.text(title); }
       .cr-script-head__spacer { flex: 1; }
     }

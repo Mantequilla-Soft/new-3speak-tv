@@ -21,7 +21,7 @@
     &:hover { color: var(--text); }
     &.is-active { color: var(--text); border-bottom-color: var(--accent); }
   }
-  .hh-subtabs__dot { top: 6px; right: 1px; background: var(--accent); }
+  .hh-subtabs__dot { top: 6px; right: 1px; background: var(--accent-fill); }
   .hh-boost-settings > .hh-subtabs { margin: 12px 20px 0; }
   .hh-overlays > .hh-subtabs { margin: 12px 20px 0; }
   .hh-overlays--embedded > .hh-subtabs { margin: 12px 4px 0; }

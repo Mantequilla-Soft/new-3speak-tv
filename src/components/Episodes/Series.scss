@@ -45,7 +45,7 @@
   min-height: 36px;
   padding: 6px 10px;
   border-radius: var(--r-md);
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
   font-size: 12px;
   font-weight: 900;
@@ -201,7 +201,7 @@
   font-size: 12px;
   font-weight: 900;
 
-  .is-on & { background: var(--accent); color: var(--on-accent); }
+  .is-on & { background: var(--accent-fill); color: var(--on-accent); }
 }
 
 .series-create__title {

@@ -116,6 +116,6 @@
 // One step lights up at a time, left to right
 @keyframes shortsLoadingStep {
   0%, 100% { background: color-mix(in srgb, var(--on-media) 25%, transparent); }
-  15%, 33% { background: var(--accent); }
+  15%, 33% { background: var(--accent-fill); }
   48% { background: color-mix(in srgb, var(--on-media) 25%, transparent); }
 }

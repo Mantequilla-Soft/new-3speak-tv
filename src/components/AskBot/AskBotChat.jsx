@@ -47,7 +47,7 @@ const BUBBLE = { borderRadius: "14px", padding: "8px 12px", fontSize: "14px", li
 const MESSAGE_STYLES = {
   default: {
     shared: { bubble: BUBBLE },
-    user: { bubble: { backgroundColor: "var(--accent-primary)", color: "var(--on-accent, #fff)" } },
+    user: { bubble: { backgroundColor: "var(--accent-fill)", color: "var(--on-accent, #fff)" } },
     ai: { bubble: { backgroundColor: "var(--surface-2, var(--bg-secondary))", color: "var(--text-primary)" } },
   },
   error: { bubble: { ...BUBBLE, backgroundColor: "transparent", color: "var(--accent-primary)", border: "1px solid var(--accent-primary)" } },

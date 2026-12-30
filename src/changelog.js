@@ -18,6 +18,30 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.359',
+    category: 'general',
+    date: '2026-12-30',
+    summary: 'Red and cyan are a little deeper across 3Speak, so text and buttons are easier to read.',
+  },
+  {
+    version: '2.0.358',
+    category: 'comments',
+    date: '2026-12-30',
+    summary: 'Adding a picture to a comment? You can now describe it for people who can\'t see it.',
+  },
+  {
+    version: '2.0.357',
+    category: 'general',
+    date: '2026-12-30',
+    summary: '3Speak is now easier to use with just a keyboard, from the video player to the menus.',
+  },
+  {
+    version: '2.0.356',
+    category: 'settings',
+    date: '2026-12-30',
+    summary: 'New Simple layout: fewer things on the page and larger text. Switch any time under Layout in the menu or in Settings.',
+  },
+  {
     version: '2.0.355',
     category: 'upload',
     date: '2026-12-30',

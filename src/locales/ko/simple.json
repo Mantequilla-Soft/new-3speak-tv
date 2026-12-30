@@ -1,0 +1,33 @@
+{
+  "layout": {
+    "title": "레이아웃",
+    "question": "어떤 레이아웃이 좋으세요?",
+    "hint": "메뉴나 설정에서 언제든지 되돌릴 수 있습니다.",
+    "full": "전체",
+    "fullSub": "늘 그렇듯 모든 것이 한 페이지에 있습니다.",
+    "simple": "간단히",
+    "simpleSub": "페이지에 보이는 것이 적고, 글자가 크며, 저절로 움직이는 것이 없습니다. 나머지는 모두 메뉴에 있습니다."
+  },
+  "options": "필터 및 옵션",
+  "on": "켜짐",
+  "off": "꺼짐",
+  "menu": {
+    "title": "메뉴",
+    "content": "콘텐츠",
+    "account": "계정",
+    "unread": "새 항목 {{count}}개",
+    "watch": "보기",
+    "mine": "내 항목",
+    "help": "설정 및 도움말",
+    "stories": "스토리",
+    "updates": "새로운 소식",
+    "activity": "최근 활동",
+    "figures": "계정 수치"
+  },
+  "watch": {
+    "about": "이 동영상 정보",
+    "summary": "요약",
+    "comments": "댓글"
+  },
+  "skip": "본문으로 건너뛰기"
+}

@@ -49,7 +49,7 @@
     &::-moz-range-progress {
       height: 6px;
       border-radius: 3px;
-      background: var(--accent);
+      background: var(--accent-fill);
     }
     &::-webkit-slider-thumb {
       appearance: none;
@@ -58,14 +58,14 @@
       margin-top: -4px;
       border: 0;
       border-radius: 50%;
-      background: var(--accent);
+      background: var(--accent-fill);
     }
     &::-moz-range-thumb {
       width: 14px;
       height: 14px;
       border: 0;
       border-radius: 50%;
-      background: var(--accent);
+      background: var(--accent-fill);
     }
     &:disabled::-webkit-slider-thumb { background: var(--muted); }
     &:disabled::-moz-range-thumb { background: var(--muted); }

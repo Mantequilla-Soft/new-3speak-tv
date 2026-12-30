@@ -49,23 +49,19 @@ function AudioAuthorBadge({ author, tracks, isFollowing: isFollowingProp, onClic
   const showFollowBtn = user && author !== user;
 
   return (
-    <div
-      className="audio-author-badge"
-      onClick={onClick}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); onClick?.(); } }}
-    >
+    // The name is the button; it stretches over the whole tile (Audio.scss), so
+    // Follow stays a button of its own beside it, not one inside another.
+    <div className="audio-author-badge">
       <HiveAvatar
         username={author}
         size="small"
         imgClassName="audio-author-avatar"
-        alt={author}
+        alt=""
         onError={e => { e.currentTarget.style.visibility = 'hidden'; }}
         badgeSize={11}
       />
       <div className="audio-author-info">
-        <span className="audio-author-name">@{author}</span>
+        <button type="button" className="audio-author-name" onClick={onClick}>@{author}</button>
         {tracks != null && <span className="audio-author-tracks num">{t('audio.author.tracks', { count: tracks })}</span>}
       </div>
       {showFollowBtn && (
@@ -75,6 +71,7 @@ function AudioAuthorBadge({ author, tracks, isFollowing: isFollowingProp, onClic
           variant={following ? 'ghost' : 'secondary'}
           className={`audio-author-follow-btn${following ? ' following' : ''}`}
           onClick={handleFollow}
+          aria-label={`${following ? t('common.actions.following') : t('common.actions.follow')} @${author}`}
           disabled={loading}
           loading={loading}
         >

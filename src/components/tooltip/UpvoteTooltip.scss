@@ -73,7 +73,7 @@
       background: linear-gradient(to right, var(--accent) var(--fill, 50%), var(--surface-2) var(--fill, 50%));
     }
     &::-moz-range-track { height: 6px; border-radius: 3px; background: var(--surface-2); }
-    &::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--accent); }
+    &::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--accent-fill); }
     &::-webkit-slider-thumb {
       appearance: none;
       width: 20px;

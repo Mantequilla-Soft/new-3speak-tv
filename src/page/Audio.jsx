@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, useRef, useSyncExternalStore } from 'react';
+import SimpleFold from '../components/Simple/SimpleFold';
 import { getHiveUrl } from '../utils/hiveNode';
 import { useQuery } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router-dom';
@@ -644,6 +645,7 @@ function Audio() {
         <Button variant="ghost" size={36} icon="arrow_back" className="audio-back-btn" onClick={() => setSelectedCreator(null)}>{t('common.actions.back')}</Button>
       )}
 
+      <SimpleFold className="audio-simple-filters">
       {/* Type chips, genre and dates: Discover and Trends only */}
       {!selectedCreator && !onMine && (
         <div className="audio-toolbar">
@@ -737,6 +739,8 @@ function Audio() {
           />
         </div>
       )}
+
+      </SimpleFold>
 
       {/* ─── What the chosen view shows ──────── */}
       {params.has('podcast') || params.has('episode') ? (

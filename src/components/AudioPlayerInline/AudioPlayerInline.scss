@@ -58,9 +58,9 @@
     padding: 0;
     justify-content: center;
     flex: none;
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--on-accent);
-    &:hover:not(:disabled) { background: var(--accent-hover); }
+    &:hover:not(:disabled) { background: var(--accent-fill-hover); }
   }
 
   &__progress {
@@ -84,7 +84,7 @@
     position: absolute;
     inset: 0;
     border-radius: 3px;
-    background: var(--accent);
+    background: var(--accent-fill);
     transform-origin: left center;
   }
   &__thumb {
@@ -93,7 +93,7 @@
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background: var(--accent);
+    background: var(--accent-fill);
     box-shadow: 0 0 0 3px var(--bg);
     transform: translate(-50%, -50%) scale(0);
     transition: transform var(--t-fast) var(--ease);

@@ -60,7 +60,7 @@
     height: 4px;
     background: color-mix(in srgb, var(--text) 30%, transparent);
 
-    > span { display: block; height: 100%; background: var(--accent); }
+    > span { display: block; height: 100%; background: var(--accent-fill); }
   }
 
   .cw-card-text {

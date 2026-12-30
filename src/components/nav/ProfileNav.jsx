@@ -1,41 +1,25 @@
 import { lazy, useEffect, useRef, useState } from 'react'
 import "./ProfileNav.scss"
-import useWarmupProgress, { warmupFigures } from '../../hooks/useWarmupProgress';
 import { useAppStore } from '../../lib/store';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '../v2/Icon';
 import { useGetMyQuery } from '../../hooks/getUserDetails';
-import { useChat } from '../../context/ChatContext';
-import { useServerUnread } from '../../hooks/useServerUnread';
-import useLayoutMediaQuery from '../../hooks/useLayoutMediaQuery';
-import { getVotePower } from '../../utils/hiveUtils';
-import { getHiveUrl, ensureHealthyNode } from '../../utils/hiveNode';
-import { adsEnabledFor, automationsEnabledFor, narrationEnabledFor, isTestUser, ENABLE_SUBS } from '../../utils/config';
+import { ENABLE_SUBS } from '../../utils/config';
 import MountWhenOpened from '../common/LazyMount';
 import { useAvatarUrl } from '../../utils/avatarCache';
 import { useCosmeticLook } from '../../hooks/useCosmetics';
 import '../Shop/cosmetics.scss';
-import { fetchBackfillSummary } from '../../lib/incubation';
-import { fetchMyInviteLinks } from '../../lib/referralLinks';
 import LeaderboardBadges from '../LeaderboardBadges/LeaderboardBadges';
-import { usePwaInstall } from '../../utils/pwaInstall';
-import { toastIn } from '../../utils/toast';
-import { isTranslatorName } from '../../lib/translatorApi';
 import hiveMark from '../../assets/image/hive-mark.png';
-import { usePointsInfoStatus } from '../Wallet/channelPoints';
-import { useHelperScore } from '../../lib/helperScore';
 import MeterInfo, { InfoButton } from './MeterInfo';
+import useAccountMenu from './useAccountMenu';
+import LayoutRow from '../Simple/LayoutRow';
 import { formatNumber } from '../../i18n';
-import { useShareEarnOpen } from '../../lib/shareBountyApi';
-import { usePremiumStatus } from '../../hooks/usePremiumStatus';
 import { proPlansPath } from '../../lib/uploadQuota';
 
 // Opened from the menu's Settings row: not part of the first download.
 const SettingsModal = lazy(() => import('../SettingsModal/SettingsModal'));
-
-// Headed "Install", the same as the bottom bar's install hint.
-const installToast = toastIn('Install');
 
 // The folder last opened stays open next time (owner 2026-11-22: design 6,
 // "Folders"). Storage can be missing or blocked; the menu then starts on
@@ -52,17 +36,6 @@ function readProCtaHidden() {
   try { return localStorage.getItem(PRO_CTA_KEY) === '1'; } catch { return false; }
 }
 
-// Unread chat messages, on the phone-only Chat row (the top bar has the
-// button from tablets up). Mounted only once chat is connected.
-function ChatUnread() {
-  const { unreadCount } = useServerUnread();
-  if (!unreadCount) return null;
-  return <span className="profilenav-count num">{unreadCount > 9 ? '9+' : unreadCount}</span>;
-}
-
-
-
-
 // `pinned` false = a hover peek (useHoverPeek in App.jsx): the page stays usable
 // around it and leaving it closes it. `leaving` = fading out.
 function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onhold, onclose, openLoginModal }) {
@@ -70,24 +43,16 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onh
   const location = useLocation();
   const navigate = useNavigate()
   const { user } = useAppStore();
-  // The 3Speak Points balance beside the meters, read from the first time the
-  // menu opens and kept after, so the next open shows it at once. While the
-  // first read runs its place is held, so the helper score never moves over.
-  const [pointsSeenFor, setPointsSeenFor] = useState(null);
-  if (isVisible && user && pointsSeenFor !== user) setPointsSeenFor(user);
-  const { info: pointsInfo, loading: pointsLoading } = usePointsInfoStatus(user && (isVisible || pointsSeenFor === user) ? user : null);
-  const pointsShown = !!pointsInfo || pointsLoading;
-  // The helper score (owner 2026-12-19): how much higher this account's own videos
-  // rank because it helps other creators (comments count when written on 3Speak).
-  const helper = useHelperScore(isVisible ? user : null);
-  // Pro or not, for "Get 3Speak Pro": shown only once the answer is "not Pro",
-  // so a Pro account never sees it flash while the lookup runs.
-  const premium = usePremiumStatus(isVisible && ENABLE_SUBS ? user : null);
   const [proCtaHidden, setProCtaHidden] = useState(readProCtaHidden);
   const hideProCta = () => {
     setProCtaHidden(true);
     try { localStorage.setItem(PRO_CTA_KEY, '1'); } catch { /* hidden for this visit only */ }
   };
+  // What the menu holds for this account, shared with the simple layout's menu.
+  const {
+    pointsInfo, pointsShown, helper, premium, isIncubating, warmup, warmupNums,
+    votingPower, rc, creatorItems, communityItems, helpItems, helpAfter,
+  } = useAccountMenu({ active: isVisible, onclose });
   // Which figure's (i) popup is open: 'vp' | 'rc' | 'points' | 'helper' | null.
   const [info, setInfo] = useState(null);
   // A popup never outlives the menu (a back button, a route change): reset on hide.
@@ -100,59 +65,10 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onh
   useEffect(() => { infoOpen.current = !!info; }, [info]);
   // Opening one pins a hover peek, so the menu stays behind the popup.
   const openInfo = (kind) => { onhold?.(); setInfo(kind); };
-  const effectiveTheme = useAppStore((s) => s.getEffectiveTheme?.() || s.theme);
-  const setTheme = useAppStore((s) => s.setTheme);
-  const chat = useChat();
   const my = useGetMyQuery();
   const incubationHandle = useAppStore((s) => s.incubationHandle);
-  // No Hive account: voting power, resource credits, a wallet, analytics and
-  // the advertiser console are all things that read or spend an account that
-  // does not exist yet. Showing them was offering a menu of dead ends.
-  const isIncubating = !user && !!incubationHandle;
-  // Listed once the checker has Share & earn switched on.
-  const shareEarnOpen = useShareEarnOpen();
-  const warmup = useWarmupProgress(isIncubating);
-  const warmupNums = warmupFigures(warmup);
-
-  // How many off-chain posts are still waiting to be published to Hive.
-  //
-  // Only a GRADUATED user has any: the backlog is the things they made before
-  // the account existed. 0 for everyone else, and the entry is hidden rather
-  // than shown empty -- a menu item leading to "nothing to publish" is a dead
-  // end, which is the same reason the wallet and analytics rows are hidden
-  // during the warm-up.
-  const [backlogPending, setBacklogPending] = useState(0);
-  useEffect(() => {
-    if (!user) { setBacklogPending(0); return undefined; }
-    let alive = true;
-    fetchBackfillSummary()
-      .then((sum) => { if (alive) setBacklogPending(Number(sum?.pending) || 0); })
-      // 401 (not a butrauth identity) and 409 (never incubated) are the ORDINARY
-      // answers for most users, not errors. Either way: no entry.
-      .catch(() => { if (alive) setBacklogPending(0); });
-    return () => { alive = false; };
-  }, [user]);
-  // Does 3Speak have this account down as a referrer? Then Earn is listed even
-  // while Share & earn is off: its invite links are there (#invites). Not for
-  // everybody else, the same reasoning as the backlog entry above. Any failure
-  // (signed out, Butter Auth unreachable) just means no reason to list it.
-  const [inviteLinkCount, setInviteLinkCount] = useState(0);
-  // Translators (TRANSLATORS on the server) get a Translate entry in this menu.
-  const [isTranslator, setIsTranslator] = useState(false);
-  useEffect(() => {
-    if (!user) { setIsTranslator(false); return undefined; }
-    let alive = true;
-    isTranslatorName(user).then((ok) => { if (alive) setIsTranslator(ok); });
-    return () => { alive = false; };
-  }, [user]);
-  useEffect(() => {
-    if (!user) { setInviteLinkCount(0); return undefined; }
-    let alive = true;
-    fetchMyInviteLinks()
-      .then((d) => { if (alive) setInviteLinkCount((d?.links || []).length); })
-      .catch(() => { if (alive) setInviteLinkCount(0); });
-    return () => { alive = false; };
-  }, [user]);
+  const effectiveTheme = useAppStore((s) => s.getEffectiveTheme?.() || s.theme);
+  const setTheme = useAppStore((s) => s.setTheme);
   // What to SHOW. Someone incubating has no Hive account, so `user` is null and
   // the panel rendered a blank name over a broken cover.
   const displayName = user || incubationHandle;
@@ -160,14 +76,7 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onh
   const myAvatar = useAvatarUrl(user, null);
   // The points shop frame and badge the account wears, as on its profile.
   const myLook = useCosmeticLook(user);
-  const [votingPower, setVotingPower] = useState(0);
-  const [rc, setRc] = useState(0);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const { canInstallPrompt, isIOS, showInstall, promptInstall } = usePwaInstall();
-  // Where the bottom bar shows (below 1025px) the top bar has no section tabs,
-  // and on phones (below 768px) no chat button, so the menu carries those.
-  const hasBottomBar = useLayoutMediaQuery('(max-width: 1024px)');
-  const isPhone = useLayoutMediaQuery('(max-width: 767px)');
   // One folder open at a time, or none.
   const [folder, setFolder] = useState(readFolder);
   const toggleFolder = (id) => {
@@ -175,34 +84,9 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onh
     setFolder(next);
     try { localStorage.setItem(FOLDER_KEY, next); } catch { /* not kept, that is all */ }
   };
-  // Currently chosen Hive RPC node (auto-picked by the session probe).
-  const [rpcNode, setRpcNode] = useState(getHiveUrl());
-  useEffect(() => {
-    let cancelled = false;
-    ensureHealthyNode().then((u) => { if (!cancelled) setRpcNode(u || getHiveUrl()); });
-    return () => { cancelled = true; };
-  }, []);
-
   const handlewallletNavigation = () => {
     navigate(`/wallet/${user}`)
   }
-
-  const fetchVotePower = async (user) => {
-    try {
-      const result = await getVotePower(user);
-      if (result) {
-        const { vp, rcPercent } = result;
-        setRc(rcPercent.toFixed(2));
-        setVotingPower((vp / 100).toFixed(2));
-      }
-    } catch (err) {
-      console.error('Error fetching account:', err);
-    }
-  }
-  useEffect(() => {
-    if (!user) return;
-    fetchVotePower(user);
-  }, []);
 
   // Leaving the page closes the menu. On phones the bottom bar stays usable
   // while it is open, so a tap on Feeds or Shorts would otherwise navigate
@@ -214,6 +98,21 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onh
     if (openPath.current !== location.pathname) onclose();
   }, [isVisible, location.pathname, onclose]);
 
+  // Opened with a press (not a hover peek): the keyboard and screen readers go
+  // into it, and back to the button that opened it when it closes.
+  const panelRef = useRef(null);
+  const opened = isVisible && pinned;
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!opened || !panel) return undefined;
+    const opener = document.activeElement;
+    if (!panel.contains(opener)) panel.focus({ preventScroll: true });
+    return () => {
+      const now = document.activeElement;
+      if ((!now || now === document.body || panel.contains(now)) && opener?.isConnected && !panel.contains(opener)) opener.focus({ preventScroll: true });
+    };
+  }, [opened]);
+
   // A dropdown closes on Escape, the same as every other menu people know.
   useEffect(() => {
     if (!isVisible) return undefined;
@@ -223,7 +122,6 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onh
     return () => document.removeEventListener('keydown', onKey);
   }, [isVisible, onclose]);
 
-  const rpcHost = rpcNode.replace(/^https?:\/\//, '').replace(/\/$/, '');
   // The name people chose on their Hive profile, over the handle.
   const fullName = (user && my?.profile?.username === user && my.profile.name) || displayName;
   const initial = String(displayName || '').slice(0, 1).toUpperCase();
@@ -234,70 +132,6 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onh
   // One tile of the control centre (07d): icon 24 in its tone over a 12/500 label.
   const tile = (icon, label, tone) => (<><Icon name={icon} size={24} className={`pn-tile-icon${tone ? ` is-${tone}` : ''}`} /><span className="pn-label">{label}</span></>);
 
-  // The three folders and what is in each, for this account on this screen.
-  const creatorItems = [
-    backlogPending > 0 && { key: 'backlog', to: '/publish-backlog', icon: 'inventory_2', label: t('nav.profile.publishBacklog'), extra: <span className="profilenav-count num">{backlogPending}</span> },
-    !isIncubating && { key: 'stats', to: '/profile?tab=stats', icon: 'monitoring', label: t('nav.profile.analytics') },
-    !isIncubating && { key: 'inbox', to: '/profile?tab=comments', icon: 'forum', label: t('creator.inbox.menu') },
-    // Your votes on 3Speak and what they earned: off the profile's tab bar, so here.
-    !isIncubating && { key: 'curation', to: '/profile?tab=curation', icon: 'thumb_up', label: t('curation.page.title') },
-    // Channel memberships: the same test accounts as members-only uploads for now.
-    !isIncubating && isTestUser(user) && { key: 'memberships', to: '/memberships', icon: 'stars', label: t('memberships.menuEntry') },
-    // Import content: a primary tile of the Create menu now (UploadLinks.jsx).
-    // Closed betas: the same gates as their pages, so no link ends in a 404.
-    !isIncubating && automationsEnabledFor(user) && { key: 'automations', to: '/automations', icon: 'account_tree', label: t('automations.menuEntry') },
-    !isIncubating && narrationEnabledFor(user) && { key: 'narrate', to: '/narrate', icon: 'record_voice_over', label: t('narrate.menuEntry') },
-    !isIncubating && adsEnabledFor(user) && { key: 'advertise', to: '/advertise', icon: 'campaign', label: t('nav.advertise') },
-    isTranslator && { key: 'translate', to: '/translate', icon: 'translate', label: t('translator.title') },
-  ].filter(Boolean);
-  const communityItems = [
-    hasBottomBar && { key: 'groups', to: '/groups', icon: 'groups', label: t('nav.bottom.groups') },
-    hasBottomBar && { key: 'live', to: '/live', icon: 'sensors', label: t('nav.tabs.live') },
-    isPhone && !(chat.warmup && !chat.ready) && { key: 'chat', to: '/chat', icon: 'chat_bubble', label: t('chat.button.label'), extra: chat.ready ? <ChatUnread /> : null },
-    !isIncubating && { key: 'moments', to: '/moments', icon: 'bookmarks', label: t('moments.title') },
-    { key: 'rankings', to: '/leaderboard', icon: 'leaderboard', label: t('app.routes.rankings') },
-    // Also the way back to the challenge once its Home strip is hidden
-    { key: 'challenge', to: '/challenge', icon: 'emoji_events', label: t('challenges.menuEntry') },
-    // Earn: Share & earn, the referral link and, for referrers, invite links.
-    // Listed while Share & earn is on, or when the account has invite links.
-    !isIncubating && (shareEarnOpen || inviteLinkCount > 0) && { key: 'earn', to: '/share-earn', icon: 'payments', label: t('shareEarn.earn.menuEntry') },
-    // Witness votes: an active-key op, so not for accounts that are not on Hive yet.
-    !isIncubating && { key: 'witnesses', to: '/witnesses', icon: 'how_to_vote', label: t('witnesses.menuEntry') },
-  ].filter(Boolean);
-  const helpItems = [
-    { key: 'about', to: '/about', icon: 'info', label: t('nav.aboutLink') },
-    { key: 'faq', to: '/faq', icon: 'help', label: t('nav.faqLink') },
-    // Only where the app can actually be installed. iOS has no install
-    // prompt, so it gets the Share-sheet instructions.
-    hasBottomBar && showInstall && {
-      key: 'install', icon: 'install_mobile', label: t('nav.installApp'),
-      onClick: () => {
-        onclose();
-        if (canInstallPrompt) promptInstall();
-        else if (isIOS) installToast(t('nav.profile.iosInstallToast'), { icon: <Icon name="ios_share" size={18} /> });
-      },
-    },
-  ].filter(Boolean);
-  const helpAfter = (
-    <div className="pn-socials">
-      {/* Brand names, not words to translate; the aria labels say where they go. */}
-      <div className="support-wrap">
-        <a href="https://discord.com/invite/NSFS2VGj83" className="social-link" target="_blank" rel="noopener noreferrer" aria-label={t('nav.profile.onDiscord')}>
-          Discord
-        </a>
-        <a href="https://x.com/3speaktv?utm_source=3speak.tv " className="social-link" target="_blank" rel="noopener noreferrer" aria-label={t('nav.profile.onX')}>
-          X
-        </a>
-        <a href="https://t.me/threespeak?utm_source=3speak.tv" className="social-link" target="_blank" rel="noopener noreferrer" aria-label={t('nav.profile.onTelegram')}>
-          Telegram
-        </a>
-      </div>
-      <div className="rpc-node-line" title={rpcNode}>
-        <span className="rpc-node-dot" aria-hidden="true" />
-        <span className="rpc-node-host">{rpcHost}</span>
-      </div>
-    </div>
-  );
   const listOf = (items) => items.map((it) => it.label).join(', ');
   const folders = [
     creatorItems.length > 0 && { id: 'creator', icon: 'construction', tone: 'accent', title: t('nav.profile.folders.creator'), items: creatorItems, summary: listOf(creatorItems) },
@@ -313,7 +147,7 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onh
     // bottom. Desktop: a card hanging from the avatar.
     // Phones and tablets: the same card as a sheet above the bottom bar.
     <div className={`profilenav-container${isVisible ? ' visible' : ''}${pinned ? '' : ' peek'}${leaving ? ' leaving' : ''}`} onClick={onclose}>
-      <div className="profile-wrap" role="menu" aria-label={t('nav.profile.accountMenu')} onClick={(e) => e.stopPropagation()} {...hoverProps}>
+      <div className="profile-wrap" ref={panelRef} role="dialog" tabIndex={-1} aria-label={t('nav.profile.accountMenu')} onClick={(e) => e.stopPropagation()} {...hoverProps}>
         <div className="pn-grab" aria-hidden="true" />
         <div className="pn-header">
           <Link to="/profile" className="pn-avatar-link" onClick={onclose} aria-label={t('nav.profile.myChannelAria')}>
@@ -340,7 +174,7 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onh
           >
             <Icon name={dark ? 'dark_mode' : 'light_mode'} size={20} />
           </button>
-          <button type="button" className="pn-switch" role="menuitem" aria-label={t('nav.profile.changeAccount')} title={t('nav.profile.changeAccount')} onClick={() => { onclose(); openLoginModal(); }}>
+          <button type="button" className="pn-switch" aria-label={t('nav.profile.changeAccount')} title={t('nav.profile.changeAccount')} onClick={() => { onclose(); openLoginModal(); }}>
             {t('nav.profile.switch')}
           </button>
         </div>
@@ -441,7 +275,7 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onh
               table in the wallet. Its x hides it on this device. */}
           {!isIncubating && ENABLE_SUBS && premium?.premium === false && !proCtaHidden && (
             <div className="pn-pro">
-              <Link to={proPlansPath(user)} className="pn-pro-link" role="menuitem" onClick={onclose}>
+              <Link to={proPlansPath(user)} className="pn-pro-link" onClick={onclose}>
                 <Icon name="rocket_launch" size={20} fill className="pn-pro-icon" />
                 <span className="pn-pro-text">
                   <span className="pn-pro-title">{t('nav.profile.getPro.title')}</span>
@@ -457,29 +291,32 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onh
           {/* Your places, as tiles (07d): Channel, Studio, Wallet / Playlists,
               History, Settings (owner 2026-11-21: Settings in place of Badges). */}
           <div className="pn-tiles">
-            <Link to="/profile" className="pn-tile" role="menuitem" aria-label={t('nav.profile.myChannel')} onClick={onclose}>
+            <Link to="/profile" className="pn-tile" aria-label={t('nav.profile.myChannel')} onClick={onclose}>
               {tile('person', t('nav.profile.tiles.channel'))}
             </Link>
-            <Link to="/draft" className="pn-tile" role="menuitem" onClick={onclose}>
+            <Link to="/draft" className="pn-tile" onClick={onclose}>
               {tile('video_library', t('studio.drafts.title'), 'accent')}
             </Link>
             {!isIncubating && (
-              <button type="button" className="pn-tile" role="menuitem" onClick={() => { handlewallletNavigation(); onclose() }}>
+              <button type="button" className="pn-tile" onClick={() => { handlewallletNavigation(); onclose() }}>
                 {tile('account_balance_wallet', t('common.nav.wallet'))}
               </button>
             )}
-            <Link to="/profile?tab=playlists" className="pn-tile" role="menuitem" onClick={onclose}>
+            <Link to="/profile?tab=playlists" className="pn-tile" onClick={onclose}>
               {tile('playlist_play', t('nav.playlists.label'), 'cyan')}
             </Link>
             {user && (
-              <Link to={`/watched/${user}`} className="pn-tile" role="menuitem" aria-label={t('nav.playlists.watchHistory')} onClick={onclose}>
+              <Link to={`/watched/${user}`} className="pn-tile" aria-label={t('nav.playlists.watchHistory')} onClick={onclose}>
                 {tile('history', t('nav.profile.tiles.history'))}
               </Link>
             )}
-            <button type="button" className="pn-tile" role="menuitem" onClick={() => { setSettingsOpen(true); onclose(); }}>
+            <button type="button" className="pn-tile" onClick={() => { setSettingsOpen(true); onclose(); }}>
               {tile('settings', t('common.nav.settings'), 'accent')}
             </button>
           </div>
+
+          {/* Full or Simple layout (lib/simpleLayout.js): here and in Settings only. */}
+          <LayoutRow className="pn-folder-head pn-layout-row" onOpen={onclose} />
 
           {/* Everything else in three folders that open in place, one at a
               time (owner 2026-11-22, design 6). A closed folder names what is
@@ -502,11 +339,11 @@ function ProfileNav({ isVisible, pinned = true, leaving = false, hoverProps, onh
                 <div className="pn-folder-body" id={`pn-folder-${f.id}`}>
                   <div className="pn-folder-items">
                     {f.items.map((it) => (it.to ? (
-                      <Link key={it.key} to={it.to} className="pn-item" role="menuitem" onClick={onclose}>
+                      <Link key={it.key} to={it.to} className="pn-item" onClick={onclose}>
                         {row(it.icon, it.label, it.extra)}
                       </Link>
                     ) : (
-                      <button key={it.key} type="button" className="pn-item" role="menuitem" onClick={it.onClick}>
+                      <button key={it.key} type="button" className="pn-item" onClick={it.onClick}>
                         {row(it.icon, it.label, it.extra)}
                       </button>
                     )))}

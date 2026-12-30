@@ -38,6 +38,16 @@
   margin-top: 8px;
 }
 
+// A picture and the line that describes it.
+.comment-image-described {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.comment-image-alt.v2-input { flex: 1; min-width: 0; height: 40px; font-size: 14px; }
+
 .comment-image-preview {
   position: relative;
   width: 56px;

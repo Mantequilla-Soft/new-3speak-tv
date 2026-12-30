@@ -22,7 +22,10 @@ import { readAppVersion } from "./utils/appVersion";
 import { captureReferralFromUrl } from "./utils/referral";
 import AnnouncementModal from "./components/Announcement/AnnouncementModal";
 import EmbedCodeHost from "./components/Embed/EmbedCodeModal";
+import PageAnnouncer, { SkipLink } from "./components/PageAnnouncer/PageAnnouncer";
 import ProfileNav from "./components/nav/ProfileNav";
+import { useSimpleLayout, useSimpleUi } from "./lib/simpleLayout";
+import { LayoutDialog } from "./components/Simple/LayoutChoice";
 // Legacy studio is retired: /studio routes now redirect to /embed-studio
 // (the embed-studio uploader in non-short mode is the only video upload flow).
 // import StudioPage from "./components/legacy-studio/StudioPage";
@@ -222,6 +225,7 @@ const EditorModal = lazy(() => import("./components/modal/EditorModal"));
 const LandscapeEditorUpsell = lazy(() => import("./components/ProUpsell/LandscapeEditorUpsell"));
 const ChangelogModal = lazy(() => import("./components/Changelog/ChangelogModal"));
 const PointsIntro = lazy(() => import("./components/PointsIntro/PointsIntro"));
+const SimpleMenu = lazy(() => import("./components/Simple/SimpleMenu"));
 const AskBot = lazy(() => import("./components/AskBot/AskBot"));
 const GraduationPrompt = lazy(() => import("./components/Incubation/GraduationPrompt"));
 const BacklogPrompt = lazy(() => import("./components/Incubation/BacklogPrompt"));
@@ -409,6 +413,8 @@ function App() {
   }, []);
 
   const hideNavOnMobile = isShorts && isMobile;
+  const simple = useSimpleLayout();
+  const simpleMenuOpen = useSimpleUi((s) => s.menuOpen);
   // Pages that draw edge to edge under the bar instead of in the 1280 column.
   const isBleedRoute = isShorts || /^\/(galaxy|egress-stream)(\/|$)/.test(location.pathname);
 
@@ -870,6 +876,8 @@ function App() {
       <GlobalReviewModal />
       <ReviewFab />
       <ShortsPreloader />
+      <SkipLink />
+      <PageAnnouncer />
       {!hideNavOnMobile && (
         <Nav toggleProfileNav={toggleProfileNav} profileMenuHover={profileMenu.hoverProps} globalClose={globalCloseRender} setGlobalClose={setGlobalCloseRender} openLoginModal={openLoginModal} />
       )}
@@ -879,7 +887,7 @@ function App() {
             top bar's tabs and the bottom bar. large-container and
             sidebar-fully-hidden stay only because other stylesheets select on
             them. Full-bleed routes drop the column (is-bleed). */}
-        <div className={`container large-container sidebar-fully-hidden${isBleedRoute ? " is-bleed" : ""}${hideNavOnMobile ? " shorts-mobile-container" : ""}`}>
+        <main id="content" tabIndex={-1} className={`container large-container sidebar-fully-hidden${isBleedRoute ? " is-bleed" : ""}${hideNavOnMobile ? " shorts-mobile-container" : ""}`}>
           <ScrollToTop />
           {/* A creator blocked from uploading: popup once, banner while it lasts.
               No banner over the full-screen mobile shorts player. */}
@@ -1052,8 +1060,11 @@ function App() {
           </RouteErrorBoundary>
           </Suspense>
           <OpenPodModalMounter />
-        </div>
-        {!hideNavOnMobile && (
+        </main>
+        {/* The simple layout has one menu for everything; the full one its account menu. */}
+        {simple && <MountWhenOpened when={simpleMenuOpen} name="simple menu"><SimpleMenu openLoginModal={openLoginModal} /></MountWhenOpened>}
+        <LayoutDialog />
+        {!hideNavOnMobile && !simple && (
           <ProfileNav isVisible={profileMenu.rendered} pinned={profileMenu.open} leaving={profileMenu.leaving} hoverProps={profileMenu.hoverProps} onhold={profileMenu.hold} onclose={profileMenu.close} openLoginModal={openLoginModal} />
         )}
         <MountWhenOpened when={miniPlayerOn} name="mini player"><MiniPlayer /></MountWhenOpened>

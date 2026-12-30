@@ -1,3 +1,4 @@
+import { pressable } from '../../lib/pressable';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SendBoostDialog, useStreamContext } from '@snapie/hangouts-react';
@@ -44,7 +45,7 @@ export default function StreamBoostButton({ variant = 'button' }) {
   return (
     <>
       {variant === 'rail' ? (
-        <div className="actionItem" onClick={() => setOpen(true)}>
+        <div className="actionItem" {...pressable(() => setOpen(true))} aria-haspopup="dialog">
           <div className="actionButton"><Icon name="rocket_launch" size={24} /></div>
           <span className="actionLabel">{label}</span>
         </div>

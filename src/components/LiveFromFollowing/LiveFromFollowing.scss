@@ -18,7 +18,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--accent);
+    background: var(--accent-fill);
   }
 
   .lff-chip {
@@ -33,7 +33,7 @@
     flex: none;
     padding: 0 6px;
     border-radius: var(--r-sm);
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--on-accent);
     font-size: 10px;
     font-weight: 800;

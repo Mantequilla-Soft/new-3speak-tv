@@ -469,7 +469,7 @@ $chat-sidebar: 360px;
     // Image-only messages: drop the bubble chrome so the image stands alone.
     &.image-only { background: transparent; padding: 0; }
   }
-  &.mine .chat-msg-bubble { background: var(--accent); color: var(--on-accent); }
+  &.mine .chat-msg-bubble { background: var(--accent-fill); color: var(--on-accent); }
   &.mine .chat-msg-bubble.image-only { background: transparent; }
 
   .chat-msg-image {
@@ -629,12 +629,12 @@ $chat-sidebar: 360px;
   height: 44px;
   border: 0;
   border-radius: v2.radius-for(44);
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
   cursor: pointer;
   flex: none;
   transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
-  &:hover:not(:disabled) { background: var(--accent-hover); }
+  &:hover:not(:disabled) { background: var(--accent-fill-hover); }
   &:active:not(:disabled) { transform: scale(.98); }
   &:disabled { opacity: .45; cursor: not-allowed; }
 }
@@ -868,7 +868,7 @@ $chat-sidebar: 360px;
     padding: 0;
     border: 0;
     cursor: pointer;
-    &:hover .chat-linkcard-play { background: var(--accent); color: var(--on-accent); }
+    &:hover .chat-linkcard-play { background: var(--accent-fill); color: var(--on-accent); }
   }
   .chat-linkcard-body {
     cursor: pointer;

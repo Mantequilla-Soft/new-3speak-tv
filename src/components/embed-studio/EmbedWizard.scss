@@ -52,7 +52,7 @@
       width: 4px;
       height: 22px;
       border-radius: 2px;
-      background: var(--accent);
+      background: var(--accent-fill);
     }
   }
   &.is-cyan .wizard-head__title::before { background: var(--cyan); }

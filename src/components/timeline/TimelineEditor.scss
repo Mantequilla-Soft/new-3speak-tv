@@ -162,7 +162,7 @@
     background: var(--muted);
   }
   &:hover::after,
-  &:focus-visible::after { background: var(--accent); }
+  &:focus-visible::after { background: var(--accent-fill); }
   &:focus-visible { outline: none; }
 }
 
@@ -234,7 +234,7 @@
     opacity: 0.4;
   }
   &:hover::after,
-  &:focus-visible::after { opacity: 1; background: var(--accent); }
+  &:focus-visible::after { opacity: 1; background: var(--accent-fill); }
   &:focus-visible { outline: none; }
 }
 .tle-mark.is-selected .tle-mark__end::after { opacity: 0.8; }
@@ -245,7 +245,7 @@
   bottom: 0;
   width: 2px;
   margin-left: -1px;
-  background: var(--accent);
+  background: var(--accent-fill);
   pointer-events: none;
   z-index: 4;
 
@@ -257,7 +257,7 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: var(--accent);
+    background: var(--accent-fill);
   }
 }
 .tle-track.is-playing .tle-playhead { transition: left 0.25s linear; }

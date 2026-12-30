@@ -45,7 +45,7 @@
     min-height: 32px;
     margin-bottom: 10px;
 
-    h3 {
+    h2 {
       margin: 0;
       @include v2.text(title);
       color: var(--text);

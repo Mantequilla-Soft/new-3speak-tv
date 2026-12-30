@@ -78,7 +78,7 @@ export function ProfileLiveNow({ user }) {
   if (!live.length) return null;
   return (
     <div className="profile-streams profile-streams--now">
-      <h3 className="profile-streams__heading">{t('profile.streams.liveNow')}</h3>
+      <h2 className="profile-streams__heading">{t('profile.streams.liveNow')}</h2>
       <RoomCards rooms={live} />
     </div>
   );
@@ -120,18 +120,18 @@ export default function ProfileStreams({ user, getViewCount, sort = 'newest' }) 
     <div className="profile-streams">
       {liveRooms.length > 0 && (
         <>
-          <h3 className="profile-streams__heading">
+          <h2 className="profile-streams__heading">
             {liveRooms.some((r) => r.live) ? t('profile.streams.liveNow') : t('profile.streams.upcoming')}
-          </h3>
+          </h2>
           <RoomCards rooms={liveRooms} />
         </>
       )}
 
       {vods.length > 0 && (
         <>
-          <h3 className="profile-streams__heading">
+          <h2 className="profile-streams__heading">
             <StatusPill tone="muted">{t('profile.streams.past')}</StatusPill>
-          </h3>
+          </h2>
           <Card3 videos={vods} getViewCount={getViewCount} hideAuthor />
         </>
       )}

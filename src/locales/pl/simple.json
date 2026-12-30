@@ -1,0 +1,33 @@
+{
+  "layout": {
+    "title": "Układ",
+    "question": "Który układ wolisz?",
+    "hint": "Możesz wrócić w każdej chwili, w menu lub w Ustawieniach.",
+    "full": "Pełny",
+    "fullSub": "Wszystko na jednej stronie, jak zwykle.",
+    "simple": "Prosty",
+    "simpleSub": "Mniej rzeczy na stronie, większy tekst i nic nie rusza się samo. Cała reszta jest w menu."
+  },
+  "options": "Filtr i opcje",
+  "on": "Wł.",
+  "off": "Wył.",
+  "menu": {
+    "title": "Menu",
+    "content": "Treści",
+    "account": "Konto",
+    "unread": "Nowe: {{count}}",
+    "watch": "Oglądaj",
+    "mine": "Twoje",
+    "help": "Ustawienia i pomoc",
+    "stories": "Relacje",
+    "updates": "Nowości dla ciebie",
+    "activity": "Ostatnia aktywność",
+    "figures": "Dane konta"
+  },
+  "watch": {
+    "about": "O tym filmie",
+    "summary": "Podsumowanie",
+    "comments": "Komentarze"
+  },
+  "skip": "Przejdź do treści"
+}

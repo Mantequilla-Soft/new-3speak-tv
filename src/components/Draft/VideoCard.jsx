@@ -106,7 +106,7 @@ const VideoCard = ({ video, onEdit, onStats, views = null }) => {
       </div>
 
       <div className="studio-row__main">
-        <h3 className="studio-row__title" title={video.title || ''}>{video.title || ""}</h3>
+        <h2 className="studio-row__title" title={video.title || ''}>{video.title || ""}</h2>
         <div className="studio-row__meta">
           {when}
           {when && length && ' · '}

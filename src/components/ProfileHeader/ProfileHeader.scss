@@ -115,7 +115,7 @@
       margin: 0;
       padding: 4px;
       border-radius: 50%;
-      background: var(--accent);
+      background: var(--accent-fill);
       color: var(--on-accent);
       box-shadow: 0 0 0 3px var(--bg);
       line-height: 1;
@@ -135,7 +135,7 @@
       cursor: pointer;
       transition: background var(--t-fast) var(--ease);
 
-      &:hover, &:focus-visible { background: var(--accent); }
+      &:hover, &:focus-visible { background: var(--accent-fill); }
       &:hover .avatar-edit-overlay,
       &:focus-visible .avatar-edit-overlay { opacity: 1; }
     }
@@ -169,7 +169,7 @@
     align-items: center;
     gap: 8px;
 
-    h2 {
+    h1 {
       margin: 0;
       font-size: 48px;
       font-weight: 900;

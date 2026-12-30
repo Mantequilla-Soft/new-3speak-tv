@@ -82,7 +82,7 @@
   &:hover { border-color: color-mix(in srgb, var(--text) 25%, transparent); color: var(--text); }
 
   &.is-on {
-    background: var(--accent);
+    background: var(--accent-fill);
     border-color: var(--accent);
     color: var(--on-accent);
   }

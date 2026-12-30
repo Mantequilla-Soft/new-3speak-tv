@@ -56,6 +56,9 @@ export const useAppStore = create(
       // wide). Not used in large-card mode, which keeps 2.
       spotlightSize: 'small',
       setSpotlightSize: (val) => a[0]({ spotlightSize: val }),
+      // 'full' (the usual pages) or 'simple' (lib/simpleLayout.js).
+      layout: 'full',
+      setLayout: (layout) => a[0]({ layout: layout === 'simple' ? 'simple' : 'full' }),
       // Hover/scroll video previews on cards (default on).
       previewEnabled: true,
       setPreviewEnabled: (val) => a[0]({ previewEnabled: typeof val === 'function' ? val(a[1]().previewEnabled) : val }),
@@ -193,6 +196,7 @@ export const useAppStore = create(
         showNsfw: state.showNsfw,
         searchHideSensitive: state.searchHideSensitive,
         searchKidsSafe: state.searchKidsSafe,
+        layout: state.layout,
         homeCardSize: state.homeCardSize,
         spotlightSize: state.spotlightSize,
         previewEnabled: state.previewEnabled,
@@ -220,3 +224,13 @@ export const useAppStore = create(
 // starts (lib/lastPage resumeOnStart), and by then this no longer counts as a
 // first visit (the app-version marker is written on the first load).
 if (FIRST_VISIT) useAppStore.setState({ resumeLastPage: true });
+
+// The layout is on <html> before the first paint and follows the store
+// (lib/simpleLayout.js, styles/simple-layout.scss).
+const reflectLayout = (layout) => {
+  if (typeof document === 'undefined') return;
+  if (layout === 'simple') document.documentElement.setAttribute('data-layout', 'simple');
+  else document.documentElement.removeAttribute('data-layout');
+};
+reflectLayout(useAppStore.getState().layout);
+useAppStore.subscribe((s, prev) => { if (s.layout !== prev.layout) reflectLayout(s.layout); });

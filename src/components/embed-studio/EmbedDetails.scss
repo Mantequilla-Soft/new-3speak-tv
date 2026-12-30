@@ -514,7 +514,7 @@
     transition: transform var(--t-base) var(--ease), background var(--t-base) var(--ease);
   }
   input:checked + .toggle-track {
-    background: var(--accent);
+    background: var(--accent-fill);
     box-shadow: none;
     .toggle-thumb { transform: translateX(18px); background: var(--on-accent); }
   }
