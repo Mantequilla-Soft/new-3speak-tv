@@ -88,7 +88,7 @@
   "readAloudAlert": "@{name}: {message}",
   "readAloudSpeech": "{name} zegt: {message}",
   "readAloudToggle": "Met punten betaalde berichten voorlezen",
-  "readAloudHint": "Voorgelezen zoals een boost, ongeacht het minimum. Vereist 'Boosts voorlezen'.",
+  "readAloudHint": "Jij en je kijkers horen ze, ongeacht het boostminimum.",
   "readAloudLocalOnly": "Alleen op dit apparaat bewaard: deze server slaat de instelling nog niet op, dus kijkers kunnen nog steeds voorleesberichten kopen.",
   "buyMinutes": "+{minutes} min voor {points} punten",
   "buyMinutesBusy": "Tijd toevoegen…",

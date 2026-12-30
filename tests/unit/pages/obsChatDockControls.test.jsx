@@ -7,12 +7,14 @@ import { act, render, screen, fireEvent, waitFor } from '@testing-library/react'
 
 const API = 'https://live.example'
 const roomInfo = vi.hoisted(() => ({ metadata: '' }))
+const data = vi.hoisted(() => ({ handlers: new Map() }))
 const META = JSON.stringify({ boost: { enabled: true, minBoostUsd: 1, creatorPayoutAccount: 'badadib' } })
 
 vi.mock('@livekit/components-react', () => ({
   LiveKitRoom: ({ children }) => <div data-testid="lk-room">{children}</div>,
   useParticipants: () => [],
   useRoomInfo: () => ({ metadata: roomInfo.metadata }),
+  useDataChannel: (topic, handler) => { data.handlers.set(topic, handler) },
 }))
 // Like the SDK's useChat: messages live in the mounted component only.
 const chat = vi.hoisted(() => ({ listeners: new Set(), boostListeners: new Set() }))
@@ -22,6 +24,7 @@ vi.mock('@snapie/hangouts-react', async () => {
   // The GPU relay's hook and text helpers are the SDK's own (plain modules),
   // so the dock talks to the mocked server below like it does to the real one.
   const relayLib = await vi.importActual('@snapie/hangouts-react/dist/lib/gpuRelay.js')
+  const { readReadAloudPacket } = await vi.importActual('@snapie/hangouts-react/dist/lib/dataTrust.js')
   const { useGpuRelay } = await vi.importActual('@snapie/hangouts-react/dist/hooks/useGpuRelay.js')
   return {
     useChat: () => {
@@ -48,6 +51,7 @@ vi.mock('@snapie/hangouts-react', async () => {
     StudioLivePanel: (props) => { seen.live.push(props); return <div data-testid="live-panel" /> },
     BoostSettingsPanel: (props) => { seen.boost.push(props); return <div data-testid="boost-panel" /> },
     useGpuRelay,
+    readReadAloudPacket,
     describeGpuRelay: relayLib.describeGpuRelay,
     fillGpuRelayLabel: relayLib.fillGpuRelayLabel,
   }
@@ -127,6 +131,19 @@ describe('OBS dock controls', () => {
     expect(lines.map((l) => l.querySelector('.obs-chat__text').textContent)).toEqual(['before', 'Omg awesome!', 'after', 'Test yooo'])
     expect(screen.getByText('0.75 HBD')).toBeVisible()
     expect(screen.getByText('2,500 points')).toBeVisible()
+  })
+
+  it('shows a message bought to be read aloud, once, and only from the server', async () => {
+    const { container } = await renderDock('?key=k1&dock=1&control=badadib.secret')
+    await screen.findByRole('tab', { name: 'Boosts' })
+    const packet = (id, message) => new TextEncoder().encode(JSON.stringify({ type: 'readaloud', id, sender: 'badadib', message, timestamp: Date.now() }))
+    const send = (payload, from) => act(() => { data.handlers.get('boost')({ payload, from }) })
+    send(packet('ra-1', 'Read this out loud'), undefined)
+    send(packet('ra-1', 'Read this out loud'), undefined)
+    send(packet('ra-2', 'Not paid for'), { identity: 'badadib' })
+    expect(screen.getByText('Read this out loud')).toBeVisible()
+    expect(container.querySelectorAll('.obs-chat__msg--readaloud')).toHaveLength(1)
+    expect(screen.queryByText('Not paid for')).not.toBeInTheDocument()
   })
 
   it('keeps the messages, and those that arrive while another tab is open', async () => {

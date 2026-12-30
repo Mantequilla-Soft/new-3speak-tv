@@ -88,7 +88,7 @@
   "readAloudAlert": "@{name}: {message}",
   "readAloudSpeech": "{name} mówi: {message}",
   "readAloudToggle": "Czytaj na głos wiadomości opłacone punktami",
-  "readAloudHint": "Czytane jak boost, niezależnie od minimum. Wymaga opcji „Czytaj boosty na głos”.",
+  "readAloudHint": "Słyszysz je ty i twoi widzowie, niezależnie od minimum boosta.",
   "readAloudLocalOnly": "Zapisane tylko na tym urządzeniu: ten serwer nie przechowuje jeszcze tego ustawienia, więc widzowie nadal mogą kupować wiadomości na głos.",
   "buyMinutes": "+{minutes} min za {points} pkt",
   "buyMinutesBusy": "Dodawanie czasu…",

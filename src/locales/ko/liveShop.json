@@ -88,7 +88,7 @@
   "readAloudAlert": "@{name}: {message}",
   "readAloudSpeech": "{name}님의 말: {message}",
   "readAloudToggle": "포인트로 산 메시지 읽어 주기",
-  "readAloudHint": "최소 금액과 상관없이 부스트처럼 읽어 줘요. \"부스트 읽어 주기\"가 켜져 있어야 해요.",
+  "readAloudHint": "부스트 최소 금액과 상관없이 나와 시청자 모두에게 들려요.",
   "readAloudLocalOnly": "이 기기에만 저장돼요. 이 서버는 아직 설정을 저장하지 않아서 시청자는 계속 읽어 주는 메시지를 살 수 있어요.",
   "buyMinutes": "{points} 포인트로 +{minutes}분",
   "buyMinutesBusy": "시간 추가 중…",

@@ -88,7 +88,7 @@
   "readAloudAlert": "@{name}: {message}",
   "readAloudSpeech": "Sabi ni {name}: {message}",
   "readAloudToggle": "Mga message na binayaran ng points, babasahin nang malakas",
-  "readAloudHint": "Binabasa tulad ng boost, kahit ano ang minimum. Kailangan ang \"Basahin nang malakas ang boosts\".",
+  "readAloudHint": "Maririnig ninyo ito ng mga nanonood sa iyo, kahit ano ang minimum ng boost.",
   "readAloudLocalOnly": "Sa device na ito lang naka-save: hindi pa sine-save ng server na ito ang setting, kaya puwede pa ring bumili ang mga manonood ng message na babasahin nang malakas.",
   "buyMinutes": "+{minutes} min sa {points} points",
   "buyMinutesBusy": "Nagdadagdag ng oras…",

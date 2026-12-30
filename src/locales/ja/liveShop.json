@@ -88,7 +88,7 @@
   "readAloudAlert": "@{name}: {message}",
   "readAloudSpeech": "{name} さん: {message}",
   "readAloudToggle": "ポイントで支払われたメッセージを読み上げる",
-  "readAloudHint": "最低額に関係なく、ブーストと同じように読み上げます。「ブーストを読み上げる」がオンである必要があります。",
+  "readAloudHint": "ブーストの最低額に関係なく、あなたと視聴者の両方に聞こえます。",
   "readAloudLocalOnly": "この端末だけに保存されます。サーバーはまだこの設定を保存しないため、視聴者は引き続き読み上げメッセージを購入できます。",
   "buyMinutes": "{points} ポイントで +{minutes} 分",
   "buyMinutesBusy": "時間を追加中…",

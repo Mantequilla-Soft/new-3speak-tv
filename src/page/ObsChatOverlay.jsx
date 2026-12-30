@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { LiveKitRoom, useParticipants, useRoomInfo } from "@livekit/components-react";
-import { useChat, useBoosts, resolveStreamCap, BoostAlerts, HangoutsProvider, StudioLivePanel, BoostSettingsPanel, useGpuRelay } from "@snapie/hangouts-react";
+import { LiveKitRoom, useDataChannel, useParticipants, useRoomInfo } from "@livekit/components-react";
+import { useChat, useBoosts, resolveStreamCap, BoostAlerts, HangoutsProvider, StudioLivePanel, BoostSettingsPanel, useGpuRelay, readReadAloudPacket } from "@snapie/hangouts-react";
 import { useShopLabels } from "../components/openpods/shopLabels";
 import GpuRelayBox from "../components/openpods/GpuRelayBox";
 import "@snapie/hangouts-react/src/styles/hangouts.css";
@@ -295,6 +295,32 @@ function BoostLine({ boost, fade }) {
   );
 }
 
+/** The read-aloud messages viewers bought with points since the dock opened. */
+function useBoughtMessages() {
+  const [bought, setBought] = useState([]);
+  // Only the server's word counts (the SDK checks the sender).
+  useDataChannel("boost", ({ payload, from }) => {
+    const event = readReadAloudPacket(payload, from);
+    if (event) setBought((list) => (list.some((e) => e.id === event.id) ? list : [...list, event].slice(-100)));
+  });
+  return bought;
+}
+
+/** A bought read-aloud message among the chat messages. */
+function ReadAloudLine({ event, fade }) {
+  const { fading, gone } = useFade(fade);
+  if (gone) return null;
+  return (
+    <li className={`obs-chat__msg obs-chat__msg--readaloud${fading ? " is-fading" : ""}`}>
+      <Icon name="record_voice_over" size={20} className="obs-chat__readaloud-icon" />
+      <span className="obs-chat__body">
+        <span className="obs-chat__name">{event.sender}</span>
+        <span className="obs-chat__text">{event.message}</span>
+      </span>
+    </li>
+  );
+}
+
 /** 75 s -> "1:15", 3725 s -> "1:02:05". */
 function clock(ms) {
   const s = Math.max(0, Math.floor(ms / 1000));
@@ -448,12 +474,14 @@ function ChatFeed({ fade, max, dock }) {
   const { t } = useTranslation();
   const { messages } = useChat();
   const { boosts } = useBoosts();
-  // Messages and boosts in the order they got here. Not by their own times:
+  const bought = useBoughtMessages();
+  // Messages, boosts and bought messages in the order they got here. Not by their own times:
   // those come from the sender's clock and from Hive.
   const [arrival] = useState(() => new Map());
   const lines = [
     ...messages.map((msg) => ({ id: `chat-${msg.id}`, msg })),
     ...boosts.map((boost) => ({ id: `boost-${boost.id}`, boost })),
+    ...bought.map((event) => ({ id: event.id, event })),
   ];
   lines.forEach(({ id }) => { if (!arrival.has(id)) arrival.set(id, arrival.size); });
   lines.sort((a, b) => arrival.get(a.id) - arrival.get(b.id));
@@ -462,9 +490,11 @@ function ChatFeed({ fade, max, dock }) {
   }
   const list = (
     <ul className="obs-chat__list">
-      {lines.slice(-max).map(({ id, msg, boost }) => (boost
-        ? <BoostLine key={id} boost={boost} fade={fade} />
-        : <ChatLine key={id} msg={msg} fade={fade} />))}
+      {lines.slice(-max).map(({ id, msg, boost, event }) => {
+        if (boost) return <BoostLine key={id} boost={boost} fade={fade} />;
+        if (event) return <ReadAloudLine key={id} event={event} fade={fade} />;
+        return <ChatLine key={id} msg={msg} fade={fade} />;
+      })}
     </ul>
   );
   return dock ? <DockScroll newest={lines[lines.length - 1].id}>{list}</DockScroll> : list;
@@ -639,6 +669,7 @@ export default function ObsChatOverlay() {
         {opts.alerts && (
           <BoostAlerts
             speechTemplate={t("live.boost.alertSpeech")}
+            readAloudTemplate={t("liveShop.readAloudSpeech")}
             speechLang={i18n.resolvedLanguage || i18n.language}
           />
         )}

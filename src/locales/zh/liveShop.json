@@ -88,7 +88,7 @@
   "readAloudAlert": "@{name}：{message}",
   "readAloudSpeech": "{name} 说：{message}",
   "readAloudToggle": "朗读用积分购买的消息",
-  "readAloudHint": "不论最低金额多少，都像助力一样朗读。需要开启“朗读助力”。",
+  "readAloudHint": "不论助力最低金额多少，你和观众都能听到。",
   "readAloudLocalOnly": "只保存在此设备上：这个服务器暂时不保存该设置，所以观众仍然可以购买朗读消息。",
   "buyMinutes": "+{minutes} 分钟，{points} 积分",
   "buyMinutesBusy": "正在增加时间…",

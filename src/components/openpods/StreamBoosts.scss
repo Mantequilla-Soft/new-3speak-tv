@@ -1,0 +1,10 @@
+/* Messages bought to be read aloud, over a live stream: top right,
+   away from the boost cards (WatchStream.scss puts those bottom left, or under
+   the back button on phones). */
+.stream-readaloud {
+  position: absolute;
+  z-index: 8;
+  top: 60px;
+  right: 12px;
+  width: min(320px, calc(100% - 24px));
+}

@@ -87,6 +87,9 @@
 // A boost among the messages: a red edge and the amount in bold.
 .obs-chat .obs-chat__msg--boost { border: 2px solid var(--accent); }
 .obs-chat__boost-icon { flex: none; color: var(--accent); }
+// A message a viewer paid points to have read aloud.
+.obs-chat .obs-chat__msg--readaloud { border: 2px solid var(--cyan); }
+.obs-chat__readaloud-icon { flex: none; color: var(--cyan); }
 .obs-chat__boost-amount { margin-right: .4em; }
 
 // OBS Custom Browser Dock: read by the streamer, never on the video.

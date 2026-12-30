@@ -3,7 +3,7 @@ import { useEffect, useState, useRef, useCallback, useMemo } from 'react';
 import { useParams, useNavigate, Navigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import {
-  HangoutsProvider, StandaloneWatch, StreamVideo, StreamViewerCount, StreamQualityControl, ChatPanel, CollabRequest, useChat, useBoostStore, useRoomBoost, BoostOverlay,
+  HangoutsProvider, StandaloneWatch, StreamVideo, StreamViewerCount, StreamQualityControl, ChatPanel, CollabRequest, useChat, useBoostStore, useRoomBoost,
 } from '@snapie/hangouts-react';
 import '@snapie/hangouts-react/src/styles/hangouts.css';
 import StreamBoostButton from '../components/openpods/StreamBoostButton';
@@ -16,6 +16,7 @@ import CroppableStreamVideo from '../components/openpods/CroppableStreamVideo';
 import LiveAdLayer from '../components/openpods/LiveAdLayer';
 import StreamFullscreenButton from '../components/openpods/StreamFullscreenButton';
 import StreamWatermark from '../components/openpods/StreamWatermark';
+import StreamBoosts from '../components/openpods/StreamBoosts';
 import StreamSignInButton from '../components/openpods/StreamSignInButton';
 import StreamBoostGoalBar from '../components/openpods/StreamBoostGoalBar';
 import StreamVolumeControl, { useStreamVolume } from '../components/openpods/StreamVolume';
@@ -516,9 +517,7 @@ export default function WatchStream() {
                     {/* Free host streaming from OBS: draw the 3Speak mark the
                         browser studio would have burned in. Follows the crop. */}
                     <StreamWatermark show={showWatermark} />
-                    {/* A browser studio draws boosts into its picture; a stream straight
-                        from OBS has no studio, so the page shows them. */}
-                    {room.headless && <BoostOverlay />}
+                    <StreamBoosts headless={!!room.headless} host={host} viewer={hangoutsUser} volume={vol.volume} muted={prerollHold || rewind.active || vol.muted} />
                     <LiveCaptionsOverlay show={captionsOn && !controlsHidden} />
                     <StreamRewindPlayer rewind={rewind} />
                     {/* Ticker + drawn banner. The ticker runs along the top edge, over the back button / quality row. */}
@@ -716,9 +715,7 @@ export default function WatchStream() {
               <div className="ws-player">
                 <StreamVideo showLiveBadge={false} boostLabels={boostLabels} battleLabels={battleLabels} />
                 <StreamWatermark show={showWatermark} />
-                {/* A browser studio draws boosts into its picture; a stream straight
-                    from OBS has no studio, so the page shows them. */}
-                {room.headless && <BoostOverlay />}
+                <StreamBoosts headless={!!room.headless} host={host} viewer={hangoutsUser} volume={vol.volume} muted={prerollHold || rewind.active || vol.muted} />
                 <StreamVolumeControl volume={vol.volume} muted={vol.muted} onVolume={vol.setVolume} onToggleMute={vol.toggleMute} />
                 <LiveCaptionsOverlay show={captionsOn} />
                 <StreamRewindPlayer rewind={rewind} />

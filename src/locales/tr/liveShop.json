@@ -88,7 +88,7 @@
   "readAloudAlert": "@{name}: {message}",
   "readAloudSpeech": "{name} diyor ki: {message}",
   "readAloudToggle": "Puanla ödenen mesajları sesli oku",
-  "readAloudHint": "Alt sınır ne olursa olsun bir boost gibi okunur. \"Boost'ları sesli oku\" açık olmalı.",
+  "readAloudHint": "Boost alt sınırı ne olursa olsun, bunları sen ve izleyicilerin duyar.",
   "readAloudLocalOnly": "Yalnızca bu cihazda tutuluyor: bu sunucu ayarı henüz saklamıyor, bu yüzden izleyiciler hâlâ sesli okunan mesaj satın alabilir.",
   "buyMinutes": "{points} puana +{minutes} dk",
   "buyMinutesBusy": "Süre ekleniyor…",
