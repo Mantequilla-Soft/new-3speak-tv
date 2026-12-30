@@ -174,10 +174,12 @@
       "resetFailed": "Dein Stream-Secret konnte nicht zurückgesetzt werden."
     },
     "chatBox": {
-      "title": "Dein Chat in OBS",
+      "title": "Steuere deinen 3Speak-Stream über ein OBS-Dock",
       "desc": "als benutzerdefiniertes Browser-Dock hinzufügen: Chat, Umfragen, Vorhersagen, Raids und Boost-Einstellungen. Halte den Link privat.",
       "copy": "Chat-URL kopieren",
       "copied": "Chat-URL kopiert",
+      "copyOverlay": "Overlay-URL kopieren",
+      "overlayCopied": "Overlay-URL kopiert",
       "resetTitle": "Dock-Link zurücksetzen?",
       "resetConfirm": "Docks mit dem alten Link können sofort keine Umfragen, Raids und Boost-Einstellungen mehr steuern; ihr Chat läuft weiter. Füge danach den neuen Link in OBS ein.",
       "resetButton": "Link zurücksetzen",
@@ -212,9 +214,9 @@
       "audio": "48-kHz-Audio",
       "bframes": "Keine B-Frames",
       "chatTitle": "Den Chat in OBS sehen",
-      "chatCopy": "Klicke oben auf dieser Seite unter „Dein Chat in OBS“ auf „Chat-URL kopieren“. Es ist ein Link für alle deine Streams.",
+      "chatCopy": "Klicke oben auf dieser Seite unter „Steuere deinen 3Speak-Stream über ein OBS-Dock“ auf „Chat-URL kopieren“. Es ist ein Link für alle deine Streams.",
       "chat2": "Öffne in OBS das Menü \"Docks\" und wähle \"Custom Browser Docks\". Gib einen Namen wie \"3Speak Chat\" ein, füge die URL ein und klicke auf \"Apply\". Neue Nachrichten erscheinen in diesem Fenster, solange du live bist. Zuschauer sehen es nie.",
-      "chat3": "Zuschauer sehen den Chat bereits neben deinem Stream, du musst ihn also nicht ins Video einbauen. Nur wenn du den Stream auch anderswo teilst: Füge dieselbe URL als \"Browser\"-Quelle hinzu und entferne \"&dock=1\" am Ende. Dann schweben die Nachrichten über dem Video und blenden nach 30 Sekunden aus.",
+      "chat3": "Zuschauer sehen den Chat bereits neben deinem Stream, du musst ihn also nicht ins Video einbauen. Nur wenn du den Stream auch anderswo teilst: Klicke oben auf dieser Seite auf \"Overlay-URL kopieren\" und füge die URL als \"Browser\"-Quelle hinzu. Dann schweben die Nachrichten über dem Video und blenden nach 30 Sekunden aus.",
       "chatOptions": "Optional, ans Ende der URL anhängen: &max=10 zeigt weniger Zeilen, &size=18 macht die Schrift größer, &fade=0 lässt Nachrichten im Video stehen.",
       "limitsFree": "Kostenlose Streams enden nach 30 Minuten und zeigen ein 3Speak-Wasserzeichen. Mit 3Speak Pro kannst du 4 Stunden ohne Wasserzeichen streamen.",
       "limitsPro": "Mit 3Speak Pro laufen deine Streams bis zu 4 Stunden und ohne Wasserzeichen."

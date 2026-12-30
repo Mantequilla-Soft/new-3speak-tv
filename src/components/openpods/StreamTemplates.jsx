@@ -187,7 +187,8 @@ function SecretBox({ token }) {
 /**
  * The user's chat URL for OBS: one link for all their streams (the server
  * finds whichever room they are live in), meant as a Custom Browser Dock. See
- * page/ObsChatOverlay; without dock=1 the same page is an overlay for the video.
+ * page/ObsChatOverlay; without dock=1 the same page is an overlay for the video
+ * ("Copy overlay URL").
  *
  * The dock link also carries the dock key (`control`), which lets the dock run
  * polls, predictions, raids and the boost settings: a credential like the
@@ -217,6 +218,13 @@ function ChatUrlBox({ overlayKey, token }) {
       setBusy(false);
     }
   };
+  // The chat over the video, as a Browser Source: the same page without dock=1.
+  // Never with the dock key, which it has no use for.
+  const copyOverlay = async () => {
+    const url = `${window.location.origin}/obs/chat?key=${encodeURIComponent(overlayKey)}`;
+    if (await copyText(url)) toast.success(t('live.obs.chatBox.overlayCopied'));
+    else toast.error(t('live.obs.copyFailed'));
+  };
   const reset = async () => {
     setBusy(true);
     try {
@@ -238,6 +246,7 @@ function ChatUrlBox({ overlayKey, token }) {
         <span> · {t('live.obs.chatBox.desc')}</span>
       </p>
       <Button variant="cyan" size={36} onClick={copy} disabled={busy}>{t('live.obs.chatBox.copy')}</Button>
+      <Button variant="secondary" size={36} onClick={copyOverlay}>{t('live.obs.chatBox.copyOverlay')}</Button>
       <Button variant="danger" size={36} onClick={() => setConfirmReset(true)} disabled={busy}>{t('common.actions.reset')}</Button>
       {confirmReset && (
         <ConfirmSheet

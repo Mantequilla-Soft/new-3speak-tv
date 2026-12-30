@@ -174,10 +174,12 @@
       "resetFailed": "Could not reset your stream secret."
     },
     "chatBox": {
-      "title": "Your chat in OBS",
+      "title": "Control your 3Speak stream via an OBS dock",
       "desc": "add as a custom browser dock: chat, polls, predictions, raids and boost settings. Keep the link private.",
       "copy": "Copy chat URL",
       "copied": "Chat URL copied",
+      "copyOverlay": "Copy overlay URL",
+      "overlayCopied": "Overlay URL copied",
       "resetTitle": "Reset your dock link?",
       "resetConfirm": "Docks with the old link stop running polls, raids and boost settings right away; their chat keeps working. Paste the new link into OBS afterwards.",
       "resetButton": "Reset link",
@@ -212,9 +214,9 @@
       "audio": "48 kHz audio",
       "bframes": "No B-frames",
       "chatTitle": "See the chat in OBS",
-      "chatCopy": "At the top of this page, under \"Your chat in OBS\", click \"Copy chat URL\". It is one link for all your streams.",
+      "chatCopy": "At the top of this page, under \"Control your 3Speak stream via an OBS dock\", click \"Copy chat URL\". It is one link for all your streams.",
       "chat2": "In OBS, open the \"Docks\" menu and choose \"Custom Browser Docks\". Enter a name like \"3Speak chat\", paste the URL and click \"Apply\". New messages show up in that panel while you are live. Viewers never see it.",
-      "chat3": "Viewers already see the chat next to your stream, so you don't need to put it into the video. Only if you also share the stream somewhere else: add the same URL as a \"Browser\" source and remove \"&dock=1\" from its end. Then the messages float over the video and fade out after 30 seconds.",
+      "chat3": "Viewers already see the chat next to your stream, so you don't need to put it into the video. Only if you also share the stream somewhere else: click \"Copy overlay URL\" at the top of this page and add it as a \"Browser\" source. Then the messages float over the video and fade out after 30 seconds.",
       "chatOptions": "Optional, add to the end of the URL: &max=10 shows fewer lines, &size=18 makes the text bigger, &fade=0 keeps messages on the video.",
       "limitsFree": "Free streams end after 30 minutes and show a 3Speak watermark. With 3Speak Pro you can stream for 4 hours without a watermark.",
       "limitsPro": "With 3Speak Pro your streams can run for 4 hours and carry no watermark."

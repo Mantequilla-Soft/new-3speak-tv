@@ -175,10 +175,12 @@
       "resetFailed": "Impossible de réinitialiser votre clé secrète de live."
     },
     "chatBox": {
-      "title": "Votre chat dans OBS",
+      "title": "Contrôlez votre stream 3Speak depuis un dock OBS",
       "desc": "à ajouter comme dock de navigateur personnalisé : chat, sondages, prédictions, raids et réglages des boosts. Garde ce lien privé.",
       "copy": "Copier l'URL du chat",
       "copied": "URL du chat copiée",
+      "copyOverlay": "Copier l'URL de l'overlay",
+      "overlayCopied": "URL de l'overlay copiée",
       "resetTitle": "Réinitialiser le lien du dock ?",
       "resetConfirm": "Les docks avec l'ancien lien ne gèrent plus les sondages, raids et réglages des boosts, tout de suite ; leur chat continue. Colle ensuite le nouveau lien dans OBS.",
       "resetButton": "Réinitialiser le lien",
@@ -213,9 +215,9 @@
       "audio": "Audio 48 kHz",
       "bframes": "Pas de B-frames",
       "chatTitle": "Voir le chat dans OBS",
-      "chatCopy": "En haut de cette page, sous « Votre chat dans OBS », cliquez sur « Copier l'URL du chat ». C'est un seul lien pour tous vos streams.",
+      "chatCopy": "En haut de cette page, sous « Contrôlez votre stream 3Speak depuis un dock OBS », cliquez sur « Copier l'URL du chat ». C'est un seul lien pour tous vos streams.",
       "chat2": "Dans OBS, ouvrez le menu \"Docks\" et choisissez \"Custom Browser Docks\". Saisissez un nom comme « Chat 3Speak », collez l'URL et cliquez sur \"Apply\". Les nouveaux messages s'affichent dans ce panneau pendant votre live. Les spectateurs ne le voient jamais.",
-      "chat3": "Les spectateurs voient déjà le chat à côté de votre stream, inutile donc de l'ajouter à la vidéo. Seulement si vous partagez aussi le stream ailleurs : ajoutez la même URL comme source \"Browser\" et retirez \"&dock=1\" à la fin. Les messages flottent alors sur la vidéo et disparaissent après 30 secondes.",
+      "chat3": "Les spectateurs voient déjà le chat à côté de votre stream, inutile donc de l'ajouter à la vidéo. Seulement si vous partagez aussi le stream ailleurs : cliquez sur \"Copier l'URL de l'overlay\" en haut de cette page et ajoutez-la comme source \"Browser\". Les messages flottent alors sur la vidéo et disparaissent après 30 secondes.",
       "chatOptions": "Facultatif, à ajouter à la fin de l'URL : &max=10 affiche moins de lignes, &size=18 agrandit le texte, &fade=0 garde les messages sur la vidéo.",
       "limitsFree": "Les lives gratuits s'arrêtent après 30 minutes et affichent un filigrane 3Speak. Avec 3Speak Pro, vous pouvez streamer 4 heures sans filigrane.",
       "limitsPro": "Avec 3Speak Pro, vos lives peuvent durer 4 heures et n'ont pas de filigrane."

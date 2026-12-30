@@ -174,10 +174,12 @@
       "resetFailed": "Je stream-geheim kon niet worden gereset."
     },
     "chatBox": {
-      "title": "Je chat in OBS",
+      "title": "Bedien je 3Speak-stream via een OBS-dock",
       "desc": "voeg toe als aangepast browserdock: chat, polls, voorspellingen, raids en boost-instellingen. Houd de link privé.",
       "copy": "Chat-URL kopiëren",
       "copied": "Chat-URL gekopieerd",
+      "copyOverlay": "Overlay-URL kopiëren",
+      "overlayCopied": "Overlay-URL gekopieerd",
       "resetTitle": "Docklink resetten?",
       "resetConfirm": "Docks met de oude link kunnen meteen geen polls, raids en boost-instellingen meer regelen; hun chat blijft werken. Plak daarna de nieuwe link in OBS.",
       "resetButton": "Link resetten",
@@ -212,9 +214,9 @@
       "audio": "48 kHz-audio",
       "bframes": "Geen B-frames",
       "chatTitle": "Bekijk de chat in OBS",
-      "chatCopy": "Klik bovenaan deze pagina, onder “Je chat in OBS”, op “Chat-URL kopiëren”. Het is één link voor al je streams.",
+      "chatCopy": "Klik bovenaan deze pagina, onder “Bedien je 3Speak-stream via een OBS-dock”, op “Chat-URL kopiëren”. Het is één link voor al je streams.",
       "chat2": "Open in OBS het menu \"Docks\" en kies \"Custom Browser Docks\". Vul een naam in zoals \"3Speak chat\", plak de URL en klik op \"Apply\". Nieuwe berichten verschijnen in dat paneel zolang je live bent. Kijkers zien het nooit.",
-      "chat3": "Kijkers zien de chat al naast je stream, dus je hoeft hem niet in de video te zetten. Alleen als je de stream ook ergens anders deelt: voeg dezelfde URL toe als \"Browser\"-bron en haal \"&dock=1\" van het eind weg. Dan zweven de berichten over de video en verdwijnen ze na 30 seconden.",
+      "chat3": "Kijkers zien de chat al naast je stream, dus je hoeft hem niet in de video te zetten. Alleen als je de stream ook ergens anders deelt: klik bovenaan deze pagina op \"Overlay-URL kopiëren\" en voeg de URL toe als \"Browser\"-bron. Dan zweven de berichten over de video en verdwijnen ze na 30 seconden.",
       "chatOptions": "Optioneel, zet achter de URL: &max=10 toont minder regels, &size=18 maakt de tekst groter, &fade=0 houdt berichten in beeld.",
       "limitsFree": "Gratis streams stoppen na 30 minuten en tonen een 3Speak-watermerk. Met 3Speak Pro kun je 4 uur streamen zonder watermerk.",
       "limitsPro": "Met 3Speak Pro kunnen je streams 4 uur duren en hebben ze geen watermerk."

@@ -173,10 +173,12 @@
       "resetFailed": "Kunci rahasia siaran tidak dapat direset."
     },
     "chatBox": {
-      "title": "Obrolanmu di OBS",
+      "title": "Kendalikan siaran 3Speak-mu lewat dock OBS",
       "desc": "tambahkan sebagai custom browser dock: chat, polling, prediksi, raid, dan pengaturan boost. Jaga tautan ini tetap pribadi.",
       "copy": "Salin URL obrolan",
       "copied": "URL obrolan disalin",
+      "copyOverlay": "Salin URL overlay",
+      "overlayCopied": "URL overlay disalin",
       "resetTitle": "Setel ulang tautan dock?",
       "resetConfirm": "Dock dengan tautan lama langsung berhenti menjalankan polling, raid, dan pengaturan boost; chat-nya tetap jalan. Setelah itu tempel tautan baru ke OBS.",
       "resetButton": "Setel ulang tautan",
@@ -211,9 +213,9 @@
       "audio": "Audio 48 kHz",
       "bframes": "Tanpa B-frames",
       "chatTitle": "Lihat obrolan di OBS",
-      "chatCopy": "Di bagian atas halaman ini, di bawah \"Obrolanmu di OBS\", klik \"Salin URL obrolan\". Ini satu tautan untuk semua siaranmu.",
+      "chatCopy": "Di bagian atas halaman ini, di bawah \"Kendalikan siaran 3Speak-mu lewat dock OBS\", klik \"Salin URL obrolan\". Ini satu tautan untuk semua siaranmu.",
       "chat2": "Di OBS, buka menu \"Docks\" lalu pilih \"Custom Browser Docks\". Isi nama seperti \"Obrolan 3Speak\", tempel URL-nya, lalu klik \"Apply\". Pesan baru muncul di panel itu selama kamu live. Penonton tidak pernah melihatnya.",
-      "chat3": "Penonton sudah melihat obrolan di samping siaranmu, jadi kamu tidak perlu memasukkannya ke video. Hanya jika kamu juga membagikan siaran di tempat lain: tambahkan URL yang sama sebagai sumber \"Browser\" dan hapus \"&dock=1\" di akhirnya. Pesan pun tampil di atas video dan memudar setelah 30 detik.",
+      "chat3": "Penonton sudah melihat obrolan di samping siaranmu, jadi kamu tidak perlu memasukkannya ke video. Hanya jika kamu juga membagikan siaran di tempat lain: klik \"Salin URL overlay\" di bagian atas halaman ini dan tambahkan sebagai sumber \"Browser\". Pesan pun tampil di atas video dan memudar setelah 30 detik.",
       "chatOptions": "Opsional, tambahkan di akhir URL: &max=10 menampilkan lebih sedikit baris, &size=18 memperbesar teks, &fade=0 membuat pesan tetap di video.",
       "limitsFree": "Siaran gratis berakhir setelah 30 menit dan menampilkan watermark 3Speak. Dengan 3Speak Pro kamu bisa siaran selama 4 jam tanpa watermark.",
       "limitsPro": "Dengan 3Speak Pro siaranmu bisa berjalan 4 jam tanpa watermark."

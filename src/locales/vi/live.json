@@ -173,10 +173,12 @@
       "resetFailed": "Không thể đặt lại mã bí mật phát trực tiếp."
     },
     "chatBox": {
-      "title": "Trò chuyện của bạn trong OBS",
+      "title": "Điều khiển buổi phát 3Speak của bạn qua dock OBS",
       "desc": "thêm làm custom browser dock: trò chuyện, bình chọn, dự đoán, raid và cài đặt boost. Hãy giữ liên kết riêng tư.",
       "copy": "Sao chép URL trò chuyện",
       "copied": "Đã sao chép URL trò chuyện",
+      "copyOverlay": "Sao chép URL lớp phủ",
+      "overlayCopied": "Đã sao chép URL lớp phủ",
       "resetTitle": "Đặt lại liên kết dock?",
       "resetConfirm": "Các dock dùng liên kết cũ sẽ ngừng điều khiển bình chọn, raid và cài đặt boost ngay lập tức; phần trò chuyện vẫn chạy. Sau đó dán liên kết mới vào OBS.",
       "resetButton": "Đặt lại liên kết",
@@ -211,9 +213,9 @@
       "audio": "Âm thanh 48 kHz",
       "bframes": "Không dùng B-frames",
       "chatTitle": "Xem trò chuyện trong OBS",
-      "chatCopy": "Ở đầu trang này, trong mục \"Trò chuyện của bạn trong OBS\", bấm \"Sao chép URL trò chuyện\". Đây là một liên kết cho mọi buổi phát của bạn.",
+      "chatCopy": "Ở đầu trang này, trong mục \"Điều khiển buổi phát 3Speak của bạn qua dock OBS\", bấm \"Sao chép URL trò chuyện\". Đây là một liên kết cho mọi buổi phát của bạn.",
       "chat2": "Trong OBS, mở menu \"Docks\" và chọn \"Custom Browser Docks\". Nhập tên như \"Trò chuyện 3Speak\", dán URL rồi bấm \"Apply\". Tin nhắn mới hiện trong bảng đó khi bạn đang phát. Người xem không bao giờ thấy nó.",
-      "chat3": "Người xem đã thấy trò chuyện bên cạnh buổi phát của bạn, nên bạn không cần đưa nó vào video. Chỉ khi bạn chia sẻ buổi phát ở nơi khác nữa: thêm cùng URL đó làm nguồn \"Browser\" và bỏ \"&dock=1\" ở cuối. Khi đó tin nhắn hiện đè lên video và mờ dần sau 30 giây.",
+      "chat3": "Người xem đã thấy trò chuyện bên cạnh buổi phát của bạn, nên bạn không cần đưa nó vào video. Chỉ khi bạn chia sẻ buổi phát ở nơi khác nữa: nhấp \"Sao chép URL lớp phủ\" ở đầu trang này và thêm làm nguồn \"Browser\". Khi đó tin nhắn hiện đè lên video và mờ dần sau 30 giây.",
       "chatOptions": "Tùy chọn, thêm vào cuối URL: &max=10 hiện ít dòng hơn, &size=18 làm chữ to hơn, &fade=0 giữ tin nhắn trên video.",
       "limitsFree": "Buổi phát miễn phí kết thúc sau 30 phút và có hình mờ 3Speak. Với 3Speak Pro, bạn có thể phát 4 giờ mà không có hình mờ.",
       "limitsPro": "Với 3Speak Pro, buổi phát của bạn có thể kéo dài 4 giờ và không có hình mờ."

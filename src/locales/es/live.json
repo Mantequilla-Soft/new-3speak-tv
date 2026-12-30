@@ -175,10 +175,12 @@
       "resetFailed": "No se pudo restablecer tu clave secreta de transmisión."
     },
     "chatBox": {
-      "title": "Tu chat en OBS",
+      "title": "Controla tu transmisión de 3Speak desde un dock de OBS",
       "desc": "añádelo como dock de navegador personalizado: chat, encuestas, predicciones, raids y ajustes de boosts. Mantén el enlace en privado.",
       "copy": "Copiar URL del chat",
       "copied": "URL del chat copiada",
+      "copyOverlay": "Copiar URL del overlay",
+      "overlayCopied": "URL del overlay copiada",
       "resetTitle": "¿Restablecer el enlace del dock?",
       "resetConfirm": "Los docks con el enlace anterior dejan de manejar encuestas, raids y ajustes de boosts al instante; su chat sigue funcionando. Después pega el enlace nuevo en OBS.",
       "resetButton": "Restablecer enlace",
@@ -213,9 +215,9 @@
       "audio": "Audio a 48 kHz",
       "bframes": "Sin B-frames",
       "chatTitle": "Ve el chat en OBS",
-      "chatCopy": "Arriba en esta página, en “Tu chat en OBS”, haz clic en “Copiar URL del chat”. Es un solo enlace para todas tus transmisiones.",
+      "chatCopy": "Arriba en esta página, en “Controla tu transmisión de 3Speak desde un dock de OBS”, haz clic en “Copiar URL del chat”. Es un solo enlace para todas tus transmisiones.",
       "chat2": "En OBS, abre el menú \"Docks\" y elige \"Custom Browser Docks\". Escribe un nombre como \"Chat de 3Speak\", pega la URL y haz clic en \"Apply\". Los mensajes nuevos aparecen en ese panel mientras estás en vivo. Los espectadores nunca lo ven.",
-      "chat3": "Los espectadores ya ven el chat junto a tu transmisión, así que no necesitas meterlo en el video. Solo si también compartes la transmisión en otro sitio: añade la misma URL como fuente \"Browser\" y quita \"&dock=1\" del final. Así los mensajes flotan sobre el video y se desvanecen tras 30 segundos.",
+      "chat3": "Los espectadores ya ven el chat junto a tu transmisión, así que no necesitas meterlo en el video. Solo si también compartes la transmisión en otro sitio: haz clic en \"Copiar URL del overlay\" arriba en esta página y añádela como fuente \"Browser\". Así los mensajes flotan sobre el video y se desvanecen tras 30 segundos.",
       "chatOptions": "Opcional, añade al final de la URL: &max=10 muestra menos líneas, &size=18 agranda el texto, &fade=0 mantiene los mensajes en el video.",
       "limitsFree": "Las transmisiones gratuitas terminan tras 30 minutos y muestran una marca de agua de 3Speak. Con 3Speak Pro puedes transmitir 4 horas sin marca de agua.",
       "limitsPro": "Con 3Speak Pro tus transmisiones pueden durar 4 horas y no llevan marca de agua."
