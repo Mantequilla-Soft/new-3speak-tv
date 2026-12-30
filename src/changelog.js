@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.355',
+    category: 'upload',
+    date: '2026-12-30',
+    summary: 'YouTube imports now keep trying longer when YouTube blocks a download, so fewer of them fail.',
+  },
+  {
     version: '2.0.349',
     category: 'settings',
     date: '2026-12-29',

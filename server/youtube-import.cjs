@@ -71,6 +71,12 @@ const FILE_TTL_MS = 3 * 3600 * 1000
 // A block costs ~1s and a few MB before any video data flows, so trying several
 // exit IPs is cheap. Owner's call 2026-10-04: 5.
 const YTDLP_MAX_ATTEMPTS = Math.max(1, Number(process.env.YTDLP_MAX_ATTEMPTS) || 5)
+// YouTube's bot check blocks a good share of the exit IPs (7 of 16 attempts in the
+// last week of 2026), so a few bad ones in a row are normal. It gets more attempts
+// than other failures, with a growing pause before each one.
+const BOT_CHECK_MAX_ATTEMPTS = Math.max(YTDLP_MAX_ATTEMPTS, Number(process.env.YTDLP_BOT_CHECK_MAX_ATTEMPTS) || 8)
+const BOT_CHECK_PAUSES_MS = (process.env.YTDLP_BOT_CHECK_PAUSES_MS || '3000,6000,12000,24000,45000,60000')
+  .split(',').map(Number).filter((n) => n >= 0)
 const YTDLP_AUTO_UPDATE = process.env.YTDLP_AUTO_UPDATE !== 'false'
 const PIP_BIN = path.join(path.dirname(YTDLP_BIN), 'pip')
 
@@ -773,9 +779,21 @@ function publicJob(j) {
 // an over-size file fails the same way from anywhere, so those stop right away.
 const RETRYABLE = new Set(['bot_check', 'unavailable_here', 'rate_limited', 'forbidden', 'proxy_failed', 'download_failed'])
 
+/**
+ * How long to wait before the next attempt, or null when there is none.
+ * `attempt` = attempts made so far, `botChecks` = how many of them met the bot check.
+ */
+function retryPause(errorCode, attempt, botChecks) {
+  if (!RETRYABLE.has(errorCode)) return null
+  if (errorCode !== 'bot_check') return attempt < YTDLP_MAX_ATTEMPTS ? 0 : null
+  if (attempt >= BOT_CHECK_MAX_ATTEMPTS) return null
+  return BOT_CHECK_PAUSES_MS[Math.min(botChecks, BOT_CHECK_PAUSES_MS.length) - 1] || 0
+}
+
 function startDownload(job) {
   job.status = 'downloading'
   job.attempt = 0
+  job.botChecks = 0
   // With a logged-in TikTok session, yt-dlp + that session is the path that works;
   // without one, try the embed's own MP4 link first and yt-dlp after that.
   if (job.platform === 'tiktok' && job.tiktokId && !tiktokSession()) {
@@ -1050,9 +1068,16 @@ function runAttempt(job) {
     const errorCode = errorCodeFromLog(job.log)
     const lastErr = scrubSecrets((job.log.match(/ERROR:[^\n]*/g) || []).pop() || `yt-dlp exited with ${code}`)
       .replace(/ See {2}https?:\/\/\S+.*$/, '').slice(0, 400)
-    if (PROXY_ROTATES && RETRYABLE.has(errorCode) && job.attempt < YTDLP_MAX_ATTEMPTS) {
-      console.warn(`[yt-import] @${job.user} ${job.videoId} attempt ${job.attempt} failed (${errorCode}), retrying from a new IP`)
-      runAttempt(job)
+    if (errorCode === 'bot_check') job.botChecks++
+    const pause = PROXY_ROTATES ? retryPause(errorCode, job.attempt, job.botChecks) : null
+    if (pause !== null) {
+      console.warn(`[yt-import] @${job.user} ${job.videoId} attempt ${job.attempt} failed (${errorCode}), retrying from a new IP${pause ? ` in ${Math.round(pause / 1000)}s` : ''}`)
+      if (!pause) { runAttempt(job); return }
+      // Still 'downloading' while it waits: the job keeps its slot. removeJob clears the timer.
+      job.retryTimer = setTimeout(() => {
+        job.retryTimer = null
+        if (job.status !== 'cancelled') runAttempt(job)
+      }, pause)
       return
     }
     job.status = 'failed'
@@ -1110,6 +1135,7 @@ function maybeUpdateYtdlp() {
 }
 
 function removeJob(job) {
+  clearTimeout(job.retryTimer)
   try { job.proc?.kill('SIGKILL') } catch { /* gone */ }
   try { job.abort?.abort() } catch { /* gone */ }
   try { fs.rmSync(path.join(WORK_DIR, job.id), { recursive: true, force: true }) } catch { /* ignore */ }
@@ -1875,4 +1901,4 @@ function mountYoutubeImport(app, { resolveUser, limiter, uploadImage, hasPosting
   }
 }
 
-module.exports = { mountYoutubeImport, _test: { notesText, rssEntry, rssSourceOf, audioExt, verifiedLinks, resolved, SOURCE_RE, shapeVideo, errorCodeFromLog, RETRYABLE, AGE_MESSAGE } }
+module.exports = { mountYoutubeImport, _test: { notesText, rssEntry, rssSourceOf, audioExt, verifiedLinks, resolved, SOURCE_RE, shapeVideo, errorCodeFromLog, RETRYABLE, retryPause, AGE_MESSAGE } }
