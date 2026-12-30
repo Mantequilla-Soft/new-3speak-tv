@@ -308,6 +308,7 @@
       "timeLeft": "Thời gian còn lại trước khi buổi phát kết thúc",
       "boosts": "Boost nhận được trong buổi phát này",
       "controlInvalid": "Liên kết dock này đã được đặt lại nên bình chọn, raid và cài đặt boost bị tắt ở đây. Sao chép lại URL trò chuyện từ thẻ Mẫu trong Stream Studio.",
+      "controlMissing": "Đây là liên kết dock cũ nên chỉ hiện trò chuyện: không có bình chọn, raid, cài đặt boost hay bộ chuyển tiếp GPU. Sao chép lại URL trò chuyện từ thẻ Mẫu trong Stream Studio.",
       "tabs": {
         "label": "Dock",
         "chat": "Trò chuyện",

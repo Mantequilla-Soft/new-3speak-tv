@@ -310,6 +310,7 @@
       "timeLeft": "Tempo rimasto prima della fine della diretta",
       "boosts": "Boost ricevuti in questa diretta",
       "controlInvalid": "Questo link del dock è stato reimpostato: qui sondaggi, raid e impostazioni dei boost sono disattivati. Copia di nuovo l'URL della chat dalla scheda Modelli dello Stream Studio.",
+      "controlMissing": "Questo è un vecchio link del dock e mostra solo la chat: niente sondaggi, raid, impostazioni dei boost o relay GPU. Copia di nuovo l'URL della chat dalla scheda Modelli dello Stream Studio.",
       "tabs": {
         "label": "Dock",
         "chat": "Chat",

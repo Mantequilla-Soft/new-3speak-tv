@@ -310,6 +310,7 @@
       "timeLeft": "Temps restant avant la fin du live",
       "boosts": "Boosts reçus pendant ce live",
       "controlInvalid": "Ce lien de dock a été réinitialisé : sondages, raids et réglages des boosts sont désactivés ici. Copie à nouveau l'URL du chat depuis l'onglet Modèles du Stream Studio.",
+      "controlMissing": "C'est un ancien lien de dock, il n'affiche que le chat : pas de sondages, de raids, de réglages des boosts ni de relais GPU. Copie à nouveau l'URL du chat depuis l'onglet Modèles du Stream Studio.",
       "tabs": {
         "label": "Dock",
         "chat": "Chat",

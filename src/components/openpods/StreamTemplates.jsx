@@ -203,10 +203,16 @@ function ChatUrlBox({ overlayKey, token }) {
   const copy = async () => {
     setBusy(true);
     try {
-      // Without the dock key (an older server) the dock still shows the chat.
-      const dockKey = await getDockKey(token).then((d) => d?.key || null).catch(() => null);
+      // An older server has no dock keys (404): its dock still shows the chat.
+      // Any other failure must not hand out a link that lacks the controls.
+      const dockKey = await getDockKey(token).then((d) => d?.key || null, (err) => {
+        if (err?.status === 404) return null;
+        throw err;
+      });
       if (await copyText(urlWith(dockKey))) toast.success(t('live.obs.chatBox.copied'));
       else toast.error(t('live.obs.copyFailed'));
+    } catch {
+      toast.error(t('live.obs.copyFailed'));
     } finally {
       setBusy(false);
     }

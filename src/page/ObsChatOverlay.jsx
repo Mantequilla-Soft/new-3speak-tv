@@ -507,6 +507,10 @@ export default function ObsChatOverlay() {
       <div className={cls} style={style} data-theme="dark">
         {opts.dock && <DockBrand />}
         {opts.dock && <p className="obs-chat__status">{t("live.obs.chatOverlay.offline")}</p>}
+        {/* A dock without a working key has no controls and no GPU relay: say
+            how to get them, before the stream starts. */}
+        {opts.dock && !opts.control && <p className="obs-chat__notice">{t("live.obs.chatOverlay.controlMissing")}</p>}
+        {opts.dock && dockSession === "invalid" && <p className="obs-chat__notice">{t("live.obs.chatOverlay.controlInvalid")}</p>}
         {opts.dock && controls && <GpuRelayBox relay={relay} compact className="obs-chat__relay" />}
         {opts.dock && controls && <DockClipSuggestions session={controls} />}
       </div>

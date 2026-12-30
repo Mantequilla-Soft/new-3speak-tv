@@ -109,9 +109,21 @@ describe('OBS dock controls', () => {
   it('a reset key: says so, and keeps the chat', async () => {
     sessionStatus = 401
     await renderDock('?key=k1&dock=1&control=badadib.old')
+    // The offline view says it too, so wait for the live one first.
+    expect(await screen.findByText(/You are live/)).toBeInTheDocument()
     expect(await screen.findByText(/This dock link was reset/)).toBeInTheDocument()
     expect(screen.queryByRole('tab')).toBeNull()
-    expect(screen.getByText(/You are live/)).toBeInTheDocument()
+  })
+
+  it('before the stream, a link without a key or with a reset one says how to get the controls', async () => {
+    offline = true
+    const { unmount } = await renderDock('?key=k1&dock=1')
+    expect(await screen.findByText(/This is an old dock link/)).toBeInTheDocument()
+    unmount()
+    sessionStatus = 401
+    await renderDock('?key=k1&dock=1&control=badadib.old')
+    expect(await screen.findByText(/This dock link was reset/)).toBeInTheDocument()
+    expect(screen.queryByText(/This is an old dock link/)).toBeNull()
   })
 
   it('over the video (no dock) the key is ignored', async () => {

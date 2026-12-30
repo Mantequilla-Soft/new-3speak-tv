@@ -308,6 +308,7 @@
       "timeLeft": "Sisa waktu sebelum siaran berakhir",
       "boosts": "Boost yang diterima di siaran ini",
       "controlInvalid": "Tautan dock ini sudah disetel ulang, jadi polling, raid, dan pengaturan boost mati di sini. Salin lagi URL chat dari tab Templat di Stream Studio.",
+      "controlMissing": "Ini tautan dock lama, jadi hanya menampilkan chat: tanpa polling, raid, pengaturan boost, atau relay GPU. Salin lagi URL chat dari tab Templat di Stream Studio.",
       "tabs": {
         "label": "Dock",
         "chat": "Chat",

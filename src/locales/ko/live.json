@@ -308,6 +308,7 @@
       "timeLeft": "방송 종료까지 남은 시간",
       "boosts": "이번 방송에서 받은 부스트",
       "controlInvalid": "이 독 링크는 재설정되어 여기서는 투표, 레이드, 부스트 설정이 꺼져 있습니다. Stream Studio의 템플릿 탭에서 채팅 URL을 다시 복사하세요.",
+      "controlMissing": "이전 독 링크라서 채팅만 표시됩니다. 투표, 레이드, 부스트 설정, GPU 릴레이는 사용할 수 없습니다. Stream Studio의 템플릿 탭에서 채팅 URL을 다시 복사하세요.",
       "tabs": {
         "label": "독",
         "chat": "채팅",

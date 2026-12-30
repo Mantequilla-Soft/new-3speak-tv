@@ -310,6 +310,7 @@
       "timeLeft": "Tiempo restante antes de que termine la transmisión",
       "boosts": "Boosts recibidos en esta transmisión",
       "controlInvalid": "Este enlace del dock se restableció, así que aquí no hay encuestas, raids ni ajustes de boosts. Copia de nuevo la URL del chat desde la pestaña Plantillas del Stream Studio.",
+      "controlMissing": "Este es un enlace antiguo del dock y solo muestra el chat: sin encuestas, raids, ajustes de boosts ni relé GPU. Copia de nuevo la URL del chat desde la pestaña Plantillas del Stream Studio.",
       "tabs": {
         "label": "Dock",
         "chat": "Chat",

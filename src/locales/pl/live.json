@@ -311,6 +311,7 @@
       "timeLeft": "Pozostały czas do końca transmisji",
       "boosts": "Boosty otrzymane w tej transmisji",
       "controlInvalid": "Ten link doku został zresetowany, więc ankiety, rajdy i ustawienia boostów są tu wyłączone. Skopiuj ponownie URL czatu z karty Szablony w Stream Studio.",
+      "controlMissing": "To stary link doku, więc pokazuje tylko czat: bez ankiet, rajdów, ustawień boostów i przekaźnika GPU. Skopiuj ponownie URL czatu z karty Szablony w Stream Studio.",
       "tabs": {
         "label": "Dok",
         "chat": "Czat",
