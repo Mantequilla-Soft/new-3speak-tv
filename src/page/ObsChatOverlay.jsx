@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LiveKitRoom, useParticipants, useRoomInfo } from "@livekit/components-react";
-import { useChat, resolveStreamCap, BoostAlerts, HangoutsProvider, StudioLivePanel, BoostSettingsPanel, useGpuRelay } from "@snapie/hangouts-react";
+import { useChat, useBoosts, resolveStreamCap, BoostAlerts, HangoutsProvider, StudioLivePanel, BoostSettingsPanel, useGpuRelay } from "@snapie/hangouts-react";
 import { useShopLabels } from "../components/openpods/shopLabels";
 import GpuRelayBox from "../components/openpods/GpuRelayBox";
 import "@snapie/hangouts-react/src/styles/hangouts.css";
@@ -239,7 +239,8 @@ function Avatar({ msg }) {
  * One chat line. It notes when it arrived HERE (the sender's timestamp comes
  * from their clock, which can be off by minutes) and fades itself out.
  */
-function ChatLine({ msg, fade }) {
+/** Over the video a line fades out after `fade` seconds (0 = it stays). */
+function useFade(fade) {
   const [fading, setFading] = useState(false);
   const [gone, setGone] = useState(false);
 
@@ -250,7 +251,11 @@ function ChatLine({ msg, fade }) {
     const t2 = setTimeout(() => setGone(true), ms);
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, [fade]);
+  return { fading, gone };
+}
 
+function ChatLine({ msg, fade }) {
+  const { fading, gone } = useFade(fade);
   if (gone) return null;
   return (
     <li className={`obs-chat__msg${fading ? " is-fading" : ""}`}>
@@ -262,6 +267,29 @@ function ChatLine({ msg, fade }) {
           <PremiumBadge username={String(msg.identity || "").replace(/~watch$/, "")} size={12} />
         </span>
         <span className="obs-chat__text">{msg.text}</span>
+      </span>
+    </li>
+  );
+}
+
+/** "0.750" HBD -> "0.75 HBD", "2500" POINTS -> "2,500 points". */
+function boostAmount({ amount, asset }) {
+  const n = Number(amount);
+  if (asset === "POINTS") return `${n.toLocaleString("en-US")} points`;
+  return `${Number(n.toFixed(3))} ${asset}`;
+}
+
+/** A boost among the chat messages: who, how much, and what they wrote. */
+function BoostLine({ boost, fade }) {
+  const { fading, gone } = useFade(fade);
+  if (gone) return null;
+  return (
+    <li className={`obs-chat__msg obs-chat__msg--boost${fading ? " is-fading" : ""}`}>
+      <Icon name="rocket_launch" size={20} className="obs-chat__boost-icon" />
+      <span className="obs-chat__body">
+        <span className="obs-chat__name">{boost.displayName || boost.sender}</span>
+        <b className="obs-chat__boost-amount">{boostAmount(boost)}</b>
+        {boost.message && <span className="obs-chat__text">{boost.message}</span>}
       </span>
     </li>
   );
@@ -419,15 +447,27 @@ function DockBrand() {
 function ChatFeed({ fade, max, dock }) {
   const { t } = useTranslation();
   const { messages } = useChat();
-  if (dock && messages.length === 0) {
+  const { boosts } = useBoosts();
+  // Messages and boosts in the order they got here. Not by their own times:
+  // those come from the sender's clock and from Hive.
+  const [arrival] = useState(() => new Map());
+  const lines = [
+    ...messages.map((msg) => ({ id: `chat-${msg.id}`, msg })),
+    ...boosts.map((boost) => ({ id: `boost-${boost.id}`, boost })),
+  ];
+  lines.forEach(({ id }) => { if (!arrival.has(id)) arrival.set(id, arrival.size); });
+  lines.sort((a, b) => arrival.get(a.id) - arrival.get(b.id));
+  if (dock && lines.length === 0) {
     return <p className="obs-chat__status">{t("live.obs.chatOverlay.empty")}</p>;
   }
   const list = (
     <ul className="obs-chat__list">
-      {messages.slice(-max).map((m) => <ChatLine key={m.id} msg={m} fade={fade} />)}
+      {lines.slice(-max).map(({ id, msg, boost }) => (boost
+        ? <BoostLine key={id} boost={boost} fade={fade} />
+        : <ChatLine key={id} msg={msg} fade={fade} />))}
     </ul>
   );
-  return dock ? <DockScroll newest={messages[messages.length - 1].id}>{list}</DockScroll> : list;
+  return dock ? <DockScroll newest={lines[lines.length - 1].id}>{list}</DockScroll> : list;
 }
 
 // Closer to the end than this still counts as reading the newest messages.

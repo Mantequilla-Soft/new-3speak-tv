@@ -15,7 +15,7 @@ vi.mock('@livekit/components-react', () => ({
   useRoomInfo: () => ({ metadata: roomInfo.metadata }),
 }))
 // Like the SDK's useChat: messages live in the mounted component only.
-const chat = vi.hoisted(() => ({ listeners: new Set() }))
+const chat = vi.hoisted(() => ({ listeners: new Set(), boostListeners: new Set() }))
 const seen = { provider: [], live: [], boost: [], relay: [] }
 vi.mock('@snapie/hangouts-react', async () => {
   const { useState, useEffect } = await import('react')
@@ -32,6 +32,15 @@ vi.mock('@snapie/hangouts-react', async () => {
         return () => { chat.listeners.delete(add) }
       }, [])
       return { messages }
+    },
+    useBoosts: () => {
+      const [boosts, setBoosts] = useState([])
+      useEffect(() => {
+        const add = (b) => setBoosts((list) => [...list, b])
+        chat.boostListeners.add(add)
+        return () => { chat.boostListeners.delete(add) }
+      }, [])
+      return { boosts }
     },
     resolveStreamCap: () => ({ capMs: 4 * 3600 * 1000 }),
     BoostAlerts: () => null,
@@ -100,6 +109,24 @@ describe('OBS dock controls', () => {
 
     fireEvent.click(screen.getByRole('tab', { name: 'Chat' }))
     expect(await screen.findByText(/You are live/)).toBeInTheDocument()
+  })
+
+  it('shows boosts in the chat, between the messages, also one that arrives on another tab', async () => {
+    const { container } = await renderDock('?key=k1&dock=1&control=badadib.secret')
+    await screen.findByRole('tab', { name: 'Boosts' })
+    const say = (id, text) => act(() => { chat.listeners.forEach((add) => add({ id, text, identity: 'badadib', name: 'badadib' })) })
+    // Its own time (from Hive) is old: the order is when it got here.
+    const boost = (b) => act(() => { chat.boostListeners.forEach((add) => add({ asset: 'HBD', sender: 'badadib', timestamp: 1, ...b })) })
+    say('1', 'before')
+    boost({ id: 'b1', amount: '0.750', message: 'Omg awesome!' })
+    say('2', 'after')
+    fireEvent.click(screen.getByRole('tab', { name: 'Boosts' }))
+    boost({ id: 'b2', amount: '2500', asset: 'POINTS', message: 'Test yooo' })
+    fireEvent.click(screen.getByRole('tab', { name: 'Chat' }))
+    const lines = [...container.querySelectorAll('.obs-chat__msg')]
+    expect(lines.map((l) => l.querySelector('.obs-chat__text').textContent)).toEqual(['before', 'Omg awesome!', 'after', 'Test yooo'])
+    expect(screen.getByText('0.75 HBD')).toBeVisible()
+    expect(screen.getByText('2,500 points')).toBeVisible()
   })
 
   it('keeps the messages, and those that arrive while another tab is open', async () => {
@@ -188,7 +215,7 @@ describe('OBS dock controls', () => {
       await renderDock('?key=k1&dock=1&control=badadib.secret')
       expect(await screen.findByText(/Starting a GPU server for your stream \(1:0\d\)/)).toBeInTheDocument()
       expect(screen.getByText('GPU relay')).toBeInTheDocument()
-      expect(screen.getByText(/OBS streams straight to 3Speak/)).toBeInTheDocument()
+      expect(screen.getByText(/goes straight to 3Speak and does not switch over/)).toBeInTheDocument()
       expect(seen.relay[0]).toEqual({ path: '/gpu-relay/warm', method: 'POST', auth: 'Bearer dock-tok' })
       // Started once, not again for the same dock.
       expect(seen.relay.filter((r) => r.path === '/gpu-relay/warm')).toHaveLength(1)

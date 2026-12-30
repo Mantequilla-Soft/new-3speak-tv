@@ -84,6 +84,11 @@
 
 .obs-chat--dock .obs-chat__name { color: var(--cyan); }
 
+// A boost among the messages: a red edge and the amount in bold.
+.obs-chat .obs-chat__msg--boost { border: 2px solid var(--accent); }
+.obs-chat__boost-icon { flex: none; color: var(--accent); }
+.obs-chat__boost-amount { margin-right: .4em; }
+
 // OBS Custom Browser Dock: read by the streamer, never on the video.
 .obs-chat--dock {
   background: var(--bg);

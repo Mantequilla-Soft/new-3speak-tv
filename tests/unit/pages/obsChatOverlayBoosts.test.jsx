@@ -15,6 +15,7 @@ vi.mock('@livekit/components-react', () => ({
 const alertsProps = []
 vi.mock('@snapie/hangouts-react', () => ({
   useChat: () => ({ messages: [] }),
+  useBoosts: () => ({ boosts: [] }),
   resolveStreamCap: () => ({ capMs: 4 * 3600 * 1000 }),
   BoostAlerts: (props) => { alertsProps.push(props); return <span data-testid="boost-alerts" /> },
   HangoutsProvider: ({ children }) => children,

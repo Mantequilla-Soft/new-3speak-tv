@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { HangoutsProvider, StandaloneWatch, StreamVideo, StreamViewerCount, ChatPanel, CollabRequest, useStreamLive } from '@snapie/hangouts-react';
+import { HangoutsProvider, StandaloneWatch, StreamVideo, StreamViewerCount, ChatPanel, CollabRequest, BoostOverlay, useStreamLive } from '@snapie/hangouts-react';
 import { defaultEndpoint, findRoomEndpoint } from '../../utils/hangoutsEndpoints';
 import { useStreamSession } from '../../hooks/useStreamSession';
 import StreamBoostButton from '../openpods/StreamBoostButton';
@@ -128,6 +128,9 @@ export default function LiveStreamPlayer({ roomName, chatSlot = null, onChatSent
             {/* A free host's stream from OBS: the page draws the 3Speak mark
                 the browser studio would have burned into the picture. */}
             <StreamWatermark show={!!(roomMeta?.headless && roomMeta?.watermark)} />
+            {/* A browser studio draws boosts into its picture; a stream straight
+                from OBS has no studio, so the page shows them. */}
+            {roomMeta?.headless && <BoostOverlay />}
             {/* Ticker + drawn banner; the host comes from the room lookup above. */}
             {roomMeta?.host && <LiveAdLayer host={roomMeta.host} room={roomName} onPreroll={setPrerollHold} />}
             {/* The host's own choice is the reliable signal; an encoder row

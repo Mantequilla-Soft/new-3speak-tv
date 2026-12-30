@@ -527,9 +527,9 @@
   "gpuRelay": {
     "title": "Relay GPU",
     "about": "Siaran OBS-mu lewat server GPU milikmu sendiri lebih dulu. Server ini meredam koneksi yang tidak stabil dan mengenkode ulang gambar dengan rapi sebelum sampai ke 3Speak.",
-    "idle": "Tidak berjalan. Nyalakan beberapa menit sebelum kamu live.",
+    "idle": "Tidak berjalan. Nyalakan dulu dan tunggu sampai “Siap” sebelum mulai streaming di OBS.",
     "starting": "Menyalakan server GPU untuk siaranmu ({elapsed}). Ini butuh sekitar {min} menit.",
-    "direct": "Sampai siap, OBS tetap mengirim langsung ke 3Speak seperti biasa.",
+    "direct": "Tunggu sampai “Siap” sebelum mulai streaming di OBS. Siaran yang dimulai lebih awal langsung ke 3Speak dan tidak beralih sendiri.",
     "ready": "Siap: {box}. Siaranmu lewat server ini saat OBS terhubung.",
     "readyIdle": "Mati sendiri jika tidak ada siaran yang dimulai dalam {min} menit.",
     "reconnect": "Siap: {box}. Siaranmu dimulai sebelum server siap: hentikan lalu mulai streaming lagi di OBS untuk beralih.",
