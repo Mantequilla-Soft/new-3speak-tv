@@ -21,6 +21,9 @@ vi.mock('@snapie/hangouts-react', () => ({
   ),
 }))
 
+const me = vi.hoisted(() => ({ user: 'fan' }))
+vi.mock('../../../src/lib/store', async (orig) => ({ ...(await orig()), useAppStore: (sel) => sel({ user: me.user }) }))
+
 const { default: FloatingStreamPoll } = await import('../../../src/components/openpods/FloatingStreamPoll.jsx')
 
 const poll = (over = {}) => ({
@@ -73,5 +76,26 @@ describe('FloatingStreamPoll', () => {
     setPolls({ poll: poll({ status: 'ended' }) })
     const { container } = renderWithProviders(<FloatingStreamPoll roomName="badadib-room" />)
     expect(container.querySelector('.ws-poll, .ws-poll-chip')).toBeNull()
+  })
+})
+
+describe('predictions', () => {
+  const prediction = () => poll({ kind: 'prediction', host: 'badadib' })
+
+  it('the host cannot pick an outcome of their own prediction, a viewer can', () => {
+    setPolls({ poll: prediction() })
+    me.user = 'badadib'
+    const { unmount } = renderWithProviders(<FloatingStreamPoll roomName="badadib-room" />)
+    expect(screen.getByRole('button', { name: 'Draw' })).toBeDisabled()
+    unmount()
+    me.user = 'fan'
+    renderWithProviders(<FloatingStreamPoll roomName="badadib-room" />)
+    expect(screen.getByRole('button', { name: 'Draw' })).toBeEnabled()
+  })
+
+  it('says so while a stake waits to be confirmed', () => {
+    setPolls({ poll: prediction(), confirming: true })
+    renderWithProviders(<FloatingStreamPoll roomName="badadib-room" />)
+    expect(screen.getByRole('status')).toHaveTextContent(/confirming your points/i)
   })
 })

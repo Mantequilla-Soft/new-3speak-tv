@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAioha } from '@aioha/react-ui';
-import { isManteAuthLogin, transferWithAioha } from '../hive-api/aioha';
+import { broadcastWithAioha, isManteAuthLogin, transferWithAioha } from '../hive-api/aioha';
 import { useHangout } from '../context/HangoutContext';
 import { useAppStore } from '../lib/store';
 
@@ -31,12 +31,24 @@ import { useAppStore } from '../lib/store';
  * account, so the SDK's boost dialog got "Not logged in" back from
  * aioha.transfer. Its transfers go through transferWithAioha instead, which
  * opens the active-key wallet prompt for a Butter Auth session (the same one the
- * wallet page uses). Everything else is the real instance.
+ * wallet page uses).
+ *
+ * Spending points (a prediction stake, a points boost) may ask for a posting
+ * signature. A Butter Auth login signs that on the server (broadcastWithAioha);
+ * the SDK wants the bare transaction id back. Everything else is the real
+ * instance.
  */
 function signerFor(aioha) {
   if (!aioha || !isManteAuthLogin()) return aioha;
   return new Proxy(aioha, {
     get(target, key) {
+      if (key === 'signAndBroadcastTx') {
+        return async (ops, keyType) => {
+          const res = await broadcastWithAioha(ops, keyType);
+          const tx = res?.result;
+          return { ...res, result: typeof tx === 'string' ? tx : (tx?.id || tx?.tx_id || tx?.trx_id || '') };
+        };
+      }
       if (key === 'transfer') return (to, amount, asset, memo) => transferWithAioha(to, amount, asset, memo);
       const value = Reflect.get(target, key);
       return typeof value === 'function' ? value.bind(target) : value;

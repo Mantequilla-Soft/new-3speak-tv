@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DockTile, Icon } from '../v2/ui';
+import { enterBoxFullscreen, releaseStreamOrientation } from '../../utils/streamFullscreen';
 import './StreamFullscreenButton.scss';
 
 const PLAYER_BOX = '.ws-player, .live-stream-player';
@@ -21,6 +22,8 @@ const boxOf = (el) => el?.closest(PLAYER_BOX) || el?.closest('.ws-page')?.queryS
  * Renders nothing where the browser cannot fullscreen an element (iPhone
  * Safari), rather than a button that does nothing.
  *
+ * On a phone it also turns the screen sideways (enterBoxFullscreen).
+ *
  * `variant="dock"`: the "Full" tile in the stream page's dock (30b); `label`
  * is its short caption.
  */
@@ -35,6 +38,7 @@ export default function StreamFullscreenButton({ variant = 'overlay', label: til
     const sync = () => {
       const box = boxOf(ref.current);
       setIsFull(!!box && document.fullscreenElement === box);
+      if (!document.fullscreenElement) releaseStreamOrientation();
     };
     document.addEventListener('fullscreenchange', sync);
     return () => document.removeEventListener('fullscreenchange', sync);
@@ -48,7 +52,7 @@ export default function StreamFullscreenButton({ variant = 'overlay', label: til
     if (document.fullscreenElement) {
       document.exitFullscreen?.().catch(() => { /* already left */ });
     } else {
-      box.requestFullscreen?.().catch(() => { /* refused: nothing to do */ });
+      enterBoxFullscreen(box);
     }
   }, []);
 

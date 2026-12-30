@@ -27,30 +27,7 @@
 .ws-page .hh-start-audio,
 .lk-room-container:has(> .ws-shorts) > .hh-start-audio {
   top: calc(12px + env(safe-area-inset-top, 0px));
-  display: inline-flex !important;
-  align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 16px 0 14px;
-  border-radius: 22px;
-  background: var(--text);
-  color: var(--bg);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  white-space: nowrap;
-  box-shadow: var(--shadow-float);
-  animation: v2-drop var(--t-slow) var(--ease);
-
-  &::before {
-    content: "volume_up"; content: "volume_up" / "";
-    font-family: "Material Symbols Rounded";
-    font-size: 18px;
-    font-weight: 400;
-    line-height: 1;
-    font-feature-settings: "liga";
-  }
-  &:hover { background: var(--text); filter: brightness(.92); }
+  @include hh.start-audio;
 }
 // Its inline style says display:block while it is needed and none after.
 .ws-page .hh-start-audio[style*="none"],
@@ -575,6 +552,7 @@
       padding: 6px 8px;
     }
     .hh-chat__msg { background: transparent; padding: 1px 4px; }
+    @include hh.chat-badge-on-avatar;
     .hh-chat__msg-name,
     .hh-chat__msg-text {
       color: var(--on-media);
@@ -801,6 +779,9 @@ body:has(.ws-shorts--landscape) {
     aspect-ratio: auto;
     border-radius: 0;
   }
+  // No layer of its own: the chat (16) has to come out above the column's dark
+  // backing (.ws-side, 15), which is drawn outside this wrapper.
+  .videoWrapper { z-index: auto; }
 
   .bottomOverlay {
     top: calc(64px + env(safe-area-inset-top, 0px));

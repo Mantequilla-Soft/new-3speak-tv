@@ -27,10 +27,11 @@ const wallet = vi.hoisted(() => ({ aioha: { id: 'aioha' }, user: null }))
 vi.mock('@aioha/react-ui', () => ({ useAioha: () => wallet }))
 const store = vi.hoisted(() => ({ authenticated: true, user: 'badadib' }))
 vi.mock('../../../src/lib/store', () => ({ useAppStore: (sel) => sel(store) }))
-const signing = vi.hoisted(() => ({ butrauth: false, transferWithAioha: vi.fn(async () => ({ success: true, result: 'tx' })) }))
+const signing = vi.hoisted(() => ({ butrauth: false, transferWithAioha: vi.fn(async () => ({ success: true, result: 'tx' })), broadcastWithAioha: vi.fn(async () => ({ success: true, result: { id: 'abc123' } })) }))
 vi.mock('../../../src/hive-api/aioha', () => ({
   isManteAuthLogin: () => signing.butrauth,
   transferWithAioha: signing.transferWithAioha,
+  broadcastWithAioha: signing.broadcastWithAioha,
 }))
 const { useStreamSession } = await import('../../../src/hooks/useStreamSession.js')
 
@@ -196,5 +197,16 @@ describe('the wallet the SDK signs boosts with', () => {
     expect(wallet.aioha.transfer).not.toHaveBeenCalled()
     // Everything else still reaches the real instance.
     expect(a.getCurrentUser()).toBe('aioha')
+  })
+})
+
+describe('signing a points spend', () => {
+  it('of a Butter Auth login goes through 3Speak\'s own signer and hands back the bare id', async () => {
+    signing.butrauth = true
+    const { result } = renderHook(() => useStreamSession())
+    const ops = [['custom_json', { id: 'x' }]]
+    const out = await result.current.aioha.signAndBroadcastTx(ops, 'posting')
+    expect(signing.broadcastWithAioha).toHaveBeenCalledWith(ops, 'posting')
+    expect(out).toEqual({ success: true, result: 'abc123' })
   })
 })

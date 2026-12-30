@@ -3,7 +3,7 @@ import { useEffect, useState, useRef, useCallback, useMemo } from 'react';
 import { useParams, useNavigate, Navigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import {
-  HangoutsProvider, StandaloneWatch, StreamVideo, StreamViewerCount, StreamQualityControl, ChatPanel, CollabRequest, useIsMobile, useChat, useBoostStore, useRoomBoost,
+  HangoutsProvider, StandaloneWatch, StreamVideo, StreamViewerCount, StreamQualityControl, ChatPanel, CollabRequest, useChat, useBoostStore, useRoomBoost,
 } from '@snapie/hangouts-react';
 import '@snapie/hangouts-react/src/styles/hangouts.css';
 import StreamBoostButton from '../components/openpods/StreamBoostButton';
@@ -25,6 +25,8 @@ import { useBattleLabels } from '../components/openpods/battleLabels';
 import { useLiveLabels, raidPath } from '../components/openpods/liveLabels';
 import FloatingStreamPoll from '../components/openpods/FloatingStreamPoll';
 import { toggleStreamFullscreen, releaseStreamOrientation } from '../utils/streamFullscreen';
+import useLayoutMediaQuery from '../hooks/useLayoutMediaQuery';
+import useReleaseOnKeyboardClose from '../hooks/useReleaseOnKeyboardClose';
 import { isBlacklisted } from '../utils/hiveBlacklist';
 import { useStreamSession } from '../hooks/useStreamSession';
 import { useLiveStreamPager } from '../hooks/useLiveStreamPager';
@@ -75,17 +77,21 @@ function StreamChatBar({ canChat, needsSignIn = false, onSignIn, signingIn = fal
   const { t } = useTranslation();
   const { sendMessage } = useChat();
   const [text, setText] = useState('');
+  const fieldRef = useRef(null);
+  useReleaseOnKeyboardClose(fieldRef);
   const submit = (e) => {
     e.preventDefault();
     const msg = text.trim();
     if (!msg || !canChat) return;
     void sendMessage(msg);
     setText('');
+    fieldRef.current?.blur(); // phones: sent, so the keyboard closes
     try { onSent?.(msg); } catch { /* mirroring is best-effort */ }
   };
   return (
     <form className="shortsBottomComment ws-shorts__bar" onSubmit={submit}>
       <textarea
+        ref={fieldRef}
         rows={1}
         placeholder={canChat ? t('misc.watchStream.saySomething') : (signingIn ? t('misc.watchStream.waitingWallet') : t('misc.watchStream.signInToChat'))}
         value={text}
@@ -195,6 +201,8 @@ function keepChatScrollInside(el) {
   return () => mo.disconnect();
 }
 
+const PHONE_LAYOUT = '(max-width: 820px), (orientation: landscape) and (max-height: 500px)';
+
 export default function WatchStream() {
   const { t } = useTranslation();
   // The SDK's goal bar text in the site language (live.boost.dialog).
@@ -215,10 +223,11 @@ export default function WatchStream() {
   const [chatTab, setChatTab] = useState('chat');
   const [recommended, setRecommended] = useState({ loading: false, videos: [] });
   // Phones get a shorts-style full-bleed player rather than the desktop grid.
-  const isMobile = useIsMobile();
-  // A phone rotated to landscape exceeds useIsMobile's 820px width breakpoint,
-  // which would wrongly flip us to the desktop grid. Track orientation and treat
-  // a SHORT landscape viewport (phones, not tablets/desktop) as mobile too.
+  // A phone rotated to landscape exceeds the 820px width breakpoint, so a SHORT
+  // landscape viewport (phones, not tablets/desktop) counts as mobile too. The
+  // choice is frozen while fullscreen: Fullscreen turns the phone, and swapping
+  // to the desktop grid mid-turn remounts the player.
+  const mobileLayout = useLayoutMediaQuery(PHONE_LAYOUT);
   const [isLandscape, setIsLandscape] = useState(
     () => typeof window !== 'undefined' && window.matchMedia?.('(orientation: landscape)').matches === true,
   );
@@ -235,7 +244,6 @@ export default function WatchStream() {
     phone.addEventListener('change', update);
     return () => { land.removeEventListener('change', update); phone.removeEventListener('change', update); };
   }, []);
-  const mobileLayout = isMobile || phoneLandscape;
 
   // Fullscreen (phones, a landscape stream): the whole page goes fullscreen, so
   // the boost and report dialogs still show over it, and the phone turns
@@ -574,7 +582,7 @@ export default function WatchStream() {
                         <span className="actionLabel">{t('misc.watchStream.chat')}</span>
                       </div>
                       <CollabRequest variant="rail" canRequest={canInteract} />
-                      <StreamBoostButton variant="rail" />
+                      <StreamBoostButton variant="rail" onSignIn={signIn} signingIn={signingIn} />
                       <StreamPointsButton variant="rail" />
                       <StreamVolumeControl variant="rail" volume={vol.volume} muted={vol.muted} onVolume={vol.setVolume} onToggleMute={vol.toggleMute} />
                       {streamLandscape === true && (
@@ -624,7 +632,7 @@ export default function WatchStream() {
                     <FloatingStreamPoll roomName={streamId} labels={liveLabels} />
 
                     {chatOverlayOn && (
-                      <div className="ws-shorts__chat">
+                      <div className="ws-shorts__chat" ref={keepChatScrollInside}>
                         {/* Messages only — the composer lives in the bottom bar. */}
                         <ChatPanel readOnly readOnlyNotice="" liveLabels={liveLabels} />
                       </div>
@@ -737,7 +745,7 @@ export default function WatchStream() {
                   {needsSignIn
                     ? <StreamSignInButton variant="dock" label={t('misc.watchStream.signInRaiseHand')} onSignIn={signIn} busy={signingIn} />
                     : <CollabRequest canRequest={canInteract} />}
-                  <StreamBoostButton />
+                  <StreamBoostButton onSignIn={signIn} signingIn={signingIn} />
                   <StreamPointsButton />
                   <DockTile icon={copied ? 'check' : 'ios_share'} label={copied ? t('common.actions.copied') : t('common.actions.share')} onClick={copyLink} title={t('misc.watchStream.copyLink')} />
                   <StreamFullscreenButton variant="dock" label={t('misc.watchStream.full')} />

@@ -26,6 +26,18 @@
   @include hh.battle;
   .hh-battle-bar--overlay { top: 44px; }
 
+  // "Click to enable audio" (the installed app blocks sound until a tap): in the
+  // middle of the player. The SDK pins it to the top of the screen, where the
+  // site's top bar covers it. Under a pre-roll (45), like the other controls.
+  .hh-start-audio {
+    position: absolute;
+    top: calc(50% - 22px);
+    z-index: 41;
+    @include hh.start-audio;
+
+    &[style*="none"] { display: none !important; }
+  }
+
   &__viewers {
     position: absolute;
     top: 12px;

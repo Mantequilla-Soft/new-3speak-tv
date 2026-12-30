@@ -25,6 +25,22 @@ export function toggleStreamFullscreen(doc = document, scr = globalThis.screen) 
   return 'none';
 }
 
+/**
+ * Fullscreen for one player box (StreamFullscreenButton). On a touch device the
+ * screen turns sideways too, unless the stream itself is a vertical one.
+ * Resolves to true when it asked the screen to turn.
+ */
+export async function enterBoxFullscreen(box, scr = globalThis.screen, win = globalThis.window) {
+  try {
+    await box.requestFullscreen({ navigationUI: 'hide' });
+  } catch { return false; /* refused: nothing to do */ }
+  const video = box.querySelector('.hh-stream-video video');
+  const vertical = !!video && video.videoHeight > video.videoWidth;
+  if (vertical || !win?.matchMedia?.('(pointer: coarse)').matches || !scr?.orientation?.lock) return false;
+  try { await scr.orientation.lock('landscape'); } catch { /* it cannot turn: fullscreen as it is */ }
+  return true;
+}
+
 /** After leaving fullscreen: let the phone turn freely again. */
 export function releaseStreamOrientation(scr = globalThis.screen) {
   try { scr?.orientation?.unlock?.(); } catch { /* it never locked */ }

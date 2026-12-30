@@ -136,6 +136,24 @@
   &:focus { outline: none; border-color: var(--accent); box-shadow: none; }
 }
 
+// The badge a chatter wears (points shop), on the top right of their avatar. The
+// SDK gives it the class of its unread counter, which sits in the corner of the
+// whole chat. The message body starts 8px (the gap) right of the 24px avatar.
+@mixin chat-badge-on-avatar {
+  .hh-chat__msg-body { position: relative; }
+  .hh-chat__msg-name .hh-chat__badge {
+    top: -3px;
+    right: auto;
+    left: -17px;
+    width: 14px;
+    height: 14px;
+    background: none;
+    font-size: 11px;
+    line-height: 1;
+    text-shadow: none;
+  }
+}
+
 // The live chat (ChatPanel) inside a v2 surface: messages scroll inside, the
 // composer is a 44px filled field over a divider.
 @mixin chat {
@@ -158,6 +176,7 @@
   }
   .hh-chat__msg { gap: 8px; }
   .hh-chat__msg-avatar { width: 24px; height: 24px; border-radius: 50%; }
+  @include chat-badge-on-avatar;
   .hh-chat__msg-name { color: var(--text); font-size: 14px; font-weight: 700; }
   .hh-chat__msg-text { color: var(--text); font-size: 14px; line-height: 1.4; }
   .hh-chat__mention { color: var(--cyan); font-weight: 700; }
@@ -207,6 +226,14 @@
   .hh-chat__msg { display: block; padding: 0; }
   .hh-chat__msg-avatar { display: none; }
   .hh-chat__msg-body { display: inline; }
+  // No avatar here: the worn badge sits in the line, before the name.
+  .hh-chat__msg-name .hh-chat__badge {
+    position: static;
+    display: inline;
+    margin-right: 4px;
+    background: none;
+    font-size: 13px;
+  }
   .hh-chat__msg-name { display: inline; margin-right: 4px; color: var(--cyan); font-size: 14px; font-weight: 700; }
   .hh-chat__msg-name--tappable { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 700; color: var(--cyan); }
   .hh-chat__msg-text { display: inline; }
@@ -1404,4 +1431,32 @@
     line-height: 1.4;
   }
   .hh-battle-invite__sub { color: var(--muted); opacity: 1; font-size: 13px; }
+}
+
+// The SDK's "Click to enable audio" pill. The caller places it.
+@mixin start-audio {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px 0 14px;
+  border-radius: 22px;
+  background: var(--text);
+  color: var(--bg);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: var(--shadow-float);
+  animation: v2-drop var(--t-slow) var(--ease);
+
+  &::before {
+    content: "volume_up"; content: "volume_up" / "";
+    font-family: "Material Symbols Rounded";
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1;
+    font-feature-settings: "liga";
+  }
+  &:hover { background: var(--text); filter: brightness(.92); }
 }

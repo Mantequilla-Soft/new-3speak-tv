@@ -29,6 +29,11 @@
   &:hover { background: var(--media-scrim-strong); }
 }
 
+// The goal bar opens the boost dialog (StreamBoostButton). Not while the phone's
+// info block it sits in has faded out.
+.can-boost-goal .hh-boost-goal--overlay { pointer-events: auto; cursor: pointer; }
+.can-boost-goal .ws-shorts.ws-info-hidden .hh-boost-goal--overlay { pointer-events: none; }
+
 // The clip tile spins while the clip is being cut.
 .stream-clip.is-busy .material-symbols-rounded { animation: v2-spin 1s linear infinite; }
 

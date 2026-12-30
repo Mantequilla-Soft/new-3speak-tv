@@ -140,7 +140,7 @@ export default function LiveStreamPlayer({ roomName, chatSlot = null, onChatSent
             <StreamRewindPlayer rewind={rewind} />
             <StreamRewindButton rewind={rewind} variant="overlay" />
             <StreamVolumeControl volume={vol.volume} muted={vol.muted} onVolume={vol.setVolume} onToggleMute={vol.toggleMute} />
-            <StreamBoostButton variant="overlay" />
+            <StreamBoostButton variant="overlay" onSignIn={signIn} signingIn={signingIn} />
             <LiveCaptionsOverlay show={captionsOn} />
             <LiveCaptionsToggle variant="overlay" on={captionsOn} onToggle={toggleCaptions} />
             <StreamFullscreenButton />
