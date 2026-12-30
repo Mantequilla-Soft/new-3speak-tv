@@ -478,10 +478,15 @@ function ChatFeed({ fade, max, dock }) {
   // Messages, boosts and bought messages in the order they got here. Not by their own times:
   // those come from the sender's clock and from Hive.
   const [arrival] = useState(() => new Map());
+  // The server also writes a bought message into the chat (`ra-<order>`, the same
+  // id): one line for both, and after a reload the chat's copy is the only one.
+  const inChat = new Set(messages.map((m) => m.id));
   const lines = [
-    ...messages.map((msg) => ({ id: `chat-${msg.id}`, msg })),
+    ...messages.map((msg) => (msg.system && String(msg.id).startsWith("ra-")
+      ? { id: msg.id, event: { id: msg.id, sender: msg.name, message: msg.text } }
+      : { id: `chat-${msg.id}`, msg })),
     ...boosts.map((boost) => ({ id: `boost-${boost.id}`, boost })),
-    ...bought.map((event) => ({ id: event.id, event })),
+    ...bought.filter((event) => !inChat.has(event.id)).map((event) => ({ id: event.id, event })),
   ];
   lines.forEach(({ id }) => { if (!arrival.has(id)) arrival.set(id, arrival.size); });
   lines.sort((a, b) => arrival.get(a.id) - arrival.get(b.id));

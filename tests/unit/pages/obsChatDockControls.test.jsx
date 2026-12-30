@@ -146,6 +146,22 @@ describe('OBS dock controls', () => {
     expect(screen.queryByText('Not paid for')).not.toBeInTheDocument()
   })
 
+  it('shows a bought message once when the server also writes it into the chat, and after a reload', async () => {
+    const { container } = await renderDock('?key=k1&dock=1&control=badadib.secret')
+    await screen.findByRole('tab', { name: 'Boosts' })
+    const line = (id, message) => act(() => {
+      chat.listeners.forEach((add) => add({ id, text: message, identity: 'badadib', name: 'badadib', system: { kind: 'highlight', from: 'badadib' } }))
+    })
+    const event = { type: 'readaloud', id: 'ra-1', sender: 'badadib', message: 'Read this out loud', timestamp: Date.now() }
+    act(() => { data.handlers.get('boost')({ payload: new TextEncoder().encode(JSON.stringify(event)), from: undefined }) })
+    line('ra-1', 'Read this out loud')
+    expect(screen.getAllByText('Read this out loud')).toHaveLength(1)
+    // From before this dock opened: only the chat has it.
+    line('ra-0', 'Bought earlier')
+    expect(screen.getByText('Bought earlier')).toBeVisible()
+    expect(container.querySelectorAll('.obs-chat__msg--readaloud')).toHaveLength(2)
+  })
+
   it('keeps the messages, and those that arrive while another tab is open', async () => {
     await renderDock('?key=k1&dock=1&control=badadib.secret')
     await screen.findByRole('tab', { name: 'Boosts' })
