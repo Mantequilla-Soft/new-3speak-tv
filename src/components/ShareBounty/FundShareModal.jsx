@@ -11,7 +11,7 @@ import {
   useVideoBounty, videoBountyKey, claimShareBounty, loadShareBounties, endSharePool, funderNames,
   fundingCurrencies, fundPoolWithPoints,
 } from '../../lib/shareBountyApi';
-import { walletSigner } from '../../lib/pointsSpend';
+import { pointsWaitText, walletSigner } from '../../lib/pointsSpend';
 import { notifyPointsChanged } from '../../utils/pointsApi';
 import { usePointsInfo } from '../Wallet/channelPoints';
 import FundedBy from './FundedBy';
@@ -134,7 +134,7 @@ export default function FundShareModal({ open, onClose, author, permlink, title,
       if (!outcome.ok) {
         if (outcome.code === 'sign' && /cancel|reject|denied/i.test(outcome.message || '')) return;
         const byCode = {
-          insufficient: t('ads.promote.notEnoughPoints'),
+          insufficient: pointsWaitText(outcome) || t('ads.promote.notEnoughPoints'),
           below_the_minimum: minText,
           creator_declined: t('shareEarn.fund.refused'),
           not_open_to_pools: t('shareEarn.fund.refused'),

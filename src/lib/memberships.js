@@ -23,7 +23,7 @@ import {
   depositAndCallContract,
   IS_VSC_TESTNET,
 } from '../utils/vscContract';
-import { spendPointsAs, walletSigner } from './pointsSpend';
+import { pointsWaitText, spendPointsAs, walletSigner } from './pointsSpend';
 import { notifyPointsChanged } from '../utils/pointsApi';
 import {
   broadcastWithAioha,
@@ -519,7 +519,7 @@ export function payFailText(out) {
   if (out?.code === 'session') return t('memberships.join.pointsSession');
   if (out?.code === 'off') return t('memberships.errors.unavailable');
   if (out?.code === 'members_only') return t('memberships.playlist.membersOnlyBuy');
-  if (out?.code === 'insufficient') return t('memberships.join.notEnoughPoints');
+  if (out?.code === 'insufficient') return pointsWaitText(out) || t('memberships.join.notEnoughPoints');
   if (out?.code === 'busy') return t('memberships.join.busy');
   if (out?.code === 'timeout') return t('memberships.join.pending');
   if (/cancel|reject|denied/i.test(out?.message || '')) return null;

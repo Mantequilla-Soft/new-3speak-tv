@@ -16,7 +16,7 @@ import PointsQuests from '../components/Wallet/PointsQuests';
 import PointsDoubleBanner from '../components/Wallet/PointsDouble';
 import ShareEarningsTile from '../components/Wallet/ShareEarningsTile';
 import HelperScoreCard from '../components/Wallet/HelperScoreCard';
-import { usePointsAwardsConfig, usePointsInfoStatus } from '../components/Wallet/channelPoints';
+import { splitPoints, usePointsAwardsConfig, usePointsInfoStatus } from '../components/Wallet/channelPoints';
 import { loadWalletState } from '../lib/walletOps';
 import { toastIn } from '../utils/toast';
 import { ENABLE_SUBS } from '../utils/config';
@@ -251,7 +251,7 @@ function Wallet() {
   // Points in Send and Receive once the points server sends points between
   // accounts (its awards config says `transfer`).
   const awardsConfig = usePointsAwardsConfig(own && !!pointsInfo);
-  const pointsSend = own && pointsInfo && awardsConfig?.transfer ? { balance: pointsInfo.balance } : null;
+  const pointsSend = own && pointsInfo && awardsConfig?.transfer ? { balance: pointsInfo.balance, split: splitPoints(pointsInfo) } : null;
 
   // A points Receive code (lib/scannedRecipient pointsReceiveCode) opens here
   // as /wallet?send=points&to=…&amount=…: the Send window on Points, filled in.

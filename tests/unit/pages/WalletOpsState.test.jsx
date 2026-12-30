@@ -80,7 +80,7 @@ describe('Wallet page: a points Receive link', () => {
     await waitFor(() => expect(m.transfer).not.toBeNull())
     expect(m.transfer.selectedCoin).toEqual({ name: 'POINTS' })
     expect(m.transfer.initial).toEqual({ to: 'badadib', amount: 500 })
-    expect(m.transfer.points).toEqual({ balance: 900 })
+    expect(m.transfer.points).toEqual({ balance: 900, split: null })
     expect(m.transfer.user).toBe('alice')
   })
 })

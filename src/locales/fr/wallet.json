@@ -337,7 +337,7 @@
     "onHive": "sur Hive",
     "token": {
       "onChain": "{{n}} d'entre eux sont sur Magi en 3SP.",
-      "onTheWay": "{{n}} de plus arrivent dans l'heure."
+      "onTheWay": "{{n}} autres sont en cours de confirmation. Cela se fait une fois par jour, ou en quelques minutes quand vous essayez de les dépenser."
     },
     "openVideo": "Ouvrir la vidéo",
     "earnGroup": {
@@ -409,7 +409,10 @@
       "failed": "Les points n'ont pas pu être envoyés. Réessayez."
     },
     "receive": "Recevoir des points",
-    "slow": "Cela peut prendre jusqu’à une minute."
+    "slow": "Cela peut prendre jusqu’à une minute.",
+    "ready": "{{n}} prêts à dépenser",
+    "confirming": "{{n}} en cours de confirmation",
+    "notReady": "Vous pouvez dépenser {{ready}} points pour le moment. {{waiting}} autres sont en cours de confirmation. Réessayez dans une minute ou deux."
   },
   "helper": {
     "title": "Score d'entraide",

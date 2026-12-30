@@ -198,6 +198,18 @@ export async function fetchPointsHistory(user, before) {
   return r.json();
 }
 
+/**
+ * A balance in two parts: `ready` can be spent now, `waiting` was earned lately
+ * and still has to be confirmed. Null when all of it is ready, or the points
+ * server says nothing about it. What is on chain can be behind the balance (a
+ * spend that is still confirming), so `ready` is never more than either allows.
+ */
+export function splitPoints(info) {
+  const waiting = Number(info?.token?.unminted) || 0;
+  if (!(waiting > 0) || typeof info.token.onChain !== 'number') return null;
+  return { ready: Math.max(0, Math.min(info.token.onChain, info.balance - waiting)), waiting };
+}
+
 /** Coming back to the tab reads the balance again, not more often than this. */
 export const REFOCUS_MIN_MS = 30_000;
 

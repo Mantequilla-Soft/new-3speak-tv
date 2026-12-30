@@ -331,7 +331,7 @@
     "onHive": "在 Hive 上",
     "token": {
       "onChain": "其中 {{n}} 已作为 3SP 存于 Magi。",
-      "onTheWay": "另有 {{n}} 将在一小时内到账。"
+      "onTheWay": "另有 {{n}} 正在确认中。每天确认一次，或在你尝试使用时于几分钟内完成。"
     },
     "openVideo": "打开视频",
     "earnGroup": {
@@ -403,7 +403,10 @@
       "failed": "积分发送失败,请重试。"
     },
     "receive": "接收积分",
-    "slow": "这可能需要最多一分钟。"
+    "slow": "这可能需要最多一分钟。",
+    "ready": "可用 {{n}}",
+    "confirming": "确认中 {{n}}",
+    "notReady": "你现在可以使用 {{ready}} 积分，另有 {{waiting}} 积分正在确认中。请过一两分钟再试。"
   },
   "helper": {
     "title": "助力分",

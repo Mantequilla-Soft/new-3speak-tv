@@ -87,6 +87,26 @@
     color: var(--cyan);
     @include v2.mobile { font-size: 16px; }
   }
+  &__amount {
+    flex: none;
+    max-width: 65%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+  // What can be spent now, and what still has to be confirmed.
+  &__split {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    column-gap: 10px;
+    font-size: 12px;
+    text-align: right;
+    color: var(--text);
+    .is-waiting { color: var(--muted); }
+    @include v2.mobile { flex-direction: column; font-size: 11px; }
+  }
   &__chev {
     flex: none;
     color: var(--muted);

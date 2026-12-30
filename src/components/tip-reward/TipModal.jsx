@@ -23,8 +23,9 @@ import { QRCodeSVG } from 'qrcode.react';
 import { recurrentTransferOp, stopRecurrentTransferOp, findMonthlySupport, formatMonth, formatInterval, isMonthly } from '../../lib/recurringTip';
 import { LIGHTNING_PRESETS, requestLightningInvoice, isLightningInvoicePaid, hasWebln, payWithWebln, fetchLightningReceiver } from '../../lib/lightningTip';
 import { boostMemo, boostWallKey } from '../../lib/boosts';
-import { usePointsAwardsConfig, usePointsInfo } from '../Wallet/channelPoints';
+import { splitPoints, usePointsAwardsConfig, usePointsInfo } from '../Wallet/channelPoints';
 import { sendPoints } from '../../lib/pointsTransfer';
+import { pointsWaitText } from '../../lib/pointsSpend';
 
 const POINTS_PRESETS = [100, 500, 1000, 5000];
 
@@ -88,6 +89,7 @@ const TipModal = ({ recipient, permlink, memoLink, onClose, variant, boost = fal
   const canPoints = !isPage && !boost && !!activetUser && activetUser !== recipient;
   const pointsInfo = usePointsInfo(canPoints ? activetUser : null);
   const pointsConfig = usePointsAwardsConfig(!!pointsInfo);
+  const pointsSplit = splitPoints(pointsInfo);
   const pointsTips = canPoints && !!pointsInfo && !!pointsConfig?.transfer;
   const [points, setPoints] = useState(String(POINTS_PRESETS[0]));
   const [sendingPoints, setSendingPoints] = useState(false);
@@ -348,7 +350,7 @@ const TipModal = ({ recipient, permlink, memoLink, onClose, variant, boost = fal
       if (!outcome.ok) {
         if (outcome.code === 'sign' && /cancel|reject|denied/i.test(outcome.message || '')) return;
         toast.error(outcome.code === 'insufficient'
-          ? t('wallet.points.send.tooMany', { n: formatNumber(pointsInfo.balance) })
+          ? pointsWaitText(outcome) || t('wallet.points.send.tooMany', { n: formatNumber(pointsInfo.balance) })
           : outcome.message || t('wallet.points.send.failed'));
         return;
       }
@@ -392,6 +394,12 @@ const TipModal = ({ recipient, permlink, memoLink, onClose, variant, boost = fal
             <span className="num">{formatNumber(pointsInfo.balance)}</span>
           </span>
         </div>
+        {pointsSplit && (
+          <div className="dlg-note tip-v2__note">
+            <span className="num">{t('wallet.points.ready', { n: formatNumber(pointsSplit.ready) })}</span>
+            <span className="num">{t('wallet.points.confirming', { n: formatNumber(pointsSplit.waiting) })}</span>
+          </div>
+        )}
         <Button variant="primary" size={48} block className="dlg-main tip-v2__send" trailing="toll" loading={sendingPoints} disabled={sendingPoints} onClick={handlePointsTip}>
           {pointsNum >= 1 ? t('wallet.points.send.button', { n: formatNumber(pointsNum) }) : t('engagement.tip.send')}
         </Button>

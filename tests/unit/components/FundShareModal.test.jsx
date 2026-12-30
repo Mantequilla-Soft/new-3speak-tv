@@ -15,7 +15,8 @@ vi.mock('../../../src/components/modal/usePostThumb', () => ({ default: () => ({
 // Points go through the points server (lib/pointsSpend): a stand-in here, and a
 // balance from the wallet hook.
 const pts = vi.hoisted(() => ({ balance: 4209, spendPointsAs: null }))
-vi.mock('../../../src/lib/pointsSpend', () => ({
+vi.mock('../../../src/lib/pointsSpend', async (importOriginal) => ({
+  ...(await importOriginal()),
   spendPointsAs: (...a) => pts.spendPointsAs(...a),
   walletSigner: (fn) => fn,
 }))
