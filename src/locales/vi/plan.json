@@ -39,17 +39,29 @@
   },
   "rhythm": {
     "title": "Nhịp đăng bài của bạn",
-    "sub": "Bạn muốn đăng thường xuyên đến mức nào. Mỗi tuần sẽ cho thấy còn thiếu gì.",
+    "sub": "Bạn muốn đăng thường xuyên đến mức nào, theo tuần hay theo tháng. Lịch sẽ cho thấy còn thiếu gì.",
     "thisWeek": "Tuần này",
+    "thisMonth": "Tháng này",
     "set": "Đặt nhịp đăng",
     "edit": "Đổi nhịp đăng",
-    "none": "Chọn tần suất bạn muốn đăng, và mỗi tuần sẽ cho thấy còn thiếu gì.",
+    "none": "Chọn tần suất bạn muốn đăng, theo tuần hay theo tháng, và lịch sẽ cho thấy còn thiếu gì.",
     "perWeek": {
       "video": "Video mỗi tuần",
       "short": "Short mỗi tuần",
       "audio": "Bài âm thanh mỗi tuần",
       "live": "Buổi phát trực tiếp mỗi tuần"
     },
+    "perMonth": {
+      "video": "Video mỗi tháng",
+      "short": "Short mỗi tháng",
+      "audio": "Bài âm thanh mỗi tháng",
+      "live": "Buổi phát trực tiếp mỗi tháng"
+    },
+    "period": {
+      "week": "Theo tuần",
+      "month": "Theo tháng"
+    },
+    "periodLabel": "{{kind}}: theo tuần hay theo tháng",
     "less": "Giảm: {{kind}}",
     "more": "Tăng: {{kind}}",
     "weekStart": "Tuần bắt đầu vào",
@@ -59,9 +71,11 @@
     "saved": "Đã lưu nhịp đăng",
     "met": "Đã đạt nhịp đăng",
     "stillOpen": "Còn thiếu:",
+    "stillOpenIn": "Còn thiếu trong {{month}}:",
     "missing": "{{kind}}: còn {{n}}",
     "progress": "{{have}} trên {{goal}}",
-    "progressLabel": "{{kind}}: {{have}} trên {{goal}} tuần này"
+    "progressLabel": "{{kind}}: {{have}} trên {{goal}} tuần này",
+    "progressLabelMonth": "{{kind}}: {{have}} trên {{goal}} tháng này"
   },
   "entry": {
     "title": "Tiêu đề",

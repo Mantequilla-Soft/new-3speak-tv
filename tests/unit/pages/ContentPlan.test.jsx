@@ -121,8 +121,54 @@ describe('Content plan: the month', () => {
     await user.click(within(sheet).getByRole('button', { name: 'More: Short' }))
     await user.click(within(sheet).getByRole('tab', { name: 'Sunday' }))
     await user.click(within(sheet).getByRole('button', { name: 'Save rhythm' }))
-    expect(api.putPlan).toHaveBeenCalledWith('badadib', { cadence: { video: 0, short: 2, audio: 0, live: 0 }, weekStart: 0 })
+    expect(api.putPlan).toHaveBeenCalledWith('badadib', {
+      cadence: { video: 0, short: 2, audio: 0, live: 0 }, period: { video: 'week', short: 'week', audio: 'week', live: 'week' }, weekStart: 0,
+    })
     expect(toastMessages(toast.success)).toContain('Rhythm saved')
+  })
+
+  it('a kind can count per month: this month on top, and what the month still needs under the grid', async () => {
+    api.getPlan = vi.fn(async () => ({ plan: {
+      cadence: { video: 4, short: 1, audio: 0, live: 0 }, period: { video: 'month', short: 'week', audio: 'week', live: 'week' }, weekStart: 1, updatedAt: null,
+    } }))
+    const { user } = mount()
+    // January: the video that went out on the 5th and the one planned for the 13th (Alice's is hers).
+    expect(await screen.findByLabelText('Video: 2 of 4 this month')).toBeInTheDocument()
+    expect(screen.getByLabelText('Short: 1 of 1 this week')).toBeInTheDocument()
+    const grid = screen.getByRole('grid')
+    expect(within(grid).getByText('Still open in January:')).toBeInTheDocument()
+    expect(within(grid).getByText('Video: 2 more')).toBeInTheDocument()
+    // The weeks do not count videos any more.
+    expect(within(grid).queryByText('Video: 1 more')).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Change rhythm' }))
+    const sheet = screen.getByRole('dialog', { name: 'Your posting rhythm' })
+    expect(within(sheet).getByText('Videos a month')).toBeInTheDocument()
+    // Shorts per month, then up to 30 (a week stops at 21).
+    await user.click(within(within(sheet).getByRole('tablist', { name: 'Short: per week or per month' })).getByRole('tab', { name: 'Per month' }))
+    expect(within(sheet).getByText('Shorts a month')).toBeInTheDocument()
+    for (let i = 0; i < 29; i += 1) await user.click(within(sheet).getByRole('button', { name: 'More: Short' }))
+    // Back to a week keeps the count within a week's.
+    await user.click(within(within(sheet).getByRole('tablist', { name: 'Video: per week or per month' })).getByRole('tab', { name: 'Per week' }))
+    await user.click(within(sheet).getByRole('button', { name: 'Save rhythm' }))
+    expect(api.putPlan).toHaveBeenCalledWith('badadib', {
+      cadence: { video: 4, short: 30, audio: 0, live: 0 }, period: { video: 'week', short: 'month', audio: 'week', live: 'week' }, weekStart: 1,
+    })
+  })
+
+  it('a month holds up to 60, and going back to a week cuts the count to 21', async () => {
+    api.getPlan = vi.fn(async () => ({ plan: {
+      cadence: { video: 50, short: 0, audio: 0, live: 0 }, period: { video: 'month', short: 'week', audio: 'week', live: 'week' }, weekStart: 1, updatedAt: null,
+    } }))
+    const { user } = mount()
+    await screen.findByLabelText('Video: 2 of 50 this month')
+    await user.click(screen.getByRole('button', { name: 'Change rhythm' }))
+    const sheet = screen.getByRole('dialog', { name: 'Your posting rhythm' })
+    await user.click(within(within(sheet).getByRole('tablist', { name: 'Video: per week or per month' })).getByRole('tab', { name: 'Per week' }))
+    expect(within(sheet).getByText('Videos a week')).toBeInTheDocument()
+    expect(within(sheet).getByRole('button', { name: 'More: Video' })).toBeDisabled()
+    await user.click(within(sheet).getByRole('button', { name: 'Save rhythm' }))
+    expect(api.putPlan.mock.calls[0][1].cadence.video).toBe(21)
   })
 })
 

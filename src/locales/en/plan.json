@@ -39,17 +39,29 @@
   },
   "rhythm": {
     "title": "Your posting rhythm",
-    "sub": "How often you want to post. Each week then shows what it still needs.",
+    "sub": "How often you want to post, per week or per month. The calendar then shows what is still open.",
     "thisWeek": "This week",
+    "thisMonth": "This month",
     "set": "Set your rhythm",
     "edit": "Change rhythm",
-    "none": "Set how often you want to post, and each week shows what it still needs.",
+    "none": "Set how often you want to post, per week or per month, and the calendar shows what is still open.",
     "perWeek": {
       "video": "Videos a week",
       "short": "Shorts a week",
       "audio": "Audio posts a week",
       "live": "Live streams a week"
     },
+    "perMonth": {
+      "video": "Videos a month",
+      "short": "Shorts a month",
+      "audio": "Audio posts a month",
+      "live": "Live streams a month"
+    },
+    "period": {
+      "week": "Per week",
+      "month": "Per month"
+    },
+    "periodLabel": "{{kind}}: per week or per month",
     "less": "Fewer: {{kind}}",
     "more": "More: {{kind}}",
     "weekStart": "Weeks start on",
@@ -59,9 +71,11 @@
     "saved": "Rhythm saved",
     "met": "Rhythm met",
     "stillOpen": "Still open:",
+    "stillOpenIn": "Still open in {{month}}:",
     "missing": "{{kind}}: {{n}} more",
     "progress": "{{have}} of {{goal}}",
-    "progressLabel": "{{kind}}: {{have}} of {{goal}} this week"
+    "progressLabel": "{{kind}}: {{have}} of {{goal}} this week",
+    "progressLabelMonth": "{{kind}}: {{have}} of {{goal}} this month"
   },
   "entry": {
     "title": "Title",

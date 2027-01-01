@@ -39,17 +39,29 @@
   },
   "rhythm": {
     "title": "Paylaşım ritmin",
-    "sub": "Ne sıklıkla paylaşmak istediğin. Her hafta neyin eksik kaldığını gösterir.",
+    "sub": "Ne sıklıkla paylaşmak istediğin, haftalık mı aylık mı. Takvim neyin eksik kaldığını gösterir.",
     "thisWeek": "Bu hafta",
+    "thisMonth": "Bu ay",
     "set": "Ritmini belirle",
     "edit": "Ritmi değiştir",
-    "none": "Ne sıklıkla paylaşmak istediğini belirle, her hafta neyin eksik kaldığını göstersin.",
+    "none": "Haftalık mı aylık mı, ne sıklıkla paylaşmak istediğini belirle, takvim neyin eksik kaldığını göstersin.",
     "perWeek": {
       "video": "Haftalık video",
       "short": "Haftalık Short",
       "audio": "Haftalık ses paylaşımı",
       "live": "Haftalık canlı yayın"
     },
+    "perMonth": {
+      "video": "Aylık video",
+      "short": "Aylık Short",
+      "audio": "Aylık ses paylaşımı",
+      "live": "Aylık canlı yayın"
+    },
+    "period": {
+      "week": "Haftalık",
+      "month": "Aylık"
+    },
+    "periodLabel": "{{kind}}: haftalık veya aylık",
     "less": "Azalt: {{kind}}",
     "more": "Artır: {{kind}}",
     "weekStart": "Haftalar şu gün başlar",
@@ -59,9 +71,11 @@
     "saved": "Ritim kaydedildi",
     "met": "Ritim tamam",
     "stillOpen": "Hâlâ eksik:",
+    "stillOpenIn": "{{month}} ayında hâlâ eksik:",
     "missing": "{{kind}}: {{n}} daha",
     "progress": "{{have}} / {{goal}}",
-    "progressLabel": "{{kind}}: bu hafta {{goal}} içinde {{have}}"
+    "progressLabel": "{{kind}}: bu hafta {{goal}} içinde {{have}}",
+    "progressLabelMonth": "{{kind}}: bu ay {{goal}} içinde {{have}}"
   },
   "entry": {
     "title": "Başlık",

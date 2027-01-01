@@ -39,17 +39,29 @@
   },
   "rhythm": {
     "title": "Ang ritmo mo sa pag-post",
-    "sub": "Gaano kadalas mo gustong mag-post. Ipapakita ng bawat linggo ang kulang pa.",
+    "sub": "Gaano kadalas mo gustong mag-post, kada linggo o kada buwan. Ipapakita ng kalendaryo ang kulang pa.",
     "thisWeek": "Ngayong linggo",
+    "thisMonth": "Ngayong buwan",
     "set": "Itakda ang ritmo",
     "edit": "Baguhin ang ritmo",
-    "none": "Itakda kung gaano kadalas mo gustong mag-post, at ipapakita ng bawat linggo ang kulang pa.",
+    "none": "Itakda kung gaano kadalas mo gustong mag-post, kada linggo o kada buwan, at ipapakita ng kalendaryo ang kulang pa.",
     "perWeek": {
       "video": "Mga video kada linggo",
       "short": "Mga Short kada linggo",
       "audio": "Mga audio post kada linggo",
       "live": "Mga live stream kada linggo"
     },
+    "perMonth": {
+      "video": "Mga video kada buwan",
+      "short": "Mga Short kada buwan",
+      "audio": "Mga audio post kada buwan",
+      "live": "Mga live stream kada buwan"
+    },
+    "period": {
+      "week": "Kada linggo",
+      "month": "Kada buwan"
+    },
+    "periodLabel": "{{kind}}: kada linggo o kada buwan",
     "less": "Bawasan: {{kind}}",
     "more": "Dagdagan: {{kind}}",
     "weekStart": "Nagsisimula ang linggo sa",
@@ -59,9 +71,11 @@
     "saved": "Na-save ang ritmo",
     "met": "Naabot ang ritmo",
     "stillOpen": "Kulang pa:",
+    "stillOpenIn": "Kulang pa sa {{month}}:",
     "missing": "{{kind}}: {{n}} pa",
     "progress": "{{have}} sa {{goal}}",
-    "progressLabel": "{{kind}}: {{have}} sa {{goal}} ngayong linggo"
+    "progressLabel": "{{kind}}: {{have}} sa {{goal}} ngayong linggo",
+    "progressLabelMonth": "{{kind}}: {{have}} sa {{goal}} ngayong buwan"
   },
   "entry": {
     "title": "Pamagat",

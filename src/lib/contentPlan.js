@@ -19,10 +19,15 @@ import { KINDS } from './scriptsModel';
 
 export const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 export const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
-/** Posts a week per kind, at most (the checker refuses more). */
+/** A kind's rhythm counts per week or per month. */
+export const PERIODS = ['week', 'month'];
+/** Posts a week, and a month, per kind at most (the checker refuses more). */
 export const CADENCE_MAX = 21;
+export const CADENCE_MAX_MONTH = 60;
+export const cadenceMax = (period) => (period === 'month' ? CADENCE_MAX_MONTH : CADENCE_MAX);
 export const DEFAULT_PLAN = Object.freeze({
   cadence: Object.freeze({ video: 0, short: 0, audio: 0, live: 0 }),
+  period: Object.freeze({ video: 'week', short: 'week', audio: 'week', live: 'week' }),
   weekStart: 1,
 });
 /**
@@ -197,25 +202,29 @@ export function byDay(entries) {
 /** Plan settings as the page uses them, whatever the server (or nothing) said. */
 export function normalisePlan(p) {
   const cadence = {};
+  const period = {};
   for (const k of KINDS) {
+    period[k] = PERIODS.includes(p?.period?.[k]) ? p.period[k] : 'week';
     const n = Math.round(Number(p?.cadence?.[k]));
-    cadence[k] = Number.isFinite(n) ? Math.min(CADENCE_MAX, Math.max(0, n)) : 0;
+    cadence[k] = Number.isFinite(n) ? Math.min(cadenceMax(period[k]), Math.max(0, n)) : 0;
   }
-  return { cadence, weekStart: p?.weekStart === 0 ? 0 : 1 };
+  return { cadence, period, weekStart: p?.weekStart === 0 ? 0 : 1 };
 }
 
 export const hasRhythm = (cadence) => KINDS.some((k) => (cadence?.[k] || 0) > 0);
+const periodOf = (period, k) => (period?.[k] === 'month' ? 'month' : 'week');
+/** Whether any kind has a goal counted per `which` ('week' or 'month'). */
+export const hasPeriod = (cadence, period, which) => KINDS.some((k) => (cadence?.[k] || 0) > 0 && periodOf(period, k) === which);
 
 /**
- * Posts per kind in the week starting `weekKey`: what went out, what is
- * scheduled or premiering, and planned projects not published yet. A published
- * project is left out, since its video counts already.
+ * Posts per kind from day `from` to day `to` (both included): what went out,
+ * what is scheduled or premiering, and planned projects not published yet. A
+ * published project is left out, since its video counts already.
  */
-export function weekCounts(entries, weekKey) {
-  const end = addDays(weekKey, 6);
+export function countsBetween(entries, from, to) {
   const n = { video: 0, short: 0, audio: 0, live: 0 };
   for (const e of entries) {
-    if (!e || e.day < weekKey || e.day > end) continue;
+    if (!e || e.day < from || e.day > to) continue;
     if (e.type === 'plan' && e.stage === 'published') continue;
     // Someone else's project shared with you goes out on their channel, not yours.
     if (e.type === 'plan' && e.role && e.role !== 'owner') continue;
@@ -224,9 +233,21 @@ export function weekCounts(entries, weekKey) {
   return n;
 }
 
-/** What a week still needs for the rhythm: [{ kind, have, goal, missing }] for kinds with a goal. */
-export function rhythmOf(counts, cadence) {
-  return KINDS.filter((k) => (cadence?.[k] || 0) > 0).map((k) => {
+/** Posts per kind in the week starting `weekKey`. */
+export const weekCounts = (entries, weekKey) => countsBetween(entries, weekKey, addDays(weekKey, 6));
+
+/** Posts per kind in a month (month 0-11). */
+export function monthCounts(entries, year, month) {
+  return countsBetween(entries, dayKey(new Date(year, month, 1)), dayKey(new Date(year, month + 1, 0)));
+}
+
+/**
+ * What a week (which 'week') or a month (which 'month') still needs for the
+ * rhythm: [{ kind, have, goal, missing }] for the kinds with a goal counted that
+ * way. Without `period` every kind counts per week.
+ */
+export function rhythmOf(counts, cadence, period, which = 'week') {
+  return KINDS.filter((k) => (cadence?.[k] || 0) > 0 && periodOf(period, k) === which).map((k) => {
     const goal = cadence[k];
     const have = counts?.[k] || 0;
     return { kind: k, have, goal, missing: Math.max(0, goal - have) };

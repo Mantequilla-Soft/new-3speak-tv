@@ -39,17 +39,29 @@
   },
   "rhythm": {
     "title": "Je postritme",
-    "sub": "Hoe vaak je wilt posten. Elke week laat dan zien wat er nog nodig is.",
+    "sub": "Hoe vaak je wilt posten, per week of per maand. De kalender laat dan zien wat er nog nodig is.",
     "thisWeek": "Deze week",
+    "thisMonth": "Deze maand",
     "set": "Ritme instellen",
     "edit": "Ritme wijzigen",
-    "none": "Stel in hoe vaak je wilt posten, en elke week laat zien wat er nog nodig is.",
+    "none": "Stel in hoe vaak je wilt posten, per week of per maand, en de kalender laat zien wat er nog nodig is.",
     "perWeek": {
       "video": "Video's per week",
       "short": "Shorts per week",
       "audio": "Audioposts per week",
       "live": "Livestreams per week"
     },
+    "perMonth": {
+      "video": "Video's per maand",
+      "short": "Shorts per maand",
+      "audio": "Audioposts per maand",
+      "live": "Livestreams per maand"
+    },
+    "period": {
+      "week": "Per week",
+      "month": "Per maand"
+    },
+    "periodLabel": "{{kind}}: per week of per maand",
     "less": "Minder: {{kind}}",
     "more": "Meer: {{kind}}",
     "weekStart": "Weken beginnen op",
@@ -59,9 +71,11 @@
     "saved": "Ritme opgeslagen",
     "met": "Ritme gehaald",
     "stillOpen": "Nog open:",
+    "stillOpenIn": "Nog open in {{month}}:",
     "missing": "{{kind}}: nog {{n}}",
     "progress": "{{have}} van {{goal}}",
-    "progressLabel": "{{kind}}: {{have}} van {{goal}} deze week"
+    "progressLabel": "{{kind}}: {{have}} van {{goal}} deze week",
+    "progressLabelMonth": "{{kind}}: {{have}} van {{goal}} deze maand"
   },
   "entry": {
     "title": "Titel",

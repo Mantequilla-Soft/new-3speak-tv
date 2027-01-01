@@ -21,7 +21,7 @@ export const CHANGELOG = [
     version: '2.0.372',
     category: 'upload',
     date: '2027-01-01',
-    summary: 'New Content plan page: put your Scripts ideas on a calendar next to scheduled posts, premieres and what went out, set how often you want to post, and add it to your calendar app.',
+    summary: 'New Content plan page: put your Scripts ideas on a calendar next to scheduled posts, premieres and what went out, set how often you want to post per week or per month, and add it to your calendar app.',
   },
   {
     version: '2.0.370',

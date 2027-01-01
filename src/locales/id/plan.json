@@ -39,17 +39,29 @@
   },
   "rhythm": {
     "title": "Ritme unggahanmu",
-    "sub": "Seberapa sering kamu ingin unggah. Setiap minggu lalu menunjukkan apa yang masih kurang.",
+    "sub": "Seberapa sering kamu ingin unggah, per minggu atau per bulan. Kalender lalu menunjukkan apa yang masih kurang.",
     "thisWeek": "Minggu ini",
+    "thisMonth": "Bulan ini",
     "set": "Atur ritme",
     "edit": "Ubah ritme",
-    "none": "Atur seberapa sering kamu ingin unggah, dan setiap minggu akan menunjukkan apa yang masih kurang.",
+    "none": "Atur seberapa sering kamu ingin unggah, per minggu atau per bulan, dan kalender akan menunjukkan apa yang masih kurang.",
     "perWeek": {
       "video": "Video per minggu",
       "short": "Short per minggu",
       "audio": "Unggahan audio per minggu",
       "live": "Siaran langsung per minggu"
     },
+    "perMonth": {
+      "video": "Video per bulan",
+      "short": "Short per bulan",
+      "audio": "Unggahan audio per bulan",
+      "live": "Siaran langsung per bulan"
+    },
+    "period": {
+      "week": "Per minggu",
+      "month": "Per bulan"
+    },
+    "periodLabel": "{{kind}}: per minggu atau per bulan",
     "less": "Kurangi: {{kind}}",
     "more": "Tambah: {{kind}}",
     "weekStart": "Minggu dimulai hari",
@@ -59,9 +71,11 @@
     "saved": "Ritme disimpan",
     "met": "Ritme tercapai",
     "stillOpen": "Masih kurang:",
+    "stillOpenIn": "Masih kurang di {{month}}:",
     "missing": "{{kind}}: {{n}} lagi",
     "progress": "{{have}} dari {{goal}}",
-    "progressLabel": "{{kind}}: {{have}} dari {{goal}} minggu ini"
+    "progressLabel": "{{kind}}: {{have}} dari {{goal}} minggu ini",
+    "progressLabelMonth": "{{kind}}: {{have}} dari {{goal}} bulan ini"
   },
   "entry": {
     "title": "Judul",

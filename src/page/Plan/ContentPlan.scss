@@ -18,7 +18,8 @@
   &__icon { color: var(--muted); }
   &__text { flex: 1; min-width: 200px; @include v2.text(body-sm); }
   &__label { @include v2.text(label); color: var(--muted); }
-  &__chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+  &__group { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+  &__chips { display: flex; flex-wrap: wrap; gap: 6px; }
   &__chip {
     display: inline-flex;
     align-items: center;
@@ -32,10 +33,17 @@
     b { color: var(--accent); }
     &.is-met { color: var(--cyan); b { color: var(--cyan); } }
   }
-  // A phone: "This week" and the button on one line, the chips under them.
+  &:not(.is-empty) > .v2-btn { margin-left: auto; }
+  // A phone: each group's label on its own line with the chips under it, the
+  // button in the top corner next to the first label.
   @include v2.mobile {
-    > .v2-btn { margin-left: auto; }
-    &__chips { order: 2; flex-basis: 100%; }
+    &:not(.is-empty) {
+      position: relative;
+      flex-direction: column;
+      align-items: stretch;
+      > .v2-btn { position: absolute; top: 6px; right: 8px; }
+    }
+    &__group { flex-direction: column; align-items: flex-start; gap: 6px; }
   }
 }
 
@@ -55,6 +63,7 @@
   border-radius: var(--r-md);
   background: var(--bg);
   > .material-symbols-rounded, > svg { color: var(--muted); }
+  &__what { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
   &__label { @include v2.text(body); }
   &__n { text-align: center; @include v2.text(title-sm); }
 }
@@ -137,6 +146,10 @@
   &__rhythm-label { color: var(--muted); }
   &__need { display: inline-flex; align-items: center; gap: 3px; }
 }
+
+// What the month on screen still needs, for the kinds counted per month.
+.plan-month__rhythm { padding: 2px 0; }
+.plan-agenda__rhythm { @include v2.card(12); padding: 2px 4px; }
 
 .plan-day {
   display: flex;

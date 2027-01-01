@@ -39,17 +39,29 @@
   },
   "rhythm": {
     "title": "投稿のリズム",
-    "sub": "どのくらいの頻度で投稿したいか。毎週、あと何が必要かが表示されます。",
+    "sub": "どのくらいの頻度で投稿したいか、週ごとか月ごとかを選びます。カレンダーに、あと何が必要かが表示されます。",
     "thisWeek": "今週",
+    "thisMonth": "今月",
     "set": "リズムを設定",
     "edit": "リズムを変更",
-    "none": "投稿の頻度を設定すると、毎週あと何が必要かが表示されます。",
+    "none": "投稿の頻度を週ごとか月ごとに設定すると、カレンダーにあと何が必要かが表示されます。",
     "perWeek": {
       "video": "週あたりの動画",
       "short": "週あたりのショート",
       "audio": "週あたりの音声投稿",
       "live": "週あたりのライブ配信"
     },
+    "perMonth": {
+      "video": "月あたりの動画",
+      "short": "月あたりのショート",
+      "audio": "月あたりの音声投稿",
+      "live": "月あたりのライブ配信"
+    },
+    "period": {
+      "week": "週ごと",
+      "month": "月ごと"
+    },
+    "periodLabel": "{{kind}}: 週ごとか月ごとか",
     "less": "減らす: {{kind}}",
     "more": "増やす: {{kind}}",
     "weekStart": "週の始まり",
@@ -59,9 +71,11 @@
     "saved": "リズムを保存しました",
     "met": "リズム達成",
     "stillOpen": "未達成:",
+    "stillOpenIn": "{{month}}の未達成:",
     "missing": "{{kind}}: あと{{n}}件",
     "progress": "{{goal}}件中{{have}}件",
-    "progressLabel": "{{kind}}: 今週は{{goal}}件中{{have}}件"
+    "progressLabel": "{{kind}}: 今週は{{goal}}件中{{have}}件",
+    "progressLabelMonth": "{{kind}}: 今月は{{goal}}件中{{have}}件"
   },
   "entry": {
     "title": "タイトル",

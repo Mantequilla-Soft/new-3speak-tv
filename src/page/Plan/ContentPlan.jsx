@@ -10,9 +10,9 @@ import { createScript, getPlan, listScripts, patchScript, putPlan, scriptsAccoun
 import { KINDS, KIND_ICONS, LIMITS, STAGES } from '../../lib/scriptsModel';
 import { kindName, stageName } from '../../components/Scripts/labels';
 import {
-  CADENCE_MAX, DEFAULT_PLAN, PLAN_USED_KEY, byDay, dayKey, hasRhythm, isPlanDate, isPlanTime, monthGrid, normalisePlan,
+  DEFAULT_PLAN, PLAN_USED_KEY, byDay, cadenceMax, dayKey, hasPeriod, hasRhythm, isPlanDate, isPlanTime, monthGrid, normalisePlan,
   parseDay, planEntry, planIcs, premiereEntry, publishedShortEntry, publishedVideoEntry, rhythmOf, scheduledEntry,
-  shiftMonth, unplanned, weekCounts, weekStartOf, weekdayOrder,
+  monthCounts, shiftMonth, unplanned, weekCounts, weekStartOf, weekdayOrder,
 } from '../../lib/contentPlan';
 import { fetchScheduledPosts } from '../../utils/scheduledPosts';
 import { fetchUpcomingPremieres } from '../../lib/premieres';
@@ -101,17 +101,21 @@ function EntryChip({ e, onOpen, compact = false }) {
   );
 }
 
-/** What a week still needs for the rhythm, under its row (this week and later ones). */
-function WeekRhythm({ counts, cadence }) {
+/**
+ * What a week (under its row, this week and later ones) or a month (under the
+ * grid, this month and later ones) still needs for the kinds counted that way.
+ */
+function PeriodRhythm({ counts, cadence, period, which = 'week', label }) {
   const { t } = useTranslation();
-  const rows = rhythmOf(counts, cadence);
+  const rows = rhythmOf(counts, cadence, period, which);
   const open = rows.filter((r) => r.missing > 0);
   if (!rows.length) return null;
   return (
-    <div className={`plan-week__rhythm${open.length ? '' : ' is-met'}`}>
+    <div className={`plan-week__rhythm${which === 'month' ? ' is-month' : ''}${open.length ? '' : ' is-met'}`}>
+      {which === 'month' && <span className="plan-week__rhythm-label">{label}</span>}
       {open.length ? (
         <>
-          <span className="plan-week__rhythm-label">{t('plan.rhythm.stillOpen')}</span>
+          {which === 'week' && <span className="plan-week__rhythm-label">{t('plan.rhythm.stillOpen')}</span>}
           {open.map((r) => (
             <span key={r.kind} className="plan-week__need">
               <Icon name={KIND_ICONS[r.kind]} size={13} />{t('plan.rhythm.missing', { kind: kindName(t, r.kind), n: r.missing })}
@@ -125,8 +129,28 @@ function WeekRhythm({ counts, cadence }) {
   );
 }
 
-/** This week's rhythm on top: one chip per kind with a goal, or the way to set one. */
-function RhythmBar({ counts, cadence, onEdit }) {
+/** One group of the rhythm bar: this week's or this month's chips. */
+function RhythmGroup({ label, rows, which }) {
+  const { t } = useTranslation();
+  if (!rows.length) return null;
+  return (
+    <div className="plan-rhythm__group">
+      <span className="plan-rhythm__label">{label}</span>
+      <div className="plan-rhythm__chips">
+        {rows.map((r) => (
+          <span key={r.kind} className={`plan-rhythm__chip${r.missing ? '' : ' is-met'}`}
+            aria-label={t(which === 'month' ? 'plan.rhythm.progressLabelMonth' : 'plan.rhythm.progressLabel', { kind: kindName(t, r.kind), have: r.have, goal: r.goal })}>
+            <Icon name={r.missing ? KIND_ICONS[r.kind] : 'check'} size={15} />
+            {kindName(t, r.kind)} <b className="num">{t('plan.rhythm.progress', { have: r.have, goal: r.goal })}</b>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** The rhythm on top: this week's and this month's chips per kind with a goal, or the way to set one. */
+function RhythmBar({ weekCounts: week, monthCounts: month, cadence, period, onEdit }) {
   const { t } = useTranslation();
   if (!hasRhythm(cadence)) {
     return (
@@ -139,16 +163,8 @@ function RhythmBar({ counts, cadence, onEdit }) {
   }
   return (
     <div className="plan-rhythm">
-      <span className="plan-rhythm__label">{t('plan.rhythm.thisWeek')}</span>
-      <div className="plan-rhythm__chips">
-        {rhythmOf(counts, cadence).map((r) => (
-          <span key={r.kind} className={`plan-rhythm__chip${r.missing ? '' : ' is-met'}`}
-            aria-label={t('plan.rhythm.progressLabel', { kind: kindName(t, r.kind), have: r.have, goal: r.goal })}>
-            <Icon name={r.missing ? KIND_ICONS[r.kind] : 'check'} size={15} />
-            {kindName(t, r.kind)} <b className="num">{t('plan.rhythm.progress', { have: r.have, goal: r.goal })}</b>
-          </span>
-        ))}
-      </div>
+      <RhythmGroup label={t('plan.rhythm.thisWeek')} rows={rhythmOf(week, cadence, period, 'week')} which="week" />
+      <RhythmGroup label={t('plan.rhythm.thisMonth')} rows={rhythmOf(month, cadence, period, 'month')} which="month" />
       <Button variant="ghost" size={32} icon="tune" onClick={onEdit}>{t('plan.rhythm.edit')}</Button>
     </div>
   );
@@ -160,7 +176,16 @@ function RhythmSheet({ plan, onSave, onClose }) {
   const { t } = useTranslation();
   const [draft, setDraft] = useState(plan);
   const [busy, setBusy] = useState(false);
-  const step = (k, d) => setDraft((p) => ({ ...p, cadence: { ...p.cadence, [k]: Math.min(CADENCE_MAX, Math.max(0, (p.cadence[k] || 0) + d)) } }));
+  const periodOf = (k) => (draft.period?.[k] === 'month' ? 'month' : 'week');
+  const step = (k, d) => setDraft((p) => ({
+    ...p, cadence: { ...p.cadence, [k]: Math.min(cadenceMax(p.period?.[k]), Math.max(0, (p.cadence[k] || 0) + d)) },
+  }));
+  // A month holds more posts than a week: switching back to a week keeps the count within a week's.
+  const setPeriod = (k, v) => setDraft((p) => ({
+    ...p,
+    period: { ...p.period, [k]: v },
+    cadence: { ...p.cadence, [k]: Math.min(cadenceMax(v), p.cadence[k] || 0) },
+  }));
   const save = async () => {
     setBusy(true);
     try { await onSave(draft); } finally { setBusy(false); }
@@ -172,10 +197,20 @@ function RhythmSheet({ plan, onSave, onClose }) {
         {KINDS.map((k) => (
           <div key={k} className="plan-stepper">
             <Icon name={KIND_ICONS[k]} size={20} />
-            <span className="plan-stepper__label">{t(`plan.rhythm.perWeek.${k}`)}</span>
+            <div className="plan-stepper__what">
+              <span className="plan-stepper__label">{t(`plan.rhythm.${periodOf(k) === 'month' ? 'perMonth' : 'perWeek'}.${k}`)}</span>
+              <Segmented
+                block={false}
+                size={28}
+                value={periodOf(k)}
+                onChange={(v) => setPeriod(k, v)}
+                label={t('plan.rhythm.periodLabel', { kind: kindName(t, k) })}
+                options={[{ value: 'week', label: t('plan.rhythm.period.week') }, { value: 'month', label: t('plan.rhythm.period.month') }]}
+              />
+            </div>
             <IconButton icon="remove" size={32} label={t('plan.rhythm.less', { kind: kindName(t, k) })} disabled={!draft.cadence[k]} onClick={() => step(k, -1)} />
             <b className="plan-stepper__n num" aria-live="polite">{draft.cadence[k] || 0}</b>
-            <IconButton icon="add" size={32} label={t('plan.rhythm.more', { kind: kindName(t, k) })} disabled={draft.cadence[k] >= CADENCE_MAX} onClick={() => step(k, 1)} />
+            <IconButton icon="add" size={32} label={t('plan.rhythm.more', { kind: kindName(t, k) })} disabled={draft.cadence[k] >= cadenceMax(periodOf(k))} onClick={() => step(k, 1)} />
           </div>
         ))}
         <div className="plan-rhythm-form__week">
@@ -376,11 +411,19 @@ export default function ContentPlan({ openLoginModal }) {
   const entries = useMemo(() => [...planned, ...(fixed.for === hiveUser ? fixed.entries : [])], [planned, fixed, hiveUser]);
   const days = useMemo(() => byDay(entries), [entries]);
   const tray = useMemo(() => unplanned(projects).filter((p) => p.role !== 'view' && p.role !== 'comment'), [projects]);
-  const { cadence, weekStart } = plan.for === me ? plan : DEFAULT_PLAN;
-  const rhythm = useMemo(() => ({ cadence, weekStart }), [cadence, weekStart]);
+  const { cadence, period, weekStart } = plan.for === me ? plan : DEFAULT_PLAN;
+  const rhythm = useMemo(() => ({ cadence, period, weekStart }), [cadence, period, weekStart]);
   const weeks = useMemo(() => monthGrid(cursor.year, cursor.month, weekStart), [cursor, weekStart]);
   const thisWeek = weekStartOf(today, weekStart);
   const thisWeekCounts = useMemo(() => weekCounts(entries, thisWeek), [entries, thisWeek]);
+  const todayYear = Number(today.slice(0, 4));
+  const todayMonth = Number(today.slice(5, 7)) - 1;
+  const thisMonthCounts = useMemo(() => monthCounts(entries, todayYear, todayMonth), [entries, todayYear, todayMonth]);
+  // The month on screen, when it is this one or a later one and some kind counts per month.
+  const monthRhythm = hasPeriod(cadence, period, 'month') && dayKey(new Date(cursor.year, cursor.month + 1, 0)) >= today ? (
+    <PeriodRhythm counts={monthCounts(entries, cursor.year, cursor.month)} cadence={cadence} period={period} which="month"
+      label={t('plan.rhythm.stillOpenIn', { month: formatDate(new Date(cursor.year, cursor.month, 1), { month: 'long' }) })} />
+  ) : null;
   const monthLabel = formatDate(new Date(cursor.year, cursor.month, 1), { month: 'long', year: 'numeric' });
   const monthPrefix = `${cursor.year}-${String(cursor.month + 1).padStart(2, '0')}`;
 
@@ -523,9 +566,10 @@ export default function ContentPlan({ openLoginModal }) {
               );
             })}
           </div>
-          {hasRhythm(cadence) && week[6] >= today && <WeekRhythm counts={weekCounts(entries, week[0])} cadence={cadence} />}
+          {hasPeriod(cadence, period, 'week') && week[6] >= today && <PeriodRhythm counts={weekCounts(entries, week[0])} cadence={cadence} period={period} />}
         </div>
       ))}
+      {monthRhythm && <div className="plan-month__rhythm">{monthRhythm}</div>}
     </div>
   );
 
@@ -535,6 +579,7 @@ export default function ContentPlan({ openLoginModal }) {
     </EmptyState>
   ) : (
     <div className="plan-agenda">
+      {monthRhythm && <div className="plan-agenda__rhythm">{monthRhythm}</div>}
       {agendaDays.map((day) => (
         <section key={day} className={`plan-agenda__day${day === today ? ' is-today' : ''}${day < today ? ' is-past' : ''}`} aria-label={dayName(day)} {...dropProps(day)}>
           <header className="plan-agenda__head">
@@ -610,7 +655,7 @@ export default function ContentPlan({ openLoginModal }) {
               action={<Button variant="secondary" size={32} onClick={() => load()}>{t('common.actions.retry')}</Button>} />
           ) : null}
 
-          <RhythmBar counts={thisWeekCounts} cadence={cadence} onEdit={() => setRhythmOpen(true)} />
+          <RhythmBar weekCounts={thisWeekCounts} monthCounts={thisMonthCounts} cadence={cadence} period={period} onEdit={() => setRhythmOpen(true)} />
 
           <div className="plan-tools">
             <div className="plan-nav">

@@ -39,17 +39,29 @@
   },
   "rhythm": {
     "title": "게시 리듬",
-    "sub": "얼마나 자주 올리고 싶은지 정하세요. 그러면 매주 아직 필요한 것이 표시돼요.",
+    "sub": "얼마나 자주 올리고 싶은지 주 단위나 월 단위로 정하세요. 그러면 캘린더에 아직 필요한 것이 표시돼요.",
     "thisWeek": "이번 주",
+    "thisMonth": "이번 달",
     "set": "리듬 정하기",
     "edit": "리듬 변경",
-    "none": "얼마나 자주 올릴지 정하면 매주 아직 필요한 것이 표시돼요.",
+    "none": "주 단위나 월 단위로 얼마나 자주 올릴지 정하면 캘린더에 아직 필요한 것이 표시돼요.",
     "perWeek": {
       "video": "주당 동영상",
       "short": "주당 쇼츠",
       "audio": "주당 오디오 게시물",
       "live": "주당 라이브"
     },
+    "perMonth": {
+      "video": "월당 동영상",
+      "short": "월당 쇼츠",
+      "audio": "월당 오디오 게시물",
+      "live": "월당 라이브"
+    },
+    "period": {
+      "week": "주 단위",
+      "month": "월 단위"
+    },
+    "periodLabel": "{{kind}}: 주 단위 또는 월 단위",
     "less": "줄이기: {{kind}}",
     "more": "늘리기: {{kind}}",
     "weekStart": "한 주의 시작",
@@ -59,9 +71,11 @@
     "saved": "리듬을 저장했어요",
     "met": "리듬 달성",
     "stillOpen": "아직 남음:",
+    "stillOpenIn": "{{month}}에 아직 남음:",
     "missing": "{{kind}}: {{n}}개 더",
     "progress": "{{goal}}개 중 {{have}}개",
-    "progressLabel": "{{kind}}: 이번 주 {{goal}}개 중 {{have}}개"
+    "progressLabel": "{{kind}}: 이번 주 {{goal}}개 중 {{have}}개",
+    "progressLabelMonth": "{{kind}}: 이번 달 {{goal}}개 중 {{have}}개"
   },
   "entry": {
     "title": "제목",

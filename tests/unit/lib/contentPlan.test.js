@@ -4,7 +4,7 @@
 // the calendar file.
 import { describe, it, expect } from 'vitest'
 import {
-  DEFAULT_PLAN, addDays, byDay, dayKey, dueNow, hasRhythm, isPlanDate, isPlanTime, localSlot, monthGrid, normalisePlan,
+  DEFAULT_PLAN, addDays, byDay, cadenceMax, dayKey, dueNow, hasPeriod, hasRhythm, isPlanDate, isPlanTime, localSlot, monthCounts, monthGrid, normalisePlan,
   parseDay, planEntry, planIcs, premiereEntry, publishedShortEntry, publishedVideoEntry, rhythmOf, scheduledEntry,
   shiftMonth, unplanned, weekCounts, weekStartOf, weekdayOrder,
 } from '../../../src/lib/contentPlan'
@@ -101,10 +101,20 @@ describe('entries', () => {
 
 describe('the rhythm', () => {
   it('normalises what the server says, or nothing', () => {
-    expect(normalisePlan(null)).toEqual({ cadence: { video: 0, short: 0, audio: 0, live: 0 }, weekStart: 1 })
+    const weeks = { video: 'week', short: 'week', audio: 'week', live: 'week' }
+    expect(normalisePlan(null)).toEqual({ cadence: { video: 0, short: 0, audio: 0, live: 0 }, period: weeks, weekStart: 1 })
     expect(normalisePlan({ cadence: { video: 2, short: 99, audio: -1, live: 'x' }, weekStart: 0 })).toEqual({
-      cadence: { video: 2, short: 21, audio: 0, live: 0 }, weekStart: 0,
+      cadence: { video: 2, short: 21, audio: 0, live: 0 }, period: weeks, weekStart: 0,
     })
+    // Per month holds up to 60; an unknown period is a week.
+    expect(normalisePlan({ cadence: { video: 45, short: 45 }, period: { video: 'month', short: 'year' } })).toMatchObject({
+      cadence: { video: 45, short: 21 }, period: { video: 'month', short: 'week' },
+    })
+    expect(normalisePlan({ cadence: { video: 99 }, period: { video: 'month' } }).cadence.video).toBe(60)
+    expect([cadenceMax('week'), cadenceMax('month'), cadenceMax()]).toEqual([21, 60, 21])
+    expect(hasPeriod({ video: 2, short: 0 }, { video: 'month', short: 'week' }, 'month')).toBe(true)
+    expect(hasPeriod({ video: 2, short: 0 }, { video: 'month', short: 'week' }, 'week')).toBe(false)
+    expect(hasPeriod({ video: 2 }, undefined, 'week')).toBe(true)
     expect(hasRhythm(DEFAULT_PLAN.cadence)).toBe(false)
     expect(hasRhythm({ short: 1 })).toBe(true)
   })
@@ -123,6 +133,23 @@ describe('the rhythm', () => {
       { kind: 'video', have: 2, goal: 2, missing: 0 },
       { kind: 'short', have: 1, goal: 3, missing: 2 },
     ])
+  })
+
+  it('a kind counted per month shows in the month, not in the weeks', () => {
+    const entries = [
+      { type: 'published', day: '2027-01-05', kind: 'video' },
+      { type: 'plan', day: '2027-01-20', kind: 'video', stage: 'script' },
+      { type: 'plan', day: '2027-02-01', kind: 'video', stage: 'idea' },
+      { type: 'scheduled', day: '2027-01-12', kind: 'short' },
+      { type: 'plan', day: '2027-01-31', kind: 'short', stage: 'idea', role: 'edit' },
+    ]
+    expect(monthCounts(entries, 2027, 0)).toEqual({ video: 2, short: 1, audio: 0, live: 0 })
+    const cadence = { video: 4, short: 3, audio: 0, live: 0 }
+    const period = { video: 'month', short: 'week', audio: 'week', live: 'week' }
+    expect(rhythmOf(monthCounts(entries, 2027, 0), cadence, period, 'month')).toEqual([{ kind: 'video', have: 2, goal: 4, missing: 2 }])
+    expect(rhythmOf(weekCounts(entries, '2027-01-11'), cadence, period, 'week')).toEqual([{ kind: 'short', have: 1, goal: 3, missing: 2 }])
+    // Without periods every kind is weekly.
+    expect(rhythmOf({}, cadence).map((r) => r.kind)).toEqual(['video', 'short'])
   })
 })
 

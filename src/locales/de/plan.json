@@ -39,17 +39,29 @@
   },
   "rhythm": {
     "title": "Dein Posting-Rhythmus",
-    "sub": "Wie oft du posten willst. Jede Woche zeigt dann, was noch fehlt.",
+    "sub": "Wie oft du posten willst, pro Woche oder pro Monat. Der Kalender zeigt dann, was noch fehlt.",
     "thisWeek": "Diese Woche",
+    "thisMonth": "Dieser Monat",
     "set": "Rhythmus festlegen",
     "edit": "Rhythmus ändern",
-    "none": "Lege fest, wie oft du posten willst, und jede Woche zeigt, was noch fehlt.",
+    "none": "Lege fest, wie oft du pro Woche oder pro Monat posten willst, und der Kalender zeigt, was noch fehlt.",
     "perWeek": {
       "video": "Videos pro Woche",
       "short": "Shorts pro Woche",
       "audio": "Audio-Posts pro Woche",
       "live": "Livestreams pro Woche"
     },
+    "perMonth": {
+      "video": "Videos pro Monat",
+      "short": "Shorts pro Monat",
+      "audio": "Audio-Posts pro Monat",
+      "live": "Livestreams pro Monat"
+    },
+    "period": {
+      "week": "Pro Woche",
+      "month": "Pro Monat"
+    },
+    "periodLabel": "{{kind}}: pro Woche oder pro Monat",
     "less": "Weniger: {{kind}}",
     "more": "Mehr: {{kind}}",
     "weekStart": "Wochen beginnen am",
@@ -59,9 +71,11 @@
     "saved": "Rhythmus gespeichert",
     "met": "Rhythmus erreicht",
     "stillOpen": "Noch offen:",
+    "stillOpenIn": "Noch offen im {{month}}:",
     "missing": "{{kind}}: noch {{n}}",
     "progress": "{{have}} von {{goal}}",
-    "progressLabel": "{{kind}}: {{have}} von {{goal}} in dieser Woche"
+    "progressLabel": "{{kind}}: {{have}} von {{goal}} in dieser Woche",
+    "progressLabelMonth": "{{kind}}: {{have}} von {{goal}} in diesem Monat"
   },
   "entry": {
     "title": "Titel",

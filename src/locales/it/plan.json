@@ -39,17 +39,29 @@
   },
   "rhythm": {
     "title": "Il tuo ritmo di pubblicazione",
-    "sub": "Ogni quanto vuoi pubblicare. Ogni settimana mostra poi cosa manca ancora.",
+    "sub": "Ogni quanto vuoi pubblicare, a settimana o al mese. Il calendario mostra poi cosa manca ancora.",
     "thisWeek": "Questa settimana",
+    "thisMonth": "Questo mese",
     "set": "Imposta il ritmo",
     "edit": "Cambia ritmo",
-    "none": "Scegli ogni quanto vuoi pubblicare e ogni settimana mostrerà cosa manca ancora.",
+    "none": "Scegli ogni quanto vuoi pubblicare, a settimana o al mese, e il calendario mostrerà cosa manca ancora.",
     "perWeek": {
       "video": "Video a settimana",
       "short": "Short a settimana",
       "audio": "Post audio a settimana",
       "live": "Dirette a settimana"
     },
+    "perMonth": {
+      "video": "Video al mese",
+      "short": "Short al mese",
+      "audio": "Post audio al mese",
+      "live": "Dirette al mese"
+    },
+    "period": {
+      "week": "A settimana",
+      "month": "Al mese"
+    },
+    "periodLabel": "{{kind}}: a settimana o al mese",
     "less": "Meno: {{kind}}",
     "more": "Più: {{kind}}",
     "weekStart": "Le settimane iniziano il",
@@ -59,9 +71,11 @@
     "saved": "Ritmo salvato",
     "met": "Ritmo raggiunto",
     "stillOpen": "Ancora da fare:",
+    "stillOpenIn": "Ancora da fare a {{month}}:",
     "missing": "{{kind}}: ancora {{n}}",
     "progress": "{{have}} su {{goal}}",
-    "progressLabel": "{{kind}}: {{have}} su {{goal}} questa settimana"
+    "progressLabel": "{{kind}}: {{have}} su {{goal}} questa settimana",
+    "progressLabelMonth": "{{kind}}: {{have}} su {{goal}} questo mese"
   },
   "entry": {
     "title": "Titolo",

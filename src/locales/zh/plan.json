@@ -39,17 +39,29 @@
   },
   "rhythm": {
     "title": "你的发布节奏",
-    "sub": "你想多久发一次。之后每周都会显示还差什么。",
+    "sub": "你想多久发一次,按周或按月。之后日历会显示还差什么。",
     "thisWeek": "本周",
+    "thisMonth": "本月",
     "set": "设定节奏",
     "edit": "修改节奏",
-    "none": "设定你想多久发一次,每周都会显示还差什么。",
+    "none": "设定你想按周或按月多久发一次,日历会显示还差什么。",
     "perWeek": {
       "video": "每周视频",
       "short": "每周短视频",
       "audio": "每周音频",
       "live": "每周直播"
     },
+    "perMonth": {
+      "video": "每月视频",
+      "short": "每月短视频",
+      "audio": "每月音频",
+      "live": "每月直播"
+    },
+    "period": {
+      "week": "每周",
+      "month": "每月"
+    },
+    "periodLabel": "{{kind}}:按周或按月",
     "less": "减少:{{kind}}",
     "more": "增加:{{kind}}",
     "weekStart": "每周开始于",
@@ -59,9 +71,11 @@
     "saved": "节奏已保存",
     "met": "节奏达成",
     "stillOpen": "还差:",
+    "stillOpenIn": "{{month}}还差:",
     "missing": "{{kind}}:还差 {{n}} 个",
     "progress": "{{have}}/{{goal}}",
-    "progressLabel": "{{kind}}:本周 {{have}}/{{goal}}"
+    "progressLabel": "{{kind}}:本周 {{have}}/{{goal}}",
+    "progressLabelMonth": "{{kind}}:本月 {{have}}/{{goal}}"
   },
   "entry": {
     "title": "标题",
