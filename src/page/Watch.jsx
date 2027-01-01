@@ -39,7 +39,8 @@ import { readTimeline, chaptersWithEnds } from '../utils/videoTimeline';
 import { Button, EmptyState } from '../components/v2/ui';
 import { Icon } from '../components/v2/Icon';
 import { batchGetReputations, LOW_REP_THRESHOLD } from '../utils/reputation';
-import { batchCheckFlags, isCreatorHidden } from '../utils/hiddenCreators';
+import { batchCheckFlags } from '../utils/hiddenCreators';
+import useModerationBlock from '../hooks/useModerationBlock';
 import { usePlayer } from '@mantequilla-soft/3speak-player/react';
 import { useAdPlayback } from '../hooks/useAdPlayback';
 import usePictureTurn from '../hooks/usePictureTurn';
@@ -281,17 +282,6 @@ function Watch({ v2 = false, routeV = null }) {
     () => buildScheduledVideoDetails(scheduledDoc),
     [scheduledDoc],
   );
-
-  // Hidden (moderated) creator — hard-block the watch page. The checker also 404s
-  // /videodetails for these, but this page loads its metadata from Hive directly,
-  // so it needs its own check. Fails open (plays) on a check error.
-  const [authorHidden, setAuthorHidden] = useState(false);
-  useEffect(() => {
-    if (!author || author === 'unknown') { setAuthorHidden(false); return undefined; }
-    let alive = true;
-    isCreatorHidden(author).then((h) => { if (alive) setAuthorHidden(h); });
-    return () => { alive = false; };
-  }, [author]);
 
   // Media unavailable: the player exhausted every CDN source (a FATAL error) or the
   // checker already confirmed this video's media is gone (deadVideos store). Feeds
@@ -1619,9 +1609,22 @@ function Watch({ v2 = false, routeV = null }) {
     refetchInterval: (q) => (isStillProcessing(q.state.data) ? 20000 : false),
   });
   stillProcessingRef.current = !scheduled && !videoDetails?.live && isStillProcessing(playSourceNow);
+  // Hidden (moderated) creator — hard-block the watch page. The checker also 404s
+  // /videodetails for these, but this page loads its metadata from Hive directly,
+  // so it needs its own check. Fails open (plays) on a check error. Repeated while
+  // the page is open, together with the video's own ban.
+  const { authorHidden, bannedSince } = useModerationBlock({
+    author,
+    permlink,
+    checkVideo: !scheduled && !videoDetails?.live,
+  });
+
   // An admin banned this video (`banned` on its doc): the player only serves the
   // deleted notice for it, so the page says "not available", as for a hidden creator.
-  const videoBanned = playSourceNow?.banned === true;
+  const videoBanned = playSourceNow?.banned === true || bannedSince;
+  const blocked = authorHidden || videoBanned;
+  // Blocked while it was playing: stop it, the page below goes away.
+  useEffect(() => { if (blocked) pause(); }, [blocked, pause]);
 
   // Chapters from a timestamp list in the description, YouTube style. Content
   // seconds, like the rest of the timeline; nothing until the duration is known,
@@ -1748,7 +1751,8 @@ function Watch({ v2 = false, routeV = null }) {
   const miniPlayerDataRef = useRef(null);
   const prevVideoRef = useRef(v);
   useEffect(() => {
-    miniPlayerDataRef.current = {
+    // A blocked video must not carry on in the mini player.
+    miniPlayerDataRef.current = blocked ? null : {
       author,
       permlink,
       title: videoDetails?.title || '',
@@ -2133,7 +2137,7 @@ function Watch({ v2 = false, routeV = null }) {
   const isNetworkError = videoIsError && !videoDetails;
   const isLoading = scheduled ? scheduledLoading : videoLoading;
 
-  if (authorHidden || videoBanned) {
+  if (blocked) {
     return (
       <div className="watch-error">
         <EmptyState
