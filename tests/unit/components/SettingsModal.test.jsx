@@ -300,8 +300,8 @@ describe('settings: General and Feed', () => {
     expect(within(card()).getByRole('switch', { name: 'Premieres coming up' })).toBeInTheDocument()
 
     signIn()
-    expect(within(card()).getAllByRole('switch')).toHaveLength(6)
-    for (const name of ['New from people you follow', 'Live now from people you follow', 'Continue watching', 'Share & earn']) {
+    expect(within(card()).getAllByRole('switch')).toHaveLength(7)
+    for (const name of ['New from people you follow', 'Live now from people you follow', 'Continue watching', 'Share & earn', 'On your plan today']) {
       expect(within(card()).getByRole('switch', { name })).toHaveAttribute('aria-checked', 'true')
     }
     expect(names().some((n) => /year|recap/i.test(n))).toBe(false)

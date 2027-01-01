@@ -1,0 +1,104 @@
+{
+  "title": "Piano dei contenuti",
+  "sub": "Pianifica cosa crei e pubblichi, e quando: i tuoi piani, i post programmati, le prime visioni e ciò che è già uscito, in un unico calendario.",
+  "menu": {
+    "label": "Piano dei contenuti",
+    "sub": "Un calendario di cosa pubblichi e quando"
+  },
+  "signedOut": {
+    "title": "Accedi per pianificare i tuoi contenuti",
+    "body": "Metti le tue idee per i video in un calendario, scegli ogni quanto vuoi pubblicare e guarda cosa ti aspetta.",
+    "action": "Accedi"
+  },
+  "add": "Pianifica qualcosa",
+  "addOn": "Pianifica qualcosa per il {{date}}",
+  "today": "Oggi",
+  "prev": "Mese precedente",
+  "next": "Mese successivo",
+  "viewLabel": "Vista calendario",
+  "month": "Mese",
+  "agenda": "Agenda",
+  "more": "+{{n}} altri",
+  "export": "Aggiungi al mio calendario",
+  "exportDone": "File del calendario scaricato. Aprilo per aggiungere il tuo piano all'app del calendario.",
+  "emptyTitle": "Ancora niente questo mese",
+  "empty": "Pianifica qualcosa, oppure dai un giorno a una delle tue idee.",
+  "types": {
+    "plan": "Pianificato",
+    "scheduled": "Programmato",
+    "premiere": "Prima visione",
+    "published": "Pubblicato"
+  },
+  "tray": {
+    "title": "Non ancora pianificate",
+    "sub": "Idee da Copioni senza un giorno. Trascinane una su un giorno, oppure sceglila.",
+    "subPhone": "Idee da Copioni senza un giorno. Scegli un giorno per una.",
+    "pick": "Scegli un giorno",
+    "empty": "Ogni idea ha un giorno. Le nuove idee da Copioni compaiono qui.",
+    "toScripts": "Apri Copioni"
+  },
+  "rhythm": {
+    "title": "Il tuo ritmo di pubblicazione",
+    "sub": "Ogni quanto vuoi pubblicare. Ogni settimana mostra poi cosa manca ancora.",
+    "thisWeek": "Questa settimana",
+    "set": "Imposta il ritmo",
+    "edit": "Cambia ritmo",
+    "none": "Scegli ogni quanto vuoi pubblicare e ogni settimana mostrerà cosa manca ancora.",
+    "perWeek": {
+      "video": "Video a settimana",
+      "short": "Short a settimana",
+      "audio": "Post audio a settimana",
+      "live": "Dirette a settimana"
+    },
+    "less": "Meno: {{kind}}",
+    "more": "Più: {{kind}}",
+    "weekStart": "Le settimane iniziano il",
+    "monday": "Lunedì",
+    "sunday": "Domenica",
+    "save": "Salva il ritmo",
+    "saved": "Ritmo salvato",
+    "met": "Ritmo raggiunto",
+    "stillOpen": "Ancora da fare:",
+    "missing": "{{kind}}: ancora {{n}}",
+    "progress": "{{have}} su {{goal}}",
+    "progressLabel": "{{kind}}: {{have}} su {{goal}} questa settimana"
+  },
+  "entry": {
+    "title": "Titolo",
+    "kind": "Tipo",
+    "stage": "Fase",
+    "date": "Giorno",
+    "time": "Ora",
+    "optional": "facoltativo",
+    "save": "Salva",
+    "saved": "Salvato",
+    "remove": "Rimuovi dal piano",
+    "removed": "Tolto dal piano. Resta in Copioni.",
+    "open": "Apri in Copioni",
+    "readOnly": "Condiviso con te in sola lettura. Solo chi lo modifica può cambiarlo.",
+    "titleNeeded": "Dagli un titolo"
+  },
+  "adding": {
+    "title": "Pianifica qualcosa",
+    "placeholder": "Cosa creerai?",
+    "note": "Finisce anche in Copioni, dove puoi scriverlo e prepararlo.",
+    "create": "Aggiungi al piano",
+    "created": "Pianificato"
+  },
+  "errors": {
+    "load": "Non è stato possibile caricare il tuo piano.",
+    "save": "Non è stato possibile salvare. Riprova.",
+    "move": "Non è stato possibile spostare. Riprova.",
+    "rhythm": "Non è stato possibile salvare il ritmo. Riprova.",
+    "session": "Conferma che sei tu per vedere il tuo piano."
+  },
+  "strip": {
+    "aria": "Il tuo piano dei contenuti",
+    "today": "<b>Oggi nel tuo piano</b>: {{title}}",
+    "todayMore": "<b>Oggi nel tuo piano</b>: {{title}} e altri {{n}}",
+    "overdue": "<b>Ancora nel tuo piano</b>: {{title}}, previsto per il {{date}}",
+    "hide": "Nascondi",
+    "hideTitle": "Nascondi fino a domani",
+    "action": "Apri piano"
+  }
+}

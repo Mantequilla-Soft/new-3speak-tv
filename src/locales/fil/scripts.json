@@ -469,5 +469,10 @@
       "c2": "Baka masyadong malapit ang macro lens para sa feeder. Subukan muna ang 50mm.",
       "c3": "Puwede ba nating i-post ito sa Biyernes?"
     }
+  },
+  "plan": {
+    "day": "Araw ng paglalathala",
+    "open": "Buksan ang content plan",
+    "chip": "Planado para sa {{date}}"
   }
 }

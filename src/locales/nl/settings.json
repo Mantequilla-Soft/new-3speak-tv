@@ -250,6 +250,10 @@
       "title": "Delen & verdienen",
       "desc": "Video's die je HBD betalen voor delen"
     },
+    "plan": {
+      "title": "Vandaag op je plan",
+      "desc": "Wat je contentplan voor vandaag heeft"
+    },
     "challenge": {
       "title": "Shorts-challenge",
       "desc": "Het thema van deze week"

@@ -1,0 +1,104 @@
+{
+  "title": "Plan de contenu",
+  "sub": "Planifiez ce que vous créez et publiez, et quand : vos projets, publications programmées, premières et ce qui est déjà sorti, dans un seul calendrier.",
+  "menu": {
+    "label": "Plan de contenu",
+    "sub": "Un calendrier de ce que vous publiez et quand"
+  },
+  "signedOut": {
+    "title": "Connectez-vous pour planifier votre contenu",
+    "body": "Placez vos idées de vidéos dans un calendrier, choisissez à quelle fréquence publier et voyez ce qui arrive.",
+    "action": "Se connecter"
+  },
+  "add": "Planifier quelque chose",
+  "addOn": "Planifier quelque chose le {{date}}",
+  "today": "Aujourd'hui",
+  "prev": "Mois précédent",
+  "next": "Mois suivant",
+  "viewLabel": "Vue du calendrier",
+  "month": "Mois",
+  "agenda": "Agenda",
+  "more": "+{{n}} de plus",
+  "export": "Ajouter à mon calendrier",
+  "exportDone": "Fichier de calendrier téléchargé. Ouvrez-le pour ajouter votre plan à votre application de calendrier.",
+  "emptyTitle": "Rien pour ce mois-ci",
+  "empty": "Planifiez quelque chose ou donnez un jour à l'une de vos idées.",
+  "types": {
+    "plan": "Prévu",
+    "scheduled": "Programmé",
+    "premiere": "Première",
+    "published": "Publié"
+  },
+  "tray": {
+    "title": "Pas encore planifié",
+    "sub": "Idées de Scripts sans jour. Glissez-en une sur un jour, ou choisissez-en une.",
+    "subPhone": "Idées de Scripts sans jour. Choisissez un jour pour l'une d'elles.",
+    "pick": "Choisir un jour",
+    "empty": "Chaque idée a un jour. Les nouvelles idées de Scripts apparaissent ici.",
+    "toScripts": "Ouvrir Scripts"
+  },
+  "rhythm": {
+    "title": "Votre rythme de publication",
+    "sub": "À quelle fréquence vous voulez publier. Chaque semaine montre alors ce qu'il reste à faire.",
+    "thisWeek": "Cette semaine",
+    "set": "Définir le rythme",
+    "edit": "Modifier le rythme",
+    "none": "Choisissez à quelle fréquence publier, et chaque semaine montre ce qu'il reste à faire.",
+    "perWeek": {
+      "video": "Vidéos par semaine",
+      "short": "Shorts par semaine",
+      "audio": "Publications audio par semaine",
+      "live": "Directs par semaine"
+    },
+    "less": "Moins : {{kind}}",
+    "more": "Plus : {{kind}}",
+    "weekStart": "Les semaines commencent le",
+    "monday": "Lundi",
+    "sunday": "Dimanche",
+    "save": "Enregistrer le rythme",
+    "saved": "Rythme enregistré",
+    "met": "Rythme atteint",
+    "stillOpen": "Reste à faire :",
+    "missing": "{{kind}} : {{n}} de plus",
+    "progress": "{{have}} sur {{goal}}",
+    "progressLabel": "{{kind}} : {{have}} sur {{goal}} cette semaine"
+  },
+  "entry": {
+    "title": "Titre",
+    "kind": "Type",
+    "stage": "Étape",
+    "date": "Jour",
+    "time": "Heure",
+    "optional": "facultatif",
+    "save": "Enregistrer",
+    "saved": "Enregistré",
+    "remove": "Retirer du plan",
+    "removed": "Retiré du plan. Il reste dans Scripts.",
+    "open": "Ouvrir dans Scripts",
+    "readOnly": "Partagé avec vous en lecture seule. Seuls ses éditeurs peuvent le modifier.",
+    "titleNeeded": "Donnez-lui un titre"
+  },
+  "adding": {
+    "title": "Planifier quelque chose",
+    "placeholder": "Qu'allez-vous créer ?",
+    "note": "Il va aussi dans Scripts, où vous pouvez l'écrire et le préparer.",
+    "create": "Ajouter au plan",
+    "created": "Planifié"
+  },
+  "errors": {
+    "load": "Votre plan n'a pas pu être chargé.",
+    "save": "Enregistrement impossible. Réessayez.",
+    "move": "Déplacement impossible. Réessayez.",
+    "rhythm": "Le rythme n'a pas pu être enregistré. Réessayez.",
+    "session": "Confirmez que c'est bien vous pour voir votre plan."
+  },
+  "strip": {
+    "aria": "Votre plan de contenu",
+    "today": "<b>Au programme aujourd'hui</b> : {{title}}",
+    "todayMore": "<b>Au programme aujourd'hui</b> : {{title}} et {{n}} de plus",
+    "overdue": "<b>Toujours dans votre plan</b> : {{title}}, prévu pour le {{date}}",
+    "hide": "Masquer",
+    "hideTitle": "Masquer jusqu'à demain",
+    "action": "Ouvrir le plan"
+  }
+}

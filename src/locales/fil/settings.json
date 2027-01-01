@@ -250,6 +250,10 @@
       "title": "Ibahagi at kumita",
       "desc": "Mga video na nagbabayad sa iyo ng HBD sa pag-share"
     },
+    "plan": {
+      "title": "Nasa plano mo ngayon",
+      "desc": "Ang laman ng content plan mo para ngayon"
+    },
     "challenge": {
       "title": "Shorts challenge",
       "desc": "Ang tema ngayong linggo"

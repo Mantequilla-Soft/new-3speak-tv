@@ -250,6 +250,10 @@
       "title": "Paylaş ve kazan",
       "desc": "Paylaşınca sana HBD kazandıran videolar"
     },
+    "plan": {
+      "title": "Bugün planında",
+      "desc": "İçerik planının bugün için içerdikleri"
+    },
     "challenge": {
       "title": "Shorts meydan okuması",
       "desc": "Bu haftanın teması"

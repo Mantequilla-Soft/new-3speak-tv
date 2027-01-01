@@ -250,6 +250,10 @@
       "title": "Bagikan & dapatkan",
       "desc": "Video yang membayarmu HBD saat dibagikan"
     },
+    "plan": {
+      "title": "Di rencanamu hari ini",
+      "desc": "Isi rencana kontenmu untuk hari ini"
+    },
     "challenge": {
       "title": "Tantangan Shorts",
       "desc": "Tema minggu ini"

@@ -135,7 +135,11 @@ export default function UploadLinks({ linkClass, iconClass = "icon", onClick, on
   // render to the uploader. The tab is named for what it holds: "Plan / Edit",
   // or "Edit" signed out (no Scripts), or "Plan" without the editor feature.
   const planItems = user
-    ? [{ key: 'scripts', icon: 'edit_note', tone: 'muted', label: t('scripts.menu.label'), sub: t('scripts.menu.sub'), to: '/scripts', free: true }]
+    ? [
+      { key: 'scripts', icon: 'edit_note', tone: 'muted', label: t('scripts.menu.label'), sub: t('scripts.menu.sub'), to: '/scripts', free: true },
+      // The content plan: the same projects on a calendar, with the posting rhythm.
+      { key: 'plan', icon: 'calendar_month', tone: 'muted', label: t('plan.menu.label'), sub: t('plan.menu.sub'), to: '/plan', free: true },
+    ]
     : [];
   const editItems = FEATURE_EDITOR
     ? [

@@ -583,6 +583,7 @@ function RemindersSection({ signedIn }) {
     live: [t('settings.reminders.live.title'), t('settings.reminders.live.desc')],
     continue: [t('settings.reminders.continue.title'), t('settings.reminders.continue.desc')],
     shareEarn: [t('settings.reminders.shareEarn.title'), t('settings.reminders.shareEarn.desc')],
+    plan: [t('settings.reminders.plan.title'), t('settings.reminders.plan.desc')],
     challenge: [t('settings.reminders.challenge.title'), t('settings.reminders.challenge.desc')],
     premieres: [t('settings.reminders.premieres.title'), t('settings.reminders.premieres.desc')],
   };

@@ -1,0 +1,104 @@
+{
+  "title": "Content plan",
+  "sub": "Planuhin kung ano ang gagawin at ipo-post mo, at kailan: ang mga plano mo, naka-schedule na post, premiere at ang mga nailabas na, sa iisang kalendaryo.",
+  "menu": {
+    "label": "Content plan",
+    "sub": "Kalendaryo ng mga ipo-post mo at kailan"
+  },
+  "signedOut": {
+    "title": "Mag-log in para planuhin ang content mo",
+    "body": "Ilagay ang mga ideya mo sa video sa kalendaryo, itakda kung gaano kadalas mo gustong mag-post, at tingnan ang mga paparating.",
+    "action": "Mag-log in"
+  },
+  "add": "Magplano",
+  "addOn": "Magplano sa {{date}}",
+  "today": "Ngayon",
+  "prev": "Nakaraang buwan",
+  "next": "Susunod na buwan",
+  "viewLabel": "Tanaw ng kalendaryo",
+  "month": "Buwan",
+  "agenda": "Agenda",
+  "more": "+{{n}} pa",
+  "export": "Idagdag sa kalendaryo ko",
+  "exportDone": "Na-download na ang calendar file. Buksan ito para idagdag ang plano mo sa calendar app mo.",
+  "emptyTitle": "Wala pa para sa buwang ito",
+  "empty": "Magplano ng kahit ano, o bigyan ng araw ang isa sa mga ideya mo.",
+  "types": {
+    "plan": "Planado",
+    "scheduled": "Naka-schedule",
+    "premiere": "Premiere",
+    "published": "Nailathala"
+  },
+  "tray": {
+    "title": "Hindi pa planado",
+    "sub": "Mga ideya mula sa Mga Script na walang araw. I-drag ang isa sa isang araw, o pumili ng isa.",
+    "subPhone": "Mga ideya mula sa Mga Script na walang araw. Pumili ng araw para sa isa.",
+    "pick": "Pumili ng araw",
+    "empty": "May araw na ang bawat ideya. Lalabas dito ang mga bagong ideya mula sa Mga Script.",
+    "toScripts": "Buksan ang Mga Script"
+  },
+  "rhythm": {
+    "title": "Ang ritmo mo sa pag-post",
+    "sub": "Gaano kadalas mo gustong mag-post. Ipapakita ng bawat linggo ang kulang pa.",
+    "thisWeek": "Ngayong linggo",
+    "set": "Itakda ang ritmo",
+    "edit": "Baguhin ang ritmo",
+    "none": "Itakda kung gaano kadalas mo gustong mag-post, at ipapakita ng bawat linggo ang kulang pa.",
+    "perWeek": {
+      "video": "Mga video kada linggo",
+      "short": "Mga Short kada linggo",
+      "audio": "Mga audio post kada linggo",
+      "live": "Mga live stream kada linggo"
+    },
+    "less": "Bawasan: {{kind}}",
+    "more": "Dagdagan: {{kind}}",
+    "weekStart": "Nagsisimula ang linggo sa",
+    "monday": "Lunes",
+    "sunday": "Linggo",
+    "save": "I-save ang ritmo",
+    "saved": "Na-save ang ritmo",
+    "met": "Naabot ang ritmo",
+    "stillOpen": "Kulang pa:",
+    "missing": "{{kind}}: {{n}} pa",
+    "progress": "{{have}} sa {{goal}}",
+    "progressLabel": "{{kind}}: {{have}} sa {{goal}} ngayong linggo"
+  },
+  "entry": {
+    "title": "Pamagat",
+    "kind": "Uri",
+    "stage": "Yugto",
+    "date": "Araw",
+    "time": "Oras",
+    "optional": "opsyonal",
+    "save": "I-save",
+    "saved": "Na-save",
+    "remove": "Alisin sa plano",
+    "removed": "Inalis sa plano. Nananatili ito sa Mga Script.",
+    "open": "Buksan sa Mga Script",
+    "readOnly": "Ibinahagi sa iyo para tingnan. Ang mga editor lang nito ang makakapagbago.",
+    "titleNeeded": "Maglagay ng pamagat"
+  },
+  "adding": {
+    "title": "Magplano",
+    "placeholder": "Ano ang gagawin mo?",
+    "note": "Mapupunta rin ito sa Mga Script, kung saan mo ito maisusulat at mahahandaan.",
+    "create": "Idagdag sa plano",
+    "created": "Napaplano na"
+  },
+  "errors": {
+    "load": "Hindi ma-load ang plano mo.",
+    "save": "Hindi ito na-save. Subukan ulit.",
+    "move": "Hindi ito nailipat. Subukan ulit.",
+    "rhythm": "Hindi na-save ang ritmo. Subukan ulit.",
+    "session": "Kumpirmahin na ikaw ito para makita ang plano mo."
+  },
+  "strip": {
+    "aria": "Ang content plan mo",
+    "today": "<b>Nasa plano mo ngayon</b>: {{title}}",
+    "todayMore": "<b>Nasa plano mo ngayon</b>: {{title}} at {{n}} pa",
+    "overdue": "<b>Nasa plano mo pa rin</b>: {{title}}, planado para sa {{date}}",
+    "hide": "Itago",
+    "hideTitle": "Itago hanggang bukas",
+    "action": "Buksan ang plano"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "title": "Plano de conteúdo",
+  "sub": "Planeje o que você cria e publica, e quando: seus planos, publicações agendadas, estreias e o que já saiu, em um só calendário.",
+  "menu": {
+    "label": "Plano de conteúdo",
+    "sub": "Um calendário do que você publica e quando"
+  },
+  "signedOut": {
+    "title": "Entre para planejar seu conteúdo",
+    "body": "Coloque suas ideias de vídeo em um calendário, defina com que frequência quer publicar e veja o que vem por aí.",
+    "action": "Entrar"
+  },
+  "add": "Planejar algo",
+  "addOn": "Planejar algo em {{date}}",
+  "today": "Hoje",
+  "prev": "Mês anterior",
+  "next": "Próximo mês",
+  "viewLabel": "Visualização do calendário",
+  "month": "Mês",
+  "agenda": "Agenda",
+  "more": "+{{n}} mais",
+  "export": "Adicionar ao meu calendário",
+  "exportDone": "Arquivo de calendário baixado. Abra-o para adicionar seu plano ao app de calendário.",
+  "emptyTitle": "Nada neste mês ainda",
+  "empty": "Planeje algo ou dê um dia a uma das suas ideias.",
+  "types": {
+    "plan": "Planejado",
+    "scheduled": "Agendado",
+    "premiere": "Estreia",
+    "published": "Publicado"
+  },
+  "tray": {
+    "title": "Ainda não planejado",
+    "sub": "Ideias de Roteiros sem dia. Arraste uma para um dia ou escolha uma.",
+    "subPhone": "Ideias de Roteiros sem dia. Escolha um dia para uma delas.",
+    "pick": "Escolher dia",
+    "empty": "Toda ideia tem um dia. Novas ideias de Roteiros aparecem aqui.",
+    "toScripts": "Abrir Roteiros"
+  },
+  "rhythm": {
+    "title": "Seu ritmo de publicação",
+    "sub": "Com que frequência você quer publicar. Cada semana mostra o que ainda falta.",
+    "thisWeek": "Esta semana",
+    "set": "Definir ritmo",
+    "edit": "Mudar ritmo",
+    "none": "Defina com que frequência quer publicar, e cada semana mostra o que ainda falta.",
+    "perWeek": {
+      "video": "Vídeos por semana",
+      "short": "Shorts por semana",
+      "audio": "Publicações de áudio por semana",
+      "live": "Transmissões ao vivo por semana"
+    },
+    "less": "Menos: {{kind}}",
+    "more": "Mais: {{kind}}",
+    "weekStart": "As semanas começam na",
+    "monday": "Segunda-feira",
+    "sunday": "Domingo",
+    "save": "Salvar ritmo",
+    "saved": "Ritmo salvo",
+    "met": "Ritmo cumprido",
+    "stillOpen": "Ainda falta:",
+    "missing": "{{kind}}: mais {{n}}",
+    "progress": "{{have}} de {{goal}}",
+    "progressLabel": "{{kind}}: {{have}} de {{goal}} esta semana"
+  },
+  "entry": {
+    "title": "Título",
+    "kind": "Tipo",
+    "stage": "Etapa",
+    "date": "Dia",
+    "time": "Hora",
+    "optional": "opcional",
+    "save": "Salvar",
+    "saved": "Salvo",
+    "remove": "Remover do plano",
+    "removed": "Removido do plano. Continua em Roteiros.",
+    "open": "Abrir em Roteiros",
+    "readOnly": "Compartilhado com você para visualização. Só quem edita pode alterar.",
+    "titleNeeded": "Dê um título"
+  },
+  "adding": {
+    "title": "Planejar algo",
+    "placeholder": "O que você vai criar?",
+    "note": "Também vai para Roteiros, onde você pode escrever e preparar.",
+    "create": "Adicionar ao plano",
+    "created": "Planejado"
+  },
+  "errors": {
+    "load": "Não foi possível carregar seu plano.",
+    "save": "Não foi possível salvar. Tente de novo.",
+    "move": "Não foi possível mover. Tente de novo.",
+    "rhythm": "Não foi possível salvar o ritmo. Tente de novo.",
+    "session": "Confirme que é você para ver seu plano."
+  },
+  "strip": {
+    "aria": "Seu plano de conteúdo",
+    "today": "<b>No seu plano hoje</b>: {{title}}",
+    "todayMore": "<b>No seu plano hoje</b>: {{title}} e mais {{n}}",
+    "overdue": "<b>Ainda no seu plano</b>: {{title}}, planejado para {{date}}",
+    "hide": "Ocultar",
+    "hideTitle": "Ocultar até amanhã",
+    "action": "Abrir plano"
+  }
+}

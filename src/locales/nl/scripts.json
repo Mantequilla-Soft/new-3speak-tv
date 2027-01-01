@@ -469,5 +469,10 @@
       "c2": "Een macrolens zit misschien te dichtbij voor de voerbak. Probeer eerst 50mm.",
       "c3": "Kunnen we dit op een vrijdag posten?"
     }
+  },
+  "plan": {
+    "day": "Publicatiedag",
+    "open": "Contentplan openen",
+    "chip": "Gepland voor {{date}}"
   }
 }

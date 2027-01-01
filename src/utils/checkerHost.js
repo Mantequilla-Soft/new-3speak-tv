@@ -14,7 +14,7 @@
 // to the chosen instance, at request time. Media elements (<audio src>, <img>) keep
 // the URL they were given and so stay on the primary, which serves everything,
 // except podcast covers: their tokens are signed per instance (lib/podcasts.js artUrl).
-// Points calls (/points/...) and Scripts (/scripts/...) always stay on the primary
+// Points calls (/points/...) and Scripts (/scripts/..., /script-plan) always stay on the primary
 // too: staysOnPrimary(). Scripts runs only where it was deployed first, and its
 // projects are private writes, never a feed worth racing for.
 //
@@ -86,7 +86,7 @@ export function getCheckerOrigin() {
 // right after a spend then comes from the same instance that made it.
 // A caption save pins the file on the IPFS node next to the primary, the one the
 // gateways and the subtitle proxy read first.
-const PRIMARY_ONLY_PATH = /^\/(?:points|scripts|video\/rotation|moments|idea-shorts|subtitles\/edit)(\/|$)/;
+const PRIMARY_ONLY_PATH = /^\/(?:points|scripts|script-plan|video\/rotation|moments|idea-shorts|subtitles\/edit)(\/|$)/;
 export function staysOnPrimary(url) {
   try { return PRIMARY_ONLY_PATH.test(new URL(String(url)).pathname); } catch { return false; }
 }

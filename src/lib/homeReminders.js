@@ -18,6 +18,8 @@ export const HOME_REMINDERS = [
   { key: 'live', signedIn: true },
   { key: 'continue', signedIn: true },
   { key: 'shareEarn', signedIn: true },
+  // What the content plan (/plan) has for today, for accounts that use it.
+  { key: 'plan', signedIn: true },
   { key: 'challenge', signedIn: false },
   { key: 'premieres', signedIn: false },
 ];

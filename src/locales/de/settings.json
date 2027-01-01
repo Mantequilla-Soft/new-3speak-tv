@@ -250,6 +250,10 @@
       "title": "Teilen & verdienen",
       "desc": "Videos, die dir fürs Teilen HBD zahlen"
     },
+    "plan": {
+      "title": "Heute in deinem Plan",
+      "desc": "Was dein Contentplan für heute vorsieht"
+    },
     "challenge": {
       "title": "Shorts-Challenge",
       "desc": "Das Thema dieser Woche"

@@ -469,5 +469,10 @@
       "c2": "Uma lente macro talvez fique perto demais do comedouro. Tente 50 mm primeiro.",
       "c3": "Podemos postar isso numa sexta?"
     }
+  },
+  "plan": {
+    "day": "Dia de publicação",
+    "open": "Abrir plano de conteúdo",
+    "chip": "Planejado para {{date}}"
   }
 }

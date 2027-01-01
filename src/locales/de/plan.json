@@ -1,0 +1,104 @@
+{
+  "title": "Contentplan",
+  "sub": "Plane, was du machst und postest und wann: deine Pläne, geplante Posts, Premieren und alles, was schon draußen ist, in einem Kalender.",
+  "menu": {
+    "label": "Contentplan",
+    "sub": "Ein Kalender dafür, was du wann postest"
+  },
+  "signedOut": {
+    "title": "Melde dich an, um deine Inhalte zu planen",
+    "body": "Lege deine Videoideen in einen Kalender, stelle ein, wie oft du posten willst, und sieh, was ansteht.",
+    "action": "Anmelden"
+  },
+  "add": "Etwas planen",
+  "addOn": "Etwas für den {{date}} planen",
+  "today": "Heute",
+  "prev": "Vorheriger Monat",
+  "next": "Nächster Monat",
+  "viewLabel": "Kalenderansicht",
+  "month": "Monat",
+  "agenda": "Agenda",
+  "more": "+{{n}} weitere",
+  "export": "Zu meinem Kalender hinzufügen",
+  "exportDone": "Kalenderdatei heruntergeladen. Öffne sie, um deinen Plan in deine Kalender-App zu übernehmen.",
+  "emptyTitle": "In diesem Monat noch nichts",
+  "empty": "Plane etwas oder gib einer deiner Ideen einen Tag.",
+  "types": {
+    "plan": "Geplant",
+    "scheduled": "Terminiert",
+    "premiere": "Premiere",
+    "published": "Veröffentlicht"
+  },
+  "tray": {
+    "title": "Noch nicht geplant",
+    "sub": "Ideen aus Skripte ohne Tag. Zieh eine auf einen Tag oder wähle eine aus.",
+    "subPhone": "Ideen aus Skripte ohne Tag. Wähle einen Tag für eine.",
+    "pick": "Tag wählen",
+    "empty": "Jede Idee hat einen Tag. Neue Ideen aus Skripte erscheinen hier.",
+    "toScripts": "Skripte öffnen"
+  },
+  "rhythm": {
+    "title": "Dein Posting-Rhythmus",
+    "sub": "Wie oft du posten willst. Jede Woche zeigt dann, was noch fehlt.",
+    "thisWeek": "Diese Woche",
+    "set": "Rhythmus festlegen",
+    "edit": "Rhythmus ändern",
+    "none": "Lege fest, wie oft du posten willst, und jede Woche zeigt, was noch fehlt.",
+    "perWeek": {
+      "video": "Videos pro Woche",
+      "short": "Shorts pro Woche",
+      "audio": "Audio-Posts pro Woche",
+      "live": "Livestreams pro Woche"
+    },
+    "less": "Weniger: {{kind}}",
+    "more": "Mehr: {{kind}}",
+    "weekStart": "Wochen beginnen am",
+    "monday": "Montag",
+    "sunday": "Sonntag",
+    "save": "Rhythmus speichern",
+    "saved": "Rhythmus gespeichert",
+    "met": "Rhythmus erreicht",
+    "stillOpen": "Noch offen:",
+    "missing": "{{kind}}: noch {{n}}",
+    "progress": "{{have}} von {{goal}}",
+    "progressLabel": "{{kind}}: {{have}} von {{goal}} in dieser Woche"
+  },
+  "entry": {
+    "title": "Titel",
+    "kind": "Typ",
+    "stage": "Phase",
+    "date": "Tag",
+    "time": "Uhrzeit",
+    "optional": "optional",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "remove": "Aus dem Plan entfernen",
+    "removed": "Aus dem Plan genommen. In Skripte bleibt es erhalten.",
+    "open": "In Skripte öffnen",
+    "readOnly": "Mit dir zum Ansehen geteilt. Nur die Bearbeiter können es ändern.",
+    "titleNeeded": "Gib einen Titel ein"
+  },
+  "adding": {
+    "title": "Etwas planen",
+    "placeholder": "Was wirst du machen?",
+    "note": "Es landet auch in Skripte, wo du es schreiben und vorbereiten kannst.",
+    "create": "Zum Plan hinzufügen",
+    "created": "Geplant"
+  },
+  "errors": {
+    "load": "Dein Plan konnte nicht geladen werden.",
+    "save": "Das konnte nicht gespeichert werden. Versuche es noch einmal.",
+    "move": "Das konnte nicht verschoben werden. Versuche es noch einmal.",
+    "rhythm": "Der Rhythmus konnte nicht gespeichert werden. Versuche es noch einmal.",
+    "session": "Bestätige, dass du es bist, um deinen Plan zu sehen."
+  },
+  "strip": {
+    "aria": "Dein Contentplan",
+    "today": "<b>Heute in deinem Plan</b>: {{title}}",
+    "todayMore": "<b>Heute in deinem Plan</b>: {{title}} und {{n}} weitere",
+    "overdue": "<b>Noch in deinem Plan</b>: {{title}}, geplant für den {{date}}",
+    "hide": "Ausblenden",
+    "hideTitle": "Bis morgen ausblenden",
+    "action": "Plan öffnen"
+  }
+}

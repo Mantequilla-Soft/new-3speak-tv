@@ -1,0 +1,104 @@
+{
+  "title": "Content plan",
+  "sub": "Plan what you make and post, and when: your plans, scheduled posts, premieres and what went out, on one calendar.",
+  "menu": {
+    "label": "Content plan",
+    "sub": "A calendar of what you post and when"
+  },
+  "signedOut": {
+    "title": "Log in to plan your content",
+    "body": "Put your video ideas on a calendar, set how often you want to post, and see what is coming up.",
+    "action": "Log in"
+  },
+  "add": "Plan something",
+  "addOn": "Plan something on {{date}}",
+  "today": "Today",
+  "prev": "Previous month",
+  "next": "Next month",
+  "viewLabel": "Calendar view",
+  "month": "Month",
+  "agenda": "Agenda",
+  "more": "+{{n}} more",
+  "export": "Add to my calendar",
+  "exportDone": "Calendar file downloaded. Open it to add your plan to your calendar app.",
+  "emptyTitle": "Nothing this month yet",
+  "empty": "Plan something, or give one of your ideas a day.",
+  "types": {
+    "plan": "Planned",
+    "scheduled": "Scheduled",
+    "premiere": "Premiere",
+    "published": "Published"
+  },
+  "tray": {
+    "title": "Not planned yet",
+    "sub": "Ideas from Scripts without a day. Drag one onto a day, or pick one.",
+    "subPhone": "Ideas from Scripts without a day. Pick a day for one.",
+    "pick": "Pick a day",
+    "empty": "Every idea has a day. New ideas from Scripts show up here.",
+    "toScripts": "Open Scripts"
+  },
+  "rhythm": {
+    "title": "Your posting rhythm",
+    "sub": "How often you want to post. Each week then shows what it still needs.",
+    "thisWeek": "This week",
+    "set": "Set your rhythm",
+    "edit": "Change rhythm",
+    "none": "Set how often you want to post, and each week shows what it still needs.",
+    "perWeek": {
+      "video": "Videos a week",
+      "short": "Shorts a week",
+      "audio": "Audio posts a week",
+      "live": "Live streams a week"
+    },
+    "less": "Fewer: {{kind}}",
+    "more": "More: {{kind}}",
+    "weekStart": "Weeks start on",
+    "monday": "Monday",
+    "sunday": "Sunday",
+    "save": "Save rhythm",
+    "saved": "Rhythm saved",
+    "met": "Rhythm met",
+    "stillOpen": "Still open:",
+    "missing": "{{kind}}: {{n}} more",
+    "progress": "{{have}} of {{goal}}",
+    "progressLabel": "{{kind}}: {{have}} of {{goal}} this week"
+  },
+  "entry": {
+    "title": "Title",
+    "kind": "Type",
+    "stage": "Stage",
+    "date": "Day",
+    "time": "Time",
+    "optional": "optional",
+    "save": "Save",
+    "saved": "Saved",
+    "remove": "Remove from plan",
+    "removed": "Taken off the plan. It stays in Scripts.",
+    "open": "Open in Scripts",
+    "readOnly": "Shared with you to view. Only its editors can change it.",
+    "titleNeeded": "Give it a title"
+  },
+  "adding": {
+    "title": "Plan something",
+    "placeholder": "What will you make?",
+    "note": "It goes into Scripts too, where you can write and prepare it.",
+    "create": "Add to plan",
+    "created": "Planned"
+  },
+  "errors": {
+    "load": "Your plan could not be loaded.",
+    "save": "That could not be saved. Try again.",
+    "move": "That could not be moved. Try again.",
+    "rhythm": "The rhythm could not be saved. Try again.",
+    "session": "Confirm it is you to see your plan."
+  },
+  "strip": {
+    "aria": "Your content plan",
+    "today": "<b>On your plan today</b>: {{title}}",
+    "todayMore": "<b>On your plan today</b>: {{title}} and {{n}} more",
+    "overdue": "<b>Still on your plan</b>: {{title}}, planned for {{date}}",
+    "hide": "Hide",
+    "hideTitle": "Hide until tomorrow",
+    "action": "Open plan"
+  }
+}

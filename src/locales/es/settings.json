@@ -250,6 +250,10 @@
       "title": "Comparte y gana",
       "desc": "Videos que te pagan HBD por compartirlos"
     },
+    "plan": {
+      "title": "En tu plan hoy",
+      "desc": "Lo que tu plan de contenido tiene para hoy"
+    },
     "challenge": {
       "title": "Reto de Shorts",
       "desc": "El tema de esta semana"

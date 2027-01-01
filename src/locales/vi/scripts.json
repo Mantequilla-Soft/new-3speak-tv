@@ -469,5 +469,10 @@
       "c2": "Ống kính macro có thể quá gần với khay ăn. Thử 50mm trước.",
       "c3": "Mình đăng cái này vào thứ Sáu được không?"
     }
+  },
+  "plan": {
+    "day": "Ngày đăng",
+    "open": "Mở kế hoạch nội dung",
+    "chip": "Dự kiến ngày {{date}}"
   }
 }

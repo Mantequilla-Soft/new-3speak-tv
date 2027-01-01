@@ -98,6 +98,8 @@ const TopicBrowse = lazyRoute(() => import("./page/TopicBrowse"), "./page/TopicB
 const ShareEarn = lazyRoute(() => import("./page/ShareEarn"), "./page/ShareEarn");
 const ScriptsHome = lazyRoute(() => import("./page/Scripts/ScriptsHome"), "./page/Scripts/ScriptsHome");
 const ScriptProject = lazyRoute(() => import("./page/Scripts/ScriptProject"), "./page/Scripts/ScriptProject");
+// The content plan: a calendar of what you make and post (page/Plan, lib/contentPlan.js).
+const ContentPlan = lazyRoute(() => import("./page/Plan/ContentPlan"), "./page/Plan/ContentPlan");
 const Witnesses = lazyRoute(() => import("./page/Witnesses"), "./page/Witnesses");
 const DraftStudio = lazyRoute(() => import("./components/studio/DraftStudio"), "./components/studio/DraftStudio");
 const EgressStream = lazyRoute(() => import("./page/EgressStream"), "./page/EgressStream");
@@ -959,6 +961,7 @@ function App() {
               {/* Scripts: ideas, scripts, shot lists and storyboards (page/Scripts). */}
               <Route path="/scripts" element={<ScriptsHome openLoginModal={openLoginModal} />} />
               <Route path="/scripts/:id" element={<ScriptProject openLoginModal={openLoginModal} />} />
+              <Route path="/plan" element={<ContentPlan openLoginModal={openLoginModal} />} />
               <Route path="/witnesses" element={<Witnesses openLoginModal={openLoginModal} />} />
               <Route path="/audio" element={<Audio />} />
               <Route path="/audio/:author/:permlink" element={<AudioPost />} />

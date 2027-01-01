@@ -12,7 +12,8 @@ import { colorClass, kindName, roleName, stageName } from '../../components/Scri
 import ScriptsGuide from '../../components/Scripts/ScriptsGuide';
 import { guideSeen, markGuideSeen } from '../../lib/scriptsTour';
 import { EXAMPLE_ID } from '../../lib/scriptsExample';
-import { formatNumber, formatTimeAgo } from '../../i18n';
+import { formatDate, formatNumber, formatTimeAgo } from '../../i18n';
+import { parseDay } from '../../lib/contentPlan';
 import { toastIn } from '../../utils/toast';
 import './Scripts.scss';
 
@@ -30,7 +31,7 @@ function summaryOf(p) {
     id: p.id, owner: p.owner, role: p.role || 'owner', title: p.title, stage: p.stage, kind: p.kind,
     color: p.color || '', score: p.idea?.score || 0, tags: p.idea?.tags || [], updatedAt: p.updatedAt,
     createdAt: p.createdAt, words: 0, blocks: 0, shots: 0, shotsDone: 0, frames: 0, mood: 0, cover: '',
-    openComments: 0, collaborators: [],
+    openComments: 0, collaborators: [], planDate: p.planDate || '', planTime: p.planTime || '',
   };
 }
 
@@ -74,6 +75,11 @@ function ProjectCard({ s, me, onMove, draggable }) {
         )}
         <span className="scripts-card__facts">
           <Stars n={s.score} />
+          {parseDay(s.planDate) && (
+            <span className="num is-plan" title={t('scripts.plan.chip', { date: formatDate(parseDay(s.planDate), { dateStyle: 'long' }) })}>
+              <Icon name="event" size={14} />{formatDate(parseDay(s.planDate), { day: 'numeric', month: 'short' })}
+            </span>
+          )}
           {s.words > 0 && <span className="num" title={t('scripts.card.words', { n: s.words })}><Icon name="article" size={14} />{formatClock(seconds)}</span>}
           {s.shots > 0 && <span className="num" title={t('scripts.card.shots', { done: s.shotsDone, n: s.shots })}><Icon name="photo_camera" size={14} />{s.shotsDone}/{s.shots}</span>}
           {s.frames > 0 && <span className="num" title={t('scripts.card.frames', { n: s.frames })}><Icon name="view_carousel" size={14} />{s.frames}</span>}

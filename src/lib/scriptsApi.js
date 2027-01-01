@@ -56,6 +56,8 @@ export async function scriptsAuthHeaders(user, { interactive = false } = {}) {
 /** Forget the warm-up vouch (tests, logout). */
 export function _resetScriptsAuth() { warmupVouch = null; }
 const base = () => `${CHECKER_URL}/scripts`;
+// The content plan's settings (lib/contentPlan.js), next to Scripts on the checker.
+const planBase = () => `${CHECKER_URL}/script-plan`;
 const enc = encodeURIComponent;
 
 export class ScriptsApiError extends Error {
@@ -70,13 +72,13 @@ export class ScriptsApiError extends Error {
   }
 }
 
-async function call(user, method, path = '', data, opts = {}) {
+async function call(user, method, path = '', data, opts = {}, root = base()) {
   // Writes are always something the person did; reads only when they asked (a retry).
   const interactive = opts.interactive ?? (method !== 'get' && !path.endsWith('/ping'));
   const headers = await scriptsAuthHeaders(user, { interactive });
   if (!headers) throw new ScriptsApiError('No session', { status: 401, code: 'session' });
   try {
-    const res = await axios({ method, url: `${base()}${path}`, data, headers, timeout: TIMEOUT_MS });
+    const res = await axios({ method, url: `${root}${path}`, data, headers, timeout: TIMEOUT_MS });
     return res.data;
   } catch (err) {
     const r = err?.response;
@@ -91,6 +93,11 @@ async function call(user, method, path = '', data, opts = {}) {
     });
   }
 }
+
+/** The content plan's settings: { plan: { cadence: { video, short, audio, live }, weekStart, updatedAt } } */
+export const getPlan = (user, opts) => call(user, 'get', '', undefined, opts, planBase());
+/** Saves { cadence, weekStart } -> { plan } */
+export const putPlan = (user, body) => call(user, 'put', '', body, {}, planBase());
 
 /** { mine: [Summary], shared: [Summary] } */
 export const listScripts = (user, opts) => call(user, 'get', '', undefined, opts);
