@@ -1,0 +1,85 @@
+{
+  "title": "Udhibiti kwa macho",
+  "experimental": "Majaribio",
+  "settings": {
+    "desc": "Bonyeza vitu kwenye 3Speak kwa kuvitazama tu. Kamera yako inafuata macho yako, huhitaji mikono.",
+    "use": "Tumia udhibiti kwa macho",
+    "useDesc": "Huwasha kamera yako. Mara ya kwanza unaifundisha: tazama nukta tisa, sekunde tano kila moja.",
+    "unsupported": "Kivinjari hiki hakiwezi kutumia kamera hapa, kwa hiyo udhibiti kwa macho haufanyi kazi ndani yake.",
+    "privacyTitle": "Picha ya kamera yako haiondoki kamwe kwenye kifaa hiki",
+    "privacyPicture": "Macho yako yanatafutwa kwenye kifaa hiki, na programu ndogo ndani ya kivinjari chako. Picha haihifadhiwi kamwe na haitumwi kamwe, si kwa 3Speak wala kwa mtu mwingine yeyote.",
+    "privacySaved": "Mafunzo yako tu ndiyo yanahifadhiwa, katika kivinjari hiki. Ni orodha ya namba, si picha. Unaweza kuyafuta wakati wowote.",
+    "privacyOn": "Kamera huwa imewashwa tu wakati udhibiti kwa macho umewashwa. Unaona upau wake kwenye skrini muda wote.",
+    "privacyLoad": "Mara ya kwanza, kivinjari chako kinapakia programu yake kutoka 3Speak (takriban MB 6).",
+    "limits": "Hili ni toleo la kwanza. Linafanya kazi vizuri zaidi kwenye kompyuta ya mkononi, ukiwa na mwanga usoni. Linaweza kubonyeza kitu kisicho sahihi, na bado huwezi kuandika maandishi nalo.",
+    "press": "Bonyeza kwa",
+    "pressLook": "Kutazama",
+    "pressBrow": "Kuinua nyusi",
+    "time": "Muda wa kutazama",
+    "seconds": "sek {{n}}",
+    "autoStart": "Anza yenyewe",
+    "autoStartDesc": "Huwasha kamera kila unapofungua 3Speak katika kivinjari hiki.",
+    "trained": "Mafunzo yako ni ya {{date}}. Kwa kawaida hukosea kwa takriban pikseli {{px}}.",
+    "teachAgain": "Fundisha tena",
+    "delete": "Futa mafunzo yangu",
+    "deleted": "Mafunzo yako yamefutwa."
+  },
+  "loading": {
+    "title": "Inaandaliwa",
+    "text": "Ruhusu kamera kivinjari chako kikiuliza. Mara ya kwanza huchukua muda kidogo, kwa sababu programu inapakiwa."
+  },
+  "face": {
+    "looking": "Ninatafuta uso wako",
+    "lookingHint": "Kaa mbele ya kamera, ukiwa na mwanga usoni.",
+    "seen": "Ninakuona",
+    "nine": "Tazama kila nukta hadi duara lake lijae. Huhitaji kubonyeza chochote. Jaribu kutotikisa kichwa.",
+    "one": "Tazama nukta iliyo katikati.",
+    "starts": "Inaanza baada ya {{n}}"
+  },
+  "teach": {
+    "dot": "Nukta {{n}} kati ya {{all}}",
+    "lost": "Siwezi kuona macho yako. Je, kuna mwanga wa kutosha?"
+  },
+  "ready": {
+    "title": "Tayari! Duara sasa linafuata macho yako.",
+    "good": "Kwa kawaida hukosea kwa takriban pikseli {{px}}.",
+    "poor": "Bado linakosea sana, takriban pikseli {{px}}. Mwanga zaidi usoni unasaidia, kisha fundisha tena.",
+    "howLook": "Tazama kitu hadi duara lijae. Kisha unachagua unachotaka kubonyeza.",
+    "howBrow": "Tazama kitu na uinue nyusi ili kukibonyeza.",
+    "rest": "Tazama “Pumzika” unapotaka kusoma au kutazama tu.",
+    "beginLook": "Tazama hapa ili kuanza",
+    "beginBrow": "Tazama hapa na uinue nyusi",
+    "again": "Fundisha tena"
+  },
+  "bar": {
+    "label": "Udhibiti kwa macho",
+    "on": "Kamera imewashwa",
+    "lost": "Siwezi kukuona",
+    "up": "Juu",
+    "down": "Chini",
+    "back": "Rudi",
+    "play": "Cheza",
+    "pause": "Sitisha",
+    "menu": "Menyu",
+    "rest": "Pumzika",
+    "wake": "Endelea",
+    "resting": "Inapumzika. Hakuna kinachobonyezwa."
+  },
+  "pick": {
+    "title": "Unataka kubonyeza nini?",
+    "menu": "Unataka kwenda wapi?",
+    "nothing": "Hakuna",
+    "straighten": "Duara limekosea: rekebisha",
+    "off": "Zima udhibiti kwa macho"
+  },
+  "error": {
+    "title": "Udhibiti kwa macho umezimwa",
+    "denied": "Kivinjari hakikuruhusu kamera. Iruhusu kwa ukurasa huu (gusa alama iliyo karibu na anwani), kisha jaribu tena.",
+    "noCamera": "Hakuna kamera iliyopatikana kwenye kifaa hiki.",
+    "busy": "Kamera inatumiwa na kitu kingine, au imezimwa. Funga programu nyingine au simu na ujaribu tena.",
+    "pixels": "Kivinjari hiki kinaficha picha ya kamera kwa tovuti (mpangilio wa faragha), kwa hiyo macho yako hayawezi kupatikana. Jaribu kivinjari kingine au kichupo cha kawaida.",
+    "eyes": "Sikuweza kuona macho yako vizuri vya kutosha. Jaribu mwanga zaidi usoni, vua miwani ya jua, na ufundishe tena.",
+    "failed": "Kuna kitu hakikupakia. Angalia muunganisho wako na ujaribu tena.",
+    "again": "Jaribu tena"
+  }
+}

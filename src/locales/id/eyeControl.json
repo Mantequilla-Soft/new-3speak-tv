@@ -1,0 +1,85 @@
+{
+  "title": "Kontrol mata",
+  "experimental": "Eksperimental",
+  "settings": {
+    "desc": "Tekan berbagai hal di 3Speak dengan melihatnya. Kamera mengikuti matamu, kamu tidak perlu tangan.",
+    "use": "Gunakan kontrol mata",
+    "useDesc": "Menyalakan kameramu. Pertama kali kamu melatihnya: lihat sembilan titik, masing-masing lima detik.",
+    "unsupported": "Browser ini tidak bisa memakai kamera di sini, jadi kontrol mata tidak berfungsi.",
+    "privacyTitle": "Gambar kameramu tidak pernah keluar dari perangkat ini",
+    "privacyPicture": "Matamu ditemukan di perangkat ini, oleh program kecil di browsermu. Gambarnya tidak pernah disimpan dan tidak pernah dikirim, baik ke 3Speak maupun ke siapa pun.",
+    "privacySaved": "Hanya hasil latihanmu yang disimpan, di browser ini. Isinya daftar angka, bukan gambar. Kamu bisa menghapusnya kapan saja.",
+    "privacyOn": "Kamera hanya menyala selama kontrol mata aktif. Bilahnya selalu terlihat di layar.",
+    "privacyLoad": "Pertama kali, browsermu memuat programnya dari 3Speak (sekitar 6 MB).",
+    "limits": "Ini versi pertama. Paling baik di laptop, dengan cahaya di wajahmu. Kadang yang ditekan bisa salah, dan kamu belum bisa menulis teks dengannya.",
+    "press": "Tekan dengan",
+    "pressLook": "Melihat",
+    "pressBrow": "Mengangkat alis",
+    "time": "Berapa lama melihat",
+    "seconds": "{{n}} dtk",
+    "autoStart": "Mulai sendiri",
+    "autoStartDesc": "Menyalakan kamera setiap kali kamu membuka 3Speak di browser ini.",
+    "trained": "Latihanmu dari {{date}}. Biasanya meleset sekitar {{px}} piksel.",
+    "teachAgain": "Latih lagi",
+    "delete": "Hapus latihanku",
+    "deleted": "Latihanmu sudah dihapus."
+  },
+  "loading": {
+    "title": "Menyiapkan",
+    "text": "Izinkan kamera jika browsermu bertanya. Pertama kali butuh waktu sebentar karena programnya dimuat."
+  },
+  "face": {
+    "looking": "Aku sedang mencari wajahmu",
+    "lookingHint": "Duduk di depan kamera, dengan cahaya di wajahmu.",
+    "seen": "Aku melihatmu",
+    "nine": "Lihat setiap titik sampai cincinnya penuh. Kamu tidak perlu menekan apa pun. Usahakan kepalamu tetap diam.",
+    "one": "Lihat titik di tengah.",
+    "starts": "Mulai dalam {{n}}"
+  },
+  "teach": {
+    "dot": "Titik {{n}} dari {{all}}",
+    "lost": "Aku tidak bisa melihat matamu. Apakah cahayanya cukup?"
+  },
+  "ready": {
+    "title": "Selesai! Cincinnya sekarang mengikuti matamu.",
+    "good": "Biasanya meleset sekitar {{px}} piksel.",
+    "poor": "Masih cukup jauh meleset, sekitar {{px}} piksel. Cahaya lebih terang di wajahmu akan membantu, lalu latih lagi.",
+    "howLook": "Lihat sesuatu sampai cincinnya penuh. Lalu pilih apa yang ingin kamu tekan.",
+    "howBrow": "Lihat sesuatu dan angkat alismu untuk menekannya.",
+    "rest": "Lihat “Istirahat” saat kamu hanya ingin membaca atau menonton.",
+    "beginLook": "Lihat ke sini untuk mulai",
+    "beginBrow": "Lihat ke sini dan angkat alismu",
+    "again": "Latih lagi"
+  },
+  "bar": {
+    "label": "Kontrol mata",
+    "on": "Kamera menyala",
+    "lost": "Aku tidak bisa melihatmu",
+    "up": "Naik",
+    "down": "Turun",
+    "back": "Kembali",
+    "play": "Putar",
+    "pause": "Jeda",
+    "menu": "Menu",
+    "rest": "Istirahat",
+    "wake": "Lanjut",
+    "resting": "Istirahat. Tidak ada yang ditekan."
+  },
+  "pick": {
+    "title": "Apa yang ingin kamu tekan?",
+    "menu": "Kamu mau ke mana?",
+    "nothing": "Tidak ada",
+    "straighten": "Cincin meleset: perbaiki",
+    "off": "Matikan kontrol mata"
+  },
+  "error": {
+    "title": "Kontrol mata mati",
+    "denied": "Browser tidak mengizinkan kamera. Izinkan untuk halaman ini (ketuk simbol di sebelah alamat), lalu coba lagi.",
+    "noCamera": "Tidak ada kamera di perangkat ini.",
+    "busy": "Kamera sedang dipakai yang lain, atau dimatikan. Tutup aplikasi atau panggilan lain lalu coba lagi.",
+    "pixels": "Browser ini menyembunyikan gambar kamera dari situs web (pengaturan privasi), jadi matamu tidak bisa ditemukan. Coba browser lain atau tab biasa.",
+    "eyes": "Aku tidak bisa melihat matamu dengan cukup jelas. Coba tambah cahaya di wajahmu, lepas kacamata hitam, lalu latih lagi.",
+    "failed": "Ada yang gagal dimuat. Periksa koneksimu lalu coba lagi.",
+    "again": "Coba lagi"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "title": "Contrôle par les yeux",
+  "experimental": "Expérimental",
+  "settings": {
+    "desc": "Appuyez sur des éléments de 3Speak en les regardant. Votre caméra suit vos yeux, vous n'avez pas besoin de vos mains.",
+    "use": "Utiliser le contrôle par les yeux",
+    "useDesc": "Allume votre caméra. La première fois, vous l'entraînez : regardez neuf points, cinq secondes chacun.",
+    "unsupported": "Ce navigateur ne peut pas utiliser de caméra ici, le contrôle par les yeux n'y fonctionne donc pas.",
+    "privacyTitle": "L'image de votre caméra ne quitte jamais cet appareil",
+    "privacyPicture": "Vos yeux sont repérés sur cet appareil, par un petit programme dans votre navigateur. L'image n'est jamais enregistrée ni envoyée, ni à 3Speak ni à personne d'autre.",
+    "privacySaved": "Seul votre entraînement est enregistré, dans ce navigateur. C'est une liste de nombres, sans image. Vous pouvez le supprimer à tout moment.",
+    "privacyOn": "La caméra n'est allumée que lorsque le contrôle par les yeux est activé. Vous voyez sa barre à l'écran en permanence.",
+    "privacyLoad": "La première fois, votre navigateur charge le programme depuis 3Speak (environ 6 Mo).",
+    "limits": "C'est une première version. Elle fonctionne mieux sur un ordinateur portable, avec de la lumière sur le visage. Elle peut appuyer au mauvais endroit, et vous ne pouvez pas encore écrire de texte avec.",
+    "press": "Appuyer",
+    "pressLook": "En regardant",
+    "pressBrow": "En levant les sourcils",
+    "time": "Durée du regard",
+    "seconds": "{{n}} s",
+    "autoStart": "Démarrer tout seul",
+    "autoStartDesc": "Allume la caméra chaque fois que vous ouvrez 3Speak dans ce navigateur.",
+    "trained": "Votre entraînement date du {{date}}. L'écart est en général d'environ {{px}} pixels.",
+    "teachAgain": "Refaire l'entraînement",
+    "delete": "Supprimer mon entraînement",
+    "deleted": "Votre entraînement est supprimé."
+  },
+  "loading": {
+    "title": "Préparation",
+    "text": "Autorisez la caméra si votre navigateur le demande. La première fois prend un moment, car le programme est chargé."
+  },
+  "face": {
+    "looking": "Je cherche votre visage",
+    "lookingHint": "Asseyez-vous devant la caméra, avec de la lumière sur le visage.",
+    "seen": "Je vous vois",
+    "nine": "Regardez chaque point jusqu'à ce que son anneau soit plein. Vous n'avez besoin d'appuyer sur rien. Essayez de garder la tête immobile.",
+    "one": "Regardez le point au milieu.",
+    "starts": "Début dans {{n}}"
+  },
+  "teach": {
+    "dot": "Point {{n}} sur {{all}}",
+    "lost": "Je ne vois pas vos yeux. Y a-t-il assez de lumière ?"
+  },
+  "ready": {
+    "title": "C'est fait ! L'anneau suit maintenant vos yeux.",
+    "good": "L'écart est en général d'environ {{px}} pixels.",
+    "poor": "L'écart est encore assez grand, environ {{px}} pixels. Plus de lumière sur le visage aide ; refaites ensuite l'entraînement.",
+    "howLook": "Regardez quelque chose jusqu'à ce que l'anneau soit plein. Vous choisissez ensuite sur quoi appuyer.",
+    "howBrow": "Regardez quelque chose et levez les sourcils pour appuyer dessus.",
+    "rest": "Regardez « Repos » quand vous voulez seulement lire ou regarder.",
+    "beginLook": "Regardez ici pour commencer",
+    "beginBrow": "Regardez ici et levez les sourcils",
+    "again": "Refaire l'entraînement"
+  },
+  "bar": {
+    "label": "Contrôle par les yeux",
+    "on": "Caméra allumée",
+    "lost": "Je ne vous vois pas",
+    "up": "Haut",
+    "down": "Bas",
+    "back": "Retour",
+    "play": "Lire",
+    "pause": "Pause",
+    "menu": "Menu",
+    "rest": "Repos",
+    "wake": "Reprendre",
+    "resting": "Au repos. Rien n'est activé."
+  },
+  "pick": {
+    "title": "Sur quoi voulez-vous appuyer ?",
+    "menu": "Où voulez-vous aller ?",
+    "nothing": "Rien",
+    "straighten": "L'anneau est décalé : corriger",
+    "off": "Désactiver le contrôle par les yeux"
+  },
+  "error": {
+    "title": "Le contrôle par les yeux est désactivé",
+    "denied": "Le navigateur n'a pas autorisé la caméra. Autorisez-la pour cette page (touchez le symbole à côté de l'adresse), puis réessayez.",
+    "noCamera": "Aucune caméra n'a été trouvée sur cet appareil.",
+    "busy": "La caméra est utilisée par autre chose, ou elle a été éteinte. Fermez l'autre application ou l'appel et réessayez.",
+    "pixels": "Ce navigateur cache l'image de la caméra aux sites web (un réglage de confidentialité), vos yeux ne peuvent donc pas être repérés. Essayez un autre navigateur ou un onglet normal.",
+    "eyes": "Je n'ai pas pu voir vos yeux assez bien. Essayez avec plus de lumière sur le visage, retirez vos lunettes de soleil et refaites l'entraînement.",
+    "failed": "Quelque chose ne s'est pas chargé. Vérifiez votre connexion et réessayez.",
+    "again": "Réessayer"
+  }
+}

@@ -26,6 +26,7 @@ import PageAnnouncer, { SkipLink } from "./components/PageAnnouncer/PageAnnounce
 import ProfileNav from "./components/nav/ProfileNav";
 import { useSimpleLayout, useSimpleUi } from "./lib/simpleLayout";
 import { LayoutDialog } from "./components/Simple/LayoutChoice";
+import { useEyeControl } from "./lib/eyeControl/store";
 // Legacy studio is retired: /studio routes now redirect to /embed-studio
 // (the embed-studio uploader in non-short mode is the only video upload flow).
 // import StudioPage from "./components/legacy-studio/StudioPage";
@@ -226,6 +227,8 @@ const EditorModal = lazy(() => import("./components/modal/EditorModal"));
 const LandscapeEditorUpsell = lazy(() => import("./components/ProUpsell/LandscapeEditorUpsell"));
 const ChangelogModal = lazy(() => import("./components/Changelog/ChangelogModal"));
 const PointsIntro = lazy(() => import("./components/PointsIntro/PointsIntro"));
+// Look at things to press them (Settings, General): the camera and models load only when it is on.
+const EyeControl = lazy(() => import("./components/EyeControl/EyeControl"));
 const SimpleMenu = lazy(() => import("./components/Simple/SimpleMenu"));
 const AskBot = lazy(() => import("./components/AskBot/AskBot"));
 const GraduationPrompt = lazy(() => import("./components/Incubation/GraduationPrompt"));
@@ -416,6 +419,7 @@ function App() {
   const hideNavOnMobile = isShorts && isMobile;
   const simple = useSimpleLayout();
   const simpleMenuOpen = useSimpleUi((s) => s.menuOpen);
+  const eyeControlOn = useEyeControl((s) => s.on);
   // Pages that draw edge to edge under the bar instead of in the 1280 column.
   const isBleedRoute = isShorts || /^\/(galaxy|egress-stream)(\/|$)/.test(location.pathname);
 
@@ -1066,6 +1070,7 @@ function App() {
         {/* The simple layout has one menu for everything; the full one its account menu. */}
         {simple && <MountWhenOpened when={simpleMenuOpen} name="simple menu"><SimpleMenu openLoginModal={openLoginModal} /></MountWhenOpened>}
         <LayoutDialog />
+        <MountWhenOpened when={eyeControlOn} name="eye control"><EyeControl /></MountWhenOpened>
         {!hideNavOnMobile && !simple && (
           <ProfileNav isVisible={profileMenu.rendered} pinned={profileMenu.open} leaving={profileMenu.leaving} hoverProps={profileMenu.hoverProps} onhold={profileMenu.hold} onclose={profileMenu.close} openLoginModal={openLoginModal} />
         )}

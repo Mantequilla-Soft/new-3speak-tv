@@ -18,6 +18,12 @@ export const CHANGELOG_CATEGORIES = [
 
 export const CHANGELOG = [
   {
+    version: '2.0.370',
+    category: 'settings',
+    date: '2027-01-01',
+    summary: 'New experimental eye control: press things on 3Speak just by looking at them. Turn it on in Settings, General.',
+  },
+  {
     version: '2.0.369',
     category: 'upload',
     date: '2026-12-30',

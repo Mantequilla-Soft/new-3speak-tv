@@ -1,0 +1,85 @@
+{
+  "title": "Gözle kontrol",
+  "experimental": "Deneysel",
+  "settings": {
+    "desc": "3Speak'te bir şeylere bakarak bas. Kameran gözlerini takip eder, ellerine ihtiyacın olmaz.",
+    "use": "Gözle kontrolü kullan",
+    "useDesc": "Kameranı açar. İlk seferinde ona öğretirsin: dokuz noktaya, her birine beş saniye bak.",
+    "unsupported": "Bu tarayıcı burada kamera kullanamıyor, bu yüzden gözle kontrol bu tarayıcıda çalışmaz.",
+    "privacyTitle": "Kamera görüntün bu cihazdan asla çıkmaz",
+    "privacyPicture": "Gözlerin bu cihazda, tarayıcındaki küçük bir program tarafından bulunur. Görüntü asla kaydedilmez ve asla gönderilmez, ne 3Speak'e ne de başka birine.",
+    "privacySaved": "Yalnızca eğitimin kaydedilir, bu tarayıcıda. Bu bir sayı listesidir, görüntü içermez. İstediğin zaman silebilirsin.",
+    "privacyOn": "Kamera yalnızca gözle kontrol açıkken açıktır. Çubuğunu ekranda her zaman görürsün.",
+    "privacyLoad": "İlk seferinde tarayıcın bunun için gereken programı 3Speak'ten yükler (yaklaşık 6 MB).",
+    "limits": "Bu ilk sürüm. En iyi bir dizüstü bilgisayarda, yüzüne ışık vururken çalışır. Yanlış şeye basabilir ve onunla henüz metin yazamazsın.",
+    "press": "Basma yöntemi",
+    "pressLook": "Bakarak",
+    "pressBrow": "Kaşlarımı kaldırarak",
+    "time": "Ne kadar bakılacak",
+    "seconds": "{{n}} sn",
+    "autoStart": "Kendiliğinden başlat",
+    "autoStartDesc": "3Speak'i bu tarayıcıda her açtığında kamerayı açar.",
+    "trained": "Eğitimin {{date}} tarihli. Genelde yaklaşık {{px}} piksel sapıyor.",
+    "teachAgain": "Yeniden öğret",
+    "delete": "Eğitimimi sil",
+    "deleted": "Eğitimin silindi."
+  },
+  "loading": {
+    "title": "Hazırlanıyor",
+    "text": "Tarayıcın sorarsa kameraya izin ver. İlk seferinde program yüklendiği için biraz sürer."
+  },
+  "face": {
+    "looking": "Yüzünü arıyorum",
+    "lookingHint": "Yüzüne ışık vuracak şekilde kameranın önüne otur.",
+    "seen": "Seni görüyorum",
+    "nine": "Her noktaya halkası dolana kadar bak. Hiçbir şeye basman gerekmez. Başını sabit tutmaya çalış.",
+    "one": "Ortadaki noktaya bak.",
+    "starts": "{{n}} içinde başlıyor"
+  },
+  "teach": {
+    "dot": "Nokta {{n}} / {{all}}",
+    "lost": "Gözlerini göremiyorum. Yeterince ışık var mı?"
+  },
+  "ready": {
+    "title": "Tamam! Halka artık gözlerini takip ediyor.",
+    "good": "Genelde yaklaşık {{px}} piksel sapıyor.",
+    "poor": "Hâlâ epey sapıyor, yaklaşık {{px}} piksel. Yüzüne daha fazla ışık vurması işe yarar, sonra yeniden öğret.",
+    "howLook": "Halka dolana kadar bir şeye bak. Sonra neye basmak istediğini seçersin.",
+    "howBrow": "Bir şeye bak ve basmak için kaşlarını kaldır.",
+    "rest": "Yalnızca okumak veya izlemek istediğinde “Dinlen”e bak.",
+    "beginLook": "Başlamak için buraya bak",
+    "beginBrow": "Buraya bak ve kaşlarını kaldır",
+    "again": "Yeniden öğret"
+  },
+  "bar": {
+    "label": "Gözle kontrol",
+    "on": "Kamera açık",
+    "lost": "Seni göremiyorum",
+    "up": "Yukarı",
+    "down": "Aşağı",
+    "back": "Geri",
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "menu": "Menü",
+    "rest": "Dinlen",
+    "wake": "Devam et",
+    "resting": "Dinleniyor. Hiçbir şeye basılmaz."
+  },
+  "pick": {
+    "title": "Neye basmak istiyorsun?",
+    "menu": "Nereye gitmek istiyorsun?",
+    "nothing": "Hiçbiri",
+    "straighten": "Halka kaymış: düzelt",
+    "off": "Gözle kontrolü kapat"
+  },
+  "error": {
+    "title": "Gözle kontrol kapalı",
+    "denied": "Tarayıcı kameraya izin vermedi. Bu sayfa için izin ver (adresin yanındaki simgeye dokun), sonra tekrar dene.",
+    "noCamera": "Bu cihazda kamera bulunamadı.",
+    "busy": "Kamera başka bir şey tarafından kullanılıyor veya kapatılmış. Diğer uygulamayı veya aramayı kapatıp tekrar dene.",
+    "pixels": "Bu tarayıcı kamera görüntüsünü web sitelerinden gizliyor (bir gizlilik ayarı), bu yüzden gözlerin bulunamıyor. Başka bir tarayıcı veya normal bir sekme dene.",
+    "eyes": "Gözlerini yeterince iyi göremedim. Yüzüne daha fazla ışık vursun, güneş gözlüğünü çıkar ve yeniden öğret.",
+    "failed": "Bir şey yüklenmedi. Bağlantını kontrol edip tekrar dene.",
+    "again": "Tekrar dene"
+  }
+}

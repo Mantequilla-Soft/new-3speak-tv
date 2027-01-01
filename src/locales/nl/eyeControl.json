@@ -1,0 +1,85 @@
+{
+  "title": "Oogbesturing",
+  "experimental": "Experimenteel",
+  "settings": {
+    "desc": "Druk op dingen op 3Speak door ernaar te kijken. Je camera volgt je ogen, je hebt je handen niet nodig.",
+    "use": "Oogbesturing gebruiken",
+    "useDesc": "Zet je camera aan. De eerste keer leer je het aan: kijk naar negen stippen, vijf seconden per stip.",
+    "unsupported": "Deze browser kan hier geen camera gebruiken, dus oogbesturing werkt er niet in.",
+    "privacyTitle": "Je camerabeeld verlaat dit apparaat nooit",
+    "privacyPicture": "Je ogen worden op dit apparaat gevonden, door een klein programma in je browser. Het beeld wordt nooit opgeslagen en nooit verstuurd, niet naar 3Speak en niet naar iemand anders.",
+    "privacySaved": "Alleen je training wordt opgeslagen, in deze browser. Het is een lijst met getallen, geen beeld. Je kunt die altijd verwijderen.",
+    "privacyOn": "De camera staat alleen aan zolang oogbesturing aan staat. Je ziet de balk ervan de hele tijd op het scherm.",
+    "privacyLoad": "De eerste keer laadt je browser het programma ervoor van 3Speak (ongeveer 6 MB).",
+    "limits": "Dit is een eerste versie. Het werkt het best op een laptop, met licht op je gezicht. Het kan op het verkeerde drukken, en je kunt er nog geen tekst mee schrijven.",
+    "press": "Drukken door",
+    "pressLook": "Kijken",
+    "pressBrow": "Mijn wenkbrauwen op te trekken",
+    "time": "Hoe lang kijken",
+    "seconds": "{{n}} s",
+    "autoStart": "Vanzelf starten",
+    "autoStartDesc": "Zet de camera aan elke keer dat je 3Speak in deze browser opent.",
+    "trained": "Je training is van {{date}}. Die zit er meestal ongeveer {{px}} pixels naast.",
+    "teachAgain": "Opnieuw trainen",
+    "delete": "Mijn training verwijderen",
+    "deleted": "Je training is verwijderd."
+  },
+  "loading": {
+    "title": "Even voorbereiden",
+    "text": "Sta de camera toe als je browser erom vraagt. De eerste keer duurt het even, omdat het programma wordt geladen."
+  },
+  "face": {
+    "looking": "Ik zoek je gezicht",
+    "lookingHint": "Ga voor de camera zitten, met licht op je gezicht.",
+    "seen": "Ik zie je",
+    "nine": "Kijk naar elke stip tot de ring vol is. Je hoeft nergens op te drukken. Probeer je hoofd stil te houden.",
+    "one": "Kijk naar de stip in het midden.",
+    "starts": "Start over {{n}}"
+  },
+  "teach": {
+    "dot": "Stip {{n}} van {{all}}",
+    "lost": "Ik kan je ogen niet zien. Is er genoeg licht?"
+  },
+  "ready": {
+    "title": "Klaar! De ring volgt nu je ogen.",
+    "good": "Die zit er meestal ongeveer {{px}} pixels naast.",
+    "poor": "Die zit er nog flink naast, ongeveer {{px}} pixels. Meer licht op je gezicht helpt, train daarna opnieuw.",
+    "howLook": "Kijk naar iets tot de ring vol is. Daarna kies je waar je op wilt drukken.",
+    "howBrow": "Kijk naar iets en trek je wenkbrauwen op om erop te drukken.",
+    "rest": "Kijk naar ‘Rust’ als je alleen wilt lezen of kijken.",
+    "beginLook": "Kijk hier om te starten",
+    "beginBrow": "Kijk hier en trek je wenkbrauwen op",
+    "again": "Opnieuw trainen"
+  },
+  "bar": {
+    "label": "Oogbesturing",
+    "on": "Camera aan",
+    "lost": "Ik kan je niet zien",
+    "up": "Omhoog",
+    "down": "Omlaag",
+    "back": "Terug",
+    "play": "Afspelen",
+    "pause": "Pauze",
+    "menu": "Menu",
+    "rest": "Rust",
+    "wake": "Verder",
+    "resting": "In rust. Er wordt nergens op gedrukt."
+  },
+  "pick": {
+    "title": "Waar wil je op drukken?",
+    "menu": "Waar wil je heen?",
+    "nothing": "Niets",
+    "straighten": "Ring zit ernaast: herstellen",
+    "off": "Oogbesturing uitzetten"
+  },
+  "error": {
+    "title": "Oogbesturing staat uit",
+    "denied": "De browser heeft de camera niet toegestaan. Sta die toe voor deze pagina (tik op het symbool naast het adres) en probeer het opnieuw.",
+    "noCamera": "Er is geen camera gevonden op dit apparaat.",
+    "busy": "De camera wordt door iets anders gebruikt, of is uitgezet. Sluit de andere app of het gesprek en probeer het opnieuw.",
+    "pixels": "Deze browser verbergt het camerabeeld voor websites (een privacy-instelling), dus je ogen kunnen niet worden gevonden. Probeer een andere browser of een normaal tabblad.",
+    "eyes": "Ik kon je ogen niet goed genoeg zien. Probeer meer licht op je gezicht, zet je zonnebril af en train opnieuw.",
+    "failed": "Er is iets niet geladen. Controleer je verbinding en probeer het opnieuw.",
+    "again": "Opnieuw proberen"
+  }
+}

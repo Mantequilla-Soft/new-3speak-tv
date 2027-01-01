@@ -1,0 +1,85 @@
+{
+  "title": "Control con los ojos",
+  "experimental": "Experimental",
+  "settings": {
+    "desc": "Pulsa cosas en 3Speak con solo mirarlas. Tu cámara sigue tus ojos, no necesitas las manos.",
+    "use": "Usar el control con los ojos",
+    "useDesc": "Enciende tu cámara. La primera vez tienes que enseñarle: mira nueve puntos, cinco segundos cada uno.",
+    "unsupported": "Este navegador no puede usar una cámara aquí, así que el control con los ojos no funciona en él.",
+    "privacyTitle": "La imagen de tu cámara nunca sale de este dispositivo",
+    "privacyPicture": "Tus ojos se detectan en este dispositivo, con un pequeño programa en tu navegador. La imagen nunca se guarda ni se envía, ni a 3Speak ni a nadie más.",
+    "privacySaved": "Solo se guarda tu entrenamiento, en este navegador. Es una lista de números, sin ninguna imagen. Puedes borrarlo cuando quieras.",
+    "privacyOn": "La cámara solo está encendida mientras el control con los ojos está activado. Ves su barra en la pantalla todo el tiempo.",
+    "privacyLoad": "La primera vez, tu navegador descarga el programa desde 3Speak (unos 6 MB).",
+    "limits": "Esta es una primera versión. Funciona mejor en un portátil, con luz en la cara. Puede pulsar lo que no querías, y todavía no puedes escribir texto con él.",
+    "press": "Pulsar",
+    "pressLook": "Mirando",
+    "pressBrow": "Levantando las cejas",
+    "time": "Cuánto tiempo mirar",
+    "seconds": "{{n}} s",
+    "autoStart": "Empezar solo",
+    "autoStartDesc": "Enciende la cámara cada vez que abres 3Speak en este navegador.",
+    "trained": "Tu entrenamiento es del {{date}}. Suele desviarse unos {{px}} píxeles.",
+    "teachAgain": "Entrenar de nuevo",
+    "delete": "Borrar mi entrenamiento",
+    "deleted": "Tu entrenamiento se ha borrado."
+  },
+  "loading": {
+    "title": "Preparando",
+    "text": "Permite la cámara si tu navegador lo pregunta. La primera vez tarda un momento, porque se descarga el programa."
+  },
+  "face": {
+    "looking": "Estoy buscando tu cara",
+    "lookingHint": "Siéntate frente a la cámara, con luz en la cara.",
+    "seen": "Te veo",
+    "nine": "Mira cada punto hasta que su anillo esté lleno. No tienes que pulsar nada. Intenta no mover la cabeza.",
+    "one": "Mira el punto del centro.",
+    "starts": "Empieza en {{n}}"
+  },
+  "teach": {
+    "dot": "Punto {{n}} de {{all}}",
+    "lost": "No puedo ver tus ojos. ¿Hay suficiente luz?"
+  },
+  "ready": {
+    "title": "¡Listo! El anillo ya sigue tus ojos.",
+    "good": "Suele desviarse unos {{px}} píxeles.",
+    "poor": "Todavía se desvía bastante, unos {{px}} píxeles. Más luz en la cara ayuda; después, entrénalo de nuevo.",
+    "howLook": "Mira algo hasta que el anillo esté lleno. Después eliges qué quieres pulsar.",
+    "howBrow": "Mira algo y levanta las cejas para pulsarlo.",
+    "rest": "Mira «Descansar» cuando solo quieras leer o ver algo.",
+    "beginLook": "Mira aquí para empezar",
+    "beginBrow": "Mira aquí y levanta las cejas",
+    "again": "Entrenar de nuevo"
+  },
+  "bar": {
+    "label": "Control con los ojos",
+    "on": "Cámara encendida",
+    "lost": "No te veo",
+    "up": "Subir",
+    "down": "Bajar",
+    "back": "Atrás",
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "menu": "Menú",
+    "rest": "Descansar",
+    "wake": "Seguir",
+    "resting": "Descansando. No se pulsa nada."
+  },
+  "pick": {
+    "title": "¿Qué quieres pulsar?",
+    "menu": "¿Adónde quieres ir?",
+    "nothing": "Nada",
+    "straighten": "El anillo se desvía: corregirlo",
+    "off": "Desactivar el control con los ojos"
+  },
+  "error": {
+    "title": "El control con los ojos está desactivado",
+    "denied": "El navegador no permitió la cámara. Permítela para esta página (toca el símbolo junto a la dirección) e inténtalo de nuevo.",
+    "noCamera": "No se encontró ninguna cámara en este dispositivo.",
+    "busy": "Otra cosa está usando la cámara, o se ha apagado. Cierra la otra app o la llamada e inténtalo de nuevo.",
+    "pixels": "Este navegador oculta la imagen de la cámara a las páginas web (un ajuste de privacidad), así que no se pueden detectar tus ojos. Prueba otro navegador o una pestaña normal.",
+    "eyes": "No pude ver tus ojos lo bastante bien. Prueba con más luz en la cara, quítate las gafas de sol y entrénalo de nuevo.",
+    "failed": "Algo no se cargó. Revisa tu conexión e inténtalo de nuevo.",
+    "again": "Intentar de nuevo"
+  }
+}

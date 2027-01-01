@@ -241,7 +241,8 @@ export default defineConfig({
         // Interface translations are NOT precached: that would make every visitor
         // download all 20 non-English languages in the background. The one a
         // visitor uses is fetched on demand and kept by the runtime JS cache (sw.js).
-        globIgnores: ["**/assets/locales/**"],
+        // Nor is the engine of eye control: only who switches it on loads it.
+        globIgnores: ["**/assets/locales/**", "**/assets/litert_wasm*"],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
       },
     }),
