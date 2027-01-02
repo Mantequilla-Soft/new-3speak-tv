@@ -111,6 +111,8 @@
     "today": "<b>Di rencanamu hari ini</b>: {{title}}",
     "todayMore": "<b>Di rencanamu hari ini</b>: {{title}} dan {{n}} lagi",
     "overdue": "<b>Masih di rencanamu</b>: {{title}}, direncanakan untuk {{date}}",
+    "rhythm": "<b>Ritmemu</b>: {{list}}",
+    "rhythmMore": "<b>Ritmemu</b>: {{list}} dan {{n}} lagi",
     "hide": "Sembunyikan",
     "hideTitle": "Sembunyikan sampai besok",
     "action": "Buka rencana"

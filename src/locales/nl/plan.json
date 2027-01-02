@@ -111,6 +111,8 @@
     "today": "<b>Vandaag op je plan</b>: {{title}}",
     "todayMore": "<b>Vandaag op je plan</b>: {{title}} en nog {{n}}",
     "overdue": "<b>Nog op je plan</b>: {{title}}, gepland voor {{date}}",
+    "rhythm": "<b>Je ritme</b>: {{list}}",
+    "rhythmMore": "<b>Je ritme</b>: {{list}} en nog {{n}}",
     "hide": "Verbergen",
     "hideTitle": "Verberg tot morgen",
     "action": "Plan openen"

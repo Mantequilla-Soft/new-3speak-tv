@@ -112,10 +112,19 @@ describe('Content plan: the month', () => {
     expect(within(row).getByLabelText('Video: 1 of 2 this week')).toBeInTheDocument()
   })
 
+  it('a rhythm alone marks the plan as used on this device (for the Home strip)', async () => {
+    api.listScripts = vi.fn(async () => ({ mine: [], shared: [] }))
+    mount()
+    await screen.findByLabelText('Video: 0 of 2 this week')
+    expect(localStorage.getItem('3speak_plan_used')).toBe('1')
+  })
+
   it('offers to set a rhythm when there is none, and saves it', async () => {
     api.getPlan = vi.fn(async () => ({ plan: { cadence: { video: 0, short: 0, audio: 0, live: 0 }, weekStart: 1, updatedAt: null } }))
+    api.listScripts = vi.fn(async () => ({ mine: [], shared: [] }))
     const { user } = mount()
     await user.click(await screen.findByRole('button', { name: 'Set your rhythm' }))
+    expect(localStorage.getItem('3speak_plan_used')).toBeNull()
     const sheet = screen.getByRole('dialog', { name: 'Your posting rhythm' })
     await user.click(within(sheet).getByRole('button', { name: 'More: Short' }))
     await user.click(within(sheet).getByRole('button', { name: 'More: Short' }))
@@ -125,6 +134,7 @@ describe('Content plan: the month', () => {
       cadence: { video: 0, short: 2, audio: 0, live: 0 }, period: { video: 'week', short: 'week', audio: 'week', live: 'week' }, weekStart: 0,
     })
     expect(toastMessages(toast.success)).toContain('Rhythm saved')
+    expect(localStorage.getItem('3speak_plan_used')).toBe('1')
   })
 
   it('a kind can count per month: this month on top, and what the month still needs under the grid', async () => {

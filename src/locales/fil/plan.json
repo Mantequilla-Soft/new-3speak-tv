@@ -111,6 +111,8 @@
     "today": "<b>Nasa plano mo ngayon</b>: {{title}}",
     "todayMore": "<b>Nasa plano mo ngayon</b>: {{title}} at {{n}} pa",
     "overdue": "<b>Nasa plano mo pa rin</b>: {{title}}, planado para sa {{date}}",
+    "rhythm": "<b>Ang ritmo mo</b>: {{list}}",
+    "rhythmMore": "<b>Ang ritmo mo</b>: {{list}} at {{n}} pa",
     "hide": "Itago",
     "hideTitle": "Itago hanggang bukas",
     "action": "Buksan ang plano"

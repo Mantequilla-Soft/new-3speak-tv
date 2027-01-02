@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import axios from 'axios';
 import { Banner, Button, EmptyState, Field, Icon, IconButton, Segmented, StatusPill } from '../../components/v2/ui';
 import DialogShell from '../../components/modal/DialogShell';
 import { useAppStore } from '../../lib/store';
@@ -11,13 +10,10 @@ import { KINDS, KIND_ICONS, LIMITS, STAGES } from '../../lib/scriptsModel';
 import { kindName, stageName } from '../../components/Scripts/labels';
 import {
   DEFAULT_PLAN, PLAN_USED_KEY, byDay, cadenceMax, dayKey, hasPeriod, hasRhythm, isPlanDate, isPlanTime, monthGrid, normalisePlan,
-  parseDay, planEntry, planIcs, premiereEntry, publishedShortEntry, publishedVideoEntry, rhythmOf, scheduledEntry,
+  parseDay, planEntry, planIcs, rhythmOf,
   monthCounts, shiftMonth, unplanned, weekCounts, weekStartOf, weekdayOrder,
 } from '../../lib/contentPlan';
-import { fetchScheduledPosts } from '../../utils/scheduledPosts';
-import { fetchUpcomingPremieres } from '../../lib/premieres';
-import { fetchUserShortsList } from '../../hive-api/hiveApi';
-import { CHECKER_URL } from '../../utils/config';
+import { loadFixed } from '../../lib/contentPlanFeed';
 import { formatDate, getLanguage } from '../../i18n';
 import { toastIn } from '../../utils/toast';
 import '../Scripts/Scripts.scss';
@@ -50,24 +46,6 @@ function clock(day, time) {
 }
 
 const dayName = (key, opts = { weekday: 'long', day: 'numeric', month: 'long' }) => formatDate(parseDay(key), opts);
-
-/** Everything already fixed around the plan: scheduled posts, premieres, what went out. */
-async function loadFixed(owner) {
-  const safe = (p) => p.catch(() => []);
-  const [scheduled, premieres, videos, shorts] = await Promise.all([
-    safe(fetchScheduledPosts(owner)),
-    safe(fetchUpcomingPremieres({ owner, limit: 50 }).then((r) => r.premieres)),
-    safe(axios.get(`${CHECKER_URL}/api/my-videos`, { params: { username: owner, limit: 100, status: 'published' }, timeout: 15000 })
-      .then((r) => r.data?.data?.videos || [])),
-    safe(fetchUserShortsList(owner, 1, 60).then((r) => r?.shorts || [])),
-  ]);
-  return [
-    ...scheduled.map(scheduledEntry),
-    ...premieres.filter((p) => p.owner === owner).map(premiereEntry),
-    ...videos.map(publishedVideoEntry),
-    ...shorts.map((s) => publishedShortEntry({ ...s, owner: s.owner || owner })),
-  ].filter(Boolean);
-}
 
 /** One thing on a day: a planned project opens its sheet, anything else its page. */
 function EntryChip({ e, onOpen, compact = false }) {
@@ -390,7 +368,12 @@ export default function ContentPlan({ openLoginModal }) {
   useEffect(() => {
     if (!me) return undefined;
     let live = true;
-    getPlan(me).then((r) => { if (live) setPlan({ for: me, ...normalisePlan(r?.plan) }); }).catch(() => {});
+    getPlan(me).then((r) => {
+      const next = normalisePlan(r?.plan);
+      // A rhythm alone is enough for the Home strip to ask (components/PlanToday).
+      if (hasRhythm(next.cadence)) markUsed();
+      if (live) setPlan({ for: me, ...next });
+    }).catch(() => {});
     return () => { live = false; };
   }, [me]);
 
@@ -504,6 +487,7 @@ export default function ContentPlan({ openLoginModal }) {
     try {
       const r = await putPlan(me, next);
       setPlan({ for: me, ...normalisePlan(r?.plan || next) });
+      if (hasRhythm(next.cadence)) markUsed();
       setRhythmOpen(false);
       toast.success(t('plan.rhythm.saved'));
     } catch {

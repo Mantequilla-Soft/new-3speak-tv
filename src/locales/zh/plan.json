@@ -111,6 +111,8 @@
     "today": "<b>今天的计划</b>:{{title}}",
     "todayMore": "<b>今天的计划</b>:{{title}},另外 {{n}} 项",
     "overdue": "<b>仍在你的计划中</b>:{{title}},计划于 {{date}}",
+    "rhythm": "<b>你的节奏</b>:{{list}}",
+    "rhythmMore": "<b>你的节奏</b>:{{list}},另外 {{n}} 项",
     "hide": "隐藏",
     "hideTitle": "隐藏到明天",
     "action": "打开计划"

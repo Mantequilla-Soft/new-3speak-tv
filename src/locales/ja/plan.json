@@ -111,6 +111,8 @@
     "today": "<b>今日のプラン</b>: {{title}}",
     "todayMore": "<b>今日のプラン</b>: {{title}}、ほか{{n}}件",
     "overdue": "<b>まだプランに残っています</b>: {{title}}、{{date}}の予定",
+    "rhythm": "<b>投稿のリズム</b>: {{list}}",
+    "rhythmMore": "<b>投稿のリズム</b>: {{list}}、ほか{{n}}件",
     "hide": "非表示",
     "hideTitle": "明日まで非表示",
     "action": "プランを開く"

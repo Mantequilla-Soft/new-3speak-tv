@@ -111,6 +111,8 @@
     "today": "<b>Hôm nay trong kế hoạch</b>: {{title}}",
     "todayMore": "<b>Hôm nay trong kế hoạch</b>: {{title}} và {{n}} mục nữa",
     "overdue": "<b>Vẫn trong kế hoạch</b>: {{title}}, dự kiến ngày {{date}}",
+    "rhythm": "<b>Nhịp của bạn</b>: {{list}}",
+    "rhythmMore": "<b>Nhịp của bạn</b>: {{list}} và {{n}} mục nữa",
     "hide": "Ẩn",
     "hideTitle": "Ẩn đến ngày mai",
     "action": "Mở kế hoạch"

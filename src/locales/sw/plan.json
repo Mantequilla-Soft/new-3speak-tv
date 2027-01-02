@@ -111,6 +111,8 @@
     "today": "<b>Kwenye mpango wako leo</b>: {{title}}",
     "todayMore": "<b>Kwenye mpango wako leo</b>: {{title}} na {{n}} zaidi",
     "overdue": "<b>Bado kwenye mpango wako</b>: {{title}}, imepangwa tarehe {{date}}",
+    "rhythm": "<b>Mdundo wako</b>: {{list}}",
+    "rhythmMore": "<b>Mdundo wako</b>: {{list}} na {{n}} zaidi",
     "hide": "Ficha",
     "hideTitle": "Ficha hadi kesho",
     "action": "Fungua mpango"

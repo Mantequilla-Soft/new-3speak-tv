@@ -111,6 +111,8 @@
     "today": "<b>오늘의 계획</b>: {{title}}",
     "todayMore": "<b>오늘의 계획</b>: {{title}} 외 {{n}}개",
     "overdue": "<b>아직 계획에 남아 있음</b>: {{title}}, {{date}} 예정",
+    "rhythm": "<b>게시 리듬</b>: {{list}}",
+    "rhythmMore": "<b>게시 리듬</b>: {{list}} 외 {{n}}개",
     "hide": "숨기기",
     "hideTitle": "내일까지 숨기기",
     "action": "플랜 열기"

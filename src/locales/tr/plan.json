@@ -111,6 +111,8 @@
     "today": "<b>Bugün planında</b>: {{title}}",
     "todayMore": "<b>Bugün planında</b>: {{title}} ve {{n}} tane daha",
     "overdue": "<b>Hâlâ planında</b>: {{title}}, {{date}} için planlandı",
+    "rhythm": "<b>Ritmin</b>: {{list}}",
+    "rhythmMore": "<b>Ritmin</b>: {{list}} ve {{n}} tane daha",
     "hide": "Gizle",
     "hideTitle": "Yarına kadar gizle",
     "action": "Planı aç"

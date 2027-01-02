@@ -111,6 +111,8 @@
     "today": "<b>Dziś w Twoim planie</b>: {{title}}",
     "todayMore": "<b>Dziś w Twoim planie</b>: {{title}} i {{n}} więcej",
     "overdue": "<b>Nadal w Twoim planie</b>: {{title}}, zaplanowane na {{date}}",
+    "rhythm": "<b>Twój rytm</b>: {{list}}",
+    "rhythmMore": "<b>Twój rytm</b>: {{list}} i {{n}} więcej",
     "hide": "Ukryj",
     "hideTitle": "Ukryj do jutra",
     "action": "Otwórz plan"
