@@ -1,0 +1,120 @@
+{
+  "title": "Contentplan",
+  "sub": "Plan wat je maakt en post, en wanneer: je plannen, geplande posts, premières en wat al online staat, in één agenda.",
+  "menu": {
+    "label": "Contentplan",
+    "sub": "Een agenda van wat je post en wanneer"
+  },
+  "signedOut": {
+    "title": "Log in om je content te plannen",
+    "body": "Zet je video-ideeën in een agenda, stel in hoe vaak je wilt posten en zie wat eraan komt.",
+    "action": "Inloggen"
+  },
+  "add": "Iets plannen",
+  "addOn": "Iets plannen op {{date}}",
+  "today": "Vandaag",
+  "prev": "Vorige maand",
+  "next": "Volgende maand",
+  "viewLabel": "Agendaweergave",
+  "month": "Maand",
+  "agenda": "Agenda",
+  "more": "+{{n}} meer",
+  "export": "Toevoegen aan mijn agenda",
+  "exportDone": "Agendabestand gedownload. Open het om je plan aan je agenda-app toe te voegen.",
+  "emptyTitle": "Nog niets deze maand",
+  "empty": "Plan iets, of geef een van je ideeën een dag.",
+  "types": {
+    "plan": "Gepland",
+    "scheduled": "Ingepland",
+    "premiere": "Première",
+    "published": "Gepubliceerd"
+  },
+  "tray": {
+    "title": "Nog niet gepland",
+    "sub": "Ideeën uit Scripts zonder dag. Sleep er een naar een dag, of kies er een.",
+    "subPhone": "Ideeën uit Scripts zonder dag. Kies een dag voor een idee.",
+    "pick": "Kies een dag",
+    "empty": "Elk idee heeft een dag. Nieuwe ideeën uit Scripts verschijnen hier.",
+    "toScripts": "Scripts openen"
+  },
+  "rhythm": {
+    "title": "Je postritme",
+    "sub": "Hoe vaak je wilt posten, per week of per maand. De kalender laat dan zien wat er nog nodig is.",
+    "thisWeek": "Deze week",
+    "thisMonth": "Deze maand",
+    "set": "Ritme instellen",
+    "edit": "Ritme wijzigen",
+    "none": "Stel in hoe vaak je wilt posten, per week of per maand, en de kalender laat zien wat er nog nodig is.",
+    "perWeek": {
+      "video": "Video's per week",
+      "short": "Shorts per week",
+      "audio": "Audioposts per week",
+      "live": "Livestreams per week"
+    },
+    "perMonth": {
+      "video": "Video's per maand",
+      "short": "Shorts per maand",
+      "audio": "Audioposts per maand",
+      "live": "Livestreams per maand"
+    },
+    "period": {
+      "week": "Per week",
+      "month": "Per maand"
+    },
+    "periodLabel": "{{kind}}: per week of per maand",
+    "less": "Minder: {{kind}}",
+    "more": "Meer: {{kind}}",
+    "weekStart": "Weken beginnen op",
+    "monday": "Maandag",
+    "sunday": "Zondag",
+    "save": "Ritme opslaan",
+    "saved": "Ritme opgeslagen",
+    "met": "Ritme gehaald",
+    "stillOpen": "Nog open:",
+    "stillOpenIn": "Nog open in {{month}}:",
+    "missing": "{{kind}}: nog {{n}}",
+    "progress": "{{have}} van {{goal}}",
+    "progressLabel": "{{kind}}: {{have}} van {{goal}} deze week",
+    "progressLabelMonth": "{{kind}}: {{have}} van {{goal}} deze maand"
+  },
+  "entry": {
+    "title": "Titel",
+    "kind": "Type",
+    "stage": "Fase",
+    "date": "Dag",
+    "time": "Tijd",
+    "optional": "optioneel",
+    "save": "Opslaan",
+    "saved": "Opgeslagen",
+    "remove": "Uit plan halen",
+    "removed": "Uit het plan gehaald. Het blijft in Scripts staan.",
+    "open": "Openen in Scripts",
+    "readOnly": "Met je gedeeld om te bekijken. Alleen de bewerkers kunnen het wijzigen.",
+    "titleNeeded": "Geef het een titel"
+  },
+  "adding": {
+    "title": "Iets plannen",
+    "placeholder": "Wat ga je maken?",
+    "note": "Het komt ook in Scripts, waar je het kunt schrijven en voorbereiden.",
+    "create": "Aan plan toevoegen",
+    "created": "Gepland"
+  },
+  "errors": {
+    "load": "Je plan kon niet worden geladen.",
+    "save": "Opslaan is niet gelukt. Probeer het opnieuw.",
+    "move": "Verplaatsen is niet gelukt. Probeer het opnieuw.",
+    "rhythm": "Het ritme kon niet worden opgeslagen. Probeer het opnieuw.",
+    "session": "Bevestig dat jij het bent om je plan te zien."
+  },
+  "strip": {
+    "aria": "Je contentplan",
+    "today": "<b>Vandaag op je plan</b>: {{title}}",
+    "todayMore": "<b>Vandaag op je plan</b>: {{title}} en nog {{n}}",
+    "overdue": "<b>Nog op je plan</b>: {{title}}, gepland voor {{date}}",
+    "rhythm": "<b>Je ritme</b>: {{list}}",
+    "rhythmMore": "<b>Je ritme</b>: {{list}} en nog {{n}}",
+    "hide": "Verbergen",
+    "hideTitle": "Verberg tot morgen",
+    "action": "Plan openen"
+  }
+}

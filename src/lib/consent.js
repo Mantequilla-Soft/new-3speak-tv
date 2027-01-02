@@ -42,6 +42,11 @@
  *       sharing your own link (3speak_share_joined:<you>, lib/shareJoined.js), so
  *       the card does not keep offering what you already did. Your own actions in
  *       a feature you use, capped, and pruned when a pool ends
+ *     • Eye control (Settings, General; off until you switch it on): its options
+ *       (3speak_eye_control), the training you made (3speak_eye_training: numbers,
+ *       no picture, deleted with "Delete my training") and, for this tab only,
+ *       that it is on (3speak_eye_on, sessionStorage). Never sent to us
+ *       (lib/eyeControl/store.js)
  *     • This consent choice itself — we cannot remember "no" without storing "no"
  *
  *   FUNCTIONAL (optional — this is what the banner is actually for):

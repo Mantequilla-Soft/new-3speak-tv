@@ -1,0 +1,120 @@
+{
+  "title": "Plan de contenido",
+  "sub": "Planifica qué creas y publicas, y cuándo: tus planes, publicaciones programadas, estrenos y lo que ya salió, en un solo calendario.",
+  "menu": {
+    "label": "Plan de contenido",
+    "sub": "Un calendario de lo que publicas y cuándo"
+  },
+  "signedOut": {
+    "title": "Inicia sesión para planificar tu contenido",
+    "body": "Pon tus ideas de video en un calendario, elige con qué frecuencia quieres publicar y mira lo que viene.",
+    "action": "Iniciar sesión"
+  },
+  "add": "Planificar algo",
+  "addOn": "Planificar algo el {{date}}",
+  "today": "Hoy",
+  "prev": "Mes anterior",
+  "next": "Mes siguiente",
+  "viewLabel": "Vista del calendario",
+  "month": "Mes",
+  "agenda": "Agenda",
+  "more": "+{{n}} más",
+  "export": "Añadir a mi calendario",
+  "exportDone": "Archivo de calendario descargado. Ábrelo para añadir tu plan a tu app de calendario.",
+  "emptyTitle": "Aún no hay nada este mes",
+  "empty": "Planifica algo o ponle día a una de tus ideas.",
+  "types": {
+    "plan": "Planificado",
+    "scheduled": "Programado",
+    "premiere": "Estreno",
+    "published": "Publicado"
+  },
+  "tray": {
+    "title": "Aún sin planificar",
+    "sub": "Ideas de Guiones sin día. Arrastra una a un día o elige una.",
+    "subPhone": "Ideas de Guiones sin día. Elige un día para una.",
+    "pick": "Elegir día",
+    "empty": "Todas las ideas tienen día. Las ideas nuevas de Guiones aparecen aquí.",
+    "toScripts": "Abrir Guiones"
+  },
+  "rhythm": {
+    "title": "Tu ritmo de publicación",
+    "sub": "Con qué frecuencia quieres publicar, por semana o por mes. El calendario te mostrará lo que aún falta.",
+    "thisWeek": "Esta semana",
+    "thisMonth": "Este mes",
+    "set": "Definir tu ritmo",
+    "edit": "Cambiar ritmo",
+    "none": "Define con qué frecuencia quieres publicar, por semana o por mes, y el calendario te mostrará lo que aún falta.",
+    "perWeek": {
+      "video": "Videos por semana",
+      "short": "Shorts por semana",
+      "audio": "Publicaciones de audio por semana",
+      "live": "Directos por semana"
+    },
+    "perMonth": {
+      "video": "Videos por mes",
+      "short": "Shorts por mes",
+      "audio": "Publicaciones de audio por mes",
+      "live": "Directos por mes"
+    },
+    "period": {
+      "week": "Por semana",
+      "month": "Por mes"
+    },
+    "periodLabel": "{{kind}}: por semana o por mes",
+    "less": "Menos: {{kind}}",
+    "more": "Más: {{kind}}",
+    "weekStart": "Las semanas empiezan el",
+    "monday": "Lunes",
+    "sunday": "Domingo",
+    "save": "Guardar ritmo",
+    "saved": "Ritmo guardado",
+    "met": "Ritmo cumplido",
+    "stillOpen": "Aún falta:",
+    "stillOpenIn": "Aún falta en {{month}}:",
+    "missing": "{{kind}}: {{n}} más",
+    "progress": "{{have}} de {{goal}}",
+    "progressLabel": "{{kind}}: {{have}} de {{goal}} esta semana",
+    "progressLabelMonth": "{{kind}}: {{have}} de {{goal}} este mes"
+  },
+  "entry": {
+    "title": "Título",
+    "kind": "Tipo",
+    "stage": "Fase",
+    "date": "Día",
+    "time": "Hora",
+    "optional": "opcional",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "remove": "Quitar del plan",
+    "removed": "Quitado del plan. Sigue en Guiones.",
+    "open": "Abrir en Guiones",
+    "readOnly": "Compartido contigo para verlo. Solo quienes lo editan pueden cambiarlo.",
+    "titleNeeded": "Ponle un título"
+  },
+  "adding": {
+    "title": "Planificar algo",
+    "placeholder": "¿Qué vas a crear?",
+    "note": "También va a Guiones, donde puedes escribirlo y prepararlo.",
+    "create": "Añadir al plan",
+    "created": "Planificado"
+  },
+  "errors": {
+    "load": "No se pudo cargar tu plan.",
+    "save": "No se pudo guardar. Inténtalo de nuevo.",
+    "move": "No se pudo mover. Inténtalo de nuevo.",
+    "rhythm": "No se pudo guardar el ritmo. Inténtalo de nuevo.",
+    "session": "Confirma que eres tú para ver tu plan."
+  },
+  "strip": {
+    "aria": "Tu plan de contenido",
+    "today": "<b>En tu plan hoy</b>: {{title}}",
+    "todayMore": "<b>En tu plan hoy</b>: {{title}} y {{n}} más",
+    "overdue": "<b>Sigue en tu plan</b>: {{title}}, planificado para el {{date}}",
+    "rhythm": "<b>Tu ritmo</b>: {{list}}",
+    "rhythmMore": "<b>Tu ritmo</b>: {{list}} y {{n}} más",
+    "hide": "Ocultar",
+    "hideTitle": "Ocultar hasta mañana",
+    "action": "Abrir plan"
+  }
+}

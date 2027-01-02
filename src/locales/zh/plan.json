@@ -1,0 +1,120 @@
+{
+  "title": "内容计划",
+  "sub": "规划你做什么、发什么,以及什么时候发:你的计划、定时发布、首映和已发布的内容,都在一个日历里。",
+  "menu": {
+    "label": "内容计划",
+    "sub": "你发布什么、何时发布的日历"
+  },
+  "signedOut": {
+    "title": "登录后规划你的内容",
+    "body": "把视频创意放进日历,设定你想多久发一次,看看接下来有什么。",
+    "action": "登录"
+  },
+  "add": "添加计划",
+  "addOn": "在 {{date}} 添加计划",
+  "today": "今天",
+  "prev": "上个月",
+  "next": "下个月",
+  "viewLabel": "日历视图",
+  "month": "月",
+  "agenda": "日程",
+  "more": "另外 {{n}} 项",
+  "export": "添加到我的日历",
+  "exportDone": "日历文件已下载。打开它,就能把你的计划加入日历应用。",
+  "emptyTitle": "这个月还没有内容",
+  "empty": "添加一个计划,或者给你的某个创意定个日子。",
+  "types": {
+    "plan": "已计划",
+    "scheduled": "已定时",
+    "premiere": "首映",
+    "published": "已发布"
+  },
+  "tray": {
+    "title": "尚未计划",
+    "sub": "脚本里还没定日期的创意。把一个拖到某一天,或者点选一个。",
+    "subPhone": "脚本里还没定日期的创意。为其中一个选一天。",
+    "pick": "选择日期",
+    "empty": "每个创意都有日期了。脚本里的新创意会出现在这里。",
+    "toScripts": "打开脚本"
+  },
+  "rhythm": {
+    "title": "你的发布节奏",
+    "sub": "你想多久发一次,按周或按月。之后日历会显示还差什么。",
+    "thisWeek": "本周",
+    "thisMonth": "本月",
+    "set": "设定节奏",
+    "edit": "修改节奏",
+    "none": "设定你想按周或按月多久发一次,日历会显示还差什么。",
+    "perWeek": {
+      "video": "每周视频",
+      "short": "每周短视频",
+      "audio": "每周音频",
+      "live": "每周直播"
+    },
+    "perMonth": {
+      "video": "每月视频",
+      "short": "每月短视频",
+      "audio": "每月音频",
+      "live": "每月直播"
+    },
+    "period": {
+      "week": "每周",
+      "month": "每月"
+    },
+    "periodLabel": "{{kind}}:按周或按月",
+    "less": "减少:{{kind}}",
+    "more": "增加:{{kind}}",
+    "weekStart": "每周开始于",
+    "monday": "周一",
+    "sunday": "周日",
+    "save": "保存节奏",
+    "saved": "节奏已保存",
+    "met": "节奏达成",
+    "stillOpen": "还差:",
+    "stillOpenIn": "{{month}}还差:",
+    "missing": "{{kind}}:还差 {{n}} 个",
+    "progress": "{{have}}/{{goal}}",
+    "progressLabel": "{{kind}}:本周 {{have}}/{{goal}}",
+    "progressLabelMonth": "{{kind}}:本月 {{have}}/{{goal}}"
+  },
+  "entry": {
+    "title": "标题",
+    "kind": "类型",
+    "stage": "阶段",
+    "date": "日期",
+    "time": "时间",
+    "optional": "选填",
+    "save": "保存",
+    "saved": "已保存",
+    "remove": "从计划中移除",
+    "removed": "已从计划中移除。它仍保留在脚本里。",
+    "open": "在脚本中打开",
+    "readOnly": "这是分享给你查看的。只有编辑者可以修改。",
+    "titleNeeded": "请输入标题"
+  },
+  "adding": {
+    "title": "添加计划",
+    "placeholder": "你要做什么?",
+    "note": "它也会进入脚本,你可以在那里写作和准备。",
+    "create": "加入计划",
+    "created": "已计划"
+  },
+  "errors": {
+    "load": "无法加载你的计划。",
+    "save": "无法保存。请再试一次。",
+    "move": "无法移动。请再试一次。",
+    "rhythm": "无法保存节奏。请再试一次。",
+    "session": "请确认是你本人,才能查看你的计划。"
+  },
+  "strip": {
+    "aria": "你的内容计划",
+    "today": "<b>今天的计划</b>:{{title}}",
+    "todayMore": "<b>今天的计划</b>:{{title}},另外 {{n}} 项",
+    "overdue": "<b>仍在你的计划中</b>:{{title}},计划于 {{date}}",
+    "rhythm": "<b>你的节奏</b>:{{list}}",
+    "rhythmMore": "<b>你的节奏</b>:{{list}},另外 {{n}} 项",
+    "hide": "隐藏",
+    "hideTitle": "隐藏到明天",
+    "action": "打开计划"
+  }
+}

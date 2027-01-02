@@ -1,0 +1,85 @@
+{
+  "title": "Điều khiển bằng mắt",
+  "experimental": "Thử nghiệm",
+  "settings": {
+    "desc": "Nhấn vào mọi thứ trên 3Speak chỉ bằng cách nhìn. Camera theo dõi mắt bạn, bạn không cần dùng tay.",
+    "use": "Dùng điều khiển bằng mắt",
+    "useDesc": "Bật camera của bạn. Lần đầu bạn cần dạy cho nó: nhìn vào chín chấm, mỗi chấm năm giây.",
+    "unsupported": "Trình duyệt này không dùng được camera ở đây, nên điều khiển bằng mắt không hoạt động.",
+    "privacyTitle": "Hình ảnh từ camera không bao giờ rời khỏi thiết bị này",
+    "privacyPicture": "Mắt của bạn được tìm ngay trên thiết bị này, bằng một chương trình nhỏ trong trình duyệt. Hình ảnh không bao giờ được lưu và không bao giờ được gửi đi, không đến 3Speak và không đến bất kỳ ai khác.",
+    "privacySaved": "Chỉ phần luyện tập của bạn được lưu, trong trình duyệt này. Đó là một danh sách các con số, không có hình ảnh. Bạn có thể xóa bất cứ lúc nào.",
+    "privacyOn": "Camera chỉ bật khi điều khiển bằng mắt đang bật. Bạn luôn thấy thanh của nó trên màn hình.",
+    "privacyLoad": "Lần đầu, trình duyệt của bạn tải chương trình này từ 3Speak (khoảng 6 MB).",
+    "limits": "Đây là phiên bản đầu tiên. Nó hoạt động tốt nhất trên laptop, khi có ánh sáng trên mặt bạn. Nó có thể nhấn nhầm, và bạn chưa thể viết chữ bằng cách này.",
+    "press": "Nhấn bằng cách",
+    "pressLook": "Nhìn",
+    "pressBrow": "Nhướng mày",
+    "time": "Nhìn trong bao lâu",
+    "seconds": "{{n}} giây",
+    "autoStart": "Tự khởi động",
+    "autoStartDesc": "Bật camera mỗi khi bạn mở 3Speak trong trình duyệt này.",
+    "trained": "Phần luyện tập của bạn từ ngày {{date}}. Nó thường lệch khoảng {{px}} pixel.",
+    "teachAgain": "Luyện lại",
+    "delete": "Xóa phần luyện tập của tôi",
+    "deleted": "Đã xóa phần luyện tập của bạn."
+  },
+  "loading": {
+    "title": "Đang chuẩn bị",
+    "text": "Hãy cho phép camera nếu trình duyệt hỏi. Lần đầu mất một chút thời gian vì phải tải chương trình."
+  },
+  "face": {
+    "looking": "Tôi đang tìm khuôn mặt của bạn",
+    "lookingHint": "Ngồi trước camera, có ánh sáng trên mặt.",
+    "seen": "Tôi thấy bạn rồi",
+    "nine": "Nhìn vào từng chấm cho đến khi vòng của nó đầy. Bạn không cần nhấn gì cả. Cố giữ yên đầu.",
+    "one": "Nhìn vào chấm ở giữa.",
+    "starts": "Bắt đầu sau {{n}}"
+  },
+  "teach": {
+    "dot": "Chấm {{n}} trên {{all}}",
+    "lost": "Tôi không thấy mắt bạn. Có đủ ánh sáng không?"
+  },
+  "ready": {
+    "title": "Xong! Giờ vòng tròn đi theo mắt bạn.",
+    "good": "Nó thường lệch khoảng {{px}} pixel.",
+    "poor": "Nó vẫn lệch khá nhiều, khoảng {{px}} pixel. Thêm ánh sáng trên mặt sẽ giúp ích, sau đó hãy luyện lại.",
+    "howLook": "Nhìn vào thứ gì đó cho đến khi vòng đầy. Sau đó bạn chọn thứ muốn nhấn.",
+    "howBrow": "Nhìn vào thứ gì đó và nhướng mày để nhấn.",
+    "rest": "Nhìn vào “Nghỉ” khi bạn chỉ muốn đọc hoặc xem.",
+    "beginLook": "Nhìn vào đây để bắt đầu",
+    "beginBrow": "Nhìn vào đây và nhướng mày",
+    "again": "Luyện lại"
+  },
+  "bar": {
+    "label": "Điều khiển bằng mắt",
+    "on": "Camera đang bật",
+    "lost": "Tôi không thấy bạn",
+    "up": "Lên",
+    "down": "Xuống",
+    "back": "Quay lại",
+    "play": "Phát",
+    "pause": "Tạm dừng",
+    "menu": "Menu",
+    "rest": "Nghỉ",
+    "wake": "Tiếp tục",
+    "resting": "Đang nghỉ. Không có gì được nhấn."
+  },
+  "pick": {
+    "title": "Bạn muốn nhấn gì?",
+    "menu": "Bạn muốn đi đâu?",
+    "nothing": "Không gì cả",
+    "straighten": "Vòng bị lệch: sửa lại",
+    "off": "Tắt điều khiển bằng mắt"
+  },
+  "error": {
+    "title": "Điều khiển bằng mắt đang tắt",
+    "denied": "Trình duyệt không cho phép camera. Hãy cho phép cho trang này (chạm vào biểu tượng cạnh địa chỉ) rồi thử lại.",
+    "noCamera": "Không tìm thấy camera trên thiết bị này.",
+    "busy": "Camera đang được dùng ở nơi khác, hoặc đã bị tắt. Đóng ứng dụng hay cuộc gọi kia rồi thử lại.",
+    "pixels": "Trình duyệt này ẩn hình ảnh camera khỏi các trang web (một cài đặt riêng tư), nên không thể tìm thấy mắt bạn. Hãy thử trình duyệt khác hoặc một tab thường.",
+    "eyes": "Tôi không nhìn rõ mắt bạn. Hãy thử thêm ánh sáng trên mặt, bỏ kính râm và luyện lại.",
+    "failed": "Có thứ gì đó chưa tải được. Kiểm tra kết nối rồi thử lại.",
+    "again": "Thử lại"
+  }
+}

@@ -26,6 +26,7 @@ import PageAnnouncer, { SkipLink } from "./components/PageAnnouncer/PageAnnounce
 import ProfileNav from "./components/nav/ProfileNav";
 import { useSimpleLayout, useSimpleUi } from "./lib/simpleLayout";
 import { LayoutDialog } from "./components/Simple/LayoutChoice";
+import { useEyeControl } from "./lib/eyeControl/store";
 // Legacy studio is retired: /studio routes now redirect to /embed-studio
 // (the embed-studio uploader in non-short mode is the only video upload flow).
 // import StudioPage from "./components/legacy-studio/StudioPage";
@@ -97,6 +98,8 @@ const TopicBrowse = lazyRoute(() => import("./page/TopicBrowse"), "./page/TopicB
 const ShareEarn = lazyRoute(() => import("./page/ShareEarn"), "./page/ShareEarn");
 const ScriptsHome = lazyRoute(() => import("./page/Scripts/ScriptsHome"), "./page/Scripts/ScriptsHome");
 const ScriptProject = lazyRoute(() => import("./page/Scripts/ScriptProject"), "./page/Scripts/ScriptProject");
+// The content plan: a calendar of what you make and post (page/Plan, lib/contentPlan.js).
+const ContentPlan = lazyRoute(() => import("./page/Plan/ContentPlan"), "./page/Plan/ContentPlan");
 const Witnesses = lazyRoute(() => import("./page/Witnesses"), "./page/Witnesses");
 const DraftStudio = lazyRoute(() => import("./components/studio/DraftStudio"), "./components/studio/DraftStudio");
 const EgressStream = lazyRoute(() => import("./page/EgressStream"), "./page/EgressStream");
@@ -105,6 +108,7 @@ const EmbedDetails = lazyRoute(() => import("./components/embed-studio/EmbedDeta
 const EmbedPlayer = lazyRoute(() => import("./page/EmbedPlayer"), "./page/EmbedPlayer");
 const EmbedPreview = lazyRoute(() => import("./components/embed-studio/EmbedPreview"), "./components/embed-studio/EmbedPreview");
 const EmbedTimeline = lazyRoute(() => import("./components/embed-studio/EmbedTimeline"), "./components/embed-studio/EmbedTimeline");
+const EmbedSubtitles = lazyRoute(() => import("./components/embed-studio/EmbedSubtitles"), "./components/embed-studio/EmbedSubtitles");
 const EmbedStudioPage = lazyRoute(() => import("./components/embed-studio/EmbedStudioPage"), "./components/embed-studio/EmbedStudioPage");
 const EmbedThumbnail = lazyRoute(() => import("./components/embed-studio/EmbedThumbnail"), "./components/embed-studio/EmbedThumbnail");
 const YoutubeImportPage = lazyRoute(() => import("./page/YoutubeImportPage"), "./page/YoutubeImportPage");
@@ -225,6 +229,8 @@ const EditorModal = lazy(() => import("./components/modal/EditorModal"));
 const LandscapeEditorUpsell = lazy(() => import("./components/ProUpsell/LandscapeEditorUpsell"));
 const ChangelogModal = lazy(() => import("./components/Changelog/ChangelogModal"));
 const PointsIntro = lazy(() => import("./components/PointsIntro/PointsIntro"));
+// Look at things to press them (Settings, General): the camera and models load only when it is on.
+const EyeControl = lazy(() => import("./components/EyeControl/EyeControl"));
 const SimpleMenu = lazy(() => import("./components/Simple/SimpleMenu"));
 const AskBot = lazy(() => import("./components/AskBot/AskBot"));
 const GraduationPrompt = lazy(() => import("./components/Incubation/GraduationPrompt"));
@@ -415,6 +421,7 @@ function App() {
   const hideNavOnMobile = isShorts && isMobile;
   const simple = useSimpleLayout();
   const simpleMenuOpen = useSimpleUi((s) => s.menuOpen);
+  const eyeControlOn = useEyeControl((s) => s.on);
   // Pages that draw edge to edge under the bar instead of in the 1280 column.
   const isBleedRoute = isShorts || /^\/(galaxy|egress-stream)(\/|$)/.test(location.pathname);
 
@@ -954,6 +961,7 @@ function App() {
               {/* Scripts: ideas, scripts, shot lists and storyboards (page/Scripts). */}
               <Route path="/scripts" element={<ScriptsHome openLoginModal={openLoginModal} />} />
               <Route path="/scripts/:id" element={<ScriptProject openLoginModal={openLoginModal} />} />
+              <Route path="/plan" element={<ContentPlan openLoginModal={openLoginModal} />} />
               <Route path="/witnesses" element={<Witnesses openLoginModal={openLoginModal} />} />
               <Route path="/audio" element={<Audio />} />
               <Route path="/audio/:author/:permlink" element={<AudioPost />} />
@@ -981,6 +989,7 @@ function App() {
               <Route path="/embed-studio/thumbnail" element={uploadRoute(<EmbedThumbnail />)} />
               <Route path="/embed-studio/details" element={uploadRoute(<EmbedDetails />)} />
               <Route path="/embed-studio/timeline" element={uploadRoute(<EmbedTimeline />)} />
+              <Route path="/embed-studio/subtitles" element={uploadRoute(<EmbedSubtitles />)} />
               <Route path="/embed-studio/preview" element={uploadRoute(<EmbedPreview />)} />
               <Route path="/draft" element={<DraftStudio />} />
               {/* Retired pages: the studio opens both editors as popups now
@@ -1064,6 +1073,7 @@ function App() {
         {/* The simple layout has one menu for everything; the full one its account menu. */}
         {simple && <MountWhenOpened when={simpleMenuOpen} name="simple menu"><SimpleMenu openLoginModal={openLoginModal} /></MountWhenOpened>}
         <LayoutDialog />
+        <MountWhenOpened when={eyeControlOn} name="eye control"><EyeControl /></MountWhenOpened>
         {!hideNavOnMobile && !simple && (
           <ProfileNav isVisible={profileMenu.rendered} pinned={profileMenu.open} leaving={profileMenu.leaving} hoverProps={profileMenu.hoverProps} onhold={profileMenu.hold} onclose={profileMenu.close} openLoginModal={openLoginModal} />
         )}

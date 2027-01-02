@@ -1,0 +1,24 @@
+@use "../../styles/v2" as v2;
+
+// Subtitles page of the upload wizard (EmbedSubtitles.jsx): the step heading,
+// then the editor (subtitles/SubtitleEditor.scss) across the content width.
+.embed-subtitles {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.embed-subtitles__intro { max-width: 760px; }
+
+// "We kept the subtitles you wrote for this video": the OK drops under the
+// text when the row gets narrow (phones).
+.embed-subtitles__restored {
+  max-width: 760px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  .v2-banner__body { min-width: 200px; }
+  > .v2-btn { margin-left: auto; }
+}

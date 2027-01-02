@@ -1,0 +1,23 @@
+@use "../../styles/v2" as v2;
+
+// The Eye control card in Settings. The facts about the camera are meant to be
+// read, so they are not the usual tiny hint text.
+.settings-eyes__facts.v2-well {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+
+  b { @include v2.text(label); color: var(--text); }
+  ul { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  li { display: flex; gap: 8px; font-size: 12px; line-height: 1.45; color: var(--text); }
+  li > :first-child { flex: none; color: var(--cyan); }
+}
+.settings-eyes__choice {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px;
+  b { font-size: 13px; }
+}
+.settings-eyes__row { display: flex; flex-wrap: wrap; gap: 8px; }

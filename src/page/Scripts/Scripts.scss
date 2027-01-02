@@ -237,6 +237,7 @@
     color: var(--muted);
     > span { display: inline-flex; align-items: center; gap: 3px; }
     .is-cyan { color: var(--cyan); }
+    .is-plan { color: var(--accent); }
   }
   &__stars { color: var(--accent); gap: 0 !important; }
   &__people { display: flex; margin-left: 2px; .scripts-avatar { margin-left: -6px; box-shadow: 0 0 0 2px var(--surface); border-radius: 50%; } }
@@ -390,6 +391,10 @@
   flex-direction: column;
   gap: 4px;
   select { @include select-look(36); min-width: 132px; }
+}
+.scripts-plan-day {
+  &__row { display: flex; align-items: center; gap: 4px; }
+  input { @include v2.field(36); min-width: 150px; }
 }
 .scripts-colors {
   display: inline-flex;

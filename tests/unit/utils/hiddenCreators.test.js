@@ -44,6 +44,42 @@ describe('batchCheckHidden', () => {
     }
   })
 
+  it('the page gates take an answer no older than 30 seconds', async () => {
+    vi.useFakeTimers()
+    try {
+      vi.stubGlobal('fetch', replying([]))
+      const m = await load()
+      expect(await m.isCreatorHidden('spammer')).toBe(false)
+      const fetch = replying(['spammer'])
+      vi.stubGlobal('fetch', fetch)
+      expect(await m.isCreatorHidden('spammer')).toBe(false)
+      expect(fetch).not.toHaveBeenCalled()
+      vi.advanceTimersByTime(m.GATE_CACHE_MS + 1)
+      expect(await m.isCreatorHidden('spammer')).toBe(true)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('a hidden creator stays hidden when a later check gets no answer', async () => {
+    vi.useFakeTimers()
+    try {
+      vi.stubGlobal('fetch', replying(['spammer']))
+      const m = await load()
+      expect(await m.isCreatorHidden('spammer')).toBe(true)
+      for (const bad of [
+        async () => { throw new TypeError('offline') },
+        async () => ({ ok: false, status: 500, json: async () => ({ hidden: [], muted: [] }) }),
+      ]) {
+        vi.advanceTimersByTime(m.GATE_CACHE_MS + 1)
+        vi.stubGlobal('fetch', vi.fn(bad))
+        expect(await m.isCreatorHidden('spammer')).toBe(true)
+      }
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('fails open: a network error or a broken reply hides nobody', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('offline') }))
     let m = await load()

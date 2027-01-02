@@ -33,6 +33,7 @@ import PremiereSwitch from '../Premiere/PremiereSwitch';
 import ShortSeriesSelect from '../Episodes/ShortSeriesSelect';
 import PollEditor, { PollToggle } from '../Polls/PollEditor';
 import { CONTENT_LANGUAGES, NO_SPEECH, languageNamer } from '../../utils/contentLanguage';
+import { subtitleLanguageName, writtenLineCount } from '../../utils/authorSubtitles';
 import { challengeText, takeJoin, useCurrentChallenge, withChallengeTag } from '../../lib/shortsChallenge';
 import usePublishQuota from '../../hooks/usePublishQuota';
 import PublishLimitNote from '../PublishLimit/PublishLimitNote';
@@ -136,6 +137,8 @@ function EmbedDetails() {
     reusable, setReusable,
     isNsfw, setIsNsfw,
     contentLanguage, setContentLanguage,
+    // The creator's own subtitles (EmbedSubtitles.jsx); absent in older test contexts.
+    authorSubtitles = null,
     addToBlog, setAddToBlog,
     videoAdsEnabled, setVideoAdsEnabled,
     videoRollsEnabled, setVideoRollsEnabled,
@@ -766,6 +769,7 @@ function EmbedDetails() {
   const customThumb = !!thumbnailDesign?.active
     || (!!selectedThumbnail && generatedThumbnail.length > 0 && selectedThumbnail !== generatedThumbnail[0]);
   const timelineCount = (chapters?.length || 0) + (timelineLinks?.length || 0);
+  const subtitleCount = writtenLineCount(authorSubtitles?.lines);
   actions.primary = [{ key: 'proceed', label: nextLabel, onClick: process }];
 
   // "Add a collaborator" (lib/collabs.js): the creator's own share now, for the
@@ -989,6 +993,19 @@ function EmbedDetails() {
                     <Icon name="timeline" size={24} />
                     <span className="details-meta__label">{t('upload.timeline.title')}</span>
                     <b className="details-meta__value">{timelineCount > 0 ? t('upload.details.timelineTile.count', { count: timelineCount }) : t('upload.details.timelineTile.none')}</b>
+                  </button>
+                )}
+                {/* The creator's own subtitles (videos and Shorts): saved under
+                    their Hive account after publishing, so not before they have one. */}
+                {!incubationHandle && (
+                  <button type="button" className="details-meta__tile details-meta__tile--subtitles" onClick={() => navigate('/embed-studio/subtitles')}>
+                    <Icon name="subtitles" size={24} />
+                    <span className="details-meta__label">{t('upload.subtitles.title')}</span>
+                    <b className="details-meta__value">
+                      {subtitleCount > 0
+                        ? t('upload.details.subtitlesTile.count', { count: subtitleCount, language: subtitleLanguageName(authorSubtitles.lang) })
+                        : t('upload.details.timelineTile.none')}
+                    </b>
                   </button>
                 )}
               </div>

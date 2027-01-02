@@ -1,0 +1,85 @@
+{
+  "title": "Eye control",
+  "experimental": "Experimental",
+  "settings": {
+    "desc": "Press things on 3Speak by looking at them. Your camera follows your eyes, you do not need your hands.",
+    "use": "Use eye control",
+    "useDesc": "Turns your camera on. The first time you teach it: look at nine dots, five seconds each.",
+    "unsupported": "This browser cannot use a camera here, so eye control does not work in it.",
+    "privacyTitle": "Your camera picture never leaves this device",
+    "privacyPicture": "Your eyes are found on this device, by a small program in your browser. The picture is never saved and never sent, not to 3Speak and not to anyone else.",
+    "privacySaved": "Only your training is saved, in this browser. It is a list of numbers, no picture. You can delete it at any time.",
+    "privacyOn": "The camera is on only while eye control is on. You see its bar on the screen the whole time.",
+    "privacyLoad": "The first time, your browser loads the program for it from 3Speak (about 6 MB).",
+    "limits": "This is a first version. It works best on a laptop, with light on your face. It can press the wrong thing, and you cannot write text with it yet.",
+    "press": "Press by",
+    "pressLook": "Looking",
+    "pressBrow": "Raising my eyebrows",
+    "time": "How long to look",
+    "seconds": "{{n}} s",
+    "autoStart": "Start by itself",
+    "autoStartDesc": "Turns the camera on every time you open 3Speak in this browser.",
+    "trained": "Your training is from {{date}}. It is usually about {{px}} pixels off.",
+    "teachAgain": "Teach again",
+    "delete": "Delete my training",
+    "deleted": "Your training is deleted."
+  },
+  "loading": {
+    "title": "Getting ready",
+    "text": "Allow the camera if your browser asks. The first time takes a moment, because the program is loaded."
+  },
+  "face": {
+    "looking": "I am looking for your face",
+    "lookingHint": "Sit in front of the camera, with light on your face.",
+    "seen": "I see you",
+    "nine": "Look at each dot until its ring is full. You do not have to press anything. Try to keep your head still.",
+    "one": "Look at the dot in the middle.",
+    "starts": "Starts in {{n}}"
+  },
+  "teach": {
+    "dot": "Dot {{n}} of {{all}}",
+    "lost": "I cannot see your eyes. Is there enough light?"
+  },
+  "ready": {
+    "title": "Done! The ring follows your eyes now.",
+    "good": "It is usually about {{px}} pixels off.",
+    "poor": "It is still quite far off, about {{px}} pixels. More light on your face helps, then teach it again.",
+    "howLook": "Look at something until the ring is full. Then you pick what you want to press.",
+    "howBrow": "Look at something and raise your eyebrows to press it.",
+    "rest": "Look at “Rest” when you only want to read or watch.",
+    "beginLook": "Look here to start",
+    "beginBrow": "Look here and raise your eyebrows",
+    "again": "Teach again"
+  },
+  "bar": {
+    "label": "Eye control",
+    "on": "Camera on",
+    "lost": "I cannot see you",
+    "up": "Up",
+    "down": "Down",
+    "back": "Back",
+    "play": "Play",
+    "pause": "Pause",
+    "menu": "Menu",
+    "rest": "Rest",
+    "wake": "Go on",
+    "resting": "Resting. Nothing is pressed."
+  },
+  "pick": {
+    "title": "What do you want to press?",
+    "menu": "Where do you want to go?",
+    "nothing": "Nothing",
+    "straighten": "Ring is off: fix it",
+    "off": "Turn eye control off"
+  },
+  "error": {
+    "title": "Eye control is off",
+    "denied": "The browser did not allow the camera. Allow it for this page (tap the symbol next to the address), then try again.",
+    "noCamera": "No camera was found on this device.",
+    "busy": "The camera is used by something else, or it was switched off. Close the other app or call and try again.",
+    "pixels": "This browser hides the camera picture from websites (a privacy setting), so your eyes cannot be found. Try another browser or a normal tab.",
+    "eyes": "I could not see your eyes well enough. Try more light on your face, take off sunglasses, and teach it again.",
+    "failed": "Something did not load. Check your connection and try again.",
+    "again": "Try again"
+  }
+}

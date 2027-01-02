@@ -1,0 +1,85 @@
+{
+  "title": "Kontrol gamit ang mata",
+  "experimental": "Eksperimental",
+  "settings": {
+    "desc": "Pindutin ang mga bagay sa 3Speak sa pagtingin lang. Sinusundan ng camera ang mga mata mo, hindi mo kailangan ng kamay.",
+    "use": "Gamitin ang kontrol gamit ang mata",
+    "useDesc": "Binubuksan ang camera mo. Sa unang beses, tuturuan mo ito: tumingin sa siyam na tuldok, limang segundo bawat isa.",
+    "unsupported": "Hindi makagamit ng camera ang browser na ito rito, kaya hindi gumagana rito ang kontrol gamit ang mata.",
+    "privacyTitle": "Hindi kailanman lumalabas sa device na ito ang larawan ng camera mo",
+    "privacyPicture": "Sa device na ito mismo hinahanap ang mga mata mo, ng isang maliit na program sa browser mo. Hindi kailanman sine-save o ipinapadala ang larawan, hindi sa 3Speak at hindi kaninuman.",
+    "privacySaved": "Ang training mo lang ang sine-save, sa browser na ito. Listahan ito ng mga numero, walang larawan. Mabubura mo ito anumang oras.",
+    "privacyOn": "Bukas lang ang camera habang naka-on ang kontrol gamit ang mata. Nakikita mo ang bar nito sa screen sa buong oras.",
+    "privacyLoad": "Sa unang beses, ilo-load ng browser mo ang program nito mula sa 3Speak (mga 6 MB).",
+    "limits": "Unang bersyon pa lang ito. Pinakamaganda ito sa laptop, na may liwanag sa mukha mo. Puwede itong makapindot ng mali, at hindi ka pa makakasulat ng text gamit ito.",
+    "press": "Pumindot sa pamamagitan ng",
+    "pressLook": "Pagtingin",
+    "pressBrow": "Pagtaas ng kilay",
+    "time": "Gaano katagal titingin",
+    "seconds": "{{n}} s",
+    "autoStart": "Kusang magsimula",
+    "autoStartDesc": "Binubuksan ang camera tuwing bubuksan mo ang 3Speak sa browser na ito.",
+    "trained": "Ang training mo ay mula noong {{date}}. Karaniwang lumilihis ito nang mga {{px}} pixel.",
+    "teachAgain": "Turuan ulit",
+    "delete": "Burahin ang training ko",
+    "deleted": "Nabura na ang training mo."
+  },
+  "loading": {
+    "title": "Inihahanda",
+    "text": "Payagan ang camera kung magtanong ang browser mo. Medyo matagal sa unang beses dahil nilo-load ang program."
+  },
+  "face": {
+    "looking": "Hinahanap ko ang mukha mo",
+    "lookingHint": "Umupo sa harap ng camera, na may liwanag sa mukha mo.",
+    "seen": "Nakikita kita",
+    "nine": "Tingnan ang bawat tuldok hanggang mapuno ang bilog nito. Wala kang kailangang pindutin. Subukang huwag igalaw ang ulo.",
+    "one": "Tingnan ang tuldok sa gitna.",
+    "starts": "Magsisimula sa {{n}}"
+  },
+  "teach": {
+    "dot": "Tuldok {{n}} ng {{all}}",
+    "lost": "Hindi ko makita ang mga mata mo. Sapat ba ang liwanag?"
+  },
+  "ready": {
+    "title": "Tapos na! Sinusundan na ng bilog ang mga mata mo.",
+    "good": "Karaniwang lumilihis ito nang mga {{px}} pixel.",
+    "poor": "Malaki pa ang lihis nito, mga {{px}} pixel. Makakatulong ang mas maraming liwanag sa mukha mo, tapos turuan ulit ito.",
+    "howLook": "Tumingin sa isang bagay hanggang mapuno ang bilog. Pagkatapos, piliin mo kung ano ang gusto mong pindutin.",
+    "howBrow": "Tumingin sa isang bagay at itaas ang kilay para pindutin ito.",
+    "rest": "Tingnan ang “Pahinga” kapag gusto mo lang magbasa o manood.",
+    "beginLook": "Tumingin dito para magsimula",
+    "beginBrow": "Tumingin dito at itaas ang kilay",
+    "again": "Turuan ulit"
+  },
+  "bar": {
+    "label": "Kontrol gamit ang mata",
+    "on": "Bukas ang camera",
+    "lost": "Hindi kita makita",
+    "up": "Pataas",
+    "down": "Pababa",
+    "back": "Bumalik",
+    "play": "I-play",
+    "pause": "I-pause",
+    "menu": "Menu",
+    "rest": "Pahinga",
+    "wake": "Magpatuloy",
+    "resting": "Nagpapahinga. Walang pinipindot."
+  },
+  "pick": {
+    "title": "Ano ang gusto mong pindutin?",
+    "menu": "Saan mo gustong pumunta?",
+    "nothing": "Wala",
+    "straighten": "Lihis ang bilog: ayusin",
+    "off": "I-off ang kontrol gamit ang mata"
+  },
+  "error": {
+    "title": "Naka-off ang kontrol gamit ang mata",
+    "denied": "Hindi pinayagan ng browser ang camera. Payagan ito para sa page na ito (i-tap ang simbolo sa tabi ng address), tapos subukan ulit.",
+    "noCamera": "Walang nakitang camera sa device na ito.",
+    "busy": "May ibang gumagamit ng camera, o pinatay ito. Isara ang ibang app o tawag at subukan ulit.",
+    "pixels": "Itinatago ng browser na ito ang larawan ng camera sa mga website (isang setting sa privacy), kaya hindi mahanap ang mga mata mo. Sumubok ng ibang browser o ng normal na tab.",
+    "eyes": "Hindi ko nakita nang maayos ang mga mata mo. Subukang magdagdag ng liwanag sa mukha, alisin ang sunglasses, at turuan ulit ito.",
+    "failed": "May hindi na-load. Tingnan ang koneksyon mo at subukan ulit.",
+    "again": "Subukan ulit"
+  }
+}

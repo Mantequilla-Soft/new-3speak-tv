@@ -1,0 +1,120 @@
+{
+  "title": "Plan treści",
+  "sub": "Planuj, co tworzysz i publikujesz oraz kiedy: swoje plany, zaplanowane wpisy, premiery i to, co już wyszło, w jednym kalendarzu.",
+  "menu": {
+    "label": "Plan treści",
+    "sub": "Kalendarz tego, co publikujesz i kiedy"
+  },
+  "signedOut": {
+    "title": "Zaloguj się, aby planować treści",
+    "body": "Umieść pomysły na filmy w kalendarzu, ustaw, jak często chcesz publikować, i zobacz, co nadchodzi.",
+    "action": "Zaloguj się"
+  },
+  "add": "Zaplanuj coś",
+  "addOn": "Zaplanuj coś na {{date}}",
+  "today": "Dziś",
+  "prev": "Poprzedni miesiąc",
+  "next": "Następny miesiąc",
+  "viewLabel": "Widok kalendarza",
+  "month": "Miesiąc",
+  "agenda": "Agenda",
+  "more": "+{{n}} więcej",
+  "export": "Dodaj do mojego kalendarza",
+  "exportDone": "Plik kalendarza został pobrany. Otwórz go, aby dodać plan do aplikacji kalendarza.",
+  "emptyTitle": "W tym miesiącu jeszcze nic nie ma",
+  "empty": "Zaplanuj coś lub przypisz dzień jednemu ze swoich pomysłów.",
+  "types": {
+    "plan": "Zaplanowane",
+    "scheduled": "Harmonogram",
+    "premiere": "Premiera",
+    "published": "Opublikowane"
+  },
+  "tray": {
+    "title": "Jeszcze niezaplanowane",
+    "sub": "Pomysły ze Scenariuszy bez dnia. Przeciągnij jeden na dzień lub wybierz go z listy.",
+    "subPhone": "Pomysły ze Scenariuszy bez dnia. Wybierz dzień dla jednego z nich.",
+    "pick": "Wybierz dzień",
+    "empty": "Każdy pomysł ma dzień. Nowe pomysły ze Scenariuszy pojawią się tutaj.",
+    "toScripts": "Otwórz Scenariusze"
+  },
+  "rhythm": {
+    "title": "Twój rytm publikowania",
+    "sub": "Jak często chcesz publikować, tygodniowo lub miesięcznie. Kalendarz pokaże wtedy, czego jeszcze brakuje.",
+    "thisWeek": "Ten tydzień",
+    "thisMonth": "Ten miesiąc",
+    "set": "Ustaw rytm",
+    "edit": "Zmień rytm",
+    "none": "Ustaw, jak często chcesz publikować, tygodniowo lub miesięcznie, a kalendarz pokaże, czego jeszcze brakuje.",
+    "perWeek": {
+      "video": "Filmy tygodniowo",
+      "short": "Shorty tygodniowo",
+      "audio": "Wpisy audio tygodniowo",
+      "live": "Transmisje na żywo tygodniowo"
+    },
+    "perMonth": {
+      "video": "Filmy miesięcznie",
+      "short": "Shorty miesięcznie",
+      "audio": "Wpisy audio miesięcznie",
+      "live": "Transmisje na żywo miesięcznie"
+    },
+    "period": {
+      "week": "Tygodniowo",
+      "month": "Miesięcznie"
+    },
+    "periodLabel": "{{kind}}: tygodniowo lub miesięcznie",
+    "less": "Mniej: {{kind}}",
+    "more": "Więcej: {{kind}}",
+    "weekStart": "Tydzień zaczyna się w",
+    "monday": "Poniedziałek",
+    "sunday": "Niedziela",
+    "save": "Zapisz rytm",
+    "saved": "Rytm zapisany",
+    "met": "Rytm osiągnięty",
+    "stillOpen": "Jeszcze brakuje:",
+    "stillOpenIn": "Jeszcze brakuje w miesiącu {{month}}:",
+    "missing": "{{kind}}: jeszcze {{n}}",
+    "progress": "{{have}} z {{goal}}",
+    "progressLabel": "{{kind}}: {{have}} z {{goal}} w tym tygodniu",
+    "progressLabelMonth": "{{kind}}: {{have}} z {{goal}} w tym miesiącu"
+  },
+  "entry": {
+    "title": "Tytuł",
+    "kind": "Typ",
+    "stage": "Etap",
+    "date": "Dzień",
+    "time": "Godzina",
+    "optional": "opcjonalnie",
+    "save": "Zapisz",
+    "saved": "Zapisano",
+    "remove": "Usuń z planu",
+    "removed": "Usunięto z planu. Zostaje w Scenariuszach.",
+    "open": "Otwórz w Scenariuszach",
+    "readOnly": "Udostępnione Ci do podglądu. Zmieniać mogą to tylko jego edytorzy.",
+    "titleNeeded": "Nadaj tytuł"
+  },
+  "adding": {
+    "title": "Zaplanuj coś",
+    "placeholder": "Co zrobisz?",
+    "note": "Trafi też do Scenariuszy, gdzie możesz to napisać i przygotować.",
+    "create": "Dodaj do planu",
+    "created": "Zaplanowano"
+  },
+  "errors": {
+    "load": "Nie udało się wczytać Twojego planu.",
+    "save": "Nie udało się zapisać. Spróbuj ponownie.",
+    "move": "Nie udało się przenieść. Spróbuj ponownie.",
+    "rhythm": "Nie udało się zapisać rytmu. Spróbuj ponownie.",
+    "session": "Potwierdź, że to Ty, aby zobaczyć swój plan."
+  },
+  "strip": {
+    "aria": "Twój plan treści",
+    "today": "<b>Dziś w Twoim planie</b>: {{title}}",
+    "todayMore": "<b>Dziś w Twoim planie</b>: {{title}} i {{n}} więcej",
+    "overdue": "<b>Nadal w Twoim planie</b>: {{title}}, zaplanowane na {{date}}",
+    "rhythm": "<b>Twój rytm</b>: {{list}}",
+    "rhythmMore": "<b>Twój rytm</b>: {{list}} i {{n}} więcej",
+    "hide": "Ukryj",
+    "hideTitle": "Ukryj do jutra",
+    "action": "Otwórz plan"
+  }
+}

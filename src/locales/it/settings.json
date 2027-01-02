@@ -250,6 +250,10 @@
       "title": "Condividi e guadagna",
       "desc": "Video che ti pagano HBD se li condividi"
     },
+    "plan": {
+      "title": "Oggi nel tuo piano",
+      "desc": "Cosa prevede oggi il tuo piano dei contenuti"
+    },
     "challenge": {
       "title": "Sfida Short",
       "desc": "Il tema di questa settimana"

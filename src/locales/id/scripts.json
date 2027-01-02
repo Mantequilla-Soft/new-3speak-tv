@@ -469,5 +469,10 @@
       "c2": "Lensa makro mungkin terlalu dekat untuk feeder. Coba 50mm dulu.",
       "c3": "Bisa kita unggah ini hari Jumat?"
     }
+  },
+  "plan": {
+    "day": "Hari terbit",
+    "open": "Buka rencana konten",
+    "chip": "Direncanakan untuk {{date}}"
   }
 }

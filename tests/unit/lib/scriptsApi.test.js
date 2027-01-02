@@ -49,6 +49,17 @@ describe('requests', () => {
     }
   })
 
+  it('reads and saves the content plan\'s rhythm at CHECKER_URL/script-plan', async () => {
+    await api.getPlan('badadib')
+    await api.putPlan('badadib', { cadence: { video: 2, short: 3, audio: 0, live: 0 }, weekStart: 1 })
+    expect(http.fn.mock.calls.map(([c]) => [c.method, c.url, c.data])).toEqual([
+      ['get', 'https://checker.test/script-plan', undefined],
+      ['put', 'https://checker.test/script-plan', { cadence: { video: 2, short: 3, audio: 0, live: 0 }, weekStart: 1 }],
+    ])
+    expect(auth.fn.mock.calls.map(([, o]) => o.signIn)).toEqual([false, true])
+    for (const [c] of http.fn.mock.calls) expect(c.headers).toEqual(HEADERS)
+  })
+
   it('saves a part with its rev, pings with the part, and reaches versions, people and comments', async () => {
     await api.putPart('badadib', 'p1', 'shots', { rev: 3, items: [] })
     await api.pingScript('badadib', 'p1', 'script')

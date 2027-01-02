@@ -1,0 +1,85 @@
+{
+  "title": "Controllo con gli occhi",
+  "experimental": "Sperimentale",
+  "settings": {
+    "desc": "Premi le cose su 3Speak guardandole. La fotocamera segue i tuoi occhi, non ti servono le mani.",
+    "use": "Usa il controllo con gli occhi",
+    "useDesc": "Accende la fotocamera. La prima volta devi insegnarle: guarda nove punti, cinque secondi ciascuno.",
+    "unsupported": "Questo browser non può usare una fotocamera qui, quindi il controllo con gli occhi non funziona.",
+    "privacyTitle": "L'immagine della fotocamera non lascia mai questo dispositivo",
+    "privacyPicture": "I tuoi occhi vengono trovati su questo dispositivo, da un piccolo programma nel tuo browser. L'immagine non viene mai salvata e mai inviata, né a 3Speak né a nessun altro.",
+    "privacySaved": "Viene salvato solo il tuo allenamento, in questo browser. È un elenco di numeri, nessuna immagine. Puoi eliminarlo in qualsiasi momento.",
+    "privacyOn": "La fotocamera è accesa solo mentre il controllo con gli occhi è attivo. Vedi la sua barra sullo schermo per tutto il tempo.",
+    "privacyLoad": "La prima volta il tuo browser carica il programma da 3Speak (circa 6 MB).",
+    "limits": "Questa è una prima versione. Funziona meglio su un portatile, con luce sul viso. Può premere la cosa sbagliata, e non puoi ancora scrivere testo.",
+    "press": "Premi",
+    "pressLook": "Guardando",
+    "pressBrow": "Alzando le sopracciglia",
+    "time": "Quanto a lungo guardare",
+    "seconds": "{{n}} s",
+    "autoStart": "Avvia da solo",
+    "autoStartDesc": "Accende la fotocamera ogni volta che apri 3Speak in questo browser.",
+    "trained": "Il tuo allenamento è del {{date}}. Di solito sbaglia di circa {{px}} pixel.",
+    "teachAgain": "Allena di nuovo",
+    "delete": "Elimina il mio allenamento",
+    "deleted": "Il tuo allenamento è stato eliminato."
+  },
+  "loading": {
+    "title": "Preparazione",
+    "text": "Consenti la fotocamera se il browser lo chiede. La prima volta ci vuole un momento, perché il programma viene caricato."
+  },
+  "face": {
+    "looking": "Sto cercando il tuo viso",
+    "lookingHint": "Siediti davanti alla fotocamera, con luce sul viso.",
+    "seen": "Ti vedo",
+    "nine": "Guarda ogni punto finché il suo anello è pieno. Non devi premere nulla. Cerca di tenere ferma la testa.",
+    "one": "Guarda il punto al centro.",
+    "starts": "Inizia tra {{n}}"
+  },
+  "teach": {
+    "dot": "Punto {{n}} di {{all}}",
+    "lost": "Non riesco a vedere i tuoi occhi. C'è abbastanza luce?"
+  },
+  "ready": {
+    "title": "Fatto! Ora l'anello segue i tuoi occhi.",
+    "good": "Di solito sbaglia di circa {{px}} pixel.",
+    "poor": "Sbaglia ancora parecchio, circa {{px}} pixel. Più luce sul viso aiuta, poi allena di nuovo.",
+    "howLook": "Guarda qualcosa finché l'anello è pieno. Poi scegli cosa vuoi premere.",
+    "howBrow": "Guarda qualcosa e alza le sopracciglia per premerlo.",
+    "rest": "Guarda «Riposo» quando vuoi solo leggere o guardare.",
+    "beginLook": "Guarda qui per iniziare",
+    "beginBrow": "Guarda qui e alza le sopracciglia",
+    "again": "Allena di nuovo"
+  },
+  "bar": {
+    "label": "Controllo con gli occhi",
+    "on": "Fotocamera accesa",
+    "lost": "Non ti vedo",
+    "up": "Su",
+    "down": "Giù",
+    "back": "Indietro",
+    "play": "Riproduci",
+    "pause": "Pausa",
+    "menu": "Menu",
+    "rest": "Riposo",
+    "wake": "Continua",
+    "resting": "A riposo. Non viene premuto nulla."
+  },
+  "pick": {
+    "title": "Cosa vuoi premere?",
+    "menu": "Dove vuoi andare?",
+    "nothing": "Niente",
+    "straighten": "L'anello è spostato: correggi",
+    "off": "Disattiva il controllo con gli occhi"
+  },
+  "error": {
+    "title": "Il controllo con gli occhi è disattivato",
+    "denied": "Il browser non ha consentito la fotocamera. Consentila per questa pagina (tocca il simbolo accanto all'indirizzo), poi riprova.",
+    "noCamera": "Nessuna fotocamera trovata su questo dispositivo.",
+    "busy": "La fotocamera è usata da qualcos'altro, oppure è stata spenta. Chiudi l'altra app o la chiamata e riprova.",
+    "pixels": "Questo browser nasconde l'immagine della fotocamera ai siti web (un'impostazione della privacy), quindi i tuoi occhi non possono essere trovati. Prova un altro browser o una scheda normale.",
+    "eyes": "I tuoi occhi non si vedono abbastanza bene. Prova con più luce sul viso, togli gli occhiali da sole e allena di nuovo.",
+    "failed": "Qualcosa non si è caricato. Controlla la connessione e riprova.",
+    "again": "Riprova"
+  }
+}

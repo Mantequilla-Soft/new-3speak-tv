@@ -94,6 +94,9 @@ describe('rewriteCheckerUrl', () => {
     // Ideas too: their "seen" list is written on the primary only.
     for (const u of [`${EU}/idea-shorts?limit=8`, `${EU}/idea-shorts/unseen`, `${EU}/idea-shorts/seen`]) expect(mod.rewriteCheckerUrl(u)).toBe(u)
     expect(mod.rewriteCheckerUrl(`${EU}/idea-shortsx`)).toBe(`${US}/idea-shortsx`)
+    // Caption saves too: they pin on the node next to the primary.
+    expect(mod.rewriteCheckerUrl(`${EU}/subtitles/edit`)).toBe(`${EU}/subtitles/edit`)
+    expect(mod.rewriteCheckerUrl(`${EU}/subtitles/editx`)).toBe(`${US}/subtitles/editx`)
     expect(mod.rewriteCheckerUrl(`${EU}/video/listing`)).toBe(`${US}/video/listing`)
     expect(mod.rewriteCheckerUrl(`${EU}/users/badadib/points`)).toBe(`${US}/users/badadib/points`)
     expect(mod.rewriteCheckerUrl(`${EU}/feeds/new?points=1`)).toBe(`${US}/feeds/new?points=1`)

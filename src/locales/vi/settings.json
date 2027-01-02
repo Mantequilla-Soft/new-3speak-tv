@@ -250,6 +250,10 @@
       "title": "Chia sẻ & kiếm tiền",
       "desc": "Video trả HBD cho bạn khi chia sẻ"
     },
+    "plan": {
+      "title": "Hôm nay trong kế hoạch",
+      "desc": "Kế hoạch nội dung của bạn có gì cho hôm nay"
+    },
     "challenge": {
       "title": "Thử thách Shorts",
       "desc": "Chủ đề tuần này"

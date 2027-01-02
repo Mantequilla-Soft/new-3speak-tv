@@ -469,5 +469,10 @@
       "c2": "Ein Makroobjektiv ist für das Futterspielzeug vielleicht zu nah. Probier erst 50 mm.",
       "c3": "Können wir das an einem Freitag posten?"
     }
+  },
+  "plan": {
+    "day": "Veröffentlichungstag",
+    "open": "Contentplan öffnen",
+    "chip": "Geplant für den {{date}}"
   }
 }

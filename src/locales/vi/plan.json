@@ -1,0 +1,120 @@
+{
+  "title": "Kế hoạch nội dung",
+  "sub": "Lên kế hoạch bạn làm gì và đăng khi nào: các kế hoạch, bài đăng đã hẹn giờ, buổi công chiếu và những gì đã đăng, trong một lịch duy nhất.",
+  "menu": {
+    "label": "Kế hoạch nội dung",
+    "sub": "Lịch về những gì bạn đăng và khi nào"
+  },
+  "signedOut": {
+    "title": "Đăng nhập để lên kế hoạch nội dung",
+    "body": "Đặt ý tưởng video của bạn vào lịch, chọn tần suất bạn muốn đăng và xem những gì sắp tới.",
+    "action": "Đăng nhập"
+  },
+  "add": "Lên kế hoạch",
+  "addOn": "Lên kế hoạch cho ngày {{date}}",
+  "today": "Hôm nay",
+  "prev": "Tháng trước",
+  "next": "Tháng sau",
+  "viewLabel": "Chế độ xem lịch",
+  "month": "Tháng",
+  "agenda": "Chương trình",
+  "more": "+{{n}} nữa",
+  "export": "Thêm vào lịch của tôi",
+  "exportDone": "Đã tải tệp lịch xuống. Hãy mở nó để thêm kế hoạch vào ứng dụng lịch của bạn.",
+  "emptyTitle": "Tháng này chưa có gì",
+  "empty": "Hãy lên kế hoạch, hoặc gán một ngày cho một ý tưởng của bạn.",
+  "types": {
+    "plan": "Đã lên kế hoạch",
+    "scheduled": "Đã hẹn giờ",
+    "premiere": "Công chiếu",
+    "published": "Đã đăng"
+  },
+  "tray": {
+    "title": "Chưa lên kế hoạch",
+    "sub": "Các ý tưởng từ Kịch bản chưa có ngày. Kéo một ý tưởng vào một ngày, hoặc chọn một ý tưởng.",
+    "subPhone": "Các ý tưởng từ Kịch bản chưa có ngày. Chọn ngày cho một ý tưởng.",
+    "pick": "Chọn ngày",
+    "empty": "Mọi ý tưởng đều đã có ngày. Ý tưởng mới từ Kịch bản sẽ hiện ở đây.",
+    "toScripts": "Mở Kịch bản"
+  },
+  "rhythm": {
+    "title": "Nhịp đăng bài của bạn",
+    "sub": "Bạn muốn đăng thường xuyên đến mức nào, theo tuần hay theo tháng. Lịch sẽ cho thấy còn thiếu gì.",
+    "thisWeek": "Tuần này",
+    "thisMonth": "Tháng này",
+    "set": "Đặt nhịp đăng",
+    "edit": "Đổi nhịp đăng",
+    "none": "Chọn tần suất bạn muốn đăng, theo tuần hay theo tháng, và lịch sẽ cho thấy còn thiếu gì.",
+    "perWeek": {
+      "video": "Video mỗi tuần",
+      "short": "Short mỗi tuần",
+      "audio": "Bài âm thanh mỗi tuần",
+      "live": "Buổi phát trực tiếp mỗi tuần"
+    },
+    "perMonth": {
+      "video": "Video mỗi tháng",
+      "short": "Short mỗi tháng",
+      "audio": "Bài âm thanh mỗi tháng",
+      "live": "Buổi phát trực tiếp mỗi tháng"
+    },
+    "period": {
+      "week": "Theo tuần",
+      "month": "Theo tháng"
+    },
+    "periodLabel": "{{kind}}: theo tuần hay theo tháng",
+    "less": "Giảm: {{kind}}",
+    "more": "Tăng: {{kind}}",
+    "weekStart": "Tuần bắt đầu vào",
+    "monday": "Thứ Hai",
+    "sunday": "Chủ Nhật",
+    "save": "Lưu nhịp đăng",
+    "saved": "Đã lưu nhịp đăng",
+    "met": "Đã đạt nhịp đăng",
+    "stillOpen": "Còn thiếu:",
+    "stillOpenIn": "Còn thiếu trong {{month}}:",
+    "missing": "{{kind}}: còn {{n}}",
+    "progress": "{{have}} trên {{goal}}",
+    "progressLabel": "{{kind}}: {{have}} trên {{goal}} tuần này",
+    "progressLabelMonth": "{{kind}}: {{have}} trên {{goal}} tháng này"
+  },
+  "entry": {
+    "title": "Tiêu đề",
+    "kind": "Loại",
+    "stage": "Giai đoạn",
+    "date": "Ngày",
+    "time": "Giờ",
+    "optional": "không bắt buộc",
+    "save": "Lưu",
+    "saved": "Đã lưu",
+    "remove": "Xóa khỏi kế hoạch",
+    "removed": "Đã gỡ khỏi kế hoạch. Nó vẫn còn trong Kịch bản.",
+    "open": "Mở trong Kịch bản",
+    "readOnly": "Được chia sẻ với bạn để xem. Chỉ người chỉnh sửa mới thay đổi được.",
+    "titleNeeded": "Hãy đặt tiêu đề"
+  },
+  "adding": {
+    "title": "Lên kế hoạch",
+    "placeholder": "Bạn sẽ làm gì?",
+    "note": "Nó cũng được thêm vào Kịch bản, nơi bạn có thể viết và chuẩn bị.",
+    "create": "Thêm vào kế hoạch",
+    "created": "Đã lên kế hoạch"
+  },
+  "errors": {
+    "load": "Không tải được kế hoạch của bạn.",
+    "save": "Không lưu được. Hãy thử lại.",
+    "move": "Không di chuyển được. Hãy thử lại.",
+    "rhythm": "Không lưu được nhịp đăng. Hãy thử lại.",
+    "session": "Hãy xác nhận đó là bạn để xem kế hoạch của mình."
+  },
+  "strip": {
+    "aria": "Kế hoạch nội dung của bạn",
+    "today": "<b>Hôm nay trong kế hoạch</b>: {{title}}",
+    "todayMore": "<b>Hôm nay trong kế hoạch</b>: {{title}} và {{n}} mục nữa",
+    "overdue": "<b>Vẫn trong kế hoạch</b>: {{title}}, dự kiến ngày {{date}}",
+    "rhythm": "<b>Nhịp của bạn</b>: {{list}}",
+    "rhythmMore": "<b>Nhịp của bạn</b>: {{list}} và {{n}} mục nữa",
+    "hide": "Ẩn",
+    "hideTitle": "Ẩn đến ngày mai",
+    "action": "Mở kế hoạch"
+  }
+}

@@ -1,0 +1,24 @@
+@use "../../styles/v2" as v2;
+
+// "On your plan today" on Home: the follow strip's shape (NewFromFollowing.scss)
+// with a calendar in an accent circle where the others show avatars.
+.new-from-following.plan-strip {
+  .plan-strip__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+    color: var(--accent);
+
+    @include v2.mobile { width: 32px; height: 32px; }
+  }
+
+  .plan-strip__action {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+}

@@ -293,6 +293,17 @@ export default function ScriptProject({ openLoginModal }) {
               {KINDS.map((k) => <option key={k} value={k}>{kindName(t, k)}</option>)}
             </select>
           </label>
+          {/* The day it is planned for: puts it on the content plan (/plan). */}
+          <label className="scripts-select scripts-plan-day">
+            <span className="v2-eyebrow">{t('scripts.plan.day')}</span>
+            <span className="scripts-plan-day__row">
+              <input type="date" value={project.planDate || ''} disabled={!canEdit || example} aria-label={t('scripts.plan.day')}
+                onChange={(e) => editMeta(e.target.value ? { planDate: e.target.value } : { planDate: '', planTime: '' })} />
+              {!example && (
+                <IconButton as={Link} to="/plan" icon="calendar_month" size={36} label={t('scripts.plan.open')} title={t('scripts.plan.open')} />
+              )}
+            </span>
+          </label>
           <span className="scripts-colors" role="radiogroup" aria-label={t('scripts.project.color')}>
             {COLORS.filter((c) => c === '' || c === 'red' || c === 'cyan').map((c) => (
               <button key={c || 'none'} type="button" role="radio" aria-checked={(project.color || '') === c} disabled={!canEdit}

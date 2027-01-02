@@ -20,6 +20,7 @@ export const AREA_INFO = {
   consent: 'The cookie and browser-storage banner every new visitor sees, and its settings. Legal wording: translate precisely.',
   editor: 'The rich-text editor used when writing a post or description (toolbar, image upload, preview).',
   engagement: 'Votes, tips and payouts: the upvote slider and tooltips, who voted, payout details, beneficiaries, tipping, the "..." menu on cards, and tag picking.',
+  eyeControl: 'Eye control (experimental): pressing things on 3Speak by looking at them, with the camera. Its card in Settings > General (the lines about the camera picture never leaving the device are a promise: translate precisely), the training with the nine dots, the bar with Up, Down, Back, Menu and Rest, the large tiles to pick from, and its error messages. Keep the bar labels short.',
   faq: 'The FAQ page (/faq): questions new visitors ask, with their answers. Linked from the profile menu and, for logged-out visitors, the top bar. Keep the names of buttons and settings the same as in the rest of the app.',
   welcome: 'First visit: the welcome box at the top of the home page for logged-out visitors, and the guided tour it starts (the card that points at parts of the page, step by step).',
   feeds: 'The home page and feeds: Home, New, Trending, Discover, tag pages, the feed filter bar, "New from people you follow", live-stream rows, and Channel Surfing (/surf).',

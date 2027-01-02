@@ -271,8 +271,8 @@ describe('UploadLinks: "Plan / Edit" and "Others" are tabs', () => {
     expect(panel('edit')).not.toHaveAttribute('inert')
     expect(panel('others')).toHaveClass('is-off')
     expect(panel('others')).toHaveAttribute('inert')
-    // Plan, then edit: Scripts before the Shorts Editor.
-    expect(rows('edit')).toEqual(['scripts', 'shortsEditor', 'videoEditor', 'audioEditor'])
+    // Plan, then edit: Scripts and the content plan before the Shorts Editor.
+    expect(rows('edit')).toEqual(['scripts', 'plan', 'shortsEditor', 'videoEditor', 'audioEditor'])
     // Every tab's tiles stay in the page (the panels share one grid cell).
     expect(rows('others')).toEqual(['communitySnap', 'playlist'])
     // Tiles like the four on top: icon well, name and what it does.
@@ -311,7 +311,7 @@ describe('UploadLinks: "Plan / Edit" and "Others" are tabs', () => {
     useAppStore.setState({ user: 'badadib' })
     renderWithProviders(<UploadLinks linkClass="share-link" />)
     expect(screen.getAllByRole('tab').map((b) => b.textContent)).toEqual(['Plan', 'Others'])
-    expect(rows('edit')).toEqual(['scripts'])
+    expect(rows('edit')).toEqual(['scripts', 'plan'])
   })
 })
 

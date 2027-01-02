@@ -469,5 +469,10 @@
       "c2": "Makro lens mama kabı için fazla yakın olabilir. Önce 50mm dene.",
       "c3": "Bunu bir cuma paylaşabilir miyiz?"
     }
+  },
+  "plan": {
+    "day": "Yayın günü",
+    "open": "İçerik planını aç",
+    "chip": "{{date}} için planlandı"
   }
 }

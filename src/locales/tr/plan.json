@@ -1,0 +1,120 @@
+{
+  "title": "İçerik planı",
+  "sub": "Ne yapıp ne zaman paylaşacağını planla: planların, zamanlanmış paylaşımların, prömiyerlerin ve yayına çıkanlar, hepsi tek takvimde.",
+  "menu": {
+    "label": "İçerik planı",
+    "sub": "Ne paylaştığını ve ne zaman paylaştığını gösteren takvim"
+  },
+  "signedOut": {
+    "title": "İçeriğini planlamak için giriş yap",
+    "body": "Video fikirlerini takvime koy, ne sıklıkla paylaşmak istediğini belirle ve yaklaşanları gör.",
+    "action": "Giriş yap"
+  },
+  "add": "Bir şey planla",
+  "addOn": "{{date}} tarihine bir şey planla",
+  "today": "Bugün",
+  "prev": "Önceki ay",
+  "next": "Sonraki ay",
+  "viewLabel": "Takvim görünümü",
+  "month": "Ay",
+  "agenda": "Ajanda",
+  "more": "+{{n}} daha",
+  "export": "Takvimime ekle",
+  "exportDone": "Takvim dosyası indirildi. Planını takvim uygulamana eklemek için aç.",
+  "emptyTitle": "Bu ay henüz bir şey yok",
+  "empty": "Bir şey planla ya da fikirlerinden birine gün ver.",
+  "types": {
+    "plan": "Planlandı",
+    "scheduled": "Zamanlandı",
+    "premiere": "Prömiyer",
+    "published": "Yayında"
+  },
+  "tray": {
+    "title": "Henüz planlanmadı",
+    "sub": "Senaryolar'dan günü olmayan fikirler. Birini bir güne sürükle ya da seç.",
+    "subPhone": "Senaryolar'dan günü olmayan fikirler. Biri için bir gün seç.",
+    "pick": "Gün seç",
+    "empty": "Her fikrin bir günü var. Senaryolar'daki yeni fikirler burada görünür.",
+    "toScripts": "Senaryolar'ı aç"
+  },
+  "rhythm": {
+    "title": "Paylaşım ritmin",
+    "sub": "Ne sıklıkla paylaşmak istediğin, haftalık mı aylık mı. Takvim neyin eksik kaldığını gösterir.",
+    "thisWeek": "Bu hafta",
+    "thisMonth": "Bu ay",
+    "set": "Ritmini belirle",
+    "edit": "Ritmi değiştir",
+    "none": "Haftalık mı aylık mı, ne sıklıkla paylaşmak istediğini belirle, takvim neyin eksik kaldığını göstersin.",
+    "perWeek": {
+      "video": "Haftalık video",
+      "short": "Haftalık Short",
+      "audio": "Haftalık ses paylaşımı",
+      "live": "Haftalık canlı yayın"
+    },
+    "perMonth": {
+      "video": "Aylık video",
+      "short": "Aylık Short",
+      "audio": "Aylık ses paylaşımı",
+      "live": "Aylık canlı yayın"
+    },
+    "period": {
+      "week": "Haftalık",
+      "month": "Aylık"
+    },
+    "periodLabel": "{{kind}}: haftalık veya aylık",
+    "less": "Azalt: {{kind}}",
+    "more": "Artır: {{kind}}",
+    "weekStart": "Haftalar şu gün başlar",
+    "monday": "Pazartesi",
+    "sunday": "Pazar",
+    "save": "Ritmi kaydet",
+    "saved": "Ritim kaydedildi",
+    "met": "Ritim tamam",
+    "stillOpen": "Hâlâ eksik:",
+    "stillOpenIn": "{{month}} ayında hâlâ eksik:",
+    "missing": "{{kind}}: {{n}} daha",
+    "progress": "{{have}} / {{goal}}",
+    "progressLabel": "{{kind}}: bu hafta {{goal}} içinde {{have}}",
+    "progressLabelMonth": "{{kind}}: bu ay {{goal}} içinde {{have}}"
+  },
+  "entry": {
+    "title": "Başlık",
+    "kind": "Tür",
+    "stage": "Aşama",
+    "date": "Gün",
+    "time": "Saat",
+    "optional": "isteğe bağlı",
+    "save": "Kaydet",
+    "saved": "Kaydedildi",
+    "remove": "Plandan kaldır",
+    "removed": "Plandan çıkarıldı. Senaryolar'da durmaya devam ediyor.",
+    "open": "Senaryolar'da aç",
+    "readOnly": "Görüntülemen için seninle paylaşıldı. Yalnızca düzenleyenler değiştirebilir.",
+    "titleNeeded": "Bir başlık ver"
+  },
+  "adding": {
+    "title": "Bir şey planla",
+    "placeholder": "Ne yapacaksın?",
+    "note": "Senaryolar'a da eklenir, orada yazıp hazırlayabilirsin.",
+    "create": "Plana ekle",
+    "created": "Planlandı"
+  },
+  "errors": {
+    "load": "Planın yüklenemedi.",
+    "save": "Kaydedilemedi. Tekrar dene.",
+    "move": "Taşınamadı. Tekrar dene.",
+    "rhythm": "Ritim kaydedilemedi. Tekrar dene.",
+    "session": "Planını görmek için kendin olduğunu doğrula."
+  },
+  "strip": {
+    "aria": "İçerik planın",
+    "today": "<b>Bugün planında</b>: {{title}}",
+    "todayMore": "<b>Bugün planında</b>: {{title}} ve {{n}} tane daha",
+    "overdue": "<b>Hâlâ planında</b>: {{title}}, {{date}} için planlandı",
+    "rhythm": "<b>Ritmin</b>: {{list}}",
+    "rhythmMore": "<b>Ritmin</b>: {{list}} ve {{n}} tane daha",
+    "hide": "Gizle",
+    "hideTitle": "Yarına kadar gizle",
+    "action": "Planı aç"
+  }
+}

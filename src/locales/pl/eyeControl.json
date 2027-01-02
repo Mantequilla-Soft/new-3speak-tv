@@ -1,0 +1,85 @@
+{
+  "title": "Sterowanie oczami",
+  "experimental": "Eksperymentalne",
+  "settings": {
+    "desc": "Naciskaj elementy w 3Speak samym patrzeniem. Kamera śledzi twoje oczy, nie potrzebujesz rąk.",
+    "use": "Używaj sterowania oczami",
+    "useDesc": "Włącza kamerę. Za pierwszym razem ją uczysz: popatrz na dziewięć kropek, na każdą przez pięć sekund.",
+    "unsupported": "Ta przeglądarka nie może tu użyć kamery, więc sterowanie oczami w niej nie działa.",
+    "privacyTitle": "Obraz z kamery nigdy nie opuszcza tego urządzenia",
+    "privacyPicture": "Twoje oczy są wykrywane na tym urządzeniu, przez mały program w przeglądarce. Obraz nigdy nie jest zapisywany ani wysyłany, ani do 3Speak, ani do nikogo innego.",
+    "privacySaved": "Zapisywany jest tylko twój trening, w tej przeglądarce. To lista liczb, bez obrazu. Możesz go usunąć w każdej chwili.",
+    "privacyOn": "Kamera jest włączona tylko wtedy, gdy włączone jest sterowanie oczami. Jego pasek widzisz na ekranie przez cały czas.",
+    "privacyLoad": "Za pierwszym razem przeglądarka pobiera potrzebny program z 3Speak (około 6 MB).",
+    "limits": "To pierwsza wersja. Najlepiej działa na laptopie, ze światłem na twarzy. Może nacisnąć nie to, co trzeba, i nie da się nią jeszcze pisać tekstu.",
+    "press": "Naciskanie przez",
+    "pressLook": "Patrzenie",
+    "pressBrow": "Unoszenie brwi",
+    "time": "Jak długo patrzeć",
+    "seconds": "{{n}} s",
+    "autoStart": "Uruchamiaj samo",
+    "autoStartDesc": "Włącza kamerę za każdym razem, gdy otwierasz 3Speak w tej przeglądarce.",
+    "trained": "Twój trening jest z {{date}}. Zwykle myli się o około {{px}} pikseli.",
+    "teachAgain": "Trenuj ponownie",
+    "delete": "Usuń mój trening",
+    "deleted": "Twój trening został usunięty."
+  },
+  "loading": {
+    "title": "Przygotowuję",
+    "text": "Zezwól na kamerę, jeśli przeglądarka zapyta. Za pierwszym razem trwa to chwilę, bo program się pobiera."
+  },
+  "face": {
+    "looking": "Szukam twojej twarzy",
+    "lookingHint": "Usiądź przed kamerą, ze światłem na twarzy.",
+    "seen": "Widzę cię",
+    "nine": "Patrz na każdą kropkę, aż jej pierścień się wypełni. Nie musisz nic naciskać. Postaraj się nie ruszać głową.",
+    "one": "Popatrz na kropkę pośrodku.",
+    "starts": "Start za {{n}}"
+  },
+  "teach": {
+    "dot": "Kropka {{n}} z {{all}}",
+    "lost": "Nie widzę twoich oczu. Czy jest dość światła?"
+  },
+  "ready": {
+    "title": "Gotowe! Pierścień podąża teraz za twoimi oczami.",
+    "good": "Zwykle myli się o około {{px}} pikseli.",
+    "poor": "Wciąż myli się dość mocno, o około {{px}} pikseli. Pomaga więcej światła na twarzy, potem trenuj ponownie.",
+    "howLook": "Patrz na coś, aż pierścień się wypełni. Potem wybierzesz, co chcesz nacisnąć.",
+    "howBrow": "Popatrz na coś i unieś brwi, żeby to nacisnąć.",
+    "rest": "Popatrz na „Odpoczynek”, gdy chcesz tylko czytać lub oglądać.",
+    "beginLook": "Popatrz tutaj, aby zacząć",
+    "beginBrow": "Popatrz tutaj i unieś brwi",
+    "again": "Trenuj ponownie"
+  },
+  "bar": {
+    "label": "Sterowanie oczami",
+    "on": "Kamera włączona",
+    "lost": "Nie widzę cię",
+    "up": "W górę",
+    "down": "W dół",
+    "back": "Wstecz",
+    "play": "Odtwórz",
+    "pause": "Pauza",
+    "menu": "Menu",
+    "rest": "Odpoczynek",
+    "wake": "Dalej",
+    "resting": "Odpoczynek. Nic nie jest naciskane."
+  },
+  "pick": {
+    "title": "Co chcesz nacisnąć?",
+    "menu": "Dokąd chcesz przejść?",
+    "nothing": "Nic",
+    "straighten": "Pierścień się myli: popraw",
+    "off": "Wyłącz sterowanie oczami"
+  },
+  "error": {
+    "title": "Sterowanie oczami jest wyłączone",
+    "denied": "Przeglądarka nie zezwoliła na kamerę. Zezwól na nią dla tej strony (dotknij symbolu obok adresu) i spróbuj ponownie.",
+    "noCamera": "Na tym urządzeniu nie znaleziono kamery.",
+    "busy": "Kamery używa coś innego albo została wyłączona. Zamknij inną aplikację lub rozmowę i spróbuj ponownie.",
+    "pixels": "Ta przeglądarka ukrywa obraz z kamery przed stronami (ustawienie prywatności), więc nie można znaleźć twoich oczu. Spróbuj innej przeglądarki lub zwykłej karty.",
+    "eyes": "Nie udało się dość dobrze zobaczyć twoich oczu. Spróbuj z większą ilością światła na twarzy, zdejmij okulary przeciwsłoneczne i trenuj ponownie.",
+    "failed": "Coś się nie wczytało. Sprawdź połączenie i spróbuj ponownie.",
+    "again": "Spróbuj ponownie"
+  }
+}

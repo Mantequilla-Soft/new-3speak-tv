@@ -20,6 +20,7 @@ import { useTranslation, Trans } from "react-i18next";
 import AccountImg from "../HiveAvatar/AccountImg";
 import PremiumBadge from "../PremiumBadge/PremiumBadge";
 import { timelineMeta, applyTimelineToDescription } from "../../utils/videoTimeline";
+import { linesForSaving, subtitleLanguageName } from "../../utils/authorSubtitles";
 import { getFollowers } from "../../hive-api/api";
 import { useStoryStreak, STREAK_MIN } from "../../lib/stories";
 import TeaserShortCard from "../TeaserShortCard/TeaserShortCard";
@@ -84,6 +85,8 @@ function EmbedPreview() {
     setStep,
     chapters,
     timelineLinks,
+    // The creator's own subtitles (EmbedSubtitles.jsx); absent in older test contexts.
+    authorSubtitles = null,
     videoDuration,
     collaborator,
     isScheduled,
@@ -256,7 +259,15 @@ function EmbedPreview() {
   const thisChallenge = fromStories ? currentWeekChallenge : null;
   const challengeOn = thisChallenge && (tagsPreview || []).includes(thisChallenge.tag) ? thisChallenge : null;
   const filledOptions = (pollOptions || []).filter((o) => String(o || '').trim()).length;
+  // The subtitles as they will be saved (none for a Short or before a Hive account).
+  const shownSubtitles = incubationHandle ? [] : linesForSaving(authorSubtitles?.lines);
   const extraSettings = quickStory ? [] : [
+    shownSubtitles.length > 0 && {
+      key: 'subtitles',
+      icon: 'subtitles',
+      label: t("upload.subtitles.title"),
+      value: t("upload.details.subtitlesTile.count", { count: shownSubtitles.length, language: subtitleLanguageName(authorSubtitles.lang) }),
+    },
     collaborator?.account && {
       key: 'collab',
       icon: 'group_add',
@@ -534,6 +545,7 @@ function EmbedPreview() {
                     portrait={fromStories}
                     chapters={shownTimeline.chapters}
                     links={shownTimeline.links}
+                    subtitles={shownSubtitles}
                     duration={Number(videoDuration) || 0}
                   />
 

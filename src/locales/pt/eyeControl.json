@@ -1,0 +1,85 @@
+{
+  "title": "Controle com os olhos",
+  "experimental": "Experimental",
+  "settings": {
+    "desc": "Pressione coisas no 3Speak só olhando para elas. Sua câmera segue seus olhos, você não precisa das mãos.",
+    "use": "Usar o controle com os olhos",
+    "useDesc": "Liga sua câmera. Na primeira vez você a ensina: olhe para nove pontos, cinco segundos cada.",
+    "unsupported": "Este navegador não pode usar uma câmera aqui, então o controle com os olhos não funciona nele.",
+    "privacyTitle": "A imagem da sua câmera nunca sai deste dispositivo",
+    "privacyPicture": "Seus olhos são encontrados neste dispositivo, por um pequeno programa no seu navegador. A imagem nunca é salva e nunca é enviada, nem para o 3Speak nem para mais ninguém.",
+    "privacySaved": "Só o seu treino é salvo, neste navegador. É uma lista de números, sem imagem. Você pode apagá-lo a qualquer momento.",
+    "privacyOn": "A câmera só fica ligada enquanto o controle com os olhos está ligado. Você vê a barra dele na tela o tempo todo.",
+    "privacyLoad": "Na primeira vez, seu navegador carrega o programa a partir do 3Speak (cerca de 6 MB).",
+    "limits": "Esta é uma primeira versão. Funciona melhor em um notebook, com luz no rosto. Pode pressionar a coisa errada, e ainda não dá para escrever texto com ele.",
+    "press": "Pressionar",
+    "pressLook": "Olhando",
+    "pressBrow": "Levantando as sobrancelhas",
+    "time": "Quanto tempo olhar",
+    "seconds": "{{n}} s",
+    "autoStart": "Iniciar sozinho",
+    "autoStartDesc": "Liga a câmera toda vez que você abre o 3Speak neste navegador.",
+    "trained": "Seu treino é de {{date}}. Ele costuma errar por cerca de {{px}} pixels.",
+    "teachAgain": "Treinar de novo",
+    "delete": "Apagar meu treino",
+    "deleted": "Seu treino foi apagado."
+  },
+  "loading": {
+    "title": "Preparando",
+    "text": "Permita a câmera se o navegador perguntar. Na primeira vez demora um pouco, porque o programa é carregado."
+  },
+  "face": {
+    "looking": "Estou procurando seu rosto",
+    "lookingHint": "Sente-se em frente à câmera, com luz no rosto.",
+    "seen": "Estou vendo você",
+    "nine": "Olhe para cada ponto até o anel dele ficar cheio. Você não precisa pressionar nada. Tente manter a cabeça parada.",
+    "one": "Olhe para o ponto no meio.",
+    "starts": "Começa em {{n}}"
+  },
+  "teach": {
+    "dot": "Ponto {{n}} de {{all}}",
+    "lost": "Não consigo ver seus olhos. Há luz suficiente?"
+  },
+  "ready": {
+    "title": "Pronto! O anel agora segue seus olhos.",
+    "good": "Ele costuma errar por cerca de {{px}} pixels.",
+    "poor": "Ainda erra bastante, cerca de {{px}} pixels. Mais luz no rosto ajuda; depois, treine de novo.",
+    "howLook": "Olhe para algo até o anel ficar cheio. Depois você escolhe o que quer pressionar.",
+    "howBrow": "Olhe para algo e levante as sobrancelhas para pressionar.",
+    "rest": "Olhe para “Descansar” quando só quiser ler ou assistir.",
+    "beginLook": "Olhe aqui para começar",
+    "beginBrow": "Olhe aqui e levante as sobrancelhas",
+    "again": "Treinar de novo"
+  },
+  "bar": {
+    "label": "Controle com os olhos",
+    "on": "Câmera ligada",
+    "lost": "Não consigo ver você",
+    "up": "Subir",
+    "down": "Descer",
+    "back": "Voltar",
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "menu": "Menu",
+    "rest": "Descansar",
+    "wake": "Continuar",
+    "resting": "Descansando. Nada é pressionado."
+  },
+  "pick": {
+    "title": "O que você quer pressionar?",
+    "menu": "Para onde você quer ir?",
+    "nothing": "Nada",
+    "straighten": "O anel está errado: corrigir",
+    "off": "Desligar o controle com os olhos"
+  },
+  "error": {
+    "title": "O controle com os olhos está desligado",
+    "denied": "O navegador não permitiu a câmera. Permita-a para esta página (toque no símbolo ao lado do endereço) e tente de novo.",
+    "noCamera": "Nenhuma câmera foi encontrada neste dispositivo.",
+    "busy": "A câmera está sendo usada por outra coisa ou foi desligada. Feche o outro app ou a chamada e tente de novo.",
+    "pixels": "Este navegador esconde a imagem da câmera dos sites (uma configuração de privacidade), então seus olhos não podem ser encontrados. Tente outro navegador ou uma aba normal.",
+    "eyes": "Não consegui ver seus olhos bem o suficiente. Tente mais luz no rosto, tire os óculos escuros e treine de novo.",
+    "failed": "Algo não carregou. Verifique sua conexão e tente de novo.",
+    "again": "Tentar de novo"
+  }
+}

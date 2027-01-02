@@ -1,0 +1,85 @@
+{
+  "title": "Augensteuerung",
+  "experimental": "Experimentell",
+  "settings": {
+    "desc": "Drücke Dinge auf 3Speak, indem du sie ansiehst. Deine Kamera folgt deinen Augen, du brauchst deine Hände nicht.",
+    "use": "Augensteuerung benutzen",
+    "useDesc": "Schaltet deine Kamera ein. Beim ersten Mal lernt sie deine Augen kennen: Sieh neun Punkte an, jeden fünf Sekunden lang.",
+    "unsupported": "Dieser Browser kann hier keine Kamera benutzen, deshalb geht die Augensteuerung darin nicht.",
+    "privacyTitle": "Dein Kamerabild verlässt nie dieses Gerät",
+    "privacyPicture": "Deine Augen werden auf diesem Gerät gefunden, von einem kleinen Programm in deinem Browser. Das Bild wird nie gespeichert und nie gesendet, weder an 3Speak noch an sonst jemanden.",
+    "privacySaved": "Nur dein Training wird gespeichert, in diesem Browser. Es ist eine Liste von Zahlen, kein Bild. Du kannst es jederzeit löschen.",
+    "privacyOn": "Die Kamera ist nur an, solange die Augensteuerung an ist. Ihre Leiste siehst du die ganze Zeit auf dem Bildschirm.",
+    "privacyLoad": "Beim ersten Mal lädt dein Browser das Programm dafür von 3Speak (etwa 6 MB).",
+    "limits": "Das ist eine erste Version. Am besten klappt es am Laptop, mit Licht auf deinem Gesicht. Es kann das Falsche drücken, und Text schreiben kannst du damit noch nicht.",
+    "press": "Drücken durch",
+    "pressLook": "Ansehen",
+    "pressBrow": "Augenbrauen hochziehen",
+    "time": "Wie lange ansehen",
+    "seconds": "{{n}} s",
+    "autoStart": "Von selbst starten",
+    "autoStartDesc": "Schaltet die Kamera jedes Mal ein, wenn du 3Speak in diesem Browser öffnest.",
+    "trained": "Dein Training ist vom {{date}}. Es liegt meist etwa {{px}} Pixel daneben.",
+    "teachAgain": "Neu trainieren",
+    "delete": "Mein Training löschen",
+    "deleted": "Dein Training ist gelöscht."
+  },
+  "loading": {
+    "title": "Wird vorbereitet",
+    "text": "Erlaube die Kamera, wenn dein Browser fragt. Beim ersten Mal dauert es einen Moment, weil das Programm geladen wird."
+  },
+  "face": {
+    "looking": "Ich suche dein Gesicht",
+    "lookingHint": "Setz dich vor die Kamera, mit Licht auf deinem Gesicht.",
+    "seen": "Ich sehe dich",
+    "nine": "Sieh jeden Punkt an, bis sein Ring voll ist. Du musst nichts drücken. Halte deinen Kopf möglichst still.",
+    "one": "Sieh den Punkt in der Mitte an.",
+    "starts": "Start in {{n}}"
+  },
+  "teach": {
+    "dot": "Punkt {{n}} von {{all}}",
+    "lost": "Ich kann deine Augen nicht sehen. Ist genug Licht da?"
+  },
+  "ready": {
+    "title": "Fertig! Der Ring folgt jetzt deinen Augen.",
+    "good": "Er liegt meist etwa {{px}} Pixel daneben.",
+    "poor": "Er liegt noch ziemlich weit daneben, etwa {{px}} Pixel. Mehr Licht auf deinem Gesicht hilft, trainiere danach neu.",
+    "howLook": "Sieh etwas an, bis der Ring voll ist. Dann wählst du aus, was du drücken möchtest.",
+    "howBrow": "Sieh etwas an und zieh die Augenbrauen hoch, um es zu drücken.",
+    "rest": "Sieh „Pause machen“ an, wenn du nur lesen oder schauen möchtest.",
+    "beginLook": "Zum Starten hierher sehen",
+    "beginBrow": "Hierher sehen und Augenbrauen hochziehen",
+    "again": "Neu trainieren"
+  },
+  "bar": {
+    "label": "Augensteuerung",
+    "on": "Kamera an",
+    "lost": "Ich kann dich nicht sehen",
+    "up": "Hoch",
+    "down": "Runter",
+    "back": "Zurück",
+    "play": "Abspielen",
+    "pause": "Anhalten",
+    "menu": "Menü",
+    "rest": "Pause machen",
+    "wake": "Weiter",
+    "resting": "Pause. Es wird nichts gedrückt."
+  },
+  "pick": {
+    "title": "Was möchtest du drücken?",
+    "menu": "Wohin möchtest du?",
+    "nothing": "Nichts",
+    "straighten": "Ring ist daneben: korrigieren",
+    "off": "Augensteuerung ausschalten"
+  },
+  "error": {
+    "title": "Die Augensteuerung ist aus",
+    "denied": "Der Browser hat die Kamera nicht erlaubt. Erlaube sie für diese Seite (tippe auf das Symbol neben der Adresse) und versuch es noch einmal.",
+    "noCamera": "Auf diesem Gerät wurde keine Kamera gefunden.",
+    "busy": "Die Kamera wird von etwas anderem benutzt oder wurde ausgeschaltet. Schließ die andere App oder den Anruf und versuch es noch einmal.",
+    "pixels": "Dieser Browser versteckt das Kamerabild vor Webseiten (eine Datenschutz-Einstellung), deshalb können deine Augen nicht gefunden werden. Nimm einen anderen Browser oder einen normalen Tab.",
+    "eyes": "Ich konnte deine Augen nicht gut genug sehen. Sorg für mehr Licht auf deinem Gesicht, nimm die Sonnenbrille ab und trainiere neu.",
+    "failed": "Etwas wurde nicht geladen. Prüf deine Verbindung und versuch es noch einmal.",
+    "again": "Noch einmal versuchen"
+  }
+}

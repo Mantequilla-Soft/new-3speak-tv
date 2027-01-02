@@ -634,5 +634,10 @@
       "c2": "A macro lens may be too close for the feeder. Try 50mm first.",
       "c3": "Can we post this on a Friday?"
     }
+  },
+  "plan": {
+    "day": "Publish day",
+    "open": "Open content plan",
+    "chip": "Planned for {{date}}"
   }
 }

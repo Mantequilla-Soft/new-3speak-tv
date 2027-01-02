@@ -469,5 +469,10 @@
       "c2": "Lenzi ya makro inaweza kuwa karibu sana kwa kilishio. Jaribu 50mm kwanza.",
       "c3": "Tunaweza kuchapisha hii Ijumaa?"
     }
+  },
+  "plan": {
+    "day": "Siku ya kuchapisha",
+    "open": "Fungua mpango wa maudhui",
+    "chip": "Imepangwa tarehe {{date}}"
   }
 }

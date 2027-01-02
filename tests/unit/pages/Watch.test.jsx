@@ -232,6 +232,20 @@ describe('the watch page', () => {
     expect(screen.getByTestId('location')).toHaveTextContent(/^\/$/)
   })
 
+  it('a video goes on in the mini player when the page closes, a blocked one does not', async () => {
+    const first = mount()
+    expect(await screen.findByRole('heading', { name: 'A day at the lake' })).toBeInTheDocument()
+    first.unmount()
+    expect(useAppStore.getState().miniPlayer).toMatchObject({ author: 'badadib', permlink: 'lake-day' })
+
+    useAppStore.setState({ miniPlayer: null })
+    m.hidden = vi.fn(async () => true)
+    const second = mount()
+    expect(await screen.findByText('This video is not available.')).toBeInTheDocument()
+    second.unmount()
+    expect(useAppStore.getState().miniPlayer).toBeNull()
+  })
+
   it('plays a deleted notice that is not a ban as before', async () => {
     m.playSource = vi.fn(async () => ({ play_url: 'deleted.m3u8', status: 'deleted', published: false, placeholder: true, banned: false }))
     mount()

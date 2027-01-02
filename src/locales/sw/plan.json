@@ -1,0 +1,120 @@
+{
+  "title": "Mpango wa maudhui",
+  "sub": "Panga unachotengeneza na kuchapisha, na lini: mipango yako, machapisho yaliyopangwa, maonyesho ya kwanza na yaliyotoka, yote kwenye kalenda moja.",
+  "menu": {
+    "label": "Mpango wa maudhui",
+    "sub": "Kalenda ya unachochapisha na lini"
+  },
+  "signedOut": {
+    "title": "Ingia ili kupanga maudhui yako",
+    "body": "Weka mawazo yako ya video kwenye kalenda, weka mara ngapi unataka kuchapisha, na uone yanayokuja.",
+    "action": "Ingia"
+  },
+  "add": "Panga kitu",
+  "addOn": "Panga kitu tarehe {{date}}",
+  "today": "Leo",
+  "prev": "Mwezi uliopita",
+  "next": "Mwezi ujao",
+  "viewLabel": "Mwonekano wa kalenda",
+  "month": "Mwezi",
+  "agenda": "Ratiba",
+  "more": "+{{n}} zaidi",
+  "export": "Ongeza kwenye kalenda yangu",
+  "exportDone": "Faili ya kalenda imepakuliwa. Ifungue ili kuongeza mpango wako kwenye programu yako ya kalenda.",
+  "emptyTitle": "Hakuna kitu bado mwezi huu",
+  "empty": "Panga kitu, au lipe moja ya mawazo yako siku.",
+  "types": {
+    "plan": "Imepangwa",
+    "scheduled": "Imeratibiwa",
+    "premiere": "Onyesho la kwanza",
+    "published": "Imechapishwa"
+  },
+  "tray": {
+    "title": "Bado haijapangwa",
+    "sub": "Mawazo kutoka Miswada yasiyo na siku. Buruta moja hadi siku, au chagua moja.",
+    "subPhone": "Mawazo kutoka Miswada yasiyo na siku. Chagua siku kwa moja.",
+    "pick": "Chagua siku",
+    "empty": "Kila wazo lina siku. Mawazo mapya kutoka Miswada yanaonekana hapa.",
+    "toScripts": "Fungua Miswada"
+  },
+  "rhythm": {
+    "title": "Mdundo wako wa kuchapisha",
+    "sub": "Mara ngapi unataka kuchapisha, kwa wiki au kwa mwezi. Kalenda kisha inaonyesha kinachobaki.",
+    "thisWeek": "Wiki hii",
+    "thisMonth": "Mwezi huu",
+    "set": "Weka mdundo",
+    "edit": "Badilisha mdundo",
+    "none": "Weka mara ngapi unataka kuchapisha, kwa wiki au kwa mwezi, na kalenda itaonyesha kinachobaki.",
+    "perWeek": {
+      "video": "Video kwa wiki",
+      "short": "Short kwa wiki",
+      "audio": "Machapisho ya sauti kwa wiki",
+      "live": "Mitiririko ya moja kwa moja kwa wiki"
+    },
+    "perMonth": {
+      "video": "Video kwa mwezi",
+      "short": "Short kwa mwezi",
+      "audio": "Machapisho ya sauti kwa mwezi",
+      "live": "Mitiririko ya moja kwa moja kwa mwezi"
+    },
+    "period": {
+      "week": "Kwa wiki",
+      "month": "Kwa mwezi"
+    },
+    "periodLabel": "{{kind}}: kwa wiki au kwa mwezi",
+    "less": "Punguza: {{kind}}",
+    "more": "Ongeza: {{kind}}",
+    "weekStart": "Wiki huanza siku ya",
+    "monday": "Jumatatu",
+    "sunday": "Jumapili",
+    "save": "Hifadhi mdundo",
+    "saved": "Mdundo umehifadhiwa",
+    "met": "Mdundo umefikiwa",
+    "stillOpen": "Bado kuna:",
+    "stillOpenIn": "Bado kuna katika {{month}}:",
+    "missing": "{{kind}}: {{n}} zaidi",
+    "progress": "{{have}} kati ya {{goal}}",
+    "progressLabel": "{{kind}}: {{have}} kati ya {{goal}} wiki hii",
+    "progressLabelMonth": "{{kind}}: {{have}} kati ya {{goal}} mwezi huu"
+  },
+  "entry": {
+    "title": "Kichwa",
+    "kind": "Aina",
+    "stage": "Hatua",
+    "date": "Siku",
+    "time": "Saa",
+    "optional": "hiari",
+    "save": "Hifadhi",
+    "saved": "Imehifadhiwa",
+    "remove": "Ondoa kwenye mpango",
+    "removed": "Imeondolewa kwenye mpango. Inabaki kwenye Miswada.",
+    "open": "Fungua kwenye Miswada",
+    "readOnly": "Umeshirikiwa ili uone. Wahariri wake pekee ndio wanaoweza kubadilisha.",
+    "titleNeeded": "Lipe kichwa"
+  },
+  "adding": {
+    "title": "Panga kitu",
+    "placeholder": "Utatengeneza nini?",
+    "note": "Inaingia pia kwenye Miswada, ambapo unaweza kuiandika na kuiandaa.",
+    "create": "Ongeza kwenye mpango",
+    "created": "Imepangwa"
+  },
+  "errors": {
+    "load": "Mpango wako haukuweza kupakiwa.",
+    "save": "Haikuweza kuhifadhiwa. Jaribu tena.",
+    "move": "Haikuweza kuhamishwa. Jaribu tena.",
+    "rhythm": "Mdundo haukuweza kuhifadhiwa. Jaribu tena.",
+    "session": "Thibitisha kuwa ni wewe ili uone mpango wako."
+  },
+  "strip": {
+    "aria": "Mpango wako wa maudhui",
+    "today": "<b>Kwenye mpango wako leo</b>: {{title}}",
+    "todayMore": "<b>Kwenye mpango wako leo</b>: {{title}} na {{n}} zaidi",
+    "overdue": "<b>Bado kwenye mpango wako</b>: {{title}}, imepangwa tarehe {{date}}",
+    "rhythm": "<b>Mdundo wako</b>: {{list}}",
+    "rhythmMore": "<b>Mdundo wako</b>: {{list}} na {{n}} zaidi",
+    "hide": "Ficha",
+    "hideTitle": "Ficha hadi kesho",
+    "action": "Fungua mpango"
+  }
+}

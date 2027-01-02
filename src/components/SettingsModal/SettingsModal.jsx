@@ -26,6 +26,7 @@ import { useGetMyQuery } from '../../hooks/getUserDetails';
 import DataRequestForm from './DataRequestForm';
 import LanguagePicker from '../LanguagePicker/LanguagePicker';
 import LayoutChoice from '../Simple/LayoutChoice';
+import EyeControlSettings from '../EyeControl/EyeControlSettings';
 import useDialog from '../../hooks/useDialog';
 import AccountImg from '../HiveAvatar/AccountImg';
 import PremiumBadge from '../PremiumBadge/PremiumBadge';
@@ -582,6 +583,7 @@ function RemindersSection({ signedIn }) {
     live: [t('settings.reminders.live.title'), t('settings.reminders.live.desc')],
     continue: [t('settings.reminders.continue.title'), t('settings.reminders.continue.desc')],
     shareEarn: [t('settings.reminders.shareEarn.title'), t('settings.reminders.shareEarn.desc')],
+    plan: [t('settings.reminders.plan.title'), t('settings.reminders.plan.desc')],
     challenge: [t('settings.reminders.challenge.title'), t('settings.reminders.challenge.desc')],
     premieres: [t('settings.reminders.premieres.title'), t('settings.reminders.premieres.desc')],
   };
@@ -944,7 +946,9 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
           <LayoutChoice />
         </Section>
         </div>
-        <Section title={t('settings.appearance.title')} className="settings-appearance">
+        {/* Eye control under Appearance: a longer card, and that column is the short one. */}
+        <div className="settings-col settings-appearance">
+        <Section title={t('settings.appearance.title')}>
           <Row
             title={t('settings.appearance.darkMode.title')}
             desc={t('settings.appearance.darkMode.desc')}
@@ -987,6 +991,8 @@ export default function SettingsModal({ isOpen, onClose, dropdown = null, leavin
             />
           )}
         </Section>
+        <EyeControlSettings onClose={onClose} />
+        </div>
         {settingsUser && <NotificationsSection />}
       </>
     ),

@@ -1,0 +1,277 @@
+// Eye control (lib/eyeControl): everything is large, because eyes are read much
+// less exactly than a mouse, and calm, because moving things pull the eyes.
+@use "../../styles/v2" as v2;
+
+// Above every window of the app (its bar has to work there too), below the
+// emergency screen.
+$layer: 2147483100;
+
+.eye-control {
+  --eye-p: 0;
+  position: relative;
+  z-index: $layer;
+  color: var(--text);
+}
+
+.eye-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+
+// ─── Training and messages: the whole window ───
+.eye-full {
+  position: fixed;
+  inset: 0;
+  z-index: $layer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  background: var(--bg);
+  overflow: auto;
+}
+
+.eye-message {
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+
+  h2 { margin: 0; @include v2.text(heading); }
+  p { margin: 0; font-size: 18px; line-height: 1.5; color: var(--text); }
+}
+.eye-message__icon { color: var(--cyan); &.is-busy { animation: eye-wait 1.6s ease-in-out infinite; } }
+@keyframes eye-wait { 50% { opacity: .35; } }
+.eye-count { font-size: 24px; color: var(--cyan); }
+
+.eye-preview {
+  width: min(320px, 60vw);
+  max-height: 34vh;
+  object-fit: cover;
+  border-radius: var(--r-2xl);
+  background: var(--media-black);
+  transform: scaleX(-1); // like a mirror
+}
+
+.eye-stop {
+  position: absolute;
+  left: 50%;
+  bottom: 24%;
+  transform: translateX(-50%);
+  @include v2.btn(secondary, 48);
+  .is-loading &, .is-face &, .is-error & { position: static; transform: none; }
+}
+
+// The dots. The ring around the one that is on fills while the eyes are on it;
+// the small middle is what to look at.
+.eye-dot {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  margin: -28px;
+  border-radius: var(--r-round);
+  background: var(--text-tint);
+
+  &.is-done { background: var(--cyan-tint-strong); }
+
+  &.is-on {
+    background: conic-gradient(var(--cyan) calc(var(--eye-p) * 1turn), var(--cyan-tint-strong) 0);
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: inherit;
+      background: radial-gradient(circle, var(--text) 0 5px, var(--bg) 6px);
+    }
+  }
+}
+.eye-lost {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  width: min(80vw, 420px);
+  margin: 0;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.eye-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; margin-top: 8px; &.is-far { gap: 64px; margin-top: 40px; } }
+.eye-big {
+  min-width: min(300px, 80vw);
+  min-height: 112px;
+  padding: 16px 24px;
+  border: 3px solid var(--border);
+  border-radius: var(--r-2xl);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  &.is-main { border-color: var(--cyan); }
+  &.is-looked { background: var(--cyan-tint-strong); border-color: var(--cyan); }
+}
+@include v2.mobile { .eye-row.is-far { gap: 48px; margin-top: 24px; } }
+
+// ─── The bar ───
+.eye-bar {
+  position: fixed;
+  z-index: $layer;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  width: 104px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-2xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+}
+.eye-bar__btn {
+  flex: 1 1 auto;
+  height: min(96px, 12.5vh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 4px;
+  border: 2px solid transparent;
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+  &.is-looked { border-color: var(--cyan); background: var(--cyan-tint-strong); }
+}
+.eye-bar__state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  i { flex: none; width: 8px; height: 8px; border-radius: var(--r-round); background: var(--accent-fill); }
+  &.is-lost { color: var(--accent); }
+}
+
+// Phones and narrow tablets: along the bottom, over the bottom bar. Three in a
+// row at most, narrower ones are too hard to hit with the eyes.
+@media (max-width: 767px) {
+  .eye-bar {
+    right: 6px;
+    left: 6px;
+    top: auto;
+    bottom: calc(var(--bottom-nav-float-h) + var(--bottom-nav-float-gap) + 8px);
+    transform: none;
+    width: auto;
+    flex-flow: row wrap;
+    gap: 4px;
+    padding: 6px;
+  }
+  .eye-bar__state { flex: 1 0 100%; }
+  .eye-bar__btn { flex: 1 1 30%; min-width: 0; height: 64px; font-size: 13px; }
+}
+
+// ─── The tiles ───
+.eye-pick {
+  position: fixed;
+  inset: 0;
+  z-index: $layer + 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+
+  h2 { margin: 0; text-align: center; @include v2.text(heading); }
+}
+.eye-pick__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--eye-cols), minmax(0, 400px));
+  grid-auto-rows: minmax(120px, 230px);
+  justify-content: center;
+  gap: 28px;
+  width: min(1240px, 100%);
+  max-height: 80vh;
+}
+.eye-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  border: 3px solid var(--border);
+  border-radius: var(--r-2xl);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+
+  span:last-child { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  img { flex: 0 1 auto; min-height: 0; max-width: 100%; max-height: 58%; border-radius: var(--r-md); object-fit: cover; }
+  &.is-close { background: transparent; color: var(--muted); }
+  &.is-looked { border-color: var(--cyan); background: var(--cyan-wash); color: var(--text); }
+}
+@media (max-width: 767px) {
+  .eye-pick { padding: 12px; gap: 12px; }
+  .eye-pick__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(110px, 170px); gap: 14px; }
+  .eye-tile { font-size: 15px; padding: 8px; }
+}
+
+// ─── Where the eyes are ───
+.eye-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: $layer + 2;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  transform: translate(-100px, -100px); // out of sight until the eyes are read
+  transition: transform 90ms linear;
+
+  i {
+    position: absolute;
+    width: 52px;
+    height: 52px;
+    margin: -26px;
+    border-radius: var(--r-round);
+    background: conic-gradient(var(--cyan) calc(var(--eye-p) * 1turn), color-mix(in srgb, var(--cyan) 35%, transparent) 0);
+    mask: radial-gradient(circle, transparent 18px, #000 19px);
+    transition: opacity var(--t-slow) var(--ease);
+  }
+  &.is-idle i { opacity: .4; }
+}
+.eye-frame {
+  position: fixed;
+  z-index: $layer - 1;
+  border: 3px solid var(--cyan);
+  border-radius: var(--r-lg);
+  pointer-events: none;
+  &[hidden] { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eye-message__icon.is-busy { animation: none; }
+}

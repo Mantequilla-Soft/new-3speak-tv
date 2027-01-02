@@ -469,5 +469,10 @@
       "c2": "Un objectif macro sera peut-être trop près du distributeur. Essaie d'abord le 50 mm.",
       "c3": "On peut publier ça un vendredi ?"
     }
+  },
+  "plan": {
+    "day": "Jour de publication",
+    "open": "Ouvrir le plan de contenu",
+    "chip": "Prévu pour le {{date}}"
   }
 }

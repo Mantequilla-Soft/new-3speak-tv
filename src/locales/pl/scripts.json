@@ -469,5 +469,10 @@
       "c2": "Obiektyw makro może być za blisko dla zabawki. Spróbuj najpierw 50 mm.",
       "c3": "Możemy to wrzucić w piątek?"
     }
+  },
+  "plan": {
+    "day": "Dzień publikacji",
+    "open": "Otwórz plan treści",
+    "chip": "Zaplanowano na {{date}}"
   }
 }

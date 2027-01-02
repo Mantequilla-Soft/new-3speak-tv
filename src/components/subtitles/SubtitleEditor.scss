@@ -1,0 +1,598 @@
+@use "../../styles/v2" as v2;
+
+// Subtitle editor (upload wizard, SubtitleEditor.jsx). The Timeline editor's
+// look (TimelineEditor.scss): the video on black, the track in a card, rows on
+// the page background; the "add" button is the page's one accent fill.
+// Desktop: video, composer and track on the left, the lines beside them.
+// Phones and narrow windows: one column, the lines in their own scroll box so
+// the video and the composer stay where they are.
+
+.sbe {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  color: var(--text);
+}
+
+// ── language + files ─────────────────────────────────────────────────────────
+.sbe-head {
+  @include v2.card;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: minmax(200px, 320px) 1fr auto;
+  align-items: center;
+  gap: 10px 16px;
+
+  @media (max-width: 1000px) {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+}
+.sbe-lang {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.sbe-lang__label { @include v2.text(label); }
+.sbe-lang__select { width: 100%; }
+.sbe-lang__note {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  @include v2.text(body-sm);
+  line-height: 1.45;
+  color: var(--muted);
+  text-wrap: pretty;
+  .material-symbols-rounded { color: var(--cyan); flex-shrink: 0; margin-top: 1px; }
+}
+.sbe-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  @media (max-width: 1000px) { justify-content: flex-start; }
+}
+
+// ── layout ───────────────────────────────────────────────────────────────────
+.sbe-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+
+  @media (max-width: 1000px) { grid-template-columns: minmax(0, 1fr); }
+}
+.sbe-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+// ── video ────────────────────────────────────────────────────────────────────
+.sbe-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--media-black);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: var(--media-black);
+  }
+}
+// A Short: upright, as tall as fits next to the lines, centred in its column
+.sbe-stage--portrait {
+  width: auto;
+  max-width: 100%;
+  height: min(62vh, 640px);
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+
+  // Room left on a phone for the line being typed under it
+  @include v2.mobile { height: min(48vh, 420px); }
+}
+.sbe-stage__fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+  @include v2.text(body-sm);
+  line-height: 1.45;
+  @include v2.thumb-placeholder(10px);
+  .material-symbols-rounded { color: var(--muted); }
+  p { margin: 0; max-width: 420px; color: var(--muted); }
+}
+
+// The line on the picture: the watch page's caption pill (SubtitleOverlay.scss),
+// above the native control bar. While typing, the words being written, dashed.
+.sbe-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 56px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+
+  // Phones draw a taller control bar (time row plus seek bar).
+  @include v2.mobile { bottom: 72px; padding: 0 8px; }
+}
+.sbe-overlay__text {
+  display: inline-block;
+  max-width: 86%;
+  padding: 4px 12px;
+  font-size: clamp(13px, 2.4vw, 20px);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--on-media);
+  background: var(--media-scrim);
+  border-radius: var(--r-sm);
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 3px var(--media-scrim-strong);
+}
+.sbe-overlay.is-draft .sbe-overlay__text {
+  outline: 2px dashed color-mix(in srgb, var(--on-media) 60%, transparent);
+  outline-offset: 2px;
+}
+
+// ── play controls ────────────────────────────────────────────────────────────
+.sbe-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-width: 0;
+}
+.sbe-controls__time {
+  @include v2.mono(13, 700);
+  color: var(--muted);
+  margin-left: 4px;
+  white-space: nowrap;
+}
+.sbe-controls__spacer { flex: 1 1 auto; }
+.sbe-pause {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  label { @include v2.text(body-sm); color: var(--text); cursor: pointer; }
+}
+
+// ── composer ─────────────────────────────────────────────────────────────────
+.sbe-composer {
+  @include v2.card;
+  padding: 10px;
+}
+.sbe-composer__box {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.sbe-composer__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  max-height: 96px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  resize: none;
+  border-radius: var(--r-md);
+  border: 2px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  @include v2.text(body);
+  font-size: 16px; // no zoom-in on iPhone
+  line-height: 1.4;
+  &:focus { outline: none; border-color: var(--cyan); }
+}
+.sbe-composer__add { flex-shrink: 0; }
+
+// The add buttons: a cyan tint like the Timeline's (21c), so the wizard's
+// Done stays the page's one accent button.
+.sbe-add {
+  @include v2.btn(secondary, 40);
+  gap: 6px;
+  white-space: nowrap;
+  background: var(--cyan-tint-strong);
+  color: var(--cyan);
+  &:hover:not(:disabled) { background: color-mix(in srgb, var(--cyan) 24%, transparent); color: var(--cyan); }
+  &:disabled { opacity: .45; cursor: not-allowed; }
+  &--sm { @include v2.btn(secondary, 36); background: var(--cyan-tint-strong); color: var(--cyan); gap: 6px; }
+}
+.sbe-composer__meta {
+  margin: 8px 2px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  @include v2.text(meta);
+  color: var(--muted);
+}
+.sbe-composer__when {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  @include v2.mono(12, 700);
+  color: var(--text);
+}
+.sbe-composer__keys {
+  text-wrap: pretty;
+  // Keyboard keys mean nothing on a touch screen's keyboard.
+  @media (hover: none) and (pointer: coarse) { display: none; }
+}
+
+// ── track ────────────────────────────────────────────────────────────────────
+.sbe-track {
+  @include v2.card;
+  padding: 10px;
+  min-width: 0;
+}
+.sbe-track__bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.sbe-track__hint {
+  margin-left: 8px;
+  @include v2.text(meta);
+  color: var(--muted);
+  min-width: 0;
+}
+.sbe-track__scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+  border-radius: var(--r-lg);
+  background: var(--bg);
+}
+.sbe-track__inner { position: relative; min-width: 100%; }
+.sbe-lane {
+  position: relative;
+  height: 52px;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sbe-block {
+  position: absolute;
+  top: 8px;
+  height: 36px;
+  box-sizing: border-box;
+  border-radius: var(--r-sm);
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  cursor: grab;
+  color: var(--text);
+
+  &:active { cursor: grabbing; }
+  &.is-active { border-color: color-mix(in srgb, var(--text) 35%, transparent); }
+  &.is-selected {
+    border-color: var(--cyan);
+    background: var(--cyan-tint);
+    z-index: 2;
+  }
+  &:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+}
+.sbe-block__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+// Wide enough to catch, drawn as a thin grip.
+.sbe-block__edge {
+  flex: 0 0 10px;
+  align-self: stretch;
+  position: relative;
+  cursor: ew-resize;
+  &::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 3px;
+    width: 3px;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: .35;
+  }
+  &:hover::after { opacity: 1; background: var(--cyan); }
+}
+.sbe-block.is-selected .sbe-block__edge::after { opacity: .8; background: var(--cyan); }
+.sbe-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent-fill);
+  pointer-events: none;
+  z-index: 3;
+  &::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent-fill);
+  }
+}
+.sbe-lane.is-playing .sbe-playhead { transition: left .25s linear; }
+.sbe-ruler {
+  position: relative;
+  height: 20px;
+  @include v2.mono(11, 500);
+  color: var(--muted);
+  cursor: pointer;
+}
+.sbe-tick {
+  position: absolute;
+  top: 0;
+  padding: 4px 0 0 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  border-left: 1px solid color-mix(in srgb, var(--muted) 50%, transparent);
+}
+
+// ── lines ────────────────────────────────────────────────────────────────────
+.sbe-list {
+  @include v2.card;
+  padding: 14px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  @media (min-width: 1001px) {
+    position: sticky;
+    top: calc(var(--nav-top-offset, 64px) + 12px);
+  }
+}
+.sbe-list__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  h3 {
+    margin: 0;
+    @include v2.text(title-sm);
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+}
+.sbe-count { @include v2.mono(12, 700); color: var(--muted); }
+.sbe-link-btn {
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  @include v2.text(meta);
+  color: var(--muted);
+  text-decoration: underline;
+  cursor: pointer;
+  &:hover { color: var(--accent); }
+}
+
+.sbe-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0 2px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  @include v2.scroll-y;
+  max-height: min(62vh, 640px);
+
+  @media (min-width: 1001px) { max-height: calc(100vh - var(--nav-top-offset, 64px) - 140px); }
+}
+.sbe-row {
+  border-radius: var(--r-md);
+  border: 2px solid transparent;
+  background: var(--bg);
+  padding: 6px;
+  transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+
+  &.is-active { box-shadow: inset 3px 0 0 var(--accent-fill); }
+  &.is-selected { border-color: var(--cyan); }
+  &.is-flash { background: var(--cyan-tint); }
+  &.is-empty .sbe-row__text { border-color: var(--accent); }
+}
+.sbe-row__main {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+
+  // Phones: the times and the bin on top, the words the full width below.
+  @include v2.mobile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 6px;
+    .sbe-row__time { justify-self: start; }
+    .sbe-row__text { grid-column: 1 / -1; grid-row: 2; }
+  }
+}
+.sbe-row__time {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding: 0 8px 0 4px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--muted);
+  @include v2.mono(12, 700);
+  cursor: pointer;
+  &:hover { background: var(--bg-hover); color: var(--text); }
+}
+.sbe-row__play { color: var(--cyan); }
+.sbe-row__dash { opacity: .6; }
+.sbe-row__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 36px;
+  padding: 7px 10px;
+  box-sizing: border-box;
+  resize: none;
+  field-sizing: content;
+  max-height: 120px;
+  border-radius: var(--r-sm);
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  @include v2.text(body);
+  line-height: 1.4;
+  &:focus { outline: none; border-color: var(--cyan); }
+  &::placeholder { color: var(--muted); }
+}
+.sbe-row__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 8px 0 2px 4px;
+}
+
+.sbe-timeedit {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.sbe-timeedit__label {
+  @include v2.text(meta);
+  color: var(--muted);
+  margin-right: 4px;
+  min-width: 40px;
+}
+.sbe-time {
+  @include v2.field(32);
+  width: 76px;
+  padding: 0 6px;
+  text-align: center;
+  box-sizing: border-box;
+  @include v2.mono(13, 700);
+}
+.sbe-now {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  margin-left: 4px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: v2.radius-for(32);
+  background: var(--cyan-tint-strong);
+  color: var(--cyan);
+  @include v2.text(label);
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  &:hover { background: color-mix(in srgb, var(--cyan) 24%, transparent); }
+}
+
+.sbe-icon-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: v2.radius-for(32);
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  &:hover:not(:disabled) { background: var(--bg-hover); color: var(--text); }
+  &:disabled { opacity: .45; cursor: not-allowed; }
+  &--danger:hover:not(:disabled) { color: var(--accent); background: var(--accent-tint); }
+  &--tile {
+    width: 40px;
+    height: 40px;
+    border-radius: v2.radius-for(40);
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  &--play {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--text);
+    color: var(--bg);
+    &:hover:not(:disabled) { background: var(--text); color: var(--bg); opacity: .9; }
+  }
+}
+
+// ── empty state ──────────────────────────────────────────────────────────────
+.sbe-empty {
+  padding: 14px;
+  border-radius: var(--r-lg);
+  border: 2px dashed var(--border);
+}
+.sbe-steps {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  counter-reset: sbe-step;
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    @include v2.text(body-sm);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .material-symbols-rounded {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cyan-tint-strong);
+    color: var(--cyan);
+  }
+}
+.sbe-empty__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.sbe-dialog-text { margin: 0; @include v2.text(body); line-height: 1.5; }

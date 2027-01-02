@@ -136,6 +136,7 @@ export default function SimpleMenu({ openLoginModal }) {
         { key: 'studio', to: '/draft', icon: 'video_library', label: t('studio.drafts.title') },
         ...creatorItems,
         { key: 'scripts', to: '/scripts', icon: 'edit_note', label: t('scripts.title') },
+        { key: 'plan', to: '/plan', icon: 'calendar_month', label: t('plan.title') },
       ],
     }],
     [{

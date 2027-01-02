@@ -64,6 +64,7 @@ const ROUTES = [
   { path: '/discover', titleKey: 'app.routes.discover' },
   { path: '/share-earn', titleKey: 'shareEarn.earn.title' },
   { path: '/scripts', titleKey: 'scripts.title' },
+  { path: '/plan', titleKey: 'plan.title' },
   { path: '/scripts/:id', titleKey: 'scripts.title' },
   { path: '/witnesses', titleKey: 'witnesses.title' },
   { path: '/new', titleKey: 'app.routes.newVideos' },

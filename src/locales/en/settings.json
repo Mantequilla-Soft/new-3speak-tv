@@ -250,6 +250,10 @@
       "title": "Share & earn",
       "desc": "Videos that pay you HBD for sharing them"
     },
+    "plan": {
+      "title": "On your plan today",
+      "desc": "What your content plan has for today"
+    },
     "challenge": {
       "title": "Shorts challenge",
       "desc": "This week's theme"

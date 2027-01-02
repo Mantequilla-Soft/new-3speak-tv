@@ -13,8 +13,8 @@ beforeEach(() => {
 })
 
 describe('home reminder switches', () => {
-  it('lists the six strips, the recap not among them', () => {
-    expect(HOME_REMINDERS.map((r) => r.key)).toEqual(['following', 'live', 'continue', 'shareEarn', 'challenge', 'premieres'])
+  it('lists the seven strips, the recap not among them', () => {
+    expect(HOME_REMINDERS.map((r) => r.key)).toEqual(['following', 'live', 'continue', 'shareEarn', 'plan', 'challenge', 'premieres'])
     expect(HOME_REMINDERS.filter((r) => !r.signedIn).map((r) => r.key)).toEqual(['challenge', 'premieres'])
   })
 

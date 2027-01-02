@@ -1,0 +1,120 @@
+{
+  "title": "Rencana konten",
+  "sub": "Rencanakan apa yang kamu buat dan unggah, dan kapan: rencanamu, unggahan terjadwal, tayang perdana, dan yang sudah terbit, dalam satu kalender.",
+  "menu": {
+    "label": "Rencana konten",
+    "sub": "Kalender tentang apa yang kamu unggah dan kapan"
+  },
+  "signedOut": {
+    "title": "Masuk untuk merencanakan kontenmu",
+    "body": "Taruh ide videomu di kalender, atur seberapa sering kamu ingin unggah, dan lihat apa yang akan datang.",
+    "action": "Masuk"
+  },
+  "add": "Rencanakan sesuatu",
+  "addOn": "Rencanakan sesuatu pada {{date}}",
+  "today": "Hari ini",
+  "prev": "Bulan sebelumnya",
+  "next": "Bulan berikutnya",
+  "viewLabel": "Tampilan kalender",
+  "month": "Bulan",
+  "agenda": "Agenda",
+  "more": "+{{n}} lagi",
+  "export": "Tambahkan ke kalenderku",
+  "exportDone": "File kalender sudah diunduh. Buka untuk menambahkan rencanamu ke aplikasi kalender.",
+  "emptyTitle": "Belum ada apa pun bulan ini",
+  "empty": "Rencanakan sesuatu, atau beri salah satu idemu sebuah hari.",
+  "types": {
+    "plan": "Direncanakan",
+    "scheduled": "Terjadwal",
+    "premiere": "Tayang perdana",
+    "published": "Terbit"
+  },
+  "tray": {
+    "title": "Belum direncanakan",
+    "sub": "Ide dari Naskah yang belum punya hari. Seret satu ke sebuah hari, atau pilih satu.",
+    "subPhone": "Ide dari Naskah yang belum punya hari. Pilih hari untuk satu ide.",
+    "pick": "Pilih hari",
+    "empty": "Setiap ide sudah punya hari. Ide baru dari Naskah muncul di sini.",
+    "toScripts": "Buka Naskah"
+  },
+  "rhythm": {
+    "title": "Ritme unggahanmu",
+    "sub": "Seberapa sering kamu ingin unggah, per minggu atau per bulan. Kalender lalu menunjukkan apa yang masih kurang.",
+    "thisWeek": "Minggu ini",
+    "thisMonth": "Bulan ini",
+    "set": "Atur ritme",
+    "edit": "Ubah ritme",
+    "none": "Atur seberapa sering kamu ingin unggah, per minggu atau per bulan, dan kalender akan menunjukkan apa yang masih kurang.",
+    "perWeek": {
+      "video": "Video per minggu",
+      "short": "Short per minggu",
+      "audio": "Unggahan audio per minggu",
+      "live": "Siaran langsung per minggu"
+    },
+    "perMonth": {
+      "video": "Video per bulan",
+      "short": "Short per bulan",
+      "audio": "Unggahan audio per bulan",
+      "live": "Siaran langsung per bulan"
+    },
+    "period": {
+      "week": "Per minggu",
+      "month": "Per bulan"
+    },
+    "periodLabel": "{{kind}}: per minggu atau per bulan",
+    "less": "Kurangi: {{kind}}",
+    "more": "Tambah: {{kind}}",
+    "weekStart": "Minggu dimulai hari",
+    "monday": "Senin",
+    "sunday": "Minggu",
+    "save": "Simpan ritme",
+    "saved": "Ritme disimpan",
+    "met": "Ritme tercapai",
+    "stillOpen": "Masih kurang:",
+    "stillOpenIn": "Masih kurang di {{month}}:",
+    "missing": "{{kind}}: {{n}} lagi",
+    "progress": "{{have}} dari {{goal}}",
+    "progressLabel": "{{kind}}: {{have}} dari {{goal}} minggu ini",
+    "progressLabelMonth": "{{kind}}: {{have}} dari {{goal}} bulan ini"
+  },
+  "entry": {
+    "title": "Judul",
+    "kind": "Jenis",
+    "stage": "Tahap",
+    "date": "Hari",
+    "time": "Waktu",
+    "optional": "opsional",
+    "save": "Simpan",
+    "saved": "Tersimpan",
+    "remove": "Hapus dari rencana",
+    "removed": "Dikeluarkan dari rencana. Tetap ada di Naskah.",
+    "open": "Buka di Naskah",
+    "readOnly": "Dibagikan kepadamu untuk dilihat. Hanya editornya yang bisa mengubah.",
+    "titleNeeded": "Beri judul"
+  },
+  "adding": {
+    "title": "Rencanakan sesuatu",
+    "placeholder": "Apa yang akan kamu buat?",
+    "note": "Ini juga masuk ke Naskah, tempat kamu bisa menulis dan menyiapkannya.",
+    "create": "Tambah ke rencana",
+    "created": "Direncanakan"
+  },
+  "errors": {
+    "load": "Rencanamu tidak bisa dimuat.",
+    "save": "Tidak bisa disimpan. Coba lagi.",
+    "move": "Tidak bisa dipindahkan. Coba lagi.",
+    "rhythm": "Ritme tidak bisa disimpan. Coba lagi.",
+    "session": "Konfirmasi bahwa ini kamu untuk melihat rencanamu."
+  },
+  "strip": {
+    "aria": "Rencana kontenmu",
+    "today": "<b>Di rencanamu hari ini</b>: {{title}}",
+    "todayMore": "<b>Di rencanamu hari ini</b>: {{title}} dan {{n}} lagi",
+    "overdue": "<b>Masih di rencanamu</b>: {{title}}, direncanakan untuk {{date}}",
+    "rhythm": "<b>Ritmemu</b>: {{list}}",
+    "rhythmMore": "<b>Ritmemu</b>: {{list}} dan {{n}} lagi",
+    "hide": "Sembunyikan",
+    "hideTitle": "Sembunyikan sampai besok",
+    "action": "Buka rencana"
+  }
+}

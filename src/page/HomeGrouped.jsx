@@ -29,6 +29,7 @@ import IdeasStrip from "../components/IdeasStrip/IdeasStrip";
 import RecapStrip from "../components/Recap/RecapStrip";
 import ContinueWatching from "../components/ContinueWatching/ContinueWatching";
 import ShareEarnStrip from "../components/ShareBounty/ShareEarnStrip";
+import PlanTodayStrip from "../components/PlanToday/PlanTodayStrip";
 import LiveFromFollowing from "../components/LiveFromFollowing/LiveFromFollowing";
 import { UpcomingPremieresStrip } from "../components/Premiere/UpcomingPremieres";
 import SuggestedCreators from "../components/SuggestedCreators/SuggestedCreators";
@@ -1320,6 +1321,7 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
               <RecapStrip />
               <NewFromFollowing />
               <ContinueWatching />
+              <PlanTodayStrip />
               <ShareEarnStrip />
               <ChallengeStrip />
               <IdeasStrip />
@@ -1356,6 +1358,8 @@ const HomeGrouped = ({ tab: routeTab = null } = {}) => {
         <RecapStrip />
         <NewFromFollowing />
         <ContinueWatching />
+        {/* What the content plan (/plan) has for today: signed in, accounts that use it */}
+        <PlanTodayStrip />
         {/* Videos that pay HBD for sharing (signed in, Share & earn switched on) */}
         <ShareEarnStrip />
         {/* This week's Shorts challenge (lib/shortsChallenge.js): for everyone */}

@@ -24,6 +24,9 @@ import { isBlacklisted } from './hiveBlacklist';
 
 const cache = new Map(); // username(lc) -> { hidden: bool, muted: bool, at: ms }
 const CACHE_MS = 5 * 60 * 1000;
+// The profile and watch pages ask about ONE creator, and block the whole page on the
+// answer: an old "not hidden" is not good enough there.
+export const GATE_CACHE_MS = 30 * 1000;
 // A checker that does not answer: give up and fail open, so the comments that
 // wait on this lookup still show.
 export const CHECK_TIMEOUT_MS = 8000;
@@ -33,9 +36,9 @@ const nameOf = (item) => (typeof item?.author === 'string' ? item.author : item?
 /**
  * Given a list of usernames, return `{ hidden, muted }`: Sets (lowercased) of those
  * that are hidden creators and those on the comment mutelist. Only the un-cached
- * ones hit the network, in one request.
+ * ones hit the network, in one request. `maxAge`: how old a cached answer may be.
  */
-export async function batchCheckFlags(usernames) {
+export async function batchCheckFlags(usernames, { maxAge = CACHE_MS } = {}) {
   const uniq = [...new Set((usernames || [])
     .map((u) => (typeof u === 'string' ? u : u?.username))
     .filter(Boolean)
@@ -44,7 +47,7 @@ export async function batchCheckFlags(usernames) {
   const now = Date.now();
   const need = uniq.filter((u) => {
     const c = cache.get(u);
-    return !(c && now - c.at < CACHE_MS);
+    return !(c && now - c.at < maxAge);
   });
 
   if (need.length > 0) {
@@ -57,14 +60,16 @@ export async function batchCheckFlags(usernames) {
         body: JSON.stringify({ usernames: need }),
         signal: ctrl?.signal,
       });
-      const data = await res.json().catch(() => ({}));
+      if (res.ok === false) throw new Error(`check-hidden ${res.status}`);
+      const data = await res.json();
       const listed = (key) => new Set((Array.isArray(data?.[key]) ? data[key] : []).map((u) => String(u).toLowerCase()));
       const hiddenSet = listed('hidden');
       const mutedSet = listed('muted'); // absent on an older checker: nobody muted
       // Cache both hits and misses so a page of non-hidden authors isn't re-checked.
       need.forEach((u) => cache.set(u, { hidden: hiddenSet.has(u), muted: mutedSet.has(u), at: now }));
     } catch {
-      need.forEach((u) => cache.set(u, { hidden: false, muted: false, at: now })); // fail-open
+      // No answer: keep the last one (a hidden creator stays hidden), else fail open.
+      need.forEach((u) => cache.set(u, { hidden: false, muted: false, ...cache.get(u), at: now }));
     } finally {
       clearTimeout(timer);
     }
@@ -81,8 +86,8 @@ export async function batchCheckFlags(usernames) {
 }
 
 /** The hidden creators among `usernames` (lowercased Set). */
-export async function batchCheckHidden(usernames) {
-  return (await batchCheckFlags(usernames)).hidden;
+export async function batchCheckHidden(usernames, opts) {
+  return (await batchCheckFlags(usernames, opts)).hidden;
 }
 
 // Collect every author across a comment tree (both {author:'x'} and
@@ -150,11 +155,11 @@ export async function markAndDropMuted(content, opts) {
   return dropMuted(await markByHidden(content, opts));
 }
 
-/** Is a single username a hidden creator? (used by the profile gate) */
+/** Is a single username a hidden creator? (the profile and watch page gates) */
 export async function isCreatorHidden(username) {
   if (!username) return false;
   // On @hiveio's blacklist: hidden everywhere, no checker call needed.
   if (isBlacklisted(username)) return true;
-  const set = await batchCheckHidden([username]);
+  const set = await batchCheckHidden([username], { maxAge: GATE_CACHE_MS });
   return set.has(String(username).toLowerCase());
 }

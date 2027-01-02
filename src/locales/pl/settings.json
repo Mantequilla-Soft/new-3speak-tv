@@ -250,6 +250,10 @@
       "title": "Udostępniaj i zarabiaj",
       "desc": "Filmy, które płacą HBD za udostępnianie"
     },
+    "plan": {
+      "title": "Dziś w Twoim planie",
+      "desc": "Co Twój plan treści przewiduje na dziś"
+    },
     "challenge": {
       "title": "Wyzwanie Shorts",
       "desc": "Temat tego tygodnia"
